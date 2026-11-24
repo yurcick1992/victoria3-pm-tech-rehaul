@@ -3,10 +3,16 @@
 //   node tools/emit_deposit_slots.mjs <mod dir> <config>        (build.ps1 runs it after convert_history.ps1)
 //
 // Reads the book's `_deposits` record (make_deposit_config.mjs) and VANILLA's map, and writes:
-//   1. map_data/state_regions/*.txt — every file that holds a deposit's slots, copied verbatim but for the deposit entries: a capped entry
+//   1. map_data/state_regions/*.txt — every file that holds a deposit's slots, read from THIS BUILD where an earlier emitter wrote it (the
+//      dams' slots, emit_dams.mjs) and from vanilla otherwise (⚠ always from vanilla until 2026-11-24, which erased the dams' slots from every
+//      1.2 build: FINDINGS F298, landmine L58), every line kept but the deposit entries: a capped entry
 //      `building_X = N` becomes one entry per rung, each ceil(N × slot_mult ÷ rungs) (two methods × 1.5, three or four × 2, an uneven total
 //      rounded UP to a multiple of the rung count, at least one a rung); gold's rung never under its 1836 levels in the region (every other
 //      deposit's 1836 levels must fit one rung's share, §10.115's reading of the map — checked, the build stops if not).
+//      THE STATE FLOOR (§10.136 item 2): a rung's slots are never under what the 1836 levels of each STATE of a split region need. The engine gives
+//      a state round(slots × its land share) — a province counts 1, prime land SPLIT_STATE_PRIME_LAND_WEIGHT (5), impassable land 0 (derived
+//      2026-11-25; it agrees with the engine on every 1836 split state of vanilla's and the mod's map, FINDINGS F300). It binds in Kenya and
+//      South Australia, whose one-level Simple Fishing wharves the engine cut to 0 at every 1.2 start before.
 //      A DISCOVERABLE deposit (oil, `discover: linked_second_rung`): the first rung's block keeps vanilla's shape at its rung share; the second
 //      rung has NO block — its slots come from the hook below when the first is found (§10.124 item 2: no second forced discovery, which
 //      would fire the hook again and vanilla's oil-rush events with it, F277).
@@ -41,18 +47,22 @@ const HIST = join(MOD, 'common/history/buildings');
 if (!existsSync(HIST)) throw new Error(`emit_deposit_slots: no converted history in ${HIST} — run after convert_history.ps1`);
 const RUNG_OF = {}; for (const x of Object.values(byKey)) for (const k of x.rungs) RUNG_OF[k] = x;
 const LV = {};   // region -> rung key -> levels
+const LVS = {};  // region -> rung key -> country tag -> levels (the states of a split region)
 for (const f of readdirSync(HIST)) {
   const t = rd(join(HIST, f));
   for (const sm of t.matchAll(/s:(STATE_[A-Z0-9_]+)\s*=\s*\{/g)) {
     // the state's block: from its opening brace to the matching close
     let i = sm.index + sm[0].length, d = 1; const st = i; while (i < t.length && d > 0) { if (t[i] === '{') d++; else if (t[i] === '}') d--; i++; }
     const body = t.slice(st, i - 1);
+    const tagAt = [...body.matchAll(/region_state:([A-Z0-9_]+)\s*=\s*\{/g)].map(m => [m.index, m[1]]);
     for (const cb of body.matchAll(/create_building\s*=\s*\{/g)) {
       let j = cb.index + cb[0].length, e = 1; const s2 = j; while (j < body.length && e > 0) { if (body[j] === '{') e++; else if (body[j] === '}') e--; j++; }
       const b = body.slice(s2, j - 1); const key = (b.match(/building\s*=\s*"([a-z_0-9]+)"/) || [])[1];
       if (!key || !RUNG_OF[key]) continue;
       let lv = 0; for (const m of b.matchAll(/levels\s*=\s*(\d+)/g)) lv += +m[1];
       ((LV[sm[1]] ||= {})[key] = (LV[sm[1]][key] || 0) + (lv || 1));
+      const tag = tagAt.filter(x => x[0] < cb.index).pop()?.[1]; if (!tag) throw new Error(`emit_deposit_slots: ${sm[1]}: a ${key} outside any region_state block (${f})`);
+      const o = ((LVS[sm[1]] ||= {})[key] ||= {}); o[tag] = (o[tag] || 0) + (lv || 1);
     }
   }
 }
@@ -60,10 +70,36 @@ for (const f of readdirSync(HIST)) {
 // ---- the map ----------------------------------------------------------------------------------------------------------------------------
 const OUT = join(MOD, 'map_data/state_regions'); mkdirSync(OUT, { recursive: true });
 const SR = join(GAME, 'map_data/state_regions');
-const goldRegions = [], oilRegions = [], floors = [], over = [];
-let filesWritten = 0, entries = 0;
+// the land share of each 1836 state of a split region (the state floor, see the header)
+const blockAt = (t, i) => { let d = 1, j = i; while (j < t.length && d > 0) { if (t[j] === '{') d++; else if (t[j] === '}') d--; j++; } return t.slice(i, j - 1); };
+const provs = s => (s.match(/x[0-9A-Fa-f]{6}/g) || []).map(x => x.toLowerCase());
+const nocom = t => t.replace(/#.*$/gm, '');
+const PRIME = +((nocom(rd(join(GAME, 'common/defines/00_defines.txt'))).match(/SPLIT_STATE_PRIME_LAND_WEIGHT\s*=\s*([0-9.]+)/) || [])[1]);
+if (!(PRIME > 0)) throw new Error('emit_deposit_slots: SPLIT_STATE_PRIME_LAND_WEIGHT not found in the defines');
+const OWN = {};   // region -> tag -> provinces at the 1836 start
+for (const f of readdirSync(join(GAME, 'common/history/states')).filter(f => f.endsWith('.txt'))) {
+  const t = nocom(rd(join(GAME, 'common/history/states', f)));
+  for (const m of t.matchAll(/s:(STATE_[A-Z0-9_]+)\s*=\s*\{/g)) { const b = blockAt(t, m.index + m[0].length);
+    for (const c of b.matchAll(/create_state\s*=\s*\{/g)) { const cb = blockAt(b, c.index + c[0].length);
+      const tag = (cb.match(/country\s*=\s*c:([A-Z0-9_]+)/) || [])[1], op = /owned_provinces\s*=\s*\{([^}]*)\}/.exec(cb);
+      if (tag && op) ((OWN[m[1]] ||= {})[tag] ||= []).push(...provs(op[1])); } }
+}
+if (Object.keys(OWN).length < 500) throw new Error(`emit_deposit_slots: only ${Object.keys(OWN).length} regions read from common/history/states`);
+const landShare = (region, block) => {
+  const o = OWN[region]; if (!o || Object.keys(o).length < 2) return null;
+  const set = k => new Set(provs((new RegExp('(?:^|\\s)' + k + '\\s*=\\s*\\{([^}]*)\\}').exec(block) || ['', ''])[1]));
+  const imp = set('impassable'), prime = set('prime_land');
+  const w = ps => ps.reduce((a, p) => a + (imp.has(p) ? 0 : prime.has(p) ? PRIME : 1), 0);
+  const tot = Object.values(o).reduce((a, ps) => a + w(ps), 0);
+  return tot > 0 ? Object.fromEntries(Object.entries(o).map(([t, ps]) => [t, w(ps) / tot])) : null;
+};
+const goldRegions = [], oilRegions = [], floors = [], over = [], stateFloors = [];
+let filesWritten = 0, entries = 0, fromBuild = 0;
 for (const f of readdirSync(SR).filter(f => f.endsWith('.txt'))) {
-  const orig = rd(join(SR, f));
+  // ⚠ L58: an earlier emitter of THIS build may have written the file (the dams' slots): edit that copy, never write vanilla's over it
+  const built = existsSync(join(OUT, f)); if (built) fromBuild++;
+  const orig = rd(built ? join(OUT, f) : join(SR, f)).replace(/\r\n/g, '\n');
+  for (const x of Object.values(byKey)) for (const k of x.rungs.slice(1)) if (new RegExp('\\b' + k + '\\s*=').test(orig)) throw new Error(`emit_deposit_slots: ${f} already carries ${k} — the slots were split before; run the whole build`);
   let changed = false;
   const txt = orig.replace(/^(STATE_[A-Z0-9_]+)\s*=\s*\{[\s\S]*?\n\}/gm, block => {
     const region = block.match(/^(STATE_[A-Z0-9_]+)/)[1];
@@ -78,6 +114,14 @@ for (const f of readdirSync(SR).filter(f => f.endsWith('.txt'))) {
         x.rungs.forEach(k => {
           let s = per; const had = (LV[region] || {})[k] || 0;
           if (had > s) { if (x.floor) { floors.push(`${region} ${k}: ${s} → ${had} (its 1836 levels)`); s = had; } else over.push(`${region} ${k}: 1836 levels ${had} over the rung's share ${s} (vanilla ${N})`); }
+          const byTag = (LVS[region] || {})[k], LS = byTag && landShare(region, block);   // the state floor
+          if (LS) { const s0 = s, tight = [];
+            for (const [tag, n] of Object.entries(byTag)) {
+              if (!(LS[tag] > 0)) throw new Error(`emit_deposit_slots: ${region} ${k}: ${tag} owns no land of the region in 1836`);
+              if (s0 * LS[tag] < n - 0.5) tight.push(`${tag}: ${n} level(s) on a share of ${(s0 * LS[tag]).toFixed(2)}`);
+              while (s * LS[tag] < n - 0.5) s++;
+            }
+            if (s > s0) stateFloors.push(`${region} ${k}: ${s0} → ${s} slots (${tight.join('; ')})`); }
           outL.push(`${m[1]}${k} = ${s}`); entries++;
         });
         changed = true;
@@ -171,3 +215,5 @@ if (copies.length) {
 for (const l of dropped) console.log('  dead method left off: ' + l);
 console.log(`emit_deposit_slots: ${entries} deposit entries rewritten in ${filesWritten} state-region file(s); hooks for ${goldRegions.length} gold-field region(s) and ${oilRegions.length} oil region(s)`);
 for (const l of floors) console.log('  gold floor: ' + l);
+for (const l of stateFloors) console.log('  state floor: ' + l);
+console.log(`  ${fromBuild} of the files were an earlier emitter's of this build (the dams' slots) and were edited in place`);

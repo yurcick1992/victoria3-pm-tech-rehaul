@@ -2104,6 +2104,17 @@ function Test-LmL57 {
     Invoke-ModLint 'L57' 'a rung''s method without its vanilla method''s non-goods effect' 'lint_rung_effects.mjs' 'carry the effect in the book''s generator (make_deposit_config --country-effects) and emit it in build.ps1'
 }
 
+function Test-LmL58 {
+    <#
+      L58 - A SLOT OF THE BOOK THAT IS NOT ON THE BUILT MAP: ONE EMITTER WRITES VANILLA OVER ANOTHER'S FILE (found 2026-11-24, FINDINGS F298).
+      emit_deposit_slots.mjs rewrote map_data/state_regions from vanilla over emit_dams.mjs's dam slots. The group stays capped_by_resources and,
+      with no entry, the engine builds dams without a cap: 435-1,559 levels on 181 slots in every mod 1.2 century to 2026-11-24.
+      DETECTORS: tools/lint_map_slots.mjs on the BUILT mod and its book (every dam project and deposit rung on the map, every other line
+      vanilla's); in build.ps1 also tools/lint_emit_trace.mjs, for any file one emitter writes over another's without reading it.
+    #>
+    Invoke-ModLint 'L58' 'the built map carries every slot of the book' 'lint_map_slots.mjs' 'the later emitter must edit the copy in this build (emit_deposit_slots.mjs reads it since 2026-11-25), never vanilla''s'
+}
+
 function Test-LmL51 {
     <#
       L51 - A DATA-SYSTEM FUNCTION THE INSTALLED ENGINE NO LONGER REGISTERS (found 2026-11-12, GAME_UPDATE_1_15_1 V18).
@@ -2483,7 +2494,9 @@ $CHECKS = @(
     # L56 reads the BUILT mod: every source a research entry counts can exist while the entry is open (an artifact check).
     @{ Id = 'L56'; Artifact = $true;  Fn = { Test-LmL56 } },
     # L57 reads the BUILT mod: a rung's method carries its vanilla method's non-goods effects (an artifact check).
-    @{ Id = 'L57'; Artifact = $true;  Fn = { Test-LmL57 } }
+    @{ Id = 'L57'; Artifact = $true;  Fn = { Test-LmL57 } },
+    # L58 reads the BUILT map (an artifact check).
+    @{ Id = 'L58'; Artifact = $true;  Fn = { Test-LmL58 } }
 )
 if ($RepoOnly) { $CHECKS = @($CHECKS | Where-Object { -not $_.Artifact }) }
 if ($Only) {

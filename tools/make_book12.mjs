@@ -2,8 +2,11 @@
 // rulings carried through it, every intermediate book under a prefix so nothing existing is touched.
 //
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
-//        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1]
+//        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
 //
+// --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
+//   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
+//   (`ai_construction.pool_size_term`, emitted by emit_ai_construction.mjs).
 // --A, --craft-cost-div, --deposit-cost-level (BALANCE_FRAMEWORK §10.132, ruled 2026-11-23; the defaults regenerate every earlier book):
 //   the output step per tier (make_ab_config --A; the canon 2.2, the book g1152-canon12b 2.35), the craft rule's cost divisor
 //   (make_artisan_config --cost-div; 50, then 10: a craft at 30 points) and the level on every derived deposit cost (make_deposit_config
@@ -66,6 +69,7 @@ const NAVAL_LOWERED = +opt('--naval-lowered', '0.8');
 const TECH_PASS_LEVEL = +opt('--tech-pass', '0'); if (![0, 1, 2].includes(TECH_PASS_LEVEL)) throw new Error('--tech-pass 0 | 1 | 2');
 const TECH_PASS = TECH_PASS_LEVEL >= 1;
 const A_STEP = opt('--A', '2.2'), CRAFT_DIV = opt('--craft-cost-div', '50'), DEP_LEVEL = opt('--deposit-cost-level', '1'), EFFECTS = opt('--country-effects', '0');
+const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
 if (!(+CRAFT_DIV >= 1)) throw new Error('--craft-cost-div <n >= 1>');
@@ -213,6 +217,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._tech_pass = techPass;
   }
   if (/^\d+\.\d+\.d\d+(\.\d+)?$/.test(NAME)) j._debug_version = NAME;
+  if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
     rulings: {
       'motor ladder (insert motor)': '§10.116 ruling 4, §10.116.2 (Compound Engines on pumpjacks, shown as Pumping Engines)',
@@ -225,6 +230,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(NAVAL_LOWERED !== 0.8 ? { [`research_events.entry_weight_rule.naval_lowered ${NAVAL_LOWERED}`]: '§10.127 (ruled 2026-11-22)' } : {}),
       ...(TECH_PASS ? { 'the technology pass (_tech_pass)': '§10.129, §10.130 (ruled 2026-11-22)' } : {}),
       ...(TECH_PASS_LEVEL >= 2 ? { 'the administration and urban-centre holds, followers a quarter': '§10.131 (ruled 2026-11-22)' } : {}),
+      ...(POOL_WEEKS ? { [`ai_construction.pool_size_term, ${POOL_WEEKS} weeks`]: '§10.135 (ruled 2026-11-24)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };

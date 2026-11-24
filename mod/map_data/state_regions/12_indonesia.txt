@@ -331,6 +331,7 @@ STATE_ACEH = {
     arable_land = 40
     arable_resources = { "building_rice_farm" "building_livestock_ranch" "building_coffee_plantation" "building_dye_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_banana_plantation" }
     capped_resources = {
+        building_dam_small_cheap = 1
         building_iron_mine = 8
         building_iron_mine_atmospheric_engine_pump = 8
         building_iron_mine_condensing_engine_pump = 8

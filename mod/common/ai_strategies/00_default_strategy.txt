@@ -5583,6 +5583,16 @@ ai_strategy_default = {
 			min = 0
 		}
 
+		add = { # PM & Tech Rehaul (§10.135): the pool above a share of yearly GDP, as income spread over weeks
+			value = investment_pool
+			subtract = {
+				value = gdp
+				multiply = 0.1
+			}
+			divide = 58500 # 750 a point x 78 weeks
+			min = 0
+		}
+
 		add = {
 			value = fixed_income
 

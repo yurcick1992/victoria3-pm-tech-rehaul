@@ -1,0 +1,30 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-1.2.d2.1-probe",
+  "_why": "A FIVE-YEAR SYNTAX PROBE OF 1.2.d2.1 BEFORE ITS n=3 (the user, 2026-11-25: \"build, play a 5-year probe to check that the point 2 is fixed and nothing is seemingly introduced. If everything's OK, proceed with n=3\"). 1.2.d2.1 = 1.2.d2 + the dam slots back on the map (F298), the state floor of the split regions' 1836 deposit levels (§10.136), the pool-size term in the AI's construction target (§10.135), debug names without brackets.",
+  "_arms": {
+    "canon": "{kind: config, config: config/mod_config.1.2.d2.1.json} - THE CANON (sha256 cdd438f6f831506976fb, tree twin 208a4ef0ebd386975661), a verbatim copy in config/mod_config.json."
+  },
+  "_comparison": "error.log classes against 1.2.d2's five runs and vanilla 1.15.2's eight over the same first minutes; the PMR_POOL lines against the 1 January saves' pool and GDP (does investment_pool read in the block); dam levels within slots. Never economy data (§10.118).",
+  "_predictions": {
+    "errors": "No 'can only support 0' line for Witu or Kaurna; the [1.15] lines still at the main menu (the previous run's save entry carries a bracketed name) and gone from the next run on; no new class.",
+    "pool_term": "PMR_POOL lines once a year, pool and gdp as in the saves, term = max(0, (pool - 0.1 gdp) / 58500); zero for nearly every country before 1841.",
+    "game": "about 6 minutes of play"
+  },
+  "_stop_rule": "none: the run plays to its date.",
+  "_cost": "1 x 1836 -> 1841.1.1, about 15 minutes with the build",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "A syntax probe: the readers drop it; quote nothing about the economy from it (§10.118)."
+  ],
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": ["1836.2.1", "1840.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": { "canon": { "kind": "config", "config": "config/mod_config.1.2.d2.1.json" } },
+  "runs": [ { "setup": "canon", "until": "1841.1.1" } ]
+}

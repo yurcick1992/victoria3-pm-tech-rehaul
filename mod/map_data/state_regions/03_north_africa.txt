@@ -85,6 +85,9 @@ STATE_EGYPTIAN_DESERT = {
     arable_resources = { "building_livestock_ranch" }
     min_cold_effect = 0.00
     max_cold_effect = 0.04
+    capped_resources = {
+        building_dam_small_dear = 1
+    }
 }
 
 STATE_MATRUH = {
@@ -238,6 +241,7 @@ STATE_BLUE_NILE = {
     arable_land = 60
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_coffee_plantation" "building_cotton_plantation" "building_tobacco_plantation" "building_sugar_plantation" }
     capped_resources = {
+        building_dam_small_dear = 1
         building_logging_camp = 14
     }
 }

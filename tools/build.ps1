@@ -195,6 +195,7 @@ if ($DryRun) {
     $modRel = "mod"
 }
 $modAbs = Join-Path $repo $modRel
+Remove-Item Env:PMR_EMIT_TRACE, Env:NODE_OPTIONS -ErrorAction SilentlyContinue   # left by a build that died between the trace and its lint (below)
 Write-Output "Output: $modRel$(if ($DryRun) { '  (dry run - will be deleted)' } elseif ($SaveTo) { '  (kept, not deployed)' })"
 
 # For an alternate target, start from a clean folder but seed the one hand-maintained file
@@ -923,11 +924,19 @@ foreach ($ind in $cfg.industries) {
 # --- write files ---
 $noBom = New-Object System.Text.UTF8Encoding($false)   # tool files (ladder_tiers)
 $bom   = New-Object System.Text.UTF8Encoding($true)    # game content (common/*, localization) - matches vanilla
+# ⭐ THE EMIT TRACE (landmine L58, FINDINGS F298): from here to the lints every node emitter logs the files it reads and writes
+#   (tools\emit_trace.mjs, a preload; WriteText logs this script's own); lint_emit_trace.mjs then fails the build if an emitter wrote over an
+#   earlier emitter's file without reading it. The variables are cleared before the lints, and again at the script's start in case a build died.
+$emitTrace = Join-Path $env:TEMP ("pmr_emit_trace_{0}.log" -f $PID)
+Remove-Item -LiteralPath $emitTrace -ErrorAction SilentlyContinue
+$env:PMR_EMIT_TRACE = $emitTrace
+$env:NODE_OPTIONS = "--import " + ([System.Uri](Join-Path $PSScriptRoot "emit_trace.mjs")).AbsoluteUri
 function WriteText($rel, $text, $enc) {
     $path = Join-Path $repo $rel
     $dir = Split-Path $path -Parent
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
     [System.IO.File]::WriteAllText($path, $text, $enc)
+    if ($env:PMR_EMIT_TRACE) { [System.IO.File]::AppendAllText($env:PMR_EMIT_TRACE, "W`tbuild.ps1`t$path`n") }
 }
 WriteText "$modRel\common\production_methods\zzz_pm_rehaul_01_industry.txt"        (($pmOut  -join "`n") + "`n") $bom
 WriteText "$modRel\common\production_method_groups\zzz_pm_rehaul_01_industry.txt"  (($pmgOut -join "`n") + "`n") $bom
@@ -1677,7 +1686,7 @@ $diagLine = if ($Release) {
     $relMeta = Get-Content (Join-Path $repo 'mod\.metadata\metadata.json') -Raw | ConvertFrom-Json
     if (-not $relMeta.version) { throw "-Release: mod\.metadata\metadata.json has no version - the manifest line cannot name one" }
     # the name without a "(built ...)" stamp: a debug build of mod/ writes one into this very file, and it is stripped only further down
-    $relName = (($relMeta.name -replace '\s*\(built[^)]*\)', '') -replace 'Version [0-9][0-9a-z.]*', "Version $($relMeta.version)").Trim()
+    $relName = ((($relMeta.name -replace '\s*\(built[^)]*\)', '') -replace 'Version [0-9][0-9a-z.]*', "Version $($relMeta.version)") -replace '^\[?(\d+\.\d+)\]? ', '[$1] ').Trim()
     if (-not $relName) { throw "-Release: mod\.metadata\metadata.json has no name - the manifest line cannot name the mod" }
     "PM_TECH_REHAUL: init OK - $relName $($relMeta.version) loaded (release build)"
 } else { "PM_TECH_REHAUL: init OK - mod loaded, game started ($(if ($cfg._debug_version) { "$($cfg._debug_version), " })build $diagTs) on [TimeKeeper.GetCurrentDate.GetString]" }
@@ -1963,6 +1972,12 @@ if ($LASTEXITCODE -ne 0) { throw "emit_ai_value_adds.mjs failed (exit $LASTEXITC
 & node (Join-Path $PSScriptRoot 'emit_value_overrides.mjs') $modAbs $cfgPath
 if ($LASTEXITCODE -ne 0) { throw "emit_value_overrides.mjs failed (exit $LASTEXITCODE) - a ruled vanilla value would ship at vanilla's number." }
 
+# ⭐ THE AI'S CONSTRUCTION TARGET: A TERM ON THE INVESTMENT POOL'S SIZE (config `ai_construction.pool_size_term`, BALANCE_FRAMEWORK §10.135;
+#   first book 1.2.d2.1). Edits the default strategy file emit_vanilla_refs wrote. Absent -> nothing (vanilla's target).
+$aiConArgs = @($modAbs, $cfgPath); if (-not $Release) { $aiConArgs += "--debug" }
+& node (Join-Path $PSScriptRoot 'emit_ai_construction.mjs') @aiConArgs
+if ($LASTEXITCODE -ne 0) { throw "emit_ai_construction.mjs failed (exit $LASTEXITCODE) - the AI's construction target would be vanilla's." }
+
 # ⚠ THE ELECTRICITY BUILD CONDITION IS DEFERRED TO MOD 1.1 OR LATER (the user, 2026-10-26, BALANCE_FRAMEWORK §10.106): built and seen working in
 #   the probe, but a `possible` that scans the state's buildings "can have unexpected performance consequences". For 1.0 it is a known issue
 #   that a building running only on electricity can be built without a grid (its methods still carry vanilla's gate, check 9). To bring it
@@ -1976,6 +1991,17 @@ if ($Release) {
     & node (Join-Path $PSScriptRoot 'strip_release_logging.mjs') $modAbs
     if ($LASTEXITCODE -ne 0) { throw "strip_release_logging.mjs failed - this release build would ship debug logging." }
 }
+
+# ⭐ THE FINAL STATE, after every content emitter: no emitter wrote over another's file unread, the map carries the book's slots, the construction
+#   target carries its term (landmine L58; the last two are walked again by preflight).
+Remove-Item Env:PMR_EMIT_TRACE, Env:NODE_OPTIONS -ErrorAction SilentlyContinue
+& node (Join-Path $PSScriptRoot 'lint_emit_trace.mjs') $emitTrace $modAbs
+if ($LASTEXITCODE -ne 0) { throw "lint_emit_trace.mjs failed - an emitter wrote over an earlier emitter's file (landmine L58); the trace is kept at $emitTrace" }
+Remove-Item -LiteralPath $emitTrace -ErrorAction SilentlyContinue
+& node (Join-Path $PSScriptRoot 'lint_map_slots.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "lint_map_slots.mjs failed - the built map lacks slots of the book (landmine L58)." }
+& node (Join-Path $PSScriptRoot 'emit_ai_construction.mjs') $modAbs $cfgPath --check
+if ($LASTEXITCODE -ne 0) { throw "emit_ai_construction.mjs --check failed - the AI's construction target does not carry the book's term." }
 
 # 🛑 NEVER UNLOCK DLC CONTENT (CLAUDE.md, the user 2026-10-21): every vanilla-path file the build ships keeps vanilla's count of
 #   `has_dlc_feature` lines and `dlc =` fields. On the FINAL state, after every content emitter.
@@ -2091,6 +2117,9 @@ $meta = [regex]::Replace($meta, '("name"\s*:\s*"[^"]*?)\s*\(built[^)]*\)(")', '$
 # always rewritten, because the name in mod/.metadata is the last build's and would carry its number into another book or a release
 $nameVersion = if (-not $Release -and $cfg._debug_version) { [string]$cfg._debug_version } else { [string](ConvertFrom-Json $meta).version }
 $meta = [regex]::Replace($meta, '("name"\s*:\s*"[^"]*Version )[0-9][0-9a-z.]*', ('${1}' + $nameVersion))
+# the game version at the head of the name: "[1.15]" in a release (the Workshop title form), bare "1.15" in a debug build - the engine reads a bracketed
+# name as a data expression when a save lists a missing mod, ~18 error lines at the main menu (TESTBED_OPERATIONS §4; the user, 2026-11-25, §10.136)
+$meta = [regex]::Replace($meta, '("name"\s*:\s*")\[?(\d+\.\d+)\]? ', $(if ($Release) { '${1}[${2}] ' } else { '${1}${2} ' }))
 if ($Release) {
     # a release build's name is the mod's name alone (POLISH_1_0.md R1)
     [System.IO.File]::WriteAllText($metaPath, $meta, $noBom)

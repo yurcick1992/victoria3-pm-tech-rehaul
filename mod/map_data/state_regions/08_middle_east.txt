@@ -371,6 +371,9 @@ STATE_DEIR_EZ_ZOR = {
     arable_resources = { "building_millet_farm" "building_livestock_ranch" "building_tobacco_plantation" }
     min_cold_effect = 0.00
     max_cold_effect = 0.18
+    capped_resources = {
+        building_dam_small_dear = 1
+    }
 }
 
 STATE_BASRA = {
@@ -570,6 +573,7 @@ STATE_KHUZESTAN = {
     arable_land = 60
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_cotton_plantation" "building_opium_plantation" "building_tobacco_plantation" "building_dye_plantation" "building_sugar_plantation" "building_silk_plantation" }
     capped_resources = {
+        building_dam_small_dear = 1
         building_sulfur_mine = 11
         building_sulfur_mine_atmospheric_engine_pump = 11
         building_sulfur_mine_condensing_engine_pump = 11
@@ -932,6 +936,7 @@ STATE_DIYARBAKIR = {
     arable_land = 40
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_cotton_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_vineyard" }
     capped_resources = {
+        building_dam_small_dear = 1
         building_copper_mine = 3
         building_copper_mine_atmospheric_engine_pump = 3
         building_copper_mine_condensing_engine_pump = 3
@@ -1037,6 +1042,7 @@ STATE_ANKARA = {
     arable_land = 65
     arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_cotton_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_vineyard" "building_opium_plantation" }
     capped_resources = {
+        building_dam_small_dear = 1
         building_logging_camp = 9
         building_copper_mine = 3
         building_copper_mine_atmospheric_engine_pump = 3

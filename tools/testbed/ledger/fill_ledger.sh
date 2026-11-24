@@ -105,6 +105,8 @@ step node $L/fill_deposits.mjs $OUT --mod $MOD --van $VAN --config $BOOK --map "
 # ⭐ PRICES BY GOODS CLASS, DECADE BY DECADE (2026-11-22, §10.128, F285 §5; the user's "Option A"): five classes by market and in aggregate,
 #   the chart above the pages that replaced the single building-input chart. Its main chart is the loss's price term (criteria.mjs reads it through the same lib_prices.mjs).
 step node $L/fill_prices.mjs $OUT --mod $MOD --van $VAN
+# the dams inside their slots (§3.3; breaches must be 0; not run on the 1.2 batches before 2026-11-24, FINDINGS F298): one whole session at a time
+for s in $(echo "$SESSION" | tr "," "\n" | sed "s|/.*||" | sort -u); do step node $L/dam_slots.mjs "$s:$SETUP" --list 5 | tee -a $OUT/dam_slots.txt; done
 step node $L/fill_scorecard.mjs $OUT --config $BOOK
 echo; echo "data filled in $OUT — now write lede.html incidents.html footer.html tokens.json title.txt, and redflags_summary.html with the"
 echo "redflag-summary skill (.claude/skills/redflag-summary/SKILL.md, from redflags_digest.md); then fill_assemble + fill_verify, and copy redflags_full.html"
