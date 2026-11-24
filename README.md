@@ -83,7 +83,7 @@ The lists above cannot show the systems the mod changes, which another mod can c
   A mod that rebalances research speed stacks with the cut. The entries name vanilla technologies by key, so a mod that removes or renames a
   technology silences its entry.
 - **The investment AI:** the defines above, the subsidies and the schooling weight in `ai_strategies/01_admin_strategies.txt`, and the tiered
-  industries named in `00_default_strategy.txt`.
+  industries and the construction target in `00_default_strategy.txt` (a term on the investment pool's size).
 - **Trade:** the traded quantities in `goods/00_goods.txt`. A mod that adds or changes a good replaces the file.
 - **Electricity:** the urban centre's streetlights and the power plant's cost (`buildings/` and `production_methods/06_urban_center.txt`), the
   dams' slots in 15 state-region files, and five hydro state traits without their electricity bonus.
@@ -183,7 +183,7 @@ on a hand edit. Use the editor on it to read and explore; change the canon throu
 
 ## The canon
 
-The balance book the builder ships by default is **`1.2.d2`**, copied verbatim into `config/mod_config.json`
+The balance book the builder ships by default is **`1.2.d2.1`**, copied verbatim into `config/mod_config.json`
 (+ `config/tech_tree_options.json`): up to four rungs per industry, each rung one of vanilla's own production
 methods with vanilla's name, gate, staffing and icon, sized by the A/B ladder (output ×2.35, input value ×1.64
 and construction cost ×2.0 per tier), with mines, wharves and oil rigs tiered too.

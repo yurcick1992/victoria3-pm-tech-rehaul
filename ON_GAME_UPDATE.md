@@ -237,6 +237,9 @@ none owned by a book without the fields that ask for them:
   engine's resource-slot cap, the logging-camp mechanism. Every other line is vanilla's.
 - *Breaks:* throws if a project's region is not found exactly once. These are whole map files: arable land, resources and provinces in them reach the
   game only through a rebuild, and `check_dlc_gates` does not read `map_data`.
+- ⚠ The same 15 files are edited by BOTH `emit_dams.mjs` and `emit_deposit_slots.mjs` (the second edits the first's copy; landmine L58). The state floor (§10.136) also reads
+  `common/history/states`, each region's `prime_land` / `impassable` and the define `SPLIT_STATE_PRIME_LAND_WEIGHT` (THROWS if absent): a patch that changes the engine's split rule shows as `can only support 0` lines at the start.
+- `common/ai_strategies/00_default_strategy.txt` — `emit_ai_construction.mjs` (§10.135) adds one term to `wanted_construction_output` and THROWS if vanilla's pool-income term (minus 7,500, over 750, min 0) moved or the block already reads `investment_pool`.
 
 **63 vanilla script files that name a tiered industry** — `emit_vanilla_refs.mjs` (POLISH_1_0.md §2, `TIER_REFERENCE_AUDIT.md`).
 - *What:* each reference rewritten to the rung set ruled for it. The generator's `SPEC` table is the list (under `common/` unless `events/`):

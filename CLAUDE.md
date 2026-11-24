@@ -495,7 +495,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.132 | the five mines, gold, fishing and whaling cost 0.75× on every rung (mines and gold 300 / 300 / 390 / 507, fishing and whaling 150 / 150 / 195); the crafts cost 5× (30 points a level, recipe unchanged); oil's production unchanged; what "1836 stays vanilla" protects, in order: world GDP, no new shortages in major markets, each good's combined output in 1836–1838, the 1836 geography and demography — not build costs; A 2.35; the canon `g1152-canon12b` | in force; the canon since 2026-11-23, measured by six centuries (F293, F294) |
 | 10.133 | gold minting broadly follows vanilla: every gold rung mints 500 a level (vanilla's top 1,000 ÷ the mod's two slots per vanilla slot), the explosives lines half of vanilla's (62.5 / 125), so a fully built deposit mints what vanilla's does at each technology stage; for the next book, possibly re-decided later | in force for the next book; the canon `1.2.d2` since 2026-11-24, not measured (F296) |
 | 10.134 | `1.2.d2` canonised (§10.133's gold minting on `g1152-canon12b`); debug builds are numbered continuously, major.minor.dN, the number the user's decision (an extremely minor change a fourth number, 1.2.d2.1, or none): it is the book's name, file and record (`_debug_version`) and shows in a debug build's mod name and init marker; `1.2.d1` is read as `g1152-canon12b` | in force; the canon since 2026-11-24, not measured |
-| 10.135 | the AI's construction target gains a term on the investment pool's size: (pool − 0.1 × GDP) ÷ (750 × 78), at least 0, beside vanilla's term on its income (£750 unchanged); no free-labour condition; for `1.2.d2.1` | ruled 2026-11-24; not built, the script's syntax unprobed |
+| 10.135 | the AI's construction target gains a term on the investment pool's size: (pool − 0.1 × GDP) ÷ (750 × 78), at least 0, beside vanilla's term on its income (£750 unchanged); no free-labour condition; for `1.2.d2.1` | in force; built into `1.2.d2.1` (2026-11-25) |
+| 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon since 2026-11-25 (`cdd438f6`) |
 
 ---
 
@@ -688,11 +689,18 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 
 ## 4.1 What it is
 
-**Since 2026-11-24 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d2`
+**Since 2026-11-25 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d2.1`
+(`config/mod_config.1.2.d2.1.json` + twin)** — sha256 prefix **`cdd438f6f831506976fb`** (the tree twin `208a4ef0ebd38697`), canonised before its runs
+(§10.136), `node tools/make_book12.mjs --prefix d21 --name 1.2.d2.1 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
+--deposit-cost-level 0.75 --country-effects 1 --pool-term 78`: the book below with the pool-size term in the AI's construction target (§10.135; field
+diff: nothing else but `_debug_version` and labels), and, in the build, the dam slots back on the map (F298) and the state floor of the 1836
+deposit levels (§10.136). Not yet measured. `mod/` and the deployed copy are its debug build.
+
+**From 2026-11-24 to 11-25 the canon was the book `1.2.d2`
 (`config/mod_config.1.2.d2.json` + twin)** — sha256 prefix **`102f924c6abf5155`** (the tree twin `f72917a24fd8c954`), canonised before its runs
 (§10.133, §10.134), `node tools/make_book12.mjs --prefix d2 --name 1.2.d2 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
 --deposit-cost-level 0.75 --country-effects 1`: the book below with the gold rungs minting 500 a level and the gold explosives lines half
-of vanilla's (field diff: nothing else but `_debug_version` and labels). Measured by four centuries of a batch of seven, stopped (F299). `mod/` and the deployed copy are its debug build.
+of vanilla's (field diff: nothing else but `_debug_version` and labels). Measured by four centuries of a batch of seven, stopped (F299).
 
 **From 2026-11-23 to 11-24 the canon was the mod 1.2 book
 `config/mod_config.g1152-canon12b.json` + twin** (`1.2.d1` in the debug numbering) — sha256 prefix **`2b4ec38a24535e0a`** (the tree twin `36f9a19ddfb3fdfd`), canonised
@@ -793,10 +801,12 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-11-24: `1.2.d2`** (`102f924c`, §10.133, §10.134) = `g1152-canon12b` + gold minting (500 a level on every rung); its
+  **The canon since 2026-11-25: `1.2.d2.1`** (`cdd438f6`, §10.136) = `1.2.d2` + the pool-size term of §10.135, built with the dam slots back on the map
+  (F298) and the state floor of the 1836 deposit levels; probed for five years, then a fixed n = 3 (`tools/testbed/schedules/g1152_1.2.d2.1_n3.json`).
+  **The canon from 2026-11-24 to 11-25: `1.2.d2`** (`102f924c`, §10.133, §10.134) = `g1152-canon12b` + gold minting (500 a level on every rung); its
   seven centuries were begun and the user stopped them on 2026-11-24 (F298's dam defect): four finished and are read (F298, F299: world GDP 1.17×, runs 0.82–1.31, one past the
-  barrier), the fifth stopped in 1887. The next book, `1.2.d2.1`, is to carry the pool-size term of §10.135.
-  ⚠ **Every mod 1.2 build has dams without slots (F298, found 2026-11-24, not fixed):** the deposit emitter overwrites the map files the dam
+  barrier), the fifth stopped in 1887.
+  ⚠ **Every mod 1.2 build before `1.2.d2.1` has dams without slots (F298, found 2026-11-24; fixed in `1.2.d2.1`, landmine L58):** the deposit emitter overwrites the map files the dam
   emitter wrote, so 435–1,559 dam levels stand in 1936 on 181 slots and take 6–27% of all construction points of 1900–35. Every 1.2 reading
   above and below (F283–F297) and the sizes of §10.132 stand on it; `dam_slots.mjs` (§3.3) was not run on those batches.
   **The canon from 2026-11-23 to 11-24: `g1152-canon12b`** (`2b4ec38a`, §10.132) = `g1152-canon12` + A 2.35, the crafts at 30 points, the five
@@ -927,7 +937,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-12 → 11-22 | `g1151-canon-bz-dcu-ra-il-aw` | the same chain replayed on game 1.15.1: the telephone rung follows vanilla's new recipe (value-neutral); the AI research weights of six technologies with research entries back to 1.13.11's — **mod 1.1.1** (game 1.15.1), **mod 1.1.2** (game 1.15.2) | 10.111, 10.122 |
 | 11-22 → 11-23 | `g1152-canon12` | the mod 1.2 book: tiered deposits, the motor ladder, C 2.0, the 1.2 rulings, the technology pass, the administration and urban-centre holds — canonised before its first runs (game 1.15.2); measured by F289 (world GDP 0.61×) | 10.115–10.131 |
 | 11-23 → 11-24 | `g1152-canon12b` (`1.2.d1`) | A 2.35; the crafts at 30 points; the five mines, gold, fishing and whaling at 0.75× cost — canonised before its runs; measured by F293 and F294 (n = 6: world GDP 0.97×, two of six past the barrier) | 10.132 |
-| 11-24 → | `1.2.d2` | the gold rungs mint 500 a level (nothing in the 1.2 books before it), the gold explosives lines half of vanilla's — canonised before its runs; debug builds numbered from here | 10.133, 10.134 |
+| 11-24 → 11-25 | `1.2.d2` | the gold rungs mint 500 a level (nothing in the 1.2 books before it), the gold explosives lines half of vanilla's — canonised before its runs; debug builds numbered from here | 10.133, 10.134 |
+| 11-25 → | `1.2.d2.1` | the pool-size term in the AI's construction target; in the build the dam slots back on the map and the state floor of the 1836 deposit levels — canonised before its runs | 10.135, 10.136 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -940,7 +951,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d2`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d2.1`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).
@@ -1065,7 +1076,8 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
   research entries, secondaries, companies, dams, goods, references and overrides, then runs the linters and the landmine preflight. Any of these throws
   and stops the build: the solvency linter (L18), the tech-content linter, the start-conversion linter (L13), the tier-rule linter (L31), the
   production-method combination linter (`lint_pm_combos.mjs`, §5.4), the DLC-gate check (L39), the reference scan (L40), the vanilla-name
-  lint, the protected-vanilla lint (`lint_protected_vanilla.mjs`: vanilla AI draws we must not touch), `Invoke-ModChecks` and
+  lint, the protected-vanilla lint (`lint_protected_vanilla.mjs`: vanilla AI draws we must not touch), the emit trace and the map-slot lint (L58: no
+  emitter writes over another's file unread; every slot of the book is on the built map), `Invoke-ModChecks` and
   `preflight.ps1`. `lint.sh` prints LINT PASSED (break-even vs ladder) and NEGATIVE-GOODS CHECK PASSED; its result is printed, not enforced.
 - **An alternate config needs its tree twin** `config/tech_tree_options.<suffix>.json`, or the build dies in `emit_techs.mjs` (L20). Never "fix" this by
   falling back to the canonical tree.
@@ -1073,7 +1085,8 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
   derived drift guard (the output price, % of base, at which the rung's base recipe under its most basic secondaries covers inputs + wages), not a design
   input. An industry-level `disabled: true` hands the industry back to vanilla; every reader loop must skip disabled industries (L27).
 - **Deployment** is a real copy (`robocopy /MIR`) of `mod/` to `Documents\Paradox Interactive\Victoria 3\mod\pm_tech_rehaul` — a junction does not work.
-  Restart the Paradox launcher to rescan; the mod name carries `(built yyyy-MM-dd HH:mm)` and, on a numbered book, its debug version ("Version 1.2.d2").
+  Restart the Paradox launcher to rescan; a debug build's mod name carries `(built yyyy-MM-dd HH:mm)`, its game version without brackets (§10.136) and, on a
+  numbered book, its debug version ("Version 1.2.d2.1").
 - **After an in-game load, read `error.log`** (MODDING_NOTES); the linters check economics, not engine errors. The build emits a self-diagnostic on_action
   that logs `PM_TECH_REHAUL: init OK … (build <ts>)` to `debug.log` at game start; add a `PM_TECH_REHAUL WARN` tripwire there when a change could break
   something no linter sees.

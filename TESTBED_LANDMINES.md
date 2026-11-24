@@ -121,6 +121,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L55 | a ledger reader that walks every industry of the book counts the tiered deposits as manufacturing (and vanilla's mines as tier-0 rungs on a vanilla run): the report reads, nothing fails (F285 §3: below-best 46.0% for 26–28.5%) | `Test-LmL55` (`tools/lint_ledger_industries.mjs`): every reader the ledger fill runs takes `lib_industries.mjs`'s manufacturing list or an `L55:` marker | repo, every build | AUTO, proven; fixed |
 | L56 | a research entry whose source cannot exist: it counts a method no building offers any more (the mod 1.2 deposit rungs: railways, flash freezing) or a rung its own technology unlocks (navigation; combustion engine's diesel source), reads 0 for ever and never ticks (F286 §2, F287 §1) | `Test-LmL56` (`tools/lint_research_sources.mjs`): every source a research bar compares, walked to buildings and methods the build defines; fails a book with `research_events.require_live_sources`, lists an older book's as known | every build | AUTO, proven (`--strict` fails on `mod_m12c`); fixed in `m12d-first` |
 | L57 | a rung's main method is rebuilt from recipe fields and loses a non-goods effect of its vanilla method: the mod loads, the good sells and only the treasury is short (the tiered gold mines minted nothing, F296) | `Test-LmL57` (`tools/lint_rung_effects.mjs`) | every build | AUTO, proven; fixed in `1.2.d2`, KNOWN in earlier 1.2 books |
+| L58 | one emitter writes vanilla's copy of a file over another emitter's: the book's dam slots vanished from the map and the engine built dams without a cap in every mod 1.2 century (F298) | `Test-LmL58` (`tools/lint_map_slots.mjs`) + in `build.ps1` `lint_emit_trace.mjs` and `emit_ai_construction.mjs --check` | every build | AUTO, proven; fixed in `1.2.d2.1` |
 
 ---
 
@@ -1445,3 +1446,21 @@ minting line set to 0 and one explosives line unscaled, 2 ERRORs and exit 1.
 
 **Limits.** A rung with no `vanilla_pm` (the four minted ones) is not compared, nor is a merged rung's host-side group; a building-level
 field is L49's; a `country_*` effect outside `workforce_scaled` is refused by `make_deposit_config`.
+
+### L58 — a slot of the book that is not on the built map: one emitter writes vanilla over another's file
+
+**Defect.** Two emitters produce the same file, and the later one starts from the GAME's copy. `emit_deposit_slots.mjs` wrote `map_data/state_regions` from vanilla over
+`emit_dams.mjs`'s dam slots; the dams' group stays `capped_by_resources`, and with no entry the engine builds without a cap. The mod loads, nothing logs, the linters pass.
+
+**How it was found.** F298 (2026-11-24): 435–1,559 dam levels on 181 slots in every mod 1.2 century, 6–27% of all construction points of 1900–35. The reader that sees it
+(`dam_slots.mjs`) was in every report's list and had not been run on a 1.2 batch; since 2026-11-25 `fill_ledger.sh` runs it.
+
+**Detectors.** (1) `Test-LmL58` → `tools/lint_map_slots.mjs <modRoot> <config>` on the BUILT map, in every build and preflight: every resource4 dam project's slot and every deposit rung's
+entry is on the map, no dam slot stands elsewhere, and with those lines taken out every state region is vanilla's. (2) In `build.ps1`, `tools/emit_trace.mjs` (a node preload that logs the files each emitter reads
+and writes) and `tools/lint_emit_trace.mjs`: a file one emitter writes after another wrote it fails unless the second read it in between. (3) `emit_ai_construction.mjs --check`: the construction target in the final
+build carries §10.135's term once and is vanilla's otherwise.
+
+**Proven 2026-11-25:** (1) 122 defects on `mod/` as `1.2.d2` built it and on `mod_m12b`, 0 on `1.2.d2.1`; (2) with the old deposit emitter over the new build under the trace, 15 files overwritten unread, exit 1, and the repaired build 57
+hand-overs all read; (3) exit 1 on a build with `1.2.d2`'s strategy file.
+
+**Limits.** (2) sees node emitters and `build.ps1`'s `WriteText`, not `convert_history.ps1`, and takes a read as an edit in place: an emitter that reads and ignores is not seen, which is what (1) is for.

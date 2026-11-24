@@ -102,7 +102,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.132 | the five mines, gold, fishing and whaling cost 0.75× on every rung (mines and gold 300 / 300 / 390 / 507, fishing and whaling 150 / 150 / 195), the step 1.3 kept, no recipe moved; the crafts cost 5× (the divisor 50 → 10: 30 points a level), recipe unchanged; oil's production stays as it is (F291, F292: built to demand, in vanilla too); §10.115's vanilla cost on the 1836-map rungs was a starting point, not a principle; what "1836 stays vanilla" protects, in order: world GDP, no new shortages in major markets, each good's combined output in 1836–1838, the 1836 geography and demography — not build costs; the book branches from `g1152-canon12` and is canonised before its runs; A 2.35 (B, C, in1 unchanged) | in force; the canon `g1152-canon12b` (`2b4ec38a`) since 2026-11-23, not measured | here |
 | 10.133 | gold minting broadly follows vanilla: every gold rung mints 500 a level (vanilla's top 1,000 ÷ the mod's two slots per vanilla slot), the explosives lines half of vanilla's (62.5 / 125), so a fully built deposit mints what vanilla's does at each technology stage; for the next book, possibly re-decided later | in force for the next book; the canon `1.2.d2` since 2026-11-24, not measured (F296) |
 | 10.134 | `1.2.d2` canonised (§10.133's gold minting on `g1152-canon12b`); debug builds are numbered continuously, major.minor.dN, the number the user's decision (an extremely minor change a fourth number, 1.2.d2.1, or none): it is the book's name, file and record (`_debug_version`) and shows in a debug build's mod name and init marker; `1.2.d1` is read as `g1152-canon12b` | in force; the canon since 2026-11-24, not measured |
-| 10.135 | the AI's construction target (`wanted_construction_output`) gains a term on the investment pool's SIZE: the pool above a tenth of GDP ÷ (750 × 78), at least 0, beside the term on its income; no free-labour condition, the £750 unchanged; goes into `1.2.d2.1` | ruled, not built |
+| 10.135 | the AI's construction target (`wanted_construction_output`) gains a term on the investment pool's SIZE: the pool above a tenth of GDP ÷ (750 × 78), at least 0, beside the term on its income; no free-labour condition, the £750 unchanged; goes into `1.2.d2.1` | built into `1.2.d2.1` (2026-11-25, §10.136) |
+| 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon since 2026-11-25 (`cdd438f6`) |
 
 ---
 
@@ -6899,7 +6900,29 @@ add = {
 
 **What it goes on.** `1.2.d2.1`, a fourth-number change on `1.2.d2`. Nothing else in that book is ruled here; the dam-slot repair of F298 is a build defect and is owed before any run of it.
 
-**Owed.** A syntax probe that `investment_pool` reads in this block (the localization files list it as a trigger, no vanilla script reads it there); a build lint on the emitted term.
+**Owed.** A syntax probe that `investment_pool` reads in this block (the localization files list it as a trigger, no vanilla script reads it there); a build lint on the emitted term. **Done 2026-11-25: §10.136, F300.**
 
 **Known against it** (recorded, not ruled on): F298 §2 finds the American hoards, one of the two kinds this term answers, to be dam cases (the dams that stand on no slots), and proposes holding the term until a
 repaired build has been played. Claude's estimates, with prices held still: the pool settles at about 0.36 of GDP where a country needs 1.6× its points. Nothing has been played.
+
+## §10.136 — `1.2.d2.1` CANONISED: THE DAM SLOTS BACK, THE POOL-SIZE TERM, AND THE STATE FLOOR OF THE 1836 DEPOSIT LEVELS; A DEBUG BUILD'S NAME HAS NO BRACKETS (user-ruled 2026-11-25)
+
+**The user:** *"We're creating a 1.2.d2.1 version. Changes to 1.2.d2: 1) fixes to dam slots 2) fixes to small errors related to splitting fishing villages and similar stuff in 1836 (what
+pollutes the early-game logs and smoke checks) 3) increasing the desired construction sector count for hoarding countries … The other neighbouring session proposed deferring the point 3 until
+we re-measure the effects of point 1. This isn't what we will do, implement now. Ask anything, and after the questions are resolved, build, play a 5-year probe to check that the point 2 is fixed and
+nothing is seemingly introduced. If everything's OK, proceed with n=3. Otherwise, fix and then go with another probe and then n=3."*
+
+1. **The dam slots (F298) are restored.** `emit_deposit_slots.mjs` edits the state-region file of this build where an earlier emitter wrote it. A repair of a build defect, not a book change. Landmine L58.
+2. **The state floor.** The engine gives each state of a split region round(slots × its land share): a province counts 1, prime land 5 (`SPLIT_STATE_PRIME_LAND_WEIGHT`), impassable land 0 (F300). A deposit rung's
+   slots are raised only as far as every state's 1836 levels need, for every deposit: Simple Fishing in Kenya 7 → 8 (Witu) and South Australia 6 → 8 (Kaurna), nothing else on the map. Asked with the
+   alternative (drop the two levels); the user: the floor. It answers the split-state item the user had deferred on 2026-11-21.
+3. **The pool-size term (§10.135) goes in now**, against the proposal to hold it until a repaired build had been played.
+4. **A debug build's name carries the game version without brackets** ("1.15 No Free Upgrades … Version 1.2.d2.1 (built …)"): the engine reads "[1.15]" as a data expression when a save lists a missing mod, the second
+   early error class of ours. A release build keeps the ruled "[1.15] …" title form (the user: debug builds only).
+5. **Canonised before its runs**, then a five-year syntax probe and a fixed n = 3 (every run plays to 1936, no stop watcher, no vanilla arm; read against vanilla 1.15.2's eight runs).
+
+**The canon.** `config/mod_config.1.2.d2.1.json`, sha256 `cdd438f6f831506976fb12421e1777c12c251b99bbf9d0e1909ee674cefb2cbc` (tree twin `208a4ef0ebd386975661c2c6b738ad1b4af9dfc19bdaa7ae878b7eec45ec6dc9`), verbatim in
+`config/mod_config.json`; `node tools/make_book12.mjs --prefix d21 --name 1.2.d2.1 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78`. Field diff against `1.2.d2`:
+`ai_construction` (new), `_debug_version` and record labels; the tree twin's `generated` stamp. The slots, the floor and the name are the build's. Commit `9c1b0219`.
+
+**A consequence for the older 1.2 books.** The slots and the floor are emitter changes, so a rebuild of `m12b-first` … `1.2.d2` now carries them too; their measured builds did not (F298).

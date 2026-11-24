@@ -97,8 +97,8 @@ canon unless `MOD_CONFIG=config/mod_config.six_rung.json` · *superseded by X*.
 
 ### config/ — the canon and its twin
 
-- **`config/mod_config.json`** — the canon: what `build.ps1` builds and deploys by default. **Today a verbatim copy of `config/mod_config.1.2.d2.json`
-  (sha256 `102f924c6abf5155`, CLAUDE.md §4.1). Books are named by their debug version `major.minor.dN` since 2026-11-24, the number the user's decision
+- **`config/mod_config.json`** — the canon: what `build.ps1` builds and deploys by default. **Today a verbatim copy of `config/mod_config.1.2.d2.1.json`
+  (sha256 `cdd438f6f831506976fb`, CLAUDE.md §4.1). Books are named by their debug version `major.minor.dN` since 2026-11-24, the number the user's decision
   (BALANCE_FRAMEWORK §10.134);** the rest of this entry describes the 1.0 canon. The 1.0 canon was a verbatim copy of
   `config/mod_config.jex-dam4s-rs-x25-m10ac-dpriv-wm99.json` (sha256 `728f2c7f84e6f467` since the 2026-10-21 polish). Four rungs per industry on
   tiers t0–t3 (anchors 1836 / 1875 / 1905 / 1940), 17 tiered industries / 56 rungs, of which six t0 rungs are 500-worker craft rungs and six
@@ -814,6 +814,11 @@ stale output except under `common/history`, which an emitter writing there must 
   engine band with inputs AT BASE: `target_be ≤ 175` ⇔ O:I ≥ 0.762 at wp 0.25. Recomputes from the goods block, never reads `target_be`; sees
   every tier, shipyards included. `node tools/lint_solvency.mjs [--config <book>] [--census] [--goods-only] [--band]` (`--band` = the retired
   ≤ 400 line, `--goods-only` drops wages; neither is the rule). Status: current (build step). Refs: §10.63, F67.
+- **`tools/emit_ai_construction.mjs`** `<modDir> <config> [--debug | --check]` — the term on the investment pool's size in the AI's construction target
+  (`ai_construction.pool_size_term`; `make_book12.mjs --pool-term 78`, §10.135). Edits the owned `ai_strategies/00_default_strategy.txt` after `emit_vanilla_refs`;
+  `--debug` adds the yearly `PMR_POOL|country|date|pool|gdp|term` debug line (great powers and every country the term acts on); `--check` is the build lint.
+- **`tools/lint_map_slots.mjs`** `<modRoot> [config]` — landmine L58: every dam and deposit slot of the book is on the built map, every other line vanilla's.
+  **`tools/emit_trace.mjs`** (a node preload) and **`tools/lint_emit_trace.mjs`** `<trace> <modDir>`: no emitter writes over another's file without reading it. All run in `build.ps1`. Refs: F298.
 - **`tools/lint_rung_effects.mjs`** `<modRoot> [configPath] [--strict]` — landmine L57: every rung's method carries its vanilla method's
   non-goods effects and gates, and a rescaled line's country effect scales with its output. Fails only for a book that carries
   `_deposits.country_effects` (`make_deposit_config.mjs --country-effects 1`, `make_book12.mjs --country-effects 1`); `--strict` always. Refs: F296.
