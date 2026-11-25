@@ -71,7 +71,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.101 | a per-industry input lift; the routine levers; cost1 | in force | here |
 | 10.102 | the world-market monopoly threshold 0.99 | in force (canon since 2026-10-21) | here |
 | 10.103 | treaty ports | deferred to mod 1.1 on game 1.15 | here |
-| 10.104 | the batch report is built on the criteria register; the goals table goes; what it measures that the register does not stays as readings (.1: one four-column scorecard for everything above the play-time block, the loss to the footer, old plants per industry, world / shortlist views, nothing past the right edge, 2026-10-29) | in force; built 2026-10-26, rebuilt and CANONISED 2026-10-29 (`fill_scorecard.mjs`, the decade path in `criteria.mjs`; the reference example F249's report at Lq61LKzZVKoyJGTHyUfCr5, shared externally, never republished) | here |
+| 10.104 | the batch report is built on the criteria register; the goals table goes; what it measures that the register does not stays as readings (.2: a tracked country under 5% U* shows the year it went under, user-ruled 2026-11-25; .1: one four-column scorecard for everything above the play-time block, the loss to the footer, old plants per industry, world / shortlist views, nothing past the right edge, 2026-10-29) | in force; built 2026-10-26, rebuilt and CANONISED 2026-10-29 (`fill_scorecard.mjs`, the decade path in `criteria.mjs`; the reference example F249's report at Lq61LKzZVKoyJGTHyUfCr5, shared externally, never republished) | here |
 | 10.105 | why shipyards stay vanilla and the art academy is tiered | record of the reasons (no rule changed) | here |
 | 10.106 | a building that runs only on electricity can be built only where the state produces some (a power plant, a dam or electric streetlights) | ruled, built and seen working 2026-10-26; DEFERRED to mod 1.1 or later the same day (performance risk) — for 1.0 a known issue | here |
 | 10.107 | auto-downsizing is reported in LEVELS, kept apart by tier, the t0 crafts apart from the other t0 rungs; like-for-like comparisons with vanilla in possible workforce (jobs) and capital destroyed (construction points) beside them; gold fields, auto-scaling and non-economic buildings left out of every measure; .6 in the ledger as two scorecard lines (capital, workforce) and one section (levels by tier class) | in force (2026-10-31; .6 2026-11-07); `downsize_telemetry.mjs` still prints levels by type and decade, its tier split and the two measures queued until the alternating batch's `SCHEDULE DONE` | here |
@@ -4471,6 +4471,15 @@ Its reference example is F249's final regenerated report, published at its own l
 **https://claude.ai/artifact/Lq61LKzZVKoyJGTHyUfCr5** (*"publish the final updated version somewhere, and after that, don't touch that
 specific link"*). ⚠ Nothing is ever republished to it; a later fill of the same batch, or a change to the form, publishes a new artifact.
 F249's own report link (7dR3FWMiYKJbeMjixMcDQK) shows the same page.
+
+### §10.104.2 — THE REPORT SAYS WHEN A TRACKED COUNTRY WENT UNDER 5% U* (user-ruled 2026-11-25)
+
+**The user:** *"Add a rule: if any ledger-tracked country is under 5% U*, display cleanly when it got past that threshold."*
+
+**As built** (the details are Claude's reading of the ruling): the tracked countries are the shortlist's members (Britain, the USA, France, Germany or Prussia before it, the Netherlands, Belgium, the
+United Netherlands), Russia and Japan. Each country under the line in any run gets one scorecard line: "since 1923" is the year it went under and stayed to the run's end; a spell that ended shows both years; a
+country that ceased to exist while under says so. One reading above the line does not end a spell, and a one-year dip is left out and counted. Up to six runs show a year each; more show the count, the median and the range. Vanilla
+stands beside it, and the countries never under the line share one line. `criteria.mjs` prints the same. A reading: no aim, no weight in the loss. `lib_under.mjs` is the one definition (`--selftest`).
 
 ## §10.105 — WHY SHIPYARDS STAY VANILLA AND THE ART ACADEMY IS TIERED (the user's reasons, recorded 2026-10-26)
 

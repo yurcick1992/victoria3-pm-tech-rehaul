@@ -1714,6 +1714,8 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   — before, it fell back to vanilla's files alone, which know none of the rungs, and printed only that their methods' jobs count 0; a DZ line before 2026-11-08 names the country by display name,
   placed in the shortlist by the game's name tables (base and dynamic names) — a revolution under a shortlist name counts with it, unplaced
   names are printed; a later line's `tag=` places it exactly. Refs: F261, §10.107.
+- **`ledger/lib_under.mjs`** (2026-11-25, BALANCE_FRAMEWORK §10.104.2) — when a tracked country went under 5% U\*: the spells of one country's yearly readings and how a
+  scorecard cell prints them. `criteria.mjs` computes it (`runs[].under`, `vanReading.under`, `underRule` in its JSON, a block on the console), `fill_scorecard.mjs` shows it. `--selftest`.
 - **`ledger/fill_downsizing.mjs`** `<outDir>` — the ledger's downsizing section (§10.107.6): from `downsize.json` writes
   `downsize_world.html` / `downsize_pool.html` (`__DOWNSIZE_W__` / `__DOWNSIZE_S__`, after the old-plant tables): levels per decade by tier
   class, mod / vanilla, mean a run, and the century's levels, jobs and construction points. A missing json or an arm without the poll writes

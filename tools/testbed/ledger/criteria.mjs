@@ -45,6 +45,7 @@ import { POOL, MEMBER, MEMBER_FAMILY, MARKET_FAMILY, MARKET_NAMES, PRICE_TAGS, T
 import { manufacturing } from './lib_industries.mjs';
 import { laggardMaps, laggardCountries, lagYearOf, inMarketByDecade } from './lib_laggard.mjs';
 import { readMarketRun, industryFall, IND_FROM, IND_TO } from './lib_prices.mjs';
+import { UNDER_LINE, TRACKED_EXTRA, TRACKED_NAME, spellsUnder, cellOf, summaryOf } from './lib_under.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SES = join(HERE, '..', 'sessions');
 const REPO = resolve(HERE, '..', '..', '..');
@@ -129,8 +130,11 @@ function readRun(rel, info) {
         for (const p of parts) { T.w[p.era] += p.w; if (inPool) T.s[p.era] += p.w; } } }
     world.gdp = +j.world.gdp || world.gdp;
     for (const m of MEMBER) { const tag = (MEMBER_FAMILY[m] || [m]).find(x => C[x]); const c = tag && C[tag]; if (!c) { members[m] = null; continue; } const a = agg(); addC(a, c); members[m] = { tag, ...fin(a), share: world.gdp > 0 ? a.gdp / world.gdp : NaN }; }
+    // U* of every ledger-tracked country (§10.104.2): the members' own reading, and Russia and Japan beside them
+    const tracked = {}; for (const m of MEMBER) tracked[m] = members[m] ? members[m].U : NaN;
+    for (const [m, fam] of Object.entries(TRACKED_EXTRA)) { const tag = fam.find(x => C[x]); if (!tag) { tracked[m] = NaN; continue; } const a = agg(); addC(a, C[tag]); tracked[m] = fin(a).U; }
     wage[y] = {}; for (const tag of PRICE_TAGS) if (C[tag]) wage[y][tag] = +C[tag].base_wage || NaN;
-    years.set(y, { world: fin(world), pool: fin(pool), members, T, excess: exG > 0 ? exA / exG : NaN });
+    years.set(y, { world: fin(world), pool: fin(pool), members, tracked, T, excess: exG > 0 ? exA / exG : NaN });
   }
   return { years, wage, LY };
 }
@@ -190,6 +194,8 @@ function scoreRun(rel, info, pre = null) {
   r.plW = r.gdpW / r.realW; r.plP = r.gdpP / r.realP; r.poolU13_abs = at(years, 1913, v => v.pool.U);
   // the eight depeasantation aims
   r.u = {}; for (const [k, [who, when]] of Object.entries(UAIM)) { const pick = v => who === 'world' ? v.world.U : (v.members[who] ? v.members[who].U : NaN); r.u[k] = when === 'end' ? endMean(years, pick) : at(years, when, pick); }
+  // when each tracked country went under 5% U* (§10.104.2): a reading
+  r.under = Object.fromEntries(Object.keys(TRACKED_NAME).map(m => [m, spellsUnder(ys.map(y => [y, years.get(y).tracked[m]]), ys[ys.length - 1])]));
   // the prices: the basis = this run's markets ∩ vanilla's, one name per series, per year
   const bas = {};
   for (const y of PYEARS) { const g = groupBySeries(marketsIn(P, y)); const keep = new Set();
@@ -311,6 +317,7 @@ const vanRuns = vanRaw.map(v => scoreRun(v.rel, vanInfo, v));
 const vanReading = { n: vanRuns.length, barrierPast: vanRuns.filter(r => r.barrier.past).length, u: Object.fromEntries(Object.keys(UAIM).map(k => [k, med(vanRuns.map(r => r.u[k]))])),
   cap: med(vanRuns.map(r => r.cap.count)), excess: med(vanRuns.map(r => r.excess)), PIslope: med(vanRuns.map(r => r.PIslope)), PPslope: med(vanRuns.map(r => r.PPslope)),
   indRatio: med(vanRuns.map(r => r.indRatio)),
+  under: Object.fromEntries(Object.keys(TRACKED_NAME).map(m => [m, vanRuns.map(r => r.under[m])])),
   poolU13_abs: med(vanRuns.map(r => r.poolU13_abs)), poolU_abs: med(vanRuns.map(r => r.poolU_abs)),
   old: vanInfo ? { kept: med(vanRuns.map(r => r.old && r.old.kept)), slope: med(vanRuns.map(r => r.old && r.old.slope)), n: vanRuns.reduce((a, r) => a + (r.old ? r.old.n : 0), 0) } : null };
 
@@ -328,6 +335,12 @@ if (!QUIET) {
     console.log('\n' + '='.repeat(150) + '\n' + a.spec + ' · ' + a.runs.length + ' usable run(s) · ' + (a.info ? a.info.path + (a.info.skipped.length ? ' · not manufacturing, left out of T0–T3 and the old plants: ' + a.info.skipped.join(', ') : '') : 'no config → T0–T3 and the old plants not read'));
     console.log('--- THE BARRIER, per run (the worst shortlist member of >= 2% of world GDP: its best ten-year mean of pool ÷ GDP; past at 1) ---');
     for (const r of a.runs) { const b = r.barrier; console.log('  ' + r.rel.split('/').slice(-2).join('/').padEnd(64) + (b.past ? '⛔ PAST THE BARRIER' : '✅ not past').padEnd(22) + f2(b.value) + (b.m ? ' (' + b.m + ' ' + b.from + '–' + b.to + ')' : '') + '  [world GDP ' + f2(r.gdpW) + '×' + (r.loss ? '; loss ' + f2(r.loss.L, 2) : '') + (r.anchor.flagged ? '; ⚠ 1836–45 start outside vanilla’s range in ' + r.anchor.viol + ' years' : '') + ']'); }
+    { const rows = Object.keys(TRACKED_NAME).filter(m => a.runs.some(r => r.under[m].spells.length)), rest = Object.keys(TRACKED_NAME).filter(m => !rows.includes(m));
+      const blips = a.runs.reduce((n, r) => n + Object.values(r.under).reduce((k, x) => k + x.dropped, 0), 0);
+      console.log('--- UNDER ' + pc(UNDER_LINE) + ' U*, when: per run in order ("since" = went under and stayed to the end; a spell that ended shows both years) ---');
+      if (!rows.length) console.log('  no tracked country in any run');
+      for (const m of rows) console.log('  ' + TRACKED_NAME[m].padEnd(32) + (a.runs.length <= 6 ? a.runs.map(r => cellOf(r.under[m])).join(' · ') : summaryOf(a.runs.map(r => r.under[m]))) + '   [vanilla ' + summaryOf(vanReading.under[m]) + ']');
+      console.log('  not under in any run: ' + (rest.map(m => TRACKED_NAME[m]).join(', ') || 'none') + (blips ? '; ' + blips + ' single-reading dip(s) left out' : '')); }
     const C = a.C; console.log('--- CONSENSUS: ' + C.note + ' ---'); if (!C.runs.length) continue;
     const b0 = a.runs.find(r => r.basis && r.basis.length);
     if (b0 && b0.famWarn.length) console.log('  ⚠ SUCCESSION ANOMALY — two forms of one state alive at once: ' + [...new Set(b0.famWarn)].join(' | '));
@@ -345,5 +358,5 @@ if (!QUIET) {
 }
 if (JSON_OUT) { writeFileSync(JSON_OUT, JSON.stringify({ register: '§10.123', amended: '§10.128', van: VAN, vanN: vanRaw.length, end: [E0, E1], ref, spread: SPREAD, weights: W, gdpAim: GDPAIM, uAim: UAIM, priceLevel: PRICE_LEVEL,
   indAim: IND_AIM, indWindow: [IND_FROM, IND_TO],
-  barrierRule: { h: BAR_H, share: BAR_SHARE, years: BAR_YEARS }, capRule: { h: CAP_H, share: CAP_SHARE }, gdpVan, ci, vanDec, line1886: LINE1886, vanReading,
+  underRule: { line: UNDER_LINE, names: TRACKED_NAME }, barrierRule: { h: BAR_H, share: BAR_SHARE, years: BAR_YEARS }, capRule: { h: CAP_H, share: CAP_SHARE }, gdpVan, ci, vanDec, line1886: LINE1886, vanReading,
   arms: arms.map(a => ({ spec: a.spec, config: a.info && a.info.path, skipped: a.info ? a.info.skipped : null, runs: a.runs, consensus: a.C })) }, null, 1)); if (!QUIET) console.log('wrote ' + JSON_OUT); }

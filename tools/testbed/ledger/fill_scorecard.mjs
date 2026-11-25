@@ -18,6 +18,7 @@
 //   node tools/testbed/ledger/fill_scorecard.mjs <outDir> [--config <book>]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { cellOf, summaryOf } from './lib_under.mjs';
 const argv = process.argv.slice(2), DIR = argv[0];
 if (!DIR) { console.error('usage: fill_scorecard.mjs <outDir> [--config <book>]'); process.exit(2); }
 const CFGP = (() => { const i = argv.indexOf('--config'); return i > 0 ? argv[i + 1] : null; })();
@@ -212,6 +213,18 @@ for (const [who, a, b] of [['the USA', 'uUSA13', 'uUSAE'], ['Britain', 'uGBR13',
     `${pc(aim[a]?.[2], 0)} · ${pc(aim[b]?.[2], 0)}`,
     '1913 ' + distV(TERMS[a], side(U[a], aim[a]?.[2])) + '<br>the end ' + distV(TERMS[b], side(U[b], aim[b]?.[2]))); }
 row('Unemployed and peasants, share of the workforce, the shortlist together: 1913 · the end', `<b>${pc(C.poolU13_abs)} · ${pc(C.poolU_abs)}</b>` + dim('vanilla ' + pc(VR.poolU13_abs) + ' · ' + pc(VR.poolU_abs)), '—', reading());
+// ⭐ WHEN A TRACKED COUNTRY WENT UNDER 5% (the user, 2026-11-25, §10.104.2): one line per tracked country under it in any of the runs, the years
+//   as the value; up to six runs show each run's year, more show the count and the median. From criteria.json (runs[].under, vanReading.under).
+{ const UN = CR.underRule && CR.underRule.names;
+  if (!UN || RUNS.some(r => !r.under)) notRead('Tracked countries under 5% unemployed and peasants: since when', '—', 'criteria.json has no under-5% reading (rerun criteria.mjs)');
+  else {
+    const keys = Object.keys(UN), on = keys.filter(m => RUNS.some(r => r.under[m].spells.length)), off = keys.filter(m => !on.includes(m));
+    const blips = RUNS.reduce((n, r) => n + keys.reduce((k, m) => k + r.under[m].dropped, 0), 0);
+    const per = RUNS.length <= 6;
+    for (const m of on) row(`Under 5% unemployed and peasants, ${UN[m]}: the year it went under` + (m !== on[0] ? '' : dim(per ? 'One year a run, in run order. “Since”: under it from that year to the end of the run.' : 'The runs where it went under, and the median of their first years.')),
+      (per ? RUNS.map(r => `<b>${cellOf(r.under[m])}</b>`).join('<br>') : `<b>${summaryOf(RUNS.map(r => r.under[m]))}</b>`) + dim('vanilla ' + (VR.under ? summaryOf(VR.under[m]) : '—')), '—', reading());
+    if (off.length) row(`Never under 5% unemployed and peasants in any run: ${off.map(m => UN[m]).join(', ')}`, `<b>${off.length} of ${keys.length}</b>`, '—', reading() + note(blips ? `${blips} one-year dip${blips > 1 ? 's' : ''} not counted` : ''));
+  } }
 row('Productive workers per head, world', `<b>${x2(C.worldW)}</b>`, '—', reading());
 row('Productive workers per head, shortlist', `<b>${x2(C.poolW)}</b>`, '—', reading());
 row('GDP per productive worker, world', `<b>${x2(ppwR)}</b>`, 'above 1×', fin(ppwR) && ppwR > 1 ? pill('ok', 'more per worker') : pill('warn', 'not above vanilla'));
