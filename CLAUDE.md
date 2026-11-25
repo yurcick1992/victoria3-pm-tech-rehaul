@@ -497,7 +497,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.134 | `1.2.d2` canonised (§10.133's gold minting on `g1152-canon12b`); debug builds are numbered continuously, major.minor.dN, the number the user's decision (an extremely minor change a fourth number, 1.2.d2.1, or none): it is the book's name, file and record (`_debug_version`) and shows in a debug build's mod name and init marker; `1.2.d1` is read as `g1152-canon12b` | in force; the canon since 2026-11-24, not measured |
 | 10.135 | the AI's construction target gains a term on the investment pool's size: (pool − 0.1 × GDP) ÷ (750 × 78), at least 0, beside vanilla's term on its income (£750 unchanged); no free-labour condition; for `1.2.d2.1` | in force; built into `1.2.d2.1` (2026-11-25) |
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
-| 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung (t1 × 1.20, t2 × 1.32, t3 × 1.45), the desire ladder 413 / 1000 / 2420 / 5856; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is (F303); a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); its n = 2 playing |
+| 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung (t1 × 1.20, t2 × 1.32, t3 × 1.45), the desire ladder 413 / 1000 / 2420 / 5856; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is (F303); a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
 
 ---
 
@@ -695,8 +695,8 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 (§10.137), `node tools/make_book12.mjs --prefix d3 --name 1.2.d3 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78
 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856`: the book below with cost slope C 2.2 and `cost1` 1.2 on every
-manufacturing rung and the desire ladder 413 / 1000 / 2420 / 5856 (field diff: nothing else but `_debug_version` and labels). Its n = 2 is playing
-(`20261125_102801_g1152-1.2.d3-n2`). `mod/` and the deployed copy are its debug build.
+manufacturing rung and the desire ladder 413 / 1000 / 2420 / 5856 (field diff: nothing else but `_debug_version` and labels). Measured by two centuries
+(F304, `20261125_102801_g1152-1.2.d3-n2`: world GDP 1.00× vanilla 1.15.2, no run past the barrier). `mod/` and the deployed copy are its debug build.
 
 **Earlier on 2026-11-25 the canon was the book `1.2.d2.1`
 (`config/mod_config.1.2.d2.1.json` + twin)** — sha256 prefix **`cdd438f6f831506976fb`** (the tree twin `208a4ef0ebd38697`), canonised before its runs
@@ -811,8 +811,10 @@ What §1.2 and §1.3 leave out:
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
   **The canon since 2026-11-25: `1.2.d3`** (`26524bbd`, §10.137) = `1.2.d2.1` cooled by capital cost (C 2.2, `cost1` 1.2, the desire ladder that goes with C), on F303: the deposits earn
-  vanilla's return per point and are not what overheats, the excess is factory capital on tiers 2 and 3. Expected about 0.93× vanilla's world GDP, world U\* 46–52% at the end, a deeper
-  mid-century dip; its n = 2 (`20261125_102801_g1152-1.2.d3-n2`) is playing.
+  vanilla's return per point and are not what overheats, the excess is factory capital on tiers 2 and 3. Measured by two centuries (F304): **world GDP 1.00× vanilla 1.15.2** (1.01, 0.98), world U\* 46.5%
+  (aim 50%), no run past the barrier, no hoard; the USA 13%, Britain 5% and Germany 35% at the end, and only Britain of run 2 under 5% for good (1928); T3 41% of the shortlist's tiered workers; loss 8.98.
+  **Off: industry prices** 0.89 of 1900 (aim 0.75; vanilla 0.89), the British, American, French and German markets ×0.78 and the other four ×0.92; the leaders' U\* in 1913 (the USA 43%, Britain 18%, Germany 58%).
+  The shortlist's GDP is 1.40× vanilla's, the rest of the world's about 0.84×.
   **The canon before it, also of 2026-11-25: `1.2.d2.1`** (`cdd438f6`, §10.136) = `1.2.d2` + the pool-size term of §10.135, built with the dam slots back on the map
   (F298) and the state floor of the 1836 deposit levels; measured by three centuries (F301, 2026-11-25): **it overshoots** — world GDP 1.36× vanilla 1.15.2 (1.05, 1.36, 1.47), one
   run past the barrier (Britain 4.30), Britain and the USA out of labour in every run; tier 3 holds half the tiered workers and industry prices are 0.78 of 1900 (aim 0.75);
@@ -953,7 +955,7 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-23 → 11-24 | `g1152-canon12b` (`1.2.d1`) | A 2.35; the crafts at 30 points; the five mines, gold, fishing and whaling at 0.75× cost — canonised before its runs; measured by F293 and F294 (n = 6: world GDP 0.97×, two of six past the barrier) | 10.132 |
 | 11-24 → 11-25 | `1.2.d2` | the gold rungs mint 500 a level (nothing in the 1.2 books before it), the gold explosives lines half of vanilla's — canonised before its runs; debug builds numbered from here | 10.133, 10.134 |
 | 11-25 | `1.2.d2.1` | the pool-size term in the AI's construction target; in the build the dam slots back on the map and the state floor of the 1836 deposit levels — canonised before its runs; measured by F301 (n = 3: world GDP 1.36×, one of three past the barrier) | 10.135, 10.136 |
-| 11-25 → | `1.2.d3` | cost slope C 2.2 and `cost1` 1.2 on every manufacturing rung, desire 413 / 1000 / 2420 / 5856 — canonised before its runs | 10.137 |
+| 11-25 → | `1.2.d3` | cost slope C 2.2 and `cost1` 1.2 on every manufacturing rung, desire 413 / 1000 / 2420 / 5856 — canonised before its runs; measured by F304 (n = 2: world GDP 1.00×, none past the barrier) | 10.137 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).

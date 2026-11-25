@@ -449,6 +449,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F301 | `1.2.d2.1` over three centuries, the first 1.2 book with capped dams: world GDP 1.36× vanilla 1.15.2 (1.05, 1.36, 1.47), all above the aim; one run past the barrier (Britain 4.30); Britain and the USA out of labour in every run (Britain 1923, 1909, 1931; the USA 1932, 1923, 1924) and hoarding 4–11 years later; T3 50.9% of tiered workers, industry prices 0.78 of 1900 (`1.2.d2` 32.5%, 0.90); 0 dam slot breaches, 70–88 dam levels; the pool term raises the leaders' points (÷ the old target 1.33 in 1928–35 against 1.11) and does not hold a hoard at full employment; loss 12.36 over all three | session 20261125_004246, n=3; vanilla 1.15.2 n=8, `1.2.d2` n=4 | medium that it overshoots, else directional; dams and term not separable | here |
 | F302 | Is the larger tier-3 share a symptom of overheating? In part: the old rungs empty where labour is gone (t1 workers × 0.72 in five years under 5% U\* in the three 1.2 arms and × 0.91 in 1.1.1, against 0.92–1.11 over 35%), by hiring and not by wages; the share's gain from that is bounded at about 6–9 of `1.2.d2.1`'s 52 points and is the same size in `1.2.d2`, so it does not explain the 17-point rise, which opens by 1905–15 before any shortage | `1.2.d2.1` n=3, `1.2.d2` n=4, `canon12b` n=6, `m12b` n=5, 1.1.1 n=10; no game time | high on the old rungs, medium on the share, low on the bound's size | here |
 | F303 | The tiered deposits earn vanilla's return per construction point (95 against 96 in 1935) and a smaller share of GDP (19% against 22%): not what overheats `1.2.d2.1`, whose excess is factory capital (2.0× vanilla's points, tiers 2 and 3); on the A 2.35 books world GDP 0.95 goes with world U\* 50% and leaders crossing 5% about 1934–37; the proposal, ruled the same day as `1.2.d3` (§10.137): C 2.2 with `cost1` 1.2, A 2.35, B 1.64, in1 1.2 | canon | standing | here |
+| F304 | `1.2.d3` over two centuries (C 2.2, `cost1` 1.2): the cooling took — world GDP 1.00× vanilla 1.15.2 (1.01, 0.98), world U\* 46.5%, no run past the barrier, no hoard, only Britain of run 2 under 5% (1928) — but industry prices 0.89 of 1900 (aim 0.75, `1.2.d2.1` 0.78): the British, American, French and German markets fell ×0.78, the Russian, Japanese, Dutch and Belgian ×0.92; T3 41% (51%); Britain, the USA and the Netherlands hold fewer technologies; loss 8.98 | canon | standing | here |
 
 ---
 
@@ -25279,3 +25280,62 @@ World prices ÷ base in 1936, mod / vanilla: coal 1.23 / 1.06, iron 1.15 / 1.02,
 **Confidence.** High that the deposits earn vanilla's return and are not where the excess is (three runs, every decade). Medium on the axis (13 runs, two dam regimes). Low on every magnitude of §6: the base is 1.05–1.47, the coefficients are game 1.13's and F228's C 2.0 overshot its static estimate sevenfold.
 
 **What it does NOT say.** What a cooled book's deposits earn. That the leaders stay peasant past 1936 in most runs: at 0.95 about half the Britains would still cross before it. What F302 expects of a cooled book (slower emptying of t0 and t1) is not in §6's figures.
+
+## F304 — `1.2.d3` OVER TWO CENTURIES: THE COOLING TOOK (WORLD GDP 1.00× VANILLA'S, 1.01 AND 0.98; WORLD U\* 46.5%; NO RUN PAST THE BARRIER AND NO HOARD), THE PRICE AIM DID NOT (0.89 OF 1900, VANILLA'S 0.89), AND THE SHORTFALL IS IN THE FOUR SMALL MARKETS: THE BIG FOUR FELL ×0.78 (2026-11-25; about 5.4 h of game time)
+
+**Arms.** `{kind: config, config: config/mod_config.1.2.d3.json}` (sha256 `26524bbd8a9277d8`, twin `6b43caaf03f14afd`), game 1.15.2, session `20261125_102801_g1152-1.2.d3-n2`, 2 × 1836→1936, both usable; run 2 crashed once at 1935.3.1 and was resumed from its own 1935 autosave. Against vanilla 1.15.2 n=8 (F274), beside `1.2.d2.1` n=3
+(F301), not pooled. The one change against `1.2.d2.1`: cost slope C 2.0 → 2.2, `cost1` 1 → 1.2, the desire ladder that goes with C (§10.137). Post-run preflight passes (L20 warns as always). Scripts and tables: the session's `reading_20261125/`; F303's readers for the sectors, tiers and deposits.
+
+**The register** (the ruled form, the mean of both runs; neither past the barrier). Report: claude.ai/artifact/YaQ9MCpJUXKFk48UUVm2Fe (`REPORT.html` in the session).
+
+| | run 1 | run 2 | mean | `1.2.d2.1` (3) | vanilla 1.15.2 | aim |
+|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla, 1932–36 | 1.01 | 0.98 | 1.00 | 1.36 | 1 | 0.90–1.00 |
+| barrier (best ten-year mean of pool ÷ GDP) | 0.12 GBR | 0.12 GER | 0 of 2 past | 1 of 3 (4.30) | 4 of 8 | none |
+| U\* 1913 · end: the USA | 39.4 · 13.5% | 45.8 · 12.9% | 42.6 · 13.2% | 22.4 · 0.3% | 28.8 · 1.1% | 25 · 15% |
+| Britain | 27.5 · 9.5% | 9.3 · 1.1% | 18.4 · 5.3% | 16.4 · 0.9% | 4.9 · 0.6% | 10 · 5% |
+| Germany | 53.9 · 17.1% | 62.5 · 52.5% | 58.2 · 34.8% | 59.9 · 26.8% | 38.3 · 2.8% | 20 · 20% |
+| the world | 62.5 · 46.7% | 62.1 · 46.3% | 62.3 · 46.5% | 59.1 · 37.1% | 53.0 · 36.8% | 60 · 50% |
+| industry prices 1935 ÷ 1900 | 0.84 | 0.93 | 0.89 | 0.78 | 0.89 | 0.75 |
+| T3 share of tiered workers (shortlist) | 43.1% | 38.9% | 41.0% | 50.9% | – | ÷ the others ≥ 1 |
+| members above half a GDP, 1935–36 | 0 | 0 | 0 | 2 | 1.5 | 0 |
+| old plants kept, in-market decade | 87.4% | 95.3% | 91.3% | 96.2% | 112% | < 100%, shrinking |
+| loss | 8.38 | 12.48 | 8.98 | 12.36 | | |
+
+Loss terms of the mean: industry prices 6.49, T3 0.80, U\* Germany 1913 0.46, Britain 1913 0.27, the USA 1913 0.26, Germany end 0.21, world end 0.20, world 1913 0.15, the rest under 0.1. World GDP by decade ÷ vanilla, 1846 … 1936: 0.99 0.98 0.98 0.89 0.86 0.85 0.81 0.83 0.93 0.98. W 0.85× (world) and 0.92×
+(shortlist); GDP per productive worker 1.19×; pool ÷ GDP 0.10 (vanilla 0.28) and 0.06 (0.41). The shortlist's GDP is 1.40× vanilla's (it was 1.79×) and the rest of the world's about 0.84× (2,760 against £3,283M in 1935).
+
+**When the leaders run out of labour.** Only Britain in run 2: under 5% in 1914–25 and for good from 1928; nothing else in either run (`1.2.d2.1`: Britain and the USA in all three). Its pool stays at 0.00–0.05 of GDP throughout, its GDP at £410M (1916), £571M (1928), £467M (1936): labour gone, no hoard. Run 1's Britain ends at 9.5% and £733M.
+Over the fifteen A 2.35 runs the censored fit now puts a Britain's 5% year at 1932 at world GDP 1.00 and 1935 at 0.95 (sd 11), a USA's at 1937 and 1939 (sd 8).
+
+**Against F303's axis, at GDP 1.00.** World U\* 46.5% where the axis says 48%, the USA 13% (21%), Britain 5% (12%), Germany 35% (42%): the leaders are nearer to full employment at the same world GDP than the axis says (n = 2, a direction).
+
+**1 · Prices.** The aim's line is a median over eight markets. By group, 1900 → 1935, the class index and its ratio (medians over runs):
+
+| | `1.2.d3` | `1.2.d2.1` | vanilla |
+|---|---|---|---|
+| British, American, French, German | 1.18 → 0.92, ×0.78 | 1.07 → 0.76, ×0.73 | 1.16 → 1.04, ×0.89 |
+| Russian, Japanese, Dutch, Belgian | 1.21 → 1.11, ×0.92 | 1.23 → 0.98, ×0.80 | 1.17 → 1.07, ×0.91 |
+| all eight (the register's line) | 1.17 → 1.04, ×0.89 | 1.10 → 0.88, ×0.78 | 1.16 → 1.06, ×0.89 |
+
+In the big four the goods that fell most are glass (×0.59), automobiles (0.60), engines (0.62), furniture (0.66) and clothes (0.72); groceries (0.98), telephones (0.94), steel (0.87) and explosives (0.86) barely moved. Raw materials do not fall: the staples class 0.96 → 0.98 over 1900–35 (vanilla 0.92 → 0.91), coal and oil 1.20 → 1.15; world coal 1.25 and iron 1.20 of base in 1935 against vanilla's 1.07 and 1.02.
+
+**2 · Where the capital is.** World manufacturing points 22.3M in 1935 (`1.2.d2.1` 25.8M, vanilla 12.75M), the shortlist's 13.6M (13.2M, 4.6M): the stock measured in construction points did not shrink there, so in plants it did, each costing 20–45% more. World construction goods are 18.8% of GDP in 1935 (vanilla 12.6%), the shortlist's 29.2% (15.8%). World return £54 a point a year in 1935 (61; 57).
+
+**3 · The tiers.** Staffed share of the world's t0 factories 0.32 (0.22 in `1.2.d2.1`) and t1 0.53 (0.43); the shortlist's 0.19 (0.04) and 0.51 (0.32): old rungs empty more slowly, as F302 expected. Shortlist T3 workers 7.2M (9.6M). Payback on £720 (capital-weighted; t2 · t3): 1910 13.8 · 10.0 years, 1920 14.2 · 12.1, 1930 13.9 · 10.2, 1935 14.1 · 11.5:
+t3 at 0.72, 0.85, 0.73 and 0.82 of t2. New plants below the best tier 26% of levels; misplaced capital 15% in 1926–36 (18% in `1.2.d2.1`) and 15% over the century (16%).
+
+**4 · The deposits.** £81 a point a year in 1935 (95 in `1.2.d2.1`, vanilla 96), 16.4% of world GDP (18.9%, 21.5%), 10.1% of the workforce (12.0%, 9.6%), coal output 0.61× vanilla's. World output 1936 ÷ vanilla: coal 0.61, iron 0.60, sulfur 0.52, lead 0.76, gold 0.64, oil 0.61, copper 1.24, fish 0.35. They stay a brake on the raw side, and dearer than vanilla's.
+
+**5 · Other readings.** Technologies: Britain 160.5 (166 in `1.2.d2.1`, 169 vanilla), the USA 146.5 (166, 168), the Netherlands 146.5 (157, 165): consistent with less industry to drive the entries (not tested). The leader's share of a tier's technologies at its anchor 57 · 49 · 42%. No tech-era-5 military technology in either run.
+Red flags 179 problem market-years (160, 198; vanilla 161, `1.2.d2.1` 155), the excess in Russian paper and Dutch iron. Dams: 0 slot breaches, 70 and 88 of 181 levels, 1% of the world's points of 1900–35; the shortlist's electricity 29.8k a week in 1935 (61.9k; vanilla 14.1k). The 1836–45 raw supply: copper and oil outside vanilla's range in both runs, lead in one. Auto-downsizing 6.9M points a run (vanilla 7.9M).
+Play 169 and 151 minutes, cluster 1 (×0.95, directional).
+
+**Predictions** (the schedule's). World GDP mean 0.80–1.05: met (1.00, 0.07 over the centre). 1886 at 0.75–0.85: missed by 0.01 on the mean (0.86; 0.85 and 0.88). 1913 0.75–0.92 and no jump over 1.05 in 1926: met (0.84; 0.93). World U\* 46–52% and 61–65%: met (46.5; 62.3). Britain 1–30% and the USA 5–40% at the end: met;
+at most one Britain and one USA under 5% before 1930: met (one Britain, 1928). Germany 30–65%: half (17.1 and 52.5). Barrier 0 of 2, hoards 0–1: met (0 and 0). T3 36–46%: met. t0 and t1 slower to empty: met. t3's payback 0.75–1.05 of t2's in 1920–30: half (0.85, 0.73). Prices 0.78–0.88: missed by 0.01 above (0.89). Deposits £80–100 a point: met (81); coal 0.50–0.70× vanilla's: met (0.61); raw prices nearer vanilla's: missed (coal, iron, oil and fish further, lead, copper and sulfur nearer). Dams 0: met. No tech-era-5 military technology: met. Play 150–180: met.
+
+**Errors.** One `[1.15]` set at each run's start as in F301 (a second at run 2's resume). The `capital` lines of a vanilla AI trigger through the research entries' placement: 4 and 11. Run 2's 380k lines are Gujarat's interest-group leaders (40.7k; vanilla's eight runs 54 to 10.6k) and the 10k `Failed to read key reference` of the resumed load, which vanilla's three resumed runs also carry.
+
+**Confidence.** Medium that the book sits near vanilla's world GDP (both runs within 0.03; the runs of the earlier A 2.35 books spread 0.42–0.49). Directional on the rest: n = 2. Germany is one country with two readings 35 points apart. Established by the table, not a model: the price line's miss is in the four small markets.
+
+**What it does NOT say.** Whether a further cooling, or anything else, lowers prices: 1.2.d3 is colder than `1.2.d2.1` and its prices are higher, which §10.137 item 5 expected. That the shortlist's tilt is the mod's design. How far the price term should count small markets.
