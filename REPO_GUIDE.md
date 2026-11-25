@@ -1628,7 +1628,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   [--van <sessions>[:setup]] [--end 1932-1936] [--weights k=v,…] [--consensus intact|all] [--json] [--quiet] [--fit-spreads]`. Read by the
   report (`fill_scorecard`), the iterator and `stop_watch`. Lists from `lib_markets`; PI / PP on the arm's markets ∩ vanilla's by series,
   basis printed. ⚠ `--consensus all` (2026-11-14, NOT the ruled form; default `intact`): the consensus and the per-run losses read every
-  usable run, past the barrier included; the note and `consensus.mode` say so (`CRITERIA_CONSENSUS=all` in `fill_ledger.sh`).
+  usable run, past the barrier included; the note and `consensus.mode` say so (`CRITERIA_CONSENSUS=all` in `fill_ledger.sh`); with three runs it reads the median of the three (until 2026-11-25 the two closest on world GDP, as the ruled form does).
   `--fit-spreads` prints the spreads of the runs read as the `SPREAD` literal and exits; a re-fit is a recorded decision (§10.123). Proven
   2026-11-21: on F271's ten runs every reading it shares with the §10.83 version (world GDP, W, U\*, H, PI, PP, PM, T0–T3, the decade
   path) is identical. Refs: §10.120, §10.121, §10.123.

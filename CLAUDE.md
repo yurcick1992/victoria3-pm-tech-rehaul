@@ -694,7 +694,7 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 (§10.136), `node tools/make_book12.mjs --prefix d21 --name 1.2.d2.1 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78`: the book below with the pool-size term in the AI's construction target (§10.135; field
 diff: nothing else but `_debug_version` and labels), and, in the build, the dam slots back on the map (F298) and the state floor of the 1836
-deposit levels (§10.136). Not yet measured. `mod/` and the deployed copy are its debug build.
+deposit levels (§10.136). Measured by three centuries (F301: world GDP 1.36×, one of three past the barrier). `mod/` and the deployed copy are its debug build.
 
 **From 2026-11-24 to 11-25 the canon was the book `1.2.d2`
 (`config/mod_config.1.2.d2.json` + twin)** — sha256 prefix **`102f924c6abf5155`** (the tree twin `f72917a24fd8c954`), canonised before its runs
@@ -802,7 +802,9 @@ What §1.2 and §1.3 leave out:
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
   **The canon since 2026-11-25: `1.2.d2.1`** (`cdd438f6`, §10.136) = `1.2.d2` + the pool-size term of §10.135, built with the dam slots back on the map
-  (F298) and the state floor of the 1836 deposit levels; probed for five years, then a fixed n = 3 (`tools/testbed/schedules/g1152_1.2.d2.1_n3.json`).
+  (F298) and the state floor of the 1836 deposit levels; measured by three centuries (F301, 2026-11-25): **it overshoots** — world GDP 1.36× vanilla 1.15.2 (1.05, 1.36, 1.47), one
+  run past the barrier (Britain 4.30), Britain and the USA out of labour in every run; tier 3 holds half the tiered workers and industry prices are 0.78 of 1900 (aim 0.75);
+  0 dam slot breaches. The dams and the pool term came in together and cannot be told apart. The next step is the user's to rule.
   **The canon from 2026-11-24 to 11-25: `1.2.d2`** (`102f924c`, §10.133, §10.134) = `g1152-canon12b` + gold minting (500 a level on every rung); its
   seven centuries were begun and the user stopped them on 2026-11-24 (F298's dam defect): four finished and are read (F298, F299: world GDP 1.17×, runs 0.82–1.31, one past the
   barrier), the fifth stopped in 1887.

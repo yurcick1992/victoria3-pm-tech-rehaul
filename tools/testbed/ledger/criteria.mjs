@@ -259,7 +259,7 @@ const consensusOf = runs => {
   if (!pool.length) note = CONS_MODE === 'all' ? 'no usable run' : 'every run is past the barrier — no aims are read';
   else if (pool.length === 1) note = 'n=1 ' + kind + ' — read as is';
   else if (pool.length === 2) note = 'n=2 ' + kind + ' — the median (mean) of both';
-  else if (pool.length === 3) { let best = null; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const d = Math.abs(pool[i].gdpW - pool[j].gdpW); if (!best || d < best.d) best = { d, i, j }; } cons = [pool[best.i], pool[best.j]]; note = 'n=3 ' + kind + ' — the two closest on world GDP (' + cons.map(r => r.rel.split('/').pop()).join(' + ') + ')'; }
+  else if (pool.length === 3 && CONS_MODE !== 'all') { let best = null; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const d = Math.abs(pool[i].gdpW - pool[j].gdpW); if (!best || d < best.d) best = { d, i, j }; } cons = [pool[best.i], pool[best.j]]; note = 'n=3 ' + kind + ' — the two closest on world GDP (' + cons.map(r => r.rel.split('/').pop()).join(' + ') + ')'; }
   else note = 'n=' + pool.length + ' ' + kind + ' — the median of all';
   if (CONS_MODE === 'all') note += ' (--consensus all, NOT the ruled form, which reads the ' + ok.length + ' run(s) not past the barrier)';
   const band = (v, e) => { const i = e.findIndex(x => v < x); return i === -1 ? e.length : i; };

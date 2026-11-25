@@ -446,6 +446,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F298 | ⚠ **Every mod 1.2 build has dams without slots:** `emit_deposit_slots.mjs` rewrites the state-region files from vanilla after `emit_dams.mjs`, so the 181 dam slots are gone and the engine builds without a cap: 435–1,559 dam levels in 1936 (mod 1.1.1: 88, 0 slot breaches in ten runs), 6–27% of all construction points of 1900–35 (up to half the USA's) into electricity sold at 0.25–0.4 of base; the shortlist's dam share goes with world GDP (r −0.73 over ten runs; 1.23× at 1%, 0.77× at 30%), so the 1.2 readings F283–F297, the canon12b–d2 gap and the sizes of §10.132 stand on it. Against the goals, on the runs least touched: prices farthest, then tier 3 (textile and steel hosts hold the electric method's technology on 100% of shortlist levels and run it on 30–34%), then depeasantation of the leaders at the end and world GDP (≈1.2×) | `1.2.d2` runs 1–4, `g1152-canon12b` n=6, the older 1.2 books, mod 1.1.1 n=10, vanilla 1.15.2 n=8 | none (re-read) | here |
 | F299 | `1.2.d2` over four of seven centuries (the user stopped the batch; every reading carries F298's dam defect): world GDP 1.17× vanilla 1.15.2 (0.82, 1.31, 1.23, 1.11), one run past the barrier (Britain 1.49), loss 14.30 over all four; the main mines' minting 0.83× vanilla's in 1935, all gold's minting 0.81×, total 1.04×, per £ of GDP 0.90×; world population 1.03×; the hoard lighter than vanilla's at the median, the USA's and Britain's | session 20261124_111515 runs 1–4 of 5, vanilla 1.15.2 n=8 | directional; void for the dams' effects | here |
 | F300 | The engine's split of a region's resource slots: round(slots × land share), prime land weighted 5, impassable 0 (131 of 131 split 1836 states on vanilla's map, 151 of 153 on the mod's, the two others the two it cut). The five-year probe of `1.2.d2.1`: no "can only support" line, Witu's and Kaurna's wharves stand, every one of 17 error classes in `1.2.d2` or vanilla, `investment_pool` reads in the construction target's arithmetic (Qing +123 points in 1840, 6 sectors as before; great powers 0) | session 20261125_001709 (syntax probe), `1.2.d2` n=5, vanilla 1.15.2 n=8 | rule high; probe never economy data | here |
+| F301 | `1.2.d2.1` over three centuries, the first 1.2 book with capped dams: world GDP 1.36× vanilla 1.15.2 (1.05, 1.36, 1.47), all above the aim; one run past the barrier (Britain 4.30); Britain and the USA out of labour in every run (Britain 1923, 1909, 1931; the USA 1932, 1923, 1924) and hoarding 4–11 years later; T3 50.9% of tiered workers, industry prices 0.78 of 1900 (`1.2.d2` 32.5%, 0.90); 0 dam slot breaches, 70–88 dam levels; the pool term raises the leaders' points (÷ the old target 1.33 in 1928–35 against 1.11) and does not hold a hoard at full employment; loss 12.36 over all three | session 20261125_004246, n=3; vanilla 1.15.2 n=8, `1.2.d2` n=4 | medium that it overshoots, else directional; dams and term not separable | here |
 
 ---
 
@@ -25161,3 +25162,53 @@ target's own multipliers. Qing still holds 6 construction levels in 1841, as in 
 `wanted_construction_output`: no error line and the same expression as the neighbouring term, but the target itself cannot be read; the n = 3's points against target decide.
 
 **What it does NOT say.** Anything about the economy (§10.118). What the term does to Qing China after 1841: the target has multipliers after the term (traditionalism × 0.5, the mandate strategy × 0.1; whether Qing carries them was not read), so +123 need not be a target of 123; read it in the n = 3.
+
+## F301 — `1.2.d2.1` OVER THREE CENTURIES: THE FIRST 1.2 BOOK WITH CAPPED DAMS OVERSHOOTS (WORLD GDP 1.36× VANILLA'S, 1.05–1.47; ONE RUN OF THREE PAST THE BARRIER, BRITAIN 4.30), TIER 3 AND THE PRICE FALL REACH OR NEAR THEIR AIMS; THE POOL TERM RAISES THE LEADERS' CONSTRUCTION POINTS AND DOES NOT HOLD A HOARD ONCE LABOUR HAS RUN OUT (2026-11-25; about 8.5 h of game time)
+
+**Arms.** `{kind: config, config: config/mod_config.1.2.d2.1.json}` (sha256 `cdd438f6f8315069`, twin `208a4ef0ebd38697`), game 1.15.2, session `20261125_004246_g1152-1.2.d2.1-n3`, 3 × 1836→1936, all usable, no crash, no resume; against vanilla 1.15.2 n=8 (F274), beside
+`1.2.d2` n=4 (F299, dams without slots), not pooled. Two changes of weight at once (the dam slots, §10.135's pool term): the batch cannot separate them. Post-run preflight passes (L20 warns as always). Scripts and tables: the session's `reading_20261125/`.
+
+**The register.** The ruled form reads runs 1 and 3 (run 2 is past the barrier), which diverge by F114's test, so it grades nothing. The report reads the median of all three (`--consensus all`; since this day that mode takes the median of three runs too, where it took the two closest): claude.ai/artifact/4TMQHxrhYaBh8cLSpVEDpR (`REPORT.html` in the session).
+
+| | run 1 | run 2 | run 3 | median of three | `1.2.d2` (4) | vanilla 1.15.2 | aim |
+|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla, 1932–36 | 1.05 | 1.36 | 1.47 | 1.36 | 1.17 | 1 | 0.90–1.00 |
+| barrier (best ten-year mean of pool ÷ GDP) | 0.43 GBR | **4.30 GBR** | 0.36 USA | 1 of 3 past | 1 of 4 | 4 of 8 | none |
+| U\* 1913 · end: the USA | 51.9 · 0.7% | 22.4 · 0.3% | 12.7 · 0.3% | 22.4 · 0.3% | 31.8 · 14.0% | 28.8 · 1.1% | 25 · 15% |
+| Britain | 16.4 · 0.2% | 1.7 · 0.9% | 19.8 · 1.3% | 16.4 · 0.9% | 12.1 · 3.1% | 4.9 · 0.6% | 10 · 5% |
+| Germany | 56.2 · 47.8% | 62.9 · 26.8% | 59.9 · 26.1% | 59.9 · 26.8% | 48.6 · 5.4% | 38.3 · 2.8% | 20 · 20% |
+| the world | 62.3 · 44.2% | 51.2 · 36.2% | 59.1 · 37.1% | 59.1 · 37.1% | 58.3 · 41.4% | 53.0 · 36.8% | 60 · 50% |
+| industry prices 1935 ÷ 1900 | 0.78 | 0.72 | 0.80 | 0.78 | 0.90 | 0.89 | 0.75 |
+| T3 share of tiered workers (shortlist) | 50.9% | 49.0% | 51.6% | 50.9% | 32.5% | – | ÷ the others ≥ 1 |
+| members above half a GDP, 1935–36 | GBR 0.96 | GBR 5.68, USA 1.54 | USA 0.60, FRA 0.71 | 2 | 1 | 1.5 | 0 |
+| loss | 7.32 | (13.60) | 14.97 | 12.36 | 14.30 | | |
+
+World GDP by decade ÷ vanilla, 1846 … 1936, median: 1.00 1.01 1.03 0.95 0.90 0.94 0.96 1.02 1.28 1.34. The excess is output per worker (GDP per productive worker 1.35×), not jobs (W 1.02×); the shortlist's GDP 1.79×. GDP at base prices 1.60×. In 1900 the runs stand at 0.72, 1.18 and 0.93.
+
+**Other readings.** Old plants kept in their own market 96% (vanilla 112%), shrinking; industries whose better producers are abroad +26% (vanilla +21%). Misplaced capital 18% in 1926–36. Red flags 155 problem market-years (vanilla 161). Technologies: Britain 166 (vanilla 169), military 47 against 54, no tech-era-5 military technology in any run; the leader's share of a tier's technologies at its anchor 53 · 49 · 54%. Play 172, 168, 169 minutes, all cluster 1 (×1.01, directional). The 1836–45 raw supply: iron, lead, copper and oil outside vanilla's range.
+
+**The dams.** 0 slot breaches in three runs; 70, 81, 88 levels in 1935 (181 slots; `1.2.d2` 857, mod 1.1.1 88), 1% of the world's construction points of 1900–35 in each run. The shortlist's electricity in 1935: 61.9k a week made (`1.2.d2` 139.3k, vanilla 14.1k), bought by buildings 70.1k (59.6k); dams sell at 1.02 of base (0.39), power plants at 1.20 (1.34) on 594 levels (364), earning £40 a point a year (£26).
+Tier 3 rose where F298 §4 expected the repair to lower it: electricity is dearer and more of it is used. Not examined why.
+
+**When the leaders run out of labour** (U\* under 5% for good) and hoard (pool above half of GDP; above all of it):
+
+| | run 1 | run 2 | run 3 | vanilla |
+|---|---|---|---|---|
+| Britain | 1923; 1934; 1936 | **1909; 1918; 1920** | 1931; not by 1935; – | 1901–1924; 1922–32 in seven of eight; 1927–35 in six |
+| the USA | 1932; 1936; – | 1923; 1928; 1932 | 1924; 1935; – | 1921–30 in six, never in two; – ; – |
+
+Labour goes first in every case read here, by 4–11 years. In run 1 and run 3 the hoards are late and still climbing at the end.
+
+**The pool term.** It is zero for the leaders to about 1905–10 and small to the 1920s (run 1's Britain 1928 1,210 points, USA 1920 571). The members hold more points than the old target asks: points ÷ old target, medians over member-years of at least 2% of world GDP, 1928–35: 1.33 (`1.2.d2` 1.11, vanilla 1.13); Britain 1.37 (1.03; 1.04), the USA 1.60 (1.04; 1.00), so the AI answers the term. In 1930 the pool stood at 0.22–0.27 of GDP in the USA of runs 1 and 3 and in run 1's Britain, with an inflow of 16–34% of GDP and a private queue of 61–110 weeks. Once the labour is gone it does not hold: run 2's Britain.
+- **Run 2's Britain.** Laissez-faire in every reading of 1900–35, pool inflow 36% of GDP a year in 1900, 47–62% from 1914; GDP £530M in 1914 and £492–628M in every year after. Points 8,230 in 1916 → 13,420 in 1930–32; delivered 10,444 a week in 1916, 6,545 in 1917, 2,373–7,228 over 1918–32 but for 9,519 in 1926 (the private queue 14–31 weeks, staffing 0.86–0.97). The term asked 2,100 points in 1917 and 57,155 in 1935 (the debug line at £750 × 78). More sectors, standing ready with little work; the labour they hold (about 1,200 levels' worth) is no longer available to produce.
+- The term acts on small countries too (from 1838; run 1: Ceylon, Assam, Banjar, Mosquito in 77, 56, 87, 90 years), and on Qing China 10, 27 and 10 years.
+- `1.2.d2.1` uses £399 a point delivered in 1928–35 (`1.2.d2` 466, vanilla 494); the USA £331.
+
+**Predictions** (the schedule's). Dams: met, all three (0 breaches; 60–150 levels; 1%). World GDP median 1.15–1.35: missed by 0.01 above. Britain 0–3% and the USA under 10% at the end: met; the world 38–48%: missed (37.1). Electricity 0.8–1.3 of base: met (dams 1.02, power plants 1.20); tier 3 24–32%: missed (51). The term zero in most country-years: not read country by country; it acts on Britain from 1906–1913, on the USA from 1907–1911, on France in run 3 from 1922 (run 1 only in 1935–36) and on Germany in runs 2 and 3 from 1920 and 1924. Members above half a GDP fewer than 1.0: missed (2); median shortlist pool ÷ GDP under 0.4: met (0.38). Barrier 0 or 1, Britain by full employment: met. Prices 0.80–0.92: missed on the low side (0.78). No tech-era-5 military technology: met. Play 155–185: met.
+
+**Errors.** The wharf lines are gone. One `[1.15]` set at each run's start (`1.2.d2` six): the source is not established (the kept saves of earlier builds are listed, not proven). `remove_character_role` 17, 40, 24 a run (`1.2.d2` 42–57, vanilla 16–49); `Undefined event target diplomatic_play` in runs 1 and 3 (2 and 1 lines; `1.2.d2` in two of four, vanilla none), a vanilla war-goal script, cause not established.
+Run 2 has 31 lines of a vanilla AI trigger asking the capital of a country without one, through the research entries' placement and the dam decisions; 12 such lines in `1.2.d2`'s four runs. A reader comparing classes by raw text shows many one-off lines (names), none of a new kind.
+
+**Confidence.** Medium that the book overshoots (three of three above the aim; the runs' spread is 0.42). Directional on everything else: n = 3. Not established: what the dams and what the term contribute; why tier 3 reached half of the tiered workers; whether the term helps or hurts at full employment (a run on the repaired dams without it would say).
+
+**What it does NOT say.** Anything about mod 1.1.2. That the term is wrong: it raised the points as designed, and the Britains and USAs that hoard have no labour left (run 3’s hoarding France was not read for labour); that the term asks for more of what cannot be used in that state is an observation, not a ruling.
