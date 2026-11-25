@@ -1,0 +1,44 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-1.2.d3-n2",
+  "_why": "TWO CENTURIES OF THE CANON 1.2.d3 (§10.137, canonised 2026-11-25 before its runs): 1.2.d2.1 cooled by capital cost - cost slope C 2.0 -> 2.2 and cost1 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 that goes with C (§10.124 item 9) - A 2.35, B 1.64, in1 1.2, the deposits, the dams and the pool-size term unchanged. The user, 2026-11-25, on F303's proposal: \"Go with the recommended ladder for 1.2.d3. Build and go with n=2.\" Form: a fixed n = 2, every run plays to 1936, no vanilla arm, no stop watcher.",
+  "_arms": {
+    "canon": "{kind: config, config: config/mod_config.1.2.d3.json} - THE CANON (sha256 26524bbd8a9277d8f967, tree twin 6b43caaf03f14afd782f), a verbatim copy in config/mod_config.json; by field diff against 1.2.d2.1 59 building costs, 42 desire values and the record labels; nothing a build reads changed since the canonisation commit."
+  },
+  "_comparison": "The two runs of 1.2.d3: the register against vanilla 1.15.2 (n=8, F274), beside 1.2.d2.1 (n=3, F301), not pooled; the year each tracked country goes under 5% U* (lib_under.mjs); the sector split and the deposits' return per point (F303's readers, proposal_d3_20261125/); payback by tier (payback_by_decade.mjs); dam_slots.mjs (breaches must be 0); the ledger.",
+  "_predictions": {
+    "note": "Written before run 1, from F303: the corpus's lever readings (game 1.13 books) and F298's dam regression agree on -0.30 to -0.33 in ln world GDP. Directions argued; the magnitudes are extrapolations over a base of 1.05-1.47 (§2.8), and F228's C 2.0 once overshot its static estimate sevenfold.",
+    "world_gdp": "The two-run mean 0.80-1.05x vanilla 1.15.2, centred on 0.93 (1.2.d2.1: 1.36 at the median, 1.29 by the log mean); either run 0.70-1.20.",
+    "path": "Below 1.2.d2.1 from the 1870s on: 1886 at 0.75-0.85 (1.2.d2.1 0.90; the minor line's floor is 0.79), 1913 at 0.75-0.92 (1.02), no jump above 1.05 in 1926 (1.28).",
+    "depeasantation": "The world's U* 46-52% at the end (37.1), 61-65% in 1913 (59.1). Britain 1-30% at the end and the USA 5-40%, wide; a Britain under 5% for good about 1935 (sd 11 years) and a USA about 1938 (sd 7): at most one of the two Britains and at most one of the two USAs there before 1930. Germany 30-65% at the end, above its aim.",
+    "barrier_and_hoard": "0 of 2 past the barrier; 0 or 1 member above half its GDP a run (1.2.d2.1: 2).",
+    "tiers": "The shortlist's T3 share of tiered workers 36-46% (50.9%); t0 and t1 empty more slowly (F302); t3's payback 0.75-1.05 of t2's in 1920-30 (1.2.d2.1 0.70-0.89).",
+    "prices": "The industry-output aggregate's 1935 / 1900 at 0.78-0.88 (0.78), above the 0.75 aim.",
+    "extraction": "Unchanged recipes and costs: 80-100 GBP a point a year in 1935 (95; vanilla 96); coal output 0.50-0.70x vanilla's in 1935 (0.79); raw prices a little nearer vanilla's.",
+    "dams": "0 slot breaches.",
+    "military": "No tech-era-5 military technology in either run.",
+    "play_time": "Cluster 1, 150-180 min a run (not a reading during the iterations, §10.123)."
+  },
+  "_stop_rule": "None: a fixed-n batch, every run plays to 1936.",
+  "_cost": "2 x 1836 -> 1936, about 2 h 40 min - 3 h each: about 6 hours.",
+  "_launch_checklist": [
+    "The user's go-ahead: 2026-11-25, \"Build and go with n=2\".",
+    "No game running; STOP and NO_NEW_RUNS absent; nothing a build reads changed since the canonisation commit.",
+    "L3: the same metrics and tags as the 1.2.d2.1 batch, every per-market block bounded by the eleven tags' markets; no new metric.",
+    "Launch through tools/testbed/launch_detached.ps1 called directly from the PowerShell tool (L30); confirm the session folder; start the background waiter; smoke-check at about five minutes."
+  ],
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1", "1890.1.1", "1900.1.1", "1910.1.1", "1920.1.1", "1930.1.1", "1935.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 330
+  },
+  "setups": {
+    "canon": { "kind": "config", "config": "config/mod_config.1.2.d3.json" }
+  },
+  "runs": [
+    { "setup": "canon", "until": "1936.1.1" },
+    { "setup": "canon", "until": "1936.1.1" }
+  ]
+}
