@@ -97,8 +97,8 @@ canon unless `MOD_CONFIG=config/mod_config.six_rung.json` · *superseded by X*.
 
 ### config/ — the canon and its twin
 
-- **`config/mod_config.json`** — the canon: what `build.ps1` builds and deploys by default. **Today a verbatim copy of `config/mod_config.1.2.d2.1.json`
-  (sha256 `cdd438f6f831506976fb`, CLAUDE.md §4.1). Books are named by their debug version `major.minor.dN` since 2026-11-24, the number the user's decision
+- **`config/mod_config.json`** — the canon: what `build.ps1` builds and deploys by default. **Today a verbatim copy of `config/mod_config.1.2.d3.json`
+  (sha256 `26524bbd8a9277d8f967`, CLAUDE.md §4.1). Books are named by their debug version `major.minor.dN` since 2026-11-24, the number the user's decision
   (BALANCE_FRAMEWORK §10.134);** the rest of this entry describes the 1.0 canon. The 1.0 canon was a verbatim copy of
   `config/mod_config.jex-dam4s-rs-x25-m10ac-dpriv-wm99.json` (sha256 `728f2c7f84e6f467` since the 2026-10-21 polish). Four rungs per industry on
   tiers t0–t3 (anchors 1836 / 1875 / 1905 / 1940), 17 tiered industries / 56 rungs, of which six t0 rungs are 500-worker craft rungs and six
@@ -1079,6 +1079,9 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
   macroeconomics, elevator and paved roads held (90 / 220 / 200 administration levels, 130 / 310 levels of the largest urban centre),
   each follower mark a quarter; level 1 still regenerates `m12d-first`. `emit_research_events.mjs` words an entry's description "falls
   to a quarter" where its condition entry's follower mark is one.
+- **`tools/make_book12.mjs` `--cost-ratio`, `--cost1`, `--ai-ladder`** (2026-11-25, §10.137; the canon `1.2.d3` = the `1.2.d2.1` command with `--prefix d3 --name 1.2.d3 --cost-ratio 2.2 --cost1 1.2 --ai-ladder
+  413,1000,2420,5856`): the cost step per tier C, the one multiplier on every manufacturing rung's cost (passed to `make_ab_config.mjs` only when set; deposits keep `--deposit-cost-level`) and the desire ladder that goes
+  with C (§10.124 item 9: t1 = 1000, × 1.1 × C a tier). The defaults (2.0, 1, 455 / 1000 / 2200 / 4840) regenerate every earlier book.
 - **`tools/make_book12.mjs` `--name <major>.<minor>.d<n>[.<m>]`, `--country-effects 1`** (2026-11-24, §10.133, §10.134; the canon `1.2.d2` = `--prefix d2
   --name 1.2.d2 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75 --country-effects 1`): a debug-version name is
   recorded as `_debug_version`, which a debug build shows in the mod name and the init marker (`build.ps1`; a release build never); `--country-effects`

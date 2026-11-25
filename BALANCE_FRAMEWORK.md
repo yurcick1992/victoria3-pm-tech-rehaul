@@ -103,7 +103,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.133 | gold minting broadly follows vanilla: every gold rung mints 500 a level (vanilla's top 1,000 ÷ the mod's two slots per vanilla slot), the explosives lines half of vanilla's (62.5 / 125), so a fully built deposit mints what vanilla's does at each technology stage; for the next book, possibly re-decided later | in force for the next book; the canon `1.2.d2` since 2026-11-24, not measured (F296) |
 | 10.134 | `1.2.d2` canonised (§10.133's gold minting on `g1152-canon12b`); debug builds are numbered continuously, major.minor.dN, the number the user's decision (an extremely minor change a fourth number, 1.2.d2.1, or none): it is the book's name, file and record (`_debug_version`) and shows in a debug build's mod name and init marker; `1.2.d1` is read as `g1152-canon12b` | in force; the canon since 2026-11-24, not measured |
 | 10.135 | the AI's construction target (`wanted_construction_output`) gains a term on the investment pool's SIZE: the pool above a tenth of GDP ÷ (750 × 78), at least 0, beside the term on its income; no free-labour condition, the £750 unchanged; goes into `1.2.d2.1` | built into `1.2.d2.1` (2026-11-25, §10.136) |
-| 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon since 2026-11-25 (`cdd438f6`) |
+| 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
+| 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); its n = 2 playing |
 
 ---
 
@@ -6935,3 +6936,26 @@ nothing is seemingly introduced. If everything's OK, proceed with n=3. Otherwise
 `ai_construction` (new), `_debug_version` and record labels; the tree twin's `generated` stamp. The slots, the floor and the name are the build's. Commit `9c1b0219`.
 
 **A consequence for the older 1.2 books.** The slots and the floor are emitter changes, so a rebuild of `m12b-first` … `1.2.d2` now carries them too; their measured builds did not (F298).
+
+## §10.137 — `1.2.d3` CANONISED: THE ECONOMY COOLED BY CAPITAL COST (C 2.2, `cost1` 1.2); EXTRACTION LEFT AS IT IS (user-ruled 2026-11-25, after FINDINGS F303)
+
+**The user** asked for further balance tweaks for `1.2.d3`: *"Version 1.2.d2.1 clearly overshoots on economy. Check the extraction and pass judgment on whether it needs adjusting, or whether it references vanilla or reality reasonably
+well. If we're not diving into that again, then propose a new set of A/B/C/in1 to suppress the economy, get it back to 0.9-1.0 goals and much higher U\* (or, in other words, much later point of U\*=0, past game end in 1936)."* On Claude's
+proposal (F303): *"All right. Go with the recommended ladder for 1.2.d3. Build and go with n=2."*
+
+1. **Extraction is not touched.** The tiered deposits earn vanilla's return per construction point and a smaller share of world GDP; the excess of `1.2.d2.1` is factory capital on tiers 2 and 3 (F303 §1–§3). Held in reserve, not ruled: the
+   later deposit rungs' 5,000 workers a level (the deposits employ 12.0% of the workforce against vanilla's 9.6%), oil's 200 points.
+2. **The ladder:** C 2.0 → **2.2**, `cost1` 1 → **1.2** (§10.101.2, every manufacturing rung; the crafts follow through their divisor; the deposits, power plants, dams and everything outside the seventeen industries do not move). A 2.35,
+   B 1.64 and in1 1.2 (engines 1.0) stay. The manufacturing costs: t0 × 1.09, crafts 30 → 33, t1 × 1.20, t2 × 1.32, t3 × 1.45; on an 800-point industry 436 / 960 / 2,112 / 4,646 (from 400 / 800 / 1,600 / 3,200); merge hosts at their geometric midpoints.
+3. **The desire ladder follows C by §10.124 item 9's rule** (t1 = 1000, × 1.1 × C a tier): **413 / 1000 / 2420 / 5856**; crafts stay at 800.
+4. **Why the level and the slope together** (Claude's reasons, accepted with the proposal): A, B and C each take more from t3 than from t2, and t3's payback is already level with t2's at 1935's prices, so a slope alone large enough (C 2.4–2.5) would
+   make t2 the better plant; `cost1` leaves the ladder's ratios as they are, C adds the late bite. Not taken: A back to 2.20 (two thirds of the U\* gain for the same GDP), B up (the same, and more raw-material demand), in1 up (it moves the 1836 map, and t1 earns
+   nothing at the size needed), the four levers alone at A 2.30 and C 2.3 (tier 3 about 4 points lower, t3 no longer ahead of t2).
+5. **What it was told to cost:** the mid-century dips deeper (the 1886 point 0.75–0.85 expected against the 0.79 line), world U\* in 1913 at 61–65% (aim 60%), industry prices fall a little less, and at world GDP 0.95 about half the Britains would still go under 5% before
+   1936 (F303 §4). Expected world GDP about 0.93 (0.80–1.05).
+6. **Canonised before its runs; a fixed n = 2,** every run plays to 1936, no stop watcher, no vanilla arm, read against vanilla 1.15.2's eight runs (the schedule `g1152_1.2.d3_n2.json`, session `20261125_102801_g1152-1.2.d3-n2`).
+
+**The canon.** `config/mod_config.1.2.d3.json`, sha256 `26524bbd8a9277d8f96750f96cb1376b2164f4b25b26bc518ad943e62d0e25e2` (tree twin `6b43caaf03f14afd782f636b01fb38a8f5803ff1490460a8b4117e6bc6905372`), verbatim in
+`config/mod_config.json`; `node tools/make_book12.mjs --prefix d3 --name 1.2.d3 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856` (`--cost-ratio`, `--cost1` and `--ai-ladder` are new,
+their defaults regenerating every earlier book). Field diff against `1.2.d2.1`: 59 building costs, 37 desire values and 5 conditional ones, the `_artisan` and `_merge` records of them, `_debug_version` and record labels; the tree twin's `generated` stamp. In the build: the
+same lines of `01_industry.txt` and `06_urban_center.txt`, the mod's name and the init marker. Commit `58dddc36`.
