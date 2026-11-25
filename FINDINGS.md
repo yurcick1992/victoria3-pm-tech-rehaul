@@ -447,6 +447,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F299 | `1.2.d2` over four of seven centuries (the user stopped the batch; every reading carries F298's dam defect): world GDP 1.17× vanilla 1.15.2 (0.82, 1.31, 1.23, 1.11), one run past the barrier (Britain 1.49), loss 14.30 over all four; the main mines' minting 0.83× vanilla's in 1935, all gold's minting 0.81×, total 1.04×, per £ of GDP 0.90×; world population 1.03×; the hoard lighter than vanilla's at the median, the USA's and Britain's | session 20261124_111515 runs 1–4 of 5, vanilla 1.15.2 n=8 | directional; void for the dams' effects | here |
 | F300 | The engine's split of a region's resource slots: round(slots × land share), prime land weighted 5, impassable 0 (131 of 131 split 1836 states on vanilla's map, 151 of 153 on the mod's, the two others the two it cut). The five-year probe of `1.2.d2.1`: no "can only support" line, Witu's and Kaurna's wharves stand, every one of 17 error classes in `1.2.d2` or vanilla, `investment_pool` reads in the construction target's arithmetic (Qing +123 points in 1840, 6 sectors as before; great powers 0) | session 20261125_001709 (syntax probe), `1.2.d2` n=5, vanilla 1.15.2 n=8 | rule high; probe never economy data | here |
 | F301 | `1.2.d2.1` over three centuries, the first 1.2 book with capped dams: world GDP 1.36× vanilla 1.15.2 (1.05, 1.36, 1.47), all above the aim; one run past the barrier (Britain 4.30); Britain and the USA out of labour in every run (Britain 1923, 1909, 1931; the USA 1932, 1923, 1924) and hoarding 4–11 years later; T3 50.9% of tiered workers, industry prices 0.78 of 1900 (`1.2.d2` 32.5%, 0.90); 0 dam slot breaches, 70–88 dam levels; the pool term raises the leaders' points (÷ the old target 1.33 in 1928–35 against 1.11) and does not hold a hoard at full employment; loss 12.36 over all three | session 20261125_004246, n=3; vanilla 1.15.2 n=8, `1.2.d2` n=4 | medium that it overshoots, else directional; dams and term not separable | here |
+| F302 | Is the larger tier-3 share a symptom of overheating? In part: the old rungs empty where labour is gone (t1 workers × 0.72 in five years under 5% U* against 0.92–1.01 over 35%, in all four arms), by hiring and not by wages; the share's gain from that is bounded at about 6–9 of `1.2.d2.1`'s 52 points and is the same size in `1.2.d2`, so it does not explain the 17-point rise, which opens by 1905–15 before any shortage | `1.2.d2.1` n=3, `1.2.d2` n=4, `canon12b` n=6, `m12b` n=5, 1.1.1 n=10; no game time | high on the old rungs, medium on the share, low on the bound's size | here |
 
 ---
 
@@ -25212,3 +25213,36 @@ Run 2 has 31 lines of a vanilla AI trigger asking the capital of a country witho
 **Confidence.** Medium that the book overshoots (three of three above the aim; the runs' spread is 0.42). Directional on everything else: n = 3. Not established: what the dams and what the term contribute; why tier 3 reached half of the tiered workers; whether the term helps or hurts at full employment (a run on the repaired dams without it would say).
 
 **What it does NOT say.** Anything about mod 1.1.2. That the term is wrong: it raised the points as designed, and the Britains and USAs that hoard have no labour left (run 3’s hoarding France was not read for labour); that the term asks for more of what cannot be used in that state is an observation, not a ruling.
+
+## F302 — IS THE LARGER TIER-3 SHARE A SYMPTOM OF OVERHEATING? IN PART: LABOUR SCARCITY EMPTIES THE OLD RUNGS (T1 −28% IN FIVE YEARS UNDER 5% U\* AGAINST −7 TO +11% ABOVE 35%) AND BOUNDS ABOUT 6–9 OF `1.2.d2.1`'S 52 POINTS, BUT NOT THE RISE FROM `1.2.d2`, WHICH BEGINS BEFORE ANY COUNTRY IS SHORT OF LABOUR (2026-11-25; no game time)
+
+**The question** (the user, 2026-11-25): *"I suspect that better obsolescence (larger share of t3 workers) is exactly the symptom of overheating: there's no labour left except when lower tiers shed them, wages rise, old rungs die. Can you check this materially?"*
+
+**Arms and reading.** Yearly summaries 1890–1936, shortlist members (Germany read through its forms), manufacturing only, tier by the rung's own tier with merged hosts split by method: `1.2.d2.1` n=3, `1.2.d2` n=4, `canon12b` n=6, `m12b-first` n=5, mod 1.1.1 on 1.15.1 n=10. Scripts and extracts: the n = 3 session's `reading_20261125/t3/`. Overlapping five-year windows are not independent observations; their n says how many were read, not how strong the test is.
+
+**1 · The old rungs: yes.** Shortlist members of at least 2% of world GDP, five-year change of workers, 1905–30, by U\* at the start:
+
+| arm | tier | U\* 0–5% | 5–15% | 15–35% | over 35% |
+|---|---|---|---|---|---|
+| `1.2.d2.1` | t0 · t1 · t2 | 0.65 · 0.72 · 0.97 | 0.57 · 0.62 · 1.02 | 0.67 · 0.78 · 1.17 | 0.85 · 0.93 · 1.24 |
+| `1.2.d2` | | 0.57 · 0.72 · 0.99 | 0.54 · 0.75 · 1.08 | 0.69 · 0.92 · 1.18 | 0.92 · 1.01 · 1.15 |
+| `canon12b` | | 0.57 · 0.72 · 1.01 | 0.79 · 0.90 · 1.04 | 0.78 · 0.88 · 1.04 | 0.85 · 0.92 · 1.10 |
+| mod 1.1.1 | | 0.64 · 0.91 · 1.01 | 0.72 · 0.94 · 1.07 | 0.75 · 1.04 · 1.21 | 0.88 · 1.11 · 1.29 |
+
+The rule holds in all four arms. The t1 plants that stand are half empty or worse where labour is scarce (`1.2.d2.1` occupancy 28% under 5% U\*, 76% over 35%). In the shortlist's new capacity tier 3 is 74% under 5% U\* and 47% over 35% (all five arms; 1.1.1 70 and 29, `1.2.d2` 80 and 46, `1.2.d2.1` 95 and 54, `canon12b` 96 and 76).
+
+**2 · The wage part: not seen.** The base wage grows 4–15% in five years in every labour state, no faster where labour is gone (under 5%: 1.05–1.08; 15–35%: 1.08–1.15), and t1 plants' profit per worker is no lower there (£0.11–0.17 a week against 0.09–0.12). What differs is the staffing, so the old rungs lose workers, they do not lose money. Limits: the base wage is not the wage a plant pays, the profit is of the plants that stand, and the rungs that closed are not in it.
+
+**3 · The share: partly.** The T3 share grows no faster where labour is gone: over five years +3.6 points under 5% U\*, +5.7 at 5–15%, +5.9 at 15–35%, +5.1 over 35% (all arms); T3 workers × 1.20, 1.41, 1.60, 1.57. Stratified by period and by the starting T3 capacity (10–30%), the same: under 5% the share gains 2.9, 3.2, 4.5 points against 7.3, 7.4, 6.2 at 15–35%. In the five years after the crossing of 5%, 42% of the leaders' new T3 workers were matched by a loss of old ones in `1.2.d2.1` (+4.05M and −1.71M) and 24% in `1.2.d2`; in the five years before it, T3 gained more (7.45M) while the old total hardly moved (−0.11M).
+- *The bound.* If, from the crossing of 5% U\* on, every member's old workers had grown 13% per five years (about the rate of members with labour) and T3 had not changed, the shortlist's T3 share of 1935 would be 45.3% and not 51.7 (`1.2.d2` 29.1 and 34.6, 1.1.1 24.8 and 33.8, `canon12b` 35.8 and 40.3); from 15% on 43.2, 25.5, 24.0, 32.8. Holding T3 fixed overstates it: with labour T3 grows faster too.
+- *The level.* Keeping every country's old workers at their peak, pooled, moves `1.2.d2.1` from 51.7 to 50.9.
+
+**4 · What overheating does not explain.** `1.2.d2.1` is 17 points above `1.2.d2` in 1935; after the bounds the gap is still 16–18. Its lead opens first: 15% against 8% in 1905 and 23% against 17% in 1915, at U\* 38% and 26% (`1.2.d2` 40% and 32%), and from 1915 to 1925 it goes to 42% against 24% at 12% against 22%. At U\* above 15% `1.2.d2.1` gains 8 points in five years where `1.2.d2` gains 3–5. `1.2.d2`'s two Americas, under 5% since 1919 and 1921, stand at 10–14% T3 ten years later. Mod 1.1.1 is the hottest arm (shortlist U\* 2.8% in 1935) and has 33.8%.
+Across runs of one arm the two go together: r(T3 share, U\*) −0.50 (1.1.1, n=10), −0.60 (`canon12b`, n=6), −0.25 (`m12b`, n=5), and +0.84 in `1.2.d2` (n=4).
+Not examined: what makes `1.2.d2.1` build tier 3 earlier (the electricity, the larger construction, the technology).
+
+**Confidence.** High that the old rungs' emptying follows labour (four arms, the same direction); medium that the share's gain over `1.2.d2` does not come from it (three runs against four); low on the size of the bound, an argument about what would have happened.
+
+**What it means for the readings.** The register's T0 and old-plants terms read partly as labour scarcity on a hot book, and flatter it; T3 reads so to a smaller degree (6–9 points of 52). A cooled book should be expected to show slower emptying of t0 and t1. Nothing is ruled.
+
+**What it does NOT say.** Which of the dams and the pool term raised tier 3. Anything about the consumer chains by themselves (manufacturing is pooled). That a cooler book keeps T3 at 43–45%: the bound holds T3 fixed.
