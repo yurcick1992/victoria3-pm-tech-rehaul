@@ -3,6 +3,12 @@
 //
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
+//        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840]
+//
+// --cost-ratio, --cost1, --ai-ladder (BALANCE_FRAMEWORK §10.137, ruled 2026-11-25; the defaults regenerate every earlier book): the cost
+//   step per tier C (make_ab_config --cost-ratio), the one multiplier on every manufacturing rung's cost (make_ab_config --cost1, §10.101.2;
+//   the crafts follow through their divisor, the deposits carry their own --deposit-cost-level) and the desire ladder that goes with C
+//   (§10.124 item 9: t1 = 1000, x 1.1 x C a tier).
 //
 // --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
 //   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
@@ -69,6 +75,11 @@ const NAVAL_LOWERED = +opt('--naval-lowered', '0.8');
 const TECH_PASS_LEVEL = +opt('--tech-pass', '0'); if (![0, 1, 2].includes(TECH_PASS_LEVEL)) throw new Error('--tech-pass 0 | 1 | 2');
 const TECH_PASS = TECH_PASS_LEVEL >= 1;
 const A_STEP = opt('--A', '2.2'), CRAFT_DIV = opt('--craft-cost-div', '50'), DEP_LEVEL = opt('--deposit-cost-level', '1'), EFFECTS = opt('--country-effects', '0');
+const C_STEP = opt('--cost-ratio', '2.0'), COST1 = opt('--cost1', '1'), AI_LADDER = opt('--ai-ladder', '455,1000,2200,4840');
+if (!(+C_STEP > 1)) throw new Error('--cost-ratio <the cost step per tier, > 1>');
+if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
+if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
+const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
@@ -92,12 +103,12 @@ const T4 = `${P}-tier4`;
 // ---- the canon's chain, with the 1.2 structure, slope, desire and the quarter ------------------------------------------------------------
 run(['tools/make_tier4_config.mjs', '--insert', 'motor'], { TIER4_SUFFIX: T4 });
 run(['tools/make_tier4_techs.mjs', ...(TECH_PASS ? ['--prereq-swap', 'pumping-engines'] : [])], { TIER4_SUFFIX: T4 });
-run(['tools/make_ab_config.mjs', '--base', `config/mod_config.${T4}.json`, '--A', A_STEP, '--B', '1.64', '--in0', '1.2', '--cost-ratio', '2.0',
-  '--in0-for', 'motor:1', '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', '455,1000,2200,4840', '--ai-defines',
+run(['tools/make_ab_config.mjs', '--base', `config/mod_config.${T4}.json`, '--A', A_STEP, '--B', '1.64', '--in0', '1.2', '--cost-ratio', C_STEP, ...(COST1_SET ? ['--cost1', COST1] : []),
+  '--in0-for', 'motor:1', '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', AI_LADDER, '--ai-defines',
   'MONEY_SPENDING_CONSTRUCTION_TOO_LARGE_INVESTMENT_POOL_FACTOR=0.95,MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD=1.0,MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD=2.0,CONSTRUCTION_MAX_NUM_PRODUCTION_BUILDING_CONSTRUCTIONS_SCALED=0.1,PRODUCTION_BUILDING_LONG_CONSTRUCTION_TIME_THRESHOLD=160,PRODUCTION_BUILDING_VERY_LONG_CONSTRUCTION_TIME_THRESHOLD=240',
   '--bar-months', '24', '--anchor-for', 'food:1,textile:1,furniture:1,glass:1,tooling:1,paper:1,fertilizer:1,explosives:1,steel:1,motor:1,automotive:1,arms:1,artillery:1,munition:1,synthetics:1,electrics:1,art_academy:1',
   '--down-step', '1.5', '--in1-pop', '1.2', '--mix-scale', 'pm_electric_engines:electricity:0.25,pm_diesel_engines:oil:0.25', '--suffix', `${P}-ab`,
-  '--variant', `${P}-ab|the canon's A/B book (e1a12-ai1135-m10ac)|BALANCE_FRAMEWORK 10.116, 10.117, 10.124 (the mod 1.2 book)|C 2.0, the desire ladder 455/1000/2200/4840, the motor insertion (Compound Engines) and the quarter${A_SET ? `; A ${A_STEP} (BALANCE_FRAMEWORK 10.132)` : ''}`]);
+  '--variant', `${P}-ab|the canon's A/B book (e1a12-ai1135-m10ac)|BALANCE_FRAMEWORK 10.116, 10.117, 10.124 (the mod 1.2 book)|C ${C_STEP}, the desire ladder ${AI_LADDER.replace(/,/g, '/')}, the motor insertion (Compound Engines) and the quarter${A_SET ? `; A ${A_STEP} (BALANCE_FRAMEWORK 10.132)` : ''}${COST1_SET ? `; cost1 ${COST1}` : ''}${C_SET || COST1_SET ? ' (BALANCE_FRAMEWORK 10.137)' : ''}`]);
 run(['tools/make_trade_config.mjs', '--base', b('ab'), '--suffix', `${P}-trade`, '--ruled-by', 'user 2026-10-01: the e1-anchor book on the canon\'s trade table (x1)']);
 run(['tools/make_dam_config.mjs', '--base', b('trade'), '--suffix', `${P}-dams`]);
 { const f = b('dams'); const j = JSON.parse(readFileSync(f, 'utf8'));
@@ -221,7 +232,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
     rulings: {
       'motor ladder (insert motor)': '§10.116 ruling 4, §10.116.2 (Compound Engines on pumpjacks, shown as Pumping Engines)',
-      'C 2.0': '§10.117', 'AI desire 455/1000/2200/4840': '§10.124 item 9', 'the quarter (mix-scale)': '§10.116 ruling 3', 'engines lift 1.0': '§10.124 item 5',
+      ...(C_SET ? { [`C ${C_STEP}`]: '§10.137 (ruled 2026-11-25)' } : { 'C 2.0': '§10.117' }), [`AI desire ${AI_LADDER.replace(/,/g, '/')}`]: AI_SET ? '§10.124 item 9, §10.137' : '§10.124 item 9', 'the quarter (mix-scale)': '§10.116 ruling 3', 'engines lift 1.0': '§10.124 item 5',
       'tiered deposits, cost step 1.3': '§10.115, §10.124 items 2/6/7/9, §10.125',
       'logging not a deposit; the 1836 pair (start_1836 pair); electric saw mills on the world gate': '§10.126',
       'research_events.mark_rule higher': '§10.119 item 6a', 'research_events.entry_weight_rule 0.8 / 0.5, tick': '§10.119 item 3 (ruled 2026-11-21)',
@@ -232,6 +243,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(TECH_PASS_LEVEL >= 2 ? { 'the administration and urban-centre holds, followers a quarter': '§10.131 (ruled 2026-11-22)' } : {}),
       ...(POOL_WEEKS ? { [`ai_construction.pool_size_term, ${POOL_WEEKS} weeks`]: '§10.135 (ruled 2026-11-24)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
+      ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: '§10.137 (ruled 2026-11-25), §10.101.2' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };
   writeFileSync(b('pre'), JSON.stringify(j));
