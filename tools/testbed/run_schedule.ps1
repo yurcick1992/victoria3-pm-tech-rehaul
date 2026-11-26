@@ -419,7 +419,7 @@ foreach ($p in $plan) {
     if (-not $p.continue_save) { continue }
     $sp = $setups.$($p.setup)
     $xm = Get-SetupExternalMod $p.setup
-    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) `
+    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) -DefinesOverlay $(if ([string](Val $sp "defines_overlay" "")) { [string](RepoPath (Val $sp "defines_overlay" "")) } else { "" }) `
                           -ConfigPath (Get-SetupConfigPath $sp) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot `
                           -ExternalPath $xm.Path -ExternalSha $xm.Sha
 }
@@ -719,7 +719,7 @@ foreach ($p in $plan) {
         # working tree can all have moved since (the L10 failure), and this is the last moment it costs nothing.
         try {
             $xm = Get-SetupExternalMod $p.setup
-            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) `
+            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) -DefinesOverlay $(if ([string](Val $setupSpec "defines_overlay" "")) { [string](RepoPath (Val $setupSpec "defines_overlay" "")) } else { "" }) `
                                   -ConfigPath ([string]$resolved.Config) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot -Quiet `
                                   -ExternalPath $xm.Path -ExternalSha $xm.Sha
         } catch {
@@ -756,7 +756,12 @@ foreach ($p in $plan) {
     if ($p.continue_save) {
         $sbLayout = Test-SameBookLayout -ModPath $resolved.ModPath -ParentState $p.same_book.ParentState -ParentDir $p.same_book.ParentDir -SpecFile $specFile
         # the defines-probe continuation (lib_same_book.ps1) is checked by what the built mod is, not against the parent fingerprint
-        if ($p.defines_probe) { $sbLayout = Test-DefinesProbeLayout -ModPath $resolved.ModPath }
+        if ($p.defines_probe -and -not $p.same_book.BookParent) { $sbLayout = Test-DefinesProbeLayout -ModPath $resolved.ModPath }
+        if ($p.defines_probe -and $p.same_book.BookParent -and $sbLayout.Ok) {
+            # a book parent's defines probe: the book matched the parent's fingerprint above; now the defines file, the only addition
+            $dpAdd = Add-DefinesProbeFile -ModPath $resolved.ModPath -DefinesOverlay $p.same_book.DefinesOverlay -Repo $Repo
+            $sbLayout = @{ Ok = $dpAdd.Ok; Basis = 'defines_probe_book'; Message = "$($sbLayout.Message); $($dpAdd.Message)" }
+        }
         if (-not $sbLayout.Ok) {
             Log "SAME-BOOK CHECK FAILED after the build of run $($p.index) (L54, BALANCE_FRAMEWORK 10.118): $($sbLayout.Message). Parent: $($p.same_book.ParentDir). Nothing was launched - aborting schedule" "ALERT"
             $abort = $true; $fatalExit = 3

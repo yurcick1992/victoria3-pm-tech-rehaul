@@ -1,0 +1,584 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-night",
+  "_why": "THE OVERNIGHT AI-DEFINES PROBE (the user, 2026-11-26: until 7:30 local, \"get good understanding on how everything works\" and \"build and test an approach that follows profit in most circumstances (and when it doesn't, it doesn't choose stuff terribly bad)\"; no strong change to base values; stickiness only if needed; judged on decision quality first; extend the continuations to 1.2.d3). Six saves (vanilla 1.15.2 run 5 1880, 1907, 1917 and run 1 1928; 1.2.d3 run 6 1914 and 1928) x six define arms, two-year defines-probe continuations (BALANCE_FRAMEWORK 10.118.1; the book parents carry their exact book plus the defines file). From the determinism finding of 20261126_221417 (legs from one save and one config are bit-identical; a 0.1% profit-factor change stays identical for three years): two-year legs from one save are exact pairs, so a choice that differs between an arm and c_van at the same save is the define change and nothing else. ENGINE probes, never economy data.",
+  "_arms": {
+    "c_van": "{kind: overlay, config: tools/testbed/overlays/pmai_c_van.json}",
+    "m_c_van": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_van.json",
+    "c_cand": "{kind: overlay, config: tools/testbed/overlays/pmai_c_cand.json}",
+    "m_c_cand": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_cand.json",
+    "c_nolab": "{kind: overlay, config: tools/testbed/overlays/pmai_c_nolab.json}",
+    "m_c_nolab": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_nolab.json",
+    "c_candp1": "{kind: overlay, config: tools/testbed/overlays/pmai_c_candp1.json}",
+    "m_c_candp1": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_candp1.json",
+    "c_candp10": "{kind: overlay, config: tools/testbed/overlays/pmai_c_candp10.json}",
+    "m_c_candp10": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_candp10.json",
+    "c_cand6": "{kind: overlay, config: tools/testbed/overlays/pmai_c_cand6.json}",
+    "m_c_cand6": "{kind: config, config: config/mod_config.1.2.d3.json} + the defines file of tools/testbed/overlays/pmai_c_cand6.json"
+  },
+  "_comparison": "Paired against c_van from the same save: where an arm active method differs from c_van, which is more profitable (after wages, at c_van prices of the same year; per worker in states with under 10% free labour); the share of each arm switches that lower profit; the most_productive groups (administration, barracks, construction, universities, railways) against c_van; GDP and U* by country at the end of the leg.",
+  "_predictions": {
+    "c_cand": "where it departs from c_van, its method is the more profitable in at least 65% of cases in labour-rich states and at least 55% per worker in labour-short ones; most_productive groups identical to c_van (no base-value or stickiness change)",
+    "c_nolab": "departures more profitable per level than c_cand everywhere, less per worker in labour-short states",
+    "c_candp1": "departs from c_van less than c_cand; its departures about as good",
+    "c_candp10": "between c_candp1 and c_cand",
+    "c_cand6": "more labour-saving departures than c_cand in labour-short states; worse per level there, better per worker"
+  },
+  "_stop_rule": "none; NO_NEW_RUNS at 07:00 local stops new legs",
+  "_cost": "36 x 2-year legs, about 4.5-5 h with builds and loads",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (L30), with -KeepSaves.",
+    "The book legs rebuild 1.2.d3 each time (a full build).",
+    "Never economy data."
+  ],
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "c_van": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_van.json"
+    },
+    "m_c_van": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_van.json"
+    },
+    "c_cand": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_cand.json"
+    },
+    "m_c_cand": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_cand.json"
+    },
+    "c_nolab": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_nolab.json"
+    },
+    "m_c_nolab": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_nolab.json"
+    },
+    "c_candp1": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_candp1.json"
+    },
+    "m_c_candp1": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_candp1.json"
+    },
+    "c_candp10": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_candp10.json"
+    },
+    "m_c_candp10": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_candp10.json"
+    },
+    "c_cand6": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_c_cand6.json"
+    },
+    "m_c_cand6": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_c_cand6.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "c_van",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "c_cand",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "c_nolab",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "c_candp1",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "c_candp10",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "c_cand6",
+      "until": "1882.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1880-01-01__ep2_before.v3",
+      "continue_expect_after": "1879.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1880.2.1",
+        "1881.7.1"
+      ],
+      "_save": "V1880"
+    },
+    {
+      "setup": "m_c_van",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "m_c_cand",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "m_c_nolab",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "m_c_candp1",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "m_c_candp10",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "m_c_cand6",
+      "until": "1916.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1",
+        "1915.7.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "c_van",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_cand",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_nolab",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_candp1",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_candp10",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_cand6",
+      "until": "1909.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "c_van",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "c_cand",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "c_nolab",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "c_candp1",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "c_candp10",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "c_cand6",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "m_c_van",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_c_cand",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_c_nolab",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_c_candp1",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_c_candp10",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_c_cand6",
+      "until": "1930.1.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "c_van",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "c_cand",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "c_nolab",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "c_candp1",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "c_candp10",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "c_cand6",
+      "until": "1919.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1",
+        "1918.7.1"
+      ],
+      "_save": "V1917"
+    }
+  ]
+}

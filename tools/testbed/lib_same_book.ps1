@@ -127,6 +127,12 @@ function Get-SameBookPlan {
         $checkpoint   = ($cpRaw -eq $true)
         $continuation = [bool]([string](SbProp $r 'continue_save' ''))
         $parent       = [string](SbProp $r 'parent' '')
+        # the defines-probe continuation (BALANCE_FRAMEWORK 10.118.1): an engine probe, recorded run_kind probe:defines, which the readers drop
+        $dpRaw = SbProp $r 'defines_probe'
+        if ($null -ne $dpRaw -and $dpRaw -isnot [bool]) { throw "${where}: `"defines_probe`" must be true or false. $rule" }
+        $definesProbe = ($dpRaw -eq $true)
+        if ($definesProbe -and -not $continuation) { throw "${where}: `"defines_probe`" is a form of continuation - it needs continue_save + parent. $rule" }
+        if ($definesProbe -and ($probe -or $checkpoint)) { throw "${where}: `"defines_probe`" with `"probe`" or `"checkpoint`" - a defines probe is its own run kind (probe:defines). $rule" }
 
         if ($probe -and $checkpoint)   { throw "${where}: both `"probe`" and `"checkpoint`" - a probe is never economy data and is never continued into a full run; a checkpoint leg IS the start of one. Choose one. $rule" }
         if ($probe -and $continuation) { throw "${where}: a continuation (continue_save) must not carry `"probe`" - it plays on a measured run's world, on that run's book. $rule" }
@@ -139,13 +145,13 @@ function Get-SameBookPlan {
             $auto = [string](SbProp $r 'autosave_interval' $defAuto)
             if ($auto -eq 'never') { throw "${where}: a checkpoint leg with autosave_interval 'never' - the game would write no save to continue from." }
         }
-        if ($bookKinds -contains $kind -and $short -and -not $probe -and -not $checkpoint) {
+        if ($bookKinds -contains $kind -and $short -and -not $probe -and -not $checkpoint -and -not $definesProbe) {
             $what = if ($continuation) { "a continuation that stops at $until, before full_until ($fullUntil), is a middle leg and must say `"checkpoint`": true" }
                     else { "it stops at $until, before full_until ($fullUntil), and is neither a probe nor a checkpoint leg" }
             throw "${where}: a SHORT RUN ON A BOOK - $what. $rule"
         }
 
-        $runKind = if ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
+        $runKind = if ($definesProbe) { 'probe:defines' } elseif ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
         $out += [ordered]@{ index = $i; setup = $sid; setup_kind = $kind; until = $until; full_until = $fullUntil
                             run_kind = $runKind; probe = $probe; checkpoint = $checkpoint; continuation = $continuation }
     }
@@ -422,7 +428,8 @@ function Assert-SameBookContinuation {
         [string]$ConfigPath = '', [string]$Parent, [string]$Repo, [string]$SessionsRoot,
         [string]$Game = '', [switch]$Quiet,
         [string]$ExternalPath = '', [string]$ExternalSha = '',  # kind 'external': the third-party mod and its layout fingerprint
-        [switch]$DefinesProbe   # the defines-probe continuation (see Get-DefinesProbeConfigProblems): a control save under a defines-only overlay
+        [switch]$DefinesProbe,  # the defines-probe continuation (see Get-DefinesProbeConfigProblems): a control save under a defines-only overlay
+        [string]$DefinesOverlay = ''   # a CONFIG parent's defines probe: the pm_ai_defines overlay config whose defines file joins the book
     )
     $s = [string][char]0xA7
     $head = "run #$Index (setup '$SetupId'): a continuation must build what its parent ran (the same-book rule, BALANCE_FRAMEWORK ${s}10.118, landmine L54)"
@@ -432,6 +439,42 @@ function Assert-SameBookContinuation {
     $bs = Join-Path $parentDir 'build_state.json'
     if (-not (Test-Path -LiteralPath $bs)) { throw "$head - the parent has no build_state.json: $bs. What it ran is not on record, so its book cannot be verified." }
     $state = Get-Content -LiteralPath $bs -Raw -Encoding UTF8 | ConvertFrom-Json
+
+    if ($DefinesProbe -and [string](SbProp (SbProp $state 'deterministic') 'arm' '') -eq 'config') {
+        # A CONFIG PARENT'S DEFINES PROBE (user-ruled 2026-11-26, "Yes, extend it to 1.2.d3"): the exact book the parent ran, plus the
+        # one defines file. Every same-book check of a config continuation stands (arm, book sha256, tree twin, game version, a clean
+        # parent build); the commit-drift check stands too, but a build.ps1 change consisting only of added lines that name the
+        # pm_ai_defines overlay (the overlay branch's path declaration, which a config build never runs) is verified and allowed.
+        # After the build the scheduler compares the book's content fingerprint with the parent's, then adds the defines file
+        # (Add-DefinesProbeFile) and checks it is the only addition.
+        $problems = @(); $notes = @()
+        if ($SetupKind -ne 'config') { $problems += "DEFINES PROBE: the parent ran a book (arm config), this setup is kind '$SetupKind' - a config parent's defines probe builds that book (kind config) plus defines_overlay" }
+        $problems += @(Get-DefinesProbeConfigProblems -SetupKind 'overlay' -ConfigPath $DefinesOverlay)
+        $cfgSha = Get-SameBookFileSha $ConfigPath; $treePath = Get-SameBookTreeTwinPath -ConfigPath $ConfigPath -Repo $Repo; $treeSha = Get-SameBookFileSha $treePath
+        $gameVer = Get-SameBookGameVersion -Game $Game
+        $t = Test-SameBookContinuation -ParentState $state -SetupKind 'config' -ConfigPath $ConfigPath -ConfigSha $cfgSha -TreePath $treePath -TreeSha $treeSha -GameVersion $gameVer
+        $problems += @($t.Problems); $notes += @($t.Notes)
+        $commit = [string](SbProp (SbProp (SbProp $state 'deterministic') 'repo') 'commit' '')
+        $drift = Get-SameBookBuildDrift -Repo $Repo -Commit $commit
+        if (-not $drift.Ok) { $problems += "BUILD PATHS: cannot be verified - $($drift.Error)" }
+        else {
+            foreach ($path in @($drift.Committed)) {
+                $ok = $false
+                if ($path -eq 'tools/build.ps1') {
+                    $d = Invoke-SbGit -Repo $Repo -GitArgs @('diff', '--unified=0', $commit, 'HEAD', '--', 'tools/build.ps1')
+                    $chg = @($d.Lines | Where-Object { $_ -match '^[+-]' -and $_ -notmatch '^(\+\+\+|---) ' })
+                    $ok = ($d.Code -eq 0 -and $chg.Count -gt 0 -and -not @($chg | Where-Object { $_ -notmatch '^\+.*pm_ai_defines' }).Count)
+                    if ($ok) { $notes += "build paths: tools/build.ps1 differs from $commit only by $($chg.Count) added line(s) naming pm_ai_defines (the overlay branch's path declaration, which a config build does not run)" }
+                }
+                if (-not $ok) { $problems += "BUILD PATHS: $path changed between the parent's commit $commit and HEAD - the same config would no longer build the parent's mod" }
+            }
+            if (@($drift.Dirty).Count) { $problems += "BUILD PATHS: uncommitted or untracked file(s) among what builds the mod: $(@($drift.Dirty) -join ', ')" }
+        }
+        $notes += "defines probe: the parent's book $(Split-Path $ConfigPath -Leaf) plus the defines file of $(if ($DefinesOverlay) { Split-Path $DefinesOverlay -Leaf } else { "(no defines_overlay)" }); after the build the book's content fingerprint is compared with the parent's and the defines file must be the only addition"
+        if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
+        if ($problems.Count) { throw ("$head - a DEFINES-PROBE continuation of a book, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = $cfgSha; TreePath = $treePath; TreeSha = $treeSha; GameVersion = $gameVer; DefinesProbe = $true; DefinesOverlay = $DefinesOverlay; BookParent = $true }
+    }
 
     if ($DefinesProbe) {
         # THE DEFINES-PROBE CONTINUATION (user-ruled 2026-11-26): the parent ran no book, so the book and commit checks give way to
@@ -596,4 +639,32 @@ function Test-DefinesProbeLayout {
     $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" }
            else { "DEFINES PROBE layout check FAILED: " + ($problems -join '; ') }
     return @{ Ok = $ok; Basis = 'defines_probe'; Mine = ''; Parent = ''; Message = $msg }
+}
+
+# A config parent's defines probe, after the book's own fingerprint check: write the defines file into the built mod with
+# probe_overlay.mjs, then require that the file is the only change (the content fingerprint, which skips zzz_v3tb_* files, unchanged;
+# exactly one new file; its lines only PRODUCTION_METHOD_* defines). Returns @{ Ok; Message }.
+function Add-DefinesProbeFile {
+    param([string]$ModPath, [string]$DefinesOverlay, [string]$Game = '', [string]$Repo)
+    if (-not $Game) { $Game = if ($env:VIC3_GAME) { $env:VIC3_GAME } else { 'C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game' } }
+    $before = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName })
+    $shaBefore = Get-SameBookLayoutSha -Dir $ModPath -ContentOnly
+    $po = Join-Path $Repo 'tools\testbed\probe_overlay.mjs'
+    $out = & node $po --config $DefinesOverlay --mod $ModPath --game $Game 2>$null
+    $code = $LASTEXITCODE; $global:LASTEXITCODE = 0
+    if ($code -ne 0) { return @{ Ok = $false; Message = "probe_overlay.mjs failed (exit $code) for $DefinesOverlay" } }
+    $after = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName })
+    $new = @($after | Where-Object { $before -notcontains $_ } | ForEach-Object { $_.Substring($ModPath.TrimEnd('\', '/').Length + 1).Replace('\', '/') })
+    $problems = @()
+    if (@($new).Count -ne 1 -or $new[0] -ne $DEFINES_PROBE_FILE) { $problems += "the defines probe added $(@($new).Count) file(s) ($($new -join ', ')), expected exactly $DEFINES_PROBE_FILE" }
+    if ((Get-SameBookLayoutSha -Dir $ModPath -ContentOnly) -ne $shaBefore) { $problems += "the book's content fingerprint changed when the defines file was added" }
+    $f = Join-Path $ModPath $DEFINES_PROBE_FILE
+    if (Test-Path -LiteralPath $f) {
+        $lines = @((Get-Content -LiteralPath $f -Encoding UTF8) | ForEach-Object { ($_ -replace '^\uFEFF', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if (-not $lines.Count -or $lines[0] -ne 'NAI = {' -or $lines[-1] -ne '}') { $problems += "the defines file is not one NAI block" }
+        $bad = @($lines | Select-Object -Skip 1 | Select-Object -SkipLast 1 | Where-Object { $_ -notmatch '^PRODUCTION_METHOD_[A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$' })
+        if ($bad.Count) { $problems += "the defines file holds line(s) that are not PRODUCTION_METHOD_* defines: $($bad -join ' | ')" }
+    }
+    if ($problems.Count) { return @{ Ok = $false; Message = "DEFINES PROBE (book) FAILED: " + ($problems -join '; ') } }
+    return @{ Ok = $true; Message = "defines probe: $DEFINES_PROBE_FILE added to the parent's book, the only change (content fingerprint unchanged: $shaBefore)" }
 }

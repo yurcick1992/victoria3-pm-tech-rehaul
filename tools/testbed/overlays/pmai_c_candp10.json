@@ -1,0 +1,12 @@
+{
+  "_why": "A defines-probe continuation arm (2026-11-26 overnight; the user: \"build and test an approach that follows profit in most circumstances (and when it doesn't, it doesn't choose stuff terribly bad)\"; no strong change to base values; stickiness only if needed): the candidate with a moderate profit weight: PROFIT 10, PRODUCED_VALUE 0, EMPLOYMENT 0.1 rising to x3. No technology grant. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 10,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0.1,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT": 30
+    }
+  }
+}
