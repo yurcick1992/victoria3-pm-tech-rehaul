@@ -1462,8 +1462,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   `-Dest tools\testbed\saves_<name>`.
 - **`probe_overlay.mjs`** — the content of the engine-probe overlay arms (2026-11-20; TESTBED_OPERATIONS §2.2): `--config <overlay cfg>
   --mod <dir> --game <dir>`, called by `build.ps1 -Overlay` for a config with `probe_overlay.kind` = `tech_ai_weights` (a `design` writes
-  its group table beside the mod as `<mod>.probe_design.json`), `global_tech_gate` or `resource_hooks`; prints each file it writes and
-  throws on a technology, method, state or block it cannot find exactly once. The configs are `tools/testbed/overlays/probe*.json`.
+  its group table beside the mod as `<mod>.probe_design.json`), `global_tech_gate`, `resource_hooks` or `pm_ai_defines` (2026-11-26:
+  the AI's `NAI PRODUCTION_METHOD_*` scoring defines, each key checked against vanilla's `00_ai.txt`, and an optional 1836 grant of every
+  researchable technology of named tech eras in one technology file to every country, logged `PROBE_PMAI|GRANT|…`); prints each file it
+  writes and throws on a technology, method, state, block or define it cannot find exactly once. The configs are
+  `tools/testbed/overlays/probe*.json` and `pmai_*.json`.
 - **`stitch_session.mjs`** — joins a continuation session with its parents into a new session folder (copies only, `STITCHED.md`): one
   run folder per campaign, summaries renumbered, `debug.log` joined with the continuation's token rewritten to the parent's, tables and
   `meta.json` merged, abandoned resume branches dropped, so every reader works unchanged. `<continuation session> <new name> [--partial]`

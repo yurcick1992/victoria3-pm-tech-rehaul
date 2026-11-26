@@ -1,0 +1,65 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-syntax",
+  "_why": "SYNTAX probe of the new pm_ai_defines overlay kind (the user go-ahead 2026-11-26: Build and launch). Two runs of two months on vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + the probe set extreme define values (check_high) and zeros (check_low). Reads: error.log has no define rejected at load (L33), debug.log has PROBE_PMAI|GRANT, the 1836.2.1 summary shows every country holding the 36 technologies. Never economy data.",
+  "_arms": {
+    "check_high": "{kind: overlay, config: tools/testbed/overlays/pmai_check_high.json}",
+    "check_low": "{kind: overlay, config: tools/testbed/overlays/pmai_check_low.json}"
+  },
+  "_predictions": {
+    "check_high": "every value accepted (none of these defines has a stated range); grant logged once; GBR and a minor such as Hawaii hold all 36",
+    "check_low": "the same; zero stickiness bounds are the likeliest rejection"
+  },
+  "_stop_rule": "none",
+  "_cost": "2 x 1836 -> 1836.3.1, about 10 min with builds",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "monthly",
+    "timeout_minutes": 20
+  },
+  "setups": {
+    "check_high": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_check_high.json"
+    },
+    "check_low": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_check_low.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "check_high",
+      "until": "1836.3.1",
+      "dump_dates": [
+        "1836.2.1"
+      ]
+    },
+    {
+      "setup": "check_low",
+      "until": "1836.3.1",
+      "dump_dates": [
+        "1836.2.1"
+      ]
+    }
+  ]
+}

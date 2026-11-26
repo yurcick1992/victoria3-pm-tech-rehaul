@@ -1,0 +1,25 @@
+{
+  "_why": "SYNTAX check of the pm_ai_defines probe set: every non-zero extreme value of the set at once, so a range the engine refuses shows in error.log before the batch. Never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_BASE_VALUE": 100000,
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 100,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 50,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT": 12,
+      "PRODUCTION_METHOD_STICKINESS_UPGRADE": 0.01,
+      "PRODUCTION_METHOD_STICKINESS_DOWNGRADE": 0.01,
+      "PRODUCTION_METHOD_CHANCE_TO_CHANGE": 1
+    },
+    "grant_techs": {
+      "file": "10_production.txt",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "expect_count": 36
+    }
+  }
+}

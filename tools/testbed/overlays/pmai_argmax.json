@@ -1,0 +1,21 @@
+{
+  "_why": "The AI production-method scoring probe (2026-11-26, the user: \"play with the defines strongly ... measure everything across a set of ten-year probes\"). ENGINE probe on vanilla 1.15.2: vanilla + telemetry + the 36 researchable production technologies of tech eras 1-3 granted to every country at game start + PRODUCTION_METHOD_BASE_VALUE = 0, PRODUCTION_METHOD_STICKINESS_UPGRADE = 1, PRODUCTION_METHOD_STICKINESS_DOWNGRADE = 1, PRODUCTION_METHOD_CHANCE_TO_CHANGE = 1. Never a control, never a book of ours, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_BASE_VALUE": 0,
+      "PRODUCTION_METHOD_STICKINESS_UPGRADE": 1,
+      "PRODUCTION_METHOD_STICKINESS_DOWNGRADE": 1,
+      "PRODUCTION_METHOD_CHANCE_TO_CHANGE": 1
+    },
+    "grant_techs": {
+      "file": "10_production.txt",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "expect_count": 36
+    }
+  }
+}

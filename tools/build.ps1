@@ -376,6 +376,7 @@ if ($ControlOnly -or $Overlay) {
         global_tech_gate = @('common/production_methods/02_agro.txt')
         resource_hooks   = @('common/on_actions/zzz_probe_resource_hooks.txt', 'common/script_values/zzz_probe_resource_values.txt',
                              'map_data/state_regions/05_north_america.txt')
+        pm_ai_defines    = @('common/defines/zzz_v3tb_probe_pm_ai.txt', 'common/on_actions/zzz_v3tb_probe_tech_grant.txt')
     }
     foreach ($kind in $probeOverlayPaths.Keys) {
         $ARM_PARTS["probe_$kind"] = @{

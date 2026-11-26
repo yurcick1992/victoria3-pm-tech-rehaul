@@ -15,6 +15,11 @@
 //   resource_hooks    probe 3 (§10.115: gold's depleted fields, oil's linked discovery): a script that forces discoveries,
 //                     depletions and potential changes on fixed dates and logs what the hooks and the slot counts do
 //                     (`PROBE_RH|...` lines in debug.log); one state-region file with `discover_chance_mult = 0` on one block.
+//   pm_ai_defines     the AI's production-method scoring probe (2026-11-26, F305's follow-up): `defines: { PRODUCTION_METHOD_*: v }`
+//                     written as an NAI override (each key must exist in vanilla's 00_ai.txt), and optionally `grant_techs: { file,
+//                     eras, expect_count }`: every researchable technology of those tech eras in that vanilla technology file, granted
+//                     to every country by an on_game_started on_action (logs `PROBE_PMAI|GRANT|...`). Either part alone is allowed;
+//                     neither throws.
 //
 // Usage: node tools/testbed/probe_overlay.mjs --config <cfg.json> --mod <modDir> --game <gameDir>
 // Prints one line per written file (relative path). Throws on anything it cannot do exactly.
@@ -345,7 +350,54 @@ probe_rh_driver = {
 }
 `;
   put('common/on_actions/zzz_probe_resource_hooks.txt', po.cross_type ? oaX : oa);
+} else if (po.kind === 'pm_ai_defines') {
+  // ---- the AI's production-method scoring defines (NAI PRODUCTION_METHOD_*), each key checked against vanilla's 00_ai.txt
+  const defs = po.defines || {};
+  const ai = readV('common/defines/00_ai.txt');
+  const naiKeys = new Set([...ai.matchAll(/^\s*([A-Z0-9_]+)\s*=/gm)].map(m => m[1]));
+  const lines = [];
+  for (const [k, v] of Object.entries(defs)) {
+    if (!/^PRODUCTION_METHOD_/.test(k)) throw new Error(`pm_ai_defines: ${k} is not a PRODUCTION_METHOD_* define`);
+    if (!naiKeys.has(k)) throw new Error(`pm_ai_defines: no vanilla define ${k} in common/defines/00_ai.txt`);
+    if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`pm_ai_defines: ${k} must be a finite number (got ${v})`);
+    lines.push(`\t${k} = ${v}`);
+  }
+  if (lines.length) put('common/defines/zzz_v3tb_probe_pm_ai.txt', header(`NAI production-method scoring: ${lines.map(l => l.trim()).join(', ')}`) + `NAI = {\n${lines.join('\n')}\n}\n`);
+  // ---- the optional 1836 grant: every researchable technology of the named tech eras in one vanilla technology file, to every country at game start
+  const g = po.grant_techs;
+  if (g) {
+    const rel = `common/technology/technologies/${g.file}`;
+    const text = readV(rel);
+    const eras = new Set((g.eras || []).map(e => `era_${e}`));
+    if (!eras.size) throw new Error('pm_ai_defines: grant_techs.eras is empty');
+    const techs = [], skipped = [];
+    for (const m of text.matchAll(/^([a-z_0-9]+)\s*=\s*\{/gm)) {
+      const [a, b] = topBlock(text, m[1]);
+      const body = text.slice(a, b);
+      const era = (/\bera\s*=\s*(era_\d)/.exec(body) || [])[1];
+      if (!eras.has(era)) continue;
+      if (/\bcan_research\s*=\s*no\b/.test(body)) { skipped.push(m[1]); continue; }
+      techs.push(m[1]);
+    }
+    if (!techs.length) throw new Error(`pm_ai_defines: no technology of ${[...eras]} in ${rel}`);
+    if (g.expect_count !== undefined && g.expect_count !== techs.length) throw new Error(`pm_ai_defines: ${techs.length} technologies of ${[...eras]} in ${rel}, the config expects ${g.expect_count}`);
+    const oa = header(`1836 grant to every country: ${techs.length} technologies of ${[...eras].join('/')} in ${g.file}` + (skipped.length ? ` (not researchable, left out: ${skipped.join(' ')})` : '')) +
+`on_game_started = { on_actions = { probe_pmai_grant } }
+
+probe_pmai_grant = {
+	effect = {
+		every_country = {
+${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
+		}
+		debug_log = "PROBE_PMAI|GRANT|${techs.length} technologies of ${[...eras].join('/')} to every country"
+	}
+}
+`;
+    put('common/on_actions/zzz_v3tb_probe_tech_grant.txt', oa);
+    process.stderr.write(`pm_ai_defines: grant ${techs.length} technologies (${techs.join(' ')})\n`);
+  }
+  if (!written.length) throw new Error('pm_ai_defines: neither defines nor grant_techs - an empty overlay is a control wearing the wrong name');
 } else {
-  throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks)`);
+  throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks | pm_ai_defines)`);
 }
 for (const w of written) console.log(w);

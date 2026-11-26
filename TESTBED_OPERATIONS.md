@@ -171,7 +171,7 @@ identically. The one exception is the **release-build check** below the table, w
 | arm | schedule | built by | carries | guard |
 |---|---|---|---|---|
 | **control** | `{kind: control}` | `build.ps1 -ControlOnly` (needs `-SaveTo` or `-DryRun`, never writes `mod/`) | metadata + telemetry, nothing else | throws if handed a config with content, and the scheduler throws on `{kind: control}` with any `config`; L7 checks the emitted mod |
-| **overlay** | `{kind: overlay, config: X}` | `build.ps1 -Overlay -Config X` | vanilla + telemetry + one declared overlay: the pop-need weight rescaling (`pop_need_weight_mult`), or one engine-probe kind (`probe_overlay.kind`: `tech_ai_weights`, `global_tech_gate`, `resource_hooks`; 2026-11-20) | throws if the config produces no overlay; own mod id `com.yurcick.v3_testbed_overlay`; a second overlay kind must be named and allow-listed |
+| **overlay** | `{kind: overlay, config: X}` | `build.ps1 -Overlay -Config X` | vanilla + telemetry + one declared overlay: the pop-need weight rescaling (`pop_need_weight_mult`), or one engine-probe kind (`probe_overlay.kind`: `tech_ai_weights`, `global_tech_gate`, `resource_hooks`; 2026-11-20; `pm_ai_defines`, 2026-11-26) | throws if the config produces no overlay; own mod id `com.yurcick.v3_testbed_overlay`; a second overlay kind must be named and allow-listed |
 | **config** | `{kind: config, config: X}` | `build.ps1 -SaveTo …` | the full mod built from book X | the build's linters and preflight |
 | **external** | `{kind: external, mod: P}` (optional `layout_sha256`) | `build.ps1 -ControlOnly` (the control arm's build) + the observer's `-ExtraModPaths P` | a third-party mod as published, loaded first, + metadata and telemetry of ours, nothing else | the scheduler throws on a `config`, on a folder with no `.metadata\metadata.json`, on a path under `steamapps\workshop`, on a pinned fingerprint that does not match, and before any run whose folder changed since the schedule started; the observer throws unless the built mod reads as a clean control |
 
@@ -193,7 +193,9 @@ identically. The one exception is the **release-build check** below the table, w
 `pop_need_weight_mult` (never both): `tech_ai_weights` (vanilla's three technology files, a `multiply` appended to named technologies' ai_weight,
 or a round-robin `design` over whole tech eras), `global_tech_gate` (named methods' `unlocking_technologies` turned into
 `unlocking_global_technologies`), `resource_hooks` (a dated script that forces discoveries, depletions and potential changes and logs
-`PROBE_RH|…` lines, plus one state-region file). The content is written by `tools/testbed/probe_overlay.mjs`, which throws on anything it
+`PROBE_RH|…` lines, plus one state-region file), `pm_ai_defines` (2026-11-26: an NAI override of the AI's `PRODUCTION_METHOD_*` scoring
+defines, plus an optional game-start grant of whole tech eras of one technology file to every country, `PROBE_PMAI|GRANT|…`; one define the
+engine's hidden range refuses shows in `error.log`, L33). The content is written by `tools/testbed/probe_overlay.mjs`, which throws on anything it
 cannot do exactly; `build.ps1` declares each kind's paths in `$ARM_PARTS` like the other parts, so a stray file still fails the build.
 The configs are in `tools/testbed/overlays/`, outside the paths a continuation compares. Each is an engine probe on vanilla: never a
 control, never a book of ours, never economy data.
