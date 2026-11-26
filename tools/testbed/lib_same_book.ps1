@@ -491,7 +491,7 @@ function Assert-SameBookContinuation {
         else { $notes += "defines probe: the parent is a control build ($pfc files: metadata + telemetry); the setup is a pm_ai_defines overlay without a grant; the commit check is replaced by the built-mod file check" }
         if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
         if ($problems.Count) { throw ("$head - a DEFINES-PROBE continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
-        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = ''; TreeSha = ''; GameVersion = $gameVer; DefinesProbe = $true }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = ''; TreeSha = ''; GameVersion = $gameVer; DefinesProbe = $true; BookParent = $false }
     }
 
     $hasBook  = @('config', 'release', 'overlay') -contains $SetupKind
@@ -534,7 +534,7 @@ function Assert-SameBookContinuation {
     if ($problems.Count) {
         throw ("$head - $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.")
     }
-    return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = $cfgSha; TreePath = $treePath; TreeSha = $treeSha; GameVersion = $gameVer }
+    return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = $cfgSha; TreePath = $treePath; TreeSha = $treeSha; GameVersion = $gameVer; DefinesProbe = $false; BookParent = $false }
 }
 
 <#
