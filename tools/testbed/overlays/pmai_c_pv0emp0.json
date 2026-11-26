@@ -1,0 +1,10 @@
+{
+  "_why": "A defines-probe continuation arm (2026-11-27 overnight, round 3: the labour-saving reward hurt in every situation of rounds 1-2, labour-short states included, so this round tests the no-labour-term family at a higher N): PRODUCED_VALUE 0 and EMPLOYMENT 0, profit weight vanilla (BASE_VALUE and stickiness vanilla). No technology grant. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    }
+  }
+}
