@@ -1,0 +1,304 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-defines-18",
+  "_why": "THE AI PRODUCTION-METHOD SCORING PROBE (the user, 2026-11-26: \"play with the defines strongly (send one to space, nullify one, send two to space, try various combinations) and measure everything across a set of ten-year probes\"; go-ahead \"Build and launch\" on 15 arms n=1 + base n=3, the production eras 1-3 grant, every yearly save kept). ENGINE probe on vanilla 1.15.2: each arm is vanilla + telemetry + one pm_ai_defines overlay (the NAI PRODUCTION_METHOD_* defines + every country granted the 36 researchable production technologies of tech eras 1-3 at game start, so the AI has methods to choose between from 1836). Follows the 33-save vanilla reading of the same day (profit alone predicts 44-46% of active methods, the define formula 75-83%, the employment term the strongest, the produced-value term not supported). Never a control, never a book of ours, never economy data.",
+  "_arms": {
+    "base": "{kind: overlay, config: tools/testbed/overlays/pmai_base.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + vanilla defines (the set baseline)",
+    "base0": "{kind: overlay, config: tools/testbed/overlays/pmai_base0.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + BASE_VALUE 0",
+    "base1e5": "{kind: overlay, config: tools/testbed/overlays/pmai_base1e5.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + BASE_VALUE 100000",
+    "profit0": "{kind: overlay, config: tools/testbed/overlays/pmai_profit0.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PROFIT_FACTOR 0",
+    "profit100": "{kind: overlay, config: tools/testbed/overlays/pmai_profit100.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PROFIT_FACTOR 100",
+    "pv0": "{kind: overlay, config: tools/testbed/overlays/pmai_pv0.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PRODUCED_VALUE_FACTOR 0",
+    "pv100": "{kind: overlay, config: tools/testbed/overlays/pmai_pv100.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PRODUCED_VALUE_FACTOR 100",
+    "emp0": "{kind: overlay, config: tools/testbed/overlays/pmai_emp0.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + EMPLOYMENT_CHANGE_FACTOR 0",
+    "emp50": "{kind: overlay, config: tools/testbed/overlays/pmai_emp50.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + EMPLOYMENT_CHANGE_FACTOR 50",
+    "stick1": "{kind: overlay, config: tools/testbed/overlays/pmai_stick1.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + STICKINESS_UPGRADE 1 + DOWNGRADE 1",
+    "stick001": "{kind: overlay, config: tools/testbed/overlays/pmai_stick001.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + STICKINESS_UPGRADE 0.01 + DOWNGRADE 0.01",
+    "chance1": "{kind: overlay, config: tools/testbed/overlays/pmai_chance1.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + CHANCE_TO_CHANGE 1",
+    "pv0emp0": "{kind: overlay, config: tools/testbed/overlays/pmai_pv0emp0.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PRODUCED_VALUE_FACTOR 0 + EMPLOYMENT_CHANGE_FACTOR 0",
+    "profit100emp50": "{kind: overlay, config: tools/testbed/overlays/pmai_profit100emp50.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + PROFIT_FACTOR 100 + EMPLOYMENT_CHANGE_FACTOR 50",
+    "argmax": "{kind: overlay, config: tools/testbed/overlays/pmai_argmax.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + BASE_VALUE 0 + STICKINESS 1/1 + CHANCE_TO_CHANGE 1",
+    "fix": "{kind: overlay, config: tools/testbed/overlays/pmai_fix.json} - vanilla 1.15.2 + telemetry + the 36-technology 1836 grant + EMPLOYMENT_CHANGE_FACTOR 0.5 + EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT 12"
+  },
+  "_comparison": "Each arm against the three baseline runs (their spread is the noise): (1) the share of levels on each method of the main groups, year by year, from the yearly summaries (pms per country and building type); (2) the switching rate (levels that changed method per year); (3) the per-building scoring test on every yearly save (scratchpad pmai/extract_pm_obs.mjs + eval.mjs + fit.mjs): match rate of the profit rule and of the define formula, refitted per arm; (4) the share of most_profitable groups whose active method is less profitable than an available one by more than 5% of revenue; (5) world GDP, U*, construction, building profit and the eleven markets prices.",
+  "_predictions": {
+    "base": "the grant makes 1836-1846 busy: large switching to automation, steam and irrigation in the first years; world GDP above vanilla 1846 (not compared: no vanilla arm). Defines-model match about 75-80%, profit about 45%, as on the vanilla saves",
+    "base0": "profit carries more weight against the multiplicative terms: profit match rises (to 55-65%), fewer money-losing choices (counterproductive share down by a third), labour-saving methods taken less where they lose",
+    "base1e5": "profit drowned by the base: choices follow the employment multiplier and stickiness only; labour-saving methods spread widely, the counterproductive share rises, profit match near random",
+    "profit0": "close to base1e5 but with the produced-value term left: high-output methods favoured; counterproductive share up",
+    "profit100": "like base0, stronger: profit match highest of the singles (60-70%)",
+    "pv0": "barely different from base (the fit gave the term no support): within the baseline spread on every reading",
+    "pv100": "gross output rules: every group on its highest-output method regardless of input prices; input prices of engines, coal, tools up; counterproductive share up sharply",
+    "emp0": "labour-saving methods fall back where they lose money; fewer automation and irrigation levels; more jobs per level; profit match up",
+    "emp50": "labour-saving methods everywhere, loss-making or not; jobs per level down; U* up within the decade",
+    "stick1": "more switching back and forth, choices track profit faster; active-method profit closer to the best available",
+    "stick001": "methods almost frozen after the first choices; the grant mostly unused after 1837; counterproductive share rises as prices move",
+    "chance1": "the same end mix as base, reached faster (most switching in 1836-1837)",
+    "pv0emp0": "the profit-following formula: profit match highest among the combos; counterproductive share lowest",
+    "profit100emp50": "both terms large: labour-saving bias survives, profit decides between equal-labour options",
+    "argmax": "switching every evaluation with no inertia: possible flicker, highest switching rate; profit match up",
+    "fix": "in the labour-abundant 1836-1846 world, close to emp0: fewer loss-making labour-saving switches"
+  },
+  "_stop_rule": "none: every run plays to 1846.1.1 (a fixed set).",
+  "_cost": "18 x 1836 -> 1846.1.1, about 4.5 h with builds; every yearly save kept (-KeepSaves), about 4-5 GB",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (L30), with -KeepSaves.",
+    "Overlay arms are not gated by the same-book rule: their runs are recorded run_kind short.",
+    "Check error.log for a define rejected at load (L33) on each arm first run: a rejected value means that arm ran on vanilla value.",
+    "The syntax probe 20261126_180819_g1152-pmai-syntax checked the extreme values first."
+  ],
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "base": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_base.json"
+    },
+    "base0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_base0.json"
+    },
+    "base1e5": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_base1e5.json"
+    },
+    "profit0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_profit0.json"
+    },
+    "profit100": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_profit100.json"
+    },
+    "pv0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_pv0.json"
+    },
+    "pv100": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_pv100.json"
+    },
+    "emp0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_emp0.json"
+    },
+    "emp50": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_emp50.json"
+    },
+    "stick1": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_stick1.json"
+    },
+    "stick001": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_stick001.json"
+    },
+    "chance1": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_chance1.json"
+    },
+    "pv0emp0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_pv0emp0.json"
+    },
+    "profit100emp50": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_profit100emp50.json"
+    },
+    "argmax": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_argmax.json"
+    },
+    "fix": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_fix.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "base",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "base0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "base1e5",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "profit0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "profit100",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "pv0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "pv100",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "emp0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "base",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "emp50",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "stick1",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "stick001",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "chance1",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "pv0emp0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "profit100emp50",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "argmax",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "fix",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "base",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    }
+  ]
+}
