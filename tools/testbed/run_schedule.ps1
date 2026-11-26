@@ -760,7 +760,7 @@ foreach ($p in $plan) {
         if ($p.defines_probe -and $p.same_book.BookParent -and $sbLayout.Ok) {
             # a book parent's defines probe: the book matched the parent's fingerprint above; now the defines file, the only addition
             $dpAdd = Add-DefinesProbeFile -ModPath $resolved.ModPath -DefinesOverlay $p.same_book.DefinesOverlay -Repo $Repo
-            $sbLayout = @{ Ok = $dpAdd.Ok; Basis = 'defines_probe_book'; Message = "$($sbLayout.Message); $($dpAdd.Message)" }
+            $sbLayout = @{ Ok = $dpAdd.Ok; Basis = 'defines_probe_book'; Mine = $sbLayout.Mine; Parent = $sbLayout.Parent; Message = "$($sbLayout.Message); $($dpAdd.Message)" }
         }
         if (-not $sbLayout.Ok) {
             Log "SAME-BOOK CHECK FAILED after the build of run $($p.index) (L54, BALANCE_FRAMEWORK 10.118): $($sbLayout.Message). Parent: $($p.same_book.ParentDir). Nothing was launched - aborting schedule" "ALERT"
