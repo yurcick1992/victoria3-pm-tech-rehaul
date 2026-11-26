@@ -452,6 +452,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F304 | `1.2.d3` over two centuries (C 2.2, `cost1` 1.2): the cooling took — world GDP 1.00× vanilla 1.15.2 (1.01, 0.98), world U\* 46.5%, no run past the barrier, no hoard, only Britain of run 2 under 5% (1928) — but industry prices 0.89 of 1900 (aim 0.75, `1.2.d2.1` 0.78): the British, American, French and German markets fell ×0.78, the Russian, Japanese, Dutch and Belgian ×0.92; T3 41% (51%); Britain, the USA and the Netherlands hold fewer technologies; loss 8.98 | canon | standing | here |
 | F305 | `1.2.d3` over ten centuries (F304's two and eight more): world GDP 0.90× vanilla 1.15.2 on the median, the aim's floor, the runs split (five at 0.95–1.13, one at 0.85, four at 0.62–0.69; vanilla 0.89–1.14); outside Britain, the USA, France, Germany and the Company's India the world sits at about 0.72× vanilla's in every run, and those five decide the total — the USA's growth (construction 471–840 points a week in 1906 against 1,130–2,456) and the map (the Company's India surviving, Germany forming); no run past the barrier; industry prices 0.84 of 1900 (aim 0.75); T3 37.5%; loss 8.42 | session 20261125_171121 + 20261125_102801, n=10; vanilla 1.15.2 n=8 | high on the median and the rest of the world, medium on the split and its attribution | here |
 | F306 | The AI's production-method choice does not follow profit: on vanilla's 33 kept saves profit alone predicts 44–46% of active methods (random 41%), the define formula 75–83%, the labour-saving (employment) term the strongest driver, the produced-value term unsupported; 18 engine probes 1836→1846 with the eras 1–3 production grant: 42% of the baseline's switches lower profit, employment 0 cuts it to 34% and lifts 1846 world GDP from £502–510M to £559M; the base value and stickiness also move the government, military and construction buildings' methods; a profit chooser with a labour term only where labour is short leads the counterfactual on later saves | sessions 20261126_181352 (18 runs), 20261126_180819 (syntax); vanilla 1.15.2's 33 saves and 1.2.d3's 14, no game time | high that profit is not followed and the employment term leads; medium on the probe levels (n = 1 per arm); medium-low on what the engine counts as profit | here |
+| F307 | The engine is deterministic from a save: legs continued from one save under one define set are bit-identical five years on (buildings, methods, levels, country GDP, the RNG counter); a 0.1% change of one define stays identical for three years, then diverges chaotically (world GDP 1.45%, a country 16% by year five); a changed defines file does not reseed the game; a load perturbs the path against uninterrupted play; from a labour-short 1917 world the profit-following define sets beat vanilla's (world GDP +6.3 to +9.1% by 1922 against a 3% chaos spread), their departures from vanilla's choices better per level and per worker, the base value 0 arm pushing non-productive buildings to their cheapest methods | session 20261126_221417 (8 legs 1917→1922 from one save) | high on determinism; medium on the arms' order (one save) | here |
 
 ---
 
@@ -25568,3 +25569,54 @@ The country's share of peasants and unemployed stands in for the state's free la
 **Confidence.** High that vanilla's AI does not choose by profit and that the employment term is the strongest term (33 saves, one shape in every class; the probes' emp0 and emp50 move it both ways). Medium on the probe levels (one run per arm; the baselines spread 8 in £510M). Medium-low on what the engine counts as profit (the reconstruction disagrees with the engine on about 30% of switches even with the two terms off; the wage test rests on about 20 switches). The counterfactual of §7 is a model reading, not a measurement.
 
 **What it does NOT say.** Which define set is best in a labour-short, high-wage world (the 1830s are labour-rich; the late-save continuations `g1152_pmai_late1917`, §10.118.1, are the next reading); whether wages are in the engine's profit; what the residual 30% is; anything about the mod's economy (engine probes on vanilla).
+
+## F307 — THE ENGINE IS DETERMINISTIC FROM A SAVE: TWO LEGS CONTINUED FROM ONE SAVE UNDER ONE DEFINE SET ARE BIT-IDENTICAL (EVERY BUILDING, METHOD, LEVEL AND COUNTRY GDP, AND THE RNG COUNTER, FIVE YEARS ON); A 0.1% CHANGE OF ONE DEFINE STAYS IDENTICAL FOR THREE YEARS AND THEN DIVERGES CHAOTICALLY; A LOAD ITSELF PERTURBS THE PATH AGAINST UNINTERRUPTED PLAY; AND FROM A LABOUR-SHORT 1917 WORLD THE PROFIT-FOLLOWING DEFINE SETS BEAT VANILLA'S (WORLD GDP +6 TO +9% BY 1922, CHAOS SPREAD 3%) (2026-11-26; about 1.5 h of game time)
+
+**Arms.** Session `20261126_221417_g1152-pmai-late1917`: 8 legs of 1917.1.1 → 1922.1.1, each a defines-probe continuation (BALANCE_FRAMEWORK §10.118.1, built and proven the same evening) of vanilla 1.15.2 run 5's kept 1917.1.1 save (`20261119_210048_g1152-vanilla8`, a control run; the save is the second after its third slowdown episode), under a `pm_ai_defines` overlay without a grant. In order: `c_van` (vanilla defines, restated as `BASE_VALUE = 1000`), `c_tiny` (`PROFIT_FACTOR` 1.001), `c_van`, `c_small` (`EMPLOYMENT_CHANGE_FACTOR` 1.8), `c_emp0` (0), `c_cand` (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0.1, `..._NO_AVAILABLE_LABOR_MULT` 30), `c_pure` (`BASE_VALUE` 0, `PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0), `c_van`. Every yearly save kept. No crash. The user asked for the determinism test the same evening (*"whether same config leads to same outputs and similar configs - to similar (or completely random) output ... on a repeated and savegame-embedded seed"*). Engine probes, never economy data. Scripts: the scratchpad `pmai/` (`determinism.mjs`, `orig_vs_cont.mjs`, `pairs.mjs`, `mpdiff.mjs`, `econ.mjs`, `switches.mjs`, `sw_wage.mjs`).
+
+**1 · Determinism.** The three `c_van` legs (played at 22:14, 22:37 and 23:31) are identical in every year 1917–1922: every building-group present in all, the same levels and active methods in 100%, every country's GDP to the pound, and the save's RNG counter (`seed_count` 45,981,610 in each 1922 save). `c_tiny` is identical to them through 1920; in 1921 world GDP differs by 0.06% (country GDP: median 0.37%, max 13.1%) and in 1922 by 1.45% (median 3.1%, max 16%; 12% of building levels differ). So a defines file that differs (a different build checksum) does NOT reseed the game - the BACKLOG's *"the true seed used in calculations is the savegame seed + build seed"* is not so for this kind of change - and a change that flips no decision changes nothing; once one decision flips, the difference spreads chaotically within two years.
+
+**2 · A load is not uninterrupted play.** Against vanilla run 5's own 1917–1922, which played on in memory from the moment the save was written: identical on 1917.1.1; in 1918 world GDP −0.46%, country GDP median 1.6%, max 7.3%; in 1920 +2.7%, max 17%; in 1922 +0.2%, median 5.7%, max 42%. So a save does not carry the whole running state, and loading it perturbs the path - identically for every load of the same save. (The original run also ran a different telemetry spec; that confound is not separated.) A crash-resume therefore perturbs a campaign the same way.
+
+**3 · What it means for measurement.** Legs continued from one save are exact pairs: every difference between two of them is caused by their defines, with no seed noise. A small change stays local for years, so decision quality can be read on short legs before chaos; world outcomes over longer spans carry the chaotic spread (here ±3% of world GDP after five years from a one-define change that flips few decisions) and need several saves.
+
+**4 · The switches, 1918–1922** (judged on the earlier save; the reconstruction of F306):
+
+| arm | switches a year (% of groups) | raise profit | lower profit | save labour | save labour and lose money |
+|---|---|---|---|---|---|
+| c_van (×3) | 2.7 | 43.6% | 36.5% | 45.0% | 26.3% |
+| c_tiny · c_small | 2.8 · 2.4 | 43.3 · 43.8 | 36.2 · 33.9 | 45.3 · 44.8 | 26.1 · 24.4 |
+| c_emp0 | 2.4 | 72.2 | 14.0 | 11.7 | 5.4 |
+| c_pure | 5.1 | 69.1 | 18.0 | 10.0 | 5.1 |
+| c_cand | 4.1 | 59.1 | 26.4 | 23.2 | 14.3 |
+
+**5 · Paired against `c_van`** (same building, same year; where an arm's active method differs, both judged on `c_van`'s state; "labour-short" = the country's peasants + unemployed under 10% of its workforce):
+
+| arm | groups that differ | better per level (> 2% of revenue) | worse | worse by > 20% | labour-short: better per level · per worker | most_productive groups that differ |
+|---|---|---|---|---|---|---|
+| c_tiny (chaos) | 0.7% | 44.9% | 44.4% | 10.9% | 39.9 · 47.7% | 0.6% |
+| c_small | 4.1 | 47.0 | 42.1 | 10.5 | 50.8 · 54.5 | 4.0 |
+| c_emp0 | 9.8 | 77.1 | 14.9 | 3.0 | 81.4 · 71.2 | 11.6 |
+| c_cand | 13.5 | 69.7 | 24.8 | 4.7 | 62.9 · 59.2 | 5.1 |
+| c_pure | 19.9 | 78.0 | 17.5 | 3.3 | 81.0 · 61.8 | 14.6 |
+
+Chaotic departures are a coin flip (`c_tiny`, 45 against 44); every profit-following arm's departures are better two times out of three or more, **in labour-short states too, per worker as well as per level** - vanilla's labour savers are often worse even per worker. The most_productive groups (1922, by levels): `c_pure` (base value 0) drops passenger trains (1,723 levels to none), turns secular bureaucrats religious (419), art academies to traditional art, universities to religious academia - the base-value leak of F306 §6, toward the cheapest methods; `c_emp0` moves passenger trains UP to steel carriages (1,908 levels) - the employment term reaches that group - the rest mixed both ways like `c_small`; `c_cand`'s 7% is mixed both ways (chaos-like), no drift to the cheapest.
+
+**6 · The world in 1922:**
+
+| leg | world GDP | U\* | building profit a year | Britain GDP · U\* | the USA | Germany |
+|---|---|---|---|---|---|---|
+| c_van (×3, identical) | £3,506M | 42.6% | £2,342M | 409 · 3.5% | 321 · 8.3% | 208 · 25.3% |
+| c_tiny | 3,557 (+1.5%) | 42.6 | 2,396 | 410 · 3.4 | 344 · 7.7 | 207 · 25.1 |
+| c_small | 3,608 (+2.9%) | 43.2 | 2,523 | 401 · 2.6 | 351 · 7.0 | 203 · 26.9 |
+| c_emp0 | 3,726 (+6.3%) | 40.3 | 2,558 | 396 · 1.9 | 349 · 4.1 | 216 · 17.7 |
+| c_cand | 3,767 (+7.4%) | 39.6 | 2,591 | 393 · 1.6 | 348 · 5.7 | 193 · 16.9 |
+| c_pure | 3,825 (+9.1%) | 37.9 | 2,499 | 399 · 1.5 | 356 · 3.1 | 220 · 9.2 |
+
+**7 · Wages in the engine's profit.** Still unresolved: in 1918–1922 only 4–15 switches per arm have goods-only and after-wages profit disagreeing clearly both ways (`c_emp0` 2 against 2, `c_pure` 8 against 7), even in this labour-short world. Wages are a small share of most methods' cost differences.
+
+**Predictions** (the schedule's). `c_van` legs identical if deterministic: met exactly. `c_tiny` identical for days, then a flip: met (identical for three years). `c_emp0`: automation stops spreading in labour-short countries and Britain and the USA a few percent under `c_van` - MISSED: Britain −3%, the USA +9%, world +6%, and its departures are better per worker in labour-short states 71% of the time. `c_cand`: under 35% money-losing switches, world GDP at least `c_van`'s, most_productive as `c_van`'s - met but the last (5% differ, mixed, chaos-like). `c_pure`: most_productive toward the cheapest: met.
+
+**Confidence.** High on determinism (three bit-identical legs) and on the chaos timing of one small change (one leg). Medium on the arms' ordering (one save; the GDP gaps exceed the chaos spread by two to three times). Low on wages.
+
+**What it does NOT say.** Whether the ordering holds from other saves, in other decades and on the mod (the overnight `g1152_pmai_night`, 36 two-year legs from six saves, vanilla and `1.2.d3`); what the load changes that the save does not carry.
