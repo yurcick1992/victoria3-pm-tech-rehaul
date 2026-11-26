@@ -451,6 +451,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F303 | The tiered deposits earn vanilla's return per construction point (95 against 96 in 1935) and a smaller share of GDP (19% against 22%): not what overheats `1.2.d2.1`, whose excess is factory capital (2.0× vanilla's points, tiers 2 and 3); on the A 2.35 books world GDP 0.95 goes with world U\* 50% and leaders crossing 5% about 1934–37; the proposal, ruled the same day as `1.2.d3` (§10.137): C 2.2 with `cost1` 1.2, A 2.35, B 1.64, in1 1.2 | canon | standing | here |
 | F304 | `1.2.d3` over two centuries (C 2.2, `cost1` 1.2): the cooling took — world GDP 1.00× vanilla 1.15.2 (1.01, 0.98), world U\* 46.5%, no run past the barrier, no hoard, only Britain of run 2 under 5% (1928) — but industry prices 0.89 of 1900 (aim 0.75, `1.2.d2.1` 0.78): the British, American, French and German markets fell ×0.78, the Russian, Japanese, Dutch and Belgian ×0.92; T3 41% (51%); Britain, the USA and the Netherlands hold fewer technologies; loss 8.98 | canon | standing | here |
 | F305 | `1.2.d3` over ten centuries (F304's two and eight more): world GDP 0.90× vanilla 1.15.2 on the median, the aim's floor, the runs split (five at 0.95–1.13, one at 0.85, four at 0.62–0.69; vanilla 0.89–1.14); outside Britain, the USA, France, Germany and the Company's India the world sits at about 0.72× vanilla's in every run, and those five decide the total — the USA's growth (construction 471–840 points a week in 1906 against 1,130–2,456) and the map (the Company's India surviving, Germany forming); no run past the barrier; industry prices 0.84 of 1900 (aim 0.75); T3 37.5%; loss 8.42 | session 20261125_171121 + 20261125_102801, n=10; vanilla 1.15.2 n=8 | high on the median and the rest of the world, medium on the split and its attribution | here |
+| F306 | The AI's production-method choice does not follow profit: on vanilla's 33 kept saves profit alone predicts 44–46% of active methods (random 41%), the define formula 75–83%, the labour-saving (employment) term the strongest driver, the produced-value term unsupported; 18 engine probes 1836→1846 with the eras 1–3 production grant: 42% of the baseline's switches lower profit, employment 0 cuts it to 34% and lifts 1846 world GDP from £502–510M to £559M; the base value and stickiness also move the government, military and construction buildings' methods; a profit chooser with a labour term only where labour is short leads the counterfactual on later saves | sessions 20261126_181352 (18 runs), 20261126_180819 (syntax); vanilla 1.15.2's 33 saves and 1.2.d3's 14, no game time | high that profit is not followed and the employment term leads; medium on the probe levels (n = 1 per arm); medium-low on what the engine counts as profit | here |
 
 ---
 
@@ -25477,3 +25478,93 @@ Scripts: `reading_20261126/be_tiers.mjs`, `be_realised.mjs`, `wage_paid.mjs`.
 **Confidence.** High that the median sits at about 0.90 and that this book has poor runs vanilla does not (four of ten at 0.62–0.69, 0.20–0.27 below vanilla's lowest run); medium that they form a group of their own rather than the tail of a wide spread (n = 10); high that the rest of the world sits at about 0.72× in this book (every run 0.56–0.90). Medium on the attribution of the gap (one year's GDP split by country; the American part is a correlation of construction and productivity, not a cause). Directional on the rest.
 
 **What it does NOT say.** Why the USA stalls in some runs and not in others; whether the split is a property of this book or of every A 2.35 book (the earlier books' spreads are as wide but less bimodal at their n); whether the rest of the world's 0.72× is a goal or a defect (goal 1 says a technological edge must matter); how a further change should trade the price aim against world GDP.
+
+## F306 — THE AI'S PRODUCTION-METHOD CHOICE DOES NOT FOLLOW PROFIT: ON VANILLA'S 33 KEPT SAVES PROFIT ALONE PREDICTS 44–46% OF ACTIVE METHODS (A RANDOM PICK 41%), THE DEFINE FORMULA 75–83%, AND ITS LABOUR-SAVING TERM IS THE STRONGEST DRIVER; IN 18 ENGINE PROBES (1836→1846, EVERY COUNTRY GRANTED THE 36 PRODUCTION TECHNOLOGIES OF TECH ERAS 1–3) 42% OF THE BASELINE'S METHOD SWITCHES LOWER PROFIT, THE LABOUR-SAVING TERM OFF CUTS THAT TO 34% AND RAISES 1846 WORLD GDP FROM £502–510M TO £559M; THE BASE VALUE AND STICKINESS ALSO MOVE THE GOVERNMENT, MILITARY AND CONSTRUCTION BUILDINGS' METHODS (2026-11-26; about 4 h of game time)
+
+**Arms.** (a) No game time: vanilla 1.15.2's 33 kept saves (session `20261119_210048_g1152-vanilla8`, the eight 1936 finals and the 25 quarantined saves of runs 1 and 5, 1867–1929), and the mod `1.2.d3`'s 14 (sessions `20261125_171121` and `20261125_102801`: ten 1936 finals and run 6's 1914, 1924, 1926, 1928). (b) The engine probes: session `20261126_181352_g1152-pmai-defines-18`, 18 × 1836.1.1 → 1846.1.1, `{kind: overlay}` of the new `pm_ai_defines` kind (vanilla 1.15.2 + telemetry + the 36 researchable production technologies of tech eras 1–3 granted to every country on 1836.1.1 + the arm's NAI `PRODUCTION_METHOD_*` defines), every yearly save kept; the user's go-ahead "Build and launch" on 15 arms n = 1 and the baseline n = 3. Preceded by the syntax probe `20261126_180819_g1152-pmai-syntax` (every extreme and zero value loads; the grant reaches all 291 countries with an economy). Engine probes on vanilla: never a control, never a book of ours, never economy data. Scripts: the scratchpad `pmai/` (`extract_pm_obs.mjs`: every building × method group with 2+ available methods, each option's goods at the state's prices inferred from the save's own single-good buildings, wages at the building's salary rate, availability by the country's technologies and laws; `eval.mjs`, `fit.mjs`, `fit2.mjs`, `eval_arms.mjs`, `switches.mjs`, `sw_t1.mjs`, `sw_wage.mjs`, `sw_price.mjs`, `snap_wage.mjs`, `calib.mjs`, `nonprod.mjs`, `mix.mjs`, `cfeval*.mjs`).
+
+**The formula as the defines describe it** (`common/defines/00_ai.txt`, NAI): score = `BASE_VALUE` (1000) + `PROFIT_FACTOR` (1) × profit, a loss × `DEFICIT_FACTOR` (1.5), + `PRODUCED_VALUE_FACTOR` (0.25) × the produced goods' base value; × or ÷ (1 + `EMPLOYMENT_CHANGE_FACTOR` (2.0) × the share of labour saved or added), the factor × `..._NO_AVAILABLE_LABOR_MULT` (3) where no working adult is free, linearly to ×1 at `..._ABUNDANT_LABOR_FRACTION` (10%); a non-current method × `STICKINESS_UPGRADE` 0.95 (more base output) or `_DOWNGRADE` 0.75; a building reconsidered with `CHANCE_TO_CHANGE` 0.1. Groups marked `ai_selection = most_productive` (government administration, universities, construction sectors, the military, monuments, railways' passenger trains, trade centres, some automation lines) use another logic.
+
+**1 · Vanilla's 33 saves** (619,294 building-group observations with goods; the active method against the method each rule ranks first):
+
+| rule | all | extraction | farms | plantations | manufacturing |
+|---|---|---|---|---|---|
+| random pick | 40.7% | 41.4 | 40.3 | 48.1 | 36.1 |
+| profit (goods − wages) | 44.5 | 45.9 | 54.6 | 61.5 | 37.8 |
+| gross output at base value | 73.6 | 81.3 | 89.0 | 85.5 | 66.9 |
+| the define formula | 75.5 | 84.7 | 90.4 | 90.1 | 71.4 |
+| the formula without stickiness | 63.5 | 69.6 | 78.4 | 73.1 | 63.3 |
+| the formula without the produced-value term | 78.3 | 87.0 | 93.1 | 91.5 | 72.9 |
+| the formula without the employment term | 71.7 | 82.8 | 92.0 | 89.3 | 66.8 |
+
+On the most_profitable groups (523,099): without stickiness the employment term lifts the match from 46.3% (factor 0) to 67.8% (2) and 69.2% (6); the produced-value term never improves it (83.2% at 0 against 79.9% at 0.25, stickiness on). The base value and stickiness are not identified by a snapshot: more inertia always fits better (base 10,000 with downgrade 0.5 fits 94.6%), since part of what a save shows is history. **The direction of the AI's errors:** an active method with more output than an available alternative is beaten by it on profit (> 5% of revenue) in 3.9% of 363,994 pairs (> 20% in 0.9%); an available method with more output beats the active one in 75.9% of 205,368 pairs. Vanilla's AI is slow to upgrade far more often than it upgrades at a loss.
+
+**2 · The probes, 1846.1.1** (one run per arm; the baseline three):
+
+| arm | defines | world GDP £M | U\* | automation on (% of levels) | method switches (% of groups a year) |
+|---|---|---|---|---|---|
+| base ×3 | vanilla | 503 · 502 · 510 | 81.1 · 81.1 · 81.0 | 4.2 · 4.1 · 4.3 | 6.3 |
+| emp0 | employment 0 | 559 | 79.7 | 0.4 | 3.8 |
+| pv0emp0 | produced value 0, employment 0 | 550 | 79.5 | 0.1 | 3.2 |
+| pv0 | produced value 0 | 532 | 80.9 | 4.1 | 6.1 |
+| fix | employment 0.5, labour-short ×12 | 526 | 80.4 | 1.7 | 4.8 |
+| stick001 | stickiness 0.01 / 0.01 | 514 | 79.1 | 0.0 | 0.0 (13 switches in nine years) |
+| profit100 | profit 100 | 508 | 80.4 | 3.4 | 5.4 |
+| base0 | base value 0 | 498 | 81.2 | 4.5 | 6.4 |
+| profit0 | profit 0 | 493 | 81.6 | 4.4 | 7.3 |
+| pv100 | produced value 100 | 492 | 81.6 | 4.9 | 7.8 |
+| stick1 | stickiness 1 / 1 | 490 | 81.0 | 4.1 | 8.1 |
+| profit100emp50 | profit 100, employment 50 | 474 | 80.9 | 4.9 | 5.5 |
+| chance1 | chance to change 1 | 473 | 82.2 | 5.2 | 14.7 |
+| argmax | base 0, stickiness 1 / 1, chance 1 | 459 | 82.9 | 4.6 | 17.9 |
+| base1e5 | base value 100,000 | 458 | 81.5 | 3.6 | 3.6 |
+| emp50 | employment 50 | 426 | 82.3 | 6.1 | 4.8 |
+
+Vanilla 1.15.2 without the grant ends 1846 at £534–559M and U\* 79.0–79.4% (its eight runs). The grant with vanilla's defines leaves the world poorer and less employed than no grant; with the employment term off it ends at vanilla's level. The order of the arms follows how much they switch toward labour savers: freezing every method from 1836 (stick001) beats vanilla's switching. Every define acted (stick001 froze, chance1 more than doubled switching); none was refused at load.
+
+**3 · The switches** (a building, by save id, whose active method in a group changed between two yearly saves; judged on the earlier save):
+
+| arm | switches | raise profit > 5% of revenue | lower it | save labour | save labour AND lower profit |
+|---|---|---|---|---|---|
+| base | 12,460 | 45.7% | 41.8% | 34.5% | 23.4% |
+| emp0 | 2,520 | 52.3 | 33.6 | 22.1 | 9.6 |
+| pv0emp0 | 2,126 | 56.7 | 31.8 | 19.5 | 8.7 |
+| fix | 3,132 | 48.9 | 38.0 | 30.8 | 17.1 |
+| profit100 | 3,514 | 47.2 | 39.0 | 33.6 | 20.4 |
+| base1e5 | 2,344 | 39.6 | 47.9 | 55.0 | 36.0 |
+| emp50 | 3,140 | 41.6 | 45.5 | 34.3 | 22.5 |
+
+Judged on the later save's prices instead, the shares are the same (base 43.5 / 43.2%; the sign agrees in 95% of switches), so timing is not the cause. In the baseline's two first runs the money-losing switches concentrate in labour savers: threshing machines on wheat and rice farms (53% and 58% of their switches lower profit, 59–60% save labour), steam donkeys in logging camps (60%), tobacco manufacture (43%).
+
+**4 · How far the reconstruction matches the engine.** (a) **Calibration** on one 1841 save (run 1): actual ÷ estimated per staffed level, medians — sales 1.00 in every class, input cost 1.00 (manufacturing 1.15), wages 1.09–1.11; the sign of profit agrees in 96–99% (infrastructure 88%). (b) **Own values against vanilla's:** scoring an arm with its own define values predicts its active methods better in base1e5 (73.0% against 51.4%), emp0 (76.1 / 64.4), pv0 (73.2 / 64.2), profit100 (67.5 / 62.1), fix (74.0 / 66.5) and pv0emp0 (80.5 / 59.6), and worse in profit0 (56.2 / 69.4) and pv100 (55.1 / 73.7): the loss term's form and the produced-value term's scale are not what the reconstruction assumes. (c) **A floor:** with the produced-value and employment terms off (pv0emp0), 32% of switches still lower profit as computed here; on base prices instead of state prices, and on goods only, about 30% on every basis (the switched-to method is the basis's best in 55–58%). The engine scores something the reconstruction does not see, most likely the modifiers that multiply single goods for single methods (state traits, company bonuses, technologies). What the two terms add above that floor is about 10 points of switches.
+
+**5 · Does the engine's profit count wages?** In the switches where goods-only and after-wages profit disagree by more than 2% of revenue both ways, the goods-only side wins 10 of 10 in emp0 and 10 of 11 in pv0emp0 (base 27 of 35, where the employment term favours labour savers anyway). A hint that wages are NOT in the engine's method profit, at n ≈ 20: the 1830s give few such cases. On vanilla's later saves (9,600 groups where the two bests differ clearly) the after-wages best is active in 56.4% and the goods-only best in 9.1%, but the after-wages best is the labour saver in 95%, so the employment term explains it as well.
+
+**6 · The government, military and construction buildings** (the most_productive groups, % of levels, 1846; baseline runs 1 and 9):
+
+| method | baseline | base value 0 | base value 100,000 | stickiness 0.01 | profit 0 / 100, produced value 0 / 100, employment 0 / 50 |
+|---|---|---|---|---|---|
+| administration on simple organization | 13.4–14.8 | 22.3 | 9.9 | 22.7 | 12.9–15.8 |
+| barracks with no organization | 5.2–9.8 | 21.3 | 76.7 | 62.0 | 2.5–12.2 |
+| conscription with no organization | 4.8–10.9 | 6.3 | 100 | 100 | 0.6–7.7 |
+| construction on wooden buildings | 21.7–36.2 | 29.5 | 78.7 | 80.9 | 29.9–33.5 |
+| universities on scholastic education | 1.8–11.2 | 7.8 | 99.5 | 100 | 0.7–7.0 |
+
+The most_productive logic shares the base value and stickiness with the profit logic, not the profit, produced-value or employment terms: a change of the base value reaches the non-productive buildings (base 0 pushes administrations and barracks toward their cheapest method).
+
+**7 · The candidates on later saves** (a counterfactual, no game time: for every choice of vanilla's 1867–1936 saves and the mod's 1914–1936 saves, the method each define set would pick on a fresh decision, under the reconstruction; forgone profit after wages against the best method, % of revenue, per level (capital binds) / per worker (labour binds); the engine's profit read as goods only):
+
+| situation | vanilla's AI (formula) | employment 0 | pure profit (base 0, profit 100, pv 0, emp 0) | profit chooser + employment 0.1, labour-short ×30 |
+|---|---|---|---|---|
+| mod 1914–36, labour-short (< 10% free) | 5.5 / 2.7 | 0.5 / 4.2 | 0.4 / 4.1 | 2.2 / 0.5 |
+| mod 1914–36, labour-rich (≥ 40%) | 4.9 / 2.1 | 0.5 / 1.9 | 0.2 / 1.7 | 0.2 / 1.4 |
+| vanilla 1913–36, labour-short | 5.6 / 2.9 | 0.5 / 2.1 | 0.3 / 2.0 | (×60: 3.9 / 1.5) |
+| vanilla 1867–1907, labour-short | 5.7 / 3.0 | 0.2 / 0.7 | 0.1 / 0.7 | 2.9 / 0.9 |
+
+The country's share of peasants and unemployed stands in for the state's free labour. The threshold at 5%, 20% or 30% did worse than the engine's 10%. The counterfactual holds wages at the save's values, so it cannot show the feedback the user raised (*"Labour scarcity raises wages, which makes labour saving PMs more lucrative"*), and if wages are in the engine's profit the per-worker measure overstates the case for a labour term.
+
+**Predictions** (the schedule's, before the runs). base: busy switching, formula 75–80% and profit about 45% — the formula 68.4% and profit 61.1% on the probes' own saves (the grant world is not vanilla's). base0: profit match 55–65%, money-losing down a third — missed (62.9%, 31.6% against 33.8%). base1e5: labour savers spread, money-losing up, profit near random — met (55% of switches save labour, 50.7% money-losing, profit 45.7% against random 43.8%). profit100: profit 60–70% — met at the floor (60.0%). pv0: inside the baseline spread — missed on GDP (532 against 502–510). pv100: highest-output methods, money-losing up sharply — missed (31.6%, below the baseline). emp0: labour savers fall back, more jobs, profit match up — met (automation 0.4%, jobs per level −4 against −39, profit 69.7%). emp50: labour savers everywhere, U\* up — met (82.3%). stick1: closer to the best — missed (9.7% forgone against 9.2%). stick001: frozen, money-losing up — met (17.3% forgone). chance1: the same mix reached faster — missed (GDP 473, switching 14.7% and the mix different). pv0emp0: lowest money-losing — met (8.7% of switches losing and labour-saving). argmax: highest switching — met (17.9%). fix: close to emp0 — partly (526 against 559).
+
+**Confidence.** High that vanilla's AI does not choose by profit and that the employment term is the strongest term (33 saves, one shape in every class; the probes' emp0 and emp50 move it both ways). Medium on the probe levels (one run per arm; the baselines spread 8 in £510M). Medium-low on what the engine counts as profit (the reconstruction disagrees with the engine on about 30% of switches even with the two terms off; the wage test rests on about 20 switches). The counterfactual of §7 is a model reading, not a measurement.
+
+**What it does NOT say.** Which define set is best in a labour-short, high-wage world (the 1830s are labour-rich; the late-save continuations `g1152_pmai_late1917`, §10.118.1, are the next reading); whether wages are in the engine's profit; what the residual 30% is; anything about the mod's economy (engine probes on vanilla).
