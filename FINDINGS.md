@@ -25396,6 +25396,80 @@ In the big four furniture fell most (×0.54), then engines (0.68), automobiles (
 
 **6 · Other readings.** Technologies at the end: Britain 163.5 (vanilla 169.3), the USA 159.9 (167.5), the Netherlands 150.9 (164.7), France 156.0 (146.3); the military trees 43–47 against vanilla's 45–55; no tech-era-5 military technology in any run (vanilla holds every one of them in 6–8 runs); the leader's share of a tier's technologies at its anchor 52.5 · 48.7 · 42.3% (vanilla 55.0 · 51.3 · 69.2%). Misplaced capital (VALID, gross) 18.1% over the century in the eight (median), 15.3% in the two, vanilla 16.7%. Payback on £720 (capital-weighted, the eight; t2 · t3): 1920 13.1 · 9.5 years, 1930 12.4 · 9.6, 1935 12.1 · 9.2: t3 at 0.73–0.77 of t2. Red flags 184.5 problem market-years (133–250; vanilla 161, F304's two 179), the excess before 1900 (131 against 88) and in the Russian (48.5 against 23) and Japanese (68 against 56) markets; Russian paper is the mod's own (19.4 a run against vanilla's 0.5), a capacity lag behind government administration's and the universities' demand. Backward industries under a far better producer in their own market lose 4% of their workers over a decade (vanilla +12%, 242 cases), those whose better producers are all abroad gain 6% (vanilla +21%); the shortlist's tier-0 workers in 1935 are 0.43 of the 1900s'; the world's tier-1 workers are 4.7M in 1900 and 4.8M in 1935; new plants below the best tier 27.7% of levels; construction delivered over 1880–1935 0.87× vanilla's; misplaced capital 20% in 1926–36 (16–22% by decade). Auto-downsizing 5.83M construction points a run (vanilla 7.88M) and 48.9M jobs (76.6M). The tiered deposits employ 16.5% of the world's productive workers in 1932–36 (vanilla's same buildings 11.9%) on 0.89× vanilla's points. The 1836–45 raw supply: iron in 5 of 10 runs, copper in 8 and oil in 9 leave vanilla's range; world GDP stays inside it in every run. Dams: 0 slot breaches, 53–91 of 181 levels in 1936. Play 139–169 minutes (median 159; one cluster 2), directional.
 
+**7 · The effective break-even of each tier** (read 2026-11-26 on the user's question, by F285 §6's method on the canon). For each manufacturing rung of the build in `mod/` (`1.2.d3`), the price of its own good ÷ base at which its full recipe covers its inputs and wages. The main method is taken as emitted, with each other group's first ungated method that may stand beside it and economy of scale at 10 levels where the group has it (none for the crafts). Every other good is at the ten runs' realised price on 1 January: the median over run × market readings with both buy and sell orders. Wages are the runs' own `base_wage` ÷ 10,000, the median of the runs, per employee-week:
+
+| | 1900 | 1920 | 1935 |
+|---|---|---|---|
+| Britain | 6.7p | 7.9p | 9.2p |
+| the USA | 5.8p | 6.1p | 7.8p |
+| Germany | 5.8p | 5.9p | 6.5p |
+
+Medians over the industries, 1935:
+
+| tier (rungs) | inputs only | + half the wage | + Britain's wage | + the USA's | + Germany's |
+|---|---|---|---|---|---|
+| t0 crafts (6) | 0.56 (0.47–0.65) | 1.07 | 1.56 | 1.43 | 1.28 |
+| t0 factories (7) | 0.65 (0.42–1.03) | 0.87 | 0.98 | 0.95 | 0.91 |
+| t1 (15) | 0.65 (0.41–1.02) | 0.78 | 0.95 | 0.91 | 0.88 |
+| t2 (16) | 0.47 (0.27–0.71) | 0.52 | 0.59 | 0.56 | 0.54 |
+| t3 (13) | 0.30 (0.19–0.49) | 0.32 | 0.34 | 0.33 | 0.33 |
+
+Per industry, 1935, against the good's price that year. The t0 and t1 columns give the line at half Britain's wage – at its full wage; the t2 and t3 columns are at the full wage only:
+
+| industry | price | t0 | t1 | t2 | t3 |
+|---|---|---|---|---|---|
+| food | 1.06 | craft 1.10–1.55 | 0.85–0.99 | 0.63 | — |
+| textile | 0.87 | craft 0.92–1.37 | 0.64–0.78 | 0.49 | 0.33 |
+| furniture | 0.89 | craft 1.01–1.46 | 0.69–0.84 | 0.54 | 0.33 |
+| glass | 1.19 | craft 1.07–1.58 | 0.78–0.95 | 0.66 | 0.39 |
+| tooling | 0.95 | craft 1.07–1.58 | 0.84–0.95 | 0.59 | 0.40 |
+| paper | 1.00 | craft 1.07–1.58 | 0.70–0.82 | 0.52 | 0.33 |
+| fertilizer | 1.04 | 0.87–0.98 | 0.88–0.97 | 0.62 | 0.41 |
+| explosives | 0.86 | 0.91–1.02 | 0.88–0.97 | 0.62 | 0.42 |
+| steel | 1.04 | 1.13–1.22 | 1.09–1.16 | 0.77 | 0.52 |
+| motor | 0.94 | 0.79–0.92 | 0.74–0.83 | 0.54 | 0.35 |
+| automotive | 1.24 | — | — | 0.37 | 0.24 |
+| arms | 0.52 | 0.55–0.69 | 0.50–0.59 | 0.38 | 0.25 |
+| artillery | 0.66 | 0.74–0.87 | 0.71–0.80 | 0.50 | 0.34 |
+| munition | 1.03 | — | 0.98–1.10 | 0.70 | — |
+| synthetics | 0.81 | — | 0.84–0.98 | — | — |
+| electrics | 1.21 | — | — | 0.68 | — |
+| art academy | 1.24 | 0.95–1.44 | 0.78–1.11 | 0.59 | 0.34 |
+
+**The half wage is measured.** It is the wage a rung pays (`goods_sales − goods_cost − profit`) ÷ the country's `base_wage` × the rung's wage units × its staffed levels:
+
+| what a rung pays ÷ the country's base wage | crafts | t0 | t1 | t2 | t3 |
+|---|---|---|---|---|---|
+| the shortlist, 1935 | 0.49 | 0.50 | 0.74 | 1.13 | 0.98 |
+| the world, 1935 | 0.76 | 0.64 | 0.85 | 1.18 | 1.11 |
+| the shortlist, 1900 | 0.74 | 0.78 | 1.07 | 1.23 | 1.29 |
+
+What the rungs earned in 1935 (Σ over every country's records, world):
+
+| | crafts | t0 | t1 | t2 | t3 |
+|---|---|---|---|---|---|
+| costs ÷ revenue | 0.86 | 0.88 | 0.86 | 0.73 | 0.60 |
+| levels in loss-making country records | 1% | 22% | 13% | 1% | 0% |
+
+**Reading.**
+
+- **t0 and t1 cost the same in inputs per unit of output**, by the formula (Q(0) = Q₁ ÷ 1.5, V(0) = V₁ · L ÷ 1.5). So t0 differs from t1 only in wages per unit, 1.3–1.5× t1's, and wages are what an old rung cuts.
+- **Each step up from t1 cuts input cost per unit by B ÷ A = 0.70.**
+- **Against a 1935 price near 1.0, the frontier keeps a wide margin.** t3 breaks even at about a third of base in the recipe; its realised costs are 0.60 of revenue. The old rungs sit at their full-wage line and above the half-wage line, so they stay and pay less.
+- **By industry, the consumer chains' t1 sit well above the half-wage line:** textile 0.87 against 0.64, furniture 0.89 against 0.69, paper 1.00 against 0.70, glass 1.19 against 0.78, food 1.06 against 0.85, tooling 0.95 against 0.84.
+- **Steel's t0 and t1 are under it:** 1.04 against 1.13 and 1.09. Their inputs alone cost 1.03 and 1.02, because iron and coal are dear.
+- **Arms' and artillery's old rungs are under every line** (prices 0.52 and 0.66); explosives' t0 and t1 are at it.
+- **The crafts' line climbs with the wage** (Britain's 1.30 in 1900, 1.56 in 1935), and they pay half of it.
+- **For the price term:** the aim's 0.90 in 1935 on the aggregate (0.75 × 1.20) lies at the t0 factories' half-wage line and above t1's. For t1 to shed workers at the wages it actually pays, its good must fall below about 0.8 (0.64–0.85 in the consumer chains). Even with no wages at all, the line does not go below 0.65.
+
+**The caveats.**
+
+- This is a recipe reading. Companies' throughput, and economy of scale beyond 10 levels, lower every line.
+- The prices are medians of readings, not the scorecard's aggregate.
+- The half wage is what the old rungs pay, not the engine's tolerance, which is unmeasured on game 1.15.
+
+Scripts: `reading_20261126/be_tiers.mjs`, `be_realised.mjs`, `wage_paid.mjs`.
+
 **Predictions** (the schedule's, for n = 10). World GDP median 0.90–1.08 centred on 0.99: met at the floor (0.90), centred 0.09 low. Single runs 0.75–1.25: missed (four at 0.62–0.69). The path: 1886 0.80–0.90 met (0.84); 1906–16 0.75–0.87 met at the floor (0.75, 0.74); 1926 0.85–1.02 missed by 0.01 (0.84). World U\* 44–50% at the end and 60–64% in 1913: missed by 0.8 and 0.7 points (50.8, 64.7). Britain under 5% for good in 3–6 of ten: met (6); the USA in 1–4: met (1). End-state medians: Britain 1–12% met (2.1), the USA 8–25% met (14.3), Germany 25–50% missed by 1.9 points (51.9). Barrier 0–1 of eight: met (0); no member above half a GDP: met. T3 37–46%: met at the floor (37.5). t3's payback 0.70–1.0 of t2's in 1920–35: met (0.73–0.77). Industry prices 0.83–0.92: met (0.84); the big four 0.72–0.85 met (0.82), the other four 0.85–1.0 met (0.96). Deposits £75–100 a point: met (78); coal 0.50–0.75×: met (0.59). Dams 0: met. No tech-era-5 military technology: met. Technologies: Britain 155–168 met (163.5), the USA 140–160 met (159.9), the Netherlands 140–160 met (150.9). Play 145–185 a run: met but for run 1 (139). Every miss lies on the cold side.
 
 **Errors.** Every class is vanilla's. Two at a higher rate than vanilla's: the wrong-scope check of `has_radical_leftist_government` / `_economy` in diplomatic-pact scope (vanilla's trigger, 110 lines lower in our owned copy; about 3,200 lines a run at the median against 445) and the invalid `capital` links of vanilla's Canada–Australia entry, diplomacy values and AI strategies (19–824 against 67–273; the research entries' placement in 0–31). Inside vanilla's range: the five-year-plan variable of the communism entry, the trade-route mission lines (61 in run 8, vanilla's run 7 48). Run 8's 5,812 `Failed to read key reference` lines are its resumed load (5,693 completed entries in the save).
