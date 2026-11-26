@@ -1,0 +1,113 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-followup",
+  "_why": "FOLLOW-UP of the AI production-method scoring probe 20261126_181352_g1152-pmai-defines-18 (the user, 2026-11-26: \"feel free to come up with more hypotheses and run more probes, but do not start a probe past 11 PM local\"; \"we ultimately want a config that leads to profit maximisation in practice under various likely scenarios ... not overoptimize on 1830s optimums\"). ENGINE probes on vanilla 1.15.2, 1836 -> 1846, every yearly save kept, for identification only: the 1830s are labour-rich, so these runs say what the engine scores, not which config is best later (that is read on the kept 1867-1936 saves). A guard (tools/testbed/NO_NEW_RUNS at 23:00 local) stops any run from starting after 23:00.",
+  "_arms": {
+    "pureprofit": "{kind: overlay, config: tools/testbed/overlays/pmai_pureprofit.json} - grant + BASE 0, PROFIT 100, PRODUCED_VALUE 0, EMPLOYMENT 0",
+    "emp0": "{kind: overlay, config: tools/testbed/overlays/pmai_emp0.json} - grant + EMPLOYMENT 0, a second seed",
+    "deficit20": "{kind: overlay, config: tools/testbed/overlays/pmai_deficit20.json} - grant + DEFICIT 20",
+    "control": "{kind: control} - vanilla + telemetry, no grant, no defines: the same-session reference",
+    "ppshort": "{kind: overlay, config: tools/testbed/overlays/pmai_ppshort.json} - grant + PROFIT 100, PRODUCED_VALUE 0, EMPLOYMENT 0.1, NO_AVAILABLE_LABOR_MULT 30 (BASE_VALUE vanilla)"
+  },
+  "_predictions": {
+    "pureprofit": "if the engine profit is ours, money-losing switches (>5% of revenue) fall from 42% of switches to under 15%; in switches where goods-only and after-wages profit disagree, the goods-only side wins if wages are not in it (the emp0 hint, 10 of 10); GDP at least the baseline 502",
+    "emp0": "replicates the first seed: world GDP 1846 about 540-570 (baseline 502-503), U* about 79.5-80%, automation under 1% of levels",
+    "deficit20": "if the engine sees the losses we compute, money-losing switches fall sharply (under 25%) and labour-saving losers with them; if not, within the baseline spread",
+    "control": "1846 world GDP 534-559, U* 79.0-79.4%, as vanilla 1.15.2 eight runs of 2026-11-19",
+    "ppshort": "close to pureprofit on every reading (the 1830s world is labour-rich); its labour-saving switches concentrate in states with under 10% free labour; the most_productive groups (government administration, training, construction sector, universities, railways) inside the three baselines spread"
+  },
+  "_stop_rule": "none; the 23:00 guard only stops new runs",
+  "_cost": "up to 5 x 1836 -> 1846.1.1, about 1 h",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "pureprofit": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_pureprofit.json"
+    },
+    "emp0": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_emp0.json"
+    },
+    "deficit20": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_deficit20.json"
+    },
+    "control": {
+      "kind": "control"
+    },
+    "ppshort": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_ppshort.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "pureprofit",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "ppshort",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "emp0",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "deficit20",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    },
+    {
+      "setup": "control",
+      "until": "1846.1.1",
+      "dump_dates": [
+        "1836.2.1",
+        "1840.1.1",
+        "1845.7.1"
+      ]
+    }
+  ]
+}

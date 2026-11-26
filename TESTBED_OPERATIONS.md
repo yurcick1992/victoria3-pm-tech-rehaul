@@ -155,6 +155,11 @@ run has one identity across its folder, `build_state.json` and its telemetry tok
 - **Continuing a kept save**: run-level `continue_save` / `continue_expect_after` / `prior_wall_seconds` / `parent` (required: the
   run whose save it is, so the scheduler can verify the continuation builds that run's book, §2.3); join the two halves into whole
   campaigns with `tools/testbed/stitch_session.mjs` before reading them (REPO_GUIDE has both).
+- **A defines-probe continuation** (2026-11-26, BALANCE_FRAMEWORK §10.118.1): run key `"defines_probe": true` beside `continue_save` /
+  `parent`: a CONTROL run's kept save played on under a `pm_ai_defines` overlay without a grant. In place of the book and commit checks
+  the gate checks the parent's control arm, game version and recorded file count, and after the build that the mod is exactly the
+  metadata, the telemetry instrument and `common/defines/zzz_v3tb_probe_pm_ai.txt` (only `PRODUCTION_METHOD_*` defines). An engine
+  probe, never economy data.
 - **The same-book gate** (§2.3) runs at plan time, before preflight and the estimate, and under `-WhatIf`: a run on a book that
   stops before the full span is refused unless it is a probe or a checkpoint leg.
 

@@ -1,0 +1,9 @@
+{
+  "_why": "A defines-probe continuation arm (2026-11-26, the user: try the define tweaks on a late-game save we already have; \"do today\"): vanilla 1.15.2 + telemetry + EMPLOYMENT_CHANGE_FACTOR 0: no labour-saving reward at all - in a labour-short 1917 world, do rising wages alone make the AI automate (the user: \"Labour scarcity raises wages, which makes labour saving PMs more lucrative\"). No technology grant. Continues a CONTROL run kept save. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    }
+  }
+}

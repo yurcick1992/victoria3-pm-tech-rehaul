@@ -1,0 +1,21 @@
+{
+  "_why": "Follow-up of the pm_ai_defines probe (2026-11-26): the engine as a pure profit chooser - BASE_VALUE 0, PROFIT_FACTOR 100, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0 - with the 36-technology grant. Identifies what the engine counts as profit: if it matches our state-price profit, money-losing switches nearly vanish; its switches where goods-only and after-wages profit disagree show whether wages are in it. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_BASE_VALUE": 0,
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "grant_techs": {
+      "file": "10_production.txt",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "expect_count": 36
+    }
+  }
+}

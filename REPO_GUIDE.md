@@ -1408,6 +1408,14 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   `Get-SameBookBuildPaths` (the post-build layout check is the backstop when one is missed); an exclusion in a git pathspec wins over
   an inclusion beside it, so a book file checked by commit is asked in its own query; git runs through `cmd /c`, never `& git … 2>&1`;
   `mod/.metadata/metadata.json` is compared without its `(built …)` stamp, which every build rewrites.
+  **The defines-probe continuation** (2026-11-26, §10.118.1): a run with `"defines_probe": true` (and `continue_save` + `parent`) goes
+  through `Assert-SameBookContinuation -DefinesProbe`, which checks `Get-DefinesProbeConfigProblems` (an overlay of kind `pm_ai_defines`
+  with defines, all `PRODUCTION_METHOD_*` numbers, no `grant_techs`), the parent's control arm and game version, and the parent's recorded
+  file count (metadata + at most four telemetry files) in place of its clean-tree record; the scheduler then checks the built mod with
+  `Test-DefinesProbeLayout` (exactly the metadata, the telemetry instrument and `common/defines/zzz_v3tb_probe_pm_ai.txt`, which holds
+  only `PRODUCTION_METHOD_*` defines) in place of the commit and fingerprint checks. Proven 2026-11-26 by hand: a grant, another overlay
+  kind, a book parent and a missing flag are refused at plan time; an extra file and a foreign define fail the built-mod check. Not yet
+  in `Test-LmL54`'s fixtures (BACKLOG).
 - **`fixtures/same_book/`** — the gate's fixtures, never launched: twenty schedules, each with `_expect` (`throw` / `pass`),
   `_expect_message` or `_expect_kinds`, run by `Test-LmL54`; `reader_session/` (five stub runs) and `check_readers.mjs`, which requires
   `usableRuns()` to drop the two probe stubs; `README.md` lists them. `run_schedule.ps1 -Schedule <fixture> -WhatIf` shows any of them

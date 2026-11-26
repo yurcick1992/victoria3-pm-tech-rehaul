@@ -1,0 +1,19 @@
+{
+  "_why": "Follow-up of the pm_ai_defines probe (2026-11-26): the labour-saving reward nearly off where labour is abundant (0.1) and x6 where none is free (0.1 x 60), with the 36-technology grant. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0.1,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT": 60
+    },
+    "grant_techs": {
+      "file": "10_production.txt",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "expect_count": 36
+    }
+  }
+}

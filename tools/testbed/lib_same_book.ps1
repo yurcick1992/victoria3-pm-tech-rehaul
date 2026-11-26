@@ -421,7 +421,8 @@ function Assert-SameBookContinuation {
         [int]$Index, [string]$SetupId, [string]$SetupKind,
         [string]$ConfigPath = '', [string]$Parent, [string]$Repo, [string]$SessionsRoot,
         [string]$Game = '', [switch]$Quiet,
-        [string]$ExternalPath = '', [string]$ExternalSha = ''   # kind 'external': the third-party mod and its layout fingerprint
+        [string]$ExternalPath = '', [string]$ExternalSha = '',  # kind 'external': the third-party mod and its layout fingerprint
+        [switch]$DefinesProbe   # the defines-probe continuation (see Get-DefinesProbeConfigProblems): a control save under a defines-only overlay
     )
     $s = [string][char]0xA7
     $head = "run #$Index (setup '$SetupId'): a continuation must build what its parent ran (the same-book rule, BALANCE_FRAMEWORK ${s}10.118, landmine L54)"
@@ -431,6 +432,24 @@ function Assert-SameBookContinuation {
     $bs = Join-Path $parentDir 'build_state.json'
     if (-not (Test-Path -LiteralPath $bs)) { throw "$head - the parent has no build_state.json: $bs. What it ran is not on record, so its book cannot be verified." }
     $state = Get-Content -LiteralPath $bs -Raw -Encoding UTF8 | ConvertFrom-Json
+
+    if ($DefinesProbe) {
+        # THE DEFINES-PROBE CONTINUATION (user-ruled 2026-11-26): the parent ran no book, so the book and commit checks give way to
+        # what the two mods are - the parent a control build (its content metadata + telemetry by the structural control branch,
+        # 2026-10-28), this run an overlay that writes the defines file alone (checked again on the built mod, Test-DefinesProbeLayout).
+        $gameVer = Get-SameBookGameVersion -Game $Game
+        $t = Test-SameBookContinuation -ParentState $state -SetupKind 'control' -GameVersion $gameVer
+        $problems = @(Get-DefinesProbeConfigProblems -SetupKind $SetupKind -ConfigPath $ConfigPath)
+        $problems += @($t.Problems | Where-Object { $_ -notlike 'PARENT BUILD:*' })
+        $notes = @($t.Notes | Where-Object { $_ -notlike 'parent build:*' })
+        $pfp = SbProp (SbProp (SbProp $state 'deterministic') 'mod_under_test') 'fingerprint'
+        $pfc = [int](SbProp $pfp 'file_count' -1)
+        if ($pfc -lt 1 -or $pfc -gt (1 + $DEFINES_PROBE_TELEMETRY.Count)) { $problems += "DEFINES PROBE: the parent's built mod recorded $pfc file(s) - a control build holds the metadata and at most $($DEFINES_PROBE_TELEMETRY.Count) telemetry files" }
+        else { $notes += "defines probe: the parent is a control build ($pfc files: metadata + telemetry); the setup is a pm_ai_defines overlay without a grant; the commit check is replaced by the built-mod file check" }
+        if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
+        if ($problems.Count) { throw ("$head - a DEFINES-PROBE continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = ''; TreeSha = ''; GameVersion = $gameVer; DefinesProbe = $true }
+    }
 
     $hasBook  = @('config', 'release', 'overlay') -contains $SetupKind
     $cfgSha   = if ($hasBook) { Get-SameBookFileSha $ConfigPath } else { '' }
@@ -510,4 +529,71 @@ function Test-SameBookLayout {
     }
     return @{ Ok = $false; Basis = 'whole'; Mine = $mine; Parent = $pWhole
               Message = "the built mod's layout is $mine, the parent's was $pWhole. This parent predates content_layout_sha256, so only the WHOLE mod's layout is on record, telemetry file included; $specNote" }
+}
+
+# ---------------------------------------------------------------- the defines-probe continuation ----
+
+<#
+  THE DEFINES-PROBE CONTINUATION (user-ruled 2026-11-26): a continuation that plays a CONTROL run's kept save on under an overlay
+  that changes nothing but the AI's production-method scoring defines (probe kind pm_ai_defines, no technology grant). Defines are
+  read from the files at load and are not stored in a save, so every arm continued from one save starts from the identical state.
+  It is an engine probe, never economy data. The run says "defines_probe": true; without it every continuation keeps the
+  same-book rule. In place of the book and the commit checks (the parent ran no book; a commit diff only approximates what was
+  built), this case is checked by what the two mods ARE:
+    before the build  (Get-DefinesProbeConfigProblems + the control checks of Test-SameBookContinuation)
+      - the setup is kind 'overlay' with probe_overlay.kind 'pm_ai_defines', a non-empty `defines`, every key PRODUCTION_METHOD_*,
+        every value a finite number, and no `grant_techs`;
+      - the parent ran arm 'control', on the installed game version, built from a clean tree;
+    after the build   (Test-DefinesProbeLayout)
+      - the built mod holds exactly: .metadata/*, the telemetry instrument's files, and common/defines/zzz_v3tb_probe_pm_ai.txt;
+      - that file holds nothing but `NAI = { PRODUCTION_METHOD_<KEY> = <number> ... }` (comments and blank lines aside).
+#>
+$DEFINES_PROBE_FILE = 'common/defines/zzz_v3tb_probe_pm_ai.txt'
+$DEFINES_PROBE_TELEMETRY = @('common/on_actions/zzz_v3tb_telemetry.txt', 'common/script_values/zzz_v3tb_values.txt',
+                             'common/script_values/zzz_v3tb_probe_values.txt', 'events/zzz_v3tb_probe.txt')
+
+function Get-DefinesProbeConfigProblems {
+    param([string]$SetupKind, [string]$ConfigPath)
+    $p = @()
+    if ($SetupKind -ne 'overlay') { return @("DEFINES PROBE: the setup is kind '$SetupKind' - a defines-probe continuation builds an overlay of kind pm_ai_defines") }
+    if (-not $ConfigPath -or -not (Test-Path -LiteralPath $ConfigPath)) { return @("DEFINES PROBE: the overlay config is not found: '$ConfigPath'") }
+    $cfg = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $po = SbProp $cfg 'probe_overlay'
+    if ($null -eq $po) { return @("DEFINES PROBE: $(Split-Path $ConfigPath -Leaf) carries no probe_overlay") }
+    if ([string](SbProp $po 'kind' '') -ne 'pm_ai_defines') { $p += "DEFINES PROBE: probe_overlay.kind is '$([string](SbProp $po 'kind' ''))' - only pm_ai_defines may continue a control save" }
+    if ($null -ne (SbProp $po 'grant_techs')) { $p += "DEFINES PROBE: the overlay grants technologies (grant_techs) - gameplay content beyond the defines; a continuation may change the defines only" }
+    $defs = SbProp $po 'defines'
+    $keys = @(if ($null -ne $defs) { $defs.PSObject.Properties | ForEach-Object { $_.Name } })
+    if (-not $keys.Count) { $p += "DEFINES PROBE: the overlay sets no define - an empty overlay is a control wearing the wrong name" }
+    foreach ($k in $keys) {
+        if ($k -notmatch '^PRODUCTION_METHOD_[A-Z0-9_]+$') { $p += "DEFINES PROBE: define '$k' is not a PRODUCTION_METHOD_* define" }
+        $v = $defs.$k
+        if (-not ($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal])) { $p += "DEFINES PROBE: define '$k' is not a number ('$v')" }
+    }
+    return $p
+}
+
+function Test-DefinesProbeLayout {
+    param([string]$ModPath)
+    $files = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName.Substring($ModPath.TrimEnd('\', '/').Length + 1).Replace('\', '/') })
+    $allowed = @{}; foreach ($f in $DEFINES_PROBE_TELEMETRY + @($DEFINES_PROBE_FILE)) { $allowed[$f] = $true }
+    $stray = @($files | Where-Object { $_ -notlike '.metadata/*' -and -not $allowed.ContainsKey($_) })
+    $problems = @()
+    if ($stray.Count) { $problems += "files beyond the metadata, the telemetry instrument and the defines file: $($stray -join ', ')" }
+    if ($files -notcontains $DEFINES_PROBE_FILE) { $problems += "no $DEFINES_PROBE_FILE in the built mod" }
+    else {
+        $lines = @((Get-Content -LiteralPath (Join-Path $ModPath $DEFINES_PROBE_FILE) -Encoding UTF8) | ForEach-Object { ($_ -replace '^﻿', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        $n = 0
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            $l = $lines[$i]
+            if ($i -eq 0) { if ($l -ne 'NAI = {') { $problems += "the defines file does not open with 'NAI = {' (line: '$l')" }; continue }
+            if ($i -eq $lines.Count - 1) { if ($l -ne '}') { $problems += "the defines file does not close with '}' (line: '$l')" }; continue }
+            if ($l -match '^PRODUCTION_METHOD_[A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$') { $n++ } else { $problems += "the defines file holds a line that is not a PRODUCTION_METHOD_* define: '$l'" }
+        }
+        if (-not $n) { $problems += "the defines file sets no define" }
+    }
+    $ok = -not $problems.Count
+    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" }
+           else { "DEFINES PROBE layout check FAILED: " + ($problems -join '; ') }
+    return @{ Ok = $ok; Basis = 'defines_probe'; Mine = ''; Parent = ''; Message = $msg }
 }

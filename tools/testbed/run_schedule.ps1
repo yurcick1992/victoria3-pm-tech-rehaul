@@ -362,11 +362,14 @@ foreach ($r in $runs) {
         continue_expect_after = [string](Val $r "continue_expect_after" "")
         prior_wall_seconds    = [double](Val $r "prior_wall_seconds" 0)
         parent                = [string](Val $r "parent" "")
+        # the defines-probe continuation (2026-11-26, lib_same_book.ps1): a control save played on under a defines-only overlay
+        defines_probe         = [bool](Val $r "defines_probe" $false)
         # L54, the same-book gate: filled below the loop from Get-SameBookPlan (lib_same_book.ps1), which reads `probe` (run, else
         # defaults), `checkpoint` (run) and the schedule's `full_until`. `same_book` holds a continuation's verified parent.
         run_kind = ""; full_until = ""; checkpoint = $false; same_book = $null
     }
     $cs = $plan[-1].continue_save
+    if ($plan[-1].defines_probe -and -not $cs) { throw "run #${i}: defines_probe is a form of continuation - it needs continue_save + parent" }
     if ($cs) {
         $abs = if ([System.IO.Path]::IsPathRooted($cs)) { $cs } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) $cs }
         if (-not (Test-Path -LiteralPath $abs)) { throw "run #$i continue_save not found: $abs" }
@@ -416,7 +419,7 @@ foreach ($p in $plan) {
     if (-not $p.continue_save) { continue }
     $sp = $setups.$($p.setup)
     $xm = Get-SetupExternalMod $p.setup
-    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) `
+    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) `
                           -ConfigPath (Get-SetupConfigPath $sp) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot `
                           -ExternalPath $xm.Path -ExternalSha $xm.Sha
 }
@@ -716,7 +719,7 @@ foreach ($p in $plan) {
         # working tree can all have moved since (the L10 failure), and this is the last moment it costs nothing.
         try {
             $xm = Get-SetupExternalMod $p.setup
-            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind `
+            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) `
                                   -ConfigPath ([string]$resolved.Config) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot -Quiet `
                                   -ExternalPath $xm.Path -ExternalSha $xm.Sha
         } catch {
@@ -752,6 +755,8 @@ foreach ($p in $plan) {
     $sbLayout = $null
     if ($p.continue_save) {
         $sbLayout = Test-SameBookLayout -ModPath $resolved.ModPath -ParentState $p.same_book.ParentState -ParentDir $p.same_book.ParentDir -SpecFile $specFile
+        # the defines-probe continuation (lib_same_book.ps1) is checked by what the built mod is, not against the parent fingerprint
+        if ($p.defines_probe) { $sbLayout = Test-DefinesProbeLayout -ModPath $resolved.ModPath }
         if (-not $sbLayout.Ok) {
             Log "SAME-BOOK CHECK FAILED after the build of run $($p.index) (L54, BALANCE_FRAMEWORK 10.118): $($sbLayout.Message). Parent: $($p.same_book.ParentDir). Nothing was launched - aborting schedule" "ALERT"
             $abort = $true; $fatalExit = 3

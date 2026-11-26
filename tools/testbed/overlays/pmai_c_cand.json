@@ -1,0 +1,12 @@
+{
+  "_why": "A defines-probe continuation arm (2026-11-26, the user: try the define tweaks on a late-game save we already have; \"do today\"): vanilla 1.15.2 + telemetry + the candidate: PROFIT 100, PRODUCED_VALUE 0, EMPLOYMENT 0.1 rising to x3 where no labour is free, BASE_VALUE vanilla. No technology grant. Continues a CONTROL run kept save. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0.1,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT": 30
+    }
+  }
+}

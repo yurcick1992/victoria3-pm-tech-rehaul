@@ -1,0 +1,21 @@
+{
+  "_why": "Follow-up of the pm_ai_defines probe (2026-11-26): the leading candidate of the counterfactual reading on the kept 1867-1936 saves - a profit chooser that leaves BASE_VALUE at vanilla 1000 (BASE_VALUE 0 leaked into the most_productive groups of government administration and barracks training in the first batch) - PROFIT 100, PRODUCED_VALUE 0 - with a labour-saving reward only where labour is short (EMPLOYMENT_CHANGE_FACTOR 0.1, NO_AVAILABLE_LABOR_MULT 30: 0.1 at 10% or more free labour, x3 at none), with the 36-technology grant. In the labour-rich 1836-1846 world it should play close to pureprofit; a check that it runs and that the labour term bites only in labour-short states. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0.1,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT": 30
+    },
+    "grant_techs": {
+      "file": "10_production.txt",
+      "eras": [
+        1,
+        2,
+        3
+      ],
+      "expect_count": 36
+    }
+  }
+}
