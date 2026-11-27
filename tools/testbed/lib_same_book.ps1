@@ -133,6 +133,13 @@ function Get-SameBookPlan {
         $definesProbe = ($dpRaw -eq $true)
         if ($definesProbe -and -not $continuation) { throw "${where}: `"defines_probe`" is a form of continuation - it needs continue_save + parent. $rule" }
         if ($definesProbe -and ($probe -or $checkpoint)) { throw "${where}: `"defines_probe`" with `"probe`" or `"checkpoint`" - a defines probe is its own run kind (probe:defines). $rule" }
+        # the recipe-probe continuation (BALANCE_FRAMEWORK 10.118.2): a book's save played on under a book that differs only in
+        # recipe overrides (Assert-SameBookContinuation -RecipeProbe); an engine probe, run_kind probe:recipe, which the readers drop
+        $rpRaw = SbProp $r 'recipe_probe'
+        if ($null -ne $rpRaw -and $rpRaw -isnot [bool]) { throw "${where}: `"recipe_probe`" must be true or false. $rule" }
+        $recipeProbe = ($rpRaw -eq $true)
+        if ($recipeProbe -and -not $continuation) { throw "${where}: `"recipe_probe`" is a form of continuation - it needs continue_save + parent. $rule" }
+        if ($recipeProbe -and ($probe -or $checkpoint -or $definesProbe)) { throw "${where}: `"recipe_probe`" with `"probe`", `"checkpoint`" or `"defines_probe`" - a recipe probe is its own run kind (probe:recipe). $rule" }
 
         if ($probe -and $checkpoint)   { throw "${where}: both `"probe`" and `"checkpoint`" - a probe is never economy data and is never continued into a full run; a checkpoint leg IS the start of one. Choose one. $rule" }
         if ($probe -and $continuation) { throw "${where}: a continuation (continue_save) must not carry `"probe`" - it plays on a measured run's world, on that run's book. $rule" }
@@ -145,13 +152,13 @@ function Get-SameBookPlan {
             $auto = [string](SbProp $r 'autosave_interval' $defAuto)
             if ($auto -eq 'never') { throw "${where}: a checkpoint leg with autosave_interval 'never' - the game would write no save to continue from." }
         }
-        if ($bookKinds -contains $kind -and $short -and -not $probe -and -not $checkpoint -and -not $definesProbe) {
+        if ($bookKinds -contains $kind -and $short -and -not $probe -and -not $checkpoint -and -not $definesProbe -and -not $recipeProbe) {
             $what = if ($continuation) { "a continuation that stops at $until, before full_until ($fullUntil), is a middle leg and must say `"checkpoint`": true" }
                     else { "it stops at $until, before full_until ($fullUntil), and is neither a probe nor a checkpoint leg" }
             throw "${where}: a SHORT RUN ON A BOOK - $what. $rule"
         }
 
-        $runKind = if ($definesProbe) { 'probe:defines' } elseif ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
+        $runKind = if ($recipeProbe) { 'probe:recipe' } elseif ($definesProbe) { 'probe:defines' } elseif ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
         $out += [ordered]@{ index = $i; setup = $sid; setup_kind = $kind; until = $until; full_until = $fullUntil
                             run_kind = $runKind; probe = $probe; checkpoint = $checkpoint; continuation = $continuation }
     }
@@ -429,7 +436,8 @@ function Assert-SameBookContinuation {
         [string]$Game = '', [switch]$Quiet,
         [string]$ExternalPath = '', [string]$ExternalSha = '',  # kind 'external': the third-party mod and its layout fingerprint
         [switch]$DefinesProbe,  # the defines-probe continuation (see Get-DefinesProbeConfigProblems): a control save under a defines-only overlay
-        [string]$DefinesOverlay = ''   # a CONFIG parent's defines probe: the pm_ai_defines overlay config whose defines file joins the book
+        [string]$DefinesOverlay = '',  # a CONFIG parent's defines probe: the pm_ai_defines overlay config whose defines file joins the book
+        [switch]$RecipeProbe   # the recipe-probe continuation: a book's save under a book that differs only in recipe overrides
     )
     $s = [string][char]0xA7
     $head = "run #$Index (setup '$SetupId'): a continuation must build what its parent ran (the same-book rule, BALANCE_FRAMEWORK ${s}10.118, landmine L54)"
@@ -439,6 +447,65 @@ function Assert-SameBookContinuation {
     $bs = Join-Path $parentDir 'build_state.json'
     if (-not (Test-Path -LiteralPath $bs)) { throw "$head - the parent has no build_state.json: $bs. What it ran is not on record, so its book cannot be verified." }
     $state = Get-Content -LiteralPath $bs -Raw -Encoding UTF8 | ConvertFrom-Json
+
+    if ($RecipeProbe) {
+        # THE RECIPE-PROBE CONTINUATION (user-ruled 2026-11-27, BALANCE_FRAMEWORK 10.118.2): a book's save played on under another
+        # book that differs from the parent's ONLY in the recipe overrides pm_goods / pm_employment (and in provenance records the
+        # build does not read; recipe_probe_diff.mjs is the check). Every same-book check is made against the PARENT'S OWN book -
+        # its recorded file still at its recorded sha256, the tree twin, the game version, a clean parent build, the build paths
+        # unchanged since the parent's commit (mod/.metadata/metadata.json may differ in its `name`, which every build rewrites) -
+        # and then the run's book is compared with it. The built mod differs from the parent's by design, so the post-build
+        # layout check gives way to this one (run_schedule.ps1). An engine probe, run_kind probe:recipe: never economy data.
+        $problems = @(); $notes = @()
+        $det = SbProp $state 'deterministic'; $mut = SbProp $det 'mod_under_test'
+        if ([string](SbProp $det 'arm' '') -ne 'config') { $problems += "RECIPE PROBE: the parent's arm is '$([string](SbProp $det 'arm' ''))' - a recipe probe continues the save of a run on a book (arm config)" }
+        if ($SetupKind -ne 'config') { $problems += "RECIPE PROBE: this setup is kind '$SetupKind' - a recipe probe builds a book (kind config)" }
+        $pCfg = [string](SbProp $mut 'built_from_config' ''); $pTree = [string](SbProp $mut 'built_from_tree' '')
+        if (-not $pCfg -or -not (Test-Path -LiteralPath $pCfg)) { $problems += "RECIPE PROBE: the parent's book is not on disk ($pCfg)" }
+        if (-not $pTree -or -not (Test-Path -LiteralPath $pTree)) { $problems += "RECIPE PROBE: the parent's tree twin is not on disk ($pTree)" }
+        $gameVer = Get-SameBookGameVersion -Game $Game
+        if (-not $problems.Count) {
+            $t = Test-SameBookContinuation -ParentState $state -SetupKind 'config' -ConfigPath $pCfg -ConfigSha (Get-SameBookFileSha $pCfg) -TreePath $pTree -TreeSha (Get-SameBookFileSha $pTree) -GameVersion $gameVer
+            $problems += @($t.Problems); $notes += @($t.Notes)
+        }
+        $commit = [string](SbProp (SbProp $det 'repo') 'commit' '')
+        $drift = Get-SameBookBuildDrift -Repo $Repo -Commit $commit
+        if (-not $drift.Ok) { $problems += "BUILD PATHS: cannot be verified - $($drift.Error)" }
+        else {
+            foreach ($path in @($drift.Committed)) {
+                $ok = $false
+                if ($path -eq 'mod/.metadata/metadata.json') {
+                    $old = Invoke-SbGit -Repo $Repo -GitArgs @('show', "${commit}:mod/.metadata/metadata.json")
+                    try {
+                        $a = ($old.Lines -join "`n") | ConvertFrom-Json; $b = Get-Content -LiteralPath (Join-Path $Repo 'mod\.metadata\metadata.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+                        $a.PSObject.Properties.Remove('name'); $b.PSObject.Properties.Remove('name')
+                        $ok = ((ConvertTo-Json $a -Depth 10 -Compress) -eq (ConvertTo-Json $b -Depth 10 -Compress))
+                    } catch { $ok = $false }
+                    if ($ok) { $notes += "build paths: mod/.metadata/metadata.json differs from $commit only in its name, which every build rewrites from the book" }
+                }
+                if (-not $ok) { $problems += "BUILD PATHS: $path changed between the parent's commit $commit and HEAD - the same config would no longer build the parent's mod" }
+            }
+            if (@($drift.Dirty).Count) { $problems += "BUILD PATHS: uncommitted or untracked file(s) among what builds the mod: $(@($drift.Dirty) -join ', ')" }
+        }
+        $treePath = Get-SameBookTreeTwinPath -ConfigPath $ConfigPath -Repo $Repo
+        if (-not $problems.Count) {
+            $diffJs = Join-Path $PSScriptRoot 'recipe_probe_diff.mjs'
+            $raw = & node $diffJs $pCfg $ConfigPath $pTree $treePath
+            $global:LASTEXITCODE = 0
+            try { $d = ($raw -join "`n") | ConvertFrom-Json } catch { $d = $null }
+            if ($null -eq $d) { $problems += "RECIPE PROBE: recipe_probe_diff.mjs printed no verdict: $($raw -join ' ')" }
+            else {
+                $problems += @($d.problems)
+                $notes += @($d.notes | Where-Object { $_ -notlike 'record *' })
+                $nRec = @($d.notes | Where-Object { $_ -like 'record *' }).Count
+                if ($nRec) { $notes += "recipe probe: $nRec provenance record(s) differ, none read by the build" }
+            }
+        }
+        $notes += "recipe probe: $(Split-Path $ConfigPath -Leaf) on the save of a run of $(Split-Path $pCfg -Leaf); the post-build layout check gives way to this book comparison"
+        if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
+        if ($problems.Count) { throw ("$head - a RECIPE-PROBE continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = $treePath; TreeSha = (Get-SameBookFileSha $treePath); GameVersion = $gameVer; DefinesProbe = $false; RecipeProbe = $true; BookParent = $true }
+    }
 
     if ($DefinesProbe -and [string](SbProp (SbProp $state 'deterministic') 'arm' '') -eq 'config') {
         # A CONFIG PARENT'S DEFINES PROBE (user-ruled 2026-11-26, "Yes, extend it to 1.2.d3"): the exact book the parent ran, plus the

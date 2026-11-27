@@ -1243,6 +1243,11 @@ a file whose vanilla counterpart has no BOM either is allowed). Proven: FAIL on 
 files; PASS on the build after the fix.
 ### L54 — a short run measured on one book, the century played on another
 
+*Since 2026-11-27 the gate has a third continuation form beside the same-book one and the defines probe: the recipe probe
+(BALANCE_FRAMEWORK §10.118.2, `"recipe_probe": true`, run_kind `probe:recipe`, checked by `tools/testbed/recipe_probe_diff.mjs`). Its
+trip has been shown only by the real refusals of 2026-11-27 (a `1.2.d3` → `1.2.d5` comparison fails on `ai_defines` and `pm_ai_value`).
+`Test-LmL54` has no fixture for it yet (owed with the defines probe's, BACKLOG G).*
+
 **Defect.** A config's economy is read on a short run (1836 to 1855, say) and the century is then played on a different book: a later
 copy, a sibling of the chain, the same name regenerated. Nothing fails. Both runs build, play and report, each `build_state.json` is
 correct about its own run, and the short run's reading is quoted for the century's book. The ruling (the user, 2026-11-17,

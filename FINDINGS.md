@@ -455,6 +455,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F307 | The engine is deterministic from a save: legs continued from one save under one define set are bit-identical five years on (buildings, methods, levels, country GDP, the RNG counter); a 0.1% change of one define stays identical for three years, then diverges chaotically (world GDP 1.45%, a country 16% by year five); a changed defines file does not reseed the game; a load perturbs the path against uninterrupted play; from a labour-short 1917 world the profit-following define sets beat vanilla's (world GDP +6.3 to +9.1% by 1922 against a 3% chaos spread), their departures from vanilla's choices better per level and per worker, the base value 0 arm pushing non-productive buildings to their cheapest methods | session 20261126_221417 (8 legs 1917→1922 from one save) | high on determinism; medium on the arms' order (one save) | here |
 | F308 | A profit-following production-method AI by defines alone (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0; base value and stickiness vanilla's): on 12 saves 1867–1929, vanilla and `1.2.d3`, its departures from vanilla's choices are better by profit 85% of the time outside the urban centres (labour-short states 83%, the mod's 93%; terrible 2%), world GDP +4–10% in a year and +12–16% in five, U\* 1–5 points lower; every labour term does worse where labour is short, the stronger the worse; non-productive buildings stay vanilla's (the employment term off alone moves passenger trains); the urban centres depart the wrong way by our pricing and the mod's electric streetlights go dark (−46% lit levels in five years) | sessions 20261126_235137 (runs 1–6), 20261127_003151 (30), 20261127_031555 (33), 20261126_221417 (8); engine probes from saves | high on decisions outside the urban centres and on the labour terms; medium over a century (none played); medium-low on the urban centres | here |
 | F309 | The per-method AI field: game 1.15.2 rejects the documented `ai_weight` at load; `ai_value` works, as the method's own base value (`ai_value` 1,000 is bit-identical to none; additive). Railways complete on a small value; street lighting stalls in the large urban centres, whose loss scales with size; on the mod's own streetlights profit 10 + 50,000 lights about a third of the dark levels, profit 1 + 50,000 three-quarters, other decisions as A's. Under proposition A, `ai_value` 10,000 on steel passenger carriages takes a railway from none or wooden to steel within a year (10 → 1,521 levels from 1917); street lighting moves only at 1,000,000 and only partly (dark levels −14% in a year from 1928), public transport back to vanilla levels; other methods move 0.9–1.1% (chaos 3–5%) | engine probes, n = 1 per arm and save |
+| F310 | `1.2.d4` overheats: both centuries past the barrier (the USA), world GDP 1.41× and 1.31× vanilla, ahead from 1856 (gas lights, farms off tools, luxury lines); the weighted methods on the latest in 94–99% of eligible levels. `1.2.d5`'s street lighting, recipe-probed from d4's 1914 and 1928 saves: dark levels −22 to −26% in a year against d4, lit centres' profit +55–62 (gas) and +15 (electric) a level a week net of the dark drift | 2 centuries; 4 one-year recipe probes, n = 1 |
 
 ---
 
@@ -25912,3 +25913,66 @@ cheaper services the state's pops buy.
 `cand_c` leg, 0.83 → 0.75 in the mod's, as they hire their extra 250 a level), which lowers their output and their wage bill both; the
 treatment legs run other defines too, which the dark-in-both change absorbs only on average; nothing about GDP, infrastructure or pops'
 welfare was measured; a longer horizon may differ.
+
+## F310 — `1.2.d4` OVERHEATS: BOTH CENTURIES PAST THE BARRIER (THE USA), WORLD GDP 1.41× AND 1.31× VANILLA 1.15.2, AHEAD FROM 1856; THE WEIGHTED METHODS ARE ON THE LATEST NEARLY EVERYWHERE; AND `1.2.d5`'S STREET LIGHTING, PROBED FROM ITS 1914 AND 1928 SAVES, LIGHTS SLIGHTLY MORE CITIES AND MAKES LIT CITIES PAY (2026-11-27; 2 centuries + 4 one-year recipe probes)
+
+**Arms.** `20261127_114554_g1152-1.2.d4-n2`: the canon `1.2.d4` (`2b5741a8`), fixed n = 2, 1836→1936, every save kept. `20261127_173401_g1152-d5-lighting-probe`: four recipe probes (§10.118.2) of `1.2.d4` run 1's 1914.1.1 and 1928.1.1 saves, one year each under `1.2.d5` (`d391a9e7`) and, as the matched control, under `1.2.d4`. The legs from one save differ only in the gas and electric streetlight and arcade recipes. Engine probes, n = 1 per leg, never economy data. Vanilla reference: `20261119_210048_g1152-vanilla8` (n = 8). `1.2.d3`: F304 + F305 (n = 10).
+
+**1. The century.** Both runs are past the barrier: run 1's USA averages a pool of 1.05 × GDP over 1927–1936, run 2's 5.10. World GDP at the end is 1.41× and 1.31× vanilla's. The register reads nothing else past the barrier, so the following is context only. World GDP (median of the runs, £M):
+
+| year | vanilla | `1.2.d3` | `1.2.d4` |
+|---|---|---|---|
+| 1856 | 679 | 668 | 737 |
+| 1886 | 1,252 | 1,052 | 1,401 |
+| 1906 | 2,139 | 1,594 | 2,707 |
+| 1926 | 3,781 | 3,161 | 5,110 |
+| 1935 | 4,785 | 4,385 | 6,623 |
+
+Britain is under 5% U\* from 1912 / 1901 and the USA from 1919 / 1897. The lead is there by 1856. At that date the methods that moved most against `1.2.d3` (median levels) are:
+- gas streetlights: 204 → 1,324 (dark centres 1,135 → 142);
+- grain farms dropping their tools line: wheat on tools 572 → 37;
+- luxury furniture and craftsman sewing: up;
+- privately owned financial districts: up.
+
+The profit-only method AI acts from 1836, on every building. F308's one- and five-year legs (+4–10%, +12–16%) understated a century of it. This is a direction, not a decomposition.
+
+**2. The user's three questions on `1.2.d4`**, among levels whose country holds the method:
+- **Urban centres from 1890:** 98–99% on electric lighting.
+- **Public transport:** 92–96% on motor carriages by 1930–35.
+- **Railways:** 94–99% on steel carriages.
+
+Run 1, all 100 yearly saves (level-years):
+- **(a) Not on the latest available method for no clear reason:** passenger trains 2.5%, street lighting 4.7%, public transport 11.5%.
+- **(b) On the latest while its inputs are at 1.5 × base or more and the method below earns over 20% of revenue more:** 0.1–0.2%.
+
+For comparison, `1.2.d3` was on the latest in 22.6% of lighting level-years and vanilla left 93% of its late cities dark (F309).
+
+**3. The `1.2.d5` probe.** Urban-centre levels by the latest lighting the building can run, one year on:
+
+| start | leg | electric available: lit electric | gas the latest: lit gas | dark levels, all |
+|---|---|---|---|---|
+| 1928 | `1.2.d4` | 99.4% | 86.5% | 353 |
+| 1928 | `1.2.d5` | 99.6% | 88.7% | 274 |
+| 1914 | `1.2.d4` | 99.5% | 84.4% | 418 |
+| 1914 | `1.2.d5` | 99.4% (0.6% gas) | 87.3% | 308 |
+
+Matched by state, control → `1.2.d5`, in levels:
+- 1928: dark → gas 73, dark → electric 23, gas → dark 16; electric → gas 55, gas → electric 82.
+- 1914: dark → gas 124, dark → electric 20, electric → dark 35; electric → gas 83, gas → electric 25.
+
+Realised profit per level per week, `1.2.d5` − `1.2.d4`, for centres on the same lighting, amenities, transport and size in both legs (1928 / 1914):
+
+| lighting | profit | of which |
+|---|---|---|
+| gas | +69.3 / +61.3 (higher in 87% / 84% of levels) | goods −63 |
+| electric | +22.8 / +20.9 (72% / 60%) | — |
+| dark | +7.2 / +6.0 (49% / 55%) | the drift of the leg |
+
+Net of the dark drift, `1.2.d5` adds about +55–62 a level to a gas-lit centre and +15 to an electric-lit one. F309 §8 measured lighting at about −27 a level against darkness on the old recipes. So gas lighting now clearly pays. Electric lighting closes about half that gap on this measure. Arcades: the extra 500 laborers offset the 500 an electric light saves where a centre has arcades.
+
+**What it does NOT say.**
+- n = 1 per leg and one year each.
+- The probes start from a world already ~99% lit by `1.2.d4`'s method values (50,000 / 20,000). So they show `1.2.d5` keeps cities lit and lights a few more. They do not show that profit alone would light them.
+- The extractor's pricing of the available methods uses the old lighting recipes (the staffing of the gas and electric options is identical in the `1.2.d5` legs), so its profit-term readout is not quoted for `1.2.d5`.
+- Electric's residual against darkness is an estimate that combines two measurements on different saves.
+- Section 1's attribution of the overheating to the method AI is a direction read from 1856 method counts, not a measured decomposition.

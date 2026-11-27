@@ -1,0 +1,44 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-d5-lighting-probe",
+  "_why": "Does 1.2.d5's street lighting (BALANCE_FRAMEWORK 10.139: gas 0.25 coal -> 5 services, -250 laborers; electric 1 coal -> 10 services + 1 electricity, 50 engineers, -500 laborers; arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers) make countries light their cities when they can? Recipe probes (10.118.2, user-ruled 2026-11-27): 1.2.d4 run 1's 1928 and 1914 saves played one year under 1.2.d5 and, as the matched control, under 1.2.d4 itself (same save, same engine, the recipe the only difference). Engine probes, never economy data.",
+  "_arms": "d5 (the 1.2.d5 book, a recipe probe of the 1.2.d4 parent); d4 (the parent's own book, the matched control, also run as a recipe probe with no recipe difference)",
+  "_predictions": "Under d5, among urban-centre levels whose country holds the method's technology: the share on electric lighting rises clearly more over the year than under d4 (d4's electric lights cost 2 coal and earn nothing), and dark levels go to gas or electric; the gas share falls as electric takes over where it is held. d4 moves little in one year (its 50,000 ai_value already pushes, F309 candidate C). Lit centres' profit per level under d5 at or above their dark peers' where coal is under 1.5 x base.",
+  "_cost": "4 one-year legs, ~25-30 min",
+  "defaults": {
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "d5": { "kind": "config", "config": "config/mod_config.1.2.d5.json" },
+    "d4": { "kind": "config", "config": "config/mod_config.1.2.d4.json" }
+  },
+  "runs": [
+    {
+      "setup": "d5", "until": "1929.2.1", "recipe_probe": true,
+      "continue_save": "tools/testbed/sessions/20261127_114554_g1152-1.2.d4-n2/run001_canon/saves/0092_20261127_141911_autosave.v3",
+      "continue_expect_after": "1927.12.1", "parent": "20261127_114554_g1152-1.2.d4-n2/run001_canon",
+      "dump_dates": ["1928.2.1"], "_save": "D4R1-1928"
+    },
+    {
+      "setup": "d4", "until": "1929.2.1", "recipe_probe": true,
+      "continue_save": "tools/testbed/sessions/20261127_114554_g1152-1.2.d4-n2/run001_canon/saves/0092_20261127_141911_autosave.v3",
+      "continue_expect_after": "1927.12.1", "parent": "20261127_114554_g1152-1.2.d4-n2/run001_canon",
+      "dump_dates": ["1928.2.1"], "_save": "D4R1-1928"
+    },
+    {
+      "setup": "d5", "until": "1915.2.1", "recipe_probe": true,
+      "continue_save": "tools/testbed/sessions/20261127_114554_g1152-1.2.d4-n2/run001_canon/saves/0078_20261127_134711_autosave.v3",
+      "continue_expect_after": "1913.12.1", "parent": "20261127_114554_g1152-1.2.d4-n2/run001_canon",
+      "dump_dates": ["1914.2.1"], "_save": "D4R1-1914"
+    },
+    {
+      "setup": "d4", "until": "1915.2.1", "recipe_probe": true,
+      "continue_save": "tools/testbed/sessions/20261127_114554_g1152-1.2.d4-n2/run001_canon/saves/0078_20261127_134711_autosave.v3",
+      "continue_expect_after": "1913.12.1", "parent": "20261127_114554_g1152-1.2.d4-n2/run001_canon",
+      "dump_dates": ["1914.2.1"], "_save": "D4R1-1914"
+    }
+  ]
+}

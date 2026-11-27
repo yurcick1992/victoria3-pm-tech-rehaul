@@ -5756,6 +5756,17 @@ continuation keeps §10.118 unchanged. An engine probe, never economy data. Firs
 determinism test the user asked for (*"whether same config leads to same outputs and similar configs - to similar (or completely
 random) output ... on a repeated and savegame-embedded seed"*).
 
+**§10.118.2 — the recipe-probe continuation (user-ruled 2026-11-27).** To see whether `1.2.d5`'s street lighting (§10.139) makes cities
+light up, the user chose to add a probe kind (*"Add a recipe-probe kind"*) over a one-off bypass of the gate. A BOOK run's kept save may be
+played on under another book that differs from the parent's ONLY in the recipe overrides `pm_goods` / `pm_employment` and in provenance
+records the build does not read; the parent's own book is still verified (its recorded file at its recorded sha256, the tree twin, the
+game version, a clean parent build, the build paths unchanged since its commit, `mod/.metadata/metadata.json` allowed to differ in its
+`name` only), then `tools/testbed/recipe_probe_diff.mjs` compares the two books and fails on anything else (a record the build reads —
+`_ab`, `_artisan`, `_debug_version`, `_deposits`, `_merge`, `_method_variants` — may differ only in its text). The post-build layout check
+gives way to that comparison. The run says `"recipe_probe": true`, recorded `run_kind` `probe:recipe`, which the readers drop: an engine
+probe, never economy data. A matched control is a recipe probe on the parent's own book (no recipe difference). First use:
+`g1152_d5_lighting_probe` (F310).
+
 ## §10.119 — WHERE THE OLDER 1.2 AND 1.3 ITEMS GO, ONE BY ONE (user-ruled from 2026-11-17)
 
 §10.110.1 planned mod 1.2 as a retune plus minor changes and mod 1.3 as the major ones; §10.115 then made mod 1.2 the extraction

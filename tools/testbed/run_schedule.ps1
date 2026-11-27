@@ -364,6 +364,8 @@ foreach ($r in $runs) {
         parent                = [string](Val $r "parent" "")
         # the defines-probe continuation (2026-11-26, lib_same_book.ps1): a control save played on under a defines-only overlay
         defines_probe         = [bool](Val $r "defines_probe" $false)
+        # the recipe-probe continuation (2026-11-27, BALANCE_FRAMEWORK 10.118.2): a book's save under a book differing only in recipes
+        recipe_probe          = [bool](Val $r "recipe_probe" $false)
         # L54, the same-book gate: filled below the loop from Get-SameBookPlan (lib_same_book.ps1), which reads `probe` (run, else
         # defaults), `checkpoint` (run) and the schedule's `full_until`. `same_book` holds a continuation's verified parent.
         run_kind = ""; full_until = ""; checkpoint = $false; same_book = $null
@@ -419,7 +421,7 @@ foreach ($p in $plan) {
     if (-not $p.continue_save) { continue }
     $sp = $setups.$($p.setup)
     $xm = Get-SetupExternalMod $p.setup
-    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) -DefinesOverlay $(if ([string](Val $sp "defines_overlay" "")) { [string](RepoPath (Val $sp "defines_overlay" "")) } else { "" }) `
+    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -DefinesOverlay $(if ([string](Val $sp "defines_overlay" "")) { [string](RepoPath (Val $sp "defines_overlay" "")) } else { "" }) `
                           -ConfigPath (Get-SetupConfigPath $sp) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot `
                           -ExternalPath $xm.Path -ExternalSha $xm.Sha
 }
@@ -719,7 +721,7 @@ foreach ($p in $plan) {
         # working tree can all have moved since (the L10 failure), and this is the last moment it costs nothing.
         try {
             $xm = Get-SetupExternalMod $p.setup
-            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) -DefinesOverlay $(if ([string](Val $setupSpec "defines_overlay" "")) { [string](RepoPath (Val $setupSpec "defines_overlay" "")) } else { "" }) `
+            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -DefinesOverlay $(if ([string](Val $setupSpec "defines_overlay" "")) { [string](RepoPath (Val $setupSpec "defines_overlay" "")) } else { "" }) `
                                   -ConfigPath ([string]$resolved.Config) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot -Quiet `
                                   -ExternalPath $xm.Path -ExternalSha $xm.Sha
         } catch {
@@ -757,6 +759,8 @@ foreach ($p in $plan) {
         $sbLayout = Test-SameBookLayout -ModPath $resolved.ModPath -ParentState $p.same_book.ParentState -ParentDir $p.same_book.ParentDir -SpecFile $specFile
         # the defines-probe continuation (lib_same_book.ps1) is checked by what the built mod is, not against the parent fingerprint
         if ($p.defines_probe -and -not $p.same_book.BookParent) { $sbLayout = Test-DefinesProbeLayout -ModPath $resolved.ModPath }
+        # a recipe probe's book differs from the parent's by design: its check is the book comparison made before the build
+        if ($p.recipe_probe) { $sbLayout = @{ Ok = $true; Basis = 'recipe_probe'; Mine = $sbLayout.Mine; Parent = $sbLayout.Parent; Message = "a recipe probe: the book differs from the parent's only in the recipe overrides checked before the build (recipe_probe_diff.mjs); content layout $($sbLayout.Mine) against the parent's $($sbLayout.Parent)" } }
         if ($p.defines_probe -and $p.same_book.BookParent -and $sbLayout.Ok) {
             # a book parent's defines probe: the book matched the parent's fingerprint above; now the defines file, the only addition
             $dpAdd = Add-DefinesProbeFile -ModPath $resolved.ModPath -DefinesOverlay $p.same_book.DefinesOverlay -Repo $Repo
