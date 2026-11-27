@@ -676,7 +676,11 @@ function Add-DefinesProbeFile {
     $norm = { param($lines) @($lines | ForEach-Object { ($_ -replace '^\uFEFF', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
     $pmBefore = @{}; foreach ($pf in $DEFINES_PROBE_PM_FILES) { $fp = Join-Path $ModPath $pf; $pmBefore[$pf] = if (Test-Path -LiteralPath $fp) { & $norm (Get-Content -LiteralPath $fp -Encoding UTF8) } else { & $norm (Get-Content -LiteralPath (Join-Path $Game $pf) -Encoding UTF8) } }
     $po = Join-Path $Repo 'tools\testbed\probe_overlay.mjs'
-    $out = & node $po --config $DefinesOverlay --mod $ModPath --game $Game 2>$null
+    # The scheduler runs under $ErrorActionPreference = 'Stop', where Windows PowerShell 5.1 turns any stderr line of a native
+    # command under 2>$null into a terminating error; the writer prints one note per weighted file, and the scheduler died
+    # here silently in its -NoExit console (2026-11-27, BUGS_AND_FIXES). The exit code is the verdict, so stderr is not an error.
+    $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $out = & node $po --config $DefinesOverlay --mod $ModPath --game $Game 2>$null } finally { $ErrorActionPreference = $eap }
     $code = $LASTEXITCODE; $global:LASTEXITCODE = 0
     if ($code -ne 0) { return @{ Ok = $false; Message = "probe_overlay.mjs failed (exit $code) for $DefinesOverlay" } }
     $after = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName })
