@@ -453,6 +453,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F305 | `1.2.d3` over ten centuries (F304's two and eight more): world GDP 0.90× vanilla 1.15.2 on the median, the aim's floor, the runs split (five at 0.95–1.13, one at 0.85, four at 0.62–0.69; vanilla 0.89–1.14); outside Britain, the USA, France, Germany and the Company's India the world sits at about 0.72× vanilla's in every run, and those five decide the total — the USA's growth (construction 471–840 points a week in 1906 against 1,130–2,456) and the map (the Company's India surviving, Germany forming); no run past the barrier; industry prices 0.84 of 1900 (aim 0.75); T3 37.5%; loss 8.42 | session 20261125_171121 + 20261125_102801, n=10; vanilla 1.15.2 n=8 | high on the median and the rest of the world, medium on the split and its attribution | here |
 | F306 | The AI's production-method choice does not follow profit: on vanilla's 33 kept saves profit alone predicts 44–46% of active methods (random 41%), the define formula 75–83%, the labour-saving (employment) term the strongest driver, the produced-value term unsupported; 18 engine probes 1836→1846 with the eras 1–3 production grant: 42% of the baseline's switches lower profit, employment 0 cuts it to 34% and lifts 1846 world GDP from £502–510M to £559M; the base value and stickiness also move the government, military and construction buildings' methods; a profit chooser with a labour term only where labour is short leads the counterfactual on later saves | sessions 20261126_181352 (18 runs), 20261126_180819 (syntax); vanilla 1.15.2's 33 saves and 1.2.d3's 14, no game time | high that profit is not followed and the employment term leads; medium on the probe levels (n = 1 per arm); medium-low on what the engine counts as profit | here |
 | F307 | The engine is deterministic from a save: legs continued from one save under one define set are bit-identical five years on (buildings, methods, levels, country GDP, the RNG counter); a 0.1% change of one define stays identical for three years, then diverges chaotically (world GDP 1.45%, a country 16% by year five); a changed defines file does not reseed the game; a load perturbs the path against uninterrupted play; from a labour-short 1917 world the profit-following define sets beat vanilla's (world GDP +6.3 to +9.1% by 1922 against a 3% chaos spread), their departures from vanilla's choices better per level and per worker, the base value 0 arm pushing non-productive buildings to their cheapest methods | session 20261126_221417 (8 legs 1917→1922 from one save) | high on determinism; medium on the arms' order (one save) | here |
+| F308 | A profit-following production-method AI by defines alone (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0; base value and stickiness vanilla's): on 12 saves 1867–1929, vanilla and `1.2.d3`, its departures from vanilla's choices are better by profit 85% of the time outside the urban centres (labour-short states 83%, the mod's 93%; terrible 2%), world GDP +4–10% in a year and +12–16% in five, U* 1–5 points lower; every labour term does worse where labour is short, the stronger the worse; non-productive buildings stay vanilla's (the employment term off alone moves passenger trains); the urban centres depart the wrong way by our pricing and the mod's electric streetlights go dark (−46% lit levels in five years) | sessions 20261126_235137 (runs 1–6), 20261127_003151 (30), 20261127_031555 (33), 20261126_221417 (8); engine probes from saves | high on decisions outside the urban centres and on the labour terms; medium over a century (none played); medium-low on the urban centres | here |
 
 ---
 
@@ -25620,3 +25621,131 @@ Chaotic departures are a coin flip (`c_tiny`, 45 against 44); every profit-follo
 **Confidence.** High on determinism (three bit-identical legs) and on the chaos timing of one small change (one leg). Medium on the arms' ordering (one save; the GDP gaps exceed the chaos spread by two to three times). Low on wages.
 
 **What it does NOT say.** Whether the ordering holds from other saves, in other decades and on the mod (the overnight `g1152_pmai_night`, 36 two-year legs from six saves, vanilla and `1.2.d3`); what the load changes that the save does not carry.
+
+## F308 — A PROFIT-FOLLOWING PRODUCTION-METHOD AI, MEASURED: WITH THE EMPLOYMENT AND PRODUCED-VALUE TERMS OFF AND PROFIT WEIGHTED UP (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0; BASE VALUE AND STICKINESS VANILLA'S) THE AI'S DEPARTURES FROM VANILLA'S CHOICES ARE BETTER BY PROFIT 85% OF THE TIME ON 12 SAVES FROM 1867 TO 1929, VANILLA AND `1.2.d3`, LABOUR-SHORT STATES INCLUDED, AND WORLD GDP RISES 4–10% IN A YEAR AND 12–16% IN FIVE; EVERY VARIANT WITH A LABOUR TERM DOES WORSE, THE STRONGER THE WORSE; NON-PRODUCTIVE BUILDINGS STAY AS VANILLA'S; THE EXCEPTIONS ARE THE URBAN CENTRES, THE MOD'S ELECTRIC STREETLIGHTS ABOVE ALL (2026-11-27; about 9 h of game time)
+
+**Arms.** Defines-probe continuations (BALANCE_FRAMEWORK §10.118.1): legs continued from kept saves under a `pm_ai_defines` overlay, no
+grant, each against the `c_van` leg (vanilla's defines restated) of the same save — exact pairs, F307. Three overnight sessions:
+`20261126_235137_g1152-pmai-night` runs 1–6 (vanilla 1.15.2 run 5's 1880 save), `20261127_003151_g1152-pmai-night-b` (30 legs: `1.2.d3`
+run 6's 1914 and 1928 saves as book parents; vanilla run 5's 1907 and 1917 and run 1's 1928 saves) and `20261127_031555_g1152-pmai-round3`
+(33 legs of 34, the last not started at the night's cutoff: five-year legs from `1.2.d3` 1914 and vanilla 1907; two-year legs from vanilla 1867, 1894, 1913 (run 5) and 1929 (run 1),
+`1.2.d3` 1924 and 1929), with F307's 1917 session pooled. Two-year legs (some lost their last yearly save: the first year reads
+everywhere). The arms (vanilla's values: `BASE_VALUE` 1000, `PROFIT_FACTOR` 1, `PRODUCED_VALUE_FACTOR` 0.25, `EMPLOYMENT_CHANGE_FACTOR`
+2, `..._NO_AVAILABLE_LABOR_MULT` 3, stickiness 0.95 / 0.75):
+
+| arm | profit | produced value | employment | no-labour multiplier | idea |
+|---|---|---|---|---|---|
+| `c_nolab` | 100 | 0 | 0 | — | profit only, the base value left at 1000 so stickiness stays a fraction |
+| `c_p10nolab` | 10 | 0 | 0 | — | the same, a tenth of the profit weight |
+| `c_pv0emp0` | 1 | 0 | 0 | — | the same at vanilla's profit weight |
+| `c_emp0` | 1 | 0.25 | 0 | — | the employment term off alone |
+| `c_cand` | 100 | 0 | 0.1 | 30 | a labour term only where labour is short (0.1 with ≥ 10% free labour, ×30 with none) |
+| `c_cand6` · `c_candp1` · `c_candp10` | 100 · 1 · 10 | 0 | 0.1 | 60 · 30 · 30 | its variants |
+
+Never economy data: the reading is of the engine's decisions. Scripts: the scratchpad `pmai/` (`pairs2.mjs` with `EXCL`/`ONLY`,
+`gdprel.mjs`, `rest.mjs`, `mpdiff.mjs`, `bygroup.mjs`, `trans.mjs`, `pmtot.mjs`).
+
+**How a decision is judged.** Where an arm's building runs another method than the same building in `c_van` in the same year, both
+methods are priced on `c_van`'s state (F306's reconstruction: state prices, the building's own wages) — per level after wages, and per
+worker in labour-short states (the country's peasants + unemployed under 10% of its workforce). "Better" = by more than 2% of the
+building's revenue; "terrible" = worse by more than 20%. A coin flip is the chaos baseline (F307: `c_tiny`, 45% better against 44%
+worse, 11% terrible). The reconstruction disagrees with the engine on about 30% of choices (F306), most where a building sells a local
+good whose price its own output moves.
+
+**1 · Decisions, outside the urban centres** (first two years of every leg; 12 saves, 8 vanilla and 4 `1.2.d3`; the urban centres'
+street lighting, amenities and public transport in §5). Share of an arm's departures from `c_van`'s method:
+
+| arm | groups that differ | better | worse | terrible | better per worker | labour-short: better · worse · terrible · per worker | `1.2.d3` labour-short: better · worse | most_productive groups that differ |
+|---|---|---|---|---|---|---|---|---|
+| `c_small` (chaos: a 10% change of the employment term) | 2.7% | 47.8 | 41.3 | 13.9 | 53.2 | 59.1 · 35.1 · 8.2 · 58.5 | — | 3.2% |
+| **`c_nolab`** | 17.3 | **84.6** | 11.1 | **2.2** | 67.8 | **82.7 · 12.1 · 2.5** · 64.8 | **92.7 · 4.2** | **3.3** |
+| `c_p10nolab` | 15.2 | 82.8 | 11.9 | 2.5 | 66.4 | 79.3 · 13.9 · 2.7 · 62.2 | 87.6 · 6.7 | 3.7 |
+| `c_pv0emp0` | 10.8 | 80.4 | 13.6 | 2.7 | 62.5 | 77.7 · 14.4 · 2.9 · 61.4 | 85.8 · 6.7 | 3.4 |
+| `c_emp0` | 8.3 | 81.1 | 12.3 | 2.7 | 69.7 | 81.1 · 11.5 · 2.0 · 73.0 | 86.2 · 7.3 | **9.6** |
+| `c_pure` (base value 0; one save) | 17.8 | 84.5 | 12.9 | 3.4 | 63.4 | 87.9 · 9.8 · 2.5 · 70.6 | — | **13.7** |
+| `c_cand` | 12.4 | 77.7 | 17.5 | 3.8 | 65.1 | 64.0 · 29.5 · 6.7 · 57.2 | 86.3 · 8.1 | 3.2 |
+| `c_candp10` | 10.3 | 80.5 | 14.7 | 2.8 | 68.2 | 67.1 · 25.8 · 4.9 · 60.8 | 82.0 · 10.4 | 2.4 |
+| `c_candp1` | 6.4 | 77.2 | 16.5 | 3.6 | 65.0 | 60.8 · 29.3 · 6.4 · 56.3 | 73.5 · 15.9 | 2.4 |
+| `c_cand6` | 11.9 | 79.5 | 16.0 | 2.7 | 67.6 | 58.4 · 35.1 · 6.2 · 52.5 | 73.0 · 19.5 | 3.0 |
+
+The no-labour-term arms lead everywhere, and most on the mod (`1.2.d3` overall: `c_nolab` 88.3% better, 7.0% worse, 1.1% terrible).
+**Every arm with a labour term is worse where labour is short, the stronger the term the worse** (`c_cand` 64% better there against
+`c_nolab`'s 83%; `c_cand6`, twice the multiplier, 58%) — the labour term was meant to help exactly there, and on vanilla's labour-short
+states it turns a third of its departures the wrong way (`c_cand` 31% worse, 7% terrible). Per worker the no-labour arms are better too:
+the methods the labour term pushes save fewer workers than they cost. What `c_nolab` changes, by levels (`bygroup.mjs`): it
+**de-automates** — mines' steam and train automation, tooling, motor, steel, paper, textile, arms and furniture automation, logging
+transport, harvesting on grain farms — 95–100% of those departures toward the labour-adding method and 92–99% better by profit; the
+groups where it departs the other way (explosives in mines) are 75–78% better. The profit weight matters little between 10 and 100; at 1
+(`c_pv0emp0`) the base value 1000 makes stickiness a fixed sum and the AI switches less (10.8% of groups against 17.3%).
+
+**2 · Non-productive buildings.** The most_productive groups (government, military, construction, universities, railways' trains,
+monuments) differ from `c_van` by 3.3% under `c_nolab`, as under chaos (3.2%), both ways (filing cabinets up and down, training
+streamlining both ways), and 4.5–6.3% after five years, mostly upgrades (the mod's 1919: government administrations to filing cabinets,
+universities to philosophy departments, construction to steel frames). Two arms move them: `c_pure` (base value 0) to the cheapest
+methods (F307), and **`c_emp0`, the employment term off alone, 9.6%** (11.4% on the mod), nearly all of it passenger trains upgraded to
+steel carriages — the produced-value term, left on, then has nothing to weigh against it. Taking the produced-value term off with the
+employment term (every `nolab` arm) leaves those groups as vanilla's.
+
+**3 · The world.** World GDP and U\* (peasants + unemployed ÷ workforce) against `c_van` of the same save:
+
+| save | `c_nolab` year 1 · year 2 | U\* at the end (`c_van`) | other arms, year 1 · year 2 |
+|---|---|---|---|
+| vanilla 1867 | +3.8% · +6.4% | 72.7% (73.4) | `c_p10nolab` +3.6 · +6.1, `c_pv0emp0` +2.9 · +5.5, `c_emp0` +2.1 · +4.3 |
+| vanilla 1880 | +5.1 | 69.7 (70.6) | `c_cand` +4.1, `c_candp1` +3.6, `c_cand6` +3.4 |
+| vanilla 1894 | +6.2 · +6.7 | 64.0 (65.5) | `c_p10nolab` +5.7 · +6.4, `c_pv0emp0` +3.7 · +6.4, `c_emp0` +2.8 · +3.3 |
+| vanilla 1907, five years | +9.6 · +12.4 → **+12.2% in 1912** | 50.1 (54.6) | `c_cand` +7.3 in 1908 |
+| vanilla 1913 | +6.8 · +7.9 | 48.4 (51.2) | `c_pv0emp0` +8.1 · +8.0, `c_emp0` +4.5 · +4.2 |
+| vanilla 1917 | +6.0 | 46.0 (48.2) | `c_cand` +4.6; F307's five-year legs: `c_emp0` +6.3, `c_cand` +7.4, `c_pure` +9.1 in 1922 |
+| vanilla 1928 | +4.1 · +9.0 | 23.8 (27.1) | `c_cand` +1.2 · −0.3, `c_cand6` −1.9 |
+| vanilla 1929 | +5.5 · +7.4 | 23.9 (27.0) | `c_p10nolab` +5.0 · +7.9, `c_pv0emp0` +6.1 · +6.6, `c_emp0` +3.6 · +6.1 |
+| `1.2.d3` 1914, five years | +10.3 · +12.5 → **+15.5% in 1919** | 53.1 (58.4) | `c_cand` +9.1, `c_candp1` +7.7 in 1915 |
+| `1.2.d3` 1924 | +7.8 | 51.4 (53.9) | `c_p10nolab` +7.5 · +9.6, `c_pv0emp0` +6.6 · +8.9, `c_emp0` +3.0 · +4.4 |
+| `1.2.d3` 1928 | +7.4 | 49.5 (51.9) | `c_cand` +6.1, `c_candp1` +4.8 |
+| `1.2.d3` 1929 | +5.2 · +6.8 | 47.5 (50.7) | `c_p10nolab` +5.5 · +6.4, `c_pv0emp0` +4.5 · +5.6, `c_emp0` +1.3 · +2.6 |
+
+Every profit-following arm is ahead on every save, by more than F307's chaos spread (±3% after five years), and the gain does not fade in
+five years (+12% and +15.5%); `c_nolab` is first or within a point of first everywhere. U\* falls with it, by 1–5 points: the profit
+chooser hires more, not less. **Who gains** (`rest.mjs`, the five largest economies of `c_van` against everyone else): on `1.2.d3`'s 1914
+save by 1919 the five +10.2%, the rest +23.1% (Russia +39%, Britain +5%, the USA +5%; Britain's U\* 9.0% against 13.2%); in its first
+years on `1.2.d3` 1914 and 1928 the rest also gains about twice the top five; on vanilla the split goes either way (1907, five years:
++12.0 against +12.5; 1928: +12.2 against +6.6).
+
+**4 · Over five years** (`1.2.d3` 1914, vanilla 1907): the paired reading holds (`c_nolab` 87.3% and 86.8% better), the GDP gap widens
+then levels, the most_productive groups differ 4.5% and 6.3%, mostly upgrades. Nothing seen goes wrong as the years add up — within five.
+
+**5 · The urban centres** (street lighting, amenities, public transport; 13% of the groups with goods): here the profit-following arms'
+departures are worse by the reconstruction more often than better (`c_nolab` 32.5% better, 55.2% worse; on `1.2.d3` 24.1 against 64.1,
+13.2% terrible). They downgrade amenities (covered markets and market squares to market stalls), drop or downgrade public transport, and
+**turn off the mod's electric streetlights** (§10.43.0: 2 coal → 1 electricity, 250 engineers): on `1.2.d3`'s 1914 save 1,827 lit levels
+in 1915 under `c_van` against 1,363 under `c_nolab`, and 2,167 against 1,160 in 1919 (−46%); 2,710 against 1,769 on the 1928 save. Every
+arm without the produced-value term does it, in proportion to how freely it switches (`c_candp1` least). So the engine's own profit for
+these methods is lower than ours: the urban centres sell local goods (services, transportation, electricity) whose state price their own
+output moves, and the reconstruction prices at the state's current price. Which is right is not read here. For the mod it is a recipe
+question (§2.4): under a profit-following AI the cities stop lighting themselves unless the recipe pays as the engine sees it.
+
+**Propositions** (proposals, not rulings):
+- **A — profit only:** `PRODUCTION_METHOD_PROFIT_FACTOR = 100`, `PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR = 0`,
+  `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR = 0`; base value, stickiness and chance to change vanilla's. The best reading on every
+  measure on all 12 saves, the mod's included; non-productive buildings as vanilla's. Its one adverse class is §5.
+- **B — the employment term off alone** (`EMPLOYMENT_CHANGE_FACTOR = 0`): most of A's decision quality (81% better) but less of its
+  world gain (+2–6% where A has +5–10%), and it moves passenger trains (§2). Not recommended over A.
+- **Not proposed:** a labour term where labour is short, in any strength (§1); base value 0 (F307: non-productive buildings to the
+  cheapest methods); stickiness changes (not needed: A keeps vanilla's).
+
+**Predictions** (the schedules'). A labour term only where labour is short does best in labour-short states: MISSED, it does worst there.
+`c_nolab` leaves labour idle in labour-short countries: MISSED, U\* falls and its departures are better per worker. The profit arms beat
+`c_van` on world GDP on every save: met. most_productive groups as `c_van`'s under the `nolab` arms: met; under `c_emp0`: missed
+(passenger trains).
+
+**Confidence.** High that the AI's departures under A are better by profit outside the urban centres (12 saves, every decade from 1867,
+vanilla and mod, the gap far outside chaos) and that every labour term does worse where labour is short. High that A raises world GDP
+over two to five years from a save. Medium that it holds over a century: no century has been played (a different start, decades of
+feedback through prices, wages and investment). Medium-low on the urban centres: the reconstruction is weakest on local goods. The
+reconstruction's ~30% disagreement with the engine (F306) is a floor on all of it; the readings are the engine's decisions judged by our
+pricing, never the engine's own score.
+
+**What it does NOT say.** What A does over a century or to the register: it is an engine probe from saves, and the mod's aims (U\*, GDP,
+the hoard) were calibrated under vanilla's chooser — a world 12–16% richer in five years moves every one of them. Whether the engine or
+the reconstruction is right about the urban centres. Whether A survives the 1830s, where automation rarely pays (F306's 1836 probes had
+the employment term off, not A; the 1867 save is the earliest here). Whether wages enter the engine's profit (F307 §7, still open).
+History-file labour scarcity was not used: the late saves supplied labour-short states (about 30% of the groups read) without it.
