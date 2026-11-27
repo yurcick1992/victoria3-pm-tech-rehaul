@@ -25976,3 +25976,28 @@ Net of the dark drift, `1.2.d5` adds about +55–62 a level to a gas-lit centre 
 - The extractor's pricing of the available methods uses the old lighting recipes (the staffing of the gas and electric options is identical in the `1.2.d5` legs), so its profit-term readout is not quoted for `1.2.d5`.
 - Electric's residual against darkness is an estimate that combines two measurements on different saves.
 - Section 1's attribution of the overheating to the method AI is a direction read from 1856 method counts, not a measured decomposition.
+
+**4 · Addendum, the same day: where `1.2.d4`'s extra output is, and what the weighted switches earn.**
+
+*Where the extra output is.* World value added at base prices by building category, `1.2.d4` ÷ `1.2.d3` (median of the runs; `vadecomp.mjs`):
+
+| category | 1886 | 1916 | 1935 |
+|---|---|---|---|
+| manufacturing | 1.55 | 1.88 | 1.68 |
+| agriculture | 1.21 | 1.63 | 1.50 |
+| extraction | 1.50 | 1.88 | 1.50 |
+| urban centres | 1.42 | 1.77 | 1.62 |
+| railways | 1.17 | 0.99 | 0.67 |
+| subsistence | 0.89 | 0.70 | 0.60 |
+
+The rise is in every producing category. It is not concentrated in the three weighted groups: urban centres are about 13% of the total.
+
+*What the switches earn.* Matched by state, from the earlier legs of F309 (one year from `1.2.d3`'s and vanilla's 1928 saves, vanilla's defines against candidate C; every other group of the building the same in both legs; `grpswitch.mjs`). Realised profit per level per week, the switched buildings' change minus the unswitched ones' (mod save / vanilla save):
+- **Railways, no passenger trains → steel:** +56 / +40.
+- **Railways, no passenger trains → wooden:** +24 / +25.
+- **Railways, wooden → steel:** −10 / −23. Steel carriages earn less than wooden ones; adding passenger trains is what pays.
+- **Public transport, trams → motor carriages:** +10, on 189 levels of the mod save, higher in 80% of them. The vanilla save has too few switches to read.
+
+*Why `1.2.d4` lights its cities.* The method values do it under profit weight 1. F309 §3, from `1.2.d3`'s 1928 save: profit-only without values leaves 10,211 levels dark, candidate C 2,809. The profit term alone keeps them dark, and lit centres lose about £27 a level (F309 §8).
+
+**What the addendum does NOT say.** n = 1 save per pair and one year each. The leg's market feedback (transport prices falling as many railways switch) sits in the unswitched rows' drift.
