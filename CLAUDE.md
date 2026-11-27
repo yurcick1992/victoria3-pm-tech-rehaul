@@ -74,8 +74,11 @@ switched without construction. (§10.91)
 ### Electricity
 
 Power becomes a real input with a supply that has to be built:
-- **Cities light themselves.** The urban centre's electric streetlights burn 2 coal and add 1 electricity (staffed by 250 engineers) instead of
-  consuming 3 electricity, so electrifying a country no longer needs state-by-state switching. (§10.43.0)
+- **Cities light themselves.** The urban centre's electric streetlights burn 1 coal and add 10 services and 1 electricity (50 engineers, and
+  500 fewer laborers: no lamplighters, link-boys or night watch) instead of consuming 3 electricity, so electrifying a country no longer needs
+  state-by-state switching; gas streetlights burn 0.25 coal (net of the coke sold back) and need 250 fewer laborers. Lighting pays the urban
+  centre through what it saves: a city earns about nothing on its extra services (F309 §8). Arcades keep 1,500 laborers and 2,600 clerks.
+  (§10.43.0, §10.139)
 - **Power plants are capital-heavy.** They cost 4× vanilla's construction (1,600 points); their recipes are vanilla's. A utility then carries
   several years of revenue in capital, as 1930s utilities did. (§10.89.1)
 - **Hydroelectric dams.** 122 historical projects (sites a 1930s engineer could build) as four kinds of dam — Mountain Power Station, River
@@ -499,6 +502,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung (t1 × 1.20, t2 × 1.32, t3 × 1.45), the desire ladder 413 / 1000 / 2420 / 5856; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is (F303); a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (NAI produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000; build.ps1 transform 5, the mod owns vanilla's `11_private_infrastructure.txt` methods); F308, F309 candidate C; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.25 coal → 5 services, −250 laborers; electric 1 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre's services revenue does not answer its own output, F309 §8) | in force; the canon since 2026-11-27 (`d391a9e7`); not measured |
 
 ---
 
@@ -691,13 +695,20 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 
 ## 4.1 What it is
 
-**Since 2026-11-27 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d4`
+**Since 2026-11-27 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d5`
+(`config/mod_config.1.2.d5.json` + twin)** — sha256 prefix **`d391a9e74a33510bde73`** (the tree twin `e594728c1a3d0fd2015a`), canonised before its runs
+(§10.139), the command of `1.2.d4` below with `--prefix d5 --name 1.2.d5 … --lighting d5`: street lighting that pays the urban centre — gas 0.25 coal →
+5 services and −250 laborers, electric 1 coal → 10 services + 1 electricity with 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks /
+1,000 shopkeepers (field diff: `pm_goods`, `pm_employment`, `_lighting`, `_debug_version` and labels). Not measured. `mod/` is its debug build; the
+deployed copy follows once `1.2.d4`'s batch ends.
+
+**Earlier on 2026-11-27 the canon was the book `1.2.d4`
 (`config/mod_config.1.2.d4.json` + twin)** — sha256 prefix **`2b5741a8502000c8f7ff`** (the tree twin `3098363de1a2256c5700`), canonised before its runs
 (§10.138), `node tools/make_book12.mjs --prefix d4 --name 1.2.d4 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75
 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856 --pm-ai c`: the book below with the production-method AI of F309's
 candidate C — NAI `PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` 0, `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` 0, `PRODUCTION_METHOD_PROFIT_FACTOR` 1, and `pm_ai_value`:
 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden carriages (field diff: nothing
-else but `_pm_ai`, `_debug_version` and labels). Its batch: `20261127_114554_g1152-1.2.d4-n2` (a fixed n = 2, every save kept). `mod/` and the deployed copy are its debug build.
+else but `_pm_ai`, `_debug_version` and labels). Its batch: `20261127_114554_g1152-1.2.d4-n2` (a fixed n = 2, every save kept).
 
 **From 2026-11-25 to 11-27 the canon was the book `1.2.d3`
 (`config/mod_config.1.2.d3.json` + twin)** — sha256 prefix **`26524bbd8a9277d8f967`** (the tree twin `6b43caaf03f14afd`), canonised before its runs
@@ -819,7 +830,9 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-11-27: `1.2.d4`** (`2b5741a8`, §10.138) = `1.2.d3` with the production-method AI of F309's candidate C (profit only; `ai_value` 50,000 / 20,000 on the latest
+  **The canon since 2026-11-27: `1.2.d5`** (`d391a9e7`, §10.139) = `1.2.d4` with street lighting that pays the urban centre (F309 §8: a lit city earns about nothing on its
+  extra services, so lighting pays through its coal and staff: gas 0.25 coal and −250 laborers, electric 1 coal, 50 engineers and −500 laborers, arcades 1,500 laborers and 2,600 clerks). Not measured.
+  **Earlier on 2026-11-27 the canon was `1.2.d4`** (`2b5741a8`, §10.138) = `1.2.d3` with the production-method AI of F309's candidate C (profit only; `ai_value` 50,000 / 20,000 on the latest
   street-lighting, public-transport and passenger-train methods); two centuries playing (`20261127_114554_g1152-1.2.d4-n2`, every save kept). Not measured.
   **The canon from 2026-11-25 to 11-27: `1.2.d3`** (`26524bbd`, §10.137) = `1.2.d2.1` cooled by capital cost (C 2.2, `cost1` 1.2, the desire ladder that goes with C), on F303: the deposits earn
   vanilla's return per point and are not what overheats, the excess is factory capital on tiers 2 and 3. Measured by ten centuries (F304's two, F305's eight): **world GDP 0.90× vanilla 1.15.2** on the median,
@@ -969,7 +982,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-24 → 11-25 | `1.2.d2` | the gold rungs mint 500 a level (nothing in the 1.2 books before it), the gold explosives lines half of vanilla's — canonised before its runs; debug builds numbered from here | 10.133, 10.134 |
 | 11-25 | `1.2.d2.1` | the pool-size term in the AI's construction target; in the build the dam slots back on the map and the state floor of the 1836 deposit levels — canonised before its runs; measured by F301 (n = 3: world GDP 1.36×, one of three past the barrier) | 10.135, 10.136 |
 | 11-25 → 11-27 | `1.2.d3` | cost slope C 2.2 and `cost1` 1.2 on every manufacturing rung, desire 413 / 1000 / 2420 / 5856 — canonised before its runs; measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) | 10.137 |
-| 11-27 → | `1.2.d4` | the production-method AI: profit only (produced value and employment 0) and `ai_value` 50,000 / 20,000 on the latest street-lighting, public-transport and passenger-train methods — canonised before its runs (F308, F309) | 10.138 |
+| 11-27 | `1.2.d4` | the production-method AI: profit only (produced value and employment 0) and `ai_value` 50,000 / 20,000 on the latest street-lighting, public-transport and passenger-train methods — canonised before its runs (F308, F309) | 10.138 |
+| 11-27 → | `1.2.d5` | street lighting that pays the urban centre: gas 0.25 coal and −250 laborers, electric 1 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8) | 10.139 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -982,7 +996,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d4`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d5`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).

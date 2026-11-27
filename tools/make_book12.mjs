@@ -3,7 +3,7 @@
 //
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
-//        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840]
+//        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5]
 //
 // --cost-ratio, --cost1, --ai-ladder (BALANCE_FRAMEWORK §10.137, ruled 2026-11-25; the defaults regenerate every earlier book): the cost
 //   step per tier C (make_ab_config --cost-ratio), the one multiplier on every manufacturing rung's cost (make_ab_config --cost1, §10.101.2;
@@ -15,6 +15,12 @@
 //   `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` (each method's own AI
 //   base value, build.ps1 transform 5): 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas
 //   streetlights, trams and wooden passenger carriages.
+// --lighting d5 (BALANCE_FRAMEWORK §10.139, ruled 2026-11-27 after FINDINGS F309 §8; off by default, so every earlier book regenerates):
+//   street lighting that pays the urban centre: a lit city's extra services earn it about nothing (its services revenue is fixed by what the
+//   state's pops spend), so lighting pays through what it costs and saves. Gas: 0.25 coal (net of the coke a gasworks sold back) -> 5 services,
+//   -250 laborers (lamplighters in, link-boys and the night watch out); electric: 1 coal -> 10 services + 1 electricity, 50 engineers,
+//   -500 laborers (no lamplighters either); arcades 1,500 laborers and 2,600 clerks (porters and cleaners for some counter staff; 1,000
+//   shopkeepers kept), so arcades with motor carriages and electric lighting keep 0 laborers. `pm_goods` / `pm_employment` overrides.
 // --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
 //   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
 //   (`ai_construction.pool_size_term`, emitted by emit_ai_construction.mjs).
@@ -85,6 +91,7 @@ if (!(+C_STEP > 1)) throw new Error('--cost-ratio <the cost step per tier, > 1>'
 if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
 if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
 const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
+const LIGHTING = opt('--lighting', ''); if (!['', 'd5'].includes(LIGHTING)) throw new Error('--lighting d5 (or absent)');
 const PM_AI = opt('--pm-ai', ''); if (!['', 'c'].includes(PM_AI)) throw new Error('--pm-ai c (or absent)');
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
@@ -244,6 +251,18 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._pm_ai = { variant: 'c', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.138 (after FINDINGS F308, F309: candidate C)',
       why: 'profit only (no produced-value or employment term, vanilla profit weight 1); the latest street-lighting, public-transport and passenger-train methods preferred through their own AI base value (ai_value replaces BASE_VALUE 1000 in the method score)' };
   }
+  if (LIGHTING === 'd5') {
+    const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const pg = j.pm_goods || {}, pe = j.pm_employment || {};
+    if (!eq(pg.pm_electric_streetlights, { in: { coal: 2 }, out: { services: 10, electricity: 1 } })) throw new Error('--lighting d5: pm_goods.pm_electric_streetlights is not the §10.43.0 recipe (2 coal -> 10 services + 1 electricity)');
+    if (!eq(pe.pm_electric_streetlights, { engineers: 250 })) throw new Error('--lighting d5: pm_employment.pm_electric_streetlights is not the §10.43.0 crew (250 engineers)');
+    for (const k of ['pm_gas_streetlights', 'pm_arcades']) if (k in pg || k in pe) throw new Error(`--lighting d5: ${k} already carries an override`);
+    j.pm_goods = { ...pg, pm_gas_streetlights: { in: { coal: 0.25 }, out: { services: 5 } }, pm_electric_streetlights: { in: { coal: 1 }, out: { services: 10, electricity: 1 } } };
+    j.pm_employment = { ...pe, pm_gas_streetlights: { laborers: -250 }, pm_electric_streetlights: { engineers: 50, laborers: -500 },
+      pm_arcades: { laborers: 1500, clerks: 2600, shopkeepers: 1000 } };
+    j._lighting = { variant: 'd5', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139 (after FINDINGS F309 §8)',
+      why: 'a lit city earns about nothing on its extra services (its revenue is fixed by what the pops spend), so lighting pays through its costs: gas 0.25 coal -> 5 services, -250 laborers; electric 1 coal -> 10 services + 1 electricity, 50 engineers, -500 laborers; arcades 1,500 laborers, 2,600 clerks, 1,000 shopkeepers (vanilla 1,000 / 3,000 / 1,000), so arcades + motor carriages + electric lighting keep 0 laborers' };
+  }
   if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
     rulings: {
@@ -258,6 +277,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(TECH_PASS ? { 'the technology pass (_tech_pass)': '§10.129, §10.130 (ruled 2026-11-22)' } : {}),
       ...(TECH_PASS_LEVEL >= 2 ? { 'the administration and urban-centre holds, followers a quarter': '§10.131 (ruled 2026-11-22)' } : {}),
       ...(POOL_WEEKS ? { [`ai_construction.pool_size_term, ${POOL_WEEKS} weeks`]: '§10.135 (ruled 2026-11-24)' } : {}),
+      ...(LIGHTING === 'd5' ? { 'street lighting that pays (pm_goods, pm_employment: gas, electric streetlights, arcades)': '§10.139 (ruled 2026-11-27)' } : {}),
       ...(PM_AI === 'c' ? { 'the production-method AI, candidate C (ai_defines PRODUCTION_METHOD_*, pm_ai_value)': '§10.138 (ruled 2026-11-27)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: '§10.137 (ruled 2026-11-25), §10.101.2' } : {}),

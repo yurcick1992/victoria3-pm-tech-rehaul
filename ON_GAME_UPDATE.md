@@ -139,7 +139,11 @@ none owned by a book without the fields that ask for them:
   `error.log`) and still replaces the base value (F309's test: `ai_value` 1,000 on a method bit-identical to none from one save).
 - *What:* `build.ps1` writes a vanilla methods file only when a transform changes it. 01: the gate remap (each `unlocking_production_methods` list
   that names a vanilla main method gains our rung's method). 06: the electric streetlights, 2 coal in, 10 services and 1 electricity out, 250
-  engineers (§10.43.0; `pm_goods` / `pm_employment`, held in `lib_tier4_spec.mjs` as `PM_GOODS_RULED` / `PM_EMPLOYMENT_RULED`). 07: the three
+  engineers (§10.43.0; `pm_goods` / `pm_employment`, held in `lib_tier4_spec.mjs` as `PM_GOODS_RULED` / `PM_EMPLOYMENT_RULED`); since `1.2.d5`
+  (§10.139, `make_book12 --lighting d5`) the electric streetlights 1 coal in, 50 engineers and −500 laborers, the gas streetlights 0.25 coal in,
+  5 services out and −250 laborers, and the arcades' crew 1,500 laborers / 2,600 clerks / 1,000 shopkeepers — the gas recipe and the arcades' crew
+  are vanilla's no longer, so a patch that changes either is not followed (re-read both against vanilla's; the combination linter checks that
+  arcades + motor carriages + electric lighting keep laborers at or above 0, so a patch that cuts arcades' or transport's laborers throws). 07: the three
   university base methods' `country_weekly_innovation_add` × 1/6 (`research_levers.university_innovation_mult`, §10.101.1).
 - *Breaks:* an override naming an unknown method throws; a streetlights method without a `building_modifiers` workforce or level sub-block throws;
   each university method must hold exactly one innovation line (throws). The copies carry vanilla's other methods (06 holds the power plant's), which

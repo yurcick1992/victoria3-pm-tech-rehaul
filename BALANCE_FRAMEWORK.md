@@ -106,6 +106,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.25 coal → 5 services, −250 laborers; electric 1 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) | in force; the canon since 2026-11-27 (`d391a9e7`); not measured |
 
 ---
 
@@ -7003,3 +7004,43 @@ a name that no file defines, or a method that already carries an `ai_value`, thr
 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856 --pm-ai c`. Field diff
 against `1.2.d3`: the three `ai_defines` keys, `pm_ai_value`, `_pm_ai`, `_debug_version` and record labels; the tree twin its stamp.
 Commit `8859881f`. Its batch: `20261127_114554_g1152-1.2.d4-n2`.
+
+---
+
+## §10.139 — `1.2.d5` CANONISED: STREET LIGHTING THAT PAYS THE URBAN CENTRE (user-ruled 2026-11-27, after FINDINGS F309 §8)
+
+**Why.** F309 §8: urban centres that the AI lit lose about a quarter of their profit against the same centres left dark (−£24 to −£36 a
+level a week, one year from the same 1928 save, vanilla and `1.2.d3` alike). A centre's services revenue does not answer its own output
+(+16–40% services sold, revenue −8% to −0.5%: what the state's pops spend on services is fixed, and the centre is almost the only seller),
+so lighting's extra services earn about nothing and its coal and staff are a pure cost. Vanilla's AI is right about the building; lighting's
+gains are the state's (infrastructure, cheaper services). The user, 2026-11-27: *"we need to tweak the recipe to make lighting profitable
+under most circumstances (basically always except for coal shortages)"*.
+
+**Declined on the way** (the user's rulings, the same day): an output boost — services earn nothing until the price floor (about +65–80
+services a level, every lit state's services at a quarter of base), and electricity beyond 1 a level would make the cities the world's
+power plants at no capital (§10.89.1, goal 3) and deepens the electricity glut of about 1920 in `1.2.d4`'s first run; a clerk cut in the
+lighting methods (*"cutting clerks just doesn't make any sense"*); ammonia as fertilizer (the early fertilizer market is a few thousand
+units); +2 services on the arcades; numbers that are not round (*"People like round numbers"*).
+
+**The ruling** (`pm_goods` / `pm_employment` overrides, per level):
+1. **Gas streetlights:** 0.25 coal (net of the coke a gasworks sold back) → 5 services; **−250 laborers** (lamplighters in, the link-boys
+   and much of the night watch out); infrastructure +1 unchanged.
+2. **Electric streetlights** (the mod's, §10.43.0): 1 coal → 10 services + 1 electricity; **50 engineers, −500 laborers** (no lamplighters
+   either); infrastructure +2 unchanged. Supersedes §10.43.0's 2 coal and 250 engineers, and §10.119 item 4's "the streetlights stay as
+   they are" for the recipe.
+3. **Arcades:** 1,500 laborers, 2,600 clerks, 1,000 shopkeepers (vanilla 1,000 / 3,000 / 1,000): porters and cleaners for some counter
+   staff, 100 wage units a level cheaper, so arcades with motor carriages and electric lighting keep 0 laborers (the combination linter's
+   floor). Goods unchanged.
+4. Candidate C's method values (§10.138) stay.
+
+**The arithmetic it rests on** (1928 medians, F309 §8; the services' marginal revenue taken as zero): gas pays +£6.5 a level a week
+against no lighting at coal at base and +£2.8 at 1.5× base; electric +£19.6 and +£4.6, and beats gas by +£1.6 to +£13. At half the 1928
+wage (before about 1880) gas loses about £4 and electric about £9 at 1.5× coal. About 3–5 million urban laborer jobs go at `1.2.d4`'s lit
+counts. Predicted, not measured.
+
+**The canon.** `config/mod_config.1.2.d5.json`, sha256 `d391a9e74a33510bde73…` (tree twin `e594728c1a3d0fd2015a…`), verbatim in
+`config/mod_config.json`; `node tools/make_book12.mjs --prefix d5 --name 1.2.d5 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
+--deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856 --pm-ai c --lighting d5`.
+Field diff against `1.2.d4`: `pm_goods` (gas, electric streetlights), `pm_employment` (gas, electric streetlights, arcades), `_lighting`,
+`_debug_version` and record labels; the tree twin its stamp. Built with every linter and the preflight passing; `mod/` built, deployed once the
+`1.2.d4` batch ends. Not measured.
