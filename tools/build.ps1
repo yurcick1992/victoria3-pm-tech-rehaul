@@ -1538,6 +1538,11 @@ function Scale-PmBlock($blkLines, $div) {
 }
 
 $pmEmitted = @(); $pmSkipped = 0; $pmOverridden = New-Object System.Collections.Generic.HashSet[string]
+$pmAiValue = @{}; $pmAiFound = New-Object System.Collections.Generic.HashSet[string]
+if ($cfg.pm_ai_value) { foreach ($p in $cfg.pm_ai_value.PSObject.Properties) {
+    if ($p.Name -like '_*') { continue }
+    $v = $p.Value; if (-not (($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal]) -and $v -gt 0)) { throw "pm_ai_value: $($p.Name) is not a positive number ('$v')" }
+    $pmAiValue[$p.Name] = $v } }
 #   (4) THE ELECTRICITY GATE (CLAUDE.md §5.4, lint_pm_combos check 9): a vanilla method that consumes electricity without vanilla's own
 #       `required_input_goods = electricity` gets it. Vanilla holds the rule for every electric method but one - game 1.15's
 #       pm_automated_bakery (5 electricity, no gate; 30 of 31 gated) - and our lint holds it for every method we ship. Each gate is printed.
@@ -1596,10 +1601,31 @@ foreach ($pf in (Get-ChildItem (Join-Path $Game 'common\production_methods') -Fi
         }
         if ($touched) { $txt = $outL -join "`n" }
     }
+    #   (5) PER-METHOD AI VALUE (config `pm_ai_value`, pm -> number; BALANCE_FRAMEWORK §10.138, FINDINGS F309): one `ai_value = V` line
+    #       added at the top of each named method. A method's ai_value takes the place of NAI PRODUCTION_METHOD_BASE_VALUE (1000) in its
+    #       own AI score (F309: 1000 is bit-identical to none); game 1.15.2 rejects the documented `ai_weight` at load. A named method
+    #       that is missing, or already carries an ai_value, THROWS; every name must be found in some file (checked after the loop).
+    if ($pmAiValue.Count -gt 0) {
+        foreach ($aiPm in @($pmAiValue.Keys)) {
+            $hm = [regex]::Match($txt, "(?m)^$([regex]::Escape($aiPm))\s*=\s*\{")
+            if (-not $hm.Success) { continue }
+            if ($pmAiFound.Contains($aiPm)) { throw "pm_ai_value: $aiPm is defined in more than one production-method file" }
+            $nextHdr = [regex]::Match($txt.Substring($hm.Index + $hm.Length), '(?m)^[A-Za-z_][A-Za-z0-9_-]*\s*=\s*\{')
+            $blkTxt = if ($nextHdr.Success) { $txt.Substring($hm.Index, $hm.Length + $nextHdr.Index) } else { $txt.Substring($hm.Index) }
+            if ([regex]::Replace($blkTxt, '#[^\n]*', '') -match '\bai_value\s*=') { throw "pm_ai_value: $aiPm already carries an ai_value in $($pf.Name)" }
+            $nl = if ($txt -match "`r`n") { "`r`n" } else { "`n" }
+            $txt = $txt.Insert($hm.Index + $hm.Length, "$nl`tai_value = $($pmAiValue[$aiPm])`t# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)")
+            [void]$pmAiFound.Add($aiPm); Write-Output "  pm_ai_value: $aiPm = $($pmAiValue[$aiPm]) ($($pf.Name))"
+        }
+    }
     if ($txt -ceq $orig) { $pmSkipped++; continue }   # unchanged => do not own it
     WriteText "$modRel\common\production_methods\$($pf.Name)" $txt $bom
     $pmEmitted += $pf.Name
 }
+
+$pmAiMissing = @($pmAiValue.Keys | Where-Object { -not $pmAiFound.Contains($_) })
+if ($pmAiMissing.Count) { throw "pm_ai_value: no vanilla production-method file defines $($pmAiMissing -join ', ') - a value that is never written is a silent no-op" }
+if ($pmAiValue.Count) { Write-Output "pm_ai_value: $($pmAiFound.Count) method(s) carry an AI base value" }
 
 # --- PMG OWNERSHIP: methods REMOVED from a vanilla production method group -------------------------
 # config `pmg_drop_methods` (map PMG key -> array of PM keys). The only way to take a method OFF a

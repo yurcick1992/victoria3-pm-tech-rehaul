@@ -87,6 +87,7 @@ pm_no_street_lighting = {
 }
 
 pm_gas_streetlights = {
+	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/gas_streetlights.dds"
 
 	city_lights_color_index = 1	# Needs to match city_graphics_data.settings color array
@@ -113,6 +114,7 @@ pm_gas_streetlights = {
 }
 
 pm_electric_streetlights = {
+	ai_value = 50000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/electric_streetlights.dds"
 
 	city_lights_color_index = 2	# Needs to match city_graphics_data.settings color array
@@ -152,6 +154,7 @@ pm_no_public_transport = {
 }
 
 pm_public_trams = {
+	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/public_trams.dds"
 
 	unlocking_technologies = {
@@ -179,6 +182,7 @@ pm_public_trams = {
 }
 
 pm_public_motor_carriages = {
+	ai_value = 50000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/public_motor_carriages.dds"
 
 	unlocking_technologies = {

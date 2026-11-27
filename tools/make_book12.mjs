@@ -10,6 +10,11 @@
 //   the crafts follow through their divisor, the deposits carry their own --deposit-cost-level) and the desire ladder that goes with C
 //   (§10.124 item 9: t1 = 1000, x 1.1 x C a tier).
 //
+// --pm-ai c (BALANCE_FRAMEWORK §10.138, ruled 2026-11-27 after FINDINGS F308 and F309; off by default, so every earlier book regenerates):
+//   the production-method AI follows profit and prefers the latest street-lighting, public-transport and passenger-train methods —
+//   `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` (each method's own AI
+//   base value, build.ps1 transform 5): 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas
+//   streetlights, trams and wooden passenger carriages.
 // --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
 //   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
 //   (`ai_construction.pool_size_term`, emitted by emit_ai_construction.mjs).
@@ -80,6 +85,7 @@ if (!(+C_STEP > 1)) throw new Error('--cost-ratio <the cost step per tier, > 1>'
 if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
 if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
 const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
+const PM_AI = opt('--pm-ai', ''); if (!['', 'c'].includes(PM_AI)) throw new Error('--pm-ai c (or absent)');
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
@@ -228,6 +234,16 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._tech_pass = techPass;
   }
   if (/^\d+\.\d+\.d\d+(\.\d+)?$/.test(NAME)) j._debug_version = NAME;
+  if (PM_AI === 'c') {
+    for (const [k, v] of Object.entries({ PRODUCTION_METHOD_PROFIT_FACTOR: 1, PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR: 0, PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR: 0 })) {
+      if (j.ai_defines && k in j.ai_defines) throw new Error(`--pm-ai c: ai_defines.${k} is already set`);
+      j.ai_defines = { ...(j.ai_defines || {}), [k]: v };
+    }
+    j.pm_ai_value = { pm_electric_streetlights: 50000, pm_public_motor_carriages: 50000, pm_steel_passenger_carriages: 50000,
+      pm_gas_streetlights: 20000, pm_public_trams: 20000, pm_wooden_passenger_carriages: 20000 };
+    j._pm_ai = { variant: 'c', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.138 (after FINDINGS F308, F309: candidate C)',
+      why: 'profit only (no produced-value or employment term, vanilla profit weight 1); the latest street-lighting, public-transport and passenger-train methods preferred through their own AI base value (ai_value replaces BASE_VALUE 1000 in the method score)' };
+  }
   if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
     rulings: {
@@ -242,6 +258,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(TECH_PASS ? { 'the technology pass (_tech_pass)': '§10.129, §10.130 (ruled 2026-11-22)' } : {}),
       ...(TECH_PASS_LEVEL >= 2 ? { 'the administration and urban-centre holds, followers a quarter': '§10.131 (ruled 2026-11-22)' } : {}),
       ...(POOL_WEEKS ? { [`ai_construction.pool_size_term, ${POOL_WEEKS} weeks`]: '§10.135 (ruled 2026-11-24)' } : {}),
+      ...(PM_AI === 'c' ? { 'the production-method AI, candidate C (ai_defines PRODUCTION_METHOD_*, pm_ai_value)': '§10.138 (ruled 2026-11-27)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: '§10.137 (ruled 2026-11-25), §10.101.2' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
