@@ -257,11 +257,13 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     if (!eq(pg.pm_electric_streetlights, { in: { coal: 2 }, out: { services: 10, electricity: 1 } })) throw new Error('--lighting d5: pm_goods.pm_electric_streetlights is not the §10.43.0 recipe (2 coal -> 10 services + 1 electricity)');
     if (!eq(pe.pm_electric_streetlights, { engineers: 250 })) throw new Error('--lighting d5: pm_employment.pm_electric_streetlights is not the §10.43.0 crew (250 engineers)');
     for (const k of ['pm_gas_streetlights', 'pm_arcades']) if (k in pg || k in pe) throw new Error(`--lighting d5: ${k} already carries an override`);
-    j.pm_goods = { ...pg, pm_gas_streetlights: { in: { coal: 0.25 }, out: { services: 5 } }, pm_electric_streetlights: { in: { coal: 1 }, out: { services: 10, electricity: 1 } } };
+    // coal amended 2026-11-27 (§10.139.1, after FINDINGS F310 §5): gas 0.25 -> 0.1, electric 1 -> 0.5 (vanilla's coal plants make about
+    // 4 electricity a coal, so 0.5 coal is about 2 electricity's worth: half lights the streets, half is the 1 electricity sold)
+    j.pm_goods = { ...pg, pm_gas_streetlights: { in: { coal: 0.1 }, out: { services: 5 } }, pm_electric_streetlights: { in: { coal: 0.5 }, out: { services: 10, electricity: 1 } } };
     j.pm_employment = { ...pe, pm_gas_streetlights: { laborers: -250 }, pm_electric_streetlights: { engineers: 50, laborers: -500 },
       pm_arcades: { laborers: 1500, clerks: 2600, shopkeepers: 1000 } };
-    j._lighting = { variant: 'd5', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139 (after FINDINGS F309 §8)',
-      why: 'a lit city earns about nothing on its extra services (its revenue is fixed by what the pops spend), so lighting pays through its costs: gas 0.25 coal -> 5 services, -250 laborers; electric 1 coal -> 10 services + 1 electricity, 50 engineers, -500 laborers; arcades 1,500 laborers, 2,600 clerks, 1,000 shopkeepers (vanilla 1,000 / 3,000 / 1,000), so arcades + motor carriages + electric lighting keep 0 laborers' };
+    j._lighting = { variant: 'd5', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139 (after FINDINGS F309 §8); coal amended the same day, §10.139.1 (after F310 §5)',
+      why: 'a lit city earns about nothing on its extra services (its revenue is fixed by what the pops spend), so lighting pays through its costs: gas 0.1 coal -> 5 services, -250 laborers; electric 0.5 coal -> 10 services + 1 electricity, 50 engineers, -500 laborers; arcades 1,500 laborers, 2,600 clerks, 1,000 shopkeepers (vanilla 1,000 / 3,000 / 1,000), so arcades + motor carriages + electric lighting keep 0 laborers' };
   }
   if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),

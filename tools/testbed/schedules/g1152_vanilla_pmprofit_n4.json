@@ -1,0 +1,31 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-vanilla-pmprofit-n4",
+  "_why": "How much better does vanilla play when its production-method AI follows profit? The user, 2026-11-27: 'go with n=4 on vanilla + our PM config change, I want to show the world just how bad vanilla choices are', with 'Profit only, no weights'. Vanilla 1.15.2 + telemetry + the three PM AI defines of 1.2.d4 (profit weight 1, produced-value and employment terms 0), nothing else. Read against vanilla 1.15.2's own eight centuries (20261119_210048_g1152-vanilla8), the same game version. A fixed-n batch: every run plays, no stop watcher.",
+  "_arms": {
+    "vanilla_pmprofit": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json} - vanilla 1.15.2 + telemetry + one defines file (PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0). Not a control, not a book of ours."
+  },
+  "_comparison": "Against vanilla 1.15.2 n=8 (VANILLA_REF): world GDP path and end state, the shortlist's GDP, U* (world, the USA, Britain, Germany), the investment pool ÷ GDP (the barrier line), productive workers per capita, prices, play time (directional: different days). The methods chosen in the weighted groups (lighting, public transport, passenger trains) for comparison with F309.",
+  "_predictions": {
+    "economy": "World GDP above vanilla's from the first decades and growing, by analogy with 1.2.d4 (1.10x by 1856, 1.36x at the end) and F308's +4-10% in a year from 1928: at the end about 1.15-1.35x vanilla's median, every run above vanilla's median. The magnitude is argued only loosely: 1.2.d4 is the mod's economy and carried method weights.",
+    "labour_and_capital": "Lower U* than vanilla's at both 1913 and the end, for the USA and Britain above all; more runs past the barrier than vanilla's 4 of 8 (the pools grow with profits).",
+    "weighted_groups": "Without weights the urban centres stay mostly dark and many railways without passenger trains (F309 under A), about as vanilla's or darker.",
+    "play_time": "Within a few percent of vanilla's; directional only."
+  },
+  "_stop_rule": "None: a fixed-n batch plays every run.",
+  "_cost": "4 x 1836-1936, about 3 h a run: about 12 h from the launch on 2026-11-27 evening.",
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1", "1890.1.1", "1900.1.1", "1910.1.1", "1920.1.1", "1930.1.1", "1935.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 330
+  },
+  "setups": {
+    "vanilla_pmprofit": { "kind": "overlay", "config": "tools/testbed/overlays/vanilla_pm_profit.json" }
+  },
+  "runs": [
+    { "setup": "vanilla_pmprofit", "until": "1936.1.1" }, { "setup": "vanilla_pmprofit", "until": "1936.1.1" },
+    { "setup": "vanilla_pmprofit", "until": "1936.1.1" }, { "setup": "vanilla_pmprofit", "until": "1936.1.1" }
+  ]
+}

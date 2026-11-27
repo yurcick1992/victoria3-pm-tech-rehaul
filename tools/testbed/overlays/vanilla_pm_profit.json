@@ -1,0 +1,11 @@
+{
+  "_why": "Vanilla 1.15.2 with the mod's production-method AI defines alone (the user, 2026-11-27: 'go with n=4 on vanilla + our PM config change, I want to show the world just how bad vanilla choices are'; 'Profit only, no weights'): PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR 0 and PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR 0, the profit weight vanilla's 1 (1.2.d4's ai_defines, without its per-method ai_value lines). No technology grant, nothing else. Not a control and not a book of ours: an arm read against vanilla's own runs.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    }
+  }
+}
