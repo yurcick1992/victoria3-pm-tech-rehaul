@@ -400,7 +400,12 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
   //      the vanilla file copied whole with one `ai_weight = w` line added to each named method (the documented field of
   //      common/production_methods/production_methods.md: "base AI weight, default 1.0"); a method that is missing or already
   //      carries an ai_weight throws. Only the files in PM_WEIGHT_FILES (lib_same_book.ps1 checks the same list).
+  //      ⚠ game 1.15.2 rejects `ai_weight` on a method at load ("Unexpected token: ai_weight", 2026-11-27, the weights probe's run 1):
+  //      the reference file is stale. `ai_value` parses (vanilla's pm_simple_organization carries `ai_value = 10`, no error), so
+  //      `pm_weight_key` picks the key, default ai_value.
   const PM_WEIGHT_FILES = new Set(['06_urban_center.txt', '11_private_infrastructure.txt']);
+  const WKEY = po.pm_weight_key || 'ai_value';
+  if (!['ai_value', 'ai_weight'].includes(WKEY)) throw new Error(`pm_ai_defines: pm_weight_key must be ai_value or ai_weight (got ${WKEY})`);
   for (const [file, pms] of Object.entries(po.pm_weights || {})) {
     if (!PM_WEIGHT_FILES.has(file)) throw new Error(`pm_ai_defines: pm_weights file ${file} is not one of ${[...PM_WEIGHT_FILES].join(', ')}`);
     const rel = `common/production_methods/${file}`;
@@ -410,15 +415,15 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
       if (typeof w !== 'number' || !Number.isFinite(w) || w <= 0) throw new Error(`pm_ai_defines: pm_weights ${pm} must be a positive number (got ${w})`);
       const b = topBlock(text, pm);
       if (!b) throw new Error(`pm_ai_defines: no method ${pm} in ${rel}`);
-      if (/ai_weights*=/.test(text.slice(b[0], b[1]))) throw new Error(`pm_ai_defines: ${pm} already carries an ai_weight in ${rel}`);
+      if (/ai_(weight|value)s*=/.test(text.slice(b[0], b[1]))) throw new Error(`pm_ai_defines: ${pm} already carries an AI weight or value in ${rel}`);
       const open = text.indexOf('{', b[0]) + 1;
       text = text.slice(0, open) + `
-	ai_weight = ${w}` + text.slice(open);
+	${WKEY} = ${w}` + text.slice(open);
       done.push(`${pm} ${w}`);
     }
     if (!done.length) throw new Error(`pm_ai_defines: pm_weights.${file} names no method`);
-    put(rel, header(`ai_weight added: ${done.join(', ')}; otherwise vanilla's file`) + text);
-    process.stderr.write(`pm_ai_defines: ${rel}: ai_weight on ${done.join(', ')}
+    put(rel, header(`${WKEY} added: ${done.join(', ')}; otherwise vanilla's file`) + text);
+    process.stderr.write(`pm_ai_defines: ${rel}: ${WKEY} on ${done.join(', ')}
 `);
   }
   if (!written.length) throw new Error('pm_ai_defines: neither defines nor grant_techs - an empty overlay is a control wearing the wrong name');

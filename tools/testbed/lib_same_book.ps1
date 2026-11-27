@@ -639,10 +639,10 @@ function Test-DefinesProbeLayout {
     foreach ($pf in @($files | Where-Object { $DEFINES_PROBE_PM_FILES -contains $_ })) {
         $mine = & $norm (Get-Content -LiteralPath (Join-Path $ModPath $pf) -Encoding UTF8)
         $van = & $norm (Get-Content -LiteralPath (Join-Path $gameDir $pf) -Encoding UTF8)
-        $w = @($mine | Where-Object { $_ -match '^ai_weight = [0-9]+(\.[0-9]+)?$' }); $pmW += $w.Count
-        $rest = @($mine | Where-Object { $_ -notmatch '^ai_weight = [0-9]+(\.[0-9]+)?$' })
-        if (-not $w.Count) { $problems += "$pf is in the built mod but adds no ai_weight" }
-        if (($rest -join "`n") -ne ($van -join "`n")) { $problems += "$pf differs from the installed game's file by more than added ai_weight lines" }
+        $w = @($mine | Where-Object { $_ -match '^ai_(weight|value) = [0-9]+(\.[0-9]+)?$' }); $pmW += $w.Count
+        $rest = @($mine | Where-Object { $_ -notmatch '^ai_(weight|value) = [0-9]+(\.[0-9]+)?$' })
+        if (-not $w.Count) { $problems += "$pf is in the built mod but adds no ai_weight or ai_value" }
+        if (($rest -join "`n") -ne ($van -join "`n")) { $problems += "$pf differs from the installed game's file by more than added ai_weight / ai_value lines" }
     }
     if ($stray.Count) { $problems += "files beyond the metadata, the telemetry instrument and the defines file: $($stray -join ', ')" }
     if ($files -notcontains $DEFINES_PROBE_FILE) { $problems += "no $DEFINES_PROBE_FILE in the built mod" }
@@ -658,7 +658,7 @@ function Test-DefinesProbeLayout {
         if (-not $n) { $problems += "the defines file sets no define" }
     }
     $ok = -not $problems.Count
-    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" + $(if ($pmW) { "; plus $pmW ai_weight line(s) in vanilla's own production-method files" } else { '' }) }
+    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" + $(if ($pmW) { "; plus $pmW AI weight line(s) in vanilla's own production-method files" } else { '' }) }
            else { "DEFINES PROBE layout check FAILED: " + ($problems -join '; ') }
     return @{ Ok = $ok; Basis = 'defines_probe'; Mine = ''; Parent = ''; Message = $msg }
 }

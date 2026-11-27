@@ -1,0 +1,107 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-aivalue",
+  "_why": "Does the per-method ai_value field steer the AI (ai_weight is rejected at load on 1.15.2)? Proposition A plus ai_value on the latest street lighting, public transport and passenger-train methods (10,000/3,000 and 1,000,000/100,000 against the base value 1,000), one-year defines-probe continuations from vanilla 1.15.2 saves, paired against the c_van and c_nolab legs of the same saves in 20261127_003151_g1152-pmai-night-b (exact pairs, F307). Engine probe, never economy data.",
+  "_arms": "a_v1e6, a_v1e4: overlays/pmai_a_v1e6.json, pmai_a_v1e4.json (pm_ai_defines + pm_weights on ai_value; ai_weight was rejected at load in 20261127_083046_g1152-pmai-weights run 1)",
+  "_comparison": "levels on each method of pmg_street_lighting, pmg_public_transport, pmg_passenger_trains in 1918 (1929, 1908) against c_nolab and c_van of the same save; every other group against c_nolab (should be as A: chaos-level).",
+  "_predictions": "If ai_value replaces the base value: a_v1e6 puts nearly every urban centre that can on electric streetlights and motor carriages and every railway that can on steel carriages within a year; a_v1e4 part of the way; other groups as c_nolab (chaos level, ~3-5% of levels). If the AI does not read it: as c_nolab.",
+  "_stop_rule": "none: fixed n",
+  "_cost": "5 x 1 year from late saves, ~25 min",
+  "_caveats": "one year only; the field semantics unknown",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "a_v1e6": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1e6.json"
+    },
+    "a_v1e4": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1e4.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "a_v1e6",
+      "until": "1918.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_v1e6",
+      "until": "1929.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "a_v1e4",
+      "until": "1918.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_v1e4",
+      "until": "1929.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "a_v1e6",
+      "until": "1908.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1"
+      ],
+      "_save": "V1907"
+    }
+  ]
+}
