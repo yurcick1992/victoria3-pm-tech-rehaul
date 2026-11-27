@@ -590,8 +590,11 @@ function Test-SameBookLayout {
     after the build   (Test-DefinesProbeLayout)
       - the built mod holds exactly: .metadata/*, the telemetry instrument's files, and common/defines/zzz_v3tb_probe_pm_ai.txt;
       - that file holds nothing but `NAI = { PRODUCTION_METHOD_<KEY> = <number> ... }` (comments and blank lines aside).
+    Optionally (2026-11-27, F308's follow-up) `pm_weights`: per-method AI weights in the vanilla production-method files of
+    $DEFINES_PROBE_PM_FILES, each such file vanilla's own but for added `ai_weight = <number>` lines (checked against the installed game).
 #>
 $DEFINES_PROBE_FILE = 'common/defines/zzz_v3tb_probe_pm_ai.txt'
+$DEFINES_PROBE_PM_FILES = @('common/production_methods/06_urban_center.txt', 'common/production_methods/11_private_infrastructure.txt')
 $DEFINES_PROBE_TELEMETRY = @('common/on_actions/zzz_v3tb_telemetry.txt', 'common/script_values/zzz_v3tb_values.txt',
                              'common/script_values/zzz_v3tb_probe_values.txt', 'events/zzz_v3tb_probe.txt')
 
@@ -605,6 +608,13 @@ function Get-DefinesProbeConfigProblems {
     if ($null -eq $po) { return @("DEFINES PROBE: $(Split-Path $ConfigPath -Leaf) carries no probe_overlay") }
     if ([string](SbProp $po 'kind' '') -ne 'pm_ai_defines') { $p += "DEFINES PROBE: probe_overlay.kind is '$([string](SbProp $po 'kind' ''))' - only pm_ai_defines may continue a control save" }
     if ($null -ne (SbProp $po 'grant_techs')) { $p += "DEFINES PROBE: the overlay grants technologies (grant_techs) - gameplay content beyond the defines; a continuation may change the defines only" }
+    $pw = SbProp $po 'pm_weights'
+    if ($null -ne $pw) {
+        foreach ($fp in $pw.PSObject.Properties) {
+            if (@($DEFINES_PROBE_PM_FILES | ForEach-Object { Split-Path $_ -Leaf }) -notcontains $fp.Name) { $p += "DEFINES PROBE: pm_weights names file '$($fp.Name)' - only $($DEFINES_PROBE_PM_FILES -join ', ')" }
+            foreach ($m in $fp.Value.PSObject.Properties) { $v = $m.Value; if (-not (($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal]) -and $v -gt 0)) { $p += "DEFINES PROBE: pm_weights $($m.Name) is not a positive number ('$v')" } }
+        }
+    }
     $defs = SbProp $po 'defines'
     $keys = @(if ($null -ne $defs) { $defs.PSObject.Properties | ForEach-Object { $_.Name } })
     if (-not $keys.Count) { $p += "DEFINES PROBE: the overlay sets no define - an empty overlay is a control wearing the wrong name" }
@@ -619,9 +629,21 @@ function Get-DefinesProbeConfigProblems {
 function Test-DefinesProbeLayout {
     param([string]$ModPath)
     $files = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName.Substring($ModPath.TrimEnd('\', '/').Length + 1).Replace('\', '/') })
-    $allowed = @{}; foreach ($f in $DEFINES_PROBE_TELEMETRY + @($DEFINES_PROBE_FILE)) { $allowed[$f] = $true }
+    $allowed = @{}; foreach ($f in $DEFINES_PROBE_TELEMETRY + @($DEFINES_PROBE_FILE) + $DEFINES_PROBE_PM_FILES) { $allowed[$f] = $true }
     $stray = @($files | Where-Object { $_ -notlike '.metadata/*' -and -not $allowed.ContainsKey($_) })
     $problems = @()
+    # a pm_weights file must be the installed game's own file but for added ai_weight lines (and the generator's header comments)
+    $gameDir = $(if ($env:VIC3_GAME) { $env:VIC3_GAME } else { 'C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game' })
+    $pmW = 0
+    $norm = { param($lines) @($lines | ForEach-Object { ($_ -replace '^﻿', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+    foreach ($pf in @($files | Where-Object { $DEFINES_PROBE_PM_FILES -contains $_ })) {
+        $mine = & $norm (Get-Content -LiteralPath (Join-Path $ModPath $pf) -Encoding UTF8)
+        $van = & $norm (Get-Content -LiteralPath (Join-Path $gameDir $pf) -Encoding UTF8)
+        $w = @($mine | Where-Object { $_ -match '^ai_weight = [0-9]+(\.[0-9]+)?$' }); $pmW += $w.Count
+        $rest = @($mine | Where-Object { $_ -notmatch '^ai_weight = [0-9]+(\.[0-9]+)?$' })
+        if (-not $w.Count) { $problems += "$pf is in the built mod but adds no ai_weight" }
+        if (($rest -join "`n") -ne ($van -join "`n")) { $problems += "$pf differs from the installed game's file by more than added ai_weight lines" }
+    }
     if ($stray.Count) { $problems += "files beyond the metadata, the telemetry instrument and the defines file: $($stray -join ', ')" }
     if ($files -notcontains $DEFINES_PROBE_FILE) { $problems += "no $DEFINES_PROBE_FILE in the built mod" }
     else {
@@ -636,7 +658,7 @@ function Test-DefinesProbeLayout {
         if (-not $n) { $problems += "the defines file sets no define" }
     }
     $ok = -not $problems.Count
-    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" }
+    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" + $(if ($pmW) { "; plus $pmW ai_weight line(s) in vanilla's own production-method files" } else { '' }) }
            else { "DEFINES PROBE layout check FAILED: " + ($problems -join '; ') }
     return @{ Ok = $ok; Basis = 'defines_probe'; Mine = ''; Parent = ''; Message = $msg }
 }

@@ -1,0 +1,107 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-weights",
+  "_why": "Does the per-method ai_weight field work? Proposition A plus ai_weight on the latest street lighting, public transport and passenger-train methods (10/3 and 1000/30), one-year defines-probe continuations from vanilla 1.15.2 saves, paired against the c_van and c_nolab legs of the same saves in 20261127_003151_g1152-pmai-night-b (exact pairs, F307). Engine probe, never economy data.",
+  "_arms": "a_w10, a_w1000: overlays/pmai_a_w10.json, pmai_a_w1000.json (pm_ai_defines + pm_weights)",
+  "_comparison": "levels on each method of pmg_street_lighting, pmg_public_transport, pmg_passenger_trains in 1918 (1929, 1908) against c_nolab and c_van of the same save; every other group against c_nolab (should be as A: chaos-level).",
+  "_predictions": "If ai_weight multiplies the score: a_w1000 puts most lit-capable urban centres on electric streetlights and most railways on steel carriages within a year; a_w10 part of the way; other groups as c_nolab. If it is not read or the score is negative there: no change against c_nolab.",
+  "_stop_rule": "none: fixed n",
+  "_cost": "5 x 1 year from late saves, ~25 min",
+  "_caveats": "one year only; the field semantics unknown",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "a_w10": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_w10.json"
+    },
+    "a_w1000": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_w1000.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "a_w1000",
+      "until": "1918.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_w1000",
+      "until": "1929.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "a_w10",
+      "until": "1918.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_w10",
+      "until": "1929.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "a_w1000",
+      "until": "1908.1.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1"
+      ],
+      "_save": "V1907"
+    }
+  ]
+}

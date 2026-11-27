@@ -396,6 +396,31 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
     put('common/on_actions/zzz_v3tb_probe_tech_grant.txt', oa);
     process.stderr.write(`pm_ai_defines: grant ${techs.length} technologies (${techs.join(' ')})\n`);
   }
+  // ---- the optional per-method AI weights (2026-11-27, F308's follow-up): `pm_weights: { "<vanilla production_methods file>": { <pm>: w } }`,
+  //      the vanilla file copied whole with one `ai_weight = w` line added to each named method (the documented field of
+  //      common/production_methods/production_methods.md: "base AI weight, default 1.0"); a method that is missing or already
+  //      carries an ai_weight throws. Only the files in PM_WEIGHT_FILES (lib_same_book.ps1 checks the same list).
+  const PM_WEIGHT_FILES = new Set(['06_urban_center.txt', '11_private_infrastructure.txt']);
+  for (const [file, pms] of Object.entries(po.pm_weights || {})) {
+    if (!PM_WEIGHT_FILES.has(file)) throw new Error(`pm_ai_defines: pm_weights file ${file} is not one of ${[...PM_WEIGHT_FILES].join(', ')}`);
+    const rel = `common/production_methods/${file}`;
+    let text = readV(rel);
+    const done = [];
+    for (const [pm, w] of Object.entries(pms)) {
+      if (typeof w !== 'number' || !Number.isFinite(w) || w <= 0) throw new Error(`pm_ai_defines: pm_weights ${pm} must be a positive number (got ${w})`);
+      const b = topBlock(text, pm);
+      if (!b) throw new Error(`pm_ai_defines: no method ${pm} in ${rel}`);
+      if (/ai_weights*=/.test(text.slice(b[0], b[1]))) throw new Error(`pm_ai_defines: ${pm} already carries an ai_weight in ${rel}`);
+      const open = text.indexOf('{', b[0]) + 1;
+      text = text.slice(0, open) + `
+	ai_weight = ${w}` + text.slice(open);
+      done.push(`${pm} ${w}`);
+    }
+    if (!done.length) throw new Error(`pm_ai_defines: pm_weights.${file} names no method`);
+    put(rel, header(`ai_weight added: ${done.join(', ')}; otherwise vanilla's file`) + text);
+    process.stderr.write(`pm_ai_defines: ${rel}: ai_weight on ${done.join(', ')}
+`);
+  }
   if (!written.length) throw new Error('pm_ai_defines: neither defines nor grant_techs - an empty overlay is a control wearing the wrong name');
 } else {
   throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks | pm_ai_defines)`);

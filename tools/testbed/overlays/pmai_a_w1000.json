@@ -1,0 +1,23 @@
+{
+  "_why": "Proposition A (F308: PROFIT 100, PRODUCED_VALUE 0, EMPLOYMENT 0) plus the documented per-method ai_weight (\"base AI weight, default 1.0\") on the latest street lighting, public transport and passenger-train methods (1000) and the one before each (30), to see whether the field works and how strongly (2026-11-27, the user's hour). ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "pm_weights": {
+      "06_urban_center.txt": {
+        "pm_electric_streetlights": 1000,
+        "pm_gas_streetlights": 30,
+        "pm_public_motor_carriages": 1000,
+        "pm_public_trams": 30
+      },
+      "11_private_infrastructure.txt": {
+        "pm_steel_passenger_carriages": 1000,
+        "pm_wooden_passenger_carriages": 30
+      }
+    }
+  }
+}
