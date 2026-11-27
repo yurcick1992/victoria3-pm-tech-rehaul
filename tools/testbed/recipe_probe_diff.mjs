@@ -9,10 +9,12 @@
 // Anything else fails. Prints one JSON object: { ok, problems: [...], notes: [...] }.
 //   node tools/testbed/recipe_probe_diff.mjs <parent book> <run book> <parent tree twin> <run tree twin>
 import { readFileSync } from 'node:fs';
-const [pb, rb, pt, rt] = process.argv.slice(2);
+// --ai (a recipe-and-AI probe, BALANCE_FRAMEWORK 10.118.3): ai_defines and pm_ai_value may differ too, each difference listed.
+const AI = process.argv.includes('--ai');
+const [pb, rb, pt, rt] = process.argv.slice(2).filter(a => a !== '--ai');
 const read = f => JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, ''));
 const problems = [], notes = [];
-const RECIPE = ['pm_goods', 'pm_employment'];
+const RECIPE = ['pm_goods', 'pm_employment', ...(AI ? ['ai_defines', 'pm_ai_value'] : [])];
 const READ_BY_BUILD = ['_ab', '_artisan', '_debug_version', '_deposits', '_merge', '_method_variants'];
 const leafDiffs = (a, b, path, out) => {
   if (typeof a === 'string' && typeof b === 'string') { if (a !== b) out.push({ path, string: true }); return; }

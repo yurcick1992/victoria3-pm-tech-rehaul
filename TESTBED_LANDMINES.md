@@ -1246,7 +1246,9 @@ files; PASS on the build after the fix.
 *Since 2026-11-27 the gate has a third continuation form beside the same-book one and the defines probe: the recipe probe
 (BALANCE_FRAMEWORK §10.118.2, `"recipe_probe": true`, run_kind `probe:recipe`, checked by `tools/testbed/recipe_probe_diff.mjs`). Its
 trip has been shown only by the real refusals of 2026-11-27 (a `1.2.d3` → `1.2.d5` comparison fails on `ai_defines` and `pm_ai_value`).
-`Test-LmL54` has no fixture for it yet (owed with the defines probe's, BACKLOG G).*
+`Test-LmL54` has no fixture for it yet (owed with the defines probe's, BACKLOG G). Its widened form, `"probe_ai": true` (§10.118.3,
+run_kind `probe:recipe_ai`), also lets `ai_defines` and `pm_ai_value` differ and accepts build-path drift only when today's build of the
+parent's book reproduces the parent's content layout (`Test-SbParentRebuild`). That rebuild check has been seen to pass, never to refuse.*
 
 **Defect.** A config's economy is read on a short run (1836 to 1855, say) and the century is then played on a different book: a later
 copy, a sibling of the chain, the same name regenerated. Nothing fails. Both runs build, play and report, each `build_state.json` is

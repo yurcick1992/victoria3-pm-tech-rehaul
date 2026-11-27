@@ -366,6 +366,7 @@ foreach ($r in $runs) {
         defines_probe         = [bool](Val $r "defines_probe" $false)
         # the recipe-probe continuation (2026-11-27, BALANCE_FRAMEWORK 10.118.2): a book's save under a book differing only in recipes
         recipe_probe          = [bool](Val $r "recipe_probe" $false)
+        probe_ai              = [bool](Val $r "probe_ai" $false)   # ... widened to ai_defines / pm_ai_value (10.118.3)
         # L54, the same-book gate: filled below the loop from Get-SameBookPlan (lib_same_book.ps1), which reads `probe` (run, else
         # defaults), `checkpoint` (run) and the schedule's `full_until`. `same_book` holds a continuation's verified parent.
         run_kind = ""; full_until = ""; checkpoint = $false; same_book = $null
@@ -421,7 +422,7 @@ foreach ($p in $plan) {
     if (-not $p.continue_save) { continue }
     $sp = $setups.$($p.setup)
     $xm = Get-SetupExternalMod $p.setup
-    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -DefinesOverlay $(if ([string](Val $sp "defines_overlay" "")) { [string](RepoPath (Val $sp "defines_overlay" "")) } else { "" }) `
+    $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind ([string](Val $sp "kind" "config")) -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -ProbeAi:([bool]$p.probe_ai) -DefinesOverlay $(if ([string](Val $sp "defines_overlay" "")) { [string](RepoPath (Val $sp "defines_overlay" "")) } else { "" }) `
                           -ConfigPath (Get-SetupConfigPath $sp) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot `
                           -ExternalPath $xm.Path -ExternalSha $xm.Sha
 }
@@ -721,7 +722,7 @@ foreach ($p in $plan) {
         # working tree can all have moved since (the L10 failure), and this is the last moment it costs nothing.
         try {
             $xm = Get-SetupExternalMod $p.setup
-            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -DefinesOverlay $(if ([string](Val $setupSpec "defines_overlay" "")) { [string](RepoPath (Val $setupSpec "defines_overlay" "")) } else { "" }) `
+            $p['same_book'] = Assert-SameBookContinuation -Index $p.index -SetupId $p.setup -SetupKind $resolved.Kind -DefinesProbe:([bool]$p.defines_probe) -RecipeProbe:([bool]$p.recipe_probe) -ProbeAi:([bool]$p.probe_ai) -DefinesOverlay $(if ([string](Val $setupSpec "defines_overlay" "")) { [string](RepoPath (Val $setupSpec "defines_overlay" "")) } else { "" }) `
                                   -ConfigPath ([string]$resolved.Config) -Parent $p.parent -Repo $Repo -SessionsRoot $SessionsRoot -Quiet `
                                   -ExternalPath $xm.Path -ExternalSha $xm.Sha
         } catch {

@@ -5767,6 +5767,15 @@ gives way to that comparison. The run says `"recipe_probe": true`, recorded `run
 probe, never economy data. A matched control is a recipe probe on the parent's own book (no recipe difference). First use:
 `g1152_d5_lighting_probe` (F310).
 
+**§10.118.3 — the recipe-and-AI probe (user-ruled 2026-11-27).** To ask whether the method AI values are needed once the lighting pays
+(the user: *"Do we even need weights for specific PMs? Maybe recipe tweaks alone are sufficient"*), the probe has to start from a mostly
+dark world, `1.2.d3`'s, and so differ from its parent in the AI's scoring as well. Proposed and approved (*"Yep, go on."*): a recipe probe
+may also say `"probe_ai": true` (run_kind `probe:recipe_ai`), which lets `ai_defines` and `pm_ai_value` differ too, each difference listed.
+When the build paths changed since the parent's commit, the parent's own book is built with today's build (`-SaveTo`, not deployed) and
+must reproduce the parent's recorded content layout (`Test-SbParentRebuild`); otherwise the probe is refused. Still an engine probe,
+never economy data. First use: `g1152_d5_noweights_probe` (`1.2.d3` run 6's 1914 and 1928 saves; today's build of `1.2.d3` reproduces
+that run's mod, content layout `7a68947ea1488c6a`).
+
 ## §10.119 — WHERE THE OLDER 1.2 AND 1.3 ITEMS GO, ONE BY ONE (user-ruled from 2026-11-17)
 
 §10.110.1 planned mod 1.2 as a retune plus minor changes and mod 1.3 as the major ones; §10.115 then made mod 1.2 the extraction

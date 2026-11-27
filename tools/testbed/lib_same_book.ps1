@@ -140,6 +140,11 @@ function Get-SameBookPlan {
         $recipeProbe = ($rpRaw -eq $true)
         if ($recipeProbe -and -not $continuation) { throw "${where}: `"recipe_probe`" is a form of continuation - it needs continue_save + parent. $rule" }
         if ($recipeProbe -and ($probe -or $checkpoint -or $definesProbe)) { throw "${where}: `"recipe_probe`" with `"probe`", `"checkpoint`" or `"defines_probe`" - a recipe probe is its own run kind (probe:recipe). $rule" }
+        # "probe_ai": true widens a recipe probe to the AI's scoring (ai_defines, pm_ai_value; BALANCE_FRAMEWORK 10.118.3): run_kind probe:recipe_ai
+        $paRaw = SbProp $r 'probe_ai'
+        if ($null -ne $paRaw -and $paRaw -isnot [bool]) { throw "${where}: `"probe_ai`" must be true or false. $rule" }
+        $probeAi = ($paRaw -eq $true)
+        if ($probeAi -and -not $recipeProbe) { throw "${where}: `"probe_ai`" widens a recipe probe - it needs `"recipe_probe`": true. $rule" }
 
         if ($probe -and $checkpoint)   { throw "${where}: both `"probe`" and `"checkpoint`" - a probe is never economy data and is never continued into a full run; a checkpoint leg IS the start of one. Choose one. $rule" }
         if ($probe -and $continuation) { throw "${where}: a continuation (continue_save) must not carry `"probe`" - it plays on a measured run's world, on that run's book. $rule" }
@@ -158,7 +163,7 @@ function Get-SameBookPlan {
             throw "${where}: a SHORT RUN ON A BOOK - $what. $rule"
         }
 
-        $runKind = if ($recipeProbe) { 'probe:recipe' } elseif ($definesProbe) { 'probe:defines' } elseif ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
+        $runKind = if ($recipeProbe -and $probeAi) { 'probe:recipe_ai' } elseif ($recipeProbe) { 'probe:recipe' } elseif ($definesProbe) { 'probe:defines' } elseif ($probe) { "probe:$probe" } elseif ($continuation) { 'continuation' } elseif ($checkpoint) { 'checkpoint' } elseif (-not $short) { 'full' } else { 'short' }
         $out += [ordered]@{ index = $i; setup = $sid; setup_kind = $kind; until = $until; full_until = $fullUntil
                             run_kind = $runKind; probe = $probe; checkpoint = $checkpoint; continuation = $continuation }
     }
@@ -429,6 +434,36 @@ function Resolve-SameBookParent {
   check that failed. Returns what the post-build check needs:
     @{ ParentDir; ParentState; ConfigSha; TreePath; TreeSha; GameVersion }
 #>
+<#
+  A RECIPE PROBE'S PARENT REBUILT TODAY (BALANCE_FRAMEWORK 10.118.3): when the build paths changed since the parent's commit, the
+  parent's own book is built with today's build (-SaveTo, never deployed) and its content layout compared with the parent's recorded
+  fingerprint.content_layout_sha256. Equal: today's build makes the parent's mod, so the probe's difference is its book's alone.
+  Once per parent book per process (cached); the folder is removed. Returns @{ Ok; Message }.
+#>
+$script:SbRebuildCache = @{}
+function Test-SbParentRebuild {
+    param([string]$ParentConfig, $ParentState, [string]$Repo)
+    $want = [string](SbProp (SbProp (SbProp (SbProp $ParentState 'deterministic') 'mod_under_test') 'fingerprint') 'content_layout_sha256' '')
+    if (-not $want) { return @{ Ok = $false; Message = "the parent recorded no content layout (a run before 2026-11-17), so a rebuild cannot be compared" } }
+    $key = (Get-SameBookFileSha $ParentConfig) + '|' + $want
+    if ($script:SbRebuildCache.ContainsKey($key)) { return $script:SbRebuildCache[$key] }
+    $name = 'sbparent_' + $want.Substring(0, [math]::Min(12, $want.Length))
+    $dir = Join-Path $Repo "mod_$name"
+    $log = Join-Path $env:TEMP "v3tb_$name.build.log"
+    $build = Join-Path $Repo 'tools\build.ps1'
+    & cmd /c "powershell -ExecutionPolicy Bypass -File `"$build`" -SaveTo $name -NoDeploy -Config `"$ParentConfig`" > `"$log`" 2>&1"
+    $code = $LASTEXITCODE; $global:LASTEXITCODE = 0
+    if ($code -ne 0 -or -not (Test-Path -LiteralPath $dir)) { $r = @{ Ok = $false; Message = "the rebuild of $(Split-Path $ParentConfig -Leaf) failed (exit $code; $log)" } }
+    else {
+        $mine = Get-SameBookLayoutSha -Dir $dir -ContentOnly
+        $r = if ($mine -eq $want) { @{ Ok = $true; Message = "content layout $mine = the parent's" } }
+             else { @{ Ok = $false; Message = "content layout $mine, the parent's $want" } }
+        Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    $script:SbRebuildCache[$key] = $r
+    return $r
+}
+
 function Assert-SameBookContinuation {
     param(
         [int]$Index, [string]$SetupId, [string]$SetupKind,
@@ -437,7 +472,8 @@ function Assert-SameBookContinuation {
         [string]$ExternalPath = '', [string]$ExternalSha = '',  # kind 'external': the third-party mod and its layout fingerprint
         [switch]$DefinesProbe,  # the defines-probe continuation (see Get-DefinesProbeConfigProblems): a control save under a defines-only overlay
         [string]$DefinesOverlay = '',  # a CONFIG parent's defines probe: the pm_ai_defines overlay config whose defines file joins the book
-        [switch]$RecipeProbe   # the recipe-probe continuation: a book's save under a book that differs only in recipe overrides
+        [switch]$RecipeProbe,  # the recipe-probe continuation: a book's save under a book that differs only in recipe overrides
+        [switch]$ProbeAi       # ... widened to the AI's scoring: ai_defines and pm_ai_value may differ too (10.118.3)
     )
     $s = [string][char]0xA7
     $head = "run #$Index (setup '$SetupId'): a continuation must build what its parent ran (the same-book rule, BALANCE_FRAMEWORK ${s}10.118, landmine L54)"
@@ -470,6 +506,7 @@ function Assert-SameBookContinuation {
         }
         $commit = [string](SbProp (SbProp $det 'repo') 'commit' '')
         $drift = Get-SameBookBuildDrift -Repo $Repo -Commit $commit
+        $drifted = @()
         if (-not $drift.Ok) { $problems += "BUILD PATHS: cannot be verified - $($drift.Error)" }
         else {
             foreach ($path in @($drift.Committed)) {
@@ -483,14 +520,21 @@ function Assert-SameBookContinuation {
                     } catch { $ok = $false }
                     if ($ok) { $notes += "build paths: mod/.metadata/metadata.json differs from $commit only in its name, which every build rewrites from the book" }
                 }
-                if (-not $ok) { $problems += "BUILD PATHS: $path changed between the parent's commit $commit and HEAD - the same config would no longer build the parent's mod" }
+                if (-not $ok) { $drifted += $path }
             }
             if (@($drift.Dirty).Count) { $problems += "BUILD PATHS: uncommitted or untracked file(s) among what builds the mod: $(@($drift.Dirty) -join ', ')" }
+            if ($drifted.Count -and -not $problems.Count) {
+                # the build changed since the parent's commit: allowed only if TODAY'S build of the parent's book is the parent's mod
+                # (its recorded content layout, every file but the instrument) - built once per parent and cached for the process
+                $rb = Test-SbParentRebuild -ParentConfig $pCfg -ParentState $state -Repo $Repo
+                if ($rb.Ok) { $notes += "build paths: $($drifted -join ', ') changed since $commit, and today's build of the parent's book reproduces the parent's mod ($($rb.Message))" }
+                else { $problems += "BUILD PATHS: $($drifted -join ', ') changed since the parent's commit $commit, and today's build of the parent's book is not the parent's mod: $($rb.Message)" }
+            }
         }
         $treePath = Get-SameBookTreeTwinPath -ConfigPath $ConfigPath -Repo $Repo
         if (-not $problems.Count) {
             $diffJs = Join-Path $PSScriptRoot 'recipe_probe_diff.mjs'
-            $raw = & node $diffJs $pCfg $ConfigPath $pTree $treePath
+            $raw = if ($ProbeAi) { & node $diffJs --ai $pCfg $ConfigPath $pTree $treePath } else { & node $diffJs $pCfg $ConfigPath $pTree $treePath }
             $global:LASTEXITCODE = 0
             try { $d = ($raw -join "`n") | ConvertFrom-Json } catch { $d = $null }
             if ($null -eq $d) { $problems += "RECIPE PROBE: recipe_probe_diff.mjs printed no verdict: $($raw -join ' ')" }
@@ -504,7 +548,7 @@ function Assert-SameBookContinuation {
         $notes += "recipe probe: $(Split-Path $ConfigPath -Leaf) on the save of a run of $(Split-Path $pCfg -Leaf); the post-build layout check gives way to this book comparison"
         if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
         if ($problems.Count) { throw ("$head - a RECIPE-PROBE continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
-        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = $treePath; TreeSha = (Get-SameBookFileSha $treePath); GameVersion = $gameVer; DefinesProbe = $false; RecipeProbe = $true; BookParent = $true }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = $treePath; TreeSha = (Get-SameBookFileSha $treePath); GameVersion = $gameVer; DefinesProbe = $false; RecipeProbe = $true; ProbeAi = [bool]$ProbeAi; BookParent = $true }
     }
 
     if ($DefinesProbe -and [string](SbProp (SbProp $state 'deterministic') 'arm' '') -eq 'config') {
