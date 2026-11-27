@@ -26001,3 +26001,35 @@ The rise is in every producing category. It is not concentrated in the three wei
 *Why `1.2.d4` lights its cities.* The method values do it under profit weight 1. F309 §3, from `1.2.d3`'s 1928 save: profit-only without values leaves 10,211 levels dark, candidate C 2,809. The profit term alone keeps them dark, and lit centres lose about £27 a level (F309 §8).
 
 **What the addendum does NOT say.** n = 1 save per pair and one year each. The leg's market feedback (transport prices falling as many railways switch) sits in the unswitched rows' drift.
+
+**5 · Addendum: are the method weights needed once the lighting pays?** (`20261127_182919_g1152-d5-noweights-probe`). Recipe-and-AI probes (§10.118.3), one year each, from `1.2.d3` run 6's 1914 and 1928 saves (a mostly dark world). Two arms:
+- `1.2.d5` as built;
+- `probe-d5-nouw`: `1.2.d5` without the street-lighting and public-transport `ai_value` entries, the passenger-carriage ones kept.
+
+Today's build of `1.2.d3` reproduced run 6's mod (content layout `7a68947ea1488c6a`). Urban-centre levels by the latest method each building can run (1928 save / 1914 save):
+
+| leg | electric available: electric | ... gas | ... dark | gas the latest: gas | motor carriages available: motor | ... trams |
+|---|---|---|---|---|---|---|
+| the parent (`1.2.d3`) | 29% / 30% | 0% / 0% | 70% / 70% | 9% / 8% | 75% / 76% | 25% / 22% |
+| `1.2.d3`, one year on | 28% / 30% | 0% / 0% | 72% / 70% | 9% / 8% | 77% / 78% | 22% / 20% |
+| candidate C + weights, `1.2.d3` recipes (1928 only) | 79% | 1% | 20% | 66% | 86% | 14% |
+| `1.2.d5` | 80% / 83% | 0% / 0% | 20% / 16% | 72% / 66% | 83% / 93% | 16% / 6% |
+| `1.2.d5` without the weights | 43% / 43% | 8% / 4% | 49% / 53% | 33% / 23% | 72% / 69% | 26% / 26% |
+
+**Without the weights, the profit AI lights about a third of the dark levels in a year.** Its lit share (1928 save) is about the same at every city size: 39–53% of levels whether the centres average under 5 or over 40 levels.
+
+**The centres only the weights light lose money by it.** Matched by state: dark without the weights, lit under `1.2.d5`. Per level per week, `1.2.d5` − no weights, net of the centres dark in both (−3.7 / −3.2):
+- profit −24.7 / −15.0;
+- sales −37.7 / −35.2;
+- goods cost +32.1 / +27.0;
+- wages −41.4 / −44.0.
+
+Their output price falls from 0.82 to 0.52 of base (0.85 → 0.58). The lighting's extra services sell into the centre's own market, whose spending is fixed (F309 §8), so selling more earns less. The lit centres of §3 are the ones the AI chose to light; these are the ones it did not.
+
+**Public transport.** The weights move trams → motor carriages at −4 / −6 a level a week against the centres that kept trams. Without the weights, motor carriages fall from 75% to 72% (1928) and from 76% to 69% (1914) of eligible levels; some go back to trams.
+
+**Passenger carriages.** Both arms carry the same carriage weights, and their trains are alike (75–82% steel where available).
+
+**What it does NOT say.**
+- One year each, n = 1 per leg. Whether the no-weights lit share keeps rising in later years is unread.
+- The dark centres' counterfactual under lighting comes from the weighted leg's centres, a selected set.
