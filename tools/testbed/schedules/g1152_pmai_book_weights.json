@@ -1,0 +1,143 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-book-weights",
+  "_why": "F309 follow-up on the mod: the mod's own electric streetlights (2 coal -> 1 electricity + services, 250 engineers, no required input) and the railways under method values, and candidate B (profit 10 + ai_value 50,000 / 20,000) on vanilla and the mod. Book parents: 1.2.d3 run 6's 1928 and 1914 saves, the exact book plus the defines file and the AI-value lines in the book's own 06_urban_center.txt and vanilla's 11_private_infrastructure.txt (Add-DefinesProbeFile checks each is the book's or vanilla's file but for those lines). Read against the m_c_van and m_c_nolab legs of the same saves in night-b. Engine probes, never economy data.",
+  "_arms": "m_a_v1e6 (A + 1,000,000 / 100,000), m_cand_b, cand_b (vanilla parents), m_cand_c, cand_c (profit weight 1)",
+  "_predictions": "The mod's streetlights light up faster than vanilla's under 1,000,000 (no electricity requirement; coal is everywhere); candidate B moves the railways as fully as A + 10,000 and the urban centres less than 1,000,000; other methods within about 1-2% of A alone.",
+  "_cost": "7 one-year legs, ~35 min",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "m_a_v1e6": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_a_v1e6.json"
+    },
+    "m_cand_b": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_cand_b.json"
+    },
+    "cand_b": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_cand_b.json"
+    },
+    "m_cand_c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_cand_c.json"
+    },
+    "cand_c": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_cand_c.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "m_a_v1e6",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_cand_b",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_cand_c",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "m_cand_b",
+      "until": "1915.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1914-01-01__ep1_before.v3",
+      "continue_expect_after": "1913.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1914.2.1"
+      ],
+      "_save": "M1914"
+    },
+    {
+      "setup": "cand_b",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "cand_b",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "cand_c",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    }
+  ]
+}

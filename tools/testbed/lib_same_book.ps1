@@ -671,6 +671,10 @@ function Add-DefinesProbeFile {
     if (-not $Game) { $Game = if ($env:VIC3_GAME) { $env:VIC3_GAME } else { 'C:\Program Files (x86)\Steam\steamapps\common\Victoria 3\game' } }
     $before = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName })
     $shaBefore = Get-SameBookLayoutSha -Dir $ModPath -ContentOnly
+    # every file's hash, and the weighted method files' text, before the probe writes (pm_weights, 2026-11-27)
+    $hashBefore = @{}; foreach ($b in $before) { $hashBefore[$b] = (Get-FileHash -LiteralPath $b -Algorithm SHA256).Hash }
+    $norm = { param($lines) @($lines | ForEach-Object { ($_ -replace '^\uFEFF', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+    $pmBefore = @{}; foreach ($pf in $DEFINES_PROBE_PM_FILES) { $fp = Join-Path $ModPath $pf; $pmBefore[$pf] = if (Test-Path -LiteralPath $fp) { & $norm (Get-Content -LiteralPath $fp -Encoding UTF8) } else { & $norm (Get-Content -LiteralPath (Join-Path $Game $pf) -Encoding UTF8) } }
     $po = Join-Path $Repo 'tools\testbed\probe_overlay.mjs'
     $out = & node $po --config $DefinesOverlay --mod $ModPath --game $Game 2>$null
     $code = $LASTEXITCODE; $global:LASTEXITCODE = 0
@@ -678,8 +682,21 @@ function Add-DefinesProbeFile {
     $after = @(Get-ChildItem -LiteralPath $ModPath -Recurse -File | ForEach-Object { $_.FullName })
     $new = @($after | Where-Object { $before -notcontains $_ } | ForEach-Object { $_.Substring($ModPath.TrimEnd('\', '/').Length + 1).Replace('\', '/') })
     $problems = @()
-    if (@($new).Count -ne 1 -or $new[0] -ne $DEFINES_PROBE_FILE) { $problems += "the defines probe added $(@($new).Count) file(s) ($($new -join ', ')), expected exactly $DEFINES_PROBE_FILE" }
-    if ((Get-SameBookLayoutSha -Dir $ModPath -ContentOnly) -ne $shaBefore) { $problems += "the book's content fingerprint changed when the defines file was added" }
+    $changed = @($before | Where-Object { (Test-Path -LiteralPath $_) -and (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash -ne $hashBefore[$_] } | ForEach-Object { $_.Substring($ModPath.TrimEnd('\', '/').Length + 1).Replace('\', '/') })
+    $pmTouched = @(@($new) + @($changed) | Where-Object { $DEFINES_PROBE_PM_FILES -contains $_ })
+    $newOther = @($new | Where-Object { $DEFINES_PROBE_PM_FILES -notcontains $_ })
+    if (@($newOther).Count -ne 1 -or $newOther[0] -ne $DEFINES_PROBE_FILE) { $problems += "the defines probe added $(@($newOther).Count) file(s) beyond the weighted method files ($($newOther -join ', ')), expected exactly $DEFINES_PROBE_FILE" }
+    $changedOther = @($changed | Where-Object { $DEFINES_PROBE_PM_FILES -notcontains $_ })
+    if ($changedOther.Count) { $problems += "the defines probe changed the book's file(s) $($changedOther -join ', ')" }
+    if (-not $pmTouched.Count -and (Get-SameBookLayoutSha -Dir $ModPath -ContentOnly) -ne $shaBefore) { $problems += "the book's content fingerprint changed when the defines file was added" }
+    $pmW = 0
+    foreach ($pf in $pmTouched) {
+        $mine = & $norm (Get-Content -LiteralPath (Join-Path $ModPath $pf) -Encoding UTF8)
+        $w = @($mine | Where-Object { $_ -match '^ai_(weight|value) = [0-9]+(\.[0-9]+)?$' }); $pmW += $w.Count
+        $rest = @($mine | Where-Object { $_ -notmatch '^ai_(weight|value) = [0-9]+(\.[0-9]+)?$' })
+        if (-not $w.Count) { $problems += "$pf was written but adds no ai_weight or ai_value" }
+        if (($rest -join "`n") -ne ($pmBefore[$pf] -join "`n")) { $problems += "$pf differs from the book's (or, new, vanilla's) file by more than added ai_weight / ai_value lines" }
+    }
     $f = Join-Path $ModPath $DEFINES_PROBE_FILE
     if (Test-Path -LiteralPath $f) {
         $lines = @((Get-Content -LiteralPath $f -Encoding UTF8) | ForEach-Object { ($_ -replace '^\uFEFF', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -688,5 +705,6 @@ function Add-DefinesProbeFile {
         if ($bad.Count) { $problems += "the defines file holds line(s) that are not PRODUCTION_METHOD_* defines: $($bad -join ' | ')" }
     }
     if ($problems.Count) { return @{ Ok = $false; Message = "DEFINES PROBE (book) FAILED: " + ($problems -join '; ') } }
+    if ($pmTouched.Count) { return @{ Ok = $true; Message = "defines probe: $DEFINES_PROBE_FILE added to the parent's book, and $pmW AI weight line(s) in $($pmTouched -join ', ') (each the book's or vanilla's file but for those lines); no other file changed" } }
     return @{ Ok = $true; Message = "defines probe: $DEFINES_PROBE_FILE added to the parent's book, the only change (content fingerprint unchanged: $shaBefore)" }
 }

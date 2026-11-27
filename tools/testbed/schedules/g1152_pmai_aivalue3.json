@@ -1,0 +1,103 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-aivalue3",
+  "_why": "Two open questions of F309. (1) How ai_value enters the AI score: ai_value 1000 and ai_value 1 on the six methods, one-year legs from vanilla 1917 compared for exact identity with A alone (c_nolab, night-b run 27) at 1918.1.1 (F307: same save + same rules = bit-identical). (2) Street lighting: pace or score - three-year legs from vanilla 1928 at 1,000,000 and 100,000, read year by year. Engine probes, never economy data.",
+  "_arms": "a_v1000, a_v1 (semantics); a_v1e6, a_v1e5 (strength, three years)",
+  "_comparison": "levels on each method of pmg_street_lighting, pmg_public_transport, pmg_passenger_trains in 1918 (1929, 1908) against c_nolab and c_van of the same save; every other group against c_nolab (should be as A: chaos-level).",
+  "_predictions": "If ai_value replaces the base value: a_v1000 identical to c_nolab, a_v1 far from it (every weighted method nearly never chosen). If a multiplier: a_v1 identical, a_v1000 far. Streetlights: if pace, dark levels keep falling each year at 1,000,000; if score, they stall after year 1.",
+  "_stop_rule": "none: fixed n",
+  "_cost": "2 x 1 year + 2 x 3 years, ~30 min",
+  "_caveats": "one year only; the field semantics unknown",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "a_v1000": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1000.json"
+    },
+    "a_v1": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1.json"
+    },
+    "a_v1e6": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1e6.json"
+    },
+    "a_v1e5": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_a_v1e5.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "a_v1000",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_v1",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1917-01-01__ep3_after2.v3",
+      "continue_expect_after": "1916.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1917.2.1"
+      ],
+      "_save": "V1917"
+    },
+    {
+      "setup": "a_v1e6",
+      "until": "1931.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "a_v1e5",
+      "until": "1931.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    }
+  ]
+}

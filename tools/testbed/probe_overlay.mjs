@@ -409,7 +409,11 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
   for (const [file, pms] of Object.entries(po.pm_weights || {})) {
     if (!PM_WEIGHT_FILES.has(file)) throw new Error(`pm_ai_defines: pm_weights file ${file} is not one of ${[...PM_WEIGHT_FILES].join(', ')}`);
     const rel = `common/production_methods/${file}`;
-    let text = readV(rel);
+    // a book parent's probe (lib_same_book.ps1 Add-DefinesProbeFile) runs on the built book: weight the BOOK's own file where it
+    // has one (the mod owns 06_urban_center.txt), vanilla's otherwise
+    const own = path.join(modDir, rel);
+    const fromBook = fs.existsSync(own);
+    let text = fromBook ? fs.readFileSync(own, 'utf8').replace(/^\uFEFF/, '') : readV(rel);
     const done = [];
     for (const [pm, w] of Object.entries(pms)) {
       if (typeof w !== 'number' || !Number.isFinite(w) || w <= 0) throw new Error(`pm_ai_defines: pm_weights ${pm} must be a positive number (got ${w})`);
@@ -422,7 +426,7 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
       done.push(`${pm} ${w}`);
     }
     if (!done.length) throw new Error(`pm_ai_defines: pm_weights.${file} names no method`);
-    put(rel, header(`${WKEY} added: ${done.join(', ')}; otherwise vanilla's file`) + text);
+    put(rel, header(`${WKEY} added: ${done.join(', ')}; otherwise ${fromBook ? "the book's own file" : "vanilla's file"}`) + text);
     process.stderr.write(`pm_ai_defines: ${rel}: ${WKEY} on ${done.join(', ')}
 `);
   }

@@ -376,8 +376,7 @@ if ($ControlOnly -or $Overlay) {
         global_tech_gate = @('common/production_methods/02_agro.txt')
         resource_hooks   = @('common/on_actions/zzz_probe_resource_hooks.txt', 'common/script_values/zzz_probe_resource_values.txt',
                              'map_data/state_regions/05_north_america.txt')
-        pm_ai_defines    = @('common/defines/zzz_v3tb_probe_pm_ai.txt', 'common/on_actions/zzz_v3tb_probe_tech_grant.txt',
-                             'common/production_methods/06_urban_center.txt', 'common/production_methods/11_private_infrastructure.txt')
+        pm_ai_defines    = @('common/defines/zzz_v3tb_probe_pm_ai.txt', 'common/on_actions/zzz_v3tb_probe_tech_grant.txt', 'common/production_methods/06_urban_center.txt', 'common/production_methods/11_private_infrastructure.txt')  # one line: the book-parent commit check accepts only added lines naming pm_ai_defines
     }
     foreach ($kind in $probeOverlayPaths.Keys) {
         $ARM_PARTS["probe_$kind"] = @{

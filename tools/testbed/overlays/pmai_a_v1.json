@@ -1,0 +1,24 @@
+{
+  "_why": "Semantics test (F309 follow-up): ai_value 1 on the six methods under proposition A. If ai_value is a multiplier with default 1, this leg is bit-identical to A alone (c_nolab) from the same save (F307). ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 100,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "pm_weight_key": "ai_value",
+    "pm_weights": {
+      "06_urban_center.txt": {
+        "pm_electric_streetlights": 1,
+        "pm_gas_streetlights": 1,
+        "pm_public_motor_carriages": 1,
+        "pm_public_trams": 1
+      },
+      "11_private_infrastructure.txt": {
+        "pm_steel_passenger_carriages": 1,
+        "pm_wooden_passenger_carriages": 1
+      }
+    }
+  }
+}

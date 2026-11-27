@@ -1,0 +1,24 @@
+{
+  "_why": "Candidate C (F309 follow-up): profit only at vanilla's profit weight (PROFIT 1, PRODUCED_VALUE 0, EMPLOYMENT 0; F308's c_pv0emp0: follows profit, switches less), so a fixed ai_value outweighs ten times more loss than under B plus ai_value 50,000 on the latest street-lighting, public-transport and passenger-train methods and 20,000 on the method before each. ai_value replaces the base value (1000) additively (F309 follow-up), so the latest method wins unless its profit is about 33,000 a week worse than none (20,000 than the one before); under an input shortage the engine multiplies a score by 0.01 (PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR), 500 against 1000, so a short method should lose. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "pm_weight_key": "ai_value",
+    "pm_weights": {
+      "06_urban_center.txt": {
+        "pm_electric_streetlights": 50000,
+        "pm_gas_streetlights": 20000,
+        "pm_public_motor_carriages": 50000,
+        "pm_public_trams": 20000
+      },
+      "11_private_infrastructure.txt": {
+        "pm_steel_passenger_carriages": 50000,
+        "pm_wooden_passenger_carriages": 20000
+      }
+    }
+  }
+}
