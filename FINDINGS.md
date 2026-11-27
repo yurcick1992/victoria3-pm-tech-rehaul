@@ -25885,3 +25885,30 @@ electric 7,676 → 7,992; other methods 1.69% and 1.72% from A (with the penalty
 electric streetlights off under C: that is more likely their required input (electricity accessible in the state) or their profit against
 gas. Whether the penalty makes a weighted method give way under a real shortage stays unread; it touches few of these decisions either way.
 For the mod's own streetlights, which carry no required input, a `required_input_goods` line would be the availability guard vanilla's have.
+
+*8 · Does lighting a city pay? Matched centres, realised flows* (no new runs; the yearly records of the legs above, `litpay.mjs` in the
+scratchpad `pmai/`). Two legs from the same 1928 save, one year on: a control where the centre stayed dark (vanilla's defines, `c_van` of
+`20261127_003151`) and a treatment where the AI lit it (`cand_c` / `cand_b` of `20261127_100401`; for the mod also A + 1,000,000). Matched by
+state (one urban centre each), only centres with the same size, amenities and public transport in both legs; the change in the centres dark
+in both legs is the background, so the reading is the difference between the two changes. Profit is the save's `profit_after_reserves`, £ a
+level a week; the output price is sales ÷ the outputs' base value.
+
+| save, treatment | lit centres (levels) | their profit, control → lit | dark-in-both change | lit against dark | their output price ÷ base, control → lit | dark-in-both price change |
+|---|---|---|---|---|---|---|
+| vanilla, `cand_c` | 310 (5,242) | 106.5 → 87.7 | +10.1 | **−28.9** | 0.868 → 0.805 | +0.090 |
+| vanilla, `cand_b` | 217 (1,942) | 93.7 → 87.3 | +17.2 | **−23.7** | 0.964 → 0.916 | +0.047 |
+| `1.2.d3`, `m_cand_c` | 272 (3,172) | 129.0 → 95.8 | −6.0 | **−27.3** | 0.824 → 0.653 | +0.002 |
+| `1.2.d3`, A + 1,000,000 | 208 (1,726) | 83.7 → 69.5 | +21.6 | **−35.7** | 0.873 → 0.679 | +0.023 |
+
+When lit, a centre's sales barely move (−6 to −12 a level a week) while its goods cost rises by the coal (+34 to +56): the extra services
+(and in the mod electricity) are absorbed by a fall in the price of everything the centre sells, because services are sold only within
+the state and the urban centre is almost their only seller. So lighting loses the building about a quarter of its profit, in vanilla and in
+the mod alike, although at the state's prices before the switch gas beats no lighting by a median of +£68 a level a week (vanilla run 1,
+1928; electric +£203): the earlier reconstruction held the services price fixed. Vanilla's AI is right about the building's profit; it is
+the method's other effects that its score cannot see: lighting's `state_infrastructure_add` (1 a level for gas, 2 for electric) and the
+cheaper services the state's pops buy.
+
+**What it does NOT say.** One year from one save per book (n = 1); the lit centres are mid-transition (staffing 0.71 → 0.62 in vanilla's
+`cand_c` leg, 0.83 → 0.75 in the mod's, as they hire their extra 250 a level), which lowers their output and their wage bill both; the
+treatment legs run other defines too, which the dark-in-both change absorbs only on average; nothing about GDP, infrastructure or pops'
+welfare was measured; a longer horizon may differ.
