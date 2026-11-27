@@ -106,7 +106,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
-| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.25 coal → 5 services, −250 laborers; electric 1 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) | in force; the canon since 2026-11-27 (`d391a9e7`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) | in force; the canon since 2026-11-27 (`578ea3ca`, amended from the probed draft `d391a9e7`); not measured |
 
 ---
 
@@ -7064,3 +7064,16 @@ counts. Predicted, not measured.
 Field diff against `1.2.d4`: `pm_goods` (gas, electric streetlights), `pm_employment` (gas, electric streetlights, arcades), `_lighting`,
 `_debug_version` and record labels; the tree twin its stamp. Built with every linter and the preflight passing; `mod/` built, deployed once the
 `1.2.d4` batch ends. Not measured.
+
+**§10.139.1 — the lighting coal cut (user-ruled 2026-11-27, after FINDINGS F310 §5).** The probes of §10.118.3 showed that without
+method weights the profit-following AI lights about a third of the dark city levels in a year, and that the cities only the weights light
+lose £15–25 a level a week against staying dark, their coal the largest cost. The user: *"Let's reduce coal consumption for lighting once
+more, propose numbers"*; proposed (gas 0.25 → 0.1 net of the coke and tar sold back; electric 1 → 0.5, vanilla's coal plants making about
+4 electricity a coal, so 0.5 coal is about 2 electricity's worth: half lights the streets, half is the 1 electricity the centre sells; 0.25
+declined as a free lunch against the power plant's recipe) and ruled: *"All right, go with 0.1 coal for gas, 0.5 for electricity."* With
+it, *"Amend 1.2.d5"*: the book keeps its name, since it had been played only by engine probes (never economy data). The probed first draft
+was `d391a9e7` (tree twin `e594728c`); the amended `1.2.d5` is `578ea3ca594aca49` (tree twin `f6e52f6726eb6b34`), by field diff against
+the draft only `pm_goods` of the two streetlights and generation timestamps. Expected, from the probe's marginal cities: about −9 / +1 a
+level a week against staying dark (1928 / 1914 saves), from −25 / −15. The method weights are unchanged in this book (their fate is open:
+F310 §4–§5 found the lighting and transport weights push some centres onto losing methods and the steel carriages' weight over wooden
+ones keeps them where steel is dear).

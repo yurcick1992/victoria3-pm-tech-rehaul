@@ -74,9 +74,9 @@ switched without construction. (§10.91)
 ### Electricity
 
 Power becomes a real input with a supply that has to be built:
-- **Cities light themselves.** The urban centre's electric streetlights burn 1 coal and add 10 services and 1 electricity (50 engineers, and
+- **Cities light themselves.** The urban centre's electric streetlights burn 0.5 coal and add 10 services and 1 electricity (50 engineers, and
   500 fewer laborers: no lamplighters, link-boys or night watch) instead of consuming 3 electricity, so electrifying a country no longer needs
-  state-by-state switching; gas streetlights burn 0.25 coal (net of the coke sold back) and need 250 fewer laborers. Lighting pays the urban
+  state-by-state switching; gas streetlights burn 0.1 coal (net of the coke and tar sold back) and need 250 fewer laborers. Lighting pays the urban
   centre through what it saves: a city earns about nothing on its extra services (F309 §8). Arcades keep 1,500 laborers and 2,600 clerks.
   (§10.43.0, §10.139)
 - **Power plants are capital-heavy.** They cost 4× vanilla's construction (1,600 points); their recipes are vanilla's. A utility then carries
@@ -502,7 +502,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung (t1 × 1.20, t2 × 1.32, t3 × 1.45), the desire ladder 413 / 1000 / 2420 / 5856; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is (F303); a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (NAI produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000; build.ps1 transform 5, the mod owns vanilla's `11_private_infrastructure.txt` methods); F308, F309 candidate C; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
-| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.25 coal → 5 services, −250 laborers; electric 1 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre's services revenue does not answer its own output, F309 §8) | in force; the canon since 2026-11-27 (`d391a9e7`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1 the same day, F310 §5); arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre’s services revenue does not answer its own output, F309 §8) | in force; the canon since 2026-11-27 (`578ea3ca`; the probed draft `d391a9e7`); not measured |
 
 ---
 
@@ -696,10 +696,11 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 ## 4.1 What it is
 
 **Since 2026-11-27 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d5`
-(`config/mod_config.1.2.d5.json` + twin)** — sha256 prefix **`d391a9e74a33510bde73`** (the tree twin `e594728c1a3d0fd2015a`), canonised before its runs
-(§10.139), the command of `1.2.d4` below with `--prefix d5 --name 1.2.d5 … --lighting d5`: street lighting that pays the urban centre — gas 0.25 coal →
-5 services and −250 laborers, electric 1 coal → 10 services + 1 electricity with 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks /
-1,000 shopkeepers (field diff: `pm_goods`, `pm_employment`, `_lighting`, `_debug_version` and labels). Not measured. `mod/` is its debug build; the
+(`config/mod_config.1.2.d5.json` + twin)** — sha256 prefix **`578ea3ca594aca4921b1`** (the tree twin `f6e52f6726eb6b34fd2c`), canonised before its runs
+(§10.139, amended the same day by §10.139.1 from the probed draft `d391a9e7`), the command of `1.2.d4` below with `--prefix d5 --name 1.2.d5 … --lighting d5`:
+street lighting that pays the urban centre — gas 0.1 coal → 5 services and −250 laborers, electric 0.5 coal → 10 services + 1 electricity with 50 engineers
+and −500 laborers, arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers (field diff against `1.2.d4`: `pm_goods`, `pm_employment`, `_lighting`,
+`_debug_version` and labels). Not measured (the draft only by engine probes, F310 §3, §5). `mod/` is its debug build; the
 deployed copy follows once `1.2.d4`'s batch ends.
 
 **Earlier on 2026-11-27 the canon was the book `1.2.d4`
@@ -830,8 +831,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-11-27: `1.2.d5`** (`d391a9e7`, §10.139) = `1.2.d4` with street lighting that pays the urban centre (F309 §8: a lit city earns about nothing on its
-  extra services, so lighting pays through its coal and staff: gas 0.25 coal and −250 laborers, electric 1 coal, 50 engineers and −500 laborers, arcades 1,500 laborers and 2,600 clerks). Not measured.
+  **The canon since 2026-11-27: `1.2.d5`** (`578ea3ca`, §10.139, its coal cut by §10.139.1; the probed draft `d391a9e7`) = `1.2.d4` with street lighting that pays the urban centre (F309 §8: a lit city earns about nothing on its
+  extra services, so lighting pays through its coal and staff: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers and 2,600 clerks). Not measured.
   **Earlier on 2026-11-27 the canon was `1.2.d4`** (`2b5741a8`, §10.138) = `1.2.d3` with the production-method AI of F309's candidate C (profit only; `ai_value` 50,000 / 20,000 on the latest
   street-lighting, public-transport and passenger-train methods); two centuries playing (`20261127_114554_g1152-1.2.d4-n2`, every save kept). Not measured.
   **The canon from 2026-11-25 to 11-27: `1.2.d3`** (`26524bbd`, §10.137) = `1.2.d2.1` cooled by capital cost (C 2.2, `cost1` 1.2, the desire ladder that goes with C), on F303: the deposits earn
@@ -983,7 +984,7 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-25 | `1.2.d2.1` | the pool-size term in the AI's construction target; in the build the dam slots back on the map and the state floor of the 1836 deposit levels — canonised before its runs; measured by F301 (n = 3: world GDP 1.36×, one of three past the barrier) | 10.135, 10.136 |
 | 11-25 → 11-27 | `1.2.d3` | cost slope C 2.2 and `cost1` 1.2 on every manufacturing rung, desire 413 / 1000 / 2420 / 5856 — canonised before its runs; measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) | 10.137 |
 | 11-27 | `1.2.d4` | the production-method AI: profit only (produced value and employment 0) and `ai_value` 50,000 / 20,000 on the latest street-lighting, public-transport and passenger-train methods — canonised before its runs (F308, F309) | 10.138 |
-| 11-27 → | `1.2.d5` | street lighting that pays the urban centre: gas 0.25 coal and −250 laborers, electric 1 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8) | 10.139 |
+| 11-27 → | `1.2.d5` | street lighting that pays the urban centre: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8) | 10.139 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
