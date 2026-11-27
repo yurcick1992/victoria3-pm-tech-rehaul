@@ -174,6 +174,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `start_exceptions_file` | the 1836 rule set to apply (`config/start_exceptions.vanilla.json`, empty) | build.ps1, convert_history.ps1 |
 | `industries` | above | everything |
 | `pm_goods` {pm: {in, out}}, `pm_employment` {pm: {profession: n}} | per-method overrides written into the owned method files. ⚠ Replacement semantics: the override is the method's whole goods (or employment) block. Canon: the urban-centre electric streetlights as an electricity source (§10.43.0) | build.ps1 |
+| `pm_ai_value` {pm: number} | each named method's AI base value (`ai_value`, in place of NAI `PRODUCTION_METHOD_BASE_VALUE` 1000 in that method's score; F309), one line added at the top of the method in the owned method file (`build.ps1` transform 5); a name no file defines, or a method that already has an `ai_value`, throws. Since `1.2.d4` (`make_book12.mjs --pm-ai c`, §10.138). |
 | `research_events` | the research journal entries — see below | emit_research_events, emit_tech_finish |
 | `ai_defines` {NAI key: value} | AI defines (the investment-pool set, the cost divisor, long-construction thresholds) | emit_techs → `01_pm_rehaul_defines.txt`; the engine rejects an out-of-range value at load and keeps vanilla's (L33) |
 | `game_defines` {namespace: {KEY: value}} | any other define namespace; canon: `NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD` 0.99 | emit_techs; a key must exist in vanilla's defines or be listed as engine-only, and dead keys are refused (F241) |
@@ -1067,6 +1068,7 @@ The canon's chain, read from its records: `tier4-e1` (make_tier4_config `--deriv
 hand: `dams.private = all`, `game_defines` (monopoly threshold 0.99), the 2026-10-21 polish keys. ⚠ Intermediate books on disk may carry
 stale tree twins; re-run the chain from its root rather than one step. **`tools/replay_canon_chain.mjs` runs exactly this chain** (below).
 
+- **`tools/make_book12.mjs` `--pm-ai c`** (2026-11-27, §10.138; the canon `1.2.d4`): the production-method AI of F309's candidate C — `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden carriages. Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--tech-pass 1`** (2026-11-22, §10.129, §10.130; the book `m12d-first` = `--prefix m12d --naval-lowered 1 --tech-pass 1`): the
   technology pass on top of the chain below — `make_tier4_techs --prereq-swap pumping-engines`; in the hand step the research-entry
   reference fixes (`extra_entries.railways` / `.flash_freezing` on deposit rungs by `min_tier`, `exclude_techs` + navigation,

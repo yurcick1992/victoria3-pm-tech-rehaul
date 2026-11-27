@@ -131,7 +131,12 @@ none owned by a book without the fields that ask for them:
 - *Check:* `emit_building_costs` throws unless exactly one `required_construction` line matches; re-audit the tiered vanilla buildings as
   `MISSING_BUILDING_CONDITIONS.md` says; read the power plant line's comment.
 
-**`common/production_methods/01_industry.txt`, `06_urban_center.txt`, `07_government.txt`** (3) — `build.ps1`; `emit_research_levers.mjs`.
+**`common/production_methods/01_industry.txt`, `06_urban_center.txt`, `07_government.txt`, `11_private_infrastructure.txt`** (4, the last since `1.2.d4`) — `build.ps1`; `emit_research_levers.mjs`.
+- *Since `1.2.d4` (§10.138):* `pm_ai_value` (transform 5) adds `ai_value = V` at the top of six methods — electric and gas streetlights, motor carriages and trams
+  (06), steel and wooden passenger carriages (11). It rests on `ai_value` standing in for NAI `PRODUCTION_METHOD_BASE_VALUE` in a method's score (F309,
+  measured on 1.15.2 by a bit-identical test; the reference file's `ai_weight` is rejected at load). *Breaks:* a named method that no file defines, or
+  one that gains its own `ai_value` in vanilla, throws. *Re-check after a patch:* that `ai_value` still parses on a method (no `Unexpected token` in
+  `error.log`) and still replaces the base value (F309's test: `ai_value` 1,000 on a method bit-identical to none from one save).
 - *What:* `build.ps1` writes a vanilla methods file only when a transform changes it. 01: the gate remap (each `unlocking_production_methods` list
   that names a vanilla main method gains our rung's method). 06: the electric streetlights, 2 coal in, 10 services and 1 electricity out, 250
   engineers (§10.43.0; `pm_goods` / `pm_employment`, held in `lib_tier4_spec.mjs` as `PM_GOODS_RULED` / `PM_EMPLOYMENT_RULED`). 07: the three

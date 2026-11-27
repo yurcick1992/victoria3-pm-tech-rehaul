@@ -105,6 +105,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.135 | the AI's construction target (`wanted_construction_output`) gains a term on the investment pool's SIZE: the pool above a tenth of GDP ÷ (750 × 78), at least 0, beside the term on its income; no free-labour condition, the £750 unchanged; goes into `1.2.d2.1` | built into `1.2.d2.1` (2026-11-25, §10.136) |
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
+| 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
 
 ---
 
@@ -6971,3 +6972,34 @@ proposal (F303): *"All right. Go with the recommended ladder for 1.2.d3. Build a
 `config/mod_config.json`; `node tools/make_book12.mjs --prefix d3 --name 1.2.d3 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856` (`--cost-ratio`, `--cost1` and `--ai-ladder` are new,
 their defaults regenerating every earlier book). Field diff against `1.2.d2.1`: 59 building costs, 37 desire values and 5 conditional ones, the `_artisan` and `_merge` records of them, `_debug_version` and record labels; the tree twin's `generated` stamp. In the build: the
 same lines of `01_industry.txt` and `06_urban_center.txt`, the mod's name and the init marker. Commit `58dddc36`.
+
+## §10.138 — `1.2.d4` CANONISED: THE PRODUCTION-METHOD AI FOLLOWS PROFIT, AND PREFERS THE LATEST STREET-LIGHTING, PUBLIC-TRANSPORT AND PASSENGER-TRAIN METHODS (user-ruled 2026-11-27, after FINDINGS F308 and F309)
+
+**The ruling** (the user, 2026-11-27: *"Implement C, go with full n=2"*; the number, the base and the canonisation chosen the same day:
+`1.2.d4`, branched from `1.2.d3`, canonised before its runs).
+1. **The production-method AI's score follows profit only:** NAI `PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` 0 and
+   `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` 0, `PRODUCTION_METHOD_PROFIT_FACTOR` at vanilla's 1 (stated in the book), the base value
+   (1,000) and stickiness vanilla's. F308: without the produced-value and employment terms the AI's departures from vanilla's choices are
+   better by profit about 85% of the time, labour-short states included, and non-productive buildings keep their methods.
+2. **The latest street-lighting, public-transport and passenger-train methods are preferred** through each method's own AI base value
+   (`ai_value`, which takes the place of the base value in that method's score; F309 by a bit-identical test): 50,000 on electric
+   streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden passenger carriages. The
+   user's intent: the latest method chosen unless its inputs are short. F309: railways complete within two years; the mod's streetlights
+   light about three-quarters of the dark levels in a year from a 1928 save; the large urban centres the last, because their loss scales
+   with size and the value does not; the input-shortage penalty (× 0.01) did not read in the probes.
+3. **Candidate C over B** (B: profit weight 10, the same values): C lights far more of the mod's urban centres; it departs from vanilla's
+   choices elsewhere about half as often and its departures are slightly less often better (85% / 9% worse against 88% / 7%, F309).
+4. **A fixed n = 2**, every run to 1936, every yearly save kept, for the user's three questions: (a) how often a railway or urban centre runs
+   less than the latest passenger-train or street-lighting method it can, and why; (b) how often it runs the latest where that is
+   materially wrong under a shortage of its inputs; (c) the urban centres' public-transport methods against vanilla.
+
+**The build.** `tools/build.ps1` transform 5 (config `pm_ai_value`, method → value): one `ai_value` line at the top of each named method;
+a name that no file defines, or a method that already carries an `ai_value`, throws. The mod now owns vanilla's
+`common/production_methods/11_private_infrastructure.txt` (a copy with the two passenger-carriage lines), beside its own
+`06_urban_center.txt`. `tools/make_book12.mjs --pm-ai c` writes the defines and the map (off by default: every earlier book regenerates).
+
+**The canon.** `config/mod_config.1.2.d4.json`, sha256 `2b5741a8502000c8f7ff…` (tree twin `3098363de1a2256c5700…`), verbatim in
+`config/mod_config.json`; `node tools/make_book12.mjs --prefix d4 --name 1.2.d4 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10
+--deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.2 --ai-ladder 413,1000,2420,5856 --pm-ai c`. Field diff
+against `1.2.d3`: the three `ai_defines` keys, `pm_ai_value`, `_pm_ai`, `_debug_version` and record labels; the tree twin its stamp.
+Commit `8859881f`. Its batch: `20261127_114554_g1152-1.2.d4-n2`.
