@@ -25749,3 +25749,21 @@ the hoard) were calibrated under vanilla's chooser — a world 12–16% richer i
 the reconstruction is right about the urban centres. Whether A survives the 1830s, where automation rarely pays (F306's 1836 probes had
 the employment term off, not A; the 1867 save is the earliest here). Whether wages enter the engine's profit (F307 §7, still open).
 History-file labour scarcity was not used: the late saves supplied labour-short states (about 30% of the groups read) without it.
+
+**Addendum (2026-11-27, after the user's question on railways).** §2's and B's reading of passenger trains was a wrong frame: the
+`pmg_passenger_trains` group is `most_productive` but productive (it sells transportation), and moving it is not in itself harm.
+Priced like the other groups (the scratchpad's `pairs_mp.mjs`, `ONLY=pmg_passenger_trains`), `c_emp0`'s departures there are 83%
+better and 11% worse, +12% of revenue, 3,700 buildings, nearly all of them none or wooden to steel carriages. At the prices the engine
+realised, it is about break-even for the owner (`railreal.mjs`, the two-year round 3 legs, the year after against `c_van`, same
+buildings): the upgraded railways sell 14.3% more and earn 2.5% less, the unmoved ones earn 1.5% more. So the reconstruction overstates
+the gain by pricing the added transportation, a local good, at an unmoved state price. Vanilla stays on the lower carriages (405 of
+456 below the top method on the mod's 1914 save, five years on) because of the employment term: a carriage adds 10–20% of the
+building's staff. Under A (produced value and employment both 0) the group keeps vanilla's methods; it is not frozen: over the five-year
+legs the most_productive groups move as under `c_van` (the mod's 1914 → 1919: 177 up and 33 down against 179 and 62; construction
+sectors 69 up against 67, railways' base group 65 against 62; `mpchurn.mjs`). B's objection is withdrawn; B stays behind A on decision
+quality and world GDP.
+
+The same local-goods weakness reads the urban centres (§5): priced at the unmoved state price, electric streetlights beat none in 98% of
+the mod's urban centres (median +£122 a level a week, the mod's 1919 under `c_van`), yet `c_van` keeps 6,765 levels dark against 2,167
+lit. Whether the engine sees the services glut the reconstruction misses is readable directly: the console command
+`ai_evaluate_production_method <building> <method> <state region>` prints the AI's score for a method (in the 1.15.2 binary), not tried.
