@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-11-27 | the scheduler died silently (looking hung) in the book-parent probe check when the probe writer printed to stderr | testbed | live | lib_same_book.ps1 Add-DefinesProbeFile; any `& native 2>$null` under Stop |
 | 2026-11-19 | two owned building files shipped without a BOM since the 1.15 pass, and the smoke check called the lexer line naming them vanilla noise | build/emitters | live | emit_ai_value_adds.mjs write; landmine L53 |
 | 2026-11-12 | the downsizing reader would have priced a mod run's lost levels with vanilla's files alone when its build folder was gone | testbed/ledger | live | downsize_telemetry.mjs --mod-path; misplaced_capital run-folder groups |
 | 2026-11-08 | "socialism: Inception": vanilla's loc line for Socialism ends in a comment, so the tree twin recorded the key as the name | build/emitters | live | emit_research_events.mjs techName; the extractors |
@@ -149,6 +150,27 @@ appended oldest first after the July ones); no entry's text changed.
    writing.** Every non-ASCII round trip through a tool is a silent corruption risk that reproduces only
    here — read with `-Encoding UTF8`, write with `[IO.File]::WriteAllText(..., UTF8Encoding($false))`,
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
+
+---
+
+## 2026-11-27 — the scheduler died silently in the book-parent probe check when the probe writer printed to stderr
+
+**Symptom.** A book-parent defines probe with method AI values (`pm_weights`) built, then nothing: no `same-book` line, the scheduler at
+zero CPU with no child process, no game. It looked like a hang (a paused console was the first guess) and was killed twice.
+
+**Cause.** `run_schedule.ps1` runs under `$ErrorActionPreference = "Stop"`. `Add-DefinesProbeFile` calls the writer as
+`& node probe_overlay.mjs ... 2>$null`, and Windows PowerShell 5.1 turns every stderr line of a native command under a `2>`
+redirection into an error record, which "Stop" makes terminating. The defines-only writer printed nothing to stderr, so the call
+never failed; the `pm_weights` branch prints one note per file. The script ended there, and the `-NoExit` console from
+`launch_detached.ps1` stayed open at a prompt with no log line. Found with timestamped markers around each step. The hand tests had
+passed because they ran without "Stop".
+
+**Fix.** The call runs under a local `$ErrorActionPreference = 'Continue'` (restored in `finally`); the exit code stays the verdict.
+Reproduced under "Stop" before the fix and passed after it (8a336fbc).
+
+**Trap that remains.** Any `& <native> 2>$null` (or `2>&1`) in the scheduler's process can kill it the same way the moment the
+native program starts writing to stderr. A scheduler that ends without `SCHEDULE DONE` or `ABORT` in its log died this way or
+similarly; read its console only if you can see it, otherwise reproduce the step under "Stop".
 
 ---
 

@@ -454,7 +454,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F306 | The AI's production-method choice does not follow profit: on vanilla's 33 kept saves profit alone predicts 44–46% of active methods (random 41%), the define formula 75–83%, the labour-saving (employment) term the strongest driver, the produced-value term unsupported; 18 engine probes 1836→1846 with the eras 1–3 production grant: 42% of the baseline's switches lower profit, employment 0 cuts it to 34% and lifts 1846 world GDP from £502–510M to £559M; the base value and stickiness also move the government, military and construction buildings' methods; a profit chooser with a labour term only where labour is short leads the counterfactual on later saves | sessions 20261126_181352 (18 runs), 20261126_180819 (syntax); vanilla 1.15.2's 33 saves and 1.2.d3's 14, no game time | high that profit is not followed and the employment term leads; medium on the probe levels (n = 1 per arm); medium-low on what the engine counts as profit | here |
 | F307 | The engine is deterministic from a save: legs continued from one save under one define set are bit-identical five years on (buildings, methods, levels, country GDP, the RNG counter); a 0.1% change of one define stays identical for three years, then diverges chaotically (world GDP 1.45%, a country 16% by year five); a changed defines file does not reseed the game; a load perturbs the path against uninterrupted play; from a labour-short 1917 world the profit-following define sets beat vanilla's (world GDP +6.3 to +9.1% by 1922 against a 3% chaos spread), their departures from vanilla's choices better per level and per worker, the base value 0 arm pushing non-productive buildings to their cheapest methods | session 20261126_221417 (8 legs 1917→1922 from one save) | high on determinism; medium on the arms' order (one save) | here |
 | F308 | A profit-following production-method AI by defines alone (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0; base value and stickiness vanilla's): on 12 saves 1867–1929, vanilla and `1.2.d3`, its departures from vanilla's choices are better by profit 85% of the time outside the urban centres (labour-short states 83%, the mod's 93%; terrible 2%), world GDP +4–10% in a year and +12–16% in five, U\* 1–5 points lower; every labour term does worse where labour is short, the stronger the worse; non-productive buildings stay vanilla's (the employment term off alone moves passenger trains); the urban centres depart the wrong way by our pricing and the mod's electric streetlights go dark (−46% lit levels in five years) | sessions 20261126_235137 (runs 1–6), 20261127_003151 (30), 20261127_031555 (33), 20261126_221417 (8); engine probes from saves | high on decisions outside the urban centres and on the labour terms; medium over a century (none played); medium-low on the urban centres | here |
-| F309 | The per-method AI field: game 1.15.2 rejects the documented `ai_weight` at load; `ai_value` works. Under proposition A, `ai_value` 10,000 on steel passenger carriages takes a railway from none or wooden to steel within a year (10 → 1,521 levels from 1917); street lighting moves only at 1,000,000 and only partly (dark levels −14% in a year from 1928), public transport back to vanilla levels; other methods move 0.9–1.1% (chaos 3–5%) | engine probes, n = 1 per arm and save |
+| F309 | The per-method AI field: game 1.15.2 rejects the documented `ai_weight` at load; `ai_value` works, as the method's own base value (`ai_value` 1,000 is bit-identical to none; additive). Railways complete on a small value; street lighting stalls in the large urban centres, whose loss scales with size; on the mod's own streetlights profit 10 + 50,000 lights about a third of the dark levels, profit 1 + 50,000 three-quarters, other decisions as A's. Under proposition A, `ai_value` 10,000 on steel passenger carriages takes a railway from none or wooden to steel within a year (10 → 1,521 levels from 1917); street lighting moves only at 1,000,000 and only partly (dark levels −14% in a year from 1928), public transport back to vanilla levels; other methods move 0.9–1.1% (chaos 3–5%) | engine probes, n = 1 per arm and save |
 
 ---
 
@@ -25814,3 +25814,66 @@ in countries that hold electrical generation. Vanilla's electric streetlights ne
 otherwise); whether street lighting completes over more years; what it does in the mod's book, whose electric streetlights burn coal and
 carry no `required_input_goods` (a high value there may light them where coal is short); anything about economy (one year, n = 1 per
 arm and save, vanilla saves only).
+
+**Addendum (2026-11-27, the follow-up hours): how `ai_value` enters the score; why street lighting stalls; the mod; two candidates.**
+Sessions `20261127_092209_g1152-pmai-aivalue3` (semantics and three-year strength legs, vanilla saves), `20261127_100401_g1152-pmai-book-weights`
+(the first book-parent legs with method values, `1.2.d3` run 6's 1928 save, and vanilla run 1's 1928 save) and
+`20261127_102703_g1152-pmai-cand-b-pace` (below). The harness's book-parent path weights the book's own `06_urban_center.txt` and checks that
+nothing else in the book changed.
+
+*1 · The semantics, by determinism.* From vanilla run 5's 1917 save, `ai_value` 1,000 on the six methods under A is **bit-identical** to A
+alone at 1918.1.1 (0 of 240 country GDPs and 0 of 14,044 country-building-method entries differ; the positive control, three `c_van` legs of
+the same save from two sessions and two builds, likewise). `ai_value` 1 differs (180 of 240), and in the way an additive base predicts, not a
+multiplier: railways drop wooden carriages for none (1,612 → 251 levels; under A that group is scored by its base value alone), while gas
+streetlights barely move (476 → 441), which a factor of 0.001 on their score would have wiped out. So **a method's `ai_value` takes the place of
+`PRODUCTION_METHOD_BASE_VALUE` (default 1,000) in its own score**: score = `ai_value` + `PROFIT_FACTOR` × profit (× `DEFICIT_FACTOR` on a loss) +
+`PRODUCED_VALUE_FACTOR` × output value, then the employment, stickiness and output-penalty multipliers. The value is per building; the profit
+term grows with the building's size.
+
+*2 · Street lighting stalls; it is the score, not the pace.* From vanilla's 1928 save under A + 1,000,000 the dark levels go 19,216 (A alone)
+→ 16,442 → 16,000 → 16,077 over three years, while railways keep completing (none: 226 → 81 → 49). The ones left dark are the large urban
+centres: in 1931, countries whose urban centres average under 5 levels a building have 61% of their levels on gas and 2% on electric; 40 levels
+and more, 19% and 3%. A fixed value cannot outweigh a loss that scales with the building, unless the profit weight is small.
+
+*3 · The mod's streetlights, one year from `1.2.d3`'s 1928 save* (they burn 2 coal, add 1 electricity and need no electricity accessible):
+
+| arm | dark | gas | electric | steel carriages | no passenger trains | other methods moved against A | world GDP ÷ `c_van` |
+|---|---|---|---|---|---|---|---|
+| `c_van` (vanilla's defines) | 9,264 | 248 | 2,710 | 18 | 1,160 | 3.5% | 1 |
+| `c_nolab` (A) | 10,211 | 274 | 1,769 | 18 | 1,181 | — | 1.074 |
+| A + 1,000,000 / 100,000 | 6,302 | 570 | 5,403 | 1,816 | 243 | 0.8% | 1.090 |
+| **B**: profit 10 + 50,000 / 20,000 | 6,458 | 954 | 4,866 | 1,787 | 262 | 1.0% | 1.086 |
+| **C**: profit 1 + 50,000 / 20,000 | 2,809 | 1,751 | 7,676 | 1,803 | 243 | 1.6% | 1.066 |
+
+and from vanilla's 1928 save: dark 19,216 (A) → 14,922 (B) and 4,807 (C), almost all onto gas (C: 15,665 gas, 529 electric); steel carriages
+2,942 (B) and 3,158 (C) against 409 under A; world GDP ÷ `c_van` 1.041 (A), 1.040 (B), 1.044 (C).
+
+*4 · Decisions outside the weighted groups* (`pairs2.mjs`, `EXCL` the three groups, against `c_van` of the same save, one year): the mod's 1928
+save: A 88.7% better / 6.8% worse / 1.0% terrible of its departures (17.1% of groups differ), A + 1,000,000 89.2 / 6.6 / 0.6, **B 88.4 / 7.2 /
+1.0** (14.0%), C 84.7 / 8.5 / 1.4 (8.5%: profit weight 1 switches less, as F308's `c_pv0emp0`); the mod's labour-short states: A 92.3 / 4.8, B
+87.6 / 6.7, C 87.3 / 5.4. Vanilla's 1928 save: A 81.2 / 14.5 / 3.2, **B 80.7 / 14.6 / 3.1**, C 77.9 / 16.8 / 4.0. In the urban centres
+themselves (`ONLY` the two groups) the weighted arms' departures read better by the reconstruction (B 80.9% better on the mod, C 82.8%) where
+A's read worse (29.4% better): the reading weakest on local goods (F306), so it says only that they now agree in direction.
+
+*5 · The shortage fallback is unread.* The engine multiplies a method's score by `PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR` (0.01)
+when it increases the building's output penalties (its input shortages). At 50,000 a latest method then scores 500, below the old method's
+1,000, so it should lose under a shortage; at 1,000,000 it would still win (10,000). The summaries carry no state prices and the market dump is at
+the start date only, so no leg shows it. Vanilla's 1928 save under C putting 15,665 levels on gas against 529 on electric is what a short or
+missing electricity supply would do, and is no proof.
+
+*6 · B over three years, and in the gas era* (`20261127_102703_g1152-pmai-cand-b-pace`). From the mod's 1928 save the dark levels stall
+under B as under 1,000,000 on vanilla's: 6,458 → 6,522 → 6,361 (1929–1931); electric creeps up (4,866 → 5,154 → 5,689), mostly out of gas;
+railways keep completing (none 262 → 147 → 125). In 1931 the urban centres averaging 5–40 levels a building are 54–77% lit, those of 40 levels
+and more 28% (under C after one year: 61%). From vanilla's 1907 save, one year: dark 7,179 (A) → 4,877, gas 596 → 2,861, steel carriages
+5 → 651, no passenger trains 747 → 150; other methods 0.64% from A; decisions outside the weighted groups 83.9% better / 13.7% worse / 2.2%
+terrible (A 86.2 / 11.3 / 2.0); world GDP ÷ `c_van` 1.097 (A 1.096).
+
+**Readings of the addendum.** (1) A method's `ai_value` is its base value: one number per building, against a profit term that scales with
+the building. Railways need very little (10,000 completes them in two years); the urban centres need a value that outweighs a loss growing
+with the city. (2) Under B (A's decisions elsewhere, A's world GDP) the large urban centres stay dark for years; under C (profit weight 1)
+they light up, at a small cost in decisions elsewhere (it switches less). (3) The mod's own streetlights, which need no electricity, respond
+far better than vanilla's. (4) No reading here says whether a weighted method still gives way under an input shortage.
+
+**What the addendum does NOT say.** How the engine prices a building's profit for the score (the reconstruction disagrees with it on about
+30% of choices, F306), so why the large urban centres score a loss; anything over a century; the shortage fallback; whether C's lower
+switching costs more over decades than a year shows.

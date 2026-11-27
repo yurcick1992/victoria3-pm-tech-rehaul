@@ -1,0 +1,83 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-cand-b-pace",
+  "_why": "Candidate B (profit 10 + ai_value 50,000 / 20,000): does the mod's street lighting keep coming over three years from 1.2.d3 run 6's 1928 save (it stalled after year 1 at 1,000,000 on vanilla's), and what it does from vanilla run 5's 1907 save (the gas era). Against m_c_van / m_c_nolab and c_van / c_nolab of the same saves in night-b. Engine probes, never economy data.",
+  "_arms": "m_a_v1e6 (A + 1,000,000 / 100,000), m_cand_b, cand_b (vanilla parents), m_cand_c, cand_c (profit weight 1)",
+  "_predictions": "Mod 1928: dark levels keep falling in years 2 and 3 (the mod's lights need no electricity); vanilla 1907: gas streetlights and trams up, railways to wooden/steel carriages where held, other methods within ~1-2% of A.",
+  "_cost": "3 years + 1 year, ~16 min",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "m_a_v1e6": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_a_v1e6.json"
+    },
+    "m_cand_b": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_cand_b.json"
+    },
+    "cand_b": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_cand_b.json"
+    },
+    "m_cand_c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_cand_c.json"
+    },
+    "cand_c": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_cand_c.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "m_cand_b",
+      "until": "1931.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "M1928"
+    },
+    {
+      "setup": "cand_b",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1907.2.1"
+      ],
+      "_save": "V1907"
+    }
+  ]
+}
