@@ -1,0 +1,26 @@
+{
+  "_why": "Shortage-fallback test (F309 follow-up): candidate C with the input-shortage penalty off (PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR 0.01 -> 1, and its no-world-market twin 0.0001 -> 1). If the penalty is what keeps vanilla's electric streetlights off under C (529 electric against 15,665 gas from the 1928 save), they go electric here. ENGINE probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0,
+      "PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR": 1,
+      "PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_NO_WORLD_MARKET_ACCESS_FACTOR": 1
+    },
+    "pm_weight_key": "ai_value",
+    "pm_weights": {
+      "06_urban_center.txt": {
+        "pm_electric_streetlights": 50000,
+        "pm_gas_streetlights": 20000,
+        "pm_public_motor_carriages": 50000,
+        "pm_public_trams": 20000
+      },
+      "11_private_infrastructure.txt": {
+        "pm_steel_passenger_carriages": 50000,
+        "pm_wooden_passenger_carriages": 20000
+      }
+    }
+  }
+}

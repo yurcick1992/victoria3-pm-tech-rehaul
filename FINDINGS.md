@@ -25877,3 +25877,11 @@ far better than vanilla's. (4) No reading here says whether a weighted method st
 **What the addendum does NOT say.** How the engine prices a building's profit for the score (the reconstruction disagrees with it on about
 30% of choices, F306), so why the large urban centres score a loss; anything over a century; the shortage fallback; whether C's lower
 switching costs more over decades than a year shows.
+
+*7 · The shortage penalty, switched off* (`20261127_104013_g1152-pmai-shortage`: candidate C with
+`PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR` and its no-world-market twin at 1, one year from the same two 1928 saves, against `cand_c`
+/ `m_cand_c`). Vanilla's save: electric streetlights 529 → 735, gas 15,665 → 15,516, dark 4,807 → 4,705; the mod's: dark 2,809 → 2,395,
+electric 7,676 → 7,992; other methods 1.69% and 1.72% from A (with the penalty on 1.63% and 1.60%). The penalty is not what keeps vanilla's
+electric streetlights off under C: that is more likely their required input (electricity accessible in the state) or their profit against
+gas. Whether the penalty makes a weighted method give way under a real shortage stays unread; it touches few of these decisions either way.
+For the mod's own streetlights, which carry no required input, a `required_input_goods` line would be the availability guard vanilla's have.

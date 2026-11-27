@@ -1,0 +1,69 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-pmai-shortage",
+  "_why": "Shortage-fallback test: candidate C with the input-shortage penalty off, one year from vanilla run 1's and 1.2.d3 run 6's 1928 saves, against cand_c / m_cand_c of 20261127_100401_g1152-pmai-book-weights (the same save, the penalty on). Engine probes, never economy data.",
+  "_arms": "m_a_v1e6 (A + 1,000,000 / 100,000), m_cand_b, cand_b (vanilla parents), m_cand_c, cand_c (profit weight 1)",
+  "_predictions": "If the penalty keeps vanilla's electric streetlights off: many gas levels go electric on the vanilla save (electricity short), little changes on the mod save (its lights burn coal). If nothing changes: electricity is missing (required input), not short, or the penalty does not apply here.",
+  "_cost": "2 one-year legs, ~9 min",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "cand_c_nopen": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/pmai_cand_c_nopen.json"
+    },
+    "m_cand_c_nopen": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d3.json",
+      "defines_overlay": "tools/testbed/overlays/pmai_cand_c_nopen.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "cand_c_nopen",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "m_cand_c_nopen",
+      "until": "1929.2.1",
+      "continue_save": "tools/testbed/sessions/20261125_171121_g1152-1.2.d3-plus8/run006_canon/quarantine_saves/20261125_171121_g1152-1.2.d3-plus8__run006_canon__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261125_171121_g1152-1.2.d3-plus8/run006_canon",
+      "defines_probe": true,
+      "dump_dates": [
+        "1928.2.1"
+      ],
+      "_save": "M1928"
+    }
+  ]
+}
