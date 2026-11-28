@@ -42,7 +42,7 @@ building_art_academy = {
 		pmg_ownership_building_art_academy
 		pmg_principle_freedom_of_movement_3
 	}
-	required_construction = 218
+	required_construction = 273
 	ai_value = {
 		value = 413
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_art_academy (common/buildings/06_urban_center.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -96,7 +96,7 @@ building_art_academy_realist_art = {
 		pmg_ownership_building_art_academy
 		pmg_principle_freedom_of_movement_3
 	}
-	required_construction = 480
+	required_construction = 600
 	ai_value = {
 		value = 1000
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_art_academy (common/buildings/06_urban_center.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -150,7 +150,7 @@ building_art_academy_photographic_art = {
 		pmg_ownership_building_art_academy
 		pmg_principle_freedom_of_movement_3
 	}
-	required_construction = 1056
+	required_construction = 1320
 	ai_value = {
 		value = 2420
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_art_academy (common/buildings/06_urban_center.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -204,7 +204,7 @@ building_art_academy_film_art = {
 		pmg_ownership_building_art_academy
 		pmg_principle_freedom_of_movement_3
 	}
-	required_construction = 2323
+	required_construction = 2904
 	ai_value = {
 		value = 5856
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_art_academy (common/buildings/06_urban_center.txt; BALANCE_FRAMEWORK §10.109.2)

@@ -190,7 +190,7 @@ canon:  A = 2.2   B = 1.64   C = 1.9   L = in1 = 1.2
    they take the input mix and staffing of the rung below.
 6. **Secondary methods** (§10.91.2, §10.93): one recipe per line per industry, sized to vanilla's share of its most advanced main method
    applied to the industry's t2 rung; vanilla's employment; left off any rung where it would take a good or a job below zero. Crafts carry none.
-7. **Outside the 17 industries** recipes and costs are vanilla's, except the power plant (1,600 points), the urban centres' streetlights and the
+7. **Outside the 17 industries** recipes and costs are vanilla's, except the power plant (1,600 points), the farms, ranches, vineyards and plantations (400, §10.139.2), the urban centres' streetlights and the
    dams (their own table, §10.89.13).
 
 ## 1.4 The constraints the goals are pursued under
@@ -502,7 +502,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung (t1 × 1.20, t2 × 1.32, t3 × 1.45), the desire ladder 413 / 1000 / 2420 / 5856; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is (F303); a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (NAI produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000; build.ps1 transform 5, the mod owns vanilla's `11_private_infrastructure.txt` methods); F308, F309 candidate C; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
-| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1 the same day, F310 §5); arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre’s services revenue does not answer its own output, F309 §8) | in force; the canon since 2026-11-27 (`578ea3ca`; the probed draft `d391a9e7`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1 the same day, F310 §5); arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre’s services revenue does not answer its own output, F309 §8); .2 (2026-11-28, F310–F312): the cooling for the profit-following AI — factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points (vanilla 200), method weights only on the two passenger carriages, 20,000 each | in force; the canon since 2026-11-28 (`58eb825a`; before it `578ea3ca`, the probed draft `d391a9e7`); not measured |
 
 ---
 
@@ -695,13 +695,19 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 
 ## 4.1 What it is
 
-**Since 2026-11-27 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d5`
-(`config/mod_config.1.2.d5.json` + twin)** — sha256 prefix **`578ea3ca594aca4921b1`** (the tree twin `f6e52f6726eb6b34fd2c`), canonised before its runs
-(§10.139, amended the same day by §10.139.1 from the probed draft `d391a9e7`), the command of `1.2.d4` below with `--prefix d5 --name 1.2.d5 … --lighting d5`:
+**Since 2026-11-28 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d5`
+(`config/mod_config.1.2.d5.json` + twin)** — sha256 prefix **`58eb825abd934cd2fb96`** (the tree twin `8a07ee31b81dbe65733b`), amended in place by §10.139.2
+(2026-11-28) from `578ea3ca` (tree twin `f6e52f6726eb6b34fd2c`; §10.139 and §10.139.1, from the probed draft `d391a9e7`): `node tools/make_book12.mjs --prefix d5
+--name 1.2.d5 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75 --country-effects 1 --pool-term 78 --cost-ratio 2.2
+--cost1 1.5 --ai-ladder 413,1000,2420,5856 --pm-ai c20 --lighting d5 --agri-cost 400`. **§10.139.2** cools the economy for the profit-following method AI:
+factories `cost1` 1.2 → 1.5 (× 1.25 on every manufacturing rung, crafts 33 → 41 points; on an 800-point industry 545 / 1,200 / 2,640 / 5,808), the sixteen
+farms, ranches, vineyards and plantations at 400 points (vanilla 200; the build owns `02_agro.txt` and `04_plantations.txt` for it), and the method weights
+only on the two passenger carriages, 20,000 each (none on lighting or public transport); by field diff against `578ea3ca` nothing else but records. With
+§10.139:
 street lighting that pays the urban centre — gas 0.1 coal → 5 services and −250 laborers, electric 0.5 coal → 10 services + 1 electricity with 50 engineers
 and −500 laborers, arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers (field diff against `1.2.d4`: `pm_goods`, `pm_employment`, `_lighting`,
-`_debug_version` and labels). Not measured (the draft only by engine probes, F310 §3, §5). `mod/` is its debug build; the
-deployed copy follows once `1.2.d4`'s batch ends.
+`_debug_version` and labels). Not measured (the draft only by engine probes, F310 §3, §5). `mod/` and the deployed copy are its debug build (2026-11-28);
+its fixed n = 2 waits for the user's go-ahead (`tools/testbed/schedules/g1152_1.2.d5_n2.json`).
 
 **Earlier on 2026-11-27 the canon was the book `1.2.d4`
 (`config/mod_config.1.2.d4.json` + twin)** — sha256 prefix **`2b5741a8502000c8f7ff`** (the tree twin `3098363de1a2256c5700`), canonised before its runs
@@ -831,7 +837,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-11-27: `1.2.d5`** (`578ea3ca`, §10.139, its coal cut by §10.139.1; the probed draft `d391a9e7`) = `1.2.d4` with street lighting that pays the urban centre (F309 §8: a lit city earns about nothing on its
+  **The canon since 2026-11-28: `1.2.d5` amended** (`58eb825a`, §10.139.2, after F310–F312): factories `cost1` 1.5, agriculture at 400 points, the method weights on the two carriages alone (20,000 each) — the cooling for the profit-following AI, which put `1.2.d4` past the barrier in both runs at 1.36× vanilla and vanilla itself past it in all four at 1.18× (F311). Not measured.
+  **Before it, from 2026-11-27, `1.2.d5`** (`578ea3ca`, §10.139, its coal cut by §10.139.1; the probed draft `d391a9e7`) = `1.2.d4` with street lighting that pays the urban centre (F309 §8: a lit city earns about nothing on its
   extra services, so lighting pays through its coal and staff: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers and 2,600 clerks). Not measured.
   **Earlier on 2026-11-27 the canon was `1.2.d4`** (`2b5741a8`, §10.138) = `1.2.d3` with the production-method AI of F309's candidate C (profit only; `ai_value` 50,000 / 20,000 on the latest
   street-lighting, public-transport and passenger-train methods); two centuries playing (`20261127_114554_g1152-1.2.d4-n2`, every save kept). Not measured.
@@ -984,7 +991,7 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-25 | `1.2.d2.1` | the pool-size term in the AI's construction target; in the build the dam slots back on the map and the state floor of the 1836 deposit levels — canonised before its runs; measured by F301 (n = 3: world GDP 1.36×, one of three past the barrier) | 10.135, 10.136 |
 | 11-25 → 11-27 | `1.2.d3` | cost slope C 2.2 and `cost1` 1.2 on every manufacturing rung, desire 413 / 1000 / 2420 / 5856 — canonised before its runs; measured by F304 and F305 (n = 10: world GDP 0.90× on the median, runs 0.62–1.13, none past the barrier) | 10.137 |
 | 11-27 | `1.2.d4` | the production-method AI: profit only (produced value and employment 0) and `ai_value` 50,000 / 20,000 on the latest street-lighting, public-transport and passenger-train methods — canonised before its runs (F308, F309) | 10.138 |
-| 11-27 → | `1.2.d5` | street lighting that pays the urban centre: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8) | 10.139 |
+| 11-27 → | `1.2.d5` | street lighting that pays the urban centre: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8); amended 11-28 (`58eb825a`): factories `cost1` 1.5, agriculture 400 points, method weights only on the two carriages (20,000) | 10.139, 10.139.2 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).

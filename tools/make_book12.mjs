@@ -15,12 +15,18 @@
 //   `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` (each method's own AI
 //   base value, build.ps1 transform 5): 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas
 //   streetlights, trams and wooden passenger carriages.
+// --pm-ai c20 (BALANCE_FRAMEWORK §10.139.2, ruled 2026-11-28): candidate C's three defines, `pm_ai_value` only on the two passenger
+//   carriages, 20,000 each (no weight on street lighting or public transport); 1.2.d5 since §10.139.2.
 // --lighting d5 (BALANCE_FRAMEWORK §10.139, ruled 2026-11-27 after FINDINGS F309 §8; off by default, so every earlier book regenerates):
 //   street lighting that pays the urban centre: a lit city's extra services earn it about nothing (its services revenue is fixed by what the
 //   state's pops spend), so lighting pays through what it costs and saves. Gas: 0.25 coal (net of the coke a gasworks sold back) -> 5 services,
 //   -250 laborers (lamplighters in, link-boys and the night watch out); electric: 1 coal -> 10 services + 1 electricity, 50 engineers,
 //   -500 laborers (no lamplighters either); arcades 1,500 laborers and 2,600 clerks (porters and cleaners for some counter staff; 1,000
 //   shopkeepers kept), so arcades with motor carriages and electric lighting keep 0 laborers. `pm_goods` / `pm_employment` overrides.
+// --agri-cost <points> (BALANCE_FRAMEWORK §10.139.2, ruled 2026-11-27 after FINDINGS F311; off by default, so every earlier book regenerates):
+//   the sixteen buildings of vanilla's 02_agro.txt and 04_plantations.txt (grain farms, the ranch, the vineyard, the plantations) at <points>
+//   in place of construction_cost_low (200) — `building_required_construction`, with the two files in `owned_building_files` (build.ps1
+//   copies them verbatim, emit_building_costs.mjs patches the lines); recipes untouched. 1.2.d5 since §10.139.2: 400, with --cost1 1.5.
 // --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
 //   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
 //   (`ai_construction.pool_size_term`, emitted by emit_ai_construction.mjs).
@@ -92,8 +98,10 @@ if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
 if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
 const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
 const LIGHTING = opt('--lighting', ''); if (!['', 'd5'].includes(LIGHTING)) throw new Error('--lighting d5 (or absent)');
-const PM_AI = opt('--pm-ai', ''); if (!['', 'c'].includes(PM_AI)) throw new Error('--pm-ai c (or absent)');
+const PM_AI = opt('--pm-ai', ''); if (!['', 'c', 'c20'].includes(PM_AI)) throw new Error('--pm-ai c | c20 (or absent)');
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
+const AGRI_COST = +opt('--agri-cost', '0'); if (!(Number.isInteger(AGRI_COST) && AGRI_COST >= 0)) throw new Error('--agri-cost <points, an integer; 0 = vanilla>');
+const AGRI_FILES = ['common/buildings/02_agro.txt', 'common/buildings/04_plantations.txt'];
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
 if (!(+CRAFT_DIV >= 1)) throw new Error('--craft-cost-div <n >= 1>');
@@ -241,15 +249,24 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._tech_pass = techPass;
   }
   if (/^\d+\.\d+\.d\d+(\.\d+)?$/.test(NAME)) j._debug_version = NAME;
-  if (PM_AI === 'c') {
+  if (PM_AI === 'c' || PM_AI === 'c20') {
     for (const [k, v] of Object.entries({ PRODUCTION_METHOD_PROFIT_FACTOR: 1, PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR: 0, PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR: 0 })) {
-      if (j.ai_defines && k in j.ai_defines) throw new Error(`--pm-ai c: ai_defines.${k} is already set`);
+      if (j.ai_defines && k in j.ai_defines) throw new Error(`--pm-ai ${PM_AI}: ai_defines.${k} is already set`);
       j.ai_defines = { ...(j.ai_defines || {}), [k]: v };
     }
-    j.pm_ai_value = { pm_electric_streetlights: 50000, pm_public_motor_carriages: 50000, pm_steel_passenger_carriages: 50000,
-      pm_gas_streetlights: 20000, pm_public_trams: 20000, pm_wooden_passenger_carriages: 20000 };
-    j._pm_ai = { variant: 'c', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.138 (after FINDINGS F308, F309: candidate C)',
-      why: 'profit only (no produced-value or employment term, vanilla profit weight 1); the latest street-lighting, public-transport and passenger-train methods preferred through their own AI base value (ai_value replaces BASE_VALUE 1000 in the method score)' };
+    if (PM_AI === 'c') {
+      j.pm_ai_value = { pm_electric_streetlights: 50000, pm_public_motor_carriages: 50000, pm_steel_passenger_carriages: 50000,
+        pm_gas_streetlights: 20000, pm_public_trams: 20000, pm_wooden_passenger_carriages: 20000 };
+      j._pm_ai = { variant: 'c', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.138 (after FINDINGS F308, F309: candidate C)',
+        why: 'profit only (no produced-value or employment term, vanilla profit weight 1); the latest street-lighting, public-transport and passenger-train methods preferred through their own AI base value (ai_value replaces BASE_VALUE 1000 in the method score)' };
+    } else {
+      // c20 (§10.139.2, ruled 2026-11-28 after FINDINGS F310 §4-§5): no weight on street lighting or public transport (the lighting
+      // recipe pays on its own; the weights put centres on losing methods), and the two passenger carriages at one weight, 20,000, so
+      // a railway keeps passenger trains (they pay) and profit alone chooses wooden or steel (steel earned less where it was dear)
+      j.pm_ai_value = { pm_steel_passenger_carriages: 20000, pm_wooden_passenger_carriages: 20000 };
+      j._pm_ai = { variant: 'c20', ruled: '2026-11-28, BALANCE_FRAMEWORK §10.139.2 (after FINDINGS F310 §4-§5); candidate C\'s defines, §10.138',
+        why: 'profit only (no produced-value or employment term, vanilla profit weight 1); no method weight on street lighting or public transport; both passenger carriages at 20,000, so passenger trains are kept and profit picks the carriage' };
+    }
   }
   if (LIGHTING === 'd5') {
     const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -264,6 +281,22 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       pm_arcades: { laborers: 1500, clerks: 2600, shopkeepers: 1000 } };
     j._lighting = { variant: 'd5', ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139 (after FINDINGS F309 §8); coal amended the same day, §10.139.1 (after F310 §5)',
       why: 'a lit city earns about nothing on its extra services (its revenue is fixed by what the pops spend), so lighting pays through its costs: gas 0.1 coal -> 5 services, -250 laborers; electric 0.5 coal -> 10 services + 1 electricity, 50 engineers, -500 laborers; arcades 1,500 laborers, 2,600 clerks, 1,000 shopkeepers (vanilla 1,000 / 3,000 / 1,000), so arcades + motor carriages + electric lighting keep 0 laborers' };
+  }
+  if (AGRI_COST) {
+    // §10.139.2 (ruled 2026-11-27, after FINDINGS F311): every building of vanilla's two agricultural files (the five grain farms, the
+    // livestock ranch, the vineyard and the nine plantations) at AGRI_COST points in place of construction_cost_low; recipes untouched.
+    // The rubber plantation (09_misc_resource) is extraction and keeps its cost.
+    const keys = [];
+    for (const rel of AGRI_FILES) { const txt = strip(readFileSync(join(GAME, rel), 'utf8'));
+      for (const m of txt.matchAll(/^(building_[A-Za-z0-9_]+)\s*=\s*\{/gm)) keys.push(m[1]); }
+    if (keys.length !== 16) throw new Error(`--agri-cost: ${keys.length} buildings in ${AGRI_FILES.join(' + ')}, 16 expected - the game moved, re-rule`);
+    const brc = { ...(j.building_required_construction || {}) };
+    for (const k of keys) { if (k in brc) throw new Error(`--agri-cost: building_required_construction.${k} is already set`); brc[k] = AGRI_COST; }
+    j.building_required_construction = brc;
+    if (j.owned_building_files) throw new Error('--agri-cost: owned_building_files is already set');
+    j.owned_building_files = AGRI_FILES;
+    j._agri_cost = { points: AGRI_COST, buildings: keys, ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139.2 (after FINDINGS F311)',
+      why: 'farms, ranches, vineyards and plantations at twice vanilla\'s construction_cost_low (200): under the profit-following method AI a farm point earned about three times a factory point (1.2.d4 1935: 191 against 56 a year), and farm jobs carried the early overheating and the depeasantation' };
   }
   if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
@@ -281,8 +314,10 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(POOL_WEEKS ? { [`ai_construction.pool_size_term, ${POOL_WEEKS} weeks`]: '§10.135 (ruled 2026-11-24)' } : {}),
       ...(LIGHTING === 'd5' ? { 'street lighting that pays (pm_goods, pm_employment: gas, electric streetlights, arcades)': '§10.139 (ruled 2026-11-27)' } : {}),
       ...(PM_AI === 'c' ? { 'the production-method AI, candidate C (ai_defines PRODUCTION_METHOD_*, pm_ai_value)': '§10.138 (ruled 2026-11-27)' } : {}),
+      ...(PM_AI === 'c20' ? { 'the production-method AI, candidate C\'s defines; pm_ai_value only on the two passenger carriages, 20,000 each': '§10.138, §10.139.2 (ruled 2026-11-28)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
-      ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: '§10.137 (ruled 2026-11-25), §10.101.2' } : {}),
+      ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
+      ...(AGRI_COST ? { [`agriculture at ${AGRI_COST} points (building_required_construction, owned_building_files 02_agro + 04_plantations)`]: '§10.139.2 (ruled 2026-11-27)' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };
   writeFileSync(b('pre'), JSON.stringify(j));

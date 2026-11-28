@@ -457,6 +457,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F309 | The per-method AI field: game 1.15.2 rejects the documented `ai_weight` at load; `ai_value` works, as the method's own base value (`ai_value` 1,000 is bit-identical to none; additive). Railways complete on a small value; street lighting stalls in the large urban centres, whose loss scales with size; on the mod's own streetlights profit 10 + 50,000 lights about a third of the dark levels, profit 1 + 50,000 three-quarters, other decisions as A's. Under proposition A, `ai_value` 10,000 on steel passenger carriages takes a railway from none or wooden to steel within a year (10 → 1,521 levels from 1917); street lighting moves only at 1,000,000 and only partly (dark levels −14% in a year from 1928), public transport back to vanilla levels; other methods move 0.9–1.1% (chaos 3–5%) | engine probes, n = 1 per arm and save |
 | F310 | `1.2.d4` overheats: both centuries past the barrier (the USA), world GDP 1.41× and 1.31× vanilla, ahead from 1856 (gas lights, farms off tools, luxury lines); the weighted methods on the latest in 94–99% of eligible levels. `1.2.d5`'s street lighting, recipe-probed from d4's 1914 and 1928 saves: dark levels −22 to −26% in a year against d4, lit centres' profit +55–62 (gas) and +15 (electric) a level a week net of the dark drift | 2 centuries; 4 one-year recipe probes, n = 1 |
 | F311 | Vanilla 1.15.2 with the profit-only production-method AI (the three defines of `1.2.d4`, no method weights), four centuries: world GDP 1.18× vanilla’s (1.00–1.32), ahead from the 1850s and 1.44× around 1906; all four past the barrier (vanilla 4 of 8); U\* in 1913 the USA 1.0% against 28.8%, Germany 0.6% against 38.3%, the world 35.2% against 53.0%; vanilla’s employment term buys automation that loses money (steam donkeys, rail transport, rotary valve engines, chainsaws, farm tools), and without it manufacturing adds 1.58× and extraction 1.44× vanilla’s value added by 1910; without weights the urban centres drop public transport (11,727 levels without against 1,055) | 4 centuries against vanilla 1.15.2 n = 8 |
+| F312 | Under the profit-following method AI a farm point earns about three times a factory point (`1.2.d4` 1935: £191 against £56; vanilla £127 against £57); farm jobs carry d4's early lead and much of its depeasantation (+13.6M farm workers over `1.2.d3` by 1886, +42.5M by 1935); arable land about 31% used, not the limit; within an industry the newest rung still pays back fastest (d4's aggregate t3-behind-t2 is a mix effect; automotive and the art academy the exceptions) | readings of 1.2.d4 n = 2, 1.2.d3 n = 10, vanilla n = 8; no game time |
 
 ---
 
@@ -26119,3 +26120,68 @@ method shifts the same in every run. Medium on the size (n = 4, the runs spread 
 - Play time as a cost: the vanilla runs played on other days.
 - **The ledger form:** the tier and research-entry panels are not read (no book of ours); this is the first ledger of an overlay arm
   (`fill_nobook.mjs`, ledger README §4).
+
+## F312 — UNDER THE PROFIT-FOLLOWING METHOD AI A FARM POINT EARNS ABOUT THREE TIMES A FACTORY POINT (`1.2.d4` 1935: £191 AGAINST £56 A YEAR; VANILLA £127 AGAINST £57); FARM JOBS CARRY `1.2.d4`'S EARLY LEAD AND MUCH OF ITS DEPEASANTATION (+13.6M FARM WORKERS OVER `1.2.d3` BY 1886, +42.5M BY 1935); ARABLE LAND IS NOT THE LIMIT (ABOUT 31% USED IN 1935); AND WITHIN AN INDUSTRY THE NEWEST RUNG STILL PAYS BACK FASTEST, THE TIER-3-BEHIND-TIER-2 AGGREGATE BEING A MIX EFFECT (2026-11-27; no game time)
+
+**The question** (the user, 2026-11-27): propose ladder tweaks for `1.2.d5` that take world GDP from `1.2.d4`'s 1.36× back to vanilla's
+without killing early factories or letting the frontier return worse than old rungs; then, on the user's challenge, whether agriculture's
+cost belongs in it.
+
+**Arms.** `1.2.d4` n = 2 (`20261127_114554_g1152-1.2.d4-n2`, both past the barrier: context only), `1.2.d3` n = 10 (F304 + F305), vanilla
+1.15.2 n = 8 (F274). Yearly summaries; sectors by building type at market prices, points = levels × the book's cost (vanilla's for the
+untiered buildings, 200 for every farm, ranch, vineyard and plantation); medians over runs. Payback: `payback_by_decade.mjs` at £720 a point
+(F53's flat rate). Arable use: Σ agricultural levels per state ÷ the region's `arable_land` (vanilla's `map_data/state_regions`), three runs
+an arm. Scripts: the session scratchpad's `agri/` (extract, agr, px, arab).
+
+**1 · Payback by tier, capital-weighted, years** (manufacturing; d3's eight `plus8` runs / d4's two):
+
+| | t0 | t1 | t2 | t3 |
+|---|---|---|---|---|
+| 1900 | 26.2 / 28.5 | 15.7 / 14.6 | 13.6 / 10.4 | 9.6 / 10.6 |
+| 1920 | 30.9 / 40.3 | 15.4 / 17.4 | 13.1 / 12.1 | 9.5 / 13.0 |
+| 1935 | 41.8 / 58.1 | 15.8 / 17.2 | 12.1 / 11.7 | 9.2 / 13.2 |
+
+In aggregate d4's t3 pays back slower than its t2. Within each industry it does not: in 1935 glass t3 8.4 against t2 20.9 years, motor 12.4
+against 20.8, tooling 11.4 against 20.9, explosives 18.5 against 56.0, arms 51 against over 200; the exceptions are automotive (t3 10.0, t2 8.0)
+and the art academy (17.5, 14.1; in d3 already 9.0 against 8.4). The aggregate inverts because t2's capital sits in industries with no t3
+rung (textile t2 8.2, steel t2 10.9). d4's old rungs pay back slower than d3's (t0 58 against 42 years).
+
+**2 · The sectors, world** (vanilla / `1.2.d3` / `1.2.d4`):
+
+| | 1886 | 1906 | 1935 |
+|---|---|---|---|
+| agriculture, £ profit a point a year | 113 / 82 / 110 | 113 / 90 / 144 | 127 / 134 / 191 |
+| manufacturing, the same | 54 / 53 / 58 | 61 / 49 / 58 | 57 / 61 / 56 |
+| extraction, the same | 76 / 71 / 76 | 85 / 67 / 84 | 96 / 78 / 108 |
+| agriculture workers, M | 51.4 / 42.8 / 56.4 | 67.5 / 48.4 / 77.4 | 99.4 / 67.0 / 109.5 |
+| manufacturing workers, M | 13.6 / 13.3 / 18.5 | 24.6 / 19.3 / 31.9 | 62.0 / 36.7 / 65.6 |
+| subsistence workers, M | 222.4 / 230.7 / 205.6 | 199.3 / 230.7 / 179.9 | 141.4 / 194.0 / 120.5 |
+| agriculture's value added, % of GDP | 29.6 / 25.7 / 29.3 | 25.3 / 22.0 / 26.0 | 21.4 / 18.9 / 21.7 |
+| manufacturing's, % of GDP | 16.5 / 19.1 / 20.7 | 21.2 / 23.8 / 27.9 | 27.8 / 34.4 / 37.4 |
+| points, M: agriculture · manufacturing · extraction (d4) | 1.86 · 3.48 · 1.51 | 2.64 · 9.39 · 2.67 | 4.26 · 31.3 · 5.82 |
+
+By type in 1935 (d4, £ a point a year): coffee 464, tea 395, sugar 316, dye 267, cotton 189, tobacco 184 … livestock ranch 133, vineyard 145,
+rice 81, wheat 71, millet 57, rye 47, maize 41. The grain farms earn about what a factory earns; the plantations, ranches and vineyards carry
+the high average. Vanilla's types rank the same way at lower levels (coffee 218, tea 251, wheat 54).
+
+**3 · Arable land.** Σ agricultural levels ÷ arable land, the world, 1935: vanilla 0.31–0.37, `1.2.d3` 0.18–0.26, `1.2.d4` 0.31 (both runs);
+the share of agricultural levels in states at least 90% full 0.07–0.17 (d4 0.10 and 0.17), the leaders' 0.12. Land does not bind; farms
+are held back by demand and the investment AI, so their construction cost bites.
+
+**4 · Prices of the farm goods, world ÷ base, 1935** (vanilla / d3 / d4): grain 1.03 / 1.01 / 1.11, fabric 0.77 / 0.79 / 0.87, meat 1.04 /
+1.00 / 1.18, sugar 0.83 / 0.79 / 0.92, coffee 0.85 / 0.80 / 1.05, tea 0.78 / 0.83 / 1.02; groceries 1.06 / 1.01 / 0.98, clothes 0.90 /
+0.80 / 0.69. d4's industry-price aggregate is 0.84 of 1900, the same as d3's.
+
+**Reading.** d4's excess over d3 is in every producing sector (F310 §4), and its factories earn no more per point than d3's. Agriculture is
+the largest employer, the largest sector in the early decades, where d4's lead begins (1856–1886, before tier 2 matters), and its cost is a
+quarter of an 800-point factory's: under the profit-following AI it is the cheapest capital in the game. A farm cost rise slows the farm jobs
+that take peasants out of subsistence, and narrows a return gap the investment AI should not leave open (§2.4). It touches no factory recipe;
+it reaches old food and textile rungs only through dearer grain and fibre.
+
+**Confidence.** High on the returns and the arable reading (every run of three arms, every decade). Directional on everything about a cost
+change: no run has ever moved agriculture's cost, so its elasticity is unmeasured; the factory-cost elasticity (d2.1 → d3, −0.41 in ln world
+GDP for about ×1.40 on the average late factory) is the only measured analogue.
+
+**What it does NOT say.** What a farm cost rise does to grain prices and the food rungs. That the high plantation returns are a rent a cost
+rise will not touch (they are not land-limited at the world level, but specific crops may be in their few states). d4's readings are of a
+run past the barrier.

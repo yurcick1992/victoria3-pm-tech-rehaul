@@ -106,7 +106,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
-| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) | in force; the canon since 2026-11-27 (`578ea3ca`, amended from the probed draft `d391a9e7`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) ; .2 (2026-11-28, after F310–F312): factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points, method weights only on the two passenger carriages (20,000 each) | in force; the canon since 2026-11-28 (`58eb825a`, amended from `578ea3ca`, itself from the probed draft `d391a9e7`); not measured |
 
 ---
 
@@ -7077,3 +7077,39 @@ the draft only `pm_goods` of the two streetlights and generation timestamps. Exp
 level a week against staying dark (1928 / 1914 saves), from −25 / −15. The method weights are unchanged in this book (their fate is open:
 F310 §4–§5 found the lighting and transport weights push some centres onto losing methods and the steel carriages' weight over wooden
 ones keeps them where steel is dear).
+
+**§10.139.2 — the cooling for the profit-following AI: factories `cost1` 1.5, agriculture at 400 points; the method weights on the
+carriages alone (user-ruled 2026-11-27/28, after FINDINGS F310, F311 and F312).** `1.2.d4` played both centuries past the barrier at 1.36×
+vanilla's world GDP, ahead from 1856 (F310); vanilla itself with the same method AI reaches 1.18× and passes the barrier in all four runs
+(F311). The user: *"We're not abandoning either goal: 1) AI should play as best as we could make it play, within wall clock speed
+constraints 2) our mod should be calibrated against vanilla GDP (and not against 'vanilla GDP if AI played well')"*, asking for a strong
+ladder change that kills no early factory and leaves the frontier the better investment. Claude first proposed factory cost alone (`cost1`
+1.65); the user: *"You haven't considered agriculture cost change, it seems. Sure about that?"*; on F312 the revised proposal was ruled:
+*"Good. 1.2.d5 is decided then."* The book keeps its name (`1.2.d5` had been played only by engine probes) and takes, beside the lighting of
+§10.139 and §10.139.1:
+1. **Factories `cost1` 1.2 → 1.5** (× 1.25 on every manufacturing rung, the crafts through their divisor; C 2.2, A 2.35, B 1.64, in1 1.2 and
+   the desire ladder 413 / 1000 / 2420 / 5856 unchanged). On an 800-point industry 545 / 1,200 / 2,640 / 5,808 (from 436 / 960 / 2,112 /
+   4,646). A uniform level, not a steeper slope: within each industry the newest rung still pays back fastest under d4 (F312 §1), and C takes
+   most from t3, where automotive and the art academy already pay back slower than their t2.
+2. **Agriculture at 400 points** (vanilla `construction_cost_low`, 200): the five grain farms, the livestock ranch, the vineyard and the nine
+   plantations of `02_agro.txt` and `04_plantations.txt`; recipes untouched; the rubber plantation (extraction, `09_misc_resource.txt`)
+   keeps its cost. Why: a farm point earns about three times a factory point under the profit-following AI (1935: £191 against £56), farm
+   jobs carry d4's early lead and much of its depeasantation, and arable land does not bind (F312 §2–§3). §10.132 puts build costs outside
+   what the 1836 map protects. **A new vanilla coupling:** the build owns both files (`owned_building_files`, copied verbatim, the cost lines
+   patched by `emit_building_costs.mjs`), so they are frozen against game patches (`ON_GAME_UPDATE.md`).
+3. **The method weights** (the user, 2026-11-28: *"it's 20000 for both carriage weights"*): no `pm_ai_value` on street lighting or public
+   transport (the lighting recipe of §10.139 pays on its own; F310 §5 found the weights lighting centres that lose by it); wooden and steel
+   passenger carriages both at 20,000, so a railway keeps its passenger trains (which pay, F310 §4) and profit alone picks the carriage (steel
+   earned less where it was dear). Candidate C's three defines stay (§10.138). F311: without weights vanilla's urban centres drop public
+   transport; watched in the runs.
+
+**Expected** (Claude's, written before the runs; magnitudes argued loosely: no run has moved agriculture's cost, F312): agriculture × 2
+about −0.08 to −0.15 in ln world GDP, larger early; factories × 1.25 about −0.18 to −0.28; together world GDP 0.88–1.01× vanilla at the
+end and 0.80–0.88 in 1886 (the 0.79 line near); world U\* clearly above d4's; grain and fibre dearer than d4's 1.11 and 0.87 of base; the
+food and textile old rungs the ones to watch.
+
+**The canon.** `config/mod_config.1.2.d5.json` sha256 `58eb825abd934cd2fb96…` (tree twin `8a07ee31b81dbe65733b…`), verbatim in `config/mod_config.json`; `node
+tools/make_book12.mjs --prefix d5 --name 1.2.d5 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75
+--country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.5 --ai-ladder 413,1000,2420,5856 --pm-ai c20 --lighting d5 --agri-cost 400`
+(`--agri-cost` and `--pm-ai c20` are new; their defaults regenerate every earlier book). Built; its batch waits for the user's go-ahead
+(*"Build now, but don't launch the runs"*).

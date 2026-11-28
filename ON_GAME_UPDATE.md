@@ -113,6 +113,10 @@ none owned by a book without the fields that ask for them:
 - `map_data/state_regions/*.txt` (16 files) — `emit_deposit_slots.mjs`: verbatim but the deposit entries (each split over its rungs) and oil's
   discoverable block (its first rung's share). Vanilla's per-region numbers are read each build; the gold and oil hooks carry each region's
   numbers written in, so a patch that moves a region's deposits moves them too on the next build.
+- `common/buildings/02_agro.txt`, `04_plantations.txt` (`1.2.d5` since §10.139.2, the book field `owned_building_files`) — copied verbatim by `build.ps1`'s owned-file
+  loop; `emit_building_costs.mjs` then sets the sixteen agricultural buildings' `required_construction` to the book's number (400, from vanilla's
+  `construction_cost_low` 200). A patch that adds, removes or renames a building in either file THROWS in `make_book12.mjs --agri-cost` (16
+  expected); anything else vanilla changes there is picked up on the next build, but the files are ours, so diff them on every update.
 - the production-method and group files of the same-acre steps (`02_agro.txt`, `04_plantations.txt`, `09_misc_resource.txt`) —
   `emit_agri_steps.mjs`: the world gate on 15 methods (it THROWS on a method without exactly one technology block), one coal per engine on the
   10 irrigation methods, the diesel step added to each irrigation method's group.

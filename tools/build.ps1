@@ -555,6 +555,17 @@ $locBody = @()          # localization entries (identical across languages)
 # industries can copy the vanilla block.
 $defaultSrc = 'common/buildings/01_industry.txt'
 $ownedRels = @(@($cfg.industries | Where-Object { -not $_.disabled } | ForEach-Object { if ($_.source_file) { $_.source_file } else { $defaultSrc } }) | Select-Object -Unique)
+# + `owned_building_files` (BALANCE_FRAMEWORK §10.139.2): vanilla building files the book owns for a preserved building's
+#   cost alone (the farms, ranches, vineyards and plantations of 02_agro / 04_plantations, which read the shared
+#   construction_cost_low). Copied verbatim by the loop below; emit_building_costs.mjs then patches the named lines.
+if ($cfg.owned_building_files) {
+    foreach ($rel in @($cfg.owned_building_files)) {
+        if ($rel -notmatch '^common/buildings/[0-9A-Za-z_]+\.txt$') { throw "owned_building_files: '$rel' is not a common/buildings/*.txt path" }
+        if (-not (Test-Path -LiteralPath (Join-Path $Game ($rel -replace '/','\')))) { throw "owned_building_files: vanilla has no $rel" }
+        if ($ownedRels -contains $rel) { throw "owned_building_files: $rel is already owned through an industry's source_file" }
+        $ownedRels += $rel
+    }
+}
 $vanBld = @{}           # vanilla building key -> block lines (for cloning)
 foreach ($rel in $ownedRels) {
     $vl = Get-Content -LiteralPath (Join-Path $Game ($rel -replace '/','\'))

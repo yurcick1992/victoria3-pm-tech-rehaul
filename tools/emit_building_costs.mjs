@@ -35,7 +35,7 @@ for (const [key, pts] of Object.entries(BRC)) {
       if (depth === 0 && new RegExp(`^\\uFEFF?${key}\\s*=\\s*\\{`).test(c)) inside = true;
       if (inside && depth === 1 && /^\s*required_construction\s*=/.test(c)) {
         const old = /=\s*(\S+)/.exec(c)[1];
-        lines[i] = lines[i].replace(/required_construction\s*=\s*\S+/, `required_construction = ${pts} # pm_tech_rehaul: vanilla ${old} (BALANCE_FRAMEWORK §10.89)`);
+        lines[i] = lines[i].replace(/required_construction\s*=\s*\S+/, `required_construction = ${pts} # pm_tech_rehaul: vanilla ${old} (${key === 'building_power_plant' ? 'BALANCE_FRAMEWORK §10.89' : 'BALANCE_FRAMEWORK §10.139.2'})`);
         hit++; changed = true;
       }
       for (const ch of c) { if (ch === '{') depth++; else if (ch === '}') depth--; }
