@@ -48,7 +48,6 @@ pm_assembly_lines_building_automotive_industry_automotive_industry_mass_automobi
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3.75
 			state_pollution_generation_add = 15
 		}
 	}
@@ -59,6 +58,7 @@ pm_assembly_lines_building_automotive_industry_automotive_industry_mass_automobi
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 3.75
 			# input goods
 			goods_input_copper_add = 1.4
 			goods_input_oil_add = 4.9
@@ -420,13 +420,13 @@ pm_watertube_boiler_building_furniture_manufactory_furniture = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4.1
 			state_pollution_generation_add = 5
 		}
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 4.1
 			# input goods
 			goods_input_coal_add = 6.15
 		}
@@ -449,13 +449,13 @@ pm_rotary_valve_engine_building_furniture_manufactory_furniture = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4.1
 			state_pollution_generation_add = 10
 		}
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 4.1
 			# input goods
 			goods_input_coal_add = 12.3
 		}
@@ -478,13 +478,13 @@ pm_assembly_lines_building_furniture_manufactory_furniture = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3.28
 			state_pollution_generation_add = 10
 		}
 	}
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 3.28
 			# input goods
 			goods_input_copper_add = 1.23
 			goods_input_oil_add = 6.15
@@ -783,7 +783,6 @@ pm_watertube_boiler_building_paper_mill_paper = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4.81
 			state_pollution_generation_add = 5
 		}
 	}
@@ -798,6 +797,7 @@ pm_watertube_boiler_building_paper_mill_paper = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 4.81
 			# input goods
 			goods_input_coal_add = 7.21
 		}
@@ -812,7 +812,6 @@ pm_rotary_valve_engine_building_paper_mill_paper = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 4.81
 			state_pollution_generation_add = 10
 		}
 	}
@@ -827,6 +826,7 @@ pm_rotary_valve_engine_building_paper_mill_paper = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 4.81
 			# input goods
 			goods_input_coal_add = 14.41
 		}
@@ -865,7 +865,6 @@ pm_watertube_boiler_building_steel_mill_steel = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3.73
 			state_pollution_generation_add = 5
 		}
 	}
@@ -876,6 +875,7 @@ pm_watertube_boiler_building_steel_mill_steel = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 3.73
 			# input goods
 			goods_input_coal_add = 7.22
 		}
@@ -890,7 +890,6 @@ pm_rotary_valve_engine_building_steel_mill_steel = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 3.73
 			state_pollution_generation_add = 10
 		}
 	}
@@ -901,6 +900,7 @@ pm_rotary_valve_engine_building_steel_mill_steel = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 3.73
 			# input goods
 			goods_input_coal_add = 14.43
 		}
@@ -915,7 +915,6 @@ pm_watertube_boiler_building_motor_industry_motor = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.73
 			state_pollution_generation_add = 5
 		}
 	}
@@ -926,6 +925,7 @@ pm_watertube_boiler_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.73
 			# input goods
 			goods_input_coal_add = 4.1
 		}
@@ -941,7 +941,6 @@ pm_rotary_valve_engine_building_motor_industry_motor = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.73
 			state_pollution_generation_add = 10
 		}
 	}
@@ -952,6 +951,7 @@ pm_rotary_valve_engine_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.73
 			# input goods
 			goods_input_coal_add = 8.2
 		}
@@ -966,7 +966,6 @@ pm_assembly_lines_building_motor_industry_motor = {
 	texture = "gfx/interface/icons/production_method_icons/assembly_lines.dds"
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.19
 			state_pollution_generation_add = 15
 		}
 	}
@@ -977,6 +976,7 @@ pm_assembly_lines_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.19
 			# input goods
 			goods_input_copper_add = 0.82
 			goods_input_oil_add = 4.1
@@ -1105,7 +1105,6 @@ pm_rotary_valve_engine_building_arms_industry_arms = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1.6
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1116,6 +1115,7 @@ pm_rotary_valve_engine_building_arms_industry_arms = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 1.6
 			goods_input_coal_add = 8.33
 		}
 
@@ -1129,7 +1129,6 @@ pm_assembly_lines_building_arms_industry_arms = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 1.6
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1140,6 +1139,7 @@ pm_assembly_lines_building_arms_industry_arms = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 1.6
 			goods_input_copper_add = 0.83
 			goods_input_oil_add = 4.16
 			goods_input_electricity_add = 4.16
@@ -1157,7 +1157,6 @@ pm_rotary_valve_engine_building_arms_industry_artillery = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.05
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1168,6 +1167,7 @@ pm_rotary_valve_engine_building_arms_industry_artillery = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.05
 			goods_input_coal_add = 9.85
 		}
 
@@ -1181,7 +1181,6 @@ pm_assembly_lines_building_arms_industry_artillery = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.05
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1192,6 +1191,7 @@ pm_assembly_lines_building_arms_industry_artillery = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.05
 			goods_input_copper_add = 0.98
 			goods_input_oil_add = 4.92
 			goods_input_electricity_add = 4.92
@@ -1209,7 +1209,6 @@ pm_rotary_valve_engine_building_munition_plant_munition = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.95
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1220,6 +1219,7 @@ pm_rotary_valve_engine_building_munition_plant_munition = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.95
 			goods_input_coal_add = 11.07
 		}
 
@@ -1233,7 +1233,6 @@ pm_assembly_lines_building_munition_plant_munition = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 2.95
 			state_pollution_generation_add = 10
 		}
 	}
@@ -1244,6 +1243,7 @@ pm_assembly_lines_building_munition_plant_munition = {
 
 	building_modifiers = {
 		workforce_scaled = {
+			goods_input_engines_add = 2.95
 			goods_input_copper_add = 1.11
 			goods_input_oil_add = 5.54
 			goods_input_electricity_add = 5.54
