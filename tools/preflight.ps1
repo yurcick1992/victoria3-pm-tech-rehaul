@@ -2115,6 +2115,19 @@ function Test-LmL58 {
     Invoke-ModLint 'L58' 'the built map carries every slot of the book' 'lint_map_slots.mjs' 'the later emitter must edit the copy in this build (emit_deposit_slots.mjs reads it since 2026-11-25), never vanilla''s'
 }
 
+function Test-LmL59 {
+    <#
+      L59 - A GOODS OR EMPLOYMENT LINE OF A METHOD OUTSIDE ITS building_modifiers (found 2026-11-28, BUGS_AND_FIXES 2026-11-28).
+      goods_input/output_*_add and building_employment_*_add act only inside a method's building_modifiers; in state_modifiers or
+      country_modifiers they load without an error and do nothing. emit_secondaries wrote the engines of 17 factory power lines into
+      vanilla's pollution block (state_modifiers.workforce_scaled) in every 1.2 book from m12-first to 1.2.d5 (58eb825a): those methods
+      charged neither tools nor engines (a kept 1.2.d4 save, 1921: 373 such buildings, none buying engines).
+      DETECTOR: tools/lint_pm_modifier_scope.mjs on the BUILT mod's production methods.
+      Proven 2026-11-28: 17 ERRORs and exit 1 on the 1.2.d5 build, 0 on vanilla 1.15.2's 450 methods, 0 on the fixed 1.2.d5.1 build.
+    #>
+    Invoke-ModLint 'L59' 'a goods or employment line of a method outside its building_modifiers' 'lint_pm_modifier_scope.mjs' 'write the line into the method''s building_modifiers (emit_secondaries toEngines edits only that block since 2026-11-28)'
+}
+
 function Test-LmL51 {
     <#
       L51 - A DATA-SYSTEM FUNCTION THE INSTALLED ENGINE NO LONGER REGISTERS (found 2026-11-12, GAME_UPDATE_1_15_1 V18).
@@ -2496,7 +2509,9 @@ $CHECKS = @(
     # L57 reads the BUILT mod: a rung's method carries its vanilla method's non-goods effects (an artifact check).
     @{ Id = 'L57'; Artifact = $true;  Fn = { Test-LmL57 } },
     # L58 reads the BUILT map (an artifact check).
-    @{ Id = 'L58'; Artifact = $true;  Fn = { Test-LmL58 } }
+    @{ Id = 'L58'; Artifact = $true;  Fn = { Test-LmL58 } },
+    # L59 reads the BUILT production methods (an artifact check).
+    @{ Id = 'L59'; Artifact = $true;  Fn = { Test-LmL59 } }
 )
 if ($RepoOnly) { $CHECKS = @($CHECKS | Where-Object { -not $_.Artifact }) }
 if ($Only) {

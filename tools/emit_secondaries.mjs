@@ -118,16 +118,24 @@ const tierName = new Map();   // a tier-scaled line's key -> its tier label ("Ti
 const ENGINES = !!cfg.power_lines_engines;
 const POWER_LINE = /^(pm_assembly_lines_|pm_rotary_valve_engine_|pm_watertube_boiler_)/;
 const enginesConverted = [];
+// ⚠ Only the method's `building_modifiers` is touched (BUGS_AND_FIXES 2026-11-28, landmine L59): vanilla's power lines carry a
+//   `state_modifiers = { workforce_scaled = { state_pollution_generation_add … } }` block BEFORE `building_modifiers`, and until
+//   2026-11-28 the engines went into the first `workforce_scaled` of the method — the state's — where the engine drops a goods input
+//   without a word (18 methods in every 1.2 book from m12-first to 1.2.d5 `58eb825a` charged neither tools nor engines).
 const toEngines = (nb, src) => {
   if (!ENGINES || !POWER_LINE.test(src)) return nb;
-  const m = nb.match(/goods_input_tools_add\s*=\s*(-?[0-9.]+)/); if (!m) return nb;
+  const at = nb.search(/building_modifiers\s*=\s*\{/);
+  if (at < 0) return nb;
+  const head = nb.slice(0, at); let bm = nb.slice(at);
+  const m = bm.match(/goods_input_tools_add\s*=\s*(-?[0-9.]+)/); if (!m) return nb;
   const eng = +(+m[1] * (PRICE.tools / PRICE.engines)).toFixed(2);
-  let out = nb.replace(/\n?[ \t]*goods_input_tools_add\s*=\s*-?[0-9.]+[^\n]*/, '');
-  if (/goods_input_engines_add/.test(out)) out = out.replace(/(goods_input_engines_add\s*=\s*)(-?[0-9.]+)/, (_, a, q) => a + (+q + eng).toFixed(2));
-  else out = out.replace(/(workforce_scaled\s*=\s*\{)/, `$1\n\t\t\tgoods_input_engines_add = ${eng}`);
-  if (!/goods_input_engines_add/.test(out)) throw new Error(`emit_secondaries: ${src}: tools → engines found no workforce_scaled block to write into`);
+  bm = bm.replace(/\n?[ \t]*goods_input_tools_add\s*=\s*-?[0-9.]+[^\n]*/, '');
+  if (/goods_input_engines_add/.test(bm)) bm = bm.replace(/(goods_input_engines_add\s*=\s*)(-?[0-9.]+)/, (_, a, q) => a + (+q + eng).toFixed(2));
+  else bm = bm.replace(/(workforce_scaled\s*=\s*\{)/, `$1\n\t\t\tgoods_input_engines_add = ${eng}`);
+  if (!/goods_input_engines_add/.test(bm)) throw new Error(`emit_secondaries: ${src}: tools → engines found no building_modifiers workforce_scaled block to write into`);
+  if (/goods_(input|output)_/.test(head)) throw new Error(`emit_secondaries: ${src}: a goods modifier sits outside building_modifiers`);
   enginesConverted.push(`${src}: tools ${m[1]} → engines ${eng}`);
-  return out;
+  return head + bm;
 };
 
 // ⭐⭐ NARRATIVE COMPATIBILITY, PAIR BY PAIR (user-ruled 2026-10-02, BALANCE_FRAMEWORK §10.93): "ensure that all secondary and automation
