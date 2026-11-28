@@ -86,6 +86,8 @@ const bookCache = new Map();
 function bookOf(runDir) {
   let p = null;
   if (runDir) for (const f of [path.join(runDir, 'build_state.json'), path.join(path.dirname(runDir), 'build_state.json')]) if (fs.existsSync(f)) { try { const b = JSON.parse(fs.readFileSync(f, 'utf8')); p = b.deterministic?.mod_under_test?.built_from_config || b.deterministic?.built_from_config; if (p) break; } catch {} }
+  // an overlay arm (vanilla + a probe overlay, e.g. tools/testbed/overlays/*.json) names its overlay here, not a book: read it as vanilla (2026-11-28)
+  if (p) { try { if (!Array.isArray(JSON.parse(fs.readFileSync(p, 'utf8')).industries)) p = null; } catch { p = null; } }
   const key = p || '(vanilla)'; if (bookCache.has(key)) return bookCache.get(key);
   const cfg = p ? JSON.parse(fs.readFileSync(p, 'utf8')) : REFCFG; const mfg = new Set(), cost = new Map(), ind = new Map(), dep = new Set();
   // L55: REVIEWED — every industry but the tiered deposits is the manufacturing sector as before (NEVER_IND out); the deposits are mines

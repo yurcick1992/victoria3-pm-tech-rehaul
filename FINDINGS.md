@@ -456,6 +456,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F308 | A profit-following production-method AI by defines alone (`PROFIT_FACTOR` 100, `PRODUCED_VALUE_FACTOR` 0, `EMPLOYMENT_CHANGE_FACTOR` 0; base value and stickiness vanilla's): on 12 saves 1867–1929, vanilla and `1.2.d3`, its departures from vanilla's choices are better by profit 85% of the time outside the urban centres (labour-short states 83%, the mod's 93%; terrible 2%), world GDP +4–10% in a year and +12–16% in five, U\* 1–5 points lower; every labour term does worse where labour is short, the stronger the worse; non-productive buildings stay vanilla's (the employment term off alone moves passenger trains); the urban centres depart the wrong way by our pricing and the mod's electric streetlights go dark (−46% lit levels in five years) | sessions 20261126_235137 (runs 1–6), 20261127_003151 (30), 20261127_031555 (33), 20261126_221417 (8); engine probes from saves | high on decisions outside the urban centres and on the labour terms; medium over a century (none played); medium-low on the urban centres | here |
 | F309 | The per-method AI field: game 1.15.2 rejects the documented `ai_weight` at load; `ai_value` works, as the method's own base value (`ai_value` 1,000 is bit-identical to none; additive). Railways complete on a small value; street lighting stalls in the large urban centres, whose loss scales with size; on the mod's own streetlights profit 10 + 50,000 lights about a third of the dark levels, profit 1 + 50,000 three-quarters, other decisions as A's. Under proposition A, `ai_value` 10,000 on steel passenger carriages takes a railway from none or wooden to steel within a year (10 → 1,521 levels from 1917); street lighting moves only at 1,000,000 and only partly (dark levels −14% in a year from 1928), public transport back to vanilla levels; other methods move 0.9–1.1% (chaos 3–5%) | engine probes, n = 1 per arm and save |
 | F310 | `1.2.d4` overheats: both centuries past the barrier (the USA), world GDP 1.41× and 1.31× vanilla, ahead from 1856 (gas lights, farms off tools, luxury lines); the weighted methods on the latest in 94–99% of eligible levels. `1.2.d5`'s street lighting, recipe-probed from d4's 1914 and 1928 saves: dark levels −22 to −26% in a year against d4, lit centres' profit +55–62 (gas) and +15 (electric) a level a week net of the dark drift | 2 centuries; 4 one-year recipe probes, n = 1 |
+| F311 | Vanilla 1.15.2 with the profit-only production-method AI (the three defines of `1.2.d4`, no method weights), four centuries: world GDP 1.18× vanilla’s (1.00–1.32), ahead from the 1850s and 1.44× around 1906; all four past the barrier (vanilla 4 of 8); U\* in 1913 the USA 1.0% against 28.8%, Germany 0.6% against 38.3%, the world 35.2% against 53.0%; vanilla’s employment term buys automation that loses money (steam donkeys, rail transport, rotary valve engines, chainsaws, farm tools), and without it manufacturing adds 1.58× and extraction 1.44× vanilla’s value added by 1910; without weights the urban centres drop public transport (11,727 levels without against 1,055) | 4 centuries against vanilla 1.15.2 n = 8 |
 
 ---
 
@@ -26033,3 +26034,88 @@ Their output price falls from 0.82 to 0.52 of base (0.85 → 0.58). The lighting
 **What it does NOT say.**
 - One year each, n = 1 per leg. Whether the no-weights lit share keeps rising in later years is unread.
 - The dark centres' counterfactual under lighting comes from the weighted leg's centres, a selected set.
+
+## F311 — VANILLA WITH A PROFIT-ONLY PRODUCTION-METHOD AI GROWS MUCH FASTER: WORLD GDP 1.18× VANILLA 1.15.2 (1.00–1.32), 1.44× AROUND 1906, U\* IN 1913 FAR BELOW VANILLA'S (THE USA 1.0% AGAINST 28.8%); ALL FOUR CENTURIES PAST THE BARRIER; VANILLA'S EMPLOYMENT TERM BUYS AUTOMATION THAT LOSES MONEY, AND WITHOUT IT MANUFACTURING AND EXTRACTION ADD 1.4–1.6× VANILLA'S VALUE ADDED BY 1910; WITHOUT METHOD WEIGHTS THE URBAN CENTRES DROP PUBLIC TRANSPORT (2026-11-28; 4 centuries)
+
+**Arm, n, span, session.** `{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json}`: vanilla 1.15.2 + telemetry + one
+defines file, `PRODUCTION_METHOD_PROFIT_FACTOR` 1, `PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` 0, `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR`
+0 (the three defines of `1.2.d4`, §10.138; no method weights). Not a book of ours and not a control. n = 4, 1836.1.1 → 1936.1.1, yearly
+saves, session `20261127_200323_g1152-vanilla-pmprofit-n4` (2026-11-27 20:03 → 11-28 07:14), a fixed-n batch (the user: *"go with n=4 on
+vanilla + our PM config change, I want to show the world just how bad vanilla choices are"*, with "profit only, no weights"). Two crashes
+(run 1 at 1860.3, run 4 at 1920.4), each resumed from its own autosave. Read against vanilla 1.15.2's eight centuries
+(`20261119_210048_g1152-vanilla8`, VANILLA_REF), played alone eight days earlier. Ledger claude.ai/artifact/FhA4qHGYwPCXvdVsgavHcn.
+
+**The predictions in the schedule, against the result.** World GDP 1.15–1.35× at the end, every run above vanilla's median: 1.18× on the
+median, runs 1.00 / 1.13 / 1.23 / 1.32 (run 1 sits on vanilla's median). Lower U\* in 1913 and at the end, more runs past the barrier than
+vanilla's 4 of 8: both, 4 of 4. The weighted groups about as dark as vanilla's or darker: street lighting slightly less dark (more gas),
+public transport far darker, passenger trains fewer. Play time within a few percent: ×0.970 (directional, different days).
+
+**The register** (`criteria.mjs --consensus all`, the median of all four; not the ruled form, every run past the barrier):
+
+| line | this arm | vanilla 1.15.2 (n = 8) |
+|---|---|---|
+| world GDP ÷ vanilla, 1932–36 | 1.18× (1.00–1.32) | 1.00× (0.88–1.16) |
+| the barrier | 4 of 4 past: GBR 1.60, FRA 3.69, USA 5.33, GBR 3.32 (1927–36) | 4 of 8 past (GBR 1.15–2.22) |
+| U\* the USA, 1913 · the end | 1.0% · 0.8% | 28.8% · 1.1% |
+| U\* Britain, 1913 · the end | 1.6% · 0.6% | 4.9% · 0.6% |
+| U\* Germany, 1913 · the end | 0.6% · 0.5% | 38.3% · 2.8% |
+| U\* the world, 1913 · the end | 35.2% · 24.2% | 53.0% · 36.8% |
+| U\* the shortlist, 1913 · the end | 8.7% · 4.1% | 29.7% · 9.2% |
+| industry prices 1935 ÷ 1900 | 0.93 | 0.89 |
+| members above 0.5 GDP in 1935–36 · the hoard above half GDP | 2.5 · 1.535 | 1.5 · 0.163 |
+| pool ÷ GDP (H), the world · the shortlist | 0.90 · 1.99 | 0.28 · 0.41 |
+| productive workers per head (W) ÷ vanilla, world · shortlist | 1.26 · 1.15 | 1.00 |
+| the loss (§10.123) | 22.04 | 12.38 |
+
+World GDP by decade ÷ vanilla: 1846 1.02 · 1856 1.04 · 1866 1.10 · 1876 1.18 · 1886 1.34 · 1896 1.41 · 1906 1.44 · 1916 1.33 · 1926 1.30 ·
+1936 1.12. GDP at base prices 1.15×. Germany forms in every run (1859, 1870, 1927, 1875).
+
+**Where the output comes from** (world value added at base prices, £M a year, the median of runs; GDP as displayed):
+
+| | 1880 vanilla · this | 1910 vanilla · this (÷) | 1935 vanilla · this (÷) |
+|---|---|---|---|
+| GDP displayed | 1,087 · 1,350 | 2,407 · 3,345 (1.39) | 4,785 · 5,466 (1.14) |
+| manufacturing | 179 · 270 | 636 · 1,005 (1.58) | 1,569 · 1,969 (1.25) |
+| extraction | 210 · 292 | 614 · 886 (1.44) | 1,333 · 1,438 (1.08) |
+| agriculture | 585 · 682 | 1,165 · 1,412 (1.21) | 1,981 · 2,001 (1.01) |
+| urban centres | 83 · 95 | 270 · 293 (1.08) | 624 · 565 (0.90) |
+| railways | 14 · 11 | 46 · 28 (0.61) | 92 · 38 (0.42) |
+| subsistence | 203 · 182 | 165 · 123 (0.74) | 118 · 88 (0.75) |
+
+**The mechanism: the methods that move** (world levels, the median of runs, 1935, vanilla → this arm): coal mines without steam automation
+303 → 2,741 (steam donkeys 3,349 → 210, rail transport 3,174 → 540); iron mines without steam automation 242 → 2,651 (steam donkeys 2,638 →
+293); logging camps without equipment 503 → 3,751 (chainsaws 1,859 → 112); tool workshops without automation 119 → 2,863 (rotary valve
+engines 2,600 → 106); steel mills without automation 21 → 1,949 (rotary valve engines 1,746 → 67); textile mills on traditional looms 41 →
+1,825; wheat farms without tools 100 → 1,829; ranches on standard fences 142 → 2,132. The same direction from 1880. Vanilla's score
+multiplies a method up by `EMPLOYMENT_CHANGE_FACTOR` (2.0) × the share of labour it saves (×3 where no labour is free); F308's probes read
+its departures from profit as mostly that term. Without it the buildings keep the labour-heavy method, buy fewer engines and tools, and
+employ more people: W 1.26× and U\* far lower, and the displayed GDP (value added) higher because less of the output goes back as
+intermediate goods.
+
+**The weighted groups, without weights** (world levels in 1935, none / middle / latest, vanilla → this arm; `uclev.mjs`): public transport
+1,055 / 6,398 / 11,609 → 11,727 / 7,874 / 448 (motor carriages on 3% of the levels whose country holds them, against 84%); street lighting
+18,544 / 1,362 / 79 → 15,186 / 5,918 / 232 (gas on 13% of the eligible, against 5%); passenger trains 1,531 / 2,404 / 218 → 1,700 / 1,139 /
+105. Public transport loses money at its own prices, so the profit AI turns it off.
+
+**Readings beside the register.** Misplaced capital 19.0% of the century's new capital against vanilla's 16.7% (`misplaced_capital.mjs`,
+gross; the larger pools find no better use). Technology: Britain 170.3 technologies against 169.3, the USA 169.8 against 167.5; the anchors
+as vanilla's. Input-price red flags on the order books: 157 problem market-years of 800 (73–240) against vanilla's 161 (111–202), led by
+automobiles (British 14.8 problem years a run) where vanilla's are Japanese engines and paper. Play time ×0.970 of vanilla's, a different
+day (directional).
+
+**Against the mod.** `1.2.d4`, the mod with the same three defines plus weights, ends at 1.36× vanilla against its predecessor `1.2.d3`'s
+0.90× (F310); vanilla with the defines alone 1.18×. Both overheat; the mod's books have more labour-saving choices to decline (every rung's
+secondary and automation lines) and d4 also carried the weights, so the two ratios are not one effect.
+
+**Confidence.** High on the direction: four of four runs, every one at or above vanilla's median, the gap present from the 1850s, the
+method shifts the same in every run. Medium on the size (n = 4, the runs spread 1.00–1.32).
+
+**What it does NOT say.**
+- That the profit-only AI plays vanilla "better" for a player: it maximises each building's profit, and here the economy outgrows its
+  investment loop in every run (4 of 4 past the barrier against vanilla's 4 of 8). It says vanilla's choices are not profit-maximising and
+  cost growth; not that the employment term has no purpose.
+- Which of the two terms (produced value, employment) carries the gain: both are off here; F308's probes put most of it on the employment term.
+- Anything about the urban centres' or railways' intended methods beyond their being unprofitable at realised prices for most levels.
+- Play time as a cost: the vanilla runs played on other days.
+- **The ledger form:** the tier and research-entry panels are not read (no book of ours); this is the first ledger of an overlay arm
+  (`fill_nobook.mjs`, ledger README §4).

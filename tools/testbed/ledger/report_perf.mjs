@@ -79,7 +79,7 @@ for (const rp of runDirs) {
   const bs = join(rp, 'build_state.json');
   if (existsSync(bs)) { try { arm = JSON.parse(readFileSync(bs, 'utf8'))?.deterministic?.arm ?? null; } catch { } }
   const setup = basename(rp).replace(/^run\d+_/, '');
-  const isVanilla = arm === 'control' || /vanilla|control/i.test(setup);
+  const isVanilla = arm === 'control' || (!arm && /vanilla|control/i.test(setup));   // the folder name only when build_state names no arm: an overlay setup called vanilla_* is not a control (2026-11-28)
 
   const sd = join(rp, 'save_summaries');
   const series = [];

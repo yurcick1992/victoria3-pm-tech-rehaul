@@ -1601,7 +1601,8 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   group's usable runs against `lib_runs.VANILLA_REF` (wall clock against `VANILLA_WALL_REF`), output in `ledger/<outName>`; stops on more
   than one config family (`ALLOW_MIXED=1`). Then the prose by hand, `fill_assemble.mjs`, `fill_verify.mjs <outDir>` (exit 0 = publishable).
   Traps: one `<book>` serves costs, tiers and labels (pass the one most runs used); `input_price_flags` reads whole sessions only; never
-  edit the script while it runs.
+  edit the script while it runs. An arm with no book of ours (vanilla + an overlay): `ledger/fill_nobook.mjs <outDir> "<reason>"` after
+  `fill_assemble`, and the steps that read tiers fail as they must (ledger README §4, 2026-11-28).
 - **`ledger/report_perf.mjs`** `<sessionDir|runDir> [...] [--json] [--bins N] [--wall play|meta]` — wall clock against vanilla: the total
   play time (the grade) and pop-matched s per in-game year (the diagnostic); play time from `lib_wall` by default. `fill_build_perf.mjs`
   turns it plus `wall_clusters.json` into the play-time block (and its per-session ratios).

@@ -295,7 +295,7 @@
       "means": "technologies held per era"
     },
     {
-      "id": "t-je-w",
+      "id": "t-je-w", "bookOnly": true,
       "minRows": 3,
       "means": "journal entries by stage"
     },
@@ -325,7 +325,7 @@
       "means": "technologies held, selection"
     },
     {
-      "id": "t-je-s",
+      "id": "t-je-s", "bookOnly": true,
       "minRows": 2,
       "means": "journal entries, selection"
     },
@@ -335,12 +335,12 @@
       "means": "tier employment by era, selection"
     },
     {
-      "id": "t-empb2",
+      "id": "t-empb2", "bookOnly": true,
       "minRows": 4,
       "means": "old rungs beside their replacement, world + shortlist pool"
     },
     {
-      "id": "t-wempb2",
+      "id": "t-wempb2", "bookOnly": true,
       "minRows": 4,
       "means": "old rungs beside their replacement, selection"
     },
@@ -360,22 +360,22 @@
       "means": "industry composition of the selection (VA)"
     },
     {
-      "id": "t-obs",
+      "id": "t-obs", "bookOnly": true,
       "minRows": 5,
       "means": "obsolescence, in-market vs trade (world)"
     },
     {
-      "id": "t-wobs",
+      "id": "t-wobs", "bookOnly": true,
       "minRows": 3,
       "means": "obsolescence, in-market vs trade, selection"
     },
     {
-      "id": "t-oldp",
+      "id": "t-oldp", "bookOnly": true,
       "minRows": 4,
       "means": "do old plants die? per industry, world (2026-10-29)"
     },
     {
-      "id": "t-woldp",
+      "id": "t-woldp", "bookOnly": true,
       "minRows": 2,
       "means": "do old plants die? per industry, the selection (the shortlist by default)"
     }

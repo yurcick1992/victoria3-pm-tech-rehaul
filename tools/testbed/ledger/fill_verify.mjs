@@ -26,6 +26,13 @@ const M = JSON.parse(readFileSync(join(HERE, 'fill_manifest.json'), 'utf8'));
 
 if (!existsSync(REPORT)) { console.error('no REPORT.html in ' + DIR); process.exit(1); }
 const html = readFileSync(REPORT, 'utf8');
+// ⭐ A LEDGER OF AN ARM WITH NO BOOK OF OURS (2026-11-28: vanilla + a production-method AI overlay). The manifest marks the panels
+//   that read only the mod's tiered rungs and research entries `bookOnly`; an out dir holding no_book.json ({"reason": "..."}) is
+//   excused from exactly those, provided each one sits in the page as a hidden table inside a card that says "Not read". Printed below.
+const NOBOOK = existsSync(join(DIR, 'no_book.json')) ? JSON.parse(readFileSync(join(DIR, 'no_book.json'), 'utf8')) : null;
+if (NOBOOK && !NOBOOK.reason) { console.error('no_book.json must give a reason'); process.exit(1); }
+const EXCUSED = new Set(NOBOOK ? M.tables.filter(t => t.bookOnly).map(t => t.id) : []);
+const excusedMiss = [...EXCUSED].filter(id => { const at = html.indexOf(`<table id="${id}" hidden></table>`); return at < 0 || !/<p class="dim">Not read:/.test(html.slice(Math.max(0, at - 700), at)); });
 // HTML comments are MAINTAINER notes, not reader-facing prose: the template's own warning about
 // stale text names the batch it was written against, and flagging that would train everyone to
 // ignore this gate. Scan the visible document for tokens and staleness; run the full file for JS.
@@ -34,6 +41,8 @@ const visible = html.replace(/<!--[\s\S]*?-->/g, '');
 const fails = [], warns = [];
 const fail = (what, fix) => fails.push({ what, fix });
 const warn = (what) => warns.push(what);
+if (NOBOOK) { console.log(`  no book (no_book.json: ${NOBOOK.reason}) — excused, the panels of the mod's own tiers and research entries: ${[...EXCUSED].join(" ")}`);
+  for (const id of excusedMiss) fail(`table #${id} is excused only as a hidden table under a "Not read:" card`, "replace its card with the note (see no_book.json)"); }
 
 // ---------------------------------------------------------------- 1. tokens ----
 for (const t of M.tokens) {
@@ -103,7 +112,7 @@ try { (0, eval)(blocks); }
 catch (e) { fail('the page THREW while rendering: ' + e.message, 'one renderer failing blanks everything after it — guard it, do not reorder'); }
 
 const rowsOf = (el) => el.children.length + (String(el.innerHTML).match(/<tr/g) || []).length;
-for (const t of M.tables) {
+for (const t of M.tables) { if (EXCUSED.has(t.id)) continue;
   const el = reg.get(t.id);
   if (!el) { fail(`table #${t.id} was never rendered (${t.means})`, 'its renderer did not run'); continue; }
   const n = rowsOf(el);
@@ -130,7 +139,7 @@ const digitless = s => String(s).replace(/<[^>]*>/g, ' ')      // strip tags
   .replace(/\b1[6-9]\d\d(?:s|–1[6-9]\d\d)?\b/g, ' ')            // years and year ranges
   .replace(/\b(?:19|20)\d\d\b/g, ' ');
 for (const [id, el] of reg) {
-  if (/^t-/.test(id) && !id.includes(':')) {
+  if (/^t-/.test(id) && !id.includes(":") && !EXCUSED.has(id)) {
     const rows = el.children.filter(r => r.innerHTML && !/<th[\s>]/.test(r.innerHTML));
     if (!rows.length) { if (!M.tables.some(t => t.id === id)) warn(`table #${id} rendered no data rows`); continue; }
     const hasData = rows.some(r => /[1-9]/.test(digitless(r.innerHTML)));

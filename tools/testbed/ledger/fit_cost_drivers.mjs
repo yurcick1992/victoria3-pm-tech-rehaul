@@ -83,7 +83,7 @@ function buildPool() {
         pts.push({ year: +s.year.toFixed(3), spy: +(dw / dy).toFixed(3), pops: s.pops, pop: s.pop, gdp: s.gdp, levels: s.levels, nbld: s.nbld });
       }
       out.push({ label: sess + '/' + rd, setup, cadence,
-        isVanilla: arm === 'control' || /vanilla|control/i.test(setup),
+        isVanilla: arm === 'control' || (!arm && /vanilla|control/i.test(setup)),
         endPops: series.at(-1)?.pops ?? null, endLevels: series.at(-1)?.levels ?? null, endNbld: series.at(-1)?.nbld ?? null, pts });
       process.stderr.write(`\r  pooled ${out.length} runs`);
     }

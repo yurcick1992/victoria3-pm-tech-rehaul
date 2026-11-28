@@ -228,6 +228,18 @@ zeroes, not nonsense.
 The gate was proven by deliberate breakage in each class (a stale string, an emptied const, an unfilled token, a renderer made to throw).
 Re-prove it the same way after changing the checker.
 
+**An arm with no book of ours** (2026-11-28: vanilla + an overlay, first the profit-only method AI, FINDINGS F311). The mod's own tier and
+research-entry panels have nothing to read there; the manifest marks those eight tables `bookOnly` (`t-je-w`, `t-je-s`, `t-empb2`,
+`t-wempb2`, `t-obs`, `t-wobs`, `t-oldp`, `t-woldp`). After `fill_assemble`, run `node tools/testbed/ledger/fill_nobook.mjs <outDir>
+"<reason>"`: it writes `no_book.json` and replaces each card holding those tables with a "Not read" note that keeps them as hidden tables.
+The gate then excuses exactly the `bookOnly` tables, prints which, and only in that form. Proven both ways on 2026-11-28: the unstripped
+page with `no_book.json` fails (8 tables not in the note form), the stripped page without it fails (11 problems), the two together pass,
+and the `1.2.d4` ledger still passes. The fill itself on such an arm: `MOD_BUILD` a control build (`build.ps1 -ControlOnly -SaveTo vanctl
+-NoDeploy`); `fill_tierchoice`, `fill_obsolescence` and `fill_deposits` fail as they must (write `tierchoice.json` as `{"rows":[],"dec":[],
+"cap":"not read"}` and `obsolescence.json` from `lib_obsolescence` directly); `misplaced_capital.mjs` without `--mod-map` (it reads an
+overlay path as vanilla since 2026-11-28); `report_perf.mjs` takes the arm from `build_state.json` before the folder name (an overlay
+setup called `vanilla_*` is not a control).
+
 ---
 
 ## 5. Publish
