@@ -106,7 +106,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.136 | `1.2.d2.1` canonised: the dam slots back on the map (F298's repair), the state floor (a deposit rung keeps the 1836 levels of every state of a split region: Kenya 7 → 8, South Australia 6 → 8 Simple Fishing slots), the pool-size term of §10.135 now, a debug build's name without brackets; a five-year probe, then a fixed n = 3 | in force; the canon on 2026-11-25 (`cdd438f6`), superseded the same day by `1.2.d3` |
 | 10.137 | `1.2.d3` canonised: the economy cooled by capital cost — cost slope C 2.0 → 2.2 and `cost1` 1.2 on every manufacturing rung, the desire ladder 413 / 1000 / 2420 / 5856 with it; A 2.35, B 1.64, in1 1.2 unchanged; extraction left as it is; a fixed n = 2 | in force; the canon since 2026-11-25 (`26524bbd`); measured by F304 (n = 2: world GDP 1.00×, no run past the barrier) |
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
-| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) ; .2 (2026-11-28, after F310–F312): factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points, method weights only on the two passenger carriages (20,000 each) | in force; the canon since 2026-11-28 (`58eb825a`, amended from `578ea3ca`, itself from the probed draft `d391a9e7`); not measured |
+| 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) ; .2 (2026-11-28, after F310–F312): factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points, method weights only on the two passenger carriages (20,000 each) | in force; .3: the canon since 2026-11-28 `1.2.d5.1` (`4cef9fda`), 1.2.d5's book with the power lines' engines fixed (L59); not measured |
+| 10.140 | a standing check: in a labour-short high-tech country almost any automation must be very good economically at building level, i.e. wages must rise enough under shortage; read in every batch until the 1.2 config-tuning arc ends and on every game update | in force; the reader to build (F313 the first reading) |
 
 ---
 
@@ -7113,3 +7114,34 @@ tools/make_book12.mjs --prefix d5 --name 1.2.d5 --naval-lowered 1 --tech-pass 2 
 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.5 --ai-ladder 413,1000,2420,5856 --pm-ai c20 --lighting d5 --agri-cost 400`
 (`--agri-cost` and `--pm-ai c20` are new; their defaults regenerate every earlier book). Built; its batch first waited for the user's go-ahead
 (*"Build now, but don't launch the runs"*), then a fixed n = 6 (*"Go with n=6 on this config instead"*, 2026-11-28; `g1152_1.2.d5_n6.json`).
+
+**§10.139.3 — `1.2.d5.1` canonised: 1.2.d5's book built with the power lines' engines where the engine reads them (2026-11-28).** The first
+1.2.d5 batch (`20261128_151332_g1152-1.2.d5-n6`) was stopped after one finished century: reading the automation methods for §10.140, Claude found that
+every 1.2 book from `m12-first` to `1.2.d5` wrote the engines of 17 factory power lines (§10.116 ruling 8: their tools become engines) into vanilla's
+state pollution block, where the game drops a goods input without a word (BUGS_AND_FIXES 2026-11-28; a kept `1.2.d4` save of 1921: 373 such buildings,
+none buying engines). Those methods charged neither tools nor engines. The user: *"Stop, fix, relaunch"*, the number *"1.2.d5.1"*. `emit_secondaries.mjs`
+now edits only `building_modifiers`; landmine L59 (`lint_pm_modifier_scope.mjs`) fails a build with a goods or employment line elsewhere. The book is
+1.2.d5's, regenerated under its own name: `node tools/make_book12.mjs --prefix d51 --name 1.2.d5.1` with 1.2.d5's other flags; by field diff only
+records and `_debug_version`. `config/mod_config.1.2.d5.1.json` sha256 `4cef9fda261ad3a3680a…` (tree twin `1cbd94108867b8809e41…`), verbatim in
+`config/mod_config.json`. Its batch: a fixed n = 6 (`g1152_1.2.d5.1_n6.json`, `20261128_183605_g1152-1.2.d5.1-n6`). The stopped batch's one
+century stays a reading of the `1.2.d5` build, never pooled with `1.2.d5.1`'s.
+
+## 10.140 — a standing check: automation must pay under labour shortage (2026-11-28)
+
+The user, 2026-11-28: *"An important check for runs until we're out of the 'config tuning' arc (and likely — on any next patch) — is that whether
+wages raise fast enough on labour shortages to make automation effective. In a high-tech country, labour shortages must make almost any automation
+very good economically, on building level."*
+
+1. **What it asks.** In a country that is short of labour and holds the technology, almost every labour-saving method (factory automation, and by the
+   same reading every other method that trades jobs for goods) should be clearly profitable at building level: the wages it saves, at the wage the
+   building actually pays, well above the goods it adds, at its market's prices. That is a statement about the wage's response to shortage, not about
+   the AI: the AI follows profit (§2.4, §10.138), so automation is run where it pays.
+2. **When.** In every batch report until the config-tuning arc of mod 1.2 ends, and on every game update after it (ON_GAME_UPDATE: wages and hiring are
+   vanilla's mechanics, and 1.15 already moved them).
+3. **The reading** (Claude's proposal, to be built; not ruled): per country and decade, for the tracked countries, (a) U* beside the wage the
+   buildings pay (the save summaries' `salary_w` ÷ `staffing` and `base_wage`), (b) for every labour-saving method the country can run, its profit
+   gain a level a week at that wage and its market's prices, and (c) the share of eligible levels running it. The check reads (b) and (c) in the
+   countries under 5% U*.
+4. **First reading** (F313, from saves already on disk): with vanilla's method AI (vanilla 1.15.2, `1.2.d3`) 78–100% of eligible factory levels run
+   automation in Britain, the USA and France whatever their U*; under the profit-only AI (`1.2.d4`, vanilla + the profit AI) 13–64%, at U* 0–5%. In
+   `1.2.d4` run 1 Britain is at 0–1% U* from 1916 and its base wage rises 35% to 1936; buildings pay 0.83–0.97 of it. Directional, n = 2–4 an arm.

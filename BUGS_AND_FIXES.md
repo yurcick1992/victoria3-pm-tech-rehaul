@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-11-28 | the engines of 17 factory power lines were written into the state pollution block, where the game drops a goods input without a word | build/emitters | live | emit_secondaries.mjs toEngines; landmine L59 |
 | 2026-11-27 | the scheduler died silently (looking hung) in the book-parent probe check when the probe writer printed to stderr | testbed | live | lib_same_book.ps1 Add-DefinesProbeFile; any `& native 2>$null` under Stop |
 | 2026-11-19 | two owned building files shipped without a BOM since the 1.15 pass, and the smoke check called the lexer line naming them vanilla noise | build/emitters | live | emit_ai_value_adds.mjs write; landmine L53 |
 | 2026-11-12 | the downsizing reader would have priced a mod run's lost levels with vanilla's files alone when its build folder was gone | testbed/ledger | live | downsize_telemetry.mjs --mod-path; misplaced_capital run-folder groups |
@@ -152,6 +153,29 @@ appended oldest first after the July ones); no entry's text changed.
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
 
 ---
+
+## 2026-11-28 — the engines of 17 factory power lines went into the state pollution block, and the game dropped them
+
+**Symptom.** None that fails. Looking at the automation methods for the user's new standing check (does automation pay under labour shortage?), the built
+`pm_rotary_valve_engine_building_steel_mill_steel` showed `goods_input_engines_add = 3.73` inside `state_modifiers = { workforce_scaled = { … } }`, next
+to vanilla's `state_pollution_generation_add`, and no tools. A kept save of `1.2.d4` run 1 (1921) confirmed what the game makes of it: of 373 buildings
+running one of these methods none bought engines, their tools came only from other lines, and no other building in their states bought engines it
+should not. The game loads the line, logs nothing and applies nothing.
+
+**Root cause.** `toEngines` in `tools/emit_secondaries.mjs` (§10.116 ruling 8: the power lines' tools become engines, value for value) removed the tools
+line and then inserted the engines after the FIRST `workforce_scaled = {` of the method. Vanilla's rotary valve engines, watertube boilers and assembly
+lines carry a `state_modifiers` block with a `workforce_scaled` for pollution BEFORE `building_modifiers`, so on 17 of them the engines landed in the
+state's block: the rotary valve engine of steel, paper, motor, furniture, munition, arms and artillery, the watertube boiler of steel, paper, motor
+and furniture, and the assembly lines of arms, artillery, automotive, furniture, motor and munition. Those methods charged only their coal or
+electricity, neither tools nor engines, in every 1.2 book from `m12-first` to `1.2.d5` (`58eb825a`). The linters check goods and employment of
+legal combinations as the config describes them, not where the emitted line sits.
+
+**Fix.** `toEngines` edits only the method's `building_modifiers` and throws if a goods line sits outside it. The book is unchanged; the fixed build is
+`1.2.d5.1` (`4cef9fda`, the user's number).
+
+**Detect / prevent.** Landmine L59: `tools/lint_pm_modifier_scope.mjs` on the built mod fails on any `goods_input_*`, `goods_output_*` or
+`building_employment_*` line outside a method's `building_modifiers` (17 errors on the `1.2.d5` build, 0 on vanilla 1.15.2's 450 methods, 0 on
+`1.2.d5.1`). A transform that edits a vanilla block by regex must name the block it edits, not the first match.
 
 ## 2026-11-27 — the scheduler died silently in the book-parent probe check when the probe writer printed to stderr
 

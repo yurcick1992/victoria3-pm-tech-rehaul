@@ -458,6 +458,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F310 | `1.2.d4` overheats: both centuries past the barrier (the USA), world GDP 1.41× and 1.31× vanilla, ahead from 1856 (gas lights, farms off tools, luxury lines); the weighted methods on the latest in 94–99% of eligible levels. `1.2.d5`'s street lighting, recipe-probed from d4's 1914 and 1928 saves: dark levels −22 to −26% in a year against d4, lit centres' profit +55–62 (gas) and +15 (electric) a level a week net of the dark drift | 2 centuries; 4 one-year recipe probes, n = 1 |
 | F311 | Vanilla 1.15.2 with the profit-only production-method AI (the three defines of `1.2.d4`, no method weights), four centuries: world GDP 1.18× vanilla’s (1.00–1.32), ahead from the 1850s and 1.44× around 1906; all four past the barrier (vanilla 4 of 8); U\* in 1913 the USA 1.0% against 28.8%, Germany 0.6% against 38.3%, the world 35.2% against 53.0%; vanilla’s employment term buys automation that loses money (steam donkeys, rail transport, rotary valve engines, chainsaws, farm tools), and without it manufacturing adds 1.58× and extraction 1.44× vanilla’s value added by 1910; without weights the urban centres drop public transport (11,727 levels without against 1,055) | 4 centuries against vanilla 1.15.2 n = 8 |
 | F312 | Under the profit-following method AI a farm point earns about three times a factory point (`1.2.d4` 1935: £191 against £56; vanilla £127 against £57); farm jobs carry d4's early lead and much of its depeasantation (+13.6M farm workers over `1.2.d3` by 1886, +42.5M by 1935); arable land about 31% used, not the limit; within an industry the newest rung still pays back fastest (d4's aggregate t3-behind-t2 is a mix effect; automotive and the art academy the exceptions) | readings of 1.2.d4 n = 2, 1.2.d3 n = 10, vanilla n = 8; no game time |
+| F313 | Under the profit-only method AI factories automate little even at full employment: in 1935 13–60% of eligible factory levels run automation in Britain, the USA, France and Germany (vanilla + the profit AI 7–23%, `1.2.d4` 20–60%) against 91–100% with vanilla's method AI (vanilla 1.15.2, `1.2.d3`), at U* 0–1%; Britain's base wage rises 35% over 1916–36 at 0–1% U* (`1.2.d4` run 1). Also: 17 power lines of every 1.2 book to `1.2.d5` charged no engines (L59) | 2026-11-28; no game time (save summaries, one melted save) |
 
 ---
 
@@ -26185,3 +26186,58 @@ GDP for about ×1.40 on the average late factory) is the only measured analogue.
 **What it does NOT say.** What a farm cost rise does to grain prices and the food rungs. That the high plantation returns are a rent a cost
 rise will not touch (they are not land-limited at the world level, but specific crops may be in their few states). d4's readings are of a
 run past the barrier.
+
+## F313 — UNDER THE PROFIT-ONLY METHOD AI FACTORIES AUTOMATE LITTLE EVEN AT FULL EMPLOYMENT (1935: 7–60% OF ELIGIBLE LEVELS AGAINST 91–100% WITH VANILLA'S METHOD AI); BRITAIN'S WAGE RISES 35% OVER TWENTY YEARS AT 0–1% U*; AND 17 POWER LINES OF EVERY 1.2 BOOK TO `1.2.d5` CHARGED NO ENGINES (2026-11-28; no game time)
+
+**Why.** The user's standing check of 2026-11-28 (BALANCE_FRAMEWORK §10.140): in a labour-short high-tech country almost any automation must be very
+good economically at building level, which needs wages to rise enough under shortage. This is the first reading, from save summaries already on disk; the
+reader the check asks for (the profit gain a level at the wage the building pays and its market's prices) is not built yet.
+
+**Arms.** vanilla 1.15.2 (`20261119_210048_g1152-vanilla8`, n = 8, vanilla's method AI); `1.2.d3` (`20261125_102801` + `20261125_171121`, n = 10, vanilla's
+method AI); vanilla 1.15.2 + the profit-only method AI (`20261127_200323_g1152-vanilla-pmprofit-n4`, n = 4, the overlay of F311); `1.2.d4`
+(`20261127_114554_g1152-1.2.d4-n2`, n = 2, the profit-only AI with method weights); the `1.2.d5` build of `58eb825a` (`20261128_151332_g1152-1.2.d5-n6`
+run 1, n = 1, the profit-only AI, carrying the defect of §3).
+
+**1. Automation adoption.** Eligible levels = factory levels (the sixteen manufacturing industries) in a method group that offers automation; running =
+on a rotary valve engine, watertube boiler, assembly line, mechanized or automatic power looms or conveyor method, against `automation_disabled`. Median
+over runs (range), with U* beside:
+
+| arm | year | Britain | the USA | France | Germany |
+|---|---|---|---|---|---|
+| vanilla 1.15.2 (vanilla AI) | 1921 | 93% (88–100) · U* 3% | 92% (85–95) · 12% | 99% (95–100) · 51% | 96% (80–100) · 24% |
+| | 1935 | 93% (87–100) · 1% | 91% (78–95) · 1% | 96% (89–100) · 20% | 96% (82–100) · 2% |
+| `1.2.d3` (vanilla AI) | 1921 | 100% · 12% | 100% (99–100) · 44% | 100% (99–100) · 58% | 100% (64–100) · 61% |
+| | 1935 | 100% (99–100) · 2% | 100% (99–100) · 12% | 100% · 44% | 100% · 51% |
+| vanilla + profit AI | 1921 | 13% (3–19) · 3% | 17% (15–21) · 1% | 7% (0–12) · 12% | 8% (2–32) · 1% |
+| | 1935 | 18% (7–21) · 1% | 23% (23–29) · 1% | 7% (2–13) · 11% | 14% (5–16) · 0% |
+| `1.2.d4` (profit AI) | 1921 | 29% (24–33) · 1% | 41% (40–41) · 0% | 50% (44–56) · 0% | 23% (22–24) · 47% |
+| | 1935 | 40% (37–43) · 0% | 54% (48–59) · 0% | 60% (57–64) · 0% | 20% (14–26) · 8% |
+| `1.2.d5` build (`58eb825a`), run 1 | 1935 | 70% · 29% | 39% · 1% | 37% · 26% | 34% · 47% |
+
+Vanilla's method AI automates nearly everything whatever U* is: its produced-value and employment terms reward the switch for its own sake. With
+the AI on profit alone, a country at 0–1% U* still leaves 40–93% of its eligible levels unautomated. Read through §2.4, the AI follows profit, so for
+most of those levels automation does not pay at the wage they face.
+
+**2. The wage at full employment.** `1.2.d4` run 1, Britain: U* 8% in 1906, 1% in 1916, 0% from 1926; `base_wage` 881 (1906) · 957 (1916) · 1,052 (1926)
+· 1,294 (1936), +35% over 1916–36; the factories' own mean salary rate (`salary_w` ÷ `staffing`) 0.87–0.91 of it throughout. The USA and France the same
+shape (0% U* from about 1916, +23% and +55% over 1916–36).
+
+**3. The defect found on the way** (BUGS_AND_FIXES 2026-11-28, landmine L59). On 17 power lines (rotary valve engine, watertube boiler, assembly lines
+of steel, paper, motor, furniture, munition, arms, artillery and automotive) every 1.2 book from `m12-first` to `1.2.d5` wrote the engines that replace
+the tools (§10.116 ruling 8) into the state pollution block. In a melted save of `1.2.d4` run 1 (1921.1.1): 373 buildings ran one of them, none bought
+engines, their tools came only from other lines, and no building in their states bought engines its methods do not call for (the only such buyers
+were 5 army logistics centres, as vanilla). Those methods cost only their coal or electricity, so §1's `1.2.d4` adoption is that of an automation
+CHEAPER than ruled. Fixed in `1.2.d5.1` (§10.139.3).
+
+**4. The `1.2.d5` build's one century** (run 1 of the stopped batch, n = 1, directional): not past the barrier (0.24, the USA); world GDP 0.79× vanilla
+1.15.2 (1886 0.87, 1906 0.73, 1926 0.70); world U* 55.0% at the end; the USA 1.3%, Britain 25.2% (18.7% in 1913), Germany 48.1%; industry prices
+0.83 of 1900; T3 26.7% of tiered workers; loss 16.19.
+
+**Confidence.** §1 is a census of the summaries, exact for what it counts; the arms are n = 1–10 and the reading is directional (§2.9). The adoption gap
+between the two AIs is far outside any run spread. That the profit AI declines automation BECAUSE it does not pay is the mechanism §2.4 implies, not
+measured here.
+
+**What it does NOT say.** It does not price the automation: no profit gain a level is computed, so it does not say by how much automation fails to pay,
+nor whether the wage, the goods' prices or the method recipes are the cause. It covers factory automation only, not farms', mines' or plantations'
+labour-saving methods. It does not say whether a level unautomated is unstaffed (a building short of workers gains output from automation, not only
+wages). The `1.2.d5` century carries the L59 defect and is not `1.2.d5.1`'s.

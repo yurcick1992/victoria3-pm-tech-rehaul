@@ -819,6 +819,8 @@ stale output except under `common/history`, which an emitter writing there must 
 - **`tools/emit_ai_construction.mjs`** `<modDir> <config> [--debug | --check]` — the term on the investment pool's size in the AI's construction target
   (`ai_construction.pool_size_term`; `make_book12.mjs --pool-term 78`, §10.135). Edits the owned `ai_strategies/00_default_strategy.txt` after `emit_vanilla_refs`;
   `--debug` adds the yearly `PMR_POOL|country|date|pool|gdp|term` debug line (great powers and every country the term acts on); `--check` is the build lint.
+- **`tools/lint_pm_modifier_scope.mjs`** `<modRoot> [config]` — landmine L59: no `goods_input_*`, `goods_output_*` or `building_employment_*` line of a built
+  production method sits outside its `building_modifiers` (the game drops such a line without a word). Runs in every build and preflight. Refs: BUGS_AND_FIXES 2026-11-28.
 - **`tools/lint_map_slots.mjs`** `<modRoot> [config]` — landmine L58: every dam and deposit slot of the book is on the built map, every other line vanilla's.
   **`tools/emit_trace.mjs`** (a node preload) and **`tools/lint_emit_trace.mjs`** `<trace> <modDir>`: no emitter writes over another's file without reading it. All run in `build.ps1`. Refs: F298.
 - **`tools/lint_rung_effects.mjs`** `<modRoot> [configPath] [--strict]` — landmine L57: every rung's method carries its vanilla method's

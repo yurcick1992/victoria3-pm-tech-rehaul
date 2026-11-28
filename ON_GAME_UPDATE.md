@@ -791,6 +791,10 @@ over (vanilla now does it itself: keep ours, drop it or merge), or contradicted?
 - **Old plants die by price** (CLAUDE.md §2.1, F97). The engine lays a building off when its wages fall under ~0.66× the expected standard of
   living; buildings compete for workers through wages across building types; pop wealth growth re-absorbs a glut, so prices hold near base in £;
   the price band is 25–175% of base. A change to hiring, wage-setting or the band moves the mechanism itself (1.15: U30–U31).
+- **Automation pays under labour shortage** (§10.140, the user 2026-11-28: "likely — on any next patch"). Under the profit-following method AI a
+  labour-saving method runs where the wages it saves exceed the goods it adds, so it rests on how fast vanilla's wages rise when labour is short
+  (hiring, wage-setting, `base_wage`). After every patch, read the standing check on the first batch: in the tracked countries under 5% U*, the wage
+  beside U*, each labour-saving method's gain a level and the share of eligible levels running it (F313 the first reading).
 - **Crafts and merged methods** (§10.91). Vanilla has no artisan production and its first methods are the 1836 factories' methods; the six merged
   steps are recipe changes within one vanilla building.
 - **Electricity** (§10.43.0, §10.89). Vanilla's streetlights consume electricity; the power plant costs `construction_cost_medium`; hydro

@@ -122,6 +122,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L56 | a research entry whose source cannot exist: it counts a method no building offers any more (the mod 1.2 deposit rungs: railways, flash freezing) or a rung its own technology unlocks (navigation; combustion engine's diesel source), reads 0 for ever and never ticks (F286 §2, F287 §1) | `Test-LmL56` (`tools/lint_research_sources.mjs`): every source a research bar compares, walked to buildings and methods the build defines; fails a book with `research_events.require_live_sources`, lists an older book's as known | every build | AUTO, proven (`--strict` fails on `mod_m12c`); fixed in `m12d-first` |
 | L57 | a rung's main method is rebuilt from recipe fields and loses a non-goods effect of its vanilla method: the mod loads, the good sells and only the treasury is short (the tiered gold mines minted nothing, F296) | `Test-LmL57` (`tools/lint_rung_effects.mjs`) | every build | AUTO, proven; fixed in `1.2.d2`, KNOWN in earlier 1.2 books |
 | L58 | one emitter writes vanilla's copy of a file over another emitter's: the book's dam slots vanished from the map and the engine built dams without a cap in every mod 1.2 century (F298) | `Test-LmL58` (`tools/lint_map_slots.mjs`) + in `build.ps1` `lint_emit_trace.mjs` and `emit_ai_construction.mjs --check` | every build | AUTO, proven; fixed in `1.2.d2.1` |
+| L59 | a goods or employment line of a production method outside its `building_modifiers`: the engines of 17 factory power lines sat in the state pollution block, and the game charged neither them nor the tools they replaced in every mod 1.2 book to `1.2.d5` | `Test-LmL59` (`tools/lint_pm_modifier_scope.mjs`) | every build | AUTO, proven; fixed in `1.2.d5.1` |
 
 ---
 
@@ -1471,3 +1472,22 @@ build carries §10.135's term once and is vanilla's otherwise.
 hand-overs all read; (3) exit 1 on a build with `1.2.d2`'s strategy file.
 
 **Limits.** (2) sees node emitters and `build.ps1`'s `WriteText`, not `convert_history.ps1`, and takes a read as an edit in place: an emitter that reads and ignores is not seen, which is what (1) is for.
+
+### L59 — a goods or employment line of a production method outside its `building_modifiers`
+
+**Defect.** A method's `goods_input_*_add`, `goods_output_*_add` and `building_employment_*_add` act only inside its `building_modifiers`. Written into
+`state_modifiers` or `country_modifiers` they load, log nothing and do nothing. `emit_secondaries.mjs` (`toEngines`, §10.116 ruling 8) inserted the
+engines of the factory power lines after the method's first `workforce_scaled`, which on 17 methods is vanilla's pollution block under `state_modifiers`:
+those methods charged neither the tools they lost nor the engines they gained.
+
+**How it was found.** Reading the automation methods for the user's standing check on automation under labour shortage (2026-11-28); confirmed on a
+kept `1.2.d4` save (1921: 373 buildings on such a method, none buying engines). Every 1.2 book from `m12-first` to `1.2.d5` played so (BUGS_AND_FIXES
+2026-11-28).
+
+**Detector.** `Test-LmL59` → `tools/lint_pm_modifier_scope.mjs <modRoot>` on the BUILT mod's `common/production_methods`, in every build and preflight:
+any such line in a block other than `building_modifiers` is an error.
+
+**Proven 2026-11-28:** 17 ERRORs and exit 1 on the `1.2.d5` build; 0 on vanilla 1.15.2's 450 methods; 0 on the `1.2.d5.1` build.
+
+**Limits.** Only production methods; a line inside `building_modifiers` but in the wrong scaling block (`level_scaled` against `workforce_scaled`) is
+not judged.
