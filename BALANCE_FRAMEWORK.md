@@ -7111,5 +7111,5 @@ food and textile old rungs the ones to watch.
 **The canon.** `config/mod_config.1.2.d5.json` sha256 `58eb825abd934cd2fb96…` (tree twin `8a07ee31b81dbe65733b…`), verbatim in `config/mod_config.json`; `node
 tools/make_book12.mjs --prefix d5 --name 1.2.d5 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75
 --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.5 --ai-ladder 413,1000,2420,5856 --pm-ai c20 --lighting d5 --agri-cost 400`
-(`--agri-cost` and `--pm-ai c20` are new; their defaults regenerate every earlier book). Built; its batch waits for the user's go-ahead
-(*"Build now, but don't launch the runs"*).
+(`--agri-cost` and `--pm-ai c20` are new; their defaults regenerate every earlier book). Built; its batch first waited for the user's go-ahead
+(*"Build now, but don't launch the runs"*), then a fixed n = 6 (*"Go with n=6 on this config instead"*, 2026-11-28; `g1152_1.2.d5_n6.json`).

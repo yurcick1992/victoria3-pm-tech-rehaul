@@ -707,7 +707,7 @@ only on the two passenger carriages, 20,000 each (none on lighting or public tra
 street lighting that pays the urban centre — gas 0.1 coal → 5 services and −250 laborers, electric 0.5 coal → 10 services + 1 electricity with 50 engineers
 and −500 laborers, arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers (field diff against `1.2.d4`: `pm_goods`, `pm_employment`, `_lighting`,
 `_debug_version` and labels). Not measured (the draft only by engine probes, F310 §3, §5). `mod/` and the deployed copy are its debug build (2026-11-28);
-its fixed n = 2 waits for the user's go-ahead (`tools/testbed/schedules/g1152_1.2.d5_n2.json`).
+its fixed n = 6 launched 2026-11-28 (`tools/testbed/schedules/g1152_1.2.d5_n6.json`).
 
 **Earlier on 2026-11-27 the canon was the book `1.2.d4`
 (`config/mod_config.1.2.d4.json` + twin)** — sha256 prefix **`2b5741a8502000c8f7ff`** (the tree twin `3098363de1a2256c5700`), canonised before its runs
