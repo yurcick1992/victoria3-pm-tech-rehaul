@@ -1,0 +1,39 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-aitweaks-probe",
+  "_why": "THE TWO NEW ARMS' FIRST LOAD, before the AI-approach batch (g1152_alt_aitweaks_n16.json) spends two days on them. (1) pmprofit_subs: does the AI leave a scripted railway subsidy in place? Game 1.15.1 made the strategies' must_have a ceiling and MODDING_NOTES says a scripted set_subsidized 'is undone on its next pass' (an untested claim from before 1.15), so the share of railway buildings that read subsidised at the yearly saves decides whether the arm means 'always on'. Railways exist from the 1840s, so 25 years show them; power plants (1880s on) follow the same AI rule and are read in the batch's first pmprofit_subs century. (2) kuromi: the third-party arm loads beside our telemetry, its own error classes (the baseline for the batch's smoke checks, TESTBED_OPERATIONS §2.2), and its first decade's pace. The user, 2026-11-29: 'Plan a long batch to determine principle approach to AI tweaks', the arms vanilla, the two-line config change, the same + railway and power plant subsidies always on, Kuromi AI.",
+  "_arms": {
+    "pmprofit_subs": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit_subsidies.json} - vanilla 1.15.2 + telemetry + the two PM AI defines of vanilla_pm_profit.json (PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0; profit 1 as vanilla) + every railway and power plant set subsidised by a monthly country pulse when it is not (probe_overlay.mjs force_subsidies). Not a control, not a book of ours.",
+    "kuromi": "{kind: external, mod: C:/claude-code/kuromi_ai_8.0} - Kuromi's AI 8.0 by KuromiAK (Workshop item 3227982912, id kai.kuromi, for game 1.15.*, the Workshop copy updated 2026-11-28 20:18), a frozen copy taken 2026-11-29 (32 files, 395,493 bytes), + telemetry and nothing else of ours. Not a control, not a book of ours."
+  },
+  "_checks": [
+    "pmprofit_subs: PROBE_SUBS|ON in debug.log under this run's token; error.log has no line naming zzz_v3tb_probe_subsidies.txt, set_subsidized or is_subsidized (the effect and trigger accepted in that scope).",
+    "pmprofit_subs: in the 1846-1861 summaries, buildings.building_railway.subsidised / n and subsidised_levels / levels, per country with railways and summed; building_budget.subsidies.building_railway beside it. Against F311's vanilla_pmprofit runs at the same dates (20261127_200323), which ran vanilla's AI rule.",
+    "kuromi: meta.json external_mods_listed names C:/claude-code/kuromi_ai_8.0 and build_state.json reads arm external+kai.kuromi; telemetry's BOOT / BEGIN lines under this run's token; every DLC mounted (L50); a save melts and summarises.",
+    "kuromi: error.log's own classes, counted against vanilla 1.15.2's catalogue (TESTBED_OPERATIONS §4): the noise baseline for the batch's smoke checks.",
+    "Both: the first decade's pace against vanilla 1.15.2's own first decade (directional, n = 1, different days)."
+  ],
+  "_predictions": {
+    "pmprofit_subs_load": "The file loads without error: set_subsidized and is_subsidized are documented building-scope effect and trigger, and on_monthly_pulse_country hands each country to the on_action as root.",
+    "pmprofit_subs_share": "Uncertain, the reason for the probe. If the AI only lifts a subsidy when it re-scores (a slower pass than monthly) most railway buildings read subsidised at every save (say 70-100%); if it lifts every unneeded subsidy within days, the share sits near vanilla's own (8% of levels by 1935 on 1.15.1, F271 §5) and the arm needs another mechanism before the batch (to be put to the user).",
+    "kuromi_load": "Loads and summarises like PMR did: it ships no on_action of a vanilla name with an effect block and shares no file name with the telemetry build.",
+    "kuromi_errors": "A handful of its own classes at start-up (its default strategy is a full pre-1.15 copy missing some 1.15 content, the 2026-11-29 cross-check), none per tick."
+  },
+  "_stop_rule": "None; a probe. A failed check is fixed or put to the user before the batch is launched.",
+  "_cost": "1 x 1836->1861 (about 30 minutes) + 1 x 1836->1846 (about 10 minutes), plus builds and harvest: under an hour.",
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1845.1.1", "1850.1.1", "1860.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "pmprofit_subs": { "kind": "overlay", "config": "tools/testbed/overlays/vanilla_pm_profit_subsidies.json" },
+    "kuromi": { "kind": "external", "mod": "C:/claude-code/kuromi_ai_8.0", "layout_sha256": "4cf0608476f1e579" }
+  },
+  "runs": [
+    { "setup": "pmprofit_subs", "until": "1861.1.1" },
+    { "setup": "kuromi", "until": "1846.1.1" }
+  ]
+}

@@ -200,7 +200,10 @@ or a round-robin `design` over whole tech eras), `global_tech_gate` (named metho
 `unlocking_global_technologies`), `resource_hooks` (a dated script that forces discoveries, depletions and potential changes and logs
 `PROBE_RH|…` lines, plus one state-region file), `pm_ai_defines` (2026-11-26: an NAI override of the AI's `PRODUCTION_METHOD_*` scoring
 defines, plus an optional game-start grant of whole tech eras of one technology file to every country, `PROBE_PMAI|GRANT|…`; one define the
-engine's hidden range refuses shows in `error.log`, L33). The content is written by `tools/testbed/probe_overlay.mjs`, which throws on anything it
+engine's hidden range refuses shows in `error.log`, L33; optional per-method AI values, and since 2026-11-29 `force_subsidies`: a monthly
+country pulse setting every building of the named types subsidised when it is not, `PROBE_SUBS|ON|…` — since game 1.15.1 no define or
+strategy value makes the AI subsidise a profitable building, so how much of the time the buildings stay subsidised is read from the save
+summaries' `subsidised` counts, never assumed). The content is written by `tools/testbed/probe_overlay.mjs`, which throws on anything it
 cannot do exactly; `build.ps1` declares each kind's paths in `$ARM_PARTS` like the other parts, so a stray file still fails the build.
 The configs are in `tools/testbed/overlays/`, outside the paths a continuation compares. Each is an engine probe on vanilla: never a
 control, never a book of ours, never economy data.

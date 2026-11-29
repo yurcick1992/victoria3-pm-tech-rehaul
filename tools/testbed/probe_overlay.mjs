@@ -19,7 +19,9 @@
 //                     written as an NAI override (each key must exist in vanilla's 00_ai.txt), and optionally `grant_techs: { file,
 //                     eras, expect_count }`: every researchable technology of those tech eras in that vanilla technology file, granted
 //                     to every country by an on_game_started on_action (logs `PROBE_PMAI|GRANT|...`). Either part alone is allowed;
-//                     neither throws.
+//                     neither throws. Optional parts beside them: `pm_weights` (per-method AI values in two vanilla method files) and
+//                     `force_subsidies: { building_types: [...] }` (2026-11-29): a monthly country pulse sets every building of those
+//                     types subsidised when it is not (logs `PROBE_SUBS|ON|...` once at game start).
 //
 // Usage: node tools/testbed/probe_overlay.mjs --config <cfg.json> --mod <modDir> --game <gameDir>
 // Prints one line per written file (relative path). Throws on anything it cannot do exactly.
@@ -429,6 +431,53 @@ ${techs.map(t => `			add_technology_researched = ${t}`).join('\n')}
     put(rel, header(`${WKEY} added: ${done.join(', ')}; otherwise ${fromBook ? "the book's own file" : "vanilla's file"}`) + text);
     process.stderr.write(`pm_ai_defines: ${rel}: ${WKEY} on ${done.join(', ')}
 `);
+  }
+  // ---- the optional forced subsidies (2026-11-29, the AI-approach batch's third arm): `force_subsidies: { building_types: [...] }`.
+  //      Since game 1.15.1 a strategy's `must_have` is only a ceiling: the AI subsidises a building only while it loses money and
+  //      its output is needed, and no define or strategy value makes it subsidise a profitable one (GAME_UPDATE_1_15_1 V13). So the
+  //      subsidy is set by script: every month, in every country, every building of the named types that is not subsidised is set
+  //      subsidised. The AI may still lift a subsidy between two pulses (MODDING_NOTES "AI subsidies"); how much of the time the
+  //      buildings stay subsidised is read from the save summaries (buildings.<type>.subsidised / n), never assumed.
+  const fs_ = po.force_subsidies;
+  if (fs_) {
+    const types = fs_.building_types || [];
+    if (!Array.isArray(types) || !types.length) throw new Error('pm_ai_defines: force_subsidies.building_types is empty');
+    const bdir = path.join(G, 'common/buildings');
+    const known = new Set();
+    for (const f of fs.readdirSync(bdir).filter(f => f.endsWith('.txt'))) {
+      for (const m of fs.readFileSync(path.join(bdir, f), 'utf8').matchAll(/^(building_[a-z_0-9]+)\s*=\s*\{/gm)) known.add(m[1]);
+    }
+    for (const t of types) if (!known.has(t)) throw new Error(`pm_ai_defines: force_subsidies names ${t}, which is not a vanilla building type`);
+    const extra = Object.keys(fs_).filter(k => k !== 'building_types');
+    if (extra.length) throw new Error(`pm_ai_defines: force_subsidies has unknown field(s) ${extra.join(', ')}`);
+    const oa = header(`every month, every building of ${types.join(', ')} in every country set subsidised (set_subsidized = yes) when it is not`) +
+`on_game_started = { on_actions = { probe_force_subsidies_start } }
+on_monthly_pulse_country = { on_actions = { probe_force_subsidies } }
+
+probe_force_subsidies_start = {
+	effect = {
+		debug_log = "PROBE_SUBS|ON|${types.join(' ')}|monthly"
+	}
+}
+
+probe_force_subsidies = {
+	effect = {
+		every_scope_state = {
+			every_scope_building = {
+				limit = {
+					OR = {
+${types.map(t => `						is_building_type = ${t}`).join('\n')}
+					}
+					is_subsidized = no
+				}
+				set_subsidized = yes
+			}
+		}
+	}
+}
+`;
+    put('common/on_actions/zzz_v3tb_probe_subsidies.txt', oa);
+    process.stderr.write(`pm_ai_defines: force_subsidies on ${types.join(', ')}, monthly\n`);
   }
   if (!written.length) throw new Error('pm_ai_defines: neither defines nor grant_techs - an empty overlay is a control wearing the wrong name');
 } else {

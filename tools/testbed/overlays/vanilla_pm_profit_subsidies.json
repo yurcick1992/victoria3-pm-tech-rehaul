@@ -1,0 +1,14 @@
+{
+  "_why": "The AI-approach batch's third arm (the user, 2026-11-29: 'Our two-line config change + railway and power plant subsidies always on'). Vanilla 1.15.2 + telemetry + the two production-method AI defines of vanilla_pm_profit.json (PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0; the profit weight vanilla's 1) + every railway and power plant of every country subsidised: game 1.15.1 made the strategies' must_have a ceiling (the AI subsidises only loss-makers it thinks necessary, F271 §5: by 1935 about 8% of railway and 6-8% of power-plant levels), so the subsidy is set by a monthly script and the share that stays subsidised is read from the save summaries. Ports and shipyards keep vanilla's rule. No method weights, no technology grant. Not a control and not a book of ours.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "force_subsidies": {
+      "building_types": ["building_railway", "building_power_plant"]
+    }
+  }
+}

@@ -378,6 +378,7 @@ if ($ControlOnly -or $Overlay) {
                              'map_data/state_regions/05_north_america.txt')
         pm_ai_defines    = @('common/defines/zzz_v3tb_probe_pm_ai.txt', 'common/on_actions/zzz_v3tb_probe_tech_grant.txt', 'common/production_methods/06_urban_center.txt', 'common/production_methods/11_private_infrastructure.txt')  # one line: the book-parent commit check accepts only added lines naming pm_ai_defines
     }
+    $probeOverlayPaths['pm_ai_defines'] += @('common/on_actions/zzz_v3tb_probe_subsidies.txt')  # pm_ai_defines' optional force_subsidies part (2026-11-29); an added line, as the commit check requires
     foreach ($kind in $probeOverlayPaths.Keys) {
         $ARM_PARTS["probe_$kind"] = @{
             paths = $probeOverlayPaths[$kind]

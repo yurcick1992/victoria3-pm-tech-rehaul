@@ -719,6 +719,7 @@ function Get-DefinesProbeConfigProblems {
     if ($null -eq $po) { return @("DEFINES PROBE: $(Split-Path $ConfigPath -Leaf) carries no probe_overlay") }
     if ([string](SbProp $po 'kind' '') -ne 'pm_ai_defines') { $p += "DEFINES PROBE: probe_overlay.kind is '$([string](SbProp $po 'kind' ''))' - only pm_ai_defines may continue a control save" }
     if ($null -ne (SbProp $po 'grant_techs')) { $p += "DEFINES PROBE: the overlay grants technologies (grant_techs) - gameplay content beyond the defines; a continuation may change the defines only" }
+    if ($null -ne (SbProp $po 'force_subsidies')) { $p += "DEFINES PROBE: the overlay forces subsidies by script (force_subsidies) - gameplay content beyond the defines; a continuation may change the defines only" }
     $pw = SbProp $po 'pm_weights'
     if ($null -ne $pw) {
         foreach ($fp in $pw.PSObject.Properties) {
