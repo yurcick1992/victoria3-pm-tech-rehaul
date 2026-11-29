@@ -121,6 +121,14 @@ with their paths unchanged (they name it, and need repointing to run again).
 | T6 | the company-target factor 20 → 5 (1.15.1's value) | same, 1907 | world GDP +0.3 to +1.0%; misplaced capital 23% → 17%, the largest improvement of any arm; company HQ levels −146 | #6 confirmed on the §2.4 yardstick; the one candidate so far |
 | canon side | T1, T2, T5, T6 on `1.2.d5.1` run 3's 1906 / 1916, T3 and T4 on the 1906 save, against the canon itself | `20261129_150148_g1152-cfgaudit-canon` (12 legs; today's build of `1.2.d5.1` reproduced the parent's mod, layout `c101570b109ce6af`) | world GDP at five years and misplaced capital (46% in the control): T1a +0.91%, 40%; T1b −0.10%, 41%; T5 +0.21% (the line binds here), 45%; **T6 +2.26% (ahead every year), 42%**; T3 −4.64% in year five, demolition 596 → 156; T4 +2.07%, 48%. T2's departures at chance and net negative (−2.3% / −3.7% of revenue a level) | T6 confirmed on both sides; T2 refuted on both; T1a mixed (helps the canon at five years, hurts vanilla from 1928); T3, T4, T5 nothing to adopt. The full record: FINDINGS F316 |
 
+**What follows (the user, 2026-11-29).** *"Halve them as proposed. The halved parameters and the T6 go into the multi-arm test."* The
+AI-approach batch (`g1152_alt_aitweaks_n16`, four arms on vanilla 1.15.2, n = 4 each) gains a fifth arm,
+`tools/testbed/overlays/vanilla_pm_profit_t6_half.json`: the profit-only method AI + T6 (the company-target factor 5) + T1a halved (the twelve
+non-profit construction terms at half their vanilla values) + T1b halved (the pool's industrial-goods multiplier 2), every value computed from
+vanilla's `00_ai.txt` (`tests/make_t6_half.mjs`); the pool's industrial-goods weight is then a quarter of vanilla's, the government's a half. It
+builds as an overlay arm (dry build passed). The AI-approach session wires it into that batch's schedule; army logistics centres and barracks are
+the line to watch (F316 §2).
+
 ### 3.2 The plan as proposed
 
 All but the save readings are defines-only continuations (§10.118.1, widened for these tests by §10.118.4): kept saves played on under

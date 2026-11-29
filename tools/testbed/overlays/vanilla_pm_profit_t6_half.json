@@ -1,0 +1,26 @@
+{
+  "_why": "The AI-approach batch's fifth arm (the user, 2026-11-29: 'Halve them as proposed. The halved parameters and the T6 go into the multi-arm test.'): vanilla 1.15.2 + the profit-only production-method AI of vanilla_pm_profit.json (its three PRODUCTION_METHOD_* defines) + the configuration audit's construction settings (VANILLA_CONFIG_AUDIT.md, FINDINGS F316): T6, the private company-target building-type factor back to 1.15.1's 5 (1.15.2: 20); T1a halved, the twelve non-profit terms of the production-building score at half their vanilla values; T1b halved, the private pool's industrial-goods multiplier 4 -> 2 (so the pool's industrial-goods weight is a quarter of vanilla's, the government's a half). Values computed from vanilla 1.15.2's 00_ai.txt (vanilla_config_audit_1.15.2/tests/make_t6_half.mjs). Watch army logistics centres and barracks (F316 §2). Not a control, not a book of ours.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0,
+      "PRODUCTION_BUILDING_PRODUCED_VALUE_FACTOR": 0.125,
+      "PRODUCTION_BUILDING_OUTPUT_WANTED_INDUSTRIAL_GOODS_FACTOR": 0.125,
+      "PRODUCTION_BUILDING_OUTPUT_NEEDED_INDUSTRIAL_GOODS_FACTOR": 0.25,
+      "PRODUCTION_BUILDING_OUTPUT_WANTED_MILITARY_GOODS_FACTOR": 0.125,
+      "PRODUCTION_BUILDING_OUTPUT_NEEDED_MILITARY_GOODS_FACTOR": 0.25,
+      "PRODUCTION_BUILDING_FAVORED_GOODS_FACTOR": 0.25,
+      "PRODUCTION_BUILDING_DISFAVORED_GOODS_FACTOR": -0.125,
+      "PRODUCTION_BUILDING_INPUT_NO_LOCAL_PRODUCTION_FACTOR": -0.25,
+      "PRODUCTION_BUILDING_OUTPUT_NO_LOCAL_CONSUMPTION_FACTOR": -0.25,
+      "PRODUCTION_BUILDING_OUTPUT_HIGH_PRICE_FACTOR": 0.125,
+      "PRODUCTION_BUILDING_OUTPUT_HIGH_PRICE_WANTS_HIGH_SUPPLY_FACTOR": 0.375,
+      "PRODUCTION_BUILDING_OUTPUT_LOW_PRICE_FACTOR": -0.25,
+      "PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_INDUSTRIAL_GOODS_FACTOR_MULT": 2,
+      "AUTONOMOUS_INVESTMENT_COMPANY_TARGET_BUILDING_TYPE_CONSTRUCTION_FACTOR": 5
+    }
+  }
+}

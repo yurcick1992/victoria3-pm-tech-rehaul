@@ -204,10 +204,12 @@ Closed:
   against vanilla's 12,243). Open: why the mod under-builds shipyards and naval logistics centres. TRACKING (the user: "Please track this
   explicitly"): DONE 2026-11-29 — save summary v21 carries per-country `supply_ships` (the available pool), `supply_ship_construction_level`
   and the supply ships assigned to fleets and armies, proven field for field on a 1936 save; every batch from now records it yearly · FINDINGS F315
-- **MEASURED 2026-11-29 (F316; the user: "Go with the proposed tests and probes."), nothing ruled** · the vanilla configuration audit (24
-  ranked flags): 27 continuation legs on vanilla's and `1.2.d5.1`'s saves. The one setting that pays on both sides: the private
-  company-target factor back to 1.15.1's 5 (misplaced capital 23→17% / 46→42%, world GDP +0.3% / +2.3% at five years) — a candidate for the
-  mod's `ai_defines` and for the AI-approach batch, the user's call. Construction scored on profit alone: right direction for capital but
+- **MEASURED 2026-11-29 (F316; the user: "Go with the proposed tests and probes."); RULED the same day for the AI-approach batch** · the
+  vanilla configuration audit (24 ranked flags): 27 continuation legs on vanilla's and `1.2.d5.1`'s saves. The one setting that pays on both
+  sides: the private company-target factor back to 1.15.1's 5 (misplaced capital 23→17% / 46→42%, world GDP +0.3% / +2.3% at five years).
+  The user: "Halve them as proposed. The halved parameters and the T6 go into the multi-arm test." — a fifth arm of the AI-approach batch,
+  `overlays/vanilla_pm_profit_t6_half.json` (T6 + T1a and T1b halved, on the profit-only method AI); whether T6 also goes into the mod's
+  `ai_defines` is open. Construction scored on profit alone: right direction for capital but
   the government's capacity drifts to army logistics (−5% world GDP from 1928 on vanilla); a version with the profit weight raised beside it
   is untested. Refuted or inert: the method AI's residue (T2), the military spending line, wage competition, the hiring band. Save readings:
   bankruptcies frequent (33% of world GDP a run in `1.2.d5.1`), job satisfaction not what holds workers · `VANILLA_CONFIG_AUDIT.md` §3, F316
