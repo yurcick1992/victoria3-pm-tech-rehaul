@@ -1,0 +1,3386 @@
+--- 00_army_model.txt:58 [law_peasant_levies] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_army_model.txt:105 [law_warrior_caste] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_army_model.txt:109 [law_warrior_caste] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+	}
+--- 00_army_model.txt:167 [law_professional_army] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_sick_man_army
+				has_law_or_variant = law_type:law_peasant_levies
+			}
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hawaii
+			}
+			add = 1000
+		}
+
+		# Once the AI gets to a certain army tech level they should try to ditch Peasant Levies
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = logistics
+					has_technology_researched = general_staff
+				}
+				has_law_or_variant = law_type:law_peasant_levies
+			}
+
+			add = 1000
+		}
+	}
+--- 00_army_model.txt:252 [law_national_militia] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_pacifist
+		}
+	}
+--- 00_army_model.txt:320 [law_mass_conscription] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_sick_man_army
+					has_journal_entry = je_great_reforms_military
+				}
+				has_law_or_variant = law_type:law_peasant_levies
+			}
+			add = 1000
+		}
+
+		# Once the AI gets to a certain army tech level they should try to ditch Peasant Levies
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = logistics
+					has_technology_researched = general_staff
+				}
+				has_law_or_variant = law_type:law_peasant_levies
+			}
+			add = 1000
+		}
+	}
+--- 00_army_model.txt:476 [law_revolutionary_guard] ai_will_do
+	ai_will_do = {
+		NOT = { has_strategy = ai_strategy_consolidation_agenda }
+		any_interest_group = {
+			is_in_government = yes
+			has_party = yes
+			party ?= {
+				OR = {
+					is_party_type = socialist_party
+					is_party_type = communist_party
+					is_party_type = anarchist_party
+				}
+			}
+		}
+	}
+--- 00_bureaucracy.txt:37 [law_hereditary_bureaucrats] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_traditionalist
+		}
+	}
+--- 00_bureaucracy.txt:91 [law_crownland_diets] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_traditionalist
+		}
+	}
+--- 00_bureaucracy.txt:132 [law_military_bureaucrats] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			OR = {
+				has_ideology = ideology:ideology_authoritarian
+				is_interest_group_type = ig_armed_forces
+			}
+		}
+	}
+--- 00_bureaucracy.txt:179 [law_appointed_bureaucrats] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_sick_man_bureaucracy
+					has_journal_entry = je_great_reforms_bureaucratic
+				}
+				has_law_or_variant = law_type:law_hereditary_bureaucrats
+			}
+			add = 1000
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_reform_agenda
+			}
+			add = 1000
+		}
+	}
+--- 00_bureaucracy.txt:234 [law_elected_bureaucrats] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_reform_agenda
+			}
+			add = 1000
+		}
+	}
+--- 00_caste_hegemony.txt:212 [law_strict_edo_system] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_hardline_agenda
+			}
+			add = 1000
+		}
+	}
+--- 00_caste_hegemony.txt:306 [law_lax_edo_system] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_reform_agenda
+			}
+			add = 1000
+		}
+	}
+--- 00_church_and_state.txt:79 [law_state_religion] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_theocrat
+		}
+	}
+--- 00_church_and_state.txt:86 [law_state_religion] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# For Japanese religion Journal Entries
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_elevate_buddhism
+					AND = {
+						# If Shinbutsu Bunri is active and the Taikyo Proclamation has been made
+						has_journal_entry = je_shinbutsu_bunri
+						country_has_state_religion = rel:shinto
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 00_church_and_state.txt:110 [law_state_religion] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_state_religion
+				power_bloc ?= { has_identity = identity:identity_religious }
+				religion = scope:target_country.religion
+			}
+
+			add = base_impose_law_weight
+
+			# Very important for religious blocs
+			if = {
+				limit = { scope:target_country = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+				multiply = 2
+			}
+			else = {
+				multiply = 5
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_church_and_state.txt:212 [law_caesaropapism] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			OR = {
+				has_ideology = ideology:ideology_theocrat
+				has_ideology = ideology:ideology_traditionalist
+			}
+		}
+	}
+--- 00_church_and_state.txt:231 [law_caesaropapism] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_caesaropapism
+				power_bloc ?= { has_identity = identity:identity_religious }
+				religion = scope:target_country.religion
+			}
+
+			add = base_impose_law_weight
+
+			# Very important for religious blocs
+			if = {
+				limit = { scope:target_country = { has_law_or_variant = law_type:law_freedom_of_conscience } }
+				multiply = 2
+			}
+			else = {
+				multiply = 5
+			}
+		}
+	}
+--- 00_church_and_state.txt:342 [law_millet_system] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_theocrat
+		}
+	}
+--- 00_church_and_state.txt:358 [law_millet_system] ai_impose_chance
+	ai_impose_chance = {
+		value = 0 # Will not happen
+	}
+--- 00_church_and_state.txt:452 [law_people_of_the_book] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_theocrat
+		}
+	}
+--- 00_church_and_state.txt:468 [law_people_of_the_book] ai_impose_chance
+	ai_impose_chance = {
+		value = 0 # Will not happen
+	}
+--- 00_church_and_state.txt:535 [law_freedom_of_conscience] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_sick_man_education
+				has_law_or_variant = law_type:law_state_religion
+			}
+			add = 1000
+		}
+
+		# For Japanese religion Journal Entries
+		# If Shinbutsu Bunri is active, but the Taikyo Proclamation has not been made
+		if = {
+			limit = {
+				has_journal_entry = je_shinbutsu_bunri
+				country_has_state_religion = rel:mahayana
+			}
+			add = 1000
+		}
+	}
+--- 00_church_and_state.txt:730 [law_state_atheism] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_state_atheism
+				power_bloc ?= { has_identity = identity:identity_ideological_union }
+			}
+
+			add = base_impose_law_weight
+
+			# Atheist leaders of ideological unions want to spread the cult of reason
+			if = {
+				limit = { scope:target_country = { has_law_or_variant = law_type:law_total_separation } }
+				multiply = 0.5
+			}
+			else = {
+				multiply = 2
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_citizenship.txt:122 [law_subjecthood] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_citizenship.txt:586 [law_racial_segregation] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_tp_pool_cultural_dominance
+				scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness
+			}
+			add = -750
+		}
+	}
+--- 00_citizenship.txt:719 [law_cultural_exclusion] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_tp_pool_cultural_dominance
+				scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness
+			}
+			add = -750
+		}
+	}
+--- 00_citizenship.txt:838 [law_multicultural] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_tp_pool_cultural_dominance
+				scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness
+			}
+			add = -750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_variable = ai_ukraine_renaissance_repress
+					has_variable = ai_belarus_renaissance_repress
+				}
+			}
+			add = -750
+		}
+	}
+--- 00_distribution_of_power.txt:74 [law_autocracy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_autocracy
+				OR = {
+					AND = {
+						power_bloc ?= { has_identity = identity:identity_ideological_union }
+						has_strategy = ai_strategy_conservative_agenda
+					}
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+				scope:target_country = {
+					NOR = { # Is their law different enough from what we want to impose?
+						has_law_or_variant = law_type:law_oligarchy
+						has_law_or_variant = law_type:law_landed_voting
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:187 [law_bakufu] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+	}
+--- 00_distribution_of_power.txt:191 [law_bakufu] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+	}
+--- 00_distribution_of_power.txt:235 [law_neo_absolutism] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+	}
+--- 00_distribution_of_power.txt:313 [law_technocracy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_technocracy
+				"ai_ideological_opinion(scope:target_country)" >= 25 # Only want to do this on ideologically similar countries
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_single_party_state }
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:404 [law_oligarchy] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+			}
+			add = 500
+		}
+	}
+--- 00_distribution_of_power.txt:423 [law_oligarchy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_oligarchy
+				OR = {
+					AND = {
+						power_bloc ?= { has_identity = identity:identity_ideological_union }
+						has_strategy = ai_strategy_conservative_agenda
+					}
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+				scope:target_country = {
+					NOR = { # Is their law different enough from what we want to impose?
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_landed_voting
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:521 [law_organic_regulation] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_organic_regulation
+				OR = {
+					AND = {
+						power_bloc ?= { has_identity = identity:identity_ideological_union }
+						has_strategy = ai_strategy_conservative_agenda
+					}
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+				scope:target_country = {
+					NOR = { # Is their law different enough from what we want to impose?
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_landed_voting
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+	}
+--- 00_distribution_of_power.txt:705 [law_landed_voting] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_landed_voting
+				OR = {
+					AND = {
+						power_bloc ?= { has_identity = identity:identity_ideological_union }
+						has_strategy = ai_strategy_conservative_agenda
+					}
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+				scope:target_country = {
+					NOR = { # Is their law different enough from what we want to impose?
+						has_law_or_variant = law_type:law_oligarchy
+						has_law_or_variant = law_type:law_autocracy
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:833 [law_wealth_voting] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+			}
+			add = 500
+		}
+	}
+--- 00_distribution_of_power.txt:852 [law_wealth_voting] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_wealth_voting
+				has_strategy = ai_strategy_progressive_agenda
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOR = {
+						has_law_or_variant = law_type:law_census_voting
+						has_law_or_variant = law_type:law_landed_voting
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:983 [law_census_voting] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_census_voting
+				has_strategy = ai_strategy_progressive_agenda
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOR = {
+						has_law_or_variant = law_type:law_wealth_voting
+						has_law_or_variant = law_type:law_universal_suffrage
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:1101 [law_universal_suffrage] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+			}
+			add = 1000
+		}
+	}
+--- 00_distribution_of_power.txt:1120 [law_universal_suffrage] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_universal_suffrage
+				has_strategy = ai_strategy_egalitarian_agenda
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOR = {
+						has_law_or_variant = law_type:law_census_voting
+						has_law_or_variant = law_type:law_anarchy
+					}
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:1196 [law_anarchy] ai_will_do
+	ai_will_do = {
+		any_interest_group = {
+			is_in_government = yes
+			is_powerful = yes
+			leader ?= {
+				has_ideology = ideology:ideology_anarchist
+			}
+		}
+	}
+--- 00_distribution_of_power.txt:1231 [law_anarchy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_anarchy
+				has_strategy = ai_strategy_egalitarian_agenda
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_universal_suffrage }
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_distribution_of_power.txt:1390 [law_single_party_state] ai_will_do
+	ai_will_do = {
+		OR = {
+			AND = {
+				exists = ruler
+				ruler = {
+					interest_group ?= {
+						has_party = yes
+					}
+					law_stance = {
+						law = law_type:law_single_party_state
+						value > neutral
+					}
+				}
+			}
+			AND = {
+				has_strategy = ai_strategy_consolidation_agenda
+				has_governing_communist_or_socialist_party = yes
+			}
+		}
+	}
+--- 00_distribution_of_power.txt:1426 [law_single_party_state] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+			}
+			add = 500
+		}
+
+		if = {
+			limit = {
+				has_strategy = ai_strategy_consolidation_agenda
+				has_governing_communist_or_socialist_party = yes
+			}
+			add = 750
+		}
+	}
+--- 00_distribution_of_power.txt:1453 [law_single_party_state] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_single_party_state
+				"ai_ideological_opinion(scope:target_country)" >= 25 # Only want to do this on ideologically similar countries
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_technocracy }
+				}
+			}
+
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= ROOT
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:81 [law_monarchy] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_monarchist_ideology = yes
+		}
+	}
+--- 00_governance_principles.txt:251 [law_monarchy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_monarchy
+				has_strategy = ai_strategy_reactionary_agenda
+				power_bloc ?= { has_identity = identity:identity_ideological_union }
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_theocracy }
+				}
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					scope:target_country = { has_law_or_variant = law_type:law_council_republic }
+					NOT = { has_strategy = ai_strategy_egalitarian_agenda }
+				}
+				multiply = 5
+			}
+			else = {
+				multiply = 0.5 # AI is less likely to mess with governance principles unless dealing with council republics
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:328 [law_colonial_administration] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_governance_principles.txt:405 [law_presidential_republic] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		OR = {
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_republican_leader
+					has_ideology = ideology:ideology_radical
+					has_ideology = ideology:ideology_positivist
+					has_socialist_ideology = yes
+				}
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader = {
+					OR = {
+						has_ideology = ideology:ideology_republican_leader
+						has_ideology = ideology:ideology_radical
+						has_ideology = ideology:ideology_positivist
+						has_socialist_ideology = yes
+					}
+				}
+			}
+		}
+	}
+--- 00_governance_principles.txt:431 [law_presidential_republic] ai_enact_weight_modifier
+	ai_enact_weight_modifier = {
+		value = 0
+		if = {
+			limit = {
+				has_journal_entry = je_pedro_republic
+			}
+			add = 100
+		}
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+--- 00_governance_principles.txt:445 [law_presidential_republic] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_presidential_republic
+				has_strategy = ai_strategy_progressive_agenda
+				power_bloc ?= { has_identity = identity:identity_ideological_union }
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_parliamentary_republic }
+				}
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					scope:target_country = { has_law_or_variant = law_type:law_council_republic }
+					NOT = { has_strategy = ai_strategy_egalitarian_agenda }
+				}
+				multiply = 5
+			}
+			else = {
+				multiply = 0.5 # AI is less likely to mess with governance principles unless dealing with council republics
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:558 [law_parliamentary_republic] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		OR = {
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_republican_leader
+					has_ideology = ideology:ideology_radical
+					has_ideology = ideology:ideology_positivist
+					has_socialist_ideology = yes
+				}
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader = {
+					OR = {
+						has_ideology = ideology:ideology_republican_leader
+						has_ideology = ideology:ideology_radical
+						has_ideology = ideology:ideology_positivist
+						has_socialist_ideology = yes
+					}
+				}
+			}
+		}
+	}
+--- 00_governance_principles.txt:593 [law_parliamentary_republic] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_parliamentary_republic
+				has_strategy = ai_strategy_progressive_agenda
+				power_bloc ?= { has_identity = identity:identity_ideological_union }
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law_or_variant = law_type:law_presidential_republic }
+				}
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					scope:target_country = { has_law_or_variant = law_type:law_council_republic }
+					NOT = { has_strategy = ai_strategy_egalitarian_agenda }
+				}
+				multiply = 5
+			}
+			else = {
+				multiply = 0.5 # AI is less likely to mess with governance principles unless dealing with council republics
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:751 [law_theocracy] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		OR = {
+			ruler = {
+				has_ideology = ideology:ideology_theocrat
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader = {
+					has_ideology = ideology:ideology_theocrat
+				}
+			}
+		}
+	}
+--- 00_governance_principles.txt:776 [law_theocracy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_theocracy
+				has_strategy = ai_strategy_reactionary_agenda
+				power_bloc ?= { has_identity = identity:identity_religious }
+				religion = scope:target_country.religion
+				scope:target_country = { # Is their law different enough from what we want to impose?
+					NOT = { has_law = law_type:law_monarchy }
+				}
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					scope:target_country = { has_law_or_variant = law_type:law_council_republic }
+					NOT = { has_strategy = ai_strategy_egalitarian_agenda }
+				}
+				multiply = 5
+			}
+			else = {
+				multiply = 0.5 # AI is less likely to mess with governance principles unless dealing with council republics
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:1022 [law_council_republic] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_socialist_ideology = yes
+		}
+	}
+--- 00_governance_principles.txt:1038 [law_council_republic] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_council_republic
+				has_strategy = ai_strategy_egalitarian_agenda
+			}
+
+			add = base_impose_law_weight
+			multiply = 5.0
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:1126 [law_corporate_state] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		OR = {
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_fascist
+					has_ideology = ideology:ideology_corporatist_leader
+				}
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader = {
+					OR = {
+						has_ideology = ideology:ideology_fascist
+						has_ideology = ideology:ideology_corporatist_leader
+					}
+				}
+			}
+		}
+	}
+--- 00_governance_principles.txt:1157 [law_corporate_state] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_corporate_state
+				has_strategy = ai_strategy_nationalist_agenda
+			}
+
+			add = base_impose_law_weight
+			multiply = 5.0
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_governance_principles.txt:1387 [law_social_monarchy] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		OR = {
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_fascist
+					has_ideology = ideology:ideology_corporatist_leader
+				}
+			}
+			any_interest_group = {
+				is_in_government = yes
+				is_powerful = yes
+				leader = {
+					OR = {
+						has_ideology = ideology:ideology_fascist
+						has_ideology = ideology:ideology_corporatist_leader
+					}
+				}
+			}
+		}
+	}
+--- 00_governance_principles.txt:1418 [law_social_monarchy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_corporate_state
+				has_strategy = ai_strategy_nationalist_agenda
+			}
+
+			add = base_impose_law_weight
+			multiply = 5.0
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 00_internal_security.txt:8 [law_no_home_affairs] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_internal_security.txt:49 [law_national_guard] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_tp_tsar_crown_of_perfection
+			has_journal_entry = je_tp_tsar_great_reform
+			NOR = {
+				has_law_or_variant = law_type:law_secret_police
+				has_law_or_variant = law_type:law_guaranteed_liberties
+			}
+		}
+	}
+--- 00_internal_security.txt:60 [law_national_guard] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hawaii
+			}
+			add = 10000
+		}
+
+		if = {
+			limit = { congress_poland_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 00_internal_security.txt:117 [law_secret_police] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hawaii
+			}
+			add = 10000
+		}
+
+		if = {
+			limit = { divided_monarchists_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 00_internal_security.txt:171 [law_shinsengumi] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_hardline_agenda
+			}
+			add = 5000
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_restoration
+			}
+			add = 2500
+		}
+	}
+--- 00_internal_security.txt:308 [law_guaranteed_liberties] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { congress_poland_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 00_internal_security.txt:353 [law_extraordinary_commission] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					any_revolution_ongoing = yes
+					any_secession_ongoing = yes
+				}
+			}
+			add = 500
+		}
+	}
+--- 00_navy_model.txt:25 [law_merchant_navy] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 00_navy_model.txt:68 [law_jeune_ecole] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain naval tech level they should try to ditch merchant navy
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = monitor_tech
+					has_technology_researched = pre_dreadnought_tech
+					has_technology_researched = sea_lane_strategies
+				}
+				has_law_or_variant = law_type:law_merchant_navy
+			}
+			add = 1000
+		}
+	}
+--- 00_navy_model.txt:116 [law_professional_navy] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain naval tech level they should try to ditch merchant navy
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = monitor_tech
+					has_technology_researched = pre_dreadnought_tech
+					has_technology_researched = sea_lane_strategies
+				}
+				has_law_or_variant = law_type:law_merchant_navy
+			}
+
+			add = 1000
+		}
+	}
+--- 00_navy_model.txt:163 [law_diplomatic_navy] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain naval tech level they should try to ditch merchant navy
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = monitor_tech
+					has_technology_researched = pre_dreadnought_tech
+					has_technology_researched = sea_lane_strategies
+				}
+				has_law_or_variant = law_type:law_merchant_navy
+			}
+
+			add = 1000
+		}
+	}
+--- 01_colonial_affairs.txt:19 [law_no_colonial_affairs] ai_will_do
+	ai_will_do = {
+		has_law_or_variant = law_type:law_council_republic
+		trigger_if = {
+			limit = {
+				c:RUS ?= this
+				has_law_or_variant = law_type:law_internal_colonization
+			}
+			has_journal_entry = je_social_revolution
+		}
+	}
+--- 01_colonial_affairs.txt:30 [law_no_colonial_affairs] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_council_republic
+			}
+			add = 100
+		}
+		if = {
+			limit = {
+				has_strategy = ai_strategy_anti_imperialism
+			}
+			multiply = 2
+		}
+	}
+--- 01_colonial_affairs.txt:51 [law_no_colonial_affairs] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_colonial_affairs.txt:113 [law_internal_colonization] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_colonial_exploitation
+			navy_size >= 50
+			has_journal_entry = je_tp_pool_develop_frontier
+		}
+	}
+--- 01_colonial_affairs.txt:130 [law_internal_colonization] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_colonial_resettlement
+					has_law_or_variant = law_type:law_frontier_colonization
+				}
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_colonial_affairs
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_colonial_offices }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_colonial_affairs.txt:216 [law_frontier_colonization] ai_will_do
+	ai_will_do = {
+		NOR = {
+			has_law_or_variant = law_type:law_colonial_exploitation
+			has_law_or_variant = law_type:law_colonial_resettlement
+		}
+		trigger_if = {
+			limit = {
+				c:RUS ?= this
+				has_law_or_variant = law_type:law_internal_colonization
+			}
+			has_journal_entry = je_social_revolution
+		}
+	}
+--- 01_colonial_affairs.txt:230 [law_frontier_colonization] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_taming_the_north
+			}
+			add = 250
+		}
+	}
+--- 01_colonial_affairs.txt:246 [law_frontier_colonization] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_colonial_resettlement
+					has_law = law_type:law_frontier_colonization
+				}
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_colonial_affairs
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_colonial_offices }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_colonial_affairs.txt:313 [law_colonial_resettlement] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_colonial_exploitation
+			navy_size >= 50
+			has_journal_entry = je_taming_the_north
+		}
+		trigger_if = {
+			limit = {
+				c:RUS ?= this
+				has_law_or_variant = law_type:law_internal_colonization
+			}
+			has_journal_entry = je_social_revolution
+		}
+	}
+--- 01_colonial_affairs.txt:328 [law_colonial_resettlement] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_taming_the_north
+			}
+			add = 500
+		}
+
+		if = {
+			limit = {
+				c:JAP ?= this
+				is_country_type = recognized
+				has_claim = s:STATE_SEOUL
+			}
+			add = 500
+		}
+	}
+--- 01_colonial_affairs.txt:353 [law_colonial_resettlement] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_colonial_resettlement
+					has_law_or_variant = law_type:law_frontier_colonization
+				}
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_colonial_affairs
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_colonial_offices }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_colonial_affairs.txt:427 [law_colonial_exploitation] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_colonial_resettlement
+			navy_size >= 50
+			has_journal_entry = je_taming_the_north
+		}
+		trigger_if = {
+			limit = {
+				c:RUS ?= this
+				has_law_or_variant = law_type:law_internal_colonization
+			}
+			has_journal_entry = je_social_revolution
+		}
+	}
+--- 01_colonial_affairs.txt:442 [law_colonial_exploitation] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_taming_the_north
+			}
+			add = 500
+		}
+
+		if = {
+			limit = {
+				c:JAP ?= this
+				is_country_type = recognized
+				has_claim = s:STATE_SEOUL
+			}
+			add = 500
+		}
+	}
+--- 01_colonial_affairs.txt:467 [law_colonial_exploitation] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_colonial_exploitation
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_colonial_affairs
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_colonial_offices }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_economic_system.txt:43 [law_traditionalism] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_economic_system.txt:87 [law_interventionism] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain society tech level they should try to ditch Traditionalism for either Agrarianism or Interventionism
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = civilizing_mission
+					has_technology_researched = human_rights
+					has_technology_researched = pan-nationalism
+				}
+				has_law_or_variant = law_type:law_traditionalism
+			}
+
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_sick_man_bureaucracy
+					has_journal_entry = je_meiji_main
+					has_journal_entry = je_great_reforms_serfdom
+					has_journal_entry = je_hawaii
+				}
+				has_law_or_variant = law_type:law_traditionalism
+			}
+			add = 10000 # Top priority for Tanzimat/Meiji AI is to get out of Traditionalism
+		}
+
+		# AI should really try to get out of Traditionalism under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_traditionalism
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_interventionism
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_economic_system.txt:176 [law_agrarianism] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_traditionalism
+			literacy_rate < 0.4
+		}
+	}
+--- 01_economic_system.txt:183 [law_agrarianism] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain society tech level they should try to ditch Traditionalism for either Agrarianism or Interventionism
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = civilizing_mission
+					has_technology_researched = human_rights
+					has_technology_researched = pan-nationalism
+				}
+				has_law_or_variant = law_type:law_traditionalism
+			}
+
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_sick_man_bureaucracy
+				has_law_or_variant = law_type:law_traditionalism
+			}
+			add = 10000 # Top priority for Tanzimat AI is to get out of Traditionalism
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_great_reforms_serfdom
+			}
+			add = 1000 # Less preferred than either laissez-faire or interventionism
+		}
+
+		# AI should really try to get out of Traditionalism under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_traditionalism
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_agrarianism
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_economic_system.txt:331 [law_industry_banned] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_traditionalism
+			literacy_rate < 0.4
+		}
+	}
+--- 01_economic_system.txt:439 [law_extraction_economy] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_economic_system.txt:488 [law_laissez_faire] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_meiji_main
+					has_journal_entry = je_great_reforms_serfdom
+					has_journal_entry = je_hawaii
+				}
+				has_law_or_variant = law_type:law_traditionalism
+			}
+			add = 10000 # Top priority for Tanzimat/Meiji AI is to get out of Traditionalism
+		}
+
+		# AI should really try to get out of Traditionalism under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_traditionalism
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_laissez_faire
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_economic_system.txt:581 [law_cooperative_ownership] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_council_republic
+			}
+			add = 400
+		}
+	}
+--- 01_economic_system.txt:597 [law_cooperative_ownership] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_cooperative_ownership
+			}
+
+			add = base_impose_law_weight
+			multiply = 10.0
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_economic_system.txt:688 [law_command_economy] ai_will_do
+	ai_will_do = {
+		calc_true_if = {
+			amount >= 2
+			has_law_or_variant = law_type:law_technocracy
+			has_law_or_variant = law_type:law_council_republic
+			has_law_or_variant = law_type:law_corporate_state
+			ruler = {
+				law_stance = {
+					law = law_type:law_command_economy
+					value >= approve
+				}
+			}
+		}
+	}
+--- 01_economic_system.txt:703 [law_command_economy] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_council_republic
+			}
+			add = 250
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_technocracy
+			}
+			add = 100
+		}
+	}
+--- 01_economic_system.txt:726 [law_command_economy] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_command_economy
+			}
+
+			add = base_impose_law_weight
+			multiply = 10.0
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_education_system.txt:22 [law_no_schools] ai_will_do
+	ai_will_do = {
+		has_journal_entry = je_tp_tsar_gendarme_of_europe
+	}
+--- 01_education_system.txt:77 [law_religious_schools] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+
+			if = {
+				limit = {
+					OR = {
+						has_journal_entry = je_sick_man_education
+						has_journal_entry = je_portugal_regeneration_institutions
+					}
+				}
+				add = 500
+			}
+		}
+
+		# For Japanese religion Journal Entries
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_elevate_buddhism
+					AND = {
+						# If Shinbutsu Bunri is active and the Taikyo Proclamation has been made
+						has_journal_entry = je_shinbutsu_bunri
+						country_has_state_religion = rel:shinto
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_education_system.txt:118 [law_religious_schools] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_religious_schools
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_religious_schools
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_education_system.txt:201 [law_private_schools] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+
+			if = {
+				limit = {
+					OR = {
+						has_journal_entry = je_sick_man_education
+						has_journal_entry = je_portugal_regeneration_institutions
+					}
+				}
+				add = 500
+			}
+		}
+	}
+--- 01_education_system.txt:227 [law_private_schools] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_private_schools
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_private_schools
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_education_system.txt:294 [law_terakoya] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+	}
+--- 01_education_system.txt:336 [law_public_schools] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_schools
+			}
+			add = 500
+
+			if = {
+				limit = {
+					OR = {
+						has_journal_entry = je_sick_man_education
+						has_journal_entry = je_portugal_regeneration_institutions
+					}
+				}
+				add = 500
+			}
+		}
+	}
+--- 01_education_system.txt:362 [law_public_schools] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_public_schools
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_public_schools
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_schools
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_advanced_research }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_health_system.txt:11 [law_no_health_system] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_health_system.txt:48 [law_charitable_health_system] ai_will_do
+	ai_will_do = {
+		NOR = {
+			has_law_or_variant = law_type:law_private_health_insurance
+			has_law_or_variant = law_type:law_public_health_insurance
+		}
+	}
+--- 01_health_system.txt:55 [law_charitable_health_system] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# For Japanese religion Journal Entry
+		if = {
+			limit = {
+				has_journal_entry = je_elevate_buddhism
+			}
+			add = 1000
+		}
+	}
+--- 01_land_reform.txt:60 [law_serfdom] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_land_reform.txt:127 [law_manorialism] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_land_reform.txt:183 [law_tenant_farmers] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain society tech level they should try to ditch Serfdom for Tenant Farmers
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = civilizing_mission
+					has_technology_researched = human_rights
+					has_technology_researched = pan-nationalism
+				}
+				has_law_or_variant = law_type:law_serfdom
+			}
+
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_meiji_main
+					has_journal_entry = je_great_reforms_serfdom
+				}
+				has_law_or_variant = law_type:law_serfdom
+			}
+			add = 10000 # Top priority for Meiji AI is to get out of Serfdom, likewise for Great Reforms
+		}
+
+		# AI should really try to get out of Serfdom under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_serfdom
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_tenant_farmers
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_land_reform.txt:274 [law_latifundias] ai_will_do
+	ai_will_do = {
+		always = yes
+	}
+--- 01_land_reform.txt:324 [law_expanded_latifundias] ai_will_do
+	ai_will_do = {
+		always = yes
+	}
+--- 01_land_reform.txt:391 [law_commercialized_agriculture] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Serfdom under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_serfdom
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_commercialized_agriculture
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_land_reform.txt:479 [law_peasant_proprietorship] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_main
+				has_law_or_variant = law_type:law_serfdom
+			}
+			add = 10000 # Top priority for Meiji AI is to get out of Serfdom
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_variable = is_carlist_spain
+				}
+				OR = {
+					has_journal_entry = je_portugal_regeneration_agriculture
+					has_journal_entry = je_spa_economic_regeneration_land_reform
+				}
+				NOT = {
+					has_law = law_type:law_peasant_proprietorship
+				}
+			}
+			add = 1000
+		}
+
+		# AI should really try to get out of Serfdom under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_serfdom
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_commercialized_agriculture
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_land_reform.txt:589 [law_homesteading] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Serfdom under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_serfdom
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_stance = {
+							law = law_type:law_peasant_proprietorship
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_variable = is_carlist_spain
+				}
+				OR = {
+					has_journal_entry = je_portugal_regeneration_agriculture
+					has_journal_entry = je_spa_economic_regeneration_land_reform
+				}
+				NOT = {
+					has_law = law_type:law_commercialized_agriculture
+				}
+			}
+			add = 1000
+		}
+	}
+--- 01_land_reform.txt:675 [law_collectivized_agriculture] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_council_republic
+			}
+			add = 250
+		}
+	}
+--- 01_policing.txt:16 [law_no_police] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_policing.txt:61 [law_local_police] ai_will_do
+	ai_will_do = {
+		NOR = {
+			has_law_or_variant = law_type:law_dedicated_police
+			has_law_or_variant = law_type:law_militarized_police
+		}
+	}
+--- 01_policing.txt:68 [law_local_police] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_police
+			}
+			add = 500
+		}
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hawaii
+			}
+			add = 1000
+		}
+	}
+--- 01_policing.txt:91 [law_local_police] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_local_police
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_local_police
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_police
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_policing.txt:162 [law_dedicated_police] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_police
+			}
+			add = 500
+		}
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_hawaii
+			}
+			add = 1000
+		}
+	}
+--- 01_policing.txt:185 [law_dedicated_police] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_dedicated_police
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_dedicated_police
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_police
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_policing.txt:261 [law_militarized_police] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_police
+			}
+			add = 500
+		}
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+--- 01_policing.txt:277 [law_militarized_police] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_militarized_police
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = base_impose_law_weight
+		}
+
+		if = {
+			limit = {
+				has_law = law_type:law_militarized_police
+				scope:target_country = {
+					has_law_or_variant = law_type:law_no_police
+				}
+				power_bloc ?= { has_principle_group = principle_group:principle_group_police_coordination }
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 01_taxation.txt:38 [law_consumption_based_taxation] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 01_taxation.txt:85 [law_land_based_taxation] ai_will_do
+	ai_will_do = {
+		has_law_or_variant = law_type:law_consumption_based_taxation
+	}
+--- 01_taxation.txt:149 [law_per_capita_based_taxation] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# Once the AI gets to a certain society tech level they should try to ditch Land Taxation for Per-Capital Taxtion
+		if = {
+			limit = {
+				OR = {
+					has_technology_researched = civilizing_mission
+					has_technology_researched = human_rights
+					has_technology_researched = pan-nationalism
+				}
+				has_law_or_variant = law_type:law_land_based_taxation
+			}
+
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_sick_man_bureaucracy
+					has_journal_entry = je_meiji_main
+					has_journal_entry = je_great_reforms_bureaucratic
+					has_journal_entry = je_hawaii
+					has_journal_entry = je_portugal_regeneration
+				}
+				has_law_or_variant = law_type:law_land_based_taxation
+			}
+			add = 5000
+		}
+	}
+--- 01_taxation.txt:232 [law_proportional_taxation] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_sick_man_bureaucracy
+					has_journal_entry = je_meiji_main
+					has_journal_entry = je_great_reforms_bureaucratic
+					has_journal_entry = je_hawaii
+					has_journal_entry = je_portugal_regeneration
+				}
+				has_law_or_variant = law_type:law_land_based_taxation
+			}
+			add = 5000
+		}
+	}
+--- 01_trade_policy.txt:26 [law_mercantilism] ai_will_do
+	ai_will_do = {
+		NOR = {
+			has_law_or_variant = law_type:law_protectionism
+			has_law_or_variant = law_type:law_free_trade
+		}
+	}
+--- 01_trade_policy.txt:33 [law_mercantilism] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_diplomacy
+				has_law_or_variant = law_type:law_isolationism
+			}
+			add = 1000
+		}
+	}
+--- 01_trade_policy.txt:70 [law_protectionism] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_diplomacy
+				has_law_or_variant = law_type:law_isolationism
+			}
+			add = 1000
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_imperial_marriage
+				has_law_or_variant = law_type:law_free_trade
+			}
+			add = 10000 # Top priority for Imperial Marriage JE is to enact this law
+		}
+	}
+--- 01_trade_policy.txt:141 [law_free_trade] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_diplomacy
+				has_law_or_variant = law_type:law_isolationism
+			}
+			add = 1000
+		}
+	}
+--- 01_trade_policy.txt:206 [law_isolationism] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_gyojo_shinwon
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_vanguardist
+				}
+			}
+		}
+	}
+--- 01_trade_policy.txt:267 [law_canton_system] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_gyojo_shinwon
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_vanguardist
+				}
+			}
+		}
+	}
+--- 01_trade_policy.txt:327 [law_sakoku] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_journal_entry = je_sakoku
+			ruler = {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_vanguardist
+				}
+			}
+		}
+	}
+--- 02_childrens_rights.txt:21 [law_child_labor_allowed] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_market_liberal
+		}
+	}
+--- 02_childrens_rights.txt:59 [law_restricted_child_labor] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_child_labor_allowed
+			AND = {
+				exists = ruler
+				ruler = {
+					has_ideology = ideology:ideology_market_liberal
+				}
+			}
+		}
+	}
+--- 02_free_speech.txt:27 [law_outlawed_dissent] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { divided_monarchists_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 02_free_speech.txt:90 [law_right_of_assembly] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { congress_poland_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 02_free_speech.txt:139 [law_protected_speech] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { congress_poland_ai_rejects_law = yes }
+			add = -750
+		}
+	}
+--- 02_labour_associations.txt:45 [law_guild_system] ai_will_do
+	ai_will_do = {
+		NOT = { has_technology_researched = corporatism }
+		any_interest_group = {
+			is_in_government = yes
+			leader ?= {
+				OR = {
+					has_ideology = ideology:ideology_traditionalist
+					has_ideology = ideology:ideology_traditionalist_minoritarian
+					has_ideology = ideology:ideology_legitimist
+				}
+			}
+		}
+	}
+--- 02_labour_associations.txt:112 [law_combination_acts] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Guild System under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_guild_system
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_combination_acts
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+
+		# If the AI does not have Council Republic, it should be trying to crush Factory Councils
+		if = {
+			limit = {
+				has_strategy = ai_strategy_reactionary_agenda
+				has_law_or_variant = law_type:law_factory_councils
+				NOT = { has_law_or_variant = law_type:law_council_republic }
+			}
+			add = 100
+		}
+	}
+--- 02_labour_associations.txt:194 [law_anti_strike_laws] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Guild System under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_guild_system
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_anti_strike_laws
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+
+		# If the AI does not have Council Republic, it should be trying to crush Factory Councils
+		if = {
+			limit = {
+				OR = {
+					has_strategy = ai_strategy_conservative_agenda
+					has_strategy = ai_strategy_reactionary_agenda
+				}
+				has_law_or_variant = law_type:law_factory_councils
+				NOT = { has_law_or_variant = law_type:law_council_republic }
+			}
+			add = 250
+		}
+	}
+--- 02_labour_associations.txt:282 [law_right_to_associate] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Guild System under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_guild_system
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_right_to_associate
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 500
+		}
+
+		# If the AI does not have Council Republic, it should be trying to crush Factory Councils
+		if = {
+			limit = {
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				has_law_or_variant = law_type:law_factory_councils
+				NOT = { has_law_or_variant = law_type:law_council_republic }
+			}
+			add = 500
+		}
+	}
+--- 02_labour_associations.txt:359 [law_corporatized_unions] ai_will_do
+	ai_will_do = {
+		any_interest_group = {
+			is_in_government = yes
+			law_enactment_stance = {
+				law = law_type:law_corporatized_unions
+				value > neutral
+			}
+		}
+	}
+--- 02_labour_associations.txt:369 [law_corporatized_unions] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# AI should really try to get out of Guild System under the right circumstances
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_guild_system
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_right_to_associate
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 500
+		}
+
+		# If the AI does not have Council Republic, it should be trying to crush Factory Councils
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_factory_councils
+				NOT = { has_law_or_variant = law_type:law_council_republic }
+			}
+			add = 500
+		}
+	}
+--- 02_labour_associations.txt:476 [law_factory_councils] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 02_migration.txt:64 [law_migration_controls] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_diplomacy
+				has_law_or_variant = law_type:law_closed_borders
+			}
+			add = 1000
+		}
+	}
+--- 02_migration.txt:124 [law_closed_borders] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_imperial_marriage
+			}
+			add = 10000 # Top priority for Imperial Marriage JE is to enact this law
+		}
+	}
+--- 02_rights_of_women.txt:25 [law_no_womens_rights] ai_will_do
+	ai_will_do = {
+		literacy_rate < 0.4
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_traditionalist
+		}
+	}
+--- 02_rights_of_women.txt:78 [law_women_in_the_fields] ai_will_do
+	ai_will_do = {
+		c:MON ?= this
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_traditionalist
+		}
+	}
+--- 02_rights_of_women.txt:86 [law_women_in_the_fields] ai_enact_weight_modifier
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+	}
+--- 02_rights_of_women.txt:105 [law_women_own_property] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_no_womens_rights
+			AND = {
+				exists = ruler
+				ruler = {
+					has_ideology = ideology:ideology_traditionalist
+				}
+			}
+		}
+	}
+--- 02_rights_of_women.txt:146 [law_women_in_the_workplace] ai_will_do
+	ai_will_do = {
+		OR = {
+			has_law_or_variant = law_type:law_no_womens_rights
+			has_law_or_variant = law_type:law_women_own_property
+			AND = {
+				exists = ruler
+				ruler = {
+					has_ideology = ideology:ideology_traditionalist
+				}
+			}
+		}
+	}
+--- 02_slavery.txt:51 [law_slavery_banned] ai_enact_weight_modifier
+	ai_enact_weight_modifier = {
+		value = 0
+		# Brazilian AI is less likely to pursue slavery banned if there are no abolitionists in power.
+		if = {
+			limit = {
+				c:BRZ ?= this
+				has_law_or_variant = law_type:law_slave_trade
+				NOR = {
+					any_interest_group = {
+						is_in_government = yes
+						leader = {
+							has_ideology = ideology:ideology_abolitionist
+						}
+					}
+					ruler ?= { has_ideology = ideology:ideology_abolitionist }
+					heir ?= { has_ideology = ideology:ideology_abolitionist }
+				}
+				scope:law.type = law_type:law_slavery_banned
+			}
+			add = -250
+		}
+		#Petitions
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		# This was funny while it lasted.
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_council_republic
+			}
+			add = 750
+		}
+
+		# Strong tendency towards abolitionism in the late game
+		if = {
+			limit = {
+				has_technology_researched = human_rights
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				OR = {
+					NOT = { has_strategy = ai_strategy_conservative_agenda }
+					any_political_movement = {
+						law_enactment_stance = {
+							law = law_type:law_slavery_banned
+							value > neutral
+						}
+						political_movement_support >= 0.10
+					}
+				}
+			}
+			add = 1000
+		}
+	}
+--- 02_slavery.txt:106 [law_slavery_banned] ai_impose_chance
+	ai_impose_chance = {
+		value = 0
+
+		if = {
+			limit = {
+				has_law = law_type:law_slavery_banned
+				NOT = { has_strategy = ai_strategy_reactionary_agenda }
+				has_technology_researched = civilizing_mission
+			}
+
+			add = base_impose_law_weight
+			if = {
+				limit = {
+					OR = {
+						has_strategy = ai_strategy_progressive_agenda
+						has_strategy = ai_strategy_egalitarian_agenda
+					}
+				}
+				multiply = 5
+			}
+		}
+
+		if = {
+			limit = {
+				scope:target_country = {
+					c:BIC ?= this
+					OR = {
+						has_journal_entry = je_british_dictate_plantations
+						has_journal_entry = je_british_dictate_military
+						has_journal_entry = je_british_dictate_universities
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+--- 02_slavery.txt:184 [law_colonial_slavery] ai_enact_weight_modifier
+	ai_enact_weight_modifier = {
+		value = 0
+		#Brazilian AI is more likely to pursue colonial slavery if there are no abolitionists in power.
+		if = {
+			limit = {
+				c:BRZ ?= this
+				has_law_or_variant = law_type:law_slave_trade
+				NOR = {
+					any_interest_group = {
+						is_in_government = yes
+						leader = {
+							has_ideology = ideology:ideology_abolitionist
+						}
+					}
+					ruler ?= { has_ideology = ideology:ideology_abolitionist }
+					heir ?= { has_ideology = ideology:ideology_abolitionist }
+				}
+				scope:law.type = law_type:law_colonial_slavery
+			}
+			add = 250
+		}
+		# Brazilian AI is more likely to pursue colonial slavery if the Aberdeen Act is being enforced
+		if = {
+			limit = {
+				c:BRZ ?= this
+				has_law_or_variant = law_type:law_slave_trade
+				has_modifier = aberdeen_act_enforced_brz
+				scope:law.type = law_type:law_colonial_slavery
+			}
+			add = 250
+		}
+		#Petitions
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+--- 02_slavery.txt:283 [law_debt_slavery] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 02_slavery.txt:373 [law_slave_trade] ai_will_do
+	ai_will_do = {
+		exists = ruler
+		ruler = {
+			has_ideology = ideology:ideology_slaver
+		}
+	}
+--- 02_slavery.txt:446 [law_legacy_slavery] ai_enact_weight_modifier
+	ai_enact_weight_modifier = {
+		value = 0
+		#Brazilian AI is more likely to pursue legacy slavery if there are no abolitionists in power.
+		if = {
+			limit = {
+				c:BRZ ?= this
+				has_law_or_variant = law_type:law_slave_trade
+				NOR = {
+					any_interest_group = {
+						is_in_government = yes
+						leader = {
+							has_ideology = ideology:ideology_abolitionist
+						}
+					}
+					ruler ?= { has_ideology = ideology:ideology_abolitionist }
+					heir ?= { has_ideology = ideology:ideology_abolitionist }
+				}
+				scope:law.type = law_type:law_legacy_slavery
+			}
+			add = 500
+		}
+		# Brazilian AI is more likely to pursue legacy slavery if the Aberdeen Act is being enforced
+		if = {
+			limit = {
+				c:BRZ ?= this
+				has_law_or_variant = law_type:law_slave_trade
+				has_modifier = aberdeen_act_enforced_brz
+				scope:law.type = law_type:law_legacy_slavery
+			}
+			add = 500
+		}
+		#Petitions
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+--- 02_welfare.txt:9 [law_no_social_security] ai_will_do
+	ai_will_do = {
+		always = no
+	}
+--- 02_welfare.txt:63 [law_chiefs_distribute_aid] ai_will_do
+	ai_will_do = {
+		c:MON ?= this
+		has_journal_entry = je_montenegrin_raiding
+	}
+--- 02_welfare.txt:68 [law_chiefs_distribute_aid] ai_enact_weight_modifier
+	ai_enact_weight_modifier = {
+		value = 0
+	}

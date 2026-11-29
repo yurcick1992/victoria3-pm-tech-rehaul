@@ -99,7 +99,13 @@ import { fileURLToPath } from 'node:url';
 // Readers: a key is opaque. `c.tag ?? key.split('@')[0]` is the definition in every version; a pool member is the plain
 // TAG, i.e. the MAIN record — a rebel side, or a country a revolt left behind, is a country of its own. FINDINGS F186,
 // landmine L38. ⚠ A pre-v12 summary cannot be repaired (its save is reaped); summary_drops.mjs says which ones are hit.
-export const SAVE_SUMMARY_VERSION = 20;
+export const SAVE_SUMMARY_VERSION = 21;
+// v21 (2026-11-29): + SUPPLY SHIPS (FINDINGS F315; the user: "Please track this explicitly"). Per country `supply_ships` = the country's
+//   AVAILABLE pool (its own depth-3 `supply_ships=`, the ships "retained in a pool unless currently needed"; assigned ships leave it, so the
+//   formations' assignments can exceed it; null when the save holds no such field) and `supply_ship_construction_level` (very_low / low / high;
+//   null = the save holds none, the default level). Per country `formations` and `world.formations` + `supply_assigned_fleets` /
+//   `supply_assigned_armies` (Σ the formations' own `supply_ships=`) and `fleets_without_supply` (fleets with none assigned). Everything
+//   else as v20. Proven on 1936 saves against the reader of F315 (the configuration audit's scratchpad melt_supply.mjs), field for field.
 // v20 (2026-11-08): the subject pacts read live from the game's common/subject_types (+ `protectorate`), so `overlord` now also names a
 //   crown-land and a chartered-company overlord (F268: Hungary under Austria read as independent). Readers of `overlord` on v19 and earlier
 //   miss those two kinds; nothing else changed.
@@ -476,6 +482,7 @@ for await (const line of rl) {
       cid = +m[1];
       cur = { id: cid, tag: null, market: null, government: null, country_type: null, capital: null,
               is_main_tag: false, civil_war: false, last_civil_war_date: null, last_bankruptcy_date: null,
+              supply_ships: null, supply_ship_construction_level: null,                             // v21
               gdp: null, prestige: null, literacy: null, avg_sol: null,
               money: null, credit: null, investment_pool: null, base_wage: null, average_productivity: null,
               weekly_expenses: null, weekly_income: null,
@@ -501,6 +508,8 @@ for await (const line of rl) {
         else if (t === 'civil_war=yes') cur.civil_war = true;                                   // v12
         else if ((x = /^last_civil_war_date=([\d.]+)$/.exec(t))) cur.last_civil_war_date = x[1]; // v12
         else if ((x = /^last_bankruptcy_date=([\d.]+)$/.exec(t))) cur.last_bankruptcy_date = x[1];
+        else if ((x = /^supply_ships=(\d+)$/.exec(t))) cur.supply_ships = +x[1];                                    // v21
+        else if ((x = /^supply_ship_construction_level=([a-z_]+)$/.exec(t))) cur.supply_ship_construction_level = x[1]; // v21
       }
       const p0 = path[0];
       // --- trends: {sample_rate, count, channels={ 0={date,index,values={ ... }}}}.  The CURRENT value is
@@ -953,7 +962,7 @@ for await (const line of rl) {
     if (depth === 2 && opens && /^\d+=\{$/.test(t)) {
       if (fm) closeFm();
       fm = { id: +t.slice(0, -2), country: null, type: null, created: null, recalled: false, loiter: null, mission: false,
-             target: null, ttype: null, moves: 0, cur: null, dist: 0, cost: 0, prog: 0, fs: 0, ns: 0, nodes: 0, top2: null };
+             target: null, ttype: null, moves: 0, cur: null, dist: 0, cost: 0, prog: 0, fs: 0, ns: 0, nodes: 0, top2: null, supply: 0 };
       fmBlk = null; fmNodes = null;
     } else if (fm) {
       if (depth === 3) {
@@ -967,6 +976,7 @@ for await (const line of rl) {
           else if ((x = /^creation_date=([\d.]+)$/.exec(t))) fm.created = x[1];
           else if (t === 'is_recalled_for_repairs=yes') fm.recalled = true;
           else if ((x = /^loiter_reason=([a-z_]+)$/.exec(t))) fm.loiter = x[1];
+          else if ((x = /^supply_ships=(\d+)$/.exec(t))) fm.supply = +x[1];                                         // v21
           else if (t.startsWith('naval_mission=')) fm.mission = true;
         }
       } else if (fmBlk === 'tp') {
@@ -1160,9 +1170,11 @@ if (!igRecs.length) console.error('WARN: no interest_groups records parsed — t
 // because the cost looked SUPERLINEAR in distance (F218 §3/§8: ~150k → +20–30 s a year, ~470k → +100–200 s). A LOOP = recalled for repairs
 // with ≥ 200 path moves (F218's line). `bucket` = owner id mod 4 — the sub-tick the owner's work lands in is an INFERENCE (F218 §8: 1 → hour 6,
 // 0 → 12, 2 → hour 0 only, 3 → 18 presumed), so the record stores the bucket and leaves the hour to the reader.
-const fmZero = () => ({ formations: 0, fleets: 0, armies: 0, moving: 0, recalled: 0, recalled_moving: 0, loops: 0, moves: 0, dist: 0, dist_k2: 0, max_moves: 0, max_dist: 0 });
+const fmZero = () => ({ formations: 0, fleets: 0, armies: 0, moving: 0, recalled: 0, recalled_moving: 0, loops: 0, moves: 0, dist: 0, dist_k2: 0, max_moves: 0, max_dist: 0,
+  supply_assigned_fleets: 0, supply_assigned_armies: 0, fleets_without_supply: 0 });                                       // v21
 const fmAdd = (a, f) => {
   a.formations++; if (f.type === 'fleet') a.fleets++; else if (f.type === 'army') a.armies++;
+  if (f.type === 'fleet') { a.supply_assigned_fleets += f.supply; if (!f.supply) a.fleets_without_supply++; } else if (f.type === 'army') a.supply_assigned_armies += f.supply; // v21
   if (f.recalled) a.recalled++;
   if (f.moves) { a.moving++; if (f.recalled) a.recalled_moving++; a.moves += f.moves; a.dist += f.dist; a.dist_k2 += (f.dist / 1000) ** 2;
     a.max_moves = Math.max(a.max_moves, f.moves); a.max_dist = Math.max(a.max_dist, f.dist); }
@@ -1228,6 +1240,7 @@ for (const [id, c] of C) {
     money: c.money, credit: c.credit, investment_pool: c.investment_pool,
     base_wage: c.base_wage, average_productivity: c.average_productivity,
     last_bankruptcy_date: c.last_bankruptcy_date,
+    supply_ships: c.supply_ships, supply_ship_construction_level: c.supply_ship_construction_level,  // v21
     weekly_expenses: c.weekly_expenses, weekly_income: c.weekly_income,
     building_budget: {
       expense: c.building_budget.expense, income: c.building_budget.income,

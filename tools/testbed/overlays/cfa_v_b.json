@@ -1,0 +1,11 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT T2 (the user's go-ahead 2026-11-29: 'Go with the proposed tests and probes.'): vanilla 1.15.2 with F309's candidate B for the production-method AI: produced value 0, employment 0, profit weight 10 (vanilla 1), so the base value 1000 no longer turns the stickiness into a fixed sum (VANILLA_CONFIG_AUDIT #3). A defines-probe continuation from a kept control save, read against the same save under vanilla_pm_profit.json. An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 10,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    }
+  }
+}

@@ -353,18 +353,39 @@ probe_rh_driver = {
 `;
   put('common/on_actions/zzz_probe_resource_hooks.txt', po.cross_type ? oaX : oa);
 } else if (po.kind === 'pm_ai_defines') {
-  // ---- the AI's production-method scoring defines (NAI PRODUCTION_METHOD_*), each key checked against vanilla's 00_ai.txt
+  // ---- the AI's production-method scoring defines (NAI PRODUCTION_METHOD_*), each key checked against vanilla's 00_ai.txt.
+  //      `wide_defines: true` (2026-11-29, BALANCE_FRAMEWORK 10.118.4, the configuration audit's tests): any vanilla NAI define, and
+  //      `game_defines: { <namespace>: { <KEY>: number } }` for the namespaces of vanilla's 00_defines.txt, each key checked against it.
   const defs = po.defines || {};
+  const WIDE = po.wide_defines === true;
   const ai = readV('common/defines/00_ai.txt');
   const naiKeys = new Set([...ai.matchAll(/^\s*([A-Z0-9_]+)\s*=/gm)].map(m => m[1]));
   const lines = [];
   for (const [k, v] of Object.entries(defs)) {
-    if (!/^PRODUCTION_METHOD_/.test(k)) throw new Error(`pm_ai_defines: ${k} is not a PRODUCTION_METHOD_* define`);
+    if (!WIDE && !/^PRODUCTION_METHOD_/.test(k)) throw new Error(`pm_ai_defines: ${k} is not a PRODUCTION_METHOD_* define (set wide_defines: true for other defines)`);
     if (!naiKeys.has(k)) throw new Error(`pm_ai_defines: no vanilla define ${k} in common/defines/00_ai.txt`);
     if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`pm_ai_defines: ${k} must be a finite number (got ${v})`);
     lines.push(`\t${k} = ${v}`);
   }
-  if (lines.length) put('common/defines/zzz_v3tb_probe_pm_ai.txt', header(`NAI production-method scoring: ${lines.map(l => l.trim()).join(', ')}`) + `NAI = {\n${lines.join('\n')}\n}\n`);
+  const blocks = lines.length ? [`NAI = {\n${lines.join('\n')}\n}\n`] : [];
+  const named = lines.map(l => l.trim());
+  if (po.game_defines !== undefined) {
+    if (!WIDE) throw new Error('pm_ai_defines: game_defines needs wide_defines: true');
+    const vd = readV('common/defines/00_defines.txt');
+    for (const [ns, kv] of Object.entries(po.game_defines)) {
+      if (!/^N[A-Za-z]+$/.test(ns) || ns === 'NAI') throw new Error(`pm_ai_defines: game_defines namespace ${ns} is not a 00_defines.txt namespace`);
+      const keys = new Set(); for (const m of vd.matchAll(new RegExp(`^${ns}\\s*=\\s*\\{([\\s\\S]*?)^\\}`, 'gm'))) for (const k of m[1].matchAll(/^\s*([A-Z][A-Z0-9_]*)\s*=/gm)) keys.add(k[1]);
+      if (!keys.size) throw new Error(`pm_ai_defines: no namespace ${ns} in common/defines/00_defines.txt`);
+      const nl = [];
+      for (const [k, v] of Object.entries(kv)) {
+        if (!keys.has(k)) throw new Error(`pm_ai_defines: no vanilla define ${ns}.${k} in common/defines/00_defines.txt`);
+        if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error(`pm_ai_defines: ${ns}.${k} must be a finite number (got ${v})`);
+        nl.push(`\t${k} = ${v}`); named.push(`${ns}.${k} = ${v}`);
+      }
+      if (nl.length) blocks.push(`${ns} = {\n${nl.join('\n')}\n}\n`);
+    }
+  }
+  if (blocks.length) put('common/defines/zzz_v3tb_probe_pm_ai.txt', header(`${WIDE ? 'defines (wide, 10.118.4)' : 'NAI production-method scoring'}: ${named.join(', ')}`) + blocks.join(''));
   // ---- the optional 1836 grant: every researchable technology of the named tech eras in one vanilla technology file, to every country at game start
   const g = po.grant_techs;
   if (g) {
@@ -479,7 +500,7 @@ ${types.map(t => `						is_building_type = ${t}`).join('\n')}
     put('common/on_actions/zzz_v3tb_probe_subsidies.txt', oa);
     process.stderr.write(`pm_ai_defines: force_subsidies on ${types.join(', ')}, monthly\n`);
   }
-  if (!written.length) throw new Error('pm_ai_defines: neither defines nor grant_techs - an empty overlay is a control wearing the wrong name');
+  if (!written.length) throw new Error('pm_ai_defines: neither defines, game_defines nor grant_techs - an empty overlay is a control wearing the wrong name');
 } else {
   throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks | pm_ai_defines)`);
 }

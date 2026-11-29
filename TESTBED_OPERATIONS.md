@@ -158,7 +158,9 @@ run has one identity across its folder, `build_state.json` and its telemetry tok
 - **A defines-probe continuation** (2026-11-26, BALANCE_FRAMEWORK §10.118.1): run key `"defines_probe": true` beside `continue_save` /
   `parent`: a CONTROL run's kept save played on under a `pm_ai_defines` overlay without a grant. In place of the book and commit checks
   the gate checks the parent's control arm, game version and recorded file count, and after the build that the mod is exactly the
-  metadata, the telemetry instrument and `common/defines/zzz_v3tb_probe_pm_ai.txt` (only `PRODUCTION_METHOD_*` defines). An engine
+  metadata, the telemetry instrument and `common/defines/zzz_v3tb_probe_pm_ai.txt` (only `PRODUCTION_METHOD_*` defines; with the
+  overlay's `"wide_defines": true`, §10.118.4, any vanilla NAI define and `game_defines` of `00_defines.txt`'s namespaces, one block per
+  namespace, every key checked against vanilla's files by `probe_overlay.mjs`). An engine
   probe, never economy data.
 - **The same-book gate** (§2.3) runs at plan time, before preflight and the estimate, and under `-WhatIf`: a run on a book that
   stops before the full span is refused unless it is a probe or a checkpoint leg.

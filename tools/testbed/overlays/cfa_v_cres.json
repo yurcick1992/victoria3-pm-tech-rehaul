@@ -1,0 +1,15 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT T2 (the user's go-ahead 2026-11-29: 'Go with the proposed tests and probes.'): vanilla 1.15.2 with the profit-only production-method AI of vanilla_pm_profit.json (produced value 0, employment 0, profit 1) AND the method AI's leftover terms the audit flags (#3): the three favoured / disfavoured goods factors 0 and the downgrade stickiness 0.95 (vanilla 0.75). A defines-probe continuation from a kept control save, read against the same save under vanilla_pm_profit.json. An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0,
+      "PRODUCTION_METHOD_FAVORED_GOODS_FACTOR": 0,
+      "PRODUCTION_METHOD_FAVORED_MILITARY_GOODS_FACTOR": 0,
+      "PRODUCTION_METHOD_DISFAVORED_GOODS_FACTOR": 0,
+      "PRODUCTION_METHOD_STICKINESS_DOWNGRADE": 0.95
+    }
+  }
+}

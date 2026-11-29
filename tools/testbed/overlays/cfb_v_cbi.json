@@ -1,0 +1,13 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT phase B (the user, 2026-11-29: Go with the proposed tests and probes.): T1b only the private pool industrial-goods multiplier 4.0 -> 1.0 (VANILLA_CONFIG_AUDIT #1). On top of the profit-only production-method AI of vanilla_pm_profit.json, read against cfb_v_c5 (that AI alone) on the same save. A defines-probe continuation (BALANCE_FRAMEWORK 10.118.1, widened to named defines of any namespace by 10.118.4). An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0,
+      "PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_INDUSTRIAL_GOODS_FACTOR_MULT": 1
+    }
+  }
+}

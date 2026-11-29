@@ -1,0 +1,18 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT phase B (the user, 2026-11-29: Go with the proposed tests and probes.): T3 buildings hire from a 10% margin (vanilla 15%, the wage-cut line 10%) and wait 24 months, not 6, before demolishing empty levels (VANILLA_CONFIG_AUDIT #5). On top of the profit-only production-method AI of vanilla_pm_profit.json, read against cfb_v_c5 (that AI alone) on the same save. A defines-probe continuation (BALANCE_FRAMEWORK 10.118.1, widened to named defines of any namespace by 10.118.4). An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0
+    },
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.1,
+        "AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT": 24
+      }
+    }
+  }
+}

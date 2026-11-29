@@ -701,6 +701,10 @@ function Test-SameBookLayout {
     after the build   (Test-DefinesProbeLayout)
       - the built mod holds exactly: .metadata/*, the telemetry instrument's files, and common/defines/zzz_v3tb_probe_pm_ai.txt;
       - that file holds nothing but `NAI = { PRODUCTION_METHOD_<KEY> = <number> ... }` (comments and blank lines aside).
+    WIDE DEFINES (2026-11-29, BALANCE_FRAMEWORK 10.118.4): an overlay that says `wide_defines: true` may set any vanilla NAI define and
+    `game_defines` of 00_defines.txt's namespaces (probe_overlay.mjs checks every key against vanilla's files); the defines file then
+    holds one block per namespace, every line `<KEY> = <number>`. The reason of 10.118.1 holds for every define: read at load,
+    never stored in a save. Without the flag every rule above is unchanged.
     Optionally (2026-11-27, F308's follow-up) `pm_weights`: per-method AI weights in the vanilla production-method files of
     $DEFINES_PROBE_PM_FILES, each such file vanilla's own but for added `ai_weight = <number>` lines (checked against the installed game).
 #>
@@ -727,13 +731,23 @@ function Get-DefinesProbeConfigProblems {
             foreach ($m in $fp.Value.PSObject.Properties) { $v = $m.Value; if (-not (($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal]) -and $v -gt 0)) { $p += "DEFINES PROBE: pm_weights $($m.Name) is not a positive number ('$v')" } }
         }
     }
+    $wide = ((SbProp $po 'wide_defines' $false) -eq $true)
     $defs = SbProp $po 'defines'
     $keys = @(if ($null -ne $defs) { $defs.PSObject.Properties | ForEach-Object { $_.Name } })
-    if (-not $keys.Count) { $p += "DEFINES PROBE: the overlay sets no define - an empty overlay is a control wearing the wrong name" }
+    $gd = SbProp $po 'game_defines'
+    if ($null -ne $gd -and -not $wide) { $p += "DEFINES PROBE: the overlay sets game_defines without wide_defines: true (BALANCE_FRAMEWORK 10.118.4)" }
+    $gkeys = @(if ($null -ne $gd) { foreach ($ns in $gd.PSObject.Properties) { foreach ($kv in $ns.Value.PSObject.Properties) { @{ Ns = $ns.Name; K = $kv.Name; V = $kv.Value } } } })
+    if (-not $keys.Count -and -not $gkeys.Count) { $p += "DEFINES PROBE: the overlay sets no define - an empty overlay is a control wearing the wrong name" }
     foreach ($k in $keys) {
-        if ($k -notmatch '^PRODUCTION_METHOD_[A-Z0-9_]+$') { $p += "DEFINES PROBE: define '$k' is not a PRODUCTION_METHOD_* define" }
+        if ($wide) { if ($k -notmatch '^[A-Z][A-Z0-9_]+$') { $p += "DEFINES PROBE: define '$k' is not a define name" } }
+        elseif ($k -notmatch '^PRODUCTION_METHOD_[A-Z0-9_]+$') { $p += "DEFINES PROBE: define '$k' is not a PRODUCTION_METHOD_* define" }
         $v = $defs.$k
         if (-not ($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal])) { $p += "DEFINES PROBE: define '$k' is not a number ('$v')" }
+    }
+    foreach ($g in $gkeys) {
+        if ($g.Ns -notmatch '^N[A-Za-z]+$' -or $g.Ns -eq 'NAI') { $p += "DEFINES PROBE: game_defines namespace '$($g.Ns)' is not a 00_defines.txt namespace" }
+        if ($g.K -notmatch '^[A-Z][A-Z0-9_]+$') { $p += "DEFINES PROBE: game_defines key '$($g.Ns).$($g.K)' is not a define name" }
+        $v = $g.V; if (-not ($v -is [int] -or $v -is [long] -or $v -is [double] -or $v -is [decimal])) { $p += "DEFINES PROBE: define '$($g.Ns).$($g.K)' is not a number ('$v')" }
     }
     return $p
 }
@@ -760,17 +774,17 @@ function Test-DefinesProbeLayout {
     if ($files -notcontains $DEFINES_PROBE_FILE) { $problems += "no $DEFINES_PROBE_FILE in the built mod" }
     else {
         $lines = @((Get-Content -LiteralPath (Join-Path $ModPath $DEFINES_PROBE_FILE) -Encoding UTF8) | ForEach-Object { ($_ -replace '^﻿', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-        $n = 0
-        for ($i = 0; $i -lt $lines.Count; $i++) {
-            $l = $lines[$i]
-            if ($i -eq 0) { if ($l -ne 'NAI = {') { $problems += "the defines file does not open with 'NAI = {' (line: '$l')" }; continue }
-            if ($i -eq $lines.Count - 1) { if ($l -ne '}') { $problems += "the defines file does not close with '}' (line: '$l')" }; continue }
-            if ($l -match '^PRODUCTION_METHOD_[A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$') { $n++ } else { $problems += "the defines file holds a line that is not a PRODUCTION_METHOD_* define: '$l'" }
+        $n = 0; $nonPm = 0; $inBlock = $false; $blocks = @()
+        foreach ($l in $lines) {
+            if (-not $inBlock) { if ($l -match '^(N[A-Za-z]+) = \{$') { $inBlock = $true; $blocks += $Matches[1] } else { $problems += "the defines file holds a line outside a namespace block: '$l'" }; continue }
+            if ($l -eq '}') { $inBlock = $false; continue }
+            if ($l -match '^[A-Z][A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$') { $n++; if ($l -notmatch '^PRODUCTION_METHOD_') { $nonPm++ } } else { $problems += "the defines file holds a line that is not a define: '$l'" }
         }
+        if ($inBlock) { $problems += "the defines file leaves a namespace block open" }
         if (-not $n) { $problems += "the defines file sets no define" }
     }
     $ok = -not $problems.Count
-    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only PRODUCTION_METHOD_* defines" + $(if ($pmW) { "; plus $pmW AI weight line(s) in vanilla's own production-method files" } else { '' }) }
+    $msg = if ($ok) { "defines probe: the built mod is the metadata, the telemetry instrument and $DEFINES_PROBE_FILE alone, which sets only defines" + $(if ($nonPm) { " ($nonPm beyond PRODUCTION_METHOD_*, blocks $($blocks -join ' '); wide, 10.118.4)" } else { ' (PRODUCTION_METHOD_* only)' }) + $(if ($pmW) { "; plus $pmW AI weight line(s) in vanilla's own production-method files" } else { '' }) }
            else { "DEFINES PROBE layout check FAILED: " + ($problems -join '; ') }
     return @{ Ok = $ok; Basis = 'defines_probe'; Mine = ''; Parent = ''; Message = $msg }
 }
@@ -816,9 +830,14 @@ function Add-DefinesProbeFile {
     $f = Join-Path $ModPath $DEFINES_PROBE_FILE
     if (Test-Path -LiteralPath $f) {
         $lines = @((Get-Content -LiteralPath $f -Encoding UTF8) | ForEach-Object { ($_ -replace '^\uFEFF', '') -replace '#.*$', '' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
-        if (-not $lines.Count -or $lines[0] -ne 'NAI = {' -or $lines[-1] -ne '}') { $problems += "the defines file is not one NAI block" }
-        $bad = @($lines | Select-Object -Skip 1 | Select-Object -SkipLast 1 | Where-Object { $_ -notmatch '^PRODUCTION_METHOD_[A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$' })
-        if ($bad.Count) { $problems += "the defines file holds line(s) that are not PRODUCTION_METHOD_* defines: $($bad -join ' | ')" }
+        $inBlock = $false; $bad = @(); $nd = 0
+        foreach ($l in $lines) {
+            if (-not $inBlock) { if ($l -match '^N[A-Za-z]+ = \{$') { $inBlock = $true } else { $bad += $l }; continue }
+            if ($l -eq '}') { $inBlock = $false; continue }
+            if ($l -match '^[A-Z][A-Z0-9_]+ = -?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$') { $nd++ } else { $bad += $l }
+        }
+        if ($inBlock -or -not $nd) { $problems += "the defines file is not one or more closed namespace blocks of defines" }
+        if ($bad.Count) { $problems += "the defines file holds line(s) that are not defines in a namespace block: $($bad -join ' | ')" }
     }
     if ($problems.Count) { return @{ Ok = $false; Message = "DEFINES PROBE (book) FAILED: " + ($problems -join '; ') } }
     if ($pmTouched.Count) { return @{ Ok = $true; Message = "defines probe: $DEFINES_PROBE_FILE added to the parent's book, and $pmW AI weight line(s) in $($pmTouched -join ', ') (each the book's or vanilla's file but for those lines); no other file changed" } }

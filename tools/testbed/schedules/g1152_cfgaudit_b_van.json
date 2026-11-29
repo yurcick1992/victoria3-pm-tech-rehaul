@@ -1,0 +1,202 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-cfgaudit-b-van",
+  "_why": "THE VANILLA CONFIGURATION AUDIT'S TESTS, PHASE B, VANILLA SAVES (VANILLA_CONFIG_AUDIT.md §3; the user, 2026-11-29: 'Go with the proposed tests and probes.'). Five-year defines-probe continuations of vanilla 1.15.2 run 5's 1907 save (and T1a also run 1's 1928 save), every arm on top of the profit-only production-method AI (vanilla_pm_profit.json, the mod's setting and the AI-approach batch's second arm) and read against that AI alone on the same save (cfb_v_c5). The arms set defines beyond PRODUCTION_METHOD_* through the widened defines probe (BALANCE_FRAMEWORK 10.118.4, wide_defines). T1a construction on profit alone (cbp); T1b the pool's industrial-goods multiplier 4 -> 1 (cbi); T3 hiring from a 10% margin and a 24-month downsizing wait (hire); T4 wage raises to compete at any staffing (raise; the satisfaction arm dropped after the save readings found a third of every tier's workers job-seeking); T5 military spending excessive above 1.3x (mil); T6 company-target factor 5 (cot). Engine probes, never economy data.",
+  "_arms": {
+    "cfb_v_c5": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json} - the matched control: vanilla + the profit-only method AI",
+    "other": "{kind: overlay, config: tools/testbed/overlays/cfb_v_<arm>.json} - the control + the tested defines (each overlay _why names them)"
+  },
+  "_predictions": {
+    "T1a": "Against the control after 5 years: fewer new levels in heavy industry, military industry and mines, more in agriculture and consumer goods; world GDP up by an argued 2-8% (direction argued, magnitude not); misplaced capital down.",
+    "T1b": "Same direction, smaller.",
+    "T3": "Fewer levels demolished, more staffed levels at the dates, world GDP +0-2%.",
+    "T4": "Workers move faster from low-wage to higher-paying buildings: staffing of the best-paying industries up, of the worst down; wages up; world GDP +-1%.",
+    "T5": "Military spending share down a little, construction up; world GDP +0-1%.",
+    "T6": "Fewer new private levels on company targets; world GDP within +-1%.",
+    "loads": "No define range error in error.log (L33); every leg summarises."
+  },
+  "_stop_rule": "None; probes.",
+  "_cost": "9 legs x 5 years = 45 game-years at about 2.2 minutes a year plus about 2 minutes a leg: about 2 hours.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "cfb_v_c5": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/vanilla_pm_profit.json"
+    },
+    "cfb_v_cbp": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_cbp.json"
+    },
+    "cfb_v_cbi": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_cbi.json"
+    },
+    "cfb_v_hire": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_hire.json"
+    },
+    "cfb_v_raise": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_raise.json"
+    },
+    "cfb_v_mil": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_mil.json"
+    },
+    "cfb_v_cot": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfb_v_cot.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "cfb_v_c5",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_cbp",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_cbi",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_hire",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_raise",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_mil",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_cot",
+      "until": "1912.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "_save": "V1907",
+      "dump_dates": [
+        "1907.2.1",
+        "1909.7.1",
+        "1911.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_c5",
+      "until": "1933.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "_save": "V1928",
+      "dump_dates": [
+        "1928.2.1",
+        "1930.7.1",
+        "1932.7.1"
+      ]
+    },
+    {
+      "setup": "cfb_v_cbp",
+      "until": "1933.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "_save": "V1928",
+      "dump_dates": [
+        "1928.2.1",
+        "1930.7.1",
+        "1932.7.1"
+      ]
+    }
+  ]
+}

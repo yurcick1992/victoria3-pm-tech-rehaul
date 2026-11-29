@@ -460,6 +460,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F312 | Under the profit-following method AI a farm point earns about three times a factory point (`1.2.d4` 1935: £191 against £56; vanilla £127 against £57); farm jobs carry d4's early lead and much of its depeasantation (+13.6M farm workers over `1.2.d3` by 1886, +42.5M by 1935); arable land about 31% used, not the limit; within an industry the newest rung still pays back fastest (d4's aggregate t3-behind-t2 is a mix effect; automotive and the art academy the exceptions) | readings of 1.2.d4 n = 2, 1.2.d3 n = 10, vanilla n = 8; no game time |
 | F313 | Under the profit-only method AI factories automate little even at full employment: in 1935 13–60% of eligible factory levels run automation in Britain, the USA, France and Germany (vanilla + the profit AI 7–23%, `1.2.d4` 20–60%) against 91–100% with vanilla's method AI (vanilla 1.15.2, `1.2.d3`), at U* 0–1%; Britain's base wage rises 35% over 1916–36 at 0–1% U* (`1.2.d4` run 1). Also: 17 power lines of every 1.2 book to `1.2.d5` charged no engines (L59) | 2026-11-28; no game time (save summaries, one melted save) |
 | F314 | `1.2.d5.1`, six centuries on game 1.15.2: none past the barrier, world GDP 0.94× vanilla 1.15.2 (runs 0.72–1.12), loss 10.10; the leaders still run out of people (Britain 1.0%, the USA 2.0%, Germany 4.6% U* at the end), industry prices 0.86 of 1900 (aim 0.75), tier 3 27% of tiered workers; with the engines charged, 23–37% of eligible factory levels automate in Britain, the USA and Germany at under 5% U* (§10.140 fails) | 2026-11-29; 6 × 1836–1936 |
+| F315 | Britain's supply ships: the profit-only method AI does not short them (1936 available pool median 19,003 against vanilla's 12,243; 0 of 4 runs near zero against 2 of 8); the mod does — `1.2.d5.1`'s Britain holds 1–3 available in 1906–1911 of run 3 and ends near zero in 2 of 6, building a fifth of vanilla's shipyards (9.5 against 43 levels in 1906) and a ninth of its naval logistics centres (35 against 306) | 2026-11-29; no game time (kept saves, melted) |
+| F316 | The configuration audit's tests: only the company-target factor back to 5 (1.15.1's value) pays on both sides (misplaced capital 23→17% on vanilla, 46→42% on `1.2.d5.1`; world GDP +0.3% and +2.3% at five years, ahead every year on the canon); construction scored on profit alone moves capital the right way but hands government capacity to army logistics (−5% world GDP from 1928); the method AI's residue (T2), the military spending line (inert on vanilla), wage competition and the hiring band show nothing useful | 2026-11-29; 27 continuation legs, ~4 h game time |
 
 ---
 
@@ -26294,3 +26296,107 @@ salary rate 0.87–0.97 of it; the USA in the same run, entering shortage around
 pay, nor whether the wage, the goods' prices or the method recipes are why. It does not separate the cooling (§10.139.2), the lighting (§10.139) and the
 charged engines (§10.139.3) from one another, which came in together against `1.2.d4`. Play time is against vanilla played on other days and is not a
 measured cost. The run without Germany is one run; it does not show that Germany's formation decides world GDP.
+
+## F315 — BRITAIN'S SUPPLY SHIPS: THE PROFIT-ONLY METHOD AI DOES NOT SHORT THEM (1936 AVAILABLE POOL MEDIAN 19,003 AGAINST VANILLA'S 12,243, NONE OF 4 RUNS NEAR ZERO AGAINST 2 OF 8); THE MOD DOES — `1.2.d5.1`'S BRITAIN HOLDS 1–3 AVAILABLE IN 1906–1911 OF RUN 3 AND ENDS NEAR ZERO IN 2 OF 6 RUNS, BECAUSE IT BUILDS A FIFTH OF VANILLA'S SHIPYARDS AND A NINTH OF ITS NAVAL LOGISTICS CENTRES (2026-11-29; no game time)
+
+**Asked by the user** (2026-11-29): *"I often see Britain very low on supply ships in the current probing runs. Please track this explicitly, and
+now report how the situation was in 4 two-line-change runs compared to the 8 vanilla 1.15.2 runs."*
+
+**What was read.** The country-level, non-physical pool: `supply_ships` in the country's record of a melted save, the ships "retained in a pool
+unless currently needed" (the game's concept text), which assigned ships leave (the fleets' and armies' `supply_ships` can exceed it); beside it
+the ships assigned to the country's fleets and armies, its `supply_ship_construction_level`, the supply ships waiting in its ship queue, its fleets,
+their warships and the fleets with none assigned. The save summaries carry none of it, so only kept saves read: every run's final 1936 save of
+vanilla 1.15.2's eight centuries (`20261119_210048_g1152-vanilla8`), the four of vanilla + the profit-only method AI (F311,
+`20261127_200323_g1152-vanilla-pmprofit-n4`, the "two-line change") and the six of `1.2.d5.1` (F314, `20261128_183605_g1152-1.2.d5.1-n6`); vanilla
+run 5's and run 1's kept episode saves (1867–1917, 1918–1929); and the kept yearly saves of the configuration audit's probe legs (the two-line
+change from vanilla's 1907 and 1928 saves, `1.2.d5.1` run 3 from 1906). Reader: the scratchpad `cfgtests/supply/melt_supply.mjs`.
+
+**1 · 1936, Britain** (available pool; total = available + assigned):
+
+| arm | runs | available, each run | available median | under 1,000 | total median | warships median |
+|---|---|---|---|---|---|---|
+| vanilla 1.15.2 | 8 | 11,878 · 17,011 · 855 · 15,139 · 12,608 · 2,697 · 20,332 · 9 | 12,243 | 2 | 22,855 | 436 |
+| vanilla + the profit-only method AI | 4 | 13,790 · 34,382 · 24,215 · 2,059 | 19,003 | 0 | 32,661 | 407 |
+| `1.2.d5.1` | 6 | 5,766 · 30,306 · 9 · 10 · 9,835 · 4,162 | 4,964 | 2 | 14,037 | 221 |
+
+The near-zero ends go with large assignments (vanilla run 8: 24,574 assigned; the profit AI's run 4: 34,607; the canon's run 4: 19,785 and all 37
+fleets with none). Other majors at 1936, available medians, vanilla against the profit AI: the USA 4,323 / 6,031, France 1,957 / 5,809, Germany
+4,067 / 6,268, Russia 1,814 / 2,150, Japan 717 / 199 (Japan under 1,000 in 5 of 8 and 4 of 4).
+
+**2 · Along the years.** Vanilla run 5 holds 4,200–8,100 available in 1867–1894 and 6,100–13,900 in 1907–1917; run 1 6,400–12,300 in 1918–1929.
+The two-line change from vanilla's 1907 save: 3,415–13,444 (the low at 1912, 11,853 assigned); from 1928: 9,719–14,274. **`1.2.d5.1` run 3 from
+its 1906 save: 1–3 available in every year 1906–1911**, 1,526 → 2,174 assigned, all to armies; none of its six fleets has a supply ship; its
+construction level `high`, 28 supply ships in its queue (19 untouched in 1906); France, the USA and Germany in the same saves 760–1,500.
+
+**3 · Why, in the mod.** Supply ships are built in shipyards. Britain's levels, median over the runs:
+
+| | shipyards 1880 · 1906 · 1936 | naval logistics centres 1880 · 1906 · 1936 | naval administration 1906 · 1936 |
+|---|---|---|---|
+| vanilla 1.15.2 (8) | 18.5 · 43 · 52.5 | 93.5 · 306.5 · 472.5 | 395 · 730 |
+| the profit-only method AI (4) | 20 · 48.5 · 73.5 | 91.5 · 306.5 · 566.5 | 358 · 407 |
+| `1.2.d5.1` (6) | 7.5 · 9.5 · 26.5 | 44.5 · 35 · 151 | 495 · 848 |
+
+The canon's Britain builds a fifth of vanilla's shipyards by 1906 and a ninth of its naval logistics centres, already short in 1880, and more naval
+administration. The two-line change follows vanilla.
+
+**Confidence.** The pool is read directly from the saves (high); that it is the number shown in game as the available supply ships is read from the
+concept text and from assignments exceeding it (medium-high; the user offered an in-game check). n = 8 / 4 / 6 at 1936; one run's path for the mod.
+
+**What it does NOT say.** Why the mod builds so few shipyards and naval logistics centres (the shipyard is a vanilla building in the mod, §10.105;
+its inputs' prices, its `ai_value` beside the rungs' desire ladder and the government's construction choices are all candidates, none read); what
+the shortage costs Britain in war or trade; how often the pool is low between yearly saves.
+
+## F316 — THE CONFIGURATION AUDIT'S TESTS: ONE SETTING PAYS ON BOTH SIDES — THE COMPANY-TARGET FACTOR BACK TO 1.15.1'S 5 (MISPLACED CAPITAL 23→17% ON VANILLA, 46→42% ON `1.2.d5.1`; WORLD GDP +0.3% AND +2.3% AT FIVE YEARS, AHEAD IN EVERY YEAR ON THE CANON); CONSTRUCTION SCORED ON PROFIT ALONE MOVES CAPITAL THE RIGHT WAY BUT HANDS THE GOVERNMENT'S CAPACITY TO ARMY LOGISTICS AND COSTS 5% OF WORLD GDP FROM 1928; THE METHOD AI'S RESIDUE, THE MILITARY SPENDING LINE AND WAGE COMPETITION DO NOTHING USEFUL (2026-11-29; 27 continuation legs, about 4 h of game time)
+
+**Arms.** The tests of `VANILLA_CONFIG_AUDIT.md` §3 (the user, 2026-11-29: *"Go with the proposed tests and probes."*). Every leg continues a kept
+save under AI or engine defines alone and is read against a matched control on the same save (deterministic, F307). Vanilla side: on top of the
+profit-only method AI (`vanilla_pm_profit.json`, F311's arm), from vanilla 1.15.2 run 5's 1907.1.1 save and run 1's 1928.1.1 save
+(`20261129_123834_g1152-cfgaudit-a-van`: two-year legs; `20261129_131907_g1152-cfgaudit-b-van`: five-year legs through the defines probe widened
+by §10.118.4). Canon side: `1.2.d5.1` run 3's 1906.1.1 and 1916.1.1 saves (`20261129_150148_g1152-cfgaudit-canon`: recipe-and-AI probes,
+§10.118.3, and two book defines probes), against the canon itself. **T1a** `cbp`: twelve `PRODUCTION_BUILDING_*` scoring terms at 0 (produced
+value, the wanted / needed industrial and military goods, favoured / disfavoured goods, the location penalties, the high / low price terms).
+**T1b** `cbi`: `…AUTONOMOUS_INVESTMENT_INDUSTRIAL_GOODS_FACTOR_MULT` 4 → 1. **T2** `cres`: the method AI's favoured-goods factors 0 and
+`PRODUCTION_METHOD_STICKINESS_DOWNGRADE` 0.95; `b`: `PRODUCTION_METHOD_PROFIT_FACTOR` 10. **T3** `hire`: NEconomy
+`BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES` 0.10, `AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT` 24. **T4** `raise`: NEconomy
+`BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES` 1.0. **T5** `mil`: `MONEY_SPENDING_MILITARY_EXCESSIVE_THRESHOLD` 1.3. **T6** `cot`:
+`AUTONOMOUS_INVESTMENT_COMPANY_TARGET_BUILDING_TYPE_CONSTRUCTION_FACTOR` 5. Readers: the audit's scratchpad `cfgtests/` (`r_legs.mjs`,
+F308's `pairs2.mjs`), `misplaced_capital.mjs --series` on each leg (its VALID gross share), the downsizing poll's DZ lines counted directly.
+Chaos: a 0.1% define change moves world GDP by up to about 3% over five years (F307), so a GDP gap under that is noise.
+
+**1 · Five-year legs** (world GDP against the control in the final year; the path where it matters; misplaced capital, control → arm):
+
+| test | vanilla, from 1907 | vanilla, from 1928 | `1.2.d5.1`, from 1906 |
+|---|---|---|---|
+| T1a construction on profit | −0.95% (+0.1, +0.9, −0.4, −0.6, −0.95); 23 → 19% | −5.0% (−0.4, +0.3, −3.1, −4.8, −5.0); 20 → 19% | +0.91% (+0.1, +0.2, +0.4, +0.7, +0.9); 46 → 40% (manufacturing 71 → 61%) |
+| T1b industrial multiplier 1 | +0.77%; 23 → 19% | — | −0.10%; 46 → 41% |
+| T3 hiring / downsizing | −0.09%; 23 → 28%; levels auto-downsized 939 → 112 | — | −4.64% (−1.0 in 1909, −4.6 in 1911); 46 → 41%; 596 → 156 |
+| T4 wage raises | −0.12%; 23 → 24% | — | +2.07%; 46 → 48% |
+| T5 military line 1.3 | 0.00% in every year: bit-identical, the line never binds | — | +0.21% (departs from year 2); 46 → 45% |
+| T6 company-target factor 5 | +0.34% (+0.5, +0.3, +1.0, +0.8, +0.3); 23 → 17% | — | **+2.26% (+1.1, +1.0, +2.6, +1.3, +2.3); 46 → 42%** |
+
+**2 · Where T1a's capital goes.** From vanilla's 1907: motor −113, steel −96, explosives −62, tooling −51 levels; plantations, textiles, ranches,
+furniture and food up. But in every leg whose construction score lost its non-profit terms the government builds far more military logistics:
+army logistics centres +705 (vanilla 1907), +1,102 (vanilla 1928, with conscription centres +593), and in T6 +674; on the canon government and
+military levels +631 (barracks +204). The extra terms are part of what keeps production buildings above military ones in the AI's shared
+construction ranking; without them the government's capacity drifts to army logistics, which late in the game costs world GDP.
+
+**3 · T2, the method AI's residue on top of the profit-only AI** (two-year legs, decisions at year 2, against the control's options; the chaos
+baseline is a coin flip, F307's 45 / 44):
+
+| arm | side | groups that differ | better · worse by profit | net, % of revenue a level | world GDP, years 1 · 2 |
+|---|---|---|---|---|---|
+| cres | vanilla, 1907 + 1928 | 21.7% | 59.8 · 32.0 | −0.27 (labour-short states −1.21) | 1907 +3.8 · +1.7; 1928 −1.8 · −4.1 |
+| b | vanilla, 1907 + 1928 | 10.7% | 56.8 · 35.0 | −0.06 | 1907 +0.8 · −0.4; 1928 −2.1 · −1.5 |
+| cres | `1.2.d5.1`, 1906 + 1916 | 5.8% | 43.0 · 43.1 | −3.66 | 1906 +1.2 · +1.6; 1916 +1.1 · +0.9 |
+| b | `1.2.d5.1`, 1906 + 1916 | 3.6% | 46.7 · 40.7 | −2.34 | 1906 +1.3 · +0.0; 1916 −0.2 · −0.1 |
+
+Neither adds value: on vanilla slightly better than chance and net nil, on the canon at chance and net negative.
+
+**Confidence.** One save a side for T1b, T3–T6 (two for T1a on vanilla): directional (§2.9). T6's sign holds in every year on both sides and its
+misplaced-capital gain is the largest of any arm; T1a's harm from 1928 is past the chaos spread; T5's inertness on vanilla's 1907 save is exact.
+The army-logistics drift is seen in four legs of three arms and is read as systematic, its mechanism inferred.
+
+**What it does NOT say.** That T6 raises GDP over a century, or that it does so on vanilla at all (+0.3% is inside noise there); that T1a would
+fail with the profit weight raised beside it (not tested); that T3's lower demolition is worth anything (its five-year GDP is flat on vanilla and
+negative in one canon year, unexplained); that T4 or T5 never matter (one save each). Nothing here is economy data: probes, read decision by
+decision and against matched controls.

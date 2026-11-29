@@ -1,0 +1,12 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT phase B (the user, 2026-11-29: Go with the proposed tests and probes.): T4 on the canon 1.2.d5.1 (a book parent): wage raises to compete at any staffing (VANILLA_CONFIG_AUDIT #7). Added to the canon book on its own save, read against the canon itself on the same save. A defines-probe continuation (BALANCE_FRAMEWORK 10.118.1, widened to named defines of any namespace by 10.118.4). An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-cfgaudit-canon",
+  "_why": "THE VANILLA CONFIGURATION AUDIT, THE CANON SIDE (VANILLA_CONFIG_AUDIT.md §3; the user, 2026-11-29: Go with the proposed tests and probes.). Phase A's ten recipe-and-AI legs on 1.2.d5.1 run 3's 1906 and 1916 saves (T1 construction on profit cbp / cbi, T2 the method residue pmr / pmb, T5 mil, T6 cot, each book differing from the canon only in ai_defines, BALANCE_FRAMEWORK 10.118.3) and phase B's two defines-probe legs on the same 1906 save (T3 m_hire: hiring from a 10% margin and a 24-month downsizing wait; T4 m_raise: wage raises to compete at any staffing; the canon book + a wide defines overlay, 10.118.1 and 10.118.4), every arm read against the canon itself (d51) on the same save. Launched after g1152_cfgaudit_b_van (vanilla saves). Engine probes, never economy data. THE VANILLA CONFIGURATION AUDIT'S TESTS, PHASE A (VANILLA_CONFIG_AUDIT.md §3; the user, 2026-11-29: 'Go with the proposed tests and probes.'). Every leg continues a kept save for 2 or 5 years under a setting that differs from its control ONLY in AI defines, and every arm is read against its own matched control on the same save (deterministic continuations, F307). Phase A holds the tests the harness accepts as committed: on the canon 1.2.d5.1's save (run 3, 1906 and 1916) recipe-and-AI probes whose books differ from the canon only in ai_defines (BALANCE_FRAMEWORK 10.118.3; recipe_probe_diff --ai passes for all six); on vanilla 1.15.2's saves (run 5 1907, run 1 1928) defines probes of PRODUCTION_METHOD_* keys only (10.118.1). T1 construction scored on profit (cbp: every non-profit term of the production-building score at 0; cbi: the private pool's industrial-goods multiplier 4 -> 1); T2 the method AI's residue (pmr / v_cres: favoured-goods terms 0 + downgrade stickiness 0.95; pmb / v_b: profit weight 10); T5 military spending cut above 1.3x wanted barracks (mil); T6 the company-target factor 20 -> 5 (cot). Phase B (T3 hiring, T4 labour mobility, and T1/T5/T6 on vanilla's saves) needs the defines-probe gate widened beyond PRODUCTION_METHOD_*; not in this schedule. Engine probes, never economy data: the readers drop them.",
+  "_arms": {
+    "d51": "{kind: config, config: config/mod_config.1.2.d5.1.json} - the canon itself, the matched control of every canon leg (a recipe probe with no recipe difference).",
+    "cbp / cbi / pmr / pmb / mil / cot": "{kind: config, config: config/mod_config.probe-d51-<arm>.json} - the canon with only ai_defines changed (the record _probe_cfgaudit names the keys); made by the scratchpad script cfgtests/make_probe_books.mjs, each key checked against vanilla's 00_ai.txt.",
+    "v_c": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json} - vanilla + the profit-only method AI (F311's arm), the matched control of the vanilla legs.",
+    "v_cres / v_b": "{kind: overlay, config: tools/testbed/overlays/cfa_v_cres.json / cfa_v_b.json} - v_c + the leftover method terms at 0 and downgrade 0.95 / profit weight 10."
+  },
+  "_predictions": {
+    "T1_cbp": "Against d51 after 5 years: fewer new levels in the industries whose goods the score called wanted, needed or favoured (heavy industry, military industry, mines), more in agriculture and consumer goods; new levels' payback per construction point better; world GDP up, by an argued 2-8% (the method-AI analogue gave 12-16% in five years from vanilla's 1907, F308, but construction moves only the new capital, a few percent of the stock a year). Only the direction is argued.",
+    "T1_cbi": "The same direction, smaller: between d51 and cbp.",
+    "T2_pmr_v_cres": "More method changes that are better by profit than the control's choices; fewer methods held while losing money (automation, explosives); world GDP +0-2% in two years.",
+    "T2_pmb_v_b": "Like pmr: the profit term outweighs the fixed base value, so stickiness stops acting as a fixed sum; slightly more switching.",
+    "T5_mil": "Small: military spending as a share of GDP down a little in countries under budget pressure, construction spending up; world GDP +0-1%.",
+    "T6_cot": "Fewer new private levels on company targets, the rest following the score; world GDP within +-1%.",
+    "loads": "Every leg loads, plays and summarises: the zero values are inside the engine's range (no 'Define ... out of range' line in error.log, landmine L33).",
+    "T3_m_hire": "Against d51 after 5 years: fewer levels demolished, more staffed levels, world GDP +0-2%.",
+    "T4_m_raise": "Workers leave low-paying old rungs faster for the frontier: t0/t1 staffing down, t2/t3 up; wages up; world GDP within +-1%."
+  },
+  "_checks": [
+    "Per leg: our init marker and the run's token in debug.log; error.log has no define range error (L33) and no class beyond the parent arm's own.",
+    "Per leg: the yearly save summaries exist and melt; continue_expect_after matches.",
+    "The six probe books still pass recipe_probe_diff --ai against 1.2.d5.1 at launch (the gate runs it)."
+  ],
+  "_stop_rule": "None; probes. A failed load is fixed or put to the user before phase B.",
+  "_cost": "12 legs: 7 x 5 years + 5 x 2 years = 45 game-years at about 2.5 minutes a year in the mod, plus builds and harvest: about 2.5 hours.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "d51": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json"
+    },
+    "cbp": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-cbp.json"
+    },
+    "cbi": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-cbi.json"
+    },
+    "pmr": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-pmr.json"
+    },
+    "pmb": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-pmb.json"
+    },
+    "mil": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-mil.json"
+    },
+    "cot": {
+      "kind": "config",
+      "config": "config/mod_config.probe-d51-cot.json"
+    },
+    "m_hire": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/cfb_m_hire.json"
+    },
+    "m_raise": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/cfb_m_raise.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d51",
+      "until": "1911.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "cbp",
+      "until": "1911.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "cbi",
+      "until": "1911.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "pmr",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1907.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "pmb",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1907.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "mil",
+      "until": "1911.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "cot",
+      "until": "1911.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906"
+    },
+    {
+      "setup": "d51",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1916.2.1",
+        "1917.7.1"
+      ],
+      "_save": "C1916"
+    },
+    {
+      "setup": "pmr",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1916.2.1",
+        "1917.7.1"
+      ],
+      "_save": "C1916"
+    },
+    {
+      "setup": "pmb",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1916.2.1",
+        "1917.7.1"
+      ],
+      "_save": "C1916"
+    },
+    {
+      "setup": "m_hire",
+      "until": "1911.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "m_raise",
+      "until": "1911.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1906.2.1",
+        "1908.7.1",
+        "1910.7.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    }
+  ]
+}

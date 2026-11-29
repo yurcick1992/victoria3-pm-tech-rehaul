@@ -1,0 +1,145 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-cfgaudit-a-van",
+  "_why": "PHASE A, VANILLA PART: the six defines-probe legs of g1152_cfgaudit_a.json (T2 on vanilla 1.15.2 run 5 1907 and run 1 1928), split off because the canon-save legs wait for a clean tools/build.ps1 (another session uncommitted hunk; the recipe-probe gate requires clean build paths). Everything else as g1152_cfgaudit_a.json: THE VANILLA CONFIGURATION AUDIT'S TESTS, PHASE A (VANILLA_CONFIG_AUDIT.md §3; the user, 2026-11-29: 'Go with the proposed tests and probes.'). Every leg continues a kept save for 2 or 5 years under a setting that differs from its control ONLY in AI defines, and every arm is read against its own matched control on the same save (deterministic continuations, F307). Phase A holds the tests the harness accepts as committed: on the canon 1.2.d5.1's save (run 3, 1906 and 1916) recipe-and-AI probes whose books differ from the canon only in ai_defines (BALANCE_FRAMEWORK 10.118.3; recipe_probe_diff --ai passes for all six); on vanilla 1.15.2's saves (run 5 1907, run 1 1928) defines probes of PRODUCTION_METHOD_* keys only (10.118.1). T1 construction scored on profit (cbp: every non-profit term of the production-building score at 0; cbi: the private pool's industrial-goods multiplier 4 -> 1); T2 the method AI's residue (pmr / v_cres: favoured-goods terms 0 + downgrade stickiness 0.95; pmb / v_b: profit weight 10); T5 military spending cut above 1.3x wanted barracks (mil); T6 the company-target factor 20 -> 5 (cot). Phase B (T3 hiring, T4 labour mobility, and T1/T5/T6 on vanilla's saves) needs the defines-probe gate widened beyond PRODUCTION_METHOD_*; not in this schedule. Engine probes, never economy data: the readers drop them.",
+  "_arms": {
+    "d51": "{kind: config, config: config/mod_config.1.2.d5.1.json} - the canon itself, the matched control of every canon leg (a recipe probe with no recipe difference).",
+    "cbp / cbi / pmr / pmb / mil / cot": "{kind: config, config: config/mod_config.probe-d51-<arm>.json} - the canon with only ai_defines changed (the record _probe_cfgaudit names the keys); made by the scratchpad script cfgtests/make_probe_books.mjs, each key checked against vanilla's 00_ai.txt.",
+    "v_c": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json} - vanilla + the profit-only method AI (F311's arm), the matched control of the vanilla legs.",
+    "v_cres / v_b": "{kind: overlay, config: tools/testbed/overlays/cfa_v_cres.json / cfa_v_b.json} - v_c + the leftover method terms at 0 and downgrade 0.95 / profit weight 10."
+  },
+  "_predictions": {
+    "T1_cbp": "Against d51 after 5 years: fewer new levels in the industries whose goods the score called wanted, needed or favoured (heavy industry, military industry, mines), more in agriculture and consumer goods; new levels' payback per construction point better; world GDP up, by an argued 2-8% (the method-AI analogue gave 12-16% in five years from vanilla's 1907, F308, but construction moves only the new capital, a few percent of the stock a year). Only the direction is argued.",
+    "T1_cbi": "The same direction, smaller: between d51 and cbp.",
+    "T2_pmr_v_cres": "More method changes that are better by profit than the control's choices; fewer methods held while losing money (automation, explosives); world GDP +0-2% in two years.",
+    "T2_pmb_v_b": "Like pmr: the profit term outweighs the fixed base value, so stickiness stops acting as a fixed sum; slightly more switching.",
+    "T5_mil": "Small: military spending as a share of GDP down a little in countries under budget pressure, construction spending up; world GDP +0-1%.",
+    "T6_cot": "Fewer new private levels on company targets, the rest following the score; world GDP within +-1%.",
+    "loads": "Every leg loads, plays and summarises: the zero values are inside the engine's range (no 'Define ... out of range' line in error.log, landmine L33)."
+  },
+  "_checks": [
+    "Per leg: our init marker and the run's token in debug.log; error.log has no define range error (L33) and no class beyond the parent arm's own.",
+    "Per leg: the yearly save summaries exist and melt; continue_expect_after matches.",
+    "The six probe books still pass recipe_probe_diff --ai against 1.2.d5.1 at launch (the gate runs it)."
+  ],
+  "_stop_rule": "None; probes. A failed load is fixed or put to the user before phase B.",
+  "_cost": "6 legs x 2 years = 12 game-years, about 45-60 minutes with builds and harvest.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "v_c": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/vanilla_pm_profit.json"
+    },
+    "v_cres": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfa_v_cres.json"
+    },
+    "v_b": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/cfa_v_b.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "v_c",
+      "until": "1909.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "v_cres",
+      "until": "1909.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "v_b",
+      "until": "1909.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run005_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run005_vanilla__1907-01-01__ep3_before.v3",
+      "continue_expect_after": "1906.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run005_vanilla",
+      "dump_dates": [
+        "1907.2.1",
+        "1908.7.1"
+      ],
+      "_save": "V1907"
+    },
+    {
+      "setup": "v_c",
+      "until": "1930.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "v_cres",
+      "until": "1930.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    },
+    {
+      "setup": "v_b",
+      "until": "1930.2.1",
+      "defines_probe": true,
+      "continue_save": "tools/testbed/sessions/20261119_210048_g1152-vanilla8/run001_vanilla/quarantine_saves/20261119_210048_g1152-vanilla8__run001_vanilla__1928-01-01__ep1_after1.v3",
+      "continue_expect_after": "1927.12.1",
+      "parent": "20261119_210048_g1152-vanilla8/run001_vanilla",
+      "dump_dates": [
+        "1928.2.1",
+        "1929.7.1"
+      ],
+      "_save": "V1928"
+    }
+  ]
+}

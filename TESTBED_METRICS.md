@@ -40,7 +40,7 @@ Read off the current schedules (e.g. `tools/testbed/schedules/alt_vanilla_canon_
   1836.2.1, 1840.1.1, then 1 January of every decade to 1930, and 1935.1.1;
 - the red-flag feed, which the scheduler adds to every run: `market_goods_wide` on 1 July of every year (§2.4½);
 - the downsize feed, which the scheduler adds to every telemetry run: `downsizing`, the monthly poll of auto-downsized levels (§2.4¾);
-- yearly autosaves, each melted into a summary (v20 today); each run's newest save is kept (§7½);
+- yearly autosaves, each melted into a summary (v21 today); each run's newest save is kept (§7½);
 - the observer's tick lines in `run.log`, `meta.json`, and the machine-load monitor (§7⅜).
 
 ## The metric catalogue
@@ -115,7 +115,7 @@ scheduler (L5).
 ⚠ Sessions `20260803_014037` and `20260803_022027` stamp v9 while carrying early v10 content (both were stopped part-way and are the
 evidence for §5.6 and §5.7, not usable runs). Read their schema from `schedule.json`, not the `BOOT` line.
 
-### The save-summary schema — `SAVE_SUMMARY_VERSION` in `tools/testbed/save_state_summary.mjs` (today **20**)
+### The save-summary schema — `SAVE_SUMMARY_VERSION` in `tools/testbed/save_state_summary.mjs` (today **21**)
 
 Written into every summary as `save_summary_version`; the version notes in the reader's header are the authoritative list. A field
 absent from a summary older than the version that added it means "not captured", never zero. Saves are reaped, so a summary
@@ -142,6 +142,7 @@ version cannot be back-filled: add fields between batches, never during one (the
 | v18 | research flows: `innovation`, `max_innovation`, `population_incorporated`, `spreading`, `progress_unheld` |
 | v19 | `world.war_goals`, `world.treaty_port_goals`, `world.treaty_ports` |
 | v20 | `overlord` from the subject pacts read live from `common/subject_types` (+ `protectorate`): crown lands and chartered companies now count (Hungary under Austria read as independent before, F268) |
+| v21 | supply ships (2026-11-29, F315, the user: "Please track this explicitly"): per country `supply_ships` (the AVAILABLE pool, its own depth-3 field; assigned ships leave it) and `supply_ship_construction_level` (null = the default); per country `formations` and `world.formations` + `supply_assigned_fleets`, `supply_assigned_armies`, `fleets_without_supply`. Proven field for field against F315's melted-save reader on a 1936 save (six countries) |
 
 ---
 

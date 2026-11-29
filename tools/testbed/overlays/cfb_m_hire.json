@@ -1,0 +1,13 @@
+{
+  "_why": "VANILLA_CONFIG_AUDIT phase B (the user, 2026-11-29: Go with the proposed tests and probes.): T3 on the canon 1.2.d5.1 (a book parent): hire from 10% and a 24-month downsizing wait (VANILLA_CONFIG_AUDIT #5). Added to the canon book on its own save, read against the canon itself on the same save. A defines-probe continuation (BALANCE_FRAMEWORK 10.118.1, widened to named defines of any namespace by 10.118.4). An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.1,
+        "AUTO_DOWNSIZE_BUILDING_MONTHS_TO_WAIT": 24
+      }
+    }
+  }
+}

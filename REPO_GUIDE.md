@@ -67,6 +67,16 @@ canon unless `MOD_CONFIG=config/mod_config.six_rung.json` · *superseded by X*.
   Status: superseded by `TIER_REFERENCE_AUDIT.md` (stale: lists railway and shipyard methods, old paths).
 - **`MISSING_BUILDING_CONDITIONS.md`** — conditional fields inside vanilla buildings we regenerate that our emitted building drops; hand-
   maintained, directly fixable, deferred. Still accurate.
+- **`VANILLA_CONFIG_AUDIT.md`** — the 2026-11-28 read of every game 1.15.2 configuration entry (defines, AI strategies, the AI and economic
+  fields of buildings, methods, companies, laws, units, ships, mobilisation options) for settings that destroy value with no modelled gain,
+  after F308 / F311: the detector (W1–W8), 24 ranked flags, the engine's registered defines that no file sets, and proposed tests (none run).
+  Its folder **`vanilla_config_audit_1.15.2/`** holds the eight slice reports with their full coverage tables (`slice_A.md` … `slice_H.md`),
+  the auditors' brief (`BRIEF.md`), their save-reading scripts (`f_work/`, `g_tools/`, `h_tools/`; written for one pass, unmaintained) and
+  `define_registry_check.mjs` (file keys against the define names in `victoria3.exe`; reads a `defreg.txt` extracted with
+  `grep -aoE "AVCDefineRegistryHelper_N[A-Za-z]+[A-Z_0-9]+"`), and `tests/`: the readers of the tests (F315, F316: `r_legs.mjs`, F308's
+  `pmai/` copy, `melt_read.mjs`, the `r_*.mjs` save readings, `supply/melt_supply.mjs`, the patch scripts of §10.118.4 and v21 with
+  `phaseB/test_gate.ps1`, the eight deliberate breaks); their paths still name the session scratchpad. Status: a record of game 1.15.2;
+  redo after a game update only if asked.
 - **`CHANGELOG.md`** — the public list of changes per release, newest first, against vanilla (1.0.0: the full list at PDS granularity; 1.1.0:
   what changed from 1.0, against vanilla 1.15). **`CHANGELOG_WORKSHOP/<version>.txt`** — each release's Steam Workshop change note as
   published, in Steam's BBCode, one file per note, so the whole file is what is pasted. Steam's limit is 8,000 bytes
@@ -1421,7 +1431,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   `Test-DefinesProbeLayout` (exactly the metadata, the telemetry instrument and `common/defines/zzz_v3tb_probe_pm_ai.txt`, which holds
   only `PRODUCTION_METHOD_*` defines) in place of the commit and fingerprint checks. Proven 2026-11-26 by hand: a grant, another overlay
   kind, a book parent and a missing flag are refused at plan time; an extra file and a foreign define fail the built-mod check. Not yet
-  in `Test-LmL54`'s fixtures (BACKLOG).
+  in `Test-LmL54`'s fixtures (BACKLOG). **Wide defines** (2026-11-29, §10.118.4): an overlay with `"wide_defines": true` may set any
+  vanilla NAI define and `game_defines: { <namespace>: { <KEY>: number } }`; `probe_overlay.mjs` checks each key against vanilla's
+  `00_ai.txt` / `00_defines.txt` and writes one block per namespace; the config check accepts any define name only with the flag, and the
+  built-mod checks (`Test-DefinesProbeLayout`, `Add-DefinesProbeFile`) accept any `<KEY> = <number>` inside closed namespace blocks.
+  Proven by eight deliberate breaks before first use (the scratchpad `test_gate.ps1`, recorded in §10.118.4).
 - **`fixtures/same_book/`** — the gate's fixtures, never launched: twenty schedules, each with `_expect` (`throw` / `pass`),
   `_expect_message` or `_expect_kinds`, run by `Test-LmL54`; `reader_session/` (five stub runs) and `check_readers.mjs`, which requires
   `usableRuns()` to drop the two probe stubs; `README.md` lists them. `run_schedule.ps1 -Schedule <fixture> -WhatIf` shows any of them
@@ -1525,11 +1539,13 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 ### The savegame instrument
 
 - **`save_state_summary.mjs`** — one save → one gzipped summary JSON, the yearly per-country series of every batch. Since v20 (2026-11-08)
-  the subject pacts behind `overlord` are read live from the game's `common/subject_types` (crown lands and chartered companies were missed).
+  the subject pacts behind `overlord` are read live from the game's `common/subject_types` (crown lands and chartered companies were missed);
+  since v21 (2026-11-29, F315) each country carries its available supply-ship pool, its construction level and the supply ships assigned to its
+  fleets and armies.
   `<save.v3|melt.txt|-> --out summary.json [--provenance p.json] [--verify-pops]` (a `.v3` is melted in-process with `rakaly -c`, ~5 s a
   save). Generous by default, since the summary becomes the record; `NOT_CAPTURED` in the script names what is left out on purpose (the
   market order book is in no save; per-state goods flows; purchase weights; cultures; technology acquisition dates). `SAVE_SUMMARY_VERSION`
-  (19) is bump-never-renumber; an absent field means zero only from the version that added it. Not the binary `save_summary.mjs`.
+  (21) is bump-never-renumber; an absent field means zero only from the version that added it. Not the binary `save_summary.mjs`.
 
   | v | adds |
   |---|---|
