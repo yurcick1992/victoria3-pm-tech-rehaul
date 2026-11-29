@@ -459,6 +459,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F311 | Vanilla 1.15.2 with the profit-only production-method AI (the three defines of `1.2.d4`, no method weights), four centuries: world GDP 1.18× vanilla’s (1.00–1.32), ahead from the 1850s and 1.44× around 1906; all four past the barrier (vanilla 4 of 8); U\* in 1913 the USA 1.0% against 28.8%, Germany 0.6% against 38.3%, the world 35.2% against 53.0%; vanilla’s employment term buys automation that loses money (steam donkeys, rail transport, rotary valve engines, chainsaws, farm tools), and without it manufacturing adds 1.58× and extraction 1.44× vanilla’s value added by 1910; without weights the urban centres drop public transport (11,727 levels without against 1,055) | 4 centuries against vanilla 1.15.2 n = 8 |
 | F312 | Under the profit-following method AI a farm point earns about three times a factory point (`1.2.d4` 1935: £191 against £56; vanilla £127 against £57); farm jobs carry d4's early lead and much of its depeasantation (+13.6M farm workers over `1.2.d3` by 1886, +42.5M by 1935); arable land about 31% used, not the limit; within an industry the newest rung still pays back fastest (d4's aggregate t3-behind-t2 is a mix effect; automotive and the art academy the exceptions) | readings of 1.2.d4 n = 2, 1.2.d3 n = 10, vanilla n = 8; no game time |
 | F313 | Under the profit-only method AI factories automate little even at full employment: in 1935 13–60% of eligible factory levels run automation in Britain, the USA, France and Germany (vanilla + the profit AI 7–23%, `1.2.d4` 20–60%) against 91–100% with vanilla's method AI (vanilla 1.15.2, `1.2.d3`), at U* 0–1%; Britain's base wage rises 35% over 1916–36 at 0–1% U* (`1.2.d4` run 1). Also: 17 power lines of every 1.2 book to `1.2.d5` charged no engines (L59) | 2026-11-28; no game time (save summaries, one melted save) |
+| F314 | `1.2.d5.1`, six centuries on game 1.15.2: none past the barrier, world GDP 0.94× vanilla 1.15.2 (runs 0.72–1.12), loss 10.10; the leaders still run out of people (Britain 1.0%, the USA 2.0%, Germany 4.6% U* at the end), industry prices 0.86 of 1900 (aim 0.75), tier 3 27% of tiered workers; with the engines charged, 23–37% of eligible factory levels automate in Britain, the USA and Germany at under 5% U* (§10.140 fails) | 2026-11-29; 6 × 1836–1936 |
 
 ---
 
@@ -26241,3 +26242,55 @@ measured here.
 nor whether the wage, the goods' prices or the method recipes are the cause. It covers factory automation only, not farms', mines' or plantations'
 labour-saving methods. It does not say whether a level unautomated is unstaffed (a building short of workers gains output from automation, not only
 wages). The `1.2.d5` century carries the L59 defect and is not `1.2.d5.1`'s.
+
+---
+## F314 — `1.2.d5.1`, SIX CENTURIES: NONE PAST THE BARRIER, WORLD GDP 0.94× VANILLA 1.15.2, LOSS 10.10; THE LEADERS STILL RUN OUT OF PEOPLE, PRICES AND TIER 3 ARE THE LARGE MISSES, AND AUTOMATION UNDER SHORTAGE STILL DOES NOT PAY (2026-11-29; 6 × 1836–1936)
+
+**Arms.** `{kind: config, config: config/mod_config.1.2.d5.1.json}` (`1.2.d5.1`, sha256 `4cef9fda261ad3a3`, tree twin `1cbd94108867b880`; the canon since
+2026-11-28, §10.139.3), its debug build with telemetry, game 1.15.2, a fixed n = 6 (`20261128_183605_g1152-1.2.d5.1-n6`, played 2026-11-28 18:36 → 11-29
+10:38; no crash, no resume). Against `VANILLA_REF` = vanilla 1.15.2's eight centuries (`20261119_210048_g1152-vanilla8`), played on other days.
+Ledger: https://claude.ai/artifact/PwK1Vq5nMKtwAmxE1qZsMS (copied into the session as `REPORT.html`).
+
+**Predictions** (the schedule's `_predictions`, written before run 1), against the result: world GDP 0.88–1.01× (centre 0.95) — 0.94×, met; the 1886
+point 0.80–0.88 — 0.92, above; 0 of 6 past the barrier — met; the world's U\* at the end 45–55% — 46.4%, met; Britain 2–12% and the USA 10–30% at the end
+— 1.0% and 2.0%, both below: the leaders depeasant further than predicted while the world as a whole lands where predicted. The schedule's sector
+comparisons (agriculture's profit a point, grain and fabric prices, the food and textile old rungs, lit and transport levels) are not read here.
+
+**1. The register** (`criteria.mjs`, the ruled form: no run past the barrier, the median of six).
+- The barrier: none past; the worst ten-year pool ÷ GDP of a large shortlist member 0.25 (Britain 1927–36, run 6); the others 0.05–0.23.
+- World GDP 0.94× (runs 0.72, 0.90, 0.93, 0.95, 1.09, 1.12; vanilla's within 0.89–1.14); by decade 0.97 (1846) · 0.96 (1866) · 0.92 (1886) · 0.87 (1906–16)
+  · 0.89 (1926) · 0.95 (1936). The 1886 line inside. The 0.72 run (run 2) is the one where Germany never forms.
+- U\*, 1913 · the end: the USA 21.0% · 2.0% (aims 25 · 15); Britain 11.6% · 1.0% (10 · 5); Germany 38.6% · 4.6% (20 · 20); the world 57.9% · 46.4%
+  (60 · 50). Britain under 5% to the end in five runs (from 1909, 1917, 1921, 1925, 1934) and in 1921–34 in the sixth, the USA to the end in four,
+  Germany in three.
+- Industry prices 1935 ÷ 1900: 0.86 (aim ≤ 0.75; vanilla 0.89); 1.25 of base in 1900, 1.07 in 1935.
+- Capital: no member above 0.5 GDP; the shortlist's hoard above half its GDP 0.000 (vanilla 0.16); pool ÷ GDP 0.09 for the shortlist against 0.41.
+- T0 falling (1935 = 0.44 × the 1900s, slope −0.26 a decade); T3 27.0% of the shortlist's tiered workers (T3 ÷ the rest 0.37); old plants kept 110.9%
+  a decade in-market (vanilla 112%), slope +0.16.
+- Loss 10.10: prices 5.12, T3 2.21, Britain's end U\* 1.29, the USA's end 0.36, the rest ≤ 0.22 each.
+
+**2. Readings beside it** (the ledger). Construction delivered 1880–1935 0.84× vanilla's; misplaced capital 22–27% by decade (26% in 1926–36); auto-downsizing
+5,064k points and 42.0M jobs a run against vanilla's 7,883k and 76.6M; red flags 214 problem market-years against vanilla's 161 (paper in the Japanese,
+Dutch and Russian markets about two fifths; Japanese engines 12 a run against vanilla's 27.5); Britain 164 technologies against 169 (military 46 against
+54); tier anchors 53 · 44 · 46% against vanilla's 55 · 51 · 69%; productive workers per head 0.86× (world) and 0.98× (shortlist), GDP per productive worker
+1.08×, the shortlist's GDP 1.30×; play ×0.92, directional (other days, not alternated; not read during the iterations, §10.123).
+
+**3. Automation under labour shortage (§10.140), the second reading** (the script of F313 §1 on this batch; median over six runs, range):
+
+| year | Britain | the USA | France | Germany |
+|---|---|---|---|---|
+| 1921 | 23% (15–50) · U\* 4% | 20% (16–36) · 14% | 44% (23–52) · 41% | 15% (6–33) · 11% |
+| 1935 | 31% (23–51) · 1% | 37% (22–59) · 2% | 44% (31–55) · 32% | 23% (11–40) · 5% |
+
+Below `1.2.d4`'s 40 · 54 · 60 · 20% in 1935, whose automation cost no engines (F313 §3); against 91–96% with vanilla's method AI. Wages: in run 4 Britain is
+under 5% U\* from 1906 and its `base_wage` goes 919 (1906) → 911 (1911) → 957 (1921) → 1,103 (1936), +20% over thirty years at 0–4% U\*, the factories'
+salary rate 0.87–0.97 of it; the USA in the same run, entering shortage around 1921, 1,120 → 1,891 (+69% over 1921–36). In run 1 Britain's rises 1,746
+(1921, U\* 14%) → 2,424 (1936, 4%).
+
+**Confidence.** n = 6 of one book, every run usable: the register lines are medians with the ranges given; a gap to another book is directional (§2.9).
+§3 is a census of the summaries' active methods, exact for what it counts.
+
+**What it does NOT say.** It does not price automation (the standing reader of §10.140 is not built): it does not say by how much automation fails to
+pay, nor whether the wage, the goods' prices or the method recipes are why. It does not separate the cooling (§10.139.2), the lighting (§10.139) and the
+charged engines (§10.139.3) from one another, which came in together against `1.2.d4`. Play time is against vanilla played on other days and is not a
+measured cost. The run without Germany is one run; it does not show that Germany's formation decides world GDP.
