@@ -198,7 +198,10 @@ Closed:
 
 ## D. AI, construction, companies, dams
 
-- **OPEN 2026-11-29 (F315), nothing ruled** · the mod's Britain is short of supply ships: `1.2.d5.1` run 3 holds 1–3 available in
+- **RULED AND CANONISED 2026-11-29 (§10.141): the shipyard's AI base desire 2000 in `1.2.d5.2` (`2e0771b6`), not measured; supply ships a tracked
+  reading in every batch (`ledger/supply_ships.mjs`), not in the loss or the ledger. F315's addendum: the shortage is older than 1.2 (mod 1.1 and
+  1.1.1 ran 0.6–0.7× vanilla's pool); the shipyard is vanilla's and earns vanilla's profit a level, the private queue goes to the factory rungs.
+  Open: whether 2000 is enough (the next batch reads it); the company-target factor (F316's T6) as the other candidate** · the mod's Britain is short of supply ships: `1.2.d5.1` run 3 holds 1–3 available in
   1906–1911 and two of six centuries end near zero, because the canon builds a fifth of vanilla's shipyards (9.5 against 43 levels in 1906)
   and a ninth of its naval logistics centres (35 against 306); the profit-only method AI on vanilla does not (1936 median 19,003 available
   against vanilla's 12,243). Open: why the mod under-builds shipyards and naval logistics centres. TRACKING (the user: "Please track this

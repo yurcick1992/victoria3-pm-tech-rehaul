@@ -108,6 +108,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.138 | `1.2.d4` canonised: the production-method AI follows profit (produced-value and employment terms 0, profit weight 1) and prefers the latest street-lighting, public-transport and passenger-train methods by their own `ai_value` (50,000 / 20,000); candidate C of F309; a fixed n = 2 with every save kept | in force; the canon since 2026-11-27 (`2b5741a8`); not measured |
 | 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) ; .2 (2026-11-28, after F310–F312): factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points, method weights only on the two passenger carriages (20,000 each) | in force; .3: the canon since 2026-11-28 `1.2.d5.1` (`4cef9fda`), 1.2.d5's book with the power lines' engines fixed (L59); not measured |
 | 10.140 | a standing check: in a labour-short high-tech country almost any automation must be very good economically at building level, i.e. wages must rise enough under shortage; read in every batch until the 1.2 config-tuning arc ends and on every game update | in force; the reader to build (F313 the first reading) |
+| 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (shipyards are exempt, §10.92.1; the tiered books build a fifth to a half of vanilla's, F315); supply ships an adequacy reading tracked in every batch (`supply_ships.mjs`), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
 
 ---
 
@@ -7158,3 +7159,25 @@ very good economically, on building level."*
 4. **First reading** (F313, from saves already on disk): with vanilla's method AI (vanilla 1.15.2, `1.2.d3`) 78–100% of eligible factory levels run
    automation in Britain, the USA and France whatever their U*; under the profit-only AI (`1.2.d4`, vanilla + the profit AI) 13–64%, at U* 0–5%. In
    `1.2.d4` run 1 Britain is at 0–1% U* from 1916 and its base wage rises 35% to 1936; buildings pay 0.83–0.97 of it. Directional, n = 2–4 an arm.
+
+## 10.141 — `1.2.d5.2` canonised: the shipyard's AI desire 2000; supply ships a tracked reading (2026-11-29)
+
+The user, 2026-11-29, after F315's addendum: *"Yes, record the reading. Immediately canonise ai_value 2000 for shipyards. Add supply ships being an
+adequate supply a tracked metric (although not adding to the loss or usual ledger yet)."*
+
+1. **The change.** `building_shipyard`'s AI base desire, vanilla's `value = 1000` inside its `ai_value`, is 2000 (the journal-entry add of the five-year
+   plan kept). It goes through the ruled-vanilla-value list (`vanilla_value_overrides`, `emit_value_overrides.mjs`, which asserts vanilla's 1000 at
+   build time): `node tools/make_book12.mjs … --shipyard-ai 2000`. Nothing else moves; the military shipyard and the naval logistics centre keep
+   vanilla's values.
+2. **Why it is allowed.** Shipyards are exempt from the misplaced-capital rule; their AI value is set to get them built (§10.92.1). The shipyard is
+   vanilla's building on vanilla's methods, earning vanilla's profit a level (F315's addendum §2), and still the tiered books build a fifth to a half
+   of vanilla's levels in Britain: the private queue goes to the factory rungs (88–89% of it in `1.2.d3` and `1.2.d5.1` against 47–50% in vanilla).
+   Supply ships are built in shipyards, and Britain's available pool ends near zero in a third of the 1.2 runs.
+3. **The book** `1.2.d5.2` (the number the user's, a fourth number: an extremely minor change): `config/mod_config.1.2.d5.2.json` + twin, sha256 prefix
+   `2e0771b630ce587d463c` (tree twin `af6d9128fe618becf266`), `1.2.d5.1`'s recorded command with `--prefix d52 --name 1.2.d5.2 --shipyard-ai 2000`. By field
+   diff against `1.2.d5.1`: one more `vanilla_value_overrides` entry, `_debug_version`, and the provenance records (prefixes, timestamps); the tree twin
+   differs only in its timestamp. Canonised before any run (§4.4); built, linted, deployed 2026-11-29 17:32. Not measured.
+4. **Supply ships, a tracked reading** (not in the loss, not in the ledger): `tools/testbed/ledger/supply_ships.mjs` reads per arm and tracked country
+   the AVAILABLE pool at the end (and every year from save summaries v21 on), the assigned ships beside it, the runs and run-years under a line
+   (1,000 by default: F315's "near zero"; Claude's proposal, not ruled), and the shipyard and naval-logistics levels at 1880, 1906 and 1936. Older runs
+   are read from their melted kept save (end state only). Read in every batch report beside the register (CLAUDE.md §3.3).

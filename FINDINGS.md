@@ -460,7 +460,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F312 | Under the profit-following method AI a farm point earns about three times a factory point (`1.2.d4` 1935: £191 against £56; vanilla £127 against £57); farm jobs carry d4's early lead and much of its depeasantation (+13.6M farm workers over `1.2.d3` by 1886, +42.5M by 1935); arable land about 31% used, not the limit; within an industry the newest rung still pays back fastest (d4's aggregate t3-behind-t2 is a mix effect; automotive and the art academy the exceptions) | readings of 1.2.d4 n = 2, 1.2.d3 n = 10, vanilla n = 8; no game time |
 | F313 | Under the profit-only method AI factories automate little even at full employment: in 1935 13–60% of eligible factory levels run automation in Britain, the USA, France and Germany (vanilla + the profit AI 7–23%, `1.2.d4` 20–60%) against 91–100% with vanilla's method AI (vanilla 1.15.2, `1.2.d3`), at U* 0–1%; Britain's base wage rises 35% over 1916–36 at 0–1% U* (`1.2.d4` run 1). Also: 17 power lines of every 1.2 book to `1.2.d5` charged no engines (L59) | 2026-11-28; no game time (save summaries, one melted save) |
 | F314 | `1.2.d5.1`, six centuries on game 1.15.2: none past the barrier, world GDP 0.94× vanilla 1.15.2 (runs 0.72–1.12), loss 10.10; the leaders still run out of people (Britain 1.0%, the USA 2.0%, Germany 4.6% U* at the end), industry prices 0.86 of 1900 (aim 0.75), tier 3 27% of tiered workers; with the engines charged, 23–37% of eligible factory levels automate in Britain, the USA and Germany at under 5% U* (§10.140 fails) | 2026-11-29; 6 × 1836–1936 |
-| F315 | Britain's supply ships: the profit-only method AI does not short them (1936 available pool median 19,003 against vanilla's 12,243; 0 of 4 runs near zero against 2 of 8); the mod does — `1.2.d5.1`'s Britain holds 1–3 available in 1906–1911 of run 3 and ends near zero in 2 of 6, building a fifth of vanilla's shipyards (9.5 against 43 levels in 1906) and a ninth of its naval logistics centres (35 against 306) | 2026-11-29; no game time (kept saves, melted) |
+| F315 | Britain's supply ships: the profit-only method AI does not short them (1936 available pool median 19,003 against vanilla's 12,243; 0 of 4 runs near zero against 2 of 8); the mod does — `1.2.d5.1`'s Britain holds 1–3 available in 1906–1911 of run 3 and ends near zero in 2 of 6, building a fifth of vanilla's shipyards (9.5 against 43 levels in 1906) and a ninth of its naval logistics centres (35 against 306). **Addendum:** older than 1.2 — Britain's 1936 pool mod ÷ vanilla 1.37 (1.0), 0.68 (1.1), 0.58 (1.1.1; 4 of 15 runs near zero against 0); the shipyard is vanilla's and earns vanilla's profit a level, the private queue goes to the factory rungs (88% in `1.2.d5.1` against 50% in vanilla); vanilla 1.15.2's median corrected to 13,874 (the main record) | 2026-11-29; no game time (kept saves, melted) |
 | F316 | The configuration audit's tests: only the company-target factor back to 5 (1.15.1's value) pays on both sides (misplaced capital 23→17% on vanilla, 46→42% on `1.2.d5.1`; world GDP +0.3% and +2.3% at five years, ahead every year on the canon); construction scored on profit alone moves capital the right way but hands government capacity to army logistics (−5% world GDP from 1928); the method AI's residue (T2), the military spending line (inert on vanilla), wage competition and the hiring band show nothing useful | 2026-11-29; 27 continuation legs, ~4 h game time |
 
 ---
@@ -26345,6 +26345,75 @@ concept text and from assignments exceeding it (medium-high; the user offered an
 **What it does NOT say.** Why the mod builds so few shipyards and naval logistics centres (the shipyard is a vanilla building in the mod, §10.105;
 its inputs' prices, its `ai_value` beside the rungs' desire ladder and the government's construction choices are all candidates, none read); what
 the shortage costs Britain in war or trade; how often the pool is low between yearly saves.
+
+### F315 addendum (2026-11-29, the same day): the shortage is older than 1.2; the shipyard earns vanilla's profit and loses the private queue
+
+**Asked by the user:** *"Check whether our mod 1.0 through 1.1.2 also has strong shipyard deficits"*, then *"the more important metrics is the total
+available supply_ships … melt it and report now"* and *"try finding explanations on what causes shipyards being build much less"*. No game time:
+every run's kept final save, melted, and the save summaries of the batches named. Reader: `tools/testbed/ledger/supply_ships.mjs` (built for it, §10.141),
+which takes a country's MAIN record. ⚠ **Correction to §1 above:** vanilla 1.15.2 run 6 holds two GBR records in 1936, the main one with 24,736 available
+and a civil-war side with 2,697; F315's reader took the last record. On the main record vanilla 1.15.2's Britain ends at a median of **13,874** (not 12,243),
+still 2 of 8 runs under 1,000; the other arms of §1 are unchanged.
+
+**1 · Britain's available pool, 1936** (each arm against vanilla on the same game version; "under 1,000" = F315's near zero):
+
+| mod (game) | batch | n mod / vanilla | available, mod median | vanilla median | mod ÷ vanilla | under 1,000, mod / vanilla | total (with assigned), mod / vanilla |
+|---|---|---|---|---|---|---|---|
+| 1.0 (1.13.11) | F264, `20261030_233342` | 48 / 16 | 13,320 | 9,690 | 1.37 | 9 / 3 (19% both) | 27,674 / 29,073 |
+| 1.1 (1.15.0) | F269, `20261109_005943` | 11 / 11 | 15,090 | 22,117 | 0.68 | 1 / 0 | 27,901 / 28,314 |
+| 1.1.1 (1.15.1) | F271 + F272 | 15 / 15 | 10,009 | 17,205 | 0.58 | **4 / 0** | 23,158 / 28,157 |
+| `1.2.d5.1` (1.15.2) | F314 | 6 / 8 | 4,964 | 13,874 | 0.36 | 2 / 2 | 14,037 / 25,684 |
+| vanilla + the profit-only method AI (1.15.2) | F311 | 4 / 8 | 19,003 | 13,874 | 1.37 | 0 / 2 | 32,661 / 25,684 |
+
+Mod 1.1.2 (1.1.1's book on game 1.15.2) has no centuries. Other majors at the end (available medians): mod 1.1.1 against vanilla 1.15.1 the USA 3,953 / 6,976,
+France 3,906 / 4,493, Germany 2,719 / 5,104, Russia 2,543 / 3,124, Japan 1,297 / 1,010; `1.2.d5.1` against vanilla 1.15.2 the USA 3,525 / 4,323, France
+3,607 / 1,957, Germany 2,455 / 3,565, Russia **683 / 1,814 (4 of 6 runs under 1,000 against 0 of 8)**, Japan 379 / 717. The old canons carried more warships
+than vanilla (1.0: 543 against 338; 1.1.1 in F271: 542 against 423).
+
+**2 · Britain's shipyards and naval logistics centres**, medians 1880 · 1906 · 1936 (save summaries):
+
+| arm | shipyards | mod ÷ vanilla | naval logistics centres | mod ÷ vanilla |
+|---|---|---|---|---|
+| 1.0 / vanilla 1.13.11 | 30 · 50 · 84 / 32 · 60 · 96 | 0.94 · 0.83 · 0.88 | 63 · 215 · 406 / 86 · 234 · 392 | 0.73 · 0.92 · 1.03 |
+| 1.1 / vanilla 1.15.0 | 21 · 61 · 66 / 26 · 44 · 68 | 0.81 · 1.39 · 0.97 | 70 · 315 · 559 / 123 · 345 · 575 | 0.57 · 0.91 · 0.97 |
+| 1.1.1 / vanilla 1.15.1 (15 each) | 20 · 31 · 43 / 22 · 44 · 59 | 0.91 · 0.70 · 0.73 | 85 · 250 · 486 / 105 · 289 · 520 | 0.81 · 0.87 · 0.93 |
+| `1.2.d5.1` / vanilla 1.15.2 | 8 · 10 · 27 / 19 · 43 · 53 | 0.42 · 0.23 · 0.51 | 45 · 35 · 151 / 94 · 307 · 473 | 0.48 · 0.11 · 0.32 |
+
+Every 1.2 book has the deep deficit from the first (Britain's shipyards in 1906: `m12b-first` 18, `g1152-canon12` 12.5–22, `g1152-canon12b` 9.5–11.5,
+`1.2.d2` 18, `1.2.d2.1` 14, `1.2.d3` 12–17.5, `1.2.d4` 14.5, `1.2.d5` 7, `1.2.d5.1` 10; against 30 in mod 1.1.1 and 43–45 in vanilla). Shipyards per £M of
+Britain's GDP in 1906: vanilla 0.16, mod 1.1.1 0.11, `m12b-first` 0.11, `1.2.d3` 0.06, `1.2.d5.1` 0.04.
+
+**3 · What it is not.** The mod does not touch the shipyard: its building block in the built `01_industry.txt` is vanilla 1.15.2's (`ai_value` 1000, as nearly
+every vanilla building), no method of it is emitted, John Brown's construction target is vanilla's, and the subsidy policy keeps vanilla's `should_have` (no
+arm subsidises a shipyard level). Nor is it the shipyard's economics: Britain's shipyards earn about vanilla's profit a level and are as well staffed
+(1906: `1.2.d3` £1,404 a week a level at 81% staffing, `1.2.d5.1` £1,528 at 78%, mod 1.1.1 £2,142 at 80%; vanilla 1.15.2 £1,262 at 78%, vanilla 1.15.1 £1,013 at
+69%), all on metal shipbuilding from 1880. The British market's input and output prices are close to vanilla's (engines, steel, clippers, steamers); coal and
+iron are dearer in the 1.2 books (1.2–1.4 of base from 1880 against about 1.0–1.1).
+
+**4 · What it is.** Britain's shipyards are built from the PRIVATE queue (none from the government's in any arm's saves read). The private queue's
+construction points, summed over 1860–1906 and split by class (median over runs):
+
+| arm | factories | deposits | agriculture | infrastructure | shipyards |
+|---|---|---|---|---|---|
+| vanilla 1.15.1 / 1.15.2 | 46.6% / 50.0% | 18.1% / 18.8% | 7.0% / 5.8% | 22.8% / 19.9% | 2.4% / 1.7% |
+| mod 1.1.1 | 78.4% | 11.2% | 2.7% | 7.8% | 0.5% |
+| `m12b-first` | 53.7% | 7.2% | 0.3% | 36.3% | 0.9% |
+| `1.2.d3` / `1.2.d5.1` | 88.7% / 88.2% | 5.3% / 4.0% | 0.3% / 2.5% | 5.5% / 3.9% | 0.2% / 0.1% |
+
+The factory rungs crowd shipyards out of the private queue, already in 1.1.1, more in each 1.2 book. ⚠ A queue snapshot weights a project by its points
+left, which overweights dear factory rungs; read the shares as direction. The British market's clipper and steamer quantities do not separate the arms
+cleanly (sold in 1910: vanilla 1.15.1 6,983, mod 1.1.1 6,888, vanilla 1.15.2 6,032, `1.2.d3` 6,726, `m12b-first` 4,634, `1.2.d5.1` 2,961).
+
+**Two candidate causes, neither tested:** the tier desire ladder (t2 2,420 and t3 5,856 in the 1.2 books; 3,000 and 5,000 in 1.1.1) against the shipyard's
+flat 1,000; and game 1.15.2's company-target factor 5 → 20 (W17, §10.122) with our companies targeting every rung — F316's T6 (the factor back to 5) is
+the one setting that paid on both sides, and mod 1.1.2 (on 1.15.2) has no centuries to separate it from the 1.2 book. **Ruled the same day (§10.141):** the
+shipyard's AI base desire 2000 in `1.2.d5.2`, and supply ships a tracked reading.
+
+**Confidence.** The pools and levels are read directly (high); the cause is a direction from queue snapshots (medium for "crowded out by factory rungs",
+low for which mechanism). n as in the tables; a pre-v21 run gives its end state only.
+
+**What it does NOT say.** Whether 2000 restores the shipyards (not run); how often the pool was low between saves in the old canons; whether the shortage
+costs anything in war; why mod 1.0's Britain held more than vanilla's despite fewer shipyards (its warships and wars are not read).
 
 ## F316 — THE CONFIGURATION AUDIT'S TESTS: ONE SETTING PAYS ON BOTH SIDES — THE COMPANY-TARGET FACTOR BACK TO 1.15.1'S 5 (MISPLACED CAPITAL 23→17% ON VANILLA, 46→42% ON `1.2.d5.1`; WORLD GDP +0.3% AND +2.3% AT FIVE YEARS, AHEAD IN EVERY YEAR ON THE CANON); CONSTRUCTION SCORED ON PROFIT ALONE MOVES CAPITAL THE RIGHT WAY BUT HANDS THE GOVERNMENT'S CAPACITY TO ARMY LOGISTICS AND COSTS 5% OF WORLD GDP FROM 1928; THE METHOD AI'S RESIDUE, THE MILITARY SPENDING LINE AND WAGE COMPETITION DO NOTHING USEFUL (2026-11-29; 27 continuation legs, about 4 h of game time)
 

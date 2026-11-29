@@ -3,7 +3,8 @@
 //
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
-//        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5]
+//        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5] [--agri-cost 400]
+//        [--shipyard-ai 2000]
 //
 // --cost-ratio, --cost1, --ai-ladder (BALANCE_FRAMEWORK §10.137, ruled 2026-11-25; the defaults regenerate every earlier book): the cost
 //   step per tier C (make_ab_config --cost-ratio), the one multiplier on every manufacturing rung's cost (make_ab_config --cost1, §10.101.2;
@@ -27,6 +28,10 @@
 //   the sixteen buildings of vanilla's 02_agro.txt and 04_plantations.txt (grain farms, the ranch, the vineyard, the plantations) at <points>
 //   in place of construction_cost_low (200) — `building_required_construction`, with the two files in `owned_building_files` (build.ps1
 //   copies them verbatim, emit_building_costs.mjs patches the lines); recipes untouched. 1.2.d5 since §10.139.2: 400, with --cost1 1.5.
+// --shipyard-ai <value> (BALANCE_FRAMEWORK §10.141, ruled 2026-11-29 after FINDINGS F315; off by default, so every earlier book regenerates):
+//   the shipyard's AI base desire, vanilla's `value = 1000` in building_shipyard's ai_value, at <value> (1.2.d5.2: 2000) — one more entry
+//   in `vanilla_value_overrides` (emit_value_overrides.mjs asserts vanilla's 1000 at build time). Shipyards are exempt from the
+//   misplaced-capital rule; their AI value is set to get them built (§10.92.1), and the tiered books built a fifth to a half of vanilla's.
 // --pool-term <weeks> (BALANCE_FRAMEWORK §10.135, ruled 2026-11-24; off by default, so every earlier book regenerates): the AI's construction
 //   target reads the pool above a tenth of yearly GDP as income spread over <weeks> weeks at vanilla's £750 a point
 //   (`ai_construction.pool_size_term`, emitted by emit_ai_construction.mjs).
@@ -102,6 +107,7 @@ const PM_AI = opt('--pm-ai', ''); if (!['', 'c', 'c20'].includes(PM_AI)) throw n
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
 const AGRI_COST = +opt('--agri-cost', '0'); if (!(Number.isInteger(AGRI_COST) && AGRI_COST >= 0)) throw new Error('--agri-cost <points, an integer; 0 = vanilla>');
 const AGRI_FILES = ['common/buildings/02_agro.txt', 'common/buildings/04_plantations.txt'];
+const SHIPYARD_AI = +opt('--shipyard-ai', '0'); if (!(Number.isInteger(SHIPYARD_AI) && SHIPYARD_AI >= 0)) throw new Error('--shipyard-ai <an integer; 0 = vanilla>');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
 if (!(+CRAFT_DIV >= 1)) throw new Error('--craft-cost-div <n >= 1>');
@@ -298,7 +304,15 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._agri_cost = { points: AGRI_COST, buildings: keys, ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139.2 (after FINDINGS F311)',
       why: 'farms, ranches, vineyards and plantations at twice vanilla\'s construction_cost_low (200): under the profit-following method AI a farm point earned about three times a factory point (1.2.d4 1935: 191 against 56 a year), and farm jobs carried the early overheating and the depeasantation' };
   }
-  if (POOL_WEEKS) j.ai_construction = { pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
+  if (SHIPYARD_AI) {
+    // §10.141 (ruled 2026-11-29 after FINDINGS F315 and its addendum): the shipyard's AI base desire, through the ruled-vanilla-value list
+    const e = { file: 'common/buildings/01_industry.txt', block: 'building_shipyard', key: 'value', vanilla: 1000, value: SHIPYARD_AI,
+      why: 'BALANCE_FRAMEWORK 10.141 (user-ruled 2026-11-29, F315): shipyards are exempt, their AI value set to get them built (10.92.1)' };
+    const list = j.vanilla_value_overrides || [];
+    if (list.some(x => x.file === e.file && x.block === e.block && x.key === e.key)) throw new Error('--shipyard-ai: the book already overrides building_shipyard.value');
+    j.vanilla_value_overrides = [...list, e];
+  }
+  if (POOL_WEEKS) j.ai_construction ={ pool_size_term: { gdp_share: 0.1, per_point: 750, weeks: POOL_WEEKS }, _why: 'BALANCE_FRAMEWORK §10.135 (ruled 2026-11-24)' };
   j._book12 = { name: NAME, game_version: gameVersion, generated: new Date().toISOString(), command: 'node tools/make_book12.mjs ' + argv.join(' '),
     rulings: {
       'motor ladder (insert motor)': '§10.116 ruling 4, §10.116.2 (Compound Engines on pumpjacks, shown as Pumping Engines)',
@@ -317,6 +331,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(PM_AI === 'c20' ? { 'the production-method AI, candidate C\'s defines; pm_ai_value only on the two passenger carriages, 20,000 each': '§10.138, §10.139.2 (ruled 2026-11-28)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
+      ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: '§10.141 (ruled 2026-11-29)' } : {}),
       ...(AGRI_COST ? { [`agriculture at ${AGRI_COST} points (building_required_construction, owned_building_files 02_agro + 04_plantations)`]: '§10.139.2 (ruled 2026-11-27)' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };

@@ -1081,6 +1081,7 @@ The canon's chain, read from its records: `tier4-e1` (make_tier4_config `--deriv
 hand: `dams.private = all`, `game_defines` (monopoly threshold 0.99), the 2026-10-21 polish keys. ⚠ Intermediate books on disk may carry
 stale tree twins; re-run the chain from its root rather than one step. **`tools/replay_canon_chain.mjs` runs exactly this chain** (below).
 
+- **`tools/make_book12.mjs` `--shipyard-ai <value>`** (2026-11-29, §10.141; the canon `1.2.d5.2`: 2000): the shipyard's AI base desire, vanilla's `value = 1000` in `building_shipyard`'s `ai_value`, as one more `vanilla_value_overrides` entry (emit_value_overrides asserts vanilla's 1000 at build time; throws if the book already overrides it). Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--lighting d5`** (2026-11-27, §10.139, coal amended by §10.139.1; the canon `1.2.d5`): street lighting that pays the urban centre — `pm_goods` / `pm_employment` on the gas streetlights (0.1 coal → 5 services, −250 laborers), the electric streetlights (0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; throws unless the book carries §10.43.0's recipe) and the arcades' crew (1,500 laborers, 2,600 clerks, 1,000 shopkeepers); record `_lighting`. Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--pm-ai c`** (2026-11-27, §10.138; the canon `1.2.d4`): the production-method AI of F309's candidate C — `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden carriages. Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--tech-pass 1`** (2026-11-22, §10.129, §10.130; the book `m12d-first` = `--prefix m12d --naval-lowered 1 --tech-pass 1`): the
@@ -2023,6 +2024,12 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
 - **`ledger/finish_force.mjs`** `--session <stamp>` — the finish boost's force test (counts only choices while the tech is unacquired;
   F160 §6). `finish_probe.mjs` (record) reads the retired first form (`20260923_203339` only).
 - **`ledger/tech_finish_gap.mjs`** `--arm <s>:<setup>[:<label>] [--list]` — acquisition at the second stage once the penalty is zero. Refs: F162.
+- **`ledger/supply_ships.mjs`** `<label>=<group>[:<setup>] [...] [--tags GBR,USA,FRA,GER,RUS,JAP] [--threshold 1000] [--no-melt] [--json out]` —
+  is a country's supply-ship pool adequate (§10.141, CLAUDE.md §3.3; F315): per arm and tracked country the AVAILABLE pool at the end (median, the
+  total with the assigned ships, runs under the line), the run-years under the line from save summaries v21 on, and the shipyard and naval-logistics
+  levels at 1880 / 1906 / 1936. A pre-v21 run is read from its melted kept save (`saves/*.v3`, the newest; end state only), the country's MAIN record
+  (L38 — a civil-war side carries its own pool). Not in the loss or the ledger. Traps: the line (1,000) is a proposal, not ruled; a run with neither
+  v21 summaries nor a kept save is listed, never silently counted.
 - **`ledger/dam_slots.mjs`** `<session>[:<setup>] [--every N] [--list 30]` — the canon's resource-slot dams (`dams.layout = resource4`):
   standing + queued levels against each region's slots per year (exit 1 on a breach), builder relations; v17 summaries. Traps: a level
   queued and finished between samples is never seen queued.

@@ -1220,7 +1220,7 @@ building_shipyard = {
 	required_construction = construction_cost_high
 
 	ai_value = {
-		value = 1000
+		value = 2000   # pm_tech_rehaul: vanilla 1000 — BALANCE_FRAMEWORK 10.141 (user-ruled 2026-11-29, F315): shipyards are exempt, their AI value set to get them built (10.92.1)
 
 		if = {
 			limit = {

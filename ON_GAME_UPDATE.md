@@ -191,6 +191,9 @@ none owned by a book without the fields that ask for them:
   From game 1.15 (BALANCE_FRAMEWORK §10.109.1, added by `make_value_overrides_config.mjs --set g115-research-adds`): `company_russo-baltic_wagon_factory`
   cap 15 → 5 (`company_types/00_companies_ip5.txt`, IP5) and `modifier_social_revolution` cap 25 → 8.33 (`static_modifiers/content_1_modifiers.txt`),
   both in copies other emitters already write.
+  From `1.2.d5.2` (BALANCE_FRAMEWORK §10.141, `make_book12.mjs --shipyard-ai 2000`): `building_shipyard`'s AI base desire `value = 1000` → 2000
+  (`buildings/01_industry.txt`, the build's own copy). A patch that changes vanilla's 1000 (or the five-year-plan add beside it) is a question for the
+  user: the 2000 is a level against vanilla's other buildings' 1000.
 - *Breaks:* each entry states vanilla's value. A patch that moves the line or changes the value throws: read the new vanilla line and re-rule. DLC
   lines are counted before and after.
 
