@@ -185,6 +185,8 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `industries` | above | everything |
 | `pm_goods` {pm: {in, out}}, `pm_employment` {pm: {profession: n}} | per-method overrides written into the owned method files. ⚠ Replacement semantics: the override is the method's whole goods (or employment) block. Canon: the urban-centre electric streetlights as an electricity source (§10.43.0) | build.ps1 |
 | `pm_ai_value` {pm: number} | each named method's AI base value (`ai_value`, in place of NAI `PRODUCTION_METHOD_BASE_VALUE` 1000 in that method's score; F309), one line added at the top of the method in the owned method file (`build.ps1` transform 5); a name no file defines, or a method that already has an `ai_value`, throws. Since `1.2.d4` (`make_book12.mjs --pm-ai c`, §10.138). |
+| `pm_ai_value_groups` {group_re, value, include_off} | `ai_value` on every method of the matching groups (emit_pm_group_ai_value; a number only, F321). Probe books only. | emit_pm_group_ai_value |
+| `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies). `1.2.d6a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
 | `research_events` | the research journal entries — see below | emit_research_events, emit_tech_finish |
 | `ai_defines` {NAI key: value} | AI defines (the investment-pool set, the cost divisor, long-construction thresholds) | emit_techs → `01_pm_rehaul_defines.txt`; the engine rejects an out-of-range value at load and keeps vanilla's (L33) |
 | `game_defines` {namespace: {KEY: value}} | any other define namespace; canon: `NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD` 0.99 | emit_techs; a key must exist in vanilla's defines or be listed as engine-only, and dead keys are refused (F241) |
@@ -829,6 +831,19 @@ stale output except under `common/history`, which an emitter writing there must 
 - **`tools/emit_ai_construction.mjs`** `<modDir> <config> [--debug | --check]` — the term on the investment pool's size in the AI's construction target
   (`ai_construction.pool_size_term`; `make_book12.mjs --pool-term 78`, §10.135). Edits the owned `ai_strategies/00_default_strategy.txt` after `emit_vanilla_refs`;
   `--debug` adds the yearly `PMR_POOL|country|date|pool|gdp|term` debug line (great powers and every country the term acts on); `--check` is the build lint.
+- **`tools/emit_external_ai.mjs`** `<modDir> <config> --stage base --base-dir <dir>` | `--stage post` (2026-12-02; the book `1.2.d6a`) — merges a
+  third-party AI mod into our build when the book carries `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} (Kuromi's AI 8.0 from
+  the frozen copy `C:/claude-code/kuromi_ai_8.0`). Verifies the copy's layout fingerprint. **Base stage** (before the emitters): writes the mod's
+  own copies of vanilla-path files into ours (so `emit_vanilla_refs` and `emit_ai_construction` transform its default strategy, not vanilla's) and
+  splices its REPLACE admin strategies into a copy of vanilla's `01_admin_strategies.txt` in `--base-dir`, which `build.ps1` then reads in place of
+  vanilla's. **Post stage** (after `emit_ai_construction`): merges its technology `ai_weight` INJECTs (its head replaces vanilla's, our multipliers
+  and finish boost after `# pmr_` stay), copies its other files verbatim, carries our purely added lines onto an INJECT of a definition we own
+  (the schooling +500 onto its school laws) and THROWS on a real contradiction (a REPLACE of a definition we changed, a define set by both, a
+  tiered reference the fix would rewrite). The user's merge rule: the tiers' values win, otherwise the external mod's (memory, CLAUDE.md §2.4).
+- **`tools/emit_pm_group_ai_value.mjs`** `<modDir> <config>` (2026-12-02) — `pm_ai_value_groups` {group_re, value, include_off}: `ai_value = <value>`
+  on every method of the matching production-method groups, from the mod's groups then vanilla's; owns a vanilla method file it must touch; throws on
+  a method that already carries an `ai_value`. A NUMBER only: a script value is rejected by the engine (F321). Used by the probe book
+  `1.2.d5.1-pmb`; no arm of the batch carries it.
 - **`tools/lint_pm_modifier_scope.mjs`** `<modRoot> [config]` — landmine L59: no `goods_input_*`, `goods_output_*` or `building_employment_*` line of a built
   production method sits outside its `building_modifiers` (the game drops such a line without a word). Runs in every build and preflight. Refs: BUGS_AND_FIXES 2026-11-28.
 - **`tools/lint_map_slots.mjs`** `<modRoot> [config]` — landmine L58: every dam and deposit slot of the book is on the built map, every other line vanilla's.
@@ -1081,6 +1096,12 @@ The canon's chain, read from its records: `tier4-e1` (make_tier4_config `--deriv
 hand: `dams.private = all`, `game_defines` (monopoly threshold 0.99), the 2026-10-21 polish keys. ⚠ Intermediate books on disk may carry
 stale tree twins; re-run the chain from its root rather than one step. **`tools/replay_canon_chain.mjs` runs exactly this chain** (below).
 
+- **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|kuromi --name <1.2.dNx[-p<label>]> [--overlay <json>]
+  [--labour-mult <m>] [--group-ai <number|script>]` (2026-12-02): the AI-approach books of mod 1.2 — the base book with one AI approach laid
+  over it, the tree twin copied, the record `_ai_variant_variant`. `t6half` = the 14 non-method NAI defines of
+  `tools/testbed/overlays/vanilla_pm_profit_t6_half.json` (1.2.d6b); `t6half_pm5` = that + PRODUCED_VALUE 0.05 and EMPLOYMENT_CHANGE 0.4 (1.2.d6c);
+  `kuromi` = Kuromi's AI 8.0 through `external_ai` (emit_external_ai.mjs), the three method-AI defines dropped, the pool-size term at his £500 rate
+  (1.2.d6a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`.
 - **`tools/make_book12.mjs` `--shipyard-ai <value>`** (2026-11-29, §10.141; the canon `1.2.d5.2`: 2000): the shipyard's AI base desire, vanilla's `value = 1000` in `building_shipyard`'s `ai_value`, as one more `vanilla_value_overrides` entry (emit_value_overrides asserts vanilla's 1000 at build time; throws if the book already overrides it). Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--lighting d5`** (2026-11-27, §10.139, coal amended by §10.139.1; the canon `1.2.d5`): street lighting that pays the urban centre — `pm_goods` / `pm_employment` on the gas streetlights (0.1 coal → 5 services, −250 laborers), the electric streetlights (0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; throws unless the book carries §10.43.0's recipe) and the arcades' crew (1,500 laborers, 2,600 clerks, 1,000 shopkeepers); record `_lighting`. Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--pm-ai c`** (2026-11-27, §10.138; the canon `1.2.d4`): the production-method AI of F309's candidate C — `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden carriages. Off by default, so every earlier book regenerates.
