@@ -57,7 +57,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.87 | report true profits; the wage model; the margin identity | in force | here |
 | 10.88 | trade ×1 at B 1.64; the finish boost | in force (B moved with later books) | here |
 | 10.89 | hydro dams; the power plant at 4× cost; .15 dams against real plants, urban-centre electricity ×2 / ×3 | in force; .15's urban-centre ×2 / ×3 deferred to mod 1.2 or later (§10.108.1; was 1.1), more dam variety dropped | here |
-| 10.90 | the closed price levers; world GDP read as displayed | in force | here |
+| 10.90 | the closed price levers; world GDP read as displayed; .1 the closed cash lever is the material reinvestment defaults only, AI choices that move cash indirectly are open | in force | here |
 | 10.91 | craft rungs and merged rungs | in force | here |
 | 10.92 | recipes steer production; AI values only follow profit | in force | here |
 | 10.93 | secondary and automation methods | in force | here |
@@ -3203,6 +3203,20 @@ secondary metric to track, but not the main one"*); it never replaces the regist
 price decline costs displayed GDP little: the mod's lower price level takes ~7% off the world's at 1935 (~18% off the shortlist's), and the
 two readings (displayed and base-priced) stay close. The first draft of this section called the ruled figure "nominal, at market prices";
 that wording is withdrawn — the user's words were "displayed GDP".
+
+### §10.90.1 — What the closed cash lever covers (user-clarified 2026-11-29)
+
+Item 2's "no change to how treasury and pool cash is generated" closes **the material reinvestment defaults only**: which share of
+income goes into the investment pool or the treasury, and by how much that flow is multiplied or divided (investment-pool contribution
+efficiency, the law-side pool modifiers and the like). **AI choices are open in principle, including ones that change cash generation
+only indirectly** — an AI preference among ownership methods, the tax AI's thresholds, the construction or spending AI. Such a change is
+still judged as any AI lever is (§10.92: by whether misplaced capital falls). *"Any AI rulings are acceptable in principle. Rulings that
+indirectly affect generation are OK. What's ruled out is changing the material defaults on reinvestment. E.g. which share of income goes
+into the pool, or how much it is multiplied or divided."*
+
+**The occasion.** The Kuromi's AI cross-check (2026-11-29) set aside that mod's negative `ai_value` on `building_shopkeepers_shares_add`
+(it makes the AI prefer publicly traded ownership, whose owners pay more into the pool) as "a closed lever". That reading was wrong: it is
+an AI preference and open in principle. **It is not adopted all the same** (the user, same day).
 
 ## §10.91 — THE ARTISANSHIP t0 RUNGS (LINE A) AND SIX RUNGS MERGED BACK INTO METHOD SWITCHES (LINE B) (user-ruled 2026-09-30; unmeasured)
 

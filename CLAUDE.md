@@ -235,8 +235,9 @@ price decline and nothing else in the ladder can do the job. This ranks immediat
   which contradicts the vanilla-anchored 1836. Work the price path first; treat margin-ladder changes as palliative.
 - **It is not yet achieved** — the central open problem; the measured state is in §4.2.
 - **Closed price levers** (§10.90): no change to the pop-need demand caps (`max_supply_share` — people should mostly switch to finished goods);
-  no construction goods-efficiency change; no change to how treasury and pool cash is generated. Cheaper frontier inputs move prices only with
-  world GDP — a GDP lever, not a price lever (F178 §8).
+  no construction goods-efficiency change; no change to the material reinvestment defaults (which share of income goes into the pool or the
+  treasury, or by how much that flow is multiplied or divided). AI choices that move cash generation only indirectly are open in principle
+  (§10.90.1). Cheaper frontier inputs move prices only with world GDP — a GDP lever, not a price lever (F178 §8).
 
 ## 2.2 What a tier means — the anchor principle
 
@@ -315,7 +316,7 @@ plant's cost are recalibrated only as separate, deliberate events.
 - per-rung recipes, and a per-industry level solved to a target margin (`--in0-level`: "the solver all over again", §10.86.4). Ladders may be
   NON-geometric (a per-tier list) but stay uniform across industries;
 - hard build blocks and technology-triggered penalties (§1.4);
-- the price levers of §2.1 (pop-need caps, construction goods-efficiency, pool cash generation);
+- the price levers of §2.1 (pop-need caps, construction goods-efficiency, the material reinvestment defaults; not AI choices, §10.90.1);
 - an OUTPUT-goods penalty on the 1836 recipes to raise prices at the anchor — a distant possibility, not to try unless decided explicitly;
 - **no infinite money printers**: a rung whose return per construction point far outruns the ladder is gameable by a player (the ×3 film academy was
   reverted for that, §10.74), whatever it does for the AI's economy.
@@ -455,7 +456,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.87 | report true profits; the wage model; the margin identity | in force (§2.10) |
 | 10.88 | trade weights ×1 at B 1.64; the finish boost | in force (B moved with later books) |
 | 10.89 | hydro dams (+ .1 the power plant at 4× cost; .9–.14 the redesign, engine-built, family rules, resource slots, private construction; .15 dams against real plants, urban-centre electricity ×2 / ×3 deferred to mod 1.2 or later by §10.108.1, more dam variety dropped) | in force (.15 deferred) |
-| 10.90 | the closed price levers; world GDP read as displayed | in force (§2.1, §5.6) |
+| 10.90 | the closed price levers; world GDP read as displayed; .1 the closed cash lever is the material reinvestment defaults (the pool's share of income, its multipliers), never an AI choice that moves cash indirectly | in force (§2.1, §5.6) |
 | 10.91 | craft rungs (line A) and merged rungs (line B), with the staffing, floor, t1 anchors and desire rules of .1–.5 | in force (Part 4) |
 | 10.92 | recipes steer production; AI values only follow profit; the exemptions | in force (§2.4) |
 | 10.93 | secondary and automation methods: none shown that cannot run, none negative, reviewed compatibility, mandates, "Base", tier-span names; no per-method copies except possibly automation | in force (§5.4) |
@@ -1193,7 +1194,7 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
 - **Own a vanilla file only when changing it**, and assert every transform's match count (a no-op must throw). A mod `effect` block on a VANILLA on_action
   replaces vanilla's (L22). An out-of-range define is rejected at load and the key keeps vanilla's value (L33); some vanilla defines are dead — the engine
   does not read them (F241); `game_defines` refuses the known dead ones.
-- **AI subsidies are set only through the strategies' `subsidies` blocks** (a scripted `set_subsidized` is undone by the AI); the builder owns
+- **AI subsidies are set only through the strategies' `subsidies` blocks** (a scripted `set_subsidized` is partly lifted by the AI within a month, F317); the builder owns
   `01_admin_strategies.txt` only when the book sets a policy.
 - **Companies** (§10.64): every tiered rung is added to every company that has the industry; `building_<key>_throughput_add` modifier types are
   hand-enumerated in vanilla and must be declared for each new key (`emit_companies.mjs`). Craft and merged keys stay out.

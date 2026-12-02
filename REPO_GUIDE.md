@@ -1493,9 +1493,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   --mod <dir> --game <dir>`, called by `build.ps1 -Overlay` for a config with `probe_overlay.kind` = `tech_ai_weights` (a `design` writes
   its group table beside the mod as `<mod>.probe_design.json`), `global_tech_gate`, `resource_hooks` or `pm_ai_defines` (2026-11-26:
   the AI's `NAI PRODUCTION_METHOD_*` scoring defines, each key checked against vanilla's `00_ai.txt`, and an optional 1836 grant of every
-  researchable technology of named tech eras in one technology file to every country, logged `PROBE_PMAI|GRANT|…`); prints each file it
-  writes and throws on a technology, method, state, block or define it cannot find exactly once. The configs are
-  `tools/testbed/overlays/probe*.json` and `pmai_*.json`.
+  researchable technology of named tech eras in one technology file to every country, logged `PROBE_PMAI|GRANT|…`; optional
+  `pm_weights`, and since 2026-11-29 `force_subsidies: { building_types }`: a monthly country pulse sets every building of those vanilla
+  types subsidised when it is not, `PROBE_SUBS|ON|…` logged once — `common/on_actions/zzz_v3tb_probe_subsidies.txt`, refused in a
+  defines-probe continuation); prints each file it writes and throws on a technology, method, state, block, define or building type it
+  cannot find exactly once. The configs are `tools/testbed/overlays/probe*.json`, `pmai_*.json` and `vanilla_pm_profit*.json`.
 - **`stitch_session.mjs`** — joins a continuation session with its parents into a new session folder (copies only, `STITCHED.md`): one
   run folder per campaign, summaries renumbered, `debug.log` joined with the continuation's token rewritten to the parent's, tables and
   `meta.json` merged, abandoned resume branches dropped, so every reader works unchanged. `<continuation session> <new name> [--partial]`

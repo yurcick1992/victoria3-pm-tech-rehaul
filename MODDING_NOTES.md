@@ -622,7 +622,9 @@ probe switches — `dams.perf_off` / `perf_amplify` / `static_mode`, `research_e
 
 - The `subsidies` block inside an `ai_strategy` is the AI's subsidy DECISION RULE (`must_have` / `wants_to_have` / `nice_to_have`, the only
   three values vanilla uses). It is the only durable way to make the AI subsidise a building: the AI re-scores subsidies continuously
-  (`NAI` `SUBSIDIZE_*`), so a scripted `set_subsidized` is undone on its next pass.
+  (`NAI` `SUBSIDIZE_*`), so a scripted `set_subsidized` does not last on its own: on game 1.15.2 the AI lifts part of it within a month
+  (F317: re-set by a monthly country pulse, 62–100% of railways stay subsidised at the yearly saves, against 0–5% without the script). A
+  testbed overlay may force it that way (`force_subsidies`); a book never does.
 - Every AI country always runs exactly one ADMINISTRATIVE strategy (`ai_strategy_industrial_expansion` has no `possible` gate), so the seven
   blocks of `common/ai_strategies/01_admin_strategies.txt` (~655 lines) reach every country; the alternative, `ai_strategy_default`, is one
   ~8,790-line block.

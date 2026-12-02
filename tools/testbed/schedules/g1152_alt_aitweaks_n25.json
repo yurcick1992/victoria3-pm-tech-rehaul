@@ -1,0 +1,194 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-alt-aitweaks-n25",
+  "_why": "WHICH APPROACH TO AI TWEAKS, ON VANILLA 1.15.2: FIVE ARMS, n = 5 EACH, ALTERNATING. The user, 2026-11-29: 'Plan a long batch to determine principle approach to AI tweaks. Arms: Pure vanilla + telemetry; Our two-line config change; Our two-line config change + railway and power plant subsidies always on; Kuromi AI. n=4 each.' and, after the fifth arm was added, 'Make it n=5, for all 5 arms.' The question is the approach, not a value: (a) vanilla's AI as shipped; (b) the minimal, profit-only correction of the production-method AI (F308, F311: two defines); (c) the same plus the state carrying the infrastructure vanilla 1.15.1 stopped subsidising (F271 §5: about three times as many states over their infrastructure, 15-16% fewer railway levels); (d) a broad AI rework by someone else, Kuromi's AI 8.0 (construction volume, method scoring at reduced rather than zeroed terms, lower infrastructure subsidies, research and law weights). (e) pmprofit with the construction score moved toward profit: the configuration audit's T6 (company-target factor 20 -> 5), T1a (every non-profit construction-score term at 50% of vanilla's) and T1b (the private pool's industrial-goods multiplier 4 -> 2), halved (the user, 2026-11-29: 'Halve them as proposed. The halved parameters and the T6 go into the multi-arm test.'). All five on vanilla 1.15.2, so the economy under each is vanilla's. Order: five rounds, each arm once per round, rotated cyclically, so each arm plays once in each position of a round (a Latin square) and the wall clock of every arm spans the whole three days. A fixed-n batch: every run plays, no stop watcher.",
+  "_arms": {
+    "vanilla": "{kind: control} - vanilla 1.15.2 + telemetry and nothing else.",
+    "pmprofit": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit.json} - vanilla 1.15.2 + telemetry + one defines file: PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR 0, PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR 0 (the profit weight vanilla's 1). F311's arm, the same overlay file. Not a control, not a book of ours.",
+    "pmprofit_subs": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit_subsidies.json} - pmprofit + every railway and power plant of every country set subsidised by a monthly country pulse when it is not (probe_overlay.mjs force_subsidies, 2026-11-29). Ports and shipyards keep vanilla's rule. Not a control, not a book of ours.",
+    "kuromi": "{kind: external, mod: C:/claude-code/kuromi_ai_8.0} - Kuromi's AI 8.0 by KuromiAK (Workshop item 3227982912, id kai.kuromi, for game 1.15.*, the Workshop copy updated 2026-11-28 20:18), a frozen copy taken 2026-11-29, layout fingerprint 4cf0608476f1e579 (32 files, 395,493 bytes), + telemetry and nothing else of ours. As published: its default strategy is a full copy that lacks some vanilla 1.15 content (the 2026-11-29 cross-check). Not a control, not a book of ours.",
+    "pmprofit_t6half": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit_t6_half.json} - pmprofit + NAI AUTONOMOUS_INVESTMENT_COMPANY_TARGET_BUILDING_TYPE_CONSTRUCTION_FACTOR 5 (vanilla 1.15.2: 20; 1.15.1: 5) + the twelve non-profit PRODUCTION_BUILDING_* score terms at 50% of vanilla's + PRODUCTION_BUILDING_AUTONOMOUS_INVESTMENT_INDUSTRIAL_GOODS_FACTOR_MULT 2 (vanilla 4), a wide_defines overlay (BALANCE_FRAMEWORK 10.118.4). Not a control, not a book of ours."
+  },
+  "_comparison": "ECONOMY: vanilla pooled with VANILLA_REF (20261119_210048_g1152-vanilla8, n = 8 -> 13); pmprofit pooled with F311 (20261127_200323_g1152-vanilla-pmprofit-n4, the same overlay file, n = 4 -> 9); pmprofit_subs, pmprofit_t6half and kuromi n = 5. Medians with the run-to-run range. The register lines through criteria.mjs --consensus all (no aims are ruled for an AI-approach comparison, but the loss and the barrier are the common yardstick); the overlay arms through the ledger's fill_nobook.mjs as F311; kuromi beside the others through arm_compare.mjs (a third-party arm has no ruled register lines). Readings: world GDP and its path by decade; the barrier (runs past it, member, year, pool / GDP); U* of the world, the USA, Britain and Germany at 1913 and the end; productive workers per capita (W); the hoard (pool / GDP, the shortlist); misplaced capital (misplaced_capital.mjs, the yardstick of every AI change, §2.4); the methods chosen (F311's automation table; urban centres' lighting and public transport, passenger trains, uclev.mjs); automation under labour shortage (§10.140, its reader if built by then; F313's prototype otherwise); infrastructure: railway and power-plant levels and staffing, the share of owned states over their infrastructure, buildings.<type>.subsidised / n and the subsidy spending per building type (building_budget.subsidies), government balance; red flags; the technology census. PLAY TIME: this session only, the five arms alternating (clusters 1 + 2). For pmprofit_t6half also: army logistics centres, barracks and conscription centres by decade (F316 §2: every continuation that cut the non-profit score terms built 670-1,100 more army logistics centres), and new private construction by building type.",
+  "_predictions": {
+    "_note": "The agent's, written before any run. Directions are argued from F271, F308, F311, F313 and Kuromi's own notes; magnitudes are loose.",
+    "pmprofit": "Replicates F311 inside its spread: world GDP 1.10-1.30x vanilla's at the end, ahead from the 1850s, peaking about 1.4x near 1906; most runs past the barrier (F311: 4 of 4); U* in 1913 far below vanilla's (the USA, Germany near full employment); mines, tools, steel and logging mostly on their unautomated methods; public transport largely turned off.",
+    "pmprofit_subs_vs_pmprofit": "Infrastructure clearly up: more railway levels by 1935 (+10-20%, reversing F271's 15-16% fall) and the share of states over their infrastructure back toward 1.15.0's ~4% (F271: 12.7% on 1.15.1); power plants more staffed in the 1880s-1910s. Subsidy spending a few percent of government expenses, more in poor countries. World GDP slightly up (market access, cheaper transport) but within n = 5's spread: the batch is expected to separate the two arms on infrastructure, not on GDP. The hoard and the barrier about as pmprofit's. Conditional on the probe: if the AI lifts the scripted subsidy within days, this arm is pmprofit under another name.",
+    "kuromi": "World GDP above vanilla's but below pmprofit's: it removes the construction caps and spends more income on construction (more government building), and it cuts the employment term to 0.75 rather than 0, so fewer loss-making automations than vanilla but more than pmprofit; 1.05-1.20x at the end. U* below vanilla's in 1913. Fewer subsidised infrastructure levels than vanilla (wants_to_have), so railways at or below vanilla's. The barrier in about as many runs as vanilla's (half), since its construction spending draws on the treasury and not the private pool. Misplaced capital about vanilla's: its construction terms still score gross output.",
+    "vanilla": "Inside VANILLA_REF's spread: world GDP £4.3-5.4bn at the end, about half the runs past the barrier (4 of 8).",
+    "play_time": "pmprofit and pmprofit_subs within a few percent of vanilla (F311: x0.97, other days); pmprofit_subs adds one monthly pass over each country's buildings, too little to read; kuromi within 0-10% of vanilla, a larger economy being the likeliest cost. Directional at n = 5.",
+    "pmprofit_t6half_vs_pmprofit": "Misplaced capital lower (the continuations: T6 23% -> 17% on vanilla, T1a 23% -> 19% early; over a century a gap of 3-6 pp); world GDP about pmprofit's, within n = 5's spread (T6 +0.3% to +1.0%, T1a at 0 -5% late, here at 50%: roughly cancelling); more government military construction (army logistics centres, conscription centres) than pmprofit, the likeliest cost; less industrial-goods output (tools, steel, engines) in the private pool's choices early, since its industrial-goods weight is 25% of vanilla's; the barrier about as pmprofit's. The batch is expected to separate it from pmprofit on misplaced capital and the military building count, not on GDP."
+  },
+  "_reports": "Smoke check on every run. First-run reports (memory: exactly two in an alternating batch): after run 1 (the first vanilla), and after run 5 (round 1 complete: the first pmprofit, pmprofit_subs, kuromi and pmprofit_t6half together), each with world GDP against VANILLA_REF and the decomposition (first_run_decomp.mjs); the pmprofit_subs one also reads the subsidised share of railways and, if any exist yet, power plants. Quiet otherwise until all 25 runs; then the register, the ledger, the VERDICT, the SESSION_VERDICTS row and the finding.",
+  "_stop_rule": "None: a fixed-n batch plays every run (memory: fixed-n batches run to completion); no stop watcher. A run past the barrier is read as past it, not stopped.",
+  "_requires": "Before launch: the probe g1152_aitweaks_probe.json passed (the scripted subsidy holds; Kuromi loads and its error baseline is taken); no victoria3.exe running (L19); the user's go-ahead for the 25 centuries. The fifth arm's overlay dry-built as an overlay arm (the audit session, 2026-11-29; preflight passed).",
+  "_cost": "25 x 1836->1936 at about 3 h a run (vanilla 1.15.2 and F311's arm about 2.8 h with crashes; kuromi unknown): about 75-80 h, three days and a few hours.",
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 330
+  },
+  "setups": {
+    "vanilla": {
+      "kind": "control"
+    },
+    "pmprofit": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/vanilla_pm_profit.json"
+    },
+    "pmprofit_subs": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/vanilla_pm_profit_subsidies.json"
+    },
+    "kuromi": {
+      "kind": "external",
+      "mod": "C:/claude-code/kuromi_ai_8.0",
+      "layout_sha256": "4cf0608476f1e579"
+    },
+    "pmprofit_t6half": {
+      "kind": "overlay",
+      "config": "tools/testbed/overlays/vanilla_pm_profit_t6_half.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "vanilla",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_subs",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "kuromi",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "pmprofit_t6half",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_subs",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "kuromi",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "pmprofit_t6half",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "vanilla",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_subs",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "kuromi",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "pmprofit_t6half",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "vanilla",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "kuromi",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "pmprofit_t6half",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "vanilla",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_subs",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_t6half",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "vanilla",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "pmprofit_subs",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "kuromi",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    }
+  ]
+}

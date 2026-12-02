@@ -462,6 +462,9 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F314 | `1.2.d5.1`, six centuries on game 1.15.2: none past the barrier, world GDP 0.94× vanilla 1.15.2 (runs 0.72–1.12), loss 10.10; the leaders still run out of people (Britain 1.0%, the USA 2.0%, Germany 4.6% U* at the end), industry prices 0.86 of 1900 (aim 0.75), tier 3 27% of tiered workers; with the engines charged, 23–37% of eligible factory levels automate in Britain, the USA and Germany at under 5% U* (§10.140 fails) | 2026-11-29; 6 × 1836–1936 |
 | F315 | Britain's supply ships: the profit-only method AI does not short them (1936 available pool median 19,003 against vanilla's 12,243; 0 of 4 runs near zero against 2 of 8); the mod does — `1.2.d5.1`'s Britain holds 1–3 available in 1906–1911 of run 3 and ends near zero in 2 of 6, building a fifth of vanilla's shipyards (9.5 against 43 levels in 1906) and a ninth of its naval logistics centres (35 against 306). **Addendum:** older than 1.2 — Britain's 1936 pool mod ÷ vanilla 1.37 (1.0), 0.68 (1.1), 0.58 (1.1.1; 4 of 15 runs near zero against 0); the shipyard is vanilla's and earns vanilla's profit a level, the private queue goes to the factory rungs (88% in `1.2.d5.1` against 50% in vanilla); vanilla 1.15.2's median corrected to 13,874 (the main record) | 2026-11-29; no game time (kept saves, melted) |
 | F316 | The configuration audit's tests: only the company-target factor back to 5 (1.15.1's value) pays on both sides (misplaced capital 23→17% on vanilla, 46→42% on `1.2.d5.1`; world GDP +0.3% and +2.3% at five years, ahead every year on the canon); construction scored on profit alone moves capital the right way but hands government capacity to army logistics (−5% world GDP from 1928); the method AI's residue (T2), the military spending line (inert on vanilla), wage competition and the hiring band show nothing useful | 2026-11-29; 27 continuation legs, ~4 h game time |
+| F317 | A scripted subsidy mostly holds on game 1.15.2: re-set every month, 62–100% of the world's railway buildings are subsidised at the yearly saves of 1837–1861 (median 86%) against 0–5% without it (F311's four runs), and railway levels reach 364 by 1861 against 308–341; the AI lifts part of it within a month, so "undone on its next pass" was too strong. Kuromi's AI 8.0 loads on 1.15.2 and runs to 1846 with only vanilla's own error classes | 2026-11-29; 2 probe runs, 1836–1861 and 1836–1846 |
+| F318 | Only the navy is short: `1.2.d5.1` staffs as much government administration, barracks, conscription and naval administration as vanilla 1.15.2 or more (1936 world: administration 1.07×, barracks 1.12×, naval administration 0.92× levels) and fields 1.05× its battalions, but its world holds 0.65× vanilla's ships (0.58× the hit points; Britain 0.46×, Russia 0.12×) and not one dreadnought, light cruiser, destroyer or carrier in any run, while ships of the line survive (33 against 3); read by the user as a consequence of the missing shipyards (F315) and the military technology gap, both planned for 1.2 | 2026-11-30; no game time (kept saves, melted) |
+| F319 | The AI-approach batch, five arms on vanilla 1.15.2 (n = 5 each): every approach but vanilla's own grows a larger economy and ends past the barrier in 5 of 5 runs — the profit-only method AI 1.14× vanilla's world GDP, + forced infrastructure subsidies 1.16×, + T6 and T1a/T1b halved 1.34×, Kuromi's AI 8.0 1.46× (vanilla 0.97×, 3 of 5); only the profit-only arms' automation pays (16–20% of eligible levels, +1% of those buildings' profit, against 85–92% at −23 to −26% under vanilla's and Kuromi's method AI); the forced subsidy alone closes the infrastructure deficit (707 against 4,907) and hoards the most (shortlist pool 3.03 GDP); T6-half does not lower misplaced capital (19.8% against 19.4%); addendum: under the forced subsidy the AI stops adding or cutting government buildings (Britain's naval administration frozen in 5 of 5 runs), suspected to be its monthly fight with the subsidy script, a probe planned; second addendum: the by-year charts as a reference page (claude.ai/artifact/JcrPPiS2TbGBfsnFrjDJwb), China gains most under Kuromi and the profit-led building arm, play speed drifts between days (vanilla 167.6 against 155.2 minutes), and the user's reading: labour exhaustion and hoarding with no alternative are material defects, and running out of labour earlier is a sign of a better AI | 2026-12-02; 25 × 1836–1936 |
 
 ---
 
@@ -26469,3 +26472,353 @@ The army-logistics drift is seen in four legs of three arms and is read as syste
 fail with the profit weight raised beside it (not tested); that T3's lower demolition is worth anything (its five-year GDP is flat on vanilla and
 negative in one canon year, unexplained); that T4 or T5 never matter (one save each). Nothing here is economy data: probes, read decision by
 decision and against matched controls.
+
+## F317 — A SCRIPTED SUBSIDY MOSTLY HOLDS ON GAME 1.15.2: RE-SET MONTHLY, 62–100% OF THE WORLD'S RAILWAYS ARE SUBSIDISED AT THE YEARLY SAVES (MEDIAN 86%) AGAINST 0–5% WITHOUT IT; KUROMI'S AI 8.0 LOADS AND RUNS CLEAN (2026-11-29; two probe runs, 1836–1861 and 1836–1846)
+
+**Session.** `20261129_174727_g1152-aitweaks-probe` (schedule `g1152_aitweaks_probe.json`), the probe before the AI-approach batch
+(`g1152_alt_aitweaks_n25.json`). Run 1, `pmprofit_subs`: `{kind: overlay}` = vanilla 1.15.2 + telemetry + the two PM AI defines of F311 + the
+`force_subsidies` part of the `pm_ai_defines` overlay (a monthly country pulse sets every `building_railway` and `building_power_plant` of the
+country subsidised when it is not; `overlays/vanilla_pm_profit_subsidies.json`), to 1861.1.1. Run 2, `kuromi`: `{kind: external}` = Kuromi's AI 8.0
+from the frozen copy `C:\claude-code\kuromi_ai_8.0` (layout `4cf0608476f1e579`) + telemetry, to 1846.1.1. Both short runs, no crash, no resume.
+Engine probes: never economy data.
+
+**The question.** MODDING_NOTES (and CLAUDE.md §5.4) said a scripted `set_subsidized` "is undone on its next pass" — an untested claim from before
+game 1.15.1 made the strategies' `must_have` a ceiling. If it held, the subsidy arm would be F311's arm under another name.
+
+**The reading** (world totals from the yearly save summaries, `buildings.building_railway.n / subsidised / levels / subsidised_levels`):
+
+| | railway buildings subsidised, 1837–1861 | railway levels subsidised | railway levels, 1861.1.1 | railway buildings, 1861.1.1 | railway subsidies, £/week, 1861 |
+|---|---|---|---|---|---|
+| the script (run 1) | 62–100%, median 86% | 51–100%, median 84% | 364 | 191 | 28,461 |
+| F311's four runs, no script (`20261127_200323`) | 1–5% at 1861 (at most 1–5% in any year to 1861) | — | 308 · 322 · 340 · 341 | 152–173 | 82–3,949 |
+
+The AI lifts some subsidies between the monthly passes (the yearly snapshot catches 0–38% of buildings unsubsidised), and the next pass puts them
+back. Railway levels are +7% to +18% over F311's runs by 1861, the direction predicted for the batch's arm. Ports, which the script leaves
+alone, read the same in both (10–20% of buildings subsidised). No power plant exists by 1861: whether the script holds there is read in the
+batch. The script's start line `PROBE_SUBS|ON|building_railway building_power_plant|monthly` is in `debug.log`; no error line names the probe's
+files. Every large error class of run 1 (key references at load, the `no_tariffs` / `no_subventions` treaty articles, `<unknown>`, the Treaty of
+London's line 313) appears in vanilla 1.15.2 runs too.
+
+**Kuromi.** The game lists the mod (`content_load.json` enables it before the telemetry build, and run.log reports it as listed), 18 DLC listed
+and mounted; 1836–1846 in 12.7 minutes (run 1: 1.24 min a year to 1861, Kuromi 1.27). Its 118 error lines are vanilla's classes
+(`royal_wedding.txt:201` via `00_scripted_effects.txt:17–18`, `india_events/jail.txt` via `00_ai_triggers.txt:1328`, the HQ travel-position notices),
+each in every vanilla 1.15.2 run checked at 8–72 lines a century; none names a file Kuromi ships (`kai_*`, its strategies, laws, buildings).
+
+**Confidence.** One run an arm, short: the subsidy share is read on 25 yearly saves of one seed, the comparison on F311's four. The share's
+level is exact for those saves; its value at other days of the month is not observed.
+
+**What it does NOT say.** That the subsidy holds on power plants (none yet), or after 1861; what it does to world GDP or infrastructure over a
+century (the batch); that the AI's undoing is the same in every country (world totals only); that Kuromi's mod behaves as its author intends —
+only that it loads and runs without errors of its own.
+
+## F318 — ONLY THE NAVY IS SHORT: `1.2.d5.1` STAFFS AS MUCH ADMINISTRATION, BARRACKS, CONSCRIPTION AND NAVAL ADMINISTRATION AS VANILLA 1.15.2 OR MORE, AND FIELDS 1.05× ITS BATTALIONS, BUT ITS WORLD HOLDS 0.65× VANILLA'S SHIPS (0.58× THE HIT POINTS), BRITAIN 0.46×, RUSSIA 0.12×, AND NOT ONE DREADNOUGHT, LIGHT CRUISER, DESTROYER OR CARRIER IN ANY RUN (2026-11-30; no game time)
+
+**Asked by the user** (2026-11-30): *"We found out that our mod now breaks shipyards. What about government administration and military directly?
+Compare staffed military size (barracks, naval administrations) and actually fielded ships and battalions between latest mod batch and vanilla
+1.15.2."*
+
+**What was read.** Arms: the canon of the batch `1.2.d5.1` (F314, `20261128_183605_g1152-1.2.d5.1-n6`, n = 6) against vanilla 1.15.2
+(`20261119_210048_g1152-vanilla8`, n = 8); usable runs only. Building levels and staffing (`staffing` = staffed level-equivalents) from the
+save summaries at 1856, 1880, 1906, 1920 and 1936. The fielded forces from each run's kept final save (1936.1.1), melted: battalions from
+`new_combat_unit_manager` (owner `country`, `current_manpower`, `mobilization`, the raising building's type from `building_manager`); ships from
+`ship_manager` (owner = the owning fleet's country in `military_formation_manager`; `hit_points`; crew summed over the ship's crew blocks; class
+from the ship's `version` through `ship_templates_manager`). A country is its main record (L38); Germany is GER, else NGF, else PRU. Medians over
+runs. Readers: the scratchpad `mil/mil.mjs` and `mil/rep.mjs` (not committed; to go into `tools/testbed/ledger/` once the AI-approach batch is
+done, §5.1 rule 7).
+
+**1 · Government administration, staffed levels, mod ÷ vanilla:** the world 1.10 · 1.18 · 1.15 · 1.07 (1880 · 1906 · 1920 · 1936; levels 3,762
+against 3,530 in 1936); Britain 1.19 · 1.22 · 1.43 · 1.16; France 1.17 · 1.73 · 1.93 · 1.56; Germany 1.05 · 1.32 · 1.34 · 1.42; the USA, Russia and
+Japan 0.95–1.25. More, not less.
+
+**2 · The army.**
+
+| 1936 | barracks levels, world | conscription centres, world | battalions, world | manpower, world |
+|---|---|---|---|---|
+| `1.2.d5.1` | 5,152 | 8,227 | 13,250 | 5.33M |
+| vanilla 1.15.2 | 4,609 | 7,733 | 12,605 | 5.68M |
+
+Staffed barracks, mod ÷ vanilla: Britain 2.10 · 2.10 · 2.13 (1906 · 1920 · 1936; 374 against 175 in 1936), the USA 2.34 · 2.01 · 1.15, Germany 1.08 ·
+1.49 · 1.56, France 2.12 · 1.82 · 1.12, Russia and Japan 1.03–1.22. Battalions in 1936: Britain 844 against 508, the USA 1,501 against 898, Germany
+922 against 704, France 768 against 702, Russia 793 against 727, Japan 273 against 303. Britain's GDP in these runs is 1.48× vanilla's in 1936
+(£554M against £375M), so its army per £ of GDP is only slightly above vanilla's. Mobilised battalions scatter with who is at war on 1936.1.1 and
+are not read.
+
+**3 · Naval administration and logistics.** Naval administration, world levels in 1936, 2,657 against 2,893 (0.92×), fully staffed in both;
+Britain 828 against 727 staffed (1.14×). Naval logistics centres: the world 950 against 1,831 levels in 1936 (0.52×; 0.39× in 1906 and 1920);
+Britain 0.11 · 0.17 · 0.31 (1906 · 1920 · 1936), Russia 0.08 in 1936 (5 against 69).
+
+**4 · The fielded navy, 1936** (ships in fleets; mod / vanilla, median):
+
+| | ships | hit points, mod ÷ vanilla | crew, mod ÷ vanilla |
+|---|---|---|---|
+| world | 1,236 / 1,901 (0.65) | 0.58 | 0.62 |
+| Britain | 221 / 482 (0.46) | 0.39 | 0.50 |
+| USA | 132 / 141 (0.94) | 0.77 | 0.97 |
+| France | 63 / 84 (0.75) | 0.76 | 0.88 |
+| Germany | 47 / 66 (0.70) | 0.58 | 0.67 |
+| Russia | 8.5 / 72 (0.12) | 0.04 | 0.15 |
+| Japan | 14 / 22 (0.64) | 0.45 | — |
+
+Every one of the six mod runs is below every one of the eight vanilla runs in world ships (857–1,488 against 1,683–2,181) and in world hit points.
+By class, the world's mean a run, mod against vanilla: dreadnoughts 0 against 48.6, super-dreadnoughts 0 / 19.9, light cruisers 0 / 20.9,
+destroyers 0 / 5.8, aircraft carriers 0 / 7.4, seaplane tenders 0 / 5.0, submarines 1.7 / 27.9; pre-dreadnoughts 45.5 / 95.8, armoured cruisers
+45.2 / 118.3, torpedo boats 174.5 / 307.1, supply ships in fleets 8.0 / 64.5; and the old hulls kept: ships of the line 33.0 / 2.9, frigates 23.5 /
+4.8, early ironclads 26.7 / 13.9 (Britain alone 28.3 ships of the line and 19.2 frigates against none).
+
+**Reading** (the user, 2026-11-30): only the navy is broken, and very likely as a direct consequence of the missing shipyards (F315: a fifth of
+vanilla's shipyards in Britain by 1906): the capacity to field a navy (naval administration) is there, the hulls are not built or refitted. The
+missing modern classes also fit the military technology gap (no tech-era-5 military technology in any 1.2 run). Both are planned for mod 1.2
+(the shipyard's AI desire in `1.2.d5.2`, §10.141; the military research weights, §10.119 item 3), and fixing them is expected to fix the navy.
+
+**Confidence.** The counts are read directly from the saves (high); the ship's class through its template version and the owner through its fleet
+(high: every 1936 ship but 0.8 a run resolves to a class). That shipyards and technology are the cause is the user's reading, consistent with the
+classes and the shipyard counts, not separately tested.
+
+**What it does NOT say.** The paths before 1936 for the fielded forces (end state only); what the smaller navy costs in wars, trade protection or
+convoys; whether `1.2.d5.2`'s shipyard desire is enough (its batch reads it); whether the larger armies and administrations are a problem (their
+cost per GDP is near vanilla's).
+
+## F319 — THE AI-APPROACH BATCH (FIVE ARMS ON VANILLA 1.15.2, n = 5 EACH): EVERY APPROACH BUT VANILLA'S OWN GROWS A LARGER ECONOMY AND BREAKS THE INVESTMENT LOOP IN 5 OF 5 RUNS — THE PROFIT-ONLY METHOD AI 1.14× VANILLA'S WORLD GDP, WITH FORCED INFRASTRUCTURE SUBSIDIES 1.16×, WITH T6 AND T1 HALVED 1.34×, KUROMI'S AI 8.0 1.46×; ONLY THE PROFIT-ONLY ARMS' AUTOMATION PAYS (16–20% OF ELIGIBLE LEVELS, +1% OF THOSE BUILDINGS' PROFIT, AGAINST 85–92% AT −23 TO −26% UNDER VANILLA'S AND KUROMI'S METHOD AI); THE FORCED SUBSIDY IS THE ONE ARM THAT CLOSES THE INFRASTRUCTURE DEFICIT (707 AGAINST 4,907) BUT HOARDS THE MOST (2026-12-02; 25 × 1836–1936)
+
+**Asked by the user** (2026-11-29): *"Plan a long batch to determine principle approach to AI tweaks. Arms: Pure vanilla + telemetry; Our two-line
+config change; Our two-line config change + railway and power plant subsidies always on; Kuromi AI. n=4 each."*, then the fifth arm (*"Halve them
+as proposed. The halved parameters and the T6 go into the multi-arm test."*) and *"Make it n=5, for all 5 arms."* Read by quantities only: the
+register's loss and the mod's own aims (the price fall, the U\* levels) are not applied to vanilla-based arms (the user, 2026-12-02).
+
+**Sessions and arms.** `20261129_185732_g1152-alt-aitweaks-n25` (runs 1–9, batch rounds 1–2) and `20261201_010207_g1152-alt-aitweaks-n25-runs10-25`
+(runs 10–25; its `runNNN` is the batch's run NNN + 9), schedules `g1152_alt_aitweaks_n25.json` and `g1152_alt_aitweaks_n25_runs10_25.json`; game
+1.15.2, 1836→1936, five rounds in a rotated order (a Latin square), every run played (fixed n). Arms, each n = 5, all usable:
+- `vanilla` — `{kind: control}`, vanilla 1.15.2 + telemetry;
+- `pmprofit` — `{kind: overlay}`, vanilla + the profit-only production-method AI of F311 (`overlays/vanilla_pm_profit.json`: the method AI's
+  produced-value and employment terms 0);
+- `pmprofit_subs` — the same + every railway and power plant subsidised by a monthly script (`overlays/vanilla_pm_profit_subsidies.json`, F317);
+- `kuromi` — `{kind: external}`, Kuromi's AI 8.0 from the frozen copy `C:\claude-code\kuromi_ai_8.0` (layout `4cf0608476f1e579`) + telemetry;
+- `pmprofit_t6half` — `pmprofit` + the company-target factor 5 (T6) + the non-profit construction-score terms and the pool's industrial-goods
+  multiplier halved (T1a, T1b; `overlays/vanilla_pm_profit_t6_half.json`, VANILLA_CONFIG_AUDIT, F316).
+
+The reference is vanilla 1.15.2's eight centuries (`20261119_210048_g1152-vanilla8`, F274). Medians over runs, the range beside them where it
+carries the finding. Readers: `criteria.mjs --consensus all` (quantities only), `misplaced_capital.mjs --batch`, `input_price_flags.mjs` +
+`redflag_metrics.mjs`, `tech_census.mjs`, `wall_clusters.mjs` per session, `supply_ships.mjs`; the military, railway and infrastructure-deficit
+reader and the automation readers are in the session scratchpad (`aiw_mil_rail.mjs`, `lib_pm_class.mjs` + `aiw_automation.mjs`,
+`aiw_auto_cost.mjs`, `aiw_auto_timing.mjs`), not committed.
+
+**1 · The economy, end of the game (1932–1936), ÷ vanilla 1.15.2's median.**
+
+| | `vanilla` | `pmprofit` | `pmprofit_subs` | `kuromi` | `pmprofit_t6half` |
+|---|---|---|---|---|---|
+| world GDP (£bn, displayed) | 4.56 | 5.31 | 5.41 | 6.82 | 6.25 |
+| world GDP ÷ vanilla, median (runs) | 0.97 (0.89–1.07) | 1.14 (1.10–1.37) | 1.16 (1.06–1.28) | 1.46 (1.31–1.58) | 1.34 (1.19–1.50) |
+| peak decade of that ratio | 1.02 (1866, 1876) | 1.47 (1896) | 1.41 (1896) | 1.59 (1916) | 1.73 (1896) |
+| productive workers per capita (W), world ÷ vanilla | 1.00 | 1.25 | 1.24 | 1.29 | 1.38 |
+| runs past the barrier (a shortlist major's pool ≥ 1 GDP over ten years) | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| that major's highest ten-year pool ÷ GDP, median | 1.56 | 3.99 | 5.47 | 4.34 | 3.77 |
+| investment pool ÷ GDP: world · shortlist | 0.34 · 0.70 | 0.73 · 1.84 | 1.22 · 3.03 | 0.75 · 2.33 | 0.65 · 1.59 |
+| shortlist members (≥ 2% of world GDP) with a pool above 0.5 GDP | 2 | 3 | 4 | 3 | 3 |
+| U\*, world: 1913 · end | 53.6% · 36.9% | 37.1% · 25.2% | 39.3% · 25.7% | 33.2% · 18.2% | 28.9% · 16.0% |
+| U\*, the shortlist pooled: 1913 · end | 29.2% · 10.3% | 5.4% · 1.8% | 11.3% · 3.3% | 5.5% · 0.7% | 4.5% · 3.0% |
+| U\* 1913: the USA · Britain · Germany | 24.5 · 8.5 · 50.2% | 1.6 · 0.5 · 3.2% | 3.4 · 0.2 · 0.5% | 0.7 · 2.3 · 1.2% | 0.4 · 0.3 · 0.1% |
+| industry-output prices 1935 ÷ 1900 (a quantity, no aim) | 0.92 | 0.93 | 0.91 | 0.88 | 0.91 |
+
+World GDP by decade ÷ vanilla (1846 … 1936): `vanilla` 1.00 1.00 1.02 1.02 0.97 0.96 0.93 0.98 1.00 0.98; `pmprofit` 1.04 1.04 1.11 1.17 1.31 1.47
+1.41 1.32 1.20 1.11; `pmprofit_subs` 1.03 1.08 1.13 1.21 1.30 1.41 1.23 1.20 1.16 1.13; `kuromi` 1.04 1.09 1.21 1.29 1.41 1.55 1.57 1.59 1.48 1.45;
+`pmprofit_t6half` 1.03 1.08 1.15 1.27 1.50 1.73 1.65 1.53 1.35 1.31. The breaking major is Britain in all of `pmprofit`'s and `pmprofit_t6half`'s
+runs, Britain or the USA in `kuromi`'s, Britain, the USA or France in `pmprofit_subs`'s. Britain goes under 5% U\* for good in about 1897 under
+the three profit-only arms (vanilla 1915), the USA about 1889–1908 depending on the arm (never in two `pmprofit_subs` runs and one
+`pmprofit_t6half` run; `kuromi` 1898; the batch's vanilla about 1920, never in one run), Germany about 1897–1908 under
+`pmprofit_t6half` and `kuromi` (vanilla never in two runs). GDP ÷ W, a rough output per productive worker against vanilla: 0.91–0.97 in the
+three profit-only arms, 1.13 in `kuromi`.
+
+**2 · Automation and transportation methods** (the user's definitions of 2026-12-02: a non-main method that cuts staff, taking coal,
+electricity, oil, tools or engines, or adding transportation demand; eligible = the owner holds a qualifying technology; share = levels on
+such a method ÷ eligible levels). World, all industry, 1936 (1900): automation `vanilla` 85% (81%), `pmprofit` 16% (8%), `pmprofit_subs` 20%
+(12%), `kuromi` 92% (84%), `pmprofit_t6half` 17% (9%), vanilla 1.15.2 86% (84%); transportation 72%, 13%, 17%, 81%, 14%, 76%. Manufacturing
+automation 92 / 14 / 13 / 92 / 14% (vanilla 1.15.2 93%), mining 94 / 10 / 9 / 96 / 9%, farms 77 / 26 / 42 / 89 / 28%; the shortlist's automation
+93 / 19 / 21 / 99 / 23%. What it earns the buildings that run it, the eleven tracked countries in 1935, at their markets' prices and each
+building's own ledger wage (net = wages saved − extra inputs + extra output):
+
+| 1935 | levels on automation | of them losing by it | net £ a level a week | net, £k a week | as % of those buildings' profit |
+|---|---|---|---|---|---|
+| `vanilla` | 13,561 | 91% | −242 | −3,210 | −26% |
+| `pmprofit` | 2,151 | 51% | +45 | +80 | +1% |
+| `pmprofit_subs` | 2,206 | 51% | +51 | +109 | +1% |
+| `kuromi` | 17,614 | 83% | −202 | −3,458 | −23% |
+| `pmprofit_t6half` | 2,656 | 55% | +53 | +157 | +1% |
+
+Manufacturing carries most of the loss under vanilla's and Kuromi's method AI (−£419 and −£392 a level a week, −34% and −43% of those
+buildings' profit); plantations' automation pays in every arm (+£656 to +£771). Kuromi's method AI keeps vanilla's employment term at 0.75
+of vanilla's factor (×3 where a state has no free labour, as vanilla): it automates within five years of a technology as fast as vanilla
+(factories 67% against 64% of eligible levels), slower in the first wave of the 1840s–50s, and more steeply with labour scarcity than vanilla.
+
+**3 · Infrastructure, army and navy, 1936** (world; without the Chinese tags; the Chinese tags = a country with over half its states in North
+or South China or the three Manchurian states):
+
+| | `vanilla` | `pmprofit` | `pmprofit_subs` | `kuromi` | `pmprofit_t6half` | vanilla 1.15.2 |
+|---|---|---|---|---|---|---|
+| railway levels · staffed | 3,794 · 3,173 | 2,695 · 1,704 | 4,058 · 3,897 | 6,695 · 5,541 | 3,600 · 2,632 | 4,395 · 3,622 |
+| infrastructure deficit (Σ usage − capacity over states short) | 1,859 | 4,907 | 707 | 4,109 | 5,111 | 1,929 |
+| … without China · China | 1,752 · 106 | 3,988 · 375 | 529 · 0 | 3,744 · 366 | 4,012 · 979 | 1,928 · 2 |
+| states in deficit | 93 | 194 | 50 | 118 | 204 | 96 |
+| battalions fielded (without China) | 12,082 (11,555) | 14,431 (13,507) | 13,312 (12,427) | 13,950 (13,394) | 14,931 (14,221) | 12,605 (11,878) |
+| ships · hit points (k) | 1,526 · 5,003 | 2,158 · 6,865 | 1,542 · 4,518 | 2,223 · 7,097 | 2,194 · 7,274 | 1,901 · 5,645 |
+| naval administration levels | 2,346 | 3,306 | 1,414 | 5,636 | 3,780 | 2,893 |
+
+The deficit in 1900 and 1920: `vanilla` 273 and 624, `pmprofit` 1,858 and 2,050, `pmprofit_subs` 334 and 400, `kuromi` 819 and 2,780,
+`pmprofit_t6half` 1,041 and 2,808. Supply ships stay adequate in every arm (Britain's available pool in 1936: 10,736 · 6,165 · 24,831 · 7,594
+· 18,957; one run under 1,000 in `pmprofit` and one in `kuromi`).
+
+**4 · The readings beside it.** Misplaced capital over the century (1926–36): `vanilla` 16.8% (16.0%), `pmprofit` 19.4% (21.5%), `pmprofit_subs`
+18.0% (18.1%), `kuromi` 19.5% (23.6%), `pmprofit_t6half` 19.8% (24.0%); vanilla 1.15.2 16.7%. Input-price red flags, problem market-years of 800
+(chronic markets): 192 (5), 183 (3), 143 (3), 145 (2), 211 (5); vanilla 1.15.2 161 (3); Japan's engines, paper and hardwood and Russia's
+automobiles lead in every arm. Technology: Britain holds 167.8, 172.4, 168.4, 177.2 and 170.2 technologies at the end (vanilla 1.15.2 169.3), the
+top ten independents 138.6, 142.4, 134.9, 146.5 and 144.9 (136.3); Kuromi's own technology file only re-weights the AI's research. Play time
+(clusters 1 + 2, every run of the arm, the same alternating days): 155.2, 150.8, 156.5, 177.3 and 168.6 minutes — ×0.97, ×1.01, ×1.14 and ×1.09
+of the batch's vanilla; both sessions' vanilla agree (155.2 and 155.7). Crashes, each resumed from the run's own autosave: 4 of 5 `vanilla` runs,
+1 of 5 `pmprofit` and `pmprofit_subs`, 3 of 5 `kuromi`, 2 of 5 `pmprofit_t6half` (12 resumes in 11 runs); no stall, no abandoned run.
+
+**5 · Against the predictions written before the batch.** `vanilla` inside vanilla 1.15.2's spread: held (£4.47–5.24bn, 3 of 5 past the barrier
+against 4 of 8). `pmprofit` replicates F311 (1.10–1.30×, peak about 1.4× near 1906, most runs past the barrier): held, the peak a decade early
+(1.47× in 1896) and one run at 1.37×. `pmprofit_subs` against `pmprofit`: railways +10–20% predicted, +51% levels and 2.3× staffed measured;
+the deficit back toward 1.15.0's: held (707 against 4,907); GDP inside the spread: held (1.16× against 1.14×); the hoard about `pmprofit`'s: wrong,
+it is the largest of the batch (shortlist pool 3.03 GDP against 1.84). `kuromi` at 1.05–1.20×, below `pmprofit`, fewer automations than vanilla,
+railways at or below vanilla's, the barrier in half the runs, misplaced capital about vanilla's: wrong on every count but the last, which it
+misses by 2.7 pp — it is the largest economy (1.46×), automates more than vanilla, builds 1.76× vanilla's railways and breaks the loop in every
+run. `pmprofit_t6half` against `pmprofit`: misplaced capital 3–6 pp lower predicted, 0.4 pp higher measured; GDP about `pmprofit`'s predicted,
+1.34× against 1.14× measured; more military building: held, slightly (conscription centres 9,367 against 8,978, battalions 14,931 against
+14,431). Play time: held for the profit-only arms, `kuromi` above the 0–10% predicted. The surprises are magnitudes of growth through feedback
+paths not drawn (§2.8): Kuromi's and the halved construction terms' larger construction, and the subsidy's effect on the pool.
+
+**Reading.** On vanilla's economy no tested approach both grows and keeps the investment loop intact: all four non-vanilla arms grow faster
+than vanilla and every one of their twenty runs ends past the barrier. The profit-only method AI is the only approach whose automation pays its
+operators; the employment term vanilla and Kuromi keep buys automation that loses about a quarter of the automating buildings' profit. The
+profit-only arms' extra GDP is extra workers (W 1.24–1.38×) at about vanilla's output per worker; Kuromi's is both more workers and more output
+per worker (eligible manufacturing levels 1.95× vanilla's in 1920, railways 1.76×). The scripted subsidy is the one lever that closes the
+infrastructure deficit and lowers the red flags, and it leaves the most capital unspent. T6 with T1a and T1b halved does not lower misplaced
+capital over a century under the profit-only method AI and grows the economy fastest in the 1890s. Which approach the mod takes is the user's to
+rule.
+
+**Confidence.** The quantities are read directly from summaries and saves (high); n = 5 an arm is directional (§2.9), but the barrier (20 of 20
+non-vanilla runs against 3 of 5), the automation shares (non-overlapping run ranges) and the subsidy's infrastructure effect (every run's deficit
+below every `pmprofit` run's) are not seed noise. The automation profit is a counterfactual against the group's base method at the run's own
+prices and wages, with no price feedback (medium). Why Kuromi and `pmprofit_t6half` grow faster is inferred from building counts, not decomposed.
+
+**What it does NOT say.** Anything about the mod's economy: every arm is vanilla's, and the mod's book already carries the profit-only method AI
+(`1.2.d4` on, §10.138) and cools by capital cost; how each arm's construction splits between government and private, or between sectors
+(construction points not read); whether the subsidy's hoard comes from spending the government's money on upkeep (not traced); the paths of the
+fielded forces before 1936; and no loss or aim verdict for any arm, by ruling.
+
+**Addendum (2026-12-02, evening): in `pmprofit_subs` the AI stops building and cutting government buildings. The cause is suspected, not
+proven, and a probe is planned.** Found while reading the batch's by-year charts (claude.ai/artifact/JcrPPiS2TbGBfsnFrjDJwb). The user asked
+why `pmprofit_subs`'s naval-administration line is so low.
+- **Britain's naval administration is frozen.**
+  - In all five `pmprofit_subs` runs it stays at 119–160 levels from 1836 to 1936. Two runs never change it at all (136 and 135 levels).
+  - In all 22 other runs it has moved by 1880, in some up and down: 13 `vanilla` (5 in the batch, 8 of vanilla 1.15.2's reference) and 9
+    `pmprofit` (5 in the batch, F311's 4).
+  - The arm's world total in 1936 is 1,414 levels, against 3,306 in `pmprofit` and 2,346 in `vanilla`.
+  - Britain's government administration gains 5–48 levels over 1860–1935, against 72–205 under `pmprofit`.
+- **It is not a lack of money.**
+  - Frozen means not cut either; a government short of money cuts.
+  - The government keeps building through its construction queue. In run 011 (`20261201_010207…/run011_pmprofit_subs`), Britain's government
+    queue holds railways, ports, mines and factories: 10 items in 1860 and 1870, 20 in 1920.
+  - At none of the ten dates read does that queue hold naval administration, government administration or a university. In run 010
+    (`pmprofit`) the queue holds each of them at one date or another.
+  - Britain's treasury piles up decades earlier: £51.7M in 1900, against £9.8M in run 010.
+- **The industrial majors freeze most.** Median levels of naval administration, government administration and barracks added or removed over
+  1850–1900 (rough, since barracks also move with wars):
+
+  | country | `pmprofit` | `pmprofit_subs` | change |
+  |---|---|---|---|
+  | Britain | 703 | 258 | −63% |
+  | USA | 212 | 50 | −76% |
+  | Germany | 527 | 165 | −69% |
+  | France | 219 | 96 | −56% |
+  | Qing | 553 | 417 | −25% |
+  | Chinese tags | 463 | 309 | −33% |
+  | world without China | 2,709 | 2,224 | −18% |
+
+- **The suspected mechanism, read from vanilla's defines and not tested.**
+  - `NUM_FAILED_MONEY_SPENDING_ATTEMPTS_FOR_UPDATE` is commented "failed attempts to change money spending/construct government buildings".
+    So one AI routine both adjusts spending, subsidies included, and adds or cuts government buildings.
+  - `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` (0.05) is commented "AI removes subsidies once a building's profit exceeds the margin at which it
+    would lower wages by this fraction of its revenue". It removes subsidies from profitable railways and power plants (F317: a scripted
+    subsidy is partly lifted within a month).
+  - The arm's script puts every lifted subsidy back on the next monthly pulse. A removal is then always pending, and the routine would never
+    reach the government buildings.
+  - The majors' railways are the most profitable, which would fit their stronger freeze. That fit is unchecked: the profitable subsidised
+    levels per country have not been counted.
+- **The probe** (the user, 2026-12-02: planned in a handover, launched by another session on the user's go-ahead):
+  - The setup is `pmprofit_subs` unchanged plus one define, `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` set so high that the AI never lifts a
+    subsidy. That removes the fight and nothing else.
+  - It plays to about 1880, n = 1–2.
+  - If Britain's naval and government administration move by 1880, the fight is the cause. If they stay frozen, the fight is not the cause, and
+    the cause is the subsidies' presence or something else in the script.
+- **What this changes in F319 until the probe decides.** `pmprofit_subs` may measure the forcing script's side effect as much as the
+  subsidies, above all:
+  - its hoard (the batch's largest, 3.03 GDP);
+  - its small navy;
+  - its treasuries.
+
+  The closed infrastructure deficit comes through the subsidised railways themselves and stands either way.
+- **What the addendum does NOT say.** It does not say how the engine schedules the routine, which is closed code. Nor does it give the effect
+  of forced subsidies without the side effect: the probe arm also keeps the subsidies the AI chose itself. The mod sets subsidies only through
+  the strategies' blocks, so it has no such fight.
+
+**Second addendum (2026-12-02, night): the by-year charts, China, the play-speed drift, and the user's reading of labour exhaustion.**
+- **The by-year charts, a reference page** (the user: *"The artifact is a nice reference for the future."*):
+  claude.ai/artifact/JcrPPiS2TbGBfsnFrjDJwb, shared with anyone who has the link.
+  - **Contents:** 16 charts with a short table each and a closing table of every measure. Thirteen scopes: the world, the world without
+    China, the Chinese tags, the pooled shortlist, its members, Qing and the East India Company.
+  - **Two run pools:** "All full centuries" (vanilla 13: the batch's 5 and vanilla 1.15.2's reference 8; profit-only 9: the batch's 5 and
+    F311's 4; the others 5) and "This batch, 5 per arm".
+  - **Arm names on the page:** Vanilla 1.15.2 (`vanilla`), Profit-only methods (`pmprofit`), Profit-only methods + forced subsidies
+    (`pmprofit_subs`), Profit-only methods + profit-led building (`pmprofit_t6half`), Kuromi's AI 8.0 (`kuromi`).
+  - **Sources:** the page, its data and the builders are kept beside the second session, in
+    `20261201_010207_g1152-alt-aitweaks-n25-runs10-25/charts_by_year/`. The builders carry the paths of the scratchpad they were written in.
+- **China under each approach.** GDP ÷ the vanilla arm's median, 1932–36, all full centuries:
+
+  | arm | world | world without China | Chinese tags | Qing | Chinese tags' share of world GDP |
+  |---|---|---|---|---|---|
+  | `vanilla` | 1.00 | 1.00 | 1.00 | 1.00 | 6.5% |
+  | `pmprofit` | 1.14 | 1.20 | 1.07 | 0.80 | 6.7% |
+  | `pmprofit_subs` | 1.16 | 1.20 | 0.96 | 0.71 | 5.9% |
+  | `kuromi` | 1.47 | 1.47 | 3.15 | 2.10 | 13.1% |
+  | `pmprofit_t6half` | 1.35 | 1.27 | 3.30 | 2.27 | 15.4% |
+
+  - **Profit-only and the forced subsidy:** China gains less than the rest of the world, most of all in 1886–1906 under `pmprofit`. There
+    the Chinese tags stand at 0.83–0.99× while the world without China stands at 1.40–1.55×.
+  - **Kuromi and the profit-led building arm:** China gains far more than the world. Under `kuromi` Qing survives in all five runs, four
+    runs end above every vanilla run, and China's U\* is 39% against vanilla's 70%. `pmprofit_t6half` splits: China stands at £238M in the
+    two runs where Qing broke up around 1928–31.
+  - **Not checked:** why these two arms keep Qing whole.
+  - **The East India Company** survives to 1936 in 3 of 13 vanilla runs, 2 of 9 `pmprofit`, 0 of 5 `pmprofit_subs`, 1 of 5 `kuromi` and
+    2 of 5 `pmprofit_t6half` runs, so its median line ends early in every arm.
+- **Play speed drifts between days, which is why the page has a 5-per-arm pool.** The whole-run wall clock (`wall_clusters.mjs`, clusters
+  1 + 2) differs between two sets of vanilla 1.15.2 runs on the same machine:
+  - vanilla 1.15.2's eight reference runs of 19–20 November: median 167.6 minutes;
+  - this batch's five vanilla runs of 29 November – 2 December: median 155.2 minutes.
+
+  The batch's own figures, in in-game years per minute over the whole run, against its vanilla:
+  - `pmprofit` 1.03×
+  - `pmprofit_subs` 0.99×
+  - `pmprofit_t6half` 0.92×
+  - `kuromi` 0.88×
+- **The user's reading of labour exhaustion and hoarding** (2026-12-02):
+  - *"Running out of labour or hoarding when there's genuinely no alternatives is recipe and material config defects, not AIs."*
+  - *"In fact, the AI running out of labour earlier is a reasonably reliable sign of its high quality (although there are automation
+    caveats). We want the recipes and other material levers to make an AI unlikely to do so, but AI levers should absolutely try to get the
+    maximum out of all material levers."*
+
+  So the barrier, the hoard and the 1913 labour exhaustion are not counted against an approach's AI. The automation caveat is that labour
+  freed by automation that loses money is no sign of quality. Under `vanilla` and `kuromi` automation loses about a quarter of the
+  automating buildings' profit; under the three profit-only arms it earns about +1%.
+- **`pmprofit_t6half` against `kuromi` with labour and the hoard set aside** (batch medians, n = 5 each):
+  - **Worse:**
+    - input-price red flags, 211 problem market-years (152–251) against 145 (89–151);
+    - the infrastructure deficit, 5,111 against 4,109 (ranges overlap), mostly the Chinese tags' 979 against 366;
+    - railways: 3,600 levels against 6,695, 2,632 staffed against 5,541, subsidies 1.24% of government income against 0.46%.
+  - **Better:**
+    - fewer badly overloaded states (more than 50% over capacity: 28 against 32; more than 100%: 10 against 17);
+    - play speed, 0.92× against 0.88× of the batch's vanilla;
+    - automation that pays.
+  - **Lower:** world GDP, 1.37× against 1.50× of vanilla.
+- **What it does NOT say.** Which approach the mod takes, which is the user's to rule; and why Kuromi's and the profit-led building arm's
+  Qing stays whole.
