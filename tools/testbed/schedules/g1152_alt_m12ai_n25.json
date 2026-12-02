@@ -1,0 +1,193 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-alt-m12ai-n25",
+  "_why": "WHICH AI APPROACH, ON OUR OWN ECONOMY (MOD 1.2): FIVE ARMS, n = 5 EACH, ALTERNATING. The user, 2026-12-02: after the AI-approach batch on vanilla (F317-F319), the same question on the mod 1.2 canon 1.2.d5.2: (1) Kuromi's AI 8.0 merged into the canon (1.2.d6a; the merge rule: the tiers' values win where Kuromi contradicts ours, otherwise Kuromi; his method AI whole); (2) the canon + T6 + T1a/T1b halved, the profit-led building AI (1.2.d6b); (3) d6b with the method AI's produced-value and employment terms at a fifth of vanilla's instead of zero (0.05, 0.4; 1.2.d6c); (4) d6c with extra weight on automation and transport where labour is short (1.2.d6d, its lever chosen by the probe 20261203_011400_g1152-labour-short-probe); (5) the canon as it is. 'On the numbers, I want 5 runs for each arm, alternating.' Order: five rounds, each arm once per round, rotated cyclically (a Latin square). A fixed-n batch: every run plays, no stop watcher.",
+  "_arms": {
+    "d6a": "{kind: config, config: config/mod_config.1.2.d6a.json} - 1.2.d6a: the canon 1.2.d5.2 with Kuromi's AI 8.0 (frozen copy C:/claude-code/kuromi_ai_8.0, layout 4cf0608476f1e579) merged by tools/emit_external_ai.mjs: his defines, strategies, law, building and five technology weights; the canon's three method-AI defines dropped; the pool-size term (10.135) at his rate, 500 a point (the user, 2026-12-02: option 1); tiers' AI desire, dam subsidies, research-entry weights and recipes the canon's.",
+    "d6b": "{kind: config, config: config/mod_config.1.2.d6b.json} - 1.2.d6b: the canon + the 14 non-method NAI defines of tools/testbed/overlays/vanilla_pm_profit_t6_half.json (T6: company-target factor 5; T1a: the twelve non-profit construction-score terms at half of vanilla's; T1b: the private pool's industrial-goods multiplier 2). The method AI the canon's (profit only).",
+    "d6c": "{kind: config, config: config/mod_config.1.2.d6c.json} - 1.2.d6c: d6b with PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR 0.05 and PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR 0.4 (a fifth of vanilla's), the profit weight 1.",
+    "d6d": "{kind: config, config: config/mod_config.1.2.d6d.json} - 1.2.d6d: d6c + NAI PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT 15 (vanilla 3): the method AI's employment term x 15 where a state has no free working adult, fading to x 1 at 10% free (F308). Chosen by the labour probe 20261203_011400_g1152-labour-short-probe (continuations of 1.2.d5.1 run003 from 1916, one year read): automation in countries short of labour 29% -> 62% of eligible levels against the d6c-like leg's 50% and the canon's 27%; in countries with abundant labour 45% against 43% and 36%. A script ai_value on a method is rejected by the engine (Unexpected token), and a flat ai_value 5000 on the 69 automation and transport methods added +5 points where labour is short and +2 where it is abundant, so it was dropped. Sha256 1daefcdcf85185f29636.",
+    "canon": "{kind: config, config: config/mod_config.1.2.d5.2.json} - the canon 1.2.d5.2 (2e0771b6) as it is."
+  },
+  "_comparison": "ECONOMY: each arm n = 5; the canon pooled with no earlier batch (1.2.d5.2 is unmeasured; 1.2.d5.1's F314 n = 6 beside it as a reading, not pooled). Against VANILLA_REF (vanilla 1.15.2). The register through criteria.mjs (every arm is a book of ours: the loss, the barrier, the eight depeasantation aims, prices, T0-T3, old plants); the ledger per arm; misplaced capital; automation and transport adoption by U* class (the automation-under-shortage reading, 10.140); red flags; technology census; supply ships. PLAY TIME: this session only, the five arms alternating (clusters 1 + 2).",
+  "_predictions": {
+    "_note": "The agent's, written before any run; directions from F314, F317-F319 and the labour probe, magnitudes loose.",
+    "canon": "Near 1.2.d5.1 (F314): world GDP 0.85-1.0x vanilla, few or no runs past the barrier, the leaders out of labour after 1920, industry prices about 0.86 of 1900.",
+    "d6b": "Larger than the canon (on vanilla T6-half added +0.2x over the profit-only arm, F319): world GDP 1.0-1.2x, more runs past the barrier, more army logistics centres; misplaced capital not lower.",
+    "d6c": "Close to d6b; a little more automation in every class (the employment term 0.4), GDP within d6b's spread.",
+    "d6d": "Above d6c in the automation of labour-short countries (about two-thirds of eligible levels within a few years of a country running short, d6c about half), the same in abundant ones; those buildings' own profit a little lower, more labour freed, so the leaders' U* a few points higher than d6c's after 1910 and world GDP within d6c's spread or slightly above (the freed labour builds elsewhere). If the freed labour is not rehired, GDP below d6c: the reading that decides whether the lever is a gain to the economy.",
+    "d6a": "Largest economy (on vanilla 1.46x, F319): most runs past the barrier; automation in 85-90% of eligible levels everywhere, at a loss; play time the slowest arm."
+  },
+  "_reports": "Smoke check on every run. First-run reports: two (after run 1, the first d6a, and after run 5, round 1 complete), world GDP and the decomposition. Quiet otherwise until all 25 runs; then the register, the ledger, the VERDICT, the SESSION_VERDICTS row and the finding.",
+  "_stop_rule": "None: a fixed-n batch plays every run; no stop watcher.",
+  "_requires": "The labour probe read and d6d built and dry-built; no victoria3.exe running; the user's go-ahead (given 2026-12-02 for 5 x 5 alternating).",
+  "_cost": "25 x 1836->1936 at about 3-3.5 h (d6a slower): about 80-90 h, three and a half days.",
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 330
+  },
+  "setups": {
+    "d6a": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6a.json"
+    },
+    "d6b": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6b.json"
+    },
+    "d6c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6c.json"
+    },
+    "d6d": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6d.json"
+    },
+    "canon": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.2.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d6a",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "d6b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6d",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6d",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6a",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "d6c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6d",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6a",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "d6b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6d",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6a",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "d6b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6a",
+      "until": "1936.1.1",
+      "timeout_minutes": 480
+    },
+    {
+      "setup": "d6b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6d",
+      "until": "1936.1.1"
+    }
+  ]
+}
