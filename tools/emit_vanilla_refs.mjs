@@ -496,6 +496,10 @@ const DEP_KEEP_LINE = /has_potential_resource\s*=|num_potential_resources\s*\(|f
 const depStats = { files: [], keptForms: 0 };
 const AI_PREF = /^(\s*)(building_[a-z_0-9]+)(\s*=\s*)(must_have|wants_to_have|nice_to_have|should_have|dont_want)(\s*)$/;
 function transform(rel, spec) {
+  // a file an external AI mod replaces (config `external_ai`, tools/emit_external_ai.mjs wrote its text into the build first): its own
+  //   counts, declared in the book (`external_ai.ref_counts[rel]` = { n, tpn }), stand for the audit's - asserted exactly as those are
+  const xo = cfg.external_ai?.ref_counts?.[rel];
+  if (xo) { if (!existsSync(join(MOD, rel))) die(`${rel}: external_ai.ref_counts names it, but the build holds no external copy of it`); spec = { ...spec, ...xo }; console.log(`emit_vanilla_refs: ${rel} is ${cfg.external_ai.name}'s - its counts (n ${xo.n ?? spec.n}, tpn ${xo.tpn ?? spec.tpn ?? 0}) from the book`); }
   const src = srcOf(rel);
   if (src.startsWith(join(MOD))) stats.collisions.push(rel);
   if (!existsSync(src)) die(`${rel}: no such file in the game`);
@@ -647,7 +651,10 @@ if (DEP_IDS.size) {
   for (const root of ['common', 'events']) for (const f of walk0(join(GAME, root)).filter(x => x.endsWith('.txt'))) {
     const rel = relative(GAME, f).split(sep).join('/');
     if (SPEC[rel] || DEP_SKIP.test(rel)) continue;
-    const code = unbom(rd(f)).split('\n').map(l => l.replace(/#.*/, '')).join('\n');
+    // a book with an external AI reads the build's own copy where the build holds one: the external text may have dropped vanilla's
+    //   references (Kuromi's administrative strategies, spliced into 01_admin_strategies.txt, name no deposit)
+    const fx = cfg.external_ai && existsSync(join(MOD, rel)) ? join(MOD, rel) : f;
+    const code = unbom(rd(fx)).split('\n').map(l => l.replace(/#.*/, '')).join('\n');
     if (code.split('\n').some(l => rewritable.test(l))) DEP_SPEC[rel] = { depositOnly: true };
   }
 }

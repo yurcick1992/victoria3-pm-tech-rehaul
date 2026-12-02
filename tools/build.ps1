@@ -1003,6 +1003,19 @@ foreach ($rel in $ownedRels) {
 # for what it does and why the file is not emitted at all when no multiplier is configured.
 Write-PopNeedWeights $cfg $Game $modAbs $genHeader $modRel
 
+# ⭐ AN EXTERNAL AI MOD MERGED INTO THE BUILD (config `external_ai`, tools/emit_external_ai.mjs; first book 1.2.d6a, Kuromi's AI 8.0, the user
+#   2026-12-02). Stage base: its files on VANILLA paths go into the build now, before every emitter that reads those paths (the reference fix,
+#   the construction target, the subsidy trio below), and its REPLACEd administrative strategies are spliced into vanilla's
+#   01_admin_strategies.txt in $extBaseDir, which the subsidy policy below then edits instead of vanilla's. Stage post runs after the last
+#   content emitter. A book without `external_ai` -> nothing, and both sources below stay vanilla's.
+$extBaseDir = $null
+if ($cfg.external_ai) {
+    $extBaseDir = Join-Path ([System.IO.Path]::GetTempPath()) ("pmr_ext_base_" + (Split-Path $modAbs -Leaf))
+    if (Test-Path -LiteralPath $extBaseDir) { Remove-Item -LiteralPath $extBaseDir -Recurse -Force }
+    & node (Join-Path $PSScriptRoot 'emit_external_ai.mjs') $modAbs $cfgPath --stage base --base-dir $extBaseDir
+    if ($LASTEXITCODE -ne 0) { throw "emit_external_ai.mjs --stage base failed (exit $LASTEXITCODE) - the external AI would not be merged." }
+}
+
 # --- ai_strategies: REPLACE 01_admin_strategies.txt to control AI SUBSIDY POLICY ------------------
 # The `subsidies` block inside an ai_strategy is the AI's subsidy DECISION RULE (must_have /
 # wants_to_have / nice_to_have) - NOT a per-building flag. It is the only durable way to make the AI
@@ -1180,6 +1193,8 @@ if ($subCond) {
 # the restatement stays in sync automatically instead of being hardcoded here.
 $SUBSIDY_TRIO = [ordered]@{}
 $srcDef = Join-Path $Game 'common\ai_strategies\00_default_strategy.txt'
+# an external AI's own default strategy, written into the build by emit_external_ai.mjs --stage base, is the one whose trio counts
+if ($extBaseDir -and (Test-Path -LiteralPath (Join-Path $modAbs 'common\ai_strategies\00_default_strategy.txt'))) { $srcDef = Join-Path $modAbs 'common\ai_strategies\00_default_strategy.txt' }
 if (Test-Path -LiteralPath $srcDef) {
     $defLines = Get-Content -LiteralPath $srcDef
     $dBlk = New-Object System.Collections.Generic.List[string]; $dd = 0; $started = $false
@@ -1196,6 +1211,7 @@ if ($SUBSIDY_TRIO.Count -eq 0) {
 }
 $relAI    = 'common\ai_strategies\01_admin_strategies.txt'
 $srcAI    = Join-Path $Game $relAI
+if ($extBaseDir) { $srcAI = Join-Path $extBaseDir $relAI; if (-not (Test-Path -LiteralPath $srcAI)) { throw "external ai: the spliced $relAI is missing from $extBaseDir" } }
 # ⭐⭐ NOTHING OF OURS TO SAY ⇒ DO NOT OWN THE FILE (2026-09-16). With no `building_subsidies` and no
 # `subsidy_conditional`, every line we would write is VANILLA's own - each typed strategy's own entries,
 # plus ai_strategy_default's restated into the strategies that had none. That restatement exists ONLY to
@@ -2016,6 +2032,17 @@ if ($LASTEXITCODE -ne 0) { throw "emit_value_overrides.mjs failed (exit $LASTEXI
 $aiConArgs = @($modAbs, $cfgPath); if (-not $Release) { $aiConArgs += "--debug" }
 & node (Join-Path $PSScriptRoot 'emit_ai_construction.mjs') @aiConArgs
 if ($LASTEXITCODE -ne 0) { throw "emit_ai_construction.mjs failed (exit $LASTEXITCODE) - the AI's construction target would be vanilla's." }
+
+# an AI base value on every method of chosen method groups (config `pm_ai_value_groups`, the labour-shortage probes of 2026-12-02); after every
+#   emitter that writes production methods. Absent -> nothing.
+& node (Join-Path $PSScriptRoot 'emit_pm_group_ai_value.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_pm_group_ai_value.mjs failed (exit $LASTEXITCODE)." }
+
+# the external AI's stage post (see its stage base above): its other files, its technologies' AI weights merged into ours, every check
+if ($extBaseDir) {
+    & node (Join-Path $PSScriptRoot 'emit_external_ai.mjs') $modAbs $cfgPath --stage post
+    if ($LASTEXITCODE -ne 0) { throw "emit_external_ai.mjs --stage post failed (exit $LASTEXITCODE) - the external AI is not merged." }
+}
 
 # ⚠ THE ELECTRICITY BUILD CONDITION IS DEFERRED TO MOD 1.1 OR LATER (the user, 2026-10-26, BALANCE_FRAMEWORK §10.106): built and seen working in
 #   the probe, but a `possible` that scans the state's buildings "can have unexpected performance consequences". For 1.0 it is a known issue

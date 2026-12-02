@@ -1,0 +1,112 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-labour-short-probe",
+  "_why": "THE LABOUR-SHORTAGE LEVER FOR ARM 4 OF THE AI-APPROACH BATCH ON MOD 1.2 (the user, 2026-12-02: arm 4 = 1.2.d6c plus weight on automation and transport where labour is short; \"Let us first assess whether it is likely to work, or whether it will just multiply a negative value. I want the AI to actually choose automation when short on labour ... when automation is a building level loss and no gain to the state economy (plenty of labour), it should not be chosen, unlike vanilla; when it is a building level loss and a gain to the state economy, it should be picked unless leading to input shortages\"). Recipe-and-AI probes (BALANCE_FRAMEWORK 10.118.3) from 1.2.d5.1 run 3 1916.1.1 (a kept quarantine save), two years each: c0 = 1.2.d5.1 itself (profit-only method AI, the matched control); pc = 1.2.d6c method and construction defines (produced value 0.05, employment 0.4); pm = pc + NO_AVAILABLE_LABOR_MULT 15 (the employment term at vanilla full strength, 6, where no working adult is free, fading to x1 at 10% free); pmb = pm + ai_value 5000 on every method of the automation and transport groups, off method included (the base under the multiplier, so a loss does not take a score below zero); ps = pc + a state-conditional script ai_value on the same methods (the syntax probe: does a method take a script value at all). Engine probes, never economy data; read by quantities only.",
+  "_arms": "c0 (1.2.d5.1); pc (1.2.d5.1-pc); pm (1.2.d5.1-pm); pmb (1.2.d5.1-pmb); ps (1.2.d5.1-ps); every probe book made by tools/make_ai_variant_config.mjs from config/mod_config.1.2.d5.1.json",
+  "_predictions": {
+    "ps": "error.log rejects the block (Unexpected token or a wrong type on ai_value) for every one of the 69 methods; if it loads, automation rises where U* < 3% only.",
+    "pc": "automation in labour-short countries rises a little over c0 (the employment term 0.4 everywhere), abundant countries a little too.",
+    "pm": "automation in short countries clearly above pc (several points in two years) and abundant countries as in pc; if short-country automation stays near pc, the multiplier is acting on scores at or below zero (loss-making methods), the user worry.",
+    "pmb": "short-country automation above pm (scores kept positive); abundant countries above pc as well, since a higher base shrinks profit differences under the 0.4 term: the side effect to weigh."
+  },
+  "_reading": "probe_auto.mjs (scratchpad of the session that built this, 2026-12-02): per leg, eligible levels on automation and on transport by the owner country U* class (< 5%, 5-20%, >= 20%) at 1916.1.1 and at the leg end, and those industries summed weekly profit; error.log for the ps leg.",
+  "_cost": "5 two-year legs from 1916, about 12 min each, 1 h",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "c0": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json"
+    },
+    "pc": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pc.json"
+    },
+    "pm": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pm.json"
+    },
+    "pmb": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pmb.json"
+    },
+    "ps": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-ps.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "ps",
+      "until": "1918.1.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pm",
+      "until": "1918.1.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pc",
+      "until": "1918.1.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pmb",
+      "until": "1918.1.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "c0",
+      "until": "1918.1.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    }
+  ]
+}
