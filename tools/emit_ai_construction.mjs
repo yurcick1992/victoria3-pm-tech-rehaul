@@ -26,6 +26,11 @@ const T = JSON.parse(rd(CFGP)).ai_construction?.pool_size_term;
 if (!T) { console.log('ai construction: no pool-size term in this book - the target is vanilla\'s'); process.exit(0); }
 for (const k of ['gdp_share', 'per_point', 'weeks']) if (!(+T[k] > 0)) die(`pool_size_term.${k} must be a positive number`);
 const DIV = T.per_point * T.weeks;
+// the pool-income term the term sits under: vanilla's (minus 7,500, over 750) unless the book names another (`ai_construction.income_term`:
+//   an external AI's own target - 1.2.d6a, Kuromi's minus 5,000, over 500; tools/emit_external_ai.mjs writes that text into the build first)
+const CFG_ALL = JSON.parse(rd(CFGP));
+const INC = CFG_ALL.ai_construction?.income_term || { subtract: 7500, divide: 750 };
+const EXT = CFG_ALL.external_ai ? CFG_ALL.external_ai.path.replace(/\\/g, '/') : null;
 const REL = 'common/ai_strategies/00_default_strategy.txt', OWN = join(MOD, REL);
 const MARK = '# PM & Tech Rehaul (§10.135): the pool above a share of yearly GDP, as income spread over weeks';
 const term = ['\t\tadd = { ' + MARK, '\t\t\tvalue = investment_pool', '\t\t\tsubtract = {', '\t\t\t\tvalue = gdp', `\t\t\t\tmultiply = ${T.gdp_share}`, '\t\t\t}',
@@ -41,8 +46,9 @@ if (CHECK) {
   const n = body.split(squeeze(term.join('\n'))).length - 1, reads = (body.match(/\binvestment_pool\b/g) || []).length;
   if (n !== 1 || reads !== 1) die(`${REL}: the term stands ${n} time(s) and investment_pool is read ${reads} time(s) in wanted_construction_output (want 1 and 1)`);
   // everything else in the block is vanilla's
-  const v = rd(join(GAME, REL)).replace(/\r\n/g, '\n'), [va, vb] = blockOf(v);
-  if (body.replace(squeeze(term.join('\n')) + ' ', '') !== squeeze(v.slice(va, vb))) die(`${REL}: wanted_construction_output differs from vanilla's beyond the term`);
+  const baseSrc = EXT && existsSync(join(EXT, REL)) ? join(EXT, REL) : join(GAME, REL);
+  const v = rd(baseSrc).replace(/\r\n/g, '\n'), [va, vb] = blockOf(v);
+  if (body.replace(squeeze(term.join('\n')) + ' ', '') !== squeeze(v.slice(va, vb))) die(`${REL}: wanted_construction_output differs from ${EXT ? "the external AI's" : "vanilla's"} beyond the term`);
   console.log(`AI CONSTRUCTION OK: the pool-size term (pool above ${T.gdp_share} of GDP / ${DIV}) stands once, the rest of the target is vanilla's`); process.exit(0);
 }
 const src = existsSync(OWN) ? OWN : join(GAME, REL);
@@ -50,8 +56,8 @@ const raw = readFileSync(src, 'utf8'), bom = raw.startsWith('\uFEFF'), crlf = /\
 let t = rd(src).replace(/\r\n/g, '\n');
 const [a, b] = blockOf(t); let block = t.slice(a, b);
 if (/\binvestment_pool\b/.test(block)) die(`${REL}: wanted_construction_output already reads investment_pool - vanilla or an earlier emitter changed it; re-rule`);
-const inc = /\t\tadd = \{\n\t\t\tvalue = investment_pool_income\n\t\t\tsubtract = 7500[^\n]*\n\t\t\tdivide = 750[^\n]*\n\t\t\tmin = 0\n\t\t\}\n/g;
-const hits = block.match(inc); if (!hits || hits.length !== 1) die(`${REL}: the pool-income term (minus 7,500, over 750, min 0) found ${hits ? hits.length : 0} times - vanilla moved; re-read it and re-rule §10.135`);
+const inc = new RegExp(`\\t\\tadd = \\{\\n\\t\\t\\tvalue = investment_pool_income\\n\\t\\t\\tsubtract = ${INC.subtract}[^\\n]*\\n\\t\\t\\tdivide = ${INC.divide}[^\\n]*\\n\\t\\t\\tmin = 0\\n\\t\\t\\}\\n`, 'g');
+const hits = block.match(inc); if (!hits || hits.length !== 1) die(`${REL}: the pool-income term (minus ${INC.subtract}, over ${INC.divide}, min 0) found ${hits ? hits.length : 0} times - the base text moved; re-read it and re-rule §10.135`);
 block = block.replace(inc, m => m + '\n' + term.join('\n') + '\n');
 t = t.slice(0, a) + block + t.slice(b);
 mkdirSync(dirname(OWN), { recursive: true });
