@@ -174,6 +174,10 @@ const majMin = v => (v || '').split('.').slice(0, 2).join('.');
 let saveVersion = null;
 const PROV = argOf('--provenance', '');          // extra JSON merged into .provenance
 const VERIFY_POPS = args.includes('--verify-pops');
+// --buildings (2026-12-03, F321 addendum 2): also write `bld_rows` (every building: id, type, state, levels, staffing, salary rate, ledger,
+// active methods, goods in / out) and `state_wf` (each state's whole workforce, the denominator of its free-labour fraction). Off by
+// default: the per-building table is ~20k rows a save, for the per-state readers that work from a kept save, never the harvest.
+const BUILDINGS = args.includes('--buildings');
 // ⭐ TOP PRODUCERS PER GOOD, IN EVERY SUMMARY — 20 by user ruling (2026-08-11), "at least top-10, or
 // better, 20". It is already per-good and already written to every save's summary; this only widens the
 // list. `local` goods (electricity, transportation, services) are kept rather than skipped: they cost
@@ -324,7 +328,7 @@ let popObjTotal = 0, popObjLive = 0, popCurState = -1, popCurPeople = 0;
 let popType = '', popWf = 0, popWealth = 0, popWp = -1, popSup = null, popSupNext = false;
 const igByStateWp = new Map();             // `${state}|${wp}` -> { mem: [8], wm: [8], wf, shop }
 // v15: the labour a state could hire from — peasants' workforce, and the workforce of its other pops with no workplace
-const stateLab = new Map();                // state -> { peas, unemp }
+const stateLab = new Map(); const stateWfAll = new Map(); const BROWS = [];                // state -> { peas, unemp }
 // v15: per state, the resource-capped building types (their levels sit against the state region's static caps)
 const RES_TYPE = k => !k.includes('subsistence') && /^building_dam_|_mine$|logging_camp|fishing_wharf|whaling_station|oil_rig|rubber_plantation|_farm$|_plantation$|_ranch$|orchards?$|vineyard$/.test(k);
 const stateRes = new Map();                // state -> { type: [levels, staffing, profit] }
@@ -334,6 +338,7 @@ const closePop = () => {
     let e = popObjByState.get(popCurState);
     if (!e) popObjByState.set(popCurState, e = { n: 0, live: 0 });
     e.n++; if (popCurPeople) e.live++;
+    if (popWf > 0) stateWfAll.set(popCurState, (stateWfAll.get(popCurState) || 0) + popWf);
     if (popWf > 0 && (popType === 'peasants' || popWp < 0)) {                                     // v15
       let l = stateLab.get(popCurState); if (!l) stateLab.set(popCurState, l = { peas: 0, unemp: 0 });
       if (popType === 'peasants') l.peas += popWf; else l.unemp += popWf;
@@ -803,6 +808,7 @@ for await (const line of rl) {
     if (side && nd <= 3) { side = ''; inGoods = false; curGood = null; inPrestige = false; }
     if (b && nd <= 2) {                                   // record closed — attribute it
       if (b.type && b.state !== null) {
+        if (BUILDINGS) BROWS.push({ id: b.id, type: b.type, state: b.state, levels: b.levels, staffing: b.staffing, rate: b.rate || 0, sales: b.sales || 0, cost: b.cost || 0, profit: b.profit, pms: b.pms, in: b.in, out: b.out });
         bldState.set(b.id, b.state);
         bldType.set(b.id, b.type);
         if (RES_TYPE(b.type)) {                                                                  // v15: per state
@@ -1409,6 +1415,7 @@ const out = {
     ...(stateDamQ.has(s) ? { dam_q: Object.fromEntries(Object.entries(stateDamQ.get(s)).map(([k, by]) => [k, Object.fromEntries(Object.entries(by).map(([id, n]) => [keyOf(+id) ?? ('id' + id), n]))])) } : {}),
   }])),
   top_producers,
+  ...(BUILDINGS ? { bld_rows: BROWS, state_wf: Object.fromEntries([...stateWfAll].map(([s, w]) => [s, Math.round(w)])) } : {}),
 };
 
 // ⚠ GZIP WHEN THE NAME SAYS SO.  A quarterly century is ~400 summaries per run and this schema is

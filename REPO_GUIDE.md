@@ -1101,7 +1101,10 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
   over it, the tree twin copied, the record `_ai_variant_variant`. `t6half` = the 14 non-method NAI defines of
   `tools/testbed/overlays/vanilla_pm_profit_t6_half.json` (1.2.d6b); `t6half_pm5` = that + PRODUCED_VALUE 0.05 and EMPLOYMENT_CHANGE 0.4 (1.2.d6c);
   `kuromi` = Kuromi's AI 8.0 through `external_ai` (emit_external_ai.mjs), the three method-AI defines dropped, the pool-size term at his £500 rate
-  (1.2.d6a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`.
+  (1.2.d6a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`;
+  `--emp-factor <f>` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` in place of the variant's 0.4; `--undesirable <threshold,tradeable,untradeable>` =
+  the three `PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_*` defines (the weekend probe's books `1.2.d5.1-pf1/-pf2/-pu`, 2026-12-03). An unknown flag
+  throws (it once built three books without the settings their flags named).
 - **`tools/make_book12.mjs` `--shipyard-ai <value>`** (2026-11-29, §10.141; the canon `1.2.d5.2`: 2000): the shipyard's AI base desire, vanilla's `value = 1000` in `building_shipyard`'s `ai_value`, as one more `vanilla_value_overrides` entry (emit_value_overrides asserts vanilla's 1000 at build time; throws if the book already overrides it). Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--lighting d5`** (2026-11-27, §10.139, coal amended by §10.139.1; the canon `1.2.d5`): street lighting that pays the urban centre — `pm_goods` / `pm_employment` on the gas streetlights (0.1 coal → 5 services, −250 laborers), the electric streetlights (0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers; throws unless the book carries §10.43.0's recipe) and the arcades' crew (1,500 laborers, 2,600 clerks, 1,000 shopkeepers); record `_lighting`. Off by default, so every earlier book regenerates.
 - **`tools/make_book12.mjs` `--pm-ai c`** (2026-11-27, §10.138; the canon `1.2.d4`): the production-method AI of F309's candidate C — `ai_defines` PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0, and `pm_ai_value` 50,000 on electric streetlights, motor carriages and steel passenger carriages, 20,000 on gas streetlights, trams and wooden carriages. Off by default, so every earlier book regenerates.
@@ -1562,7 +1565,9 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 
 ### The savegame instrument
 
-- **`save_state_summary.mjs`** — one save → one gzipped summary JSON, the yearly per-country series of every batch. Since v20 (2026-11-08)
+- **`save_state_summary.mjs`** — one save → one gzipped summary JSON, the yearly per-country series of every batch. `--buildings` (2026-12-03,
+  off by default and never in the harvest) adds `bld_rows` (every building: state, levels, staffing, salary rate, ledger, active methods, goods)
+  and `state_wf` (each state's whole workforce), for per-state readings from a KEPT save (`ledger/automation_by_state.mjs`). Since v20 (2026-11-08)
   the subject pacts behind `overlord` are read live from the game's `common/subject_types` (crown lands and chartered companies were missed);
   since v21 (2026-11-29, F315) each country carries its available supply-ship pool, its construction level and the supply ships assigned to its
   fleets and armies.
@@ -1844,6 +1849,12 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
 
 ### Economy readers
 
+- **`ledger/automation_by_state.mjs`** `--mod <built mod> --markets <markets_all.tsv> --parent <summary> [--parent-prices <label>] [--prices-at <date>]
+  <label>=<summary> ...` (2026-12-03, F321 addendum 2): labour-saving method adoption by the building's STATE free labour (scarce < 3%, tight
+  3–10%, plentiful ≥ 10%, at the parent save) × whether the method pays at building level (ρ = inputs added ÷ wages saved at the building's own
+  wage rate and its market's prices; pays < 0.8, loses > 1.2); the losing levels' weekly cost; adoption of methods that add an input the market
+  is short of. Needs summaries written with `save_state_summary.mjs --buildings` from kept saves; a leg's label is its `setup` in markets_all.tsv.
+  The per-state reading of the automation-under-shortage check (§10.140).
 - **`ledger/misplaced_capital.mjs`** — misplaced capital: each year's new capital's expected payback against the country's best sector
   (fine ≤ 1.5× · a bit ≤ 3× · gross > 3× or loss-making) on ALL / OPEN / VALID benchmarks (VALID needs v15); infrastructure, shipyards,
   trade centres, government buildings and gold exempt, military measured. `--batch label:session[,session][:setup] [--json <file>]`
