@@ -228,8 +228,11 @@ Closed:
   Read per state with `ledger/automation_by_state.mjs`. Then, if a form passes: a book `1.2.d6e` for a later batch arm (its number the user's)
   **TO DO at d6a's n = 3 (batch run 14; the user, 2026-12-03):** Kuromi's AI ran 1.46× vanilla's GDP on vanilla (F319) but its merged arm's
   first run reads 0.91×, the slowest depeasantation of the five (Britain never under 5% U\*) and automation almost everywhere. If that holds at
-  n = 3, look for obvious decision-making problems (first suspects: his building `ai_value` INJECTs on vanilla keys our tiers split, his
-  construction target beside our pool term, his subsidy stances, misplaced capital by tier); maybe a "Kuromi\*" arm.
+  n = 3, look for obvious decision-making problems (suspects: his construction target beside our pool term, his two construction-score
+  defines, his subsidy stances, his near-total automation, misplaced capital by tier); maybe a "Kuromi\*" arm. NOT a suspect (checked
+  2026-12-03): he sets no `ai_value` on any industry, extraction or agriculture building — `kai_buildings.txt` touches only government
+  administration, universities, the construction sector and the power-bloc statue — and d6a's built building files are byte-identical to
+  the canon build's, so every tier's AI desire is ours.
 
 - **RULED AND CANONISED 2026-11-29 (§10.141): the shipyard's AI base desire 2000 in `1.2.d5.2` (`2e0771b6`), not measured; supply ships a tracked
   reading in every batch (`ledger/supply_ships.mjs`), not in the loss or the ledger. F315's addendum: the shortage is older than 1.2 (mod 1.1 and
