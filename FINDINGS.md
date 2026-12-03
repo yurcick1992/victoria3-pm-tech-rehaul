@@ -466,7 +466,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F318 | Only the navy is short: `1.2.d5.1` staffs as much government administration, barracks, conscription and naval administration as vanilla 1.15.2 or more (1936 world: administration 1.07×, barracks 1.12×, naval administration 0.92× levels) and fields 1.05× its battalions, but its world holds 0.65× vanilla's ships (0.58× the hit points; Britain 0.46×, Russia 0.12×) and not one dreadnought, light cruiser, destroyer or carrier in any run, while ships of the line survive (33 against 3); read by the user as a consequence of the missing shipyards (F315) and the military technology gap, both planned for 1.2 | 2026-11-30; no game time (kept saves, melted) |
 | F319 | The AI-approach batch, five arms on vanilla 1.15.2 (n = 5 each): every approach but vanilla's own grows a larger economy and ends past the barrier in 5 of 5 runs — the profit-only method AI 1.14× vanilla's world GDP, + forced infrastructure subsidies 1.16×, + T6 and T1a/T1b halved 1.34×, Kuromi's AI 8.0 1.46× (vanilla 0.97×, 3 of 5); only the profit-only arms' automation pays (16–20% of eligible levels, +1% of those buildings' profit, against 85–92% at −23 to −26% under vanilla's and Kuromi's method AI); the forced subsidy alone closes the infrastructure deficit (707 against 4,907) and hoards the most (shortlist pool 3.03 GDP); T6-half does not lower misplaced capital (19.8% against 19.4%); addendum: under the forced subsidy the AI stops adding or cutting government buildings (Britain's naval administration frozen in 5 of 5 runs), suspected to be its monthly fight with the subsidy script, a probe planned; second addendum: the by-year charts as a reference page (claude.ai/artifact/JcrPPiS2TbGBfsnFrjDJwb), China gains most under Kuromi and the profit-led building arm, play speed drifts between days (vanilla 167.6 against 155.2 minutes), and the user's reading: labour exhaustion and hoarding with no alternative are material defects, and running out of labour earlier is a sign of a better AI | 2026-12-02; 25 × 1836–1936 |
 | F320 | The subsidy fight is the cause: `pmprofit_subs` + `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.99 (the AI never wants to lift a subsidy) gives Britain back a government that adds and cuts its administrations — naval administration 356 and 437 levels in 1880, changed in 23 and 33 years of 44, against 135–145 and 0–5 in the five `pmprofit_subs` runs and 180–413 and 12–31 under profit-only; every railway stays subsidised; the USA the same, more weakly; Germany and France silent at this span. A scripted subsidy the AI keeps lifting stops its government-building decisions; F319's `pmprofit_subs` navy and administrations are that side effect; its hoard and treasuries probably too, past this span | 2026-12-03; 2 × 1836–1881 |
-| F321 | The AI can be made to automate where labour is short without automating where it is abundant, by a multiplier and not by a weight: a script `ai_value` on a method is rejected; the method AI at a fifth of vanilla's terms already automates selectively (short countries 29 → 50% of eligible levels in a year, abundant 36 → 43%); `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 adds 12 points where labour is short and 2 where it is abundant (the automated buildings' profit −11%, short countries' U\* 0.9 → 4.7%: labour freed); a flat `ai_value` 5000 adds little more; `1.2.d6d` = `1.2.d6c` + the multiplier 15; **addendum, split by whether automation pays:** about 88% of eligible automation loses money at building level in every labour class (median ρ = inputs added ÷ wages saved 3.4–4.5; the labour-short countries are small and pay lower wages than the abundant ones); where labour is plentiful the losing automation goes 4% → 17% under the employment term at 0.4 alone and → 21% with the multiplier (−£506k a week, 4.7% of those industries' profit; short countries 32%, Britain's mid class 18%); methods adding an input the market is short of are adopted as readily as any other (34% against 29%) | 2026-12-03; 5 × 1916–1918 continuations |
+| F321 | The AI can be made to automate where labour is short without automating where it is abundant, by a multiplier and not by a weight: a script `ai_value` on a method is rejected; the method AI at a fifth of vanilla's terms already automates selectively (short countries 29 → 50% of eligible levels in a year, abundant 36 → 43%); `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 adds 12 points where labour is short and 2 where it is abundant (the automated buildings' profit −11%, short countries' U\* 0.9 → 4.7%: labour freed); a flat `ai_value` 5000 adds little more; `1.2.d6d` = `1.2.d6c` + the multiplier 15; **addendum, split by whether automation pays:** about 88% of eligible automation loses money at building level in every labour class (median ρ = inputs added ÷ wages saved 3.4–4.5; the labour-short countries are small and pay lower wages than the abundant ones); where labour is plentiful the losing automation goes 4% → 17% under the employment term at 0.4 alone and → 21% with the multiplier (−£506k a week, 4.7% of those industries' profit; short countries 32%, Britain's mid class 18%); methods adding an input the market is short of are adopted as readily as any other (34% against 29%); **addendum 2, per STATE (supersedes the country split):** under `pm` losing automation reaches 66% of eligible levels in scarce states (< 3% free labour), 42% in tight ones and 12% in plentiful ones (4% before; −£296k a week, 2.8% of those buildings' profit), and short inputs are adopted as readily as others in every class (scarce 69% against 64%) | 2026-12-03; 5 × 1916–1918 continuations |
 
 ---
 
@@ -27013,3 +27013,50 @@ Transport loses almost everywhere (no group where it pays has more than 156 leve
 *What the addendum does NOT say.* Whether a losing automation is a loss to the STATE (the freed labour's next use is not read); anything
 per state (the summaries hold factory levels per country, labour per state); prices outside the eight markets (the median stands in);
 more than one year of one seed.
+
+**Addendum 2 (2026-12-03, the user: "count on state level — a country with a large U\* can still have labour-scarce states"): per STATE,
+which supersedes the country classes of addendum 1.** Read from the kept saves themselves (the parent's 1916.1.1 quarantine save; `c0` and
+`pm` at 1917.1.1; `pc` and `pmb` only at 1918.1.1, so theirs are TWO years), melted with a scratchpad copy of `save_state_summary.mjs` that
+also writes every building (state, levels, staffing, salary rate, ledger, active methods) and each state's whole workforce (scratchpad
+`sss_bld.mjs`, `probe_state.mjs`, not committed; the testbed's own script untouched while the batch plays). A building's class is its
+STATE's free labour at 1916, the engine's own measure for the multiplier (peasants + workforce with no workplace ÷ the state's workforce):
+scarce < 3%, tight 3–10% (the multiplier's ramp), plentiful ≥ 10% (`ABUNDANT_LABOR_FRACTION`, where it no longer applies). The 1916 column is
+priced at `c0`'s 1917 prices. ρ, the categories and the pricing as in addendum 1, per building.
+- **The country classes hid it.** Of the eligible industry levels in countries with U\* ≥ 20%, 2.0k stand in scarce states and 1.8k in
+  tight ones (17.5k in plentiful); Britain's (mid) are mostly scarce.
+
+*Automation, share of eligible levels running one, by state labour × the best method's category* (parent 1916 → `c0` · `pm` 1917 →
+`pc` · `pmb` 1918; eligible levels):
+
+| state labour | category | levels | 1916 | `c0` | `pm` | `pc` (2 y) | `pmb` (2 y) |
+|---|---|---|---|---|---|---|---|
+| scarce | pays | 112 | 71% | 72% | 84% | 93% | 93% |
+| | marginal | 161 | 39% | 39% | 75% | 93% | 95% |
+| | loses | 2,500 | 4% | 4% | 66% | 53% | 75% |
+| tight | pays | 145 | 46% | 49% | 74% | 58% | 59% |
+| | marginal | 59 | 18% | 17% | 68% | 58% | 73% |
+| | loses | 1,200 | 2% | 3% | 42% | 25% | 47% |
+| plentiful | pays | 924 | 44% | 44% | 57% | 58% | 62% |
+| | marginal | 310 | 15% | 13% | 56% | 60% | 61% |
+| | loses | 7,100 | 4% | 4% | **12%** | 15% | 22% |
+
+Transport, the losing groups: scarce 7% → 6 / 53 / 45 / 62%; tight 4% → 4 / 25 / 22 / 36%; plentiful 5% → 5 / **8%** / 10 / 11% (10.5k levels).
+- **Per state the multiplier is selective, as designed:** under `pm` losing automation reaches 66% of eligible levels in scarce states,
+  42% in tight ones and 12% in plentiful ones in a year (`pc` without it, over two years: 53 / 25 / 15%).
+- **Where labour is plentiful the AI still takes up losing automation, at a smaller scale than addendum 1 said:** 4% → 12% (`pm`), 15%
+  (`pc`, 2 y), 22% (`pmb`, 2 y). The levels running a losing labour-saving method there give up £110k a week under `c0` (1.0% of those
+  buildings' profit; mostly older choices the profit-only AI keeps), £296k under `pm` (2.8%), £385k under `pc` (3.4%), £596k under `pmb`
+  (5.4%). Of `pm`'s, 264 levels have ρ 1.2–1.5, 276 1.5–2, 408 2–3, 542 3–5 and 265 above 5.
+- **In scarce states the cost is large by construction:** £774k a week under `pm`, 29% of those buildings' profit (`pc` 20% over 2 y,
+  `pmb` 37%); whether the freed labour earns it back elsewhere is the batch's d6d-against-d6c question.
+- **Short inputs are not avoided in any class.** Eligible groups (eight markets) whose best method adds an input the market is short of,
+  share running a method that adds one, against the other groups: scarce `pm` 69% (64%), `pc` 58% (55%), `pmb` 78% (72%); tight `pm` 39%
+  (35%); plentiful `pm` 13% (14%). The profit-only `c0` keeps them at 9% / 5% / 8%, as in 1916. The shortage is ignored exactly where the
+  multiplier acts, since the multiplier overrides the profit term through which a dear input would count.
+- **A form that would fit the user's criteria (untested):** a near-zero employment factor with a very large multiplier keeps the
+  scarce-state push and removes the plentiful-state one, e.g. 0.04 × 150 (6.0 at no free labour as `pm`'s 0.4 × 15; 3.0 at 5% free; 0.04 at
+  10% or more, a tenth of `1.2.d6c`'s). It does nothing for the short inputs; the engine's undesirable-input-price terms are the untested
+  candidate there.
+
+*What addendum 2 does NOT say.* `pc` and `pmb` against `pm` at equal time; prices per state (not saved) or outside the eight markets; whether
+the freed labour is re-employed; more than one parent save.
