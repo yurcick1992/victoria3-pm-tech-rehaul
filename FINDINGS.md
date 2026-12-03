@@ -26882,6 +26882,13 @@ infrastructure deficit comes through the subsidised railways themselves and stan
 century; whether to play it is the user's call. **For the mod:** none, since it sets subsidies only through the strategies' blocks (CLAUDE.md
 §5.4). **For any future testbed overlay:** `force_subsidies` without this define measures the fight (MODDING_NOTES, "AI subsidies").
 
+**The arm was out of the batch's scope** (the user, 2026-12-03): *"Any scripted mandates, just as any non-AI levers, were strictly out of
+scope for the AI-only multi-arm batch. If some idea couldn't be realised with AI-only levers, this should have been highlighted explicitly
+(and tuned down or dropped altogether by me)."* "Subsidies always on" could not be made with AI levers on game 1.15.1+, where a strategy's
+`must_have` is only a ceiling. It was built as a scripted mandate, a material lever, and that was not flagged before the batch. The miss
+was in scoping, not in testing. So `pmprofit_subs` is not an AI-only approach, and the 0.99 overlay above does not make it one: the
+script stays.
+
 **Confidence.** Two runs against five and nine. Britain's signature is all-or-nothing in the same direction in both runs (23 and 33 years
 changed against 0–5), with the change confined to one define. Direction certain for Britain, consistent in the USA; magnitudes are directional
 (§2.9).
