@@ -1194,7 +1194,7 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
 - **Own a vanilla file only when changing it**, and assert every transform's match count (a no-op must throw). A mod `effect` block on a VANILLA on_action
   replaces vanilla's (L22). An out-of-range define is rejected at load and the key keeps vanilla's value (L33); some vanilla defines are dead — the engine
   does not read them (F241); `game_defines` refuses the known dead ones.
-- **AI subsidies are set only through the strategies' `subsidies` blocks** (a scripted `set_subsidized` is partly lifted by the AI within a month, F317); the builder owns
+- **AI subsidies are set only through the strategies' `subsidies` blocks** (a scripted `set_subsidized` is partly lifted by the AI within a month, F317, and one re-set against the AI's wish freezes its government-building decisions, F320); the builder owns
   `01_admin_strategies.txt` only when the book sets a policy.
 - **Companies** (§10.64): every tiered rung is added to every company that has the industry; `building_<key>_throughput_add` modifier types are
   hand-enumerated in vanilla and must be declared for each new key (`emit_companies.mjs`). Craft and merged keys stay out.

@@ -625,6 +625,12 @@ probe switches — `dams.perf_off` / `perf_amplify` / `static_mode`, `research_e
   (`NAI` `SUBSIDIZE_*`), so a scripted `set_subsidized` does not last on its own: on game 1.15.2 the AI lifts part of it within a month
   (F317: re-set by a monthly country pulse, 62–100% of railways stay subsidised at the yearly saves, against 0–5% without the script). A
   testbed overlay may force it that way (`force_subsidies`); a book never does.
+- ⚠ **A scripted subsidy the AI keeps lifting freezes its government-building decisions** (F320, game 1.15.2). Re-set every month against the
+  AI's wish, it leaves a subsidy removal always pending, and the AI stops adding or cutting naval administration, government administration
+  and the like: Britain's naval administration held 135–145 levels to 1880 in five of five centuries. With `NAI`
+  `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.99 (the AI never wants to lift a subsidy; `wide_defines`), the same script leaves those decisions
+  alone. So a `force_subsidies` overlay without that define measures the fight, not the subsidies
+  (`overlays/vanilla_pm_profit_subsidies_nolift.json` has both). The AI still lifts subsidies for want of money.
 - Every AI country always runs exactly one ADMINISTRATIVE strategy (`ai_strategy_industrial_expansion` has no `possible` gate), so the seven
   blocks of `common/ai_strategies/01_admin_strategies.txt` (~655 lines) reach every country; the alternative, `ai_strategy_default`, is one
   ~8,790-line block.

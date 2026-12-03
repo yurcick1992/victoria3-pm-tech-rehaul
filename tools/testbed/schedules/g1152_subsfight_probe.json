@@ -1,0 +1,32 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-subsfight-probe",
+  "_why": "THE SUBSIDY-FIGHT PROBE (FINDINGS F319's addendum, HANDOVER 2026-12-02). In all five pmprofit_subs centuries of the AI-approach batch Britain's naval administration is frozen at 119-160 levels for the whole century (two runs never change it), its government administration barely grows, and its treasury piles up, while in all 22 runs without the forcing script (13 vanilla, 9 pmprofit) Britain's naval administration has moved by 1880. Suspected: the AI lifts subsidies from profitable buildings (SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER), the monthly script puts them back, a removal is always pending, and the one routine that changes money spending AND adds or cuts government buildings never reaches the buildings. One perturbation (CLAUDE.md 2.12): the same arm with the AI's reason to lift a subsidy removed. An engine-behaviour probe on vanilla + telemetry + overlay (5.1 rule 3); read by quantities only, no loss or aims (vanilla-based arm).",
+  "_arms": {
+    "subs_nolift": "{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit_subsidies_nolift.json} - vanilla 1.15.2 + telemetry + pmprofit_subs exactly (PRODUCTION_METHOD_PROFIT_FACTOR 1, PRODUCED_VALUE_FACTOR 0, EMPLOYMENT_CHANGE_FACTOR 0; every railway and power plant set subsidised by a monthly country pulse when it is not) + NAI SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER 0.99 (vanilla 0.05), a wide_defines overlay (BALANCE_FRAMEWORK 10.118.4). Not a control, not a book of ours."
+  },
+  "_comparison": "Against the five pmprofit_subs runs (20261129_185732_g1152-alt-aitweaks-n25 and 20261201_010207_g1152-alt-aitweaks-n25-runs10-25) and the profit-only runs (the batch's five pmprofit, F311's four, 20261127_200323) at the same dates, from each yearly save summary, per tag (GBR first, then USA, GER/NGF/PRU, FRA): buildings.building_naval_administration.levels, buildings.building_government_administration.levels, queues.government.by_type, money, buildings.building_railway.subsidised_levels / levels.",
+  "_predictions": {
+    "load": "The define loads: error.log has no 'not valid with given value' line for SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER (L33). If it is rejected the run is void and is stopped at the smoke check.",
+    "fight_is_the_cause": "Britain's naval or government administration moves (added or cut) by about 1880, as in all 22 runs without the script; naval administration, government administration or a university appears in Britain's government queue at some date; the treasury stays nearer pmprofit's (about 10M in 1900 is past this span, so read 1870-1880). The USA, Germany and France move too.",
+    "fight_is_not_the_cause": "Britain's naval administration stays at its 1836 level or within 135-145 to 1880, as in the five pmprofit_subs runs. Then the cause is the subsidies' presence or something else in the script, to be tested by another single change (for example, subsidising once instead of monthly), put to the user.",
+    "side_reading": "More subsidised railway levels than pmprofit_subs at the same dates: the AI also keeps every subsidy it grants itself.",
+    "confidence": "The direction is argued from vanilla's define comments only; the engine's routine is closed code. The signature has been all-or-nothing (5 of 5 against 22 of 22), so one or two runs decide it."
+  },
+  "_stop_rule": "None; a probe. A rejected define stops it at the smoke check.",
+  "_cost": "2 x 1836->1881 (about 52 minutes of play each), plus builds and harvest: about 2 hours.",
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 150
+  },
+  "setups": {
+    "subs_nolift": { "kind": "overlay", "config": "tools/testbed/overlays/vanilla_pm_profit_subsidies_nolift.json" }
+  },
+  "runs": [
+    { "setup": "subs_nolift", "until": "1881.1.1" },
+    { "setup": "subs_nolift", "until": "1881.1.1" }
+  ]
+}

@@ -465,6 +465,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F317 | A scripted subsidy mostly holds on game 1.15.2: re-set every month, 62–100% of the world's railway buildings are subsidised at the yearly saves of 1837–1861 (median 86%) against 0–5% without it (F311's four runs), and railway levels reach 364 by 1861 against 308–341; the AI lifts part of it within a month, so "undone on its next pass" was too strong. Kuromi's AI 8.0 loads on 1.15.2 and runs to 1846 with only vanilla's own error classes | 2026-11-29; 2 probe runs, 1836–1861 and 1836–1846 |
 | F318 | Only the navy is short: `1.2.d5.1` staffs as much government administration, barracks, conscription and naval administration as vanilla 1.15.2 or more (1936 world: administration 1.07×, barracks 1.12×, naval administration 0.92× levels) and fields 1.05× its battalions, but its world holds 0.65× vanilla's ships (0.58× the hit points; Britain 0.46×, Russia 0.12×) and not one dreadnought, light cruiser, destroyer or carrier in any run, while ships of the line survive (33 against 3); read by the user as a consequence of the missing shipyards (F315) and the military technology gap, both planned for 1.2 | 2026-11-30; no game time (kept saves, melted) |
 | F319 | The AI-approach batch, five arms on vanilla 1.15.2 (n = 5 each): every approach but vanilla's own grows a larger economy and ends past the barrier in 5 of 5 runs — the profit-only method AI 1.14× vanilla's world GDP, + forced infrastructure subsidies 1.16×, + T6 and T1a/T1b halved 1.34×, Kuromi's AI 8.0 1.46× (vanilla 0.97×, 3 of 5); only the profit-only arms' automation pays (16–20% of eligible levels, +1% of those buildings' profit, against 85–92% at −23 to −26% under vanilla's and Kuromi's method AI); the forced subsidy alone closes the infrastructure deficit (707 against 4,907) and hoards the most (shortlist pool 3.03 GDP); T6-half does not lower misplaced capital (19.8% against 19.4%); addendum: under the forced subsidy the AI stops adding or cutting government buildings (Britain's naval administration frozen in 5 of 5 runs), suspected to be its monthly fight with the subsidy script, a probe planned; second addendum: the by-year charts as a reference page (claude.ai/artifact/JcrPPiS2TbGBfsnFrjDJwb), China gains most under Kuromi and the profit-led building arm, play speed drifts between days (vanilla 167.6 against 155.2 minutes), and the user's reading: labour exhaustion and hoarding with no alternative are material defects, and running out of labour earlier is a sign of a better AI | 2026-12-02; 25 × 1836–1936 |
+| F320 | The subsidy fight is the cause: `pmprofit_subs` + `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.99 (the AI never wants to lift a subsidy) gives Britain back a government that adds and cuts its administrations — naval administration 356 and 437 levels in 1880, changed in 23 and 33 years of 44, against 135–145 and 0–5 in the five `pmprofit_subs` runs and 180–413 and 12–31 under profit-only; every railway stays subsidised; the USA the same, more weakly; Germany and France silent at this span. A scripted subsidy the AI keeps lifting stops its government-building decisions; F319's `pmprofit_subs` navy and administrations are that side effect; its hoard and treasuries probably too, past this span | 2026-12-03; 2 × 1836–1881 |
 
 ---
 
@@ -26761,6 +26762,8 @@ why `pmprofit_subs`'s naval-administration line is so low.
 - **What the addendum does NOT say.** It does not say how the engine schedules the routine, which is closed code. Nor does it give the effect
   of forced subsidies without the side effect: the probe arm also keeps the subsidies the AI chose itself. The mod sets subsidies only through
   the strategies' blocks, so it has no such fight.
+- **Decided by F320 (2026-12-03):** the fight is the cause. With `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` at 0.99, Britain's naval
+  administration moves again (356 and 437 levels in 1880, changed in 23 and 33 years of 44).
 
 **Second addendum (2026-12-02, night): the by-year charts, China, the play-speed drift, and the user's reading of labour exhaustion.**
 - **The by-year charts, a reference page** (the user: *"The artifact is a nice reference for the future."*):
@@ -26822,3 +26825,67 @@ why `pmprofit_subs`'s naval-administration line is so low.
   - **Lower:** world GDP, 1.37× against 1.50× of vanilla.
 - **What it does NOT say.** Which approach the mod takes, which is the user's to rule; and why Kuromi's and the profit-led building arm's
   Qing stays whole.
+
+## F320 — THE SUBSIDY FIGHT IS THE CAUSE: WITH THE AI'S REASON TO LIFT A SUBSIDY REMOVED, BRITAIN'S NAVAL ADMINISTRATION MOVES AGAIN UNDER THE FORCED SUBSIDY (356 AND 437 LEVELS IN 1880, CHANGED IN 23 AND 33 YEARS OF 44, AGAINST 135–145 AND 0–5 IN THE FIVE `pmprofit_subs` RUNS AND 180–413 AND 12–31 UNDER PROFIT-ONLY); A SCRIPTED SUBSIDY THAT THE AI KEEPS LIFTING STOPS ITS GOVERNMENT-BUILDING DECISIONS (2026-12-03; 2 × 1836–1881)
+
+**Session** `20261202_231540_g1152-subsfight-probe` (schedule `g1152_subsfight_probe.json`), 2026-12-02 23:16 → 12-03 01:11. **Arm** `subs_nolift`,
+`{kind: overlay, config: tools/testbed/overlays/vanilla_pm_profit_subsidies_nolift.json}`: vanilla 1.15.2 + telemetry + F319's `pmprofit_subs`
+exactly (the three `PRODUCTION_METHOD_*` defines; every railway and power plant set subsidised by a monthly country pulse when it is not) + ONE
+define, `NAI SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.05 → 0.99 (a `wide_defines` overlay, §10.118.4). An engine-behaviour probe, not a control and
+not a book of ours; read by quantities only. **n = 2**, both to 1881.1.1, no crash, no resume, 18 DLC mounted (L50). The define loaded in both
+runs (no "not valid with given value" line, L33), and the script's start line `PROBE_SUBS|ON` is in both `debug.log`s. Every error class the
+heartbeat flagged (`00_scripted_effects.txt:17–18`, `pm_events.txt:317`, `oil_rush_events.txt:414`, `ip5_je_values.txt:131`, the naval-battle
+promotes) appears in the batch's vanilla runs too; none names a probe file. **Compared with** the five `pmprofit_subs` centuries of F319
+(`20261129_185732…` runs 3 and 7, `20261201_010207…` runs 2, 11 and 15), F317's 25-year probe run with the same overlay, and nine profit-only
+centuries (F319's five `pmprofit`, F311's four `20261127_200323`), at the same yearly saves. The prediction was written in the schedule before
+the run (CLAUDE.md §2.8).
+
+**1 · Britain: the freeze is gone.** Naval / government administration levels; "years changed" = yearly saves 1837–1880 at which naval
+administration differs from the year before; the queue columns = yearly saves 1856–1880 whose government queue holds that building.
+
+| run | 1840 | 1850 | 1860 | 1870 | 1880 | years changed | queue: naval adm. · gov. adm. | treasury 1870 · 1880 | railways subsidised 1860 · 1880 |
+|---|---|---|---|---|---|---|---|---|---|
+| **probe 1** | 134 / 39 | 131 / 44 | 208 / 50 | 277 / 94 | 356 / 84 | **23** | 2 · 1 | £1.66M · £2.12M | 100% · 100% |
+| **probe 2** | 136 / 36 | 153 / 40 | 261 / 48 | 260 / 60 | 437 / 94 | **33** | 7 · 3 | £2.61M · £10.30M | 100% · 100% |
+| `pmprofit_subs` (five) | 135–136 / 35–37 | 135–137 / 36–41 | 135–142 / 41–58 | 135–145 / 45–62 | 135–145 / 46–62 | 0, 1, 3, 3, 5 | 0–2 · 0–1 | £4.4–27.8M · £3.7–77.4M (median 9.7M) | 100% · 80–100% |
+| profit-only (nine) | 131–136 / 36–40 | 75–162 / 35–49 | 136–227 / 39–79 | 140–321 / 46–99 | 180–413 / 56–130 | 12–31 (median 24) | 1–8 · 0–2 | £2.8–5.5M · £0–6.9M (median 4.6M) | 0–5% · 0–10% |
+
+- **Naval administration moves both ways again,** in the profit-only runs' range: probe 1 cuts it to 131 in the 1840s, then builds to 356;
+  probe 2 builds to 437. Government administration moves both ways too (probe 1: 94 in 1870, 84 in 1880). The five `pmprofit_subs` runs
+  stay at 135–145 to 1880, two never changing at all.
+- **Both kinds of administration come back into the government queue** (2 and 7 dates with naval administration in 1856–1880, against 0–2
+  under the forced subsidy and 1–8 under profit-only).
+- **Every subsidy holds:** Britain's railways are 100% subsidised at every save read, against 80–100% at 1880 in `pmprofit_subs` (some lifted
+  between the monthly pulses). So the subsidies' presence is not what froze the decisions; the lifting was.
+- **The treasury does not decide anything at this span.** Probe 1's £2.1M in 1880 is profit-only's level, probe 2's £10.3M sits on
+  `pmprofit_subs`'s median; F319's large gap (£51.7M against £9.8M) opened after 1880.
+
+**2 · The other majors.** **The USA** reads the same way, more weakly: naval administration 42 and 58 levels in 1880, changed in 12 and 11
+years (`pmprofit_subs` 18–34 and 3–11; profit-only 35–58 and 7–16), government administration 76 and 75 (34–80; 64–98). **Germany** (GER, else
+NGF, else PRU) and **France** say nothing at this span: Germany's levels jump with its formation and wars in every arm, and France changes its
+naval administration in 0–10 years under every arm. Read Britain first, as planned. In probe 2 France's railways are 76% subsidised at 1880
+with an empty treasury: the AI still lifts subsidies for want of money, a reason the buffer does not touch.
+
+**3 · F317's 25-year probe run is a partial exception to "5 of 5".** With the same `pmprofit_subs` overlay, its Britain moved naval
+administration 136 → 155 in 1850 (changed in 4 years to 1861), then held. The five batch centuries stay the all-or-nothing signature; that run
+shows the freeze is strong but not absolute.
+
+**Reading.** As the schedule predicted for "the fight is the cause": removing the AI's reason to lift a profitable subsidy, and nothing else,
+gives Britain back a government that adds and cuts its administrations. **A scripted subsidy that the AI keeps lifting, re-set every month,
+stops the AI's government-building decisions.** That fits vanilla's own comment that one routine both changes money spending and constructs
+government buildings (`NUM_FAILED_MONEY_SPENDING_ATTEMPTS_FOR_UPDATE`). How the engine starves the buildings (one item a pass, or reversals
+counted as failed attempts) is closed code and not read here.
+
+**What this changes in F319.** `pmprofit_subs`'s small navy and frozen administrations are the forcing script's side effect, not the
+subsidies'. Its hoard (3.03 GDP) and treasuries probably are too, but this span does not reach where they diverge (§1). Its closed
+infrastructure deficit comes through the subsidised railways themselves and stands. A clean "forced subsidies" arm is this overlay, played a
+century; whether to play it is the user's call. **For the mod:** none, since it sets subsidies only through the strategies' blocks (CLAUDE.md
+§5.4). **For any future testbed overlay:** `force_subsidies` without this define measures the fight (MODDING_NOTES, "AI subsidies").
+
+**Confidence.** Two runs against five and nine. Britain's signature is all-or-nothing in the same direction in both runs (23 and 33 years
+changed against 0–5), with the change confined to one define. Direction certain for Britain, consistent in the USA; magnitudes are directional
+(§2.9).
+
+**What it does NOT say.** How the engine schedules the routine. What forced subsidies do to the hoard, the treasuries or the economy past
+1880, or in a century. That the probe arm is "clean subsidies" in every way: it also keeps every subsidy the AI grants itself, and it still
+lets the AI lift subsidies for want of money. Anything about Germany and France.

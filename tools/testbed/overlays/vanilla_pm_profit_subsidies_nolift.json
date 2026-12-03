@@ -1,0 +1,16 @@
+{
+  "_why": "The subsidy-fight probe (FINDINGS F319's addendum; the user, 2026-12-02: 'Write the plans for it in a handover, another session will launch it.'). Exactly vanilla_pm_profit_subsidies.json (the pmprofit_subs arm: the three PRODUCTION_METHOD_* defines and the monthly force_subsidies script on every railway and power plant) plus ONE define: NAI SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER 0.05 -> 0.99. Vanilla's comment: 'AI removes subsidies once a building's profit exceeds the margin at which it would lower wages by this fraction of its revenue'; at 0.99 of revenue no building's profit can clear it, so the AI should never want to lift a subsidy and the script should never have to put one back. 0.99 and not a larger number: the engine's bound on this key is unknown (L33: an out-of-range value is discarded at load and the key keeps vanilla's 0.05), and 0.99 sits inside [0,1), [0,1] and [0,inf) alike. Hypothesis tested: the AI's money-spending routine, which also adds and cuts government buildings (NUM_FAILED_MONEY_SPENDING_ATTEMPTS_FOR_UPDATE), is starved by an always-pending subsidy removal. Not a control, not a book of ours.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "defines": {
+      "PRODUCTION_METHOD_PROFIT_FACTOR": 1,
+      "PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR": 0,
+      "PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR": 0,
+      "SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER": 0.99
+    },
+    "force_subsidies": {
+      "building_types": ["building_railway", "building_power_plant"]
+    }
+  }
+}
