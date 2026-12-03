@@ -226,7 +226,8 @@ Closed:
   losing automation not chosen where labour is plentiful. Legs: `c0` / `pc` / `pm` re-run at two years, `pf1` (employment factor 0.02 × labour
   multiplier 100), `pf2` (0.04 × 150), `pu` (`pf2` + the undesirable-input-price defines 1.2 / −2 / −5: do they reach ordinary method scoring?).
   Read per state with `ledger/automation_by_state.mjs`. Then, if a form passes: a book `1.2.d6e` for a later batch arm (its number the user's)
-  **TO DO at d6a's n = 3 (batch run 14; the user, 2026-12-03):** Kuromi's AI ran 1.46× vanilla's GDP on vanilla (F319) but its merged arm's
+  **TO DO after batch run 15, round 3 complete (the user, 2026-12-03: "after run 15 (for nice round numbers) re-analyse and if Kuromi still
+  trails, investigate"):** re-analyse all five arms at n = 3. Kuromi's AI ran 1.46× vanilla's GDP on vanilla (F319) but its merged arm's
   first run reads 0.91×, the slowest depeasantation of the five (Britain never under 5% U\*) and automation almost everywhere. If that holds at
   n = 3, look for obvious decision-making problems (suspects: his construction target beside our pool term, his two construction-score
   defines, his subsidy stances, his near-total automation, misplaced capital by tier); maybe a "Kuromi\*" arm. NOT a suspect (checked
