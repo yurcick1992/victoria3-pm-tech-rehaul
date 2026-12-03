@@ -226,6 +226,10 @@ Closed:
   losing automation not chosen where labour is plentiful. Legs: `c0` / `pc` / `pm` re-run at two years, `pf1` (employment factor 0.02 × labour
   multiplier 100), `pf2` (0.04 × 150), `pu` (`pf2` + the undesirable-input-price defines 1.2 / −2 / −5: do they reach ordinary method scoring?).
   Read per state with `ledger/automation_by_state.mjs`. Then, if a form passes: a book `1.2.d6e` for a later batch arm (its number the user's)
+  **TO DO at d6a's n = 3 (batch run 14; the user, 2026-12-03):** Kuromi's AI ran 1.46× vanilla's GDP on vanilla (F319) but its merged arm's
+  first run reads 0.91×, the slowest depeasantation of the five (Britain never under 5% U\*) and automation almost everywhere. If that holds at
+  n = 3, look for obvious decision-making problems (first suspects: his building `ai_value` INJECTs on vanilla keys our tiers split, his
+  construction target beside our pool term, his subsidy stances, misplaced capital by tier); maybe a "Kuromi\*" arm.
 
 - **RULED AND CANONISED 2026-11-29 (§10.141): the shipyard's AI base desire 2000 in `1.2.d5.2` (`2e0771b6`), not measured; supply ships a tracked
   reading in every batch (`ledger/supply_ships.mjs`), not in the loss or the ledger. F315's addendum: the shortage is older than 1.2 (mod 1.1 and
