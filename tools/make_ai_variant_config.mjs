@@ -27,6 +27,9 @@ import { join, basename } from 'node:path';
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const die = m => { console.error('make_ai_variant_config: ' + m); process.exit(1); };
+// an unknown flag throws: a misspelt or unsupported one would otherwise build a book without the setting it names (2026-12-03)
+const FLAGS = ['--base', '--variant', '--name', '--overlay', '--kuromi', '--kuromi-layout', '--labour-mult', '--group-ai', '--emp-factor', '--undesirable'];
+for (let i = 0; i < argv.length; i += 2) if (!FLAGS.includes(argv[i])) die(`unknown flag ${argv[i]} (known: ${FLAGS.join(' ')})`);
 const BASE = opt('--base'), VARIANT = opt('--variant'), NAME = opt('--name');
 const OVERLAY = opt('--overlay', 'tools/testbed/overlays/vanilla_pm_profit_t6_half.json');
 const KUROMI = opt('--kuromi', 'C:/claude-code/kuromi_ai_8.0'), KUROMI_SHA = opt('--kuromi-layout', '4cf0608476f1e579');
@@ -79,8 +82,22 @@ if (VARIANT === 't6half') {
 //                       adult is free, fading to x1 at ABUNDANT_LABOR_FRACTION (10%) free (FINDINGS F308)
 //   --group-ai <v>      `pm_ai_value_groups`: ai_value <v> on every method of the automation and transport groups (emit_pm_group_ai_value.mjs);
 //                       <v> a number, or "script" for the state-conditional block below (unverified on a method - the syntax probe)
-const LMULT = opt('--labour-mult'), GAI = opt('--group-ai');
+//   --emp-factor <f>    NAI PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR in place of the variant's (t6half_pm5: 0.4): with a large --labour-mult, a
+//                       near-zero factor leaves the employment term almost nil where a state has 10% or more free labour and strong where it has
+//                       none (the weekend probe, F321 addendum 2)
+//   --undesirable <threshold,tradeable,untradeable>   NAI PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_THRESHOLD / _FACTOR_TRADEABLE / _FACTOR_UNTRADEABLE
+//                       (vanilla 1.5 / -0.05 / -0.25; documented for the "most productive" logic only: whether they reach ordinary method scoring
+//                       is what the probe asks)
+const LMULT = opt('--labour-mult'), GAI = opt('--group-ai'), EMPF = opt('--emp-factor'), UND = opt('--undesirable');
 if (LMULT) { if (!(+LMULT > 0)) die('--labour-mult <m > 0>'); j.ai_defines.PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT = +LMULT; rec.labour_mult = +LMULT; }
+if (EMPF) { if (!(+EMPF >= 0)) die('--emp-factor <f >= 0>'); j.ai_defines.PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR = +EMPF; rec.emp_factor = +EMPF; }
+if (UND) {
+  const [th, tr, un] = UND.split(',').map(Number);
+  if (!(th > 0) || !(tr <= 0) || !(un <= 0)) die('--undesirable <threshold > 0>,<tradeable <= 0>,<untradeable <= 0>');
+  Object.assign(j.ai_defines, { PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_THRESHOLD: th, PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_FACTOR_TRADEABLE: tr,
+    PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_FACTOR_UNTRADEABLE: un });
+  rec.undesirable = { threshold: th, tradeable: tr, untradeable: un };
+}
 if (GAI) {
   const value = GAI === 'script'
     ? '{\n\tvalue = 1000\n\tif = {\n\t\tlimit = { state_unemployment_rate < 0.03 }\n\t\tadd = 4000\n\t}\n}'

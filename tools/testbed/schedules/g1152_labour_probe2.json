@@ -1,0 +1,242 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-labour-probe2",
+  "_why": "THE WEEKEND LABOUR PROBE (the user, 2026-12-03: plan the two levers of F321 addendum 2 for this weekend). Two questions. (1) Can the method AI automate where a STATE has no free labour and leave plentiful-labour states to building-level profit? The employment term multiplies every labour-saving method in every state (00_ai.txt); NO_AVAILABLE_LABOR_MULT only scales it up below 10% free labour. So a near-zero factor with a huge multiplier: pf1 = 0.02 x 100 (2.0, vanilla's own strength, where no labour is free) and pf2 = 0.04 x 150 (6.0, the strength of 1.2.d6d's 0.4 x 15), both falling linearly to the bare factor at 10% free. (2) Does the engine's undesirable-input-price penalty reach ordinary method scoring (documented for the 'most productive' logic only)? pu = pf2 + PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_THRESHOLD 1.2 (vanilla 1.5) and the factors -2 / -5 (vanilla -0.05 / -0.25), set strong so that an effect, if any, shows. References re-run at equal span: c0 = 1.2.d5.1 (the profit-only method AI), pc = the d6c analogue (0.05 / 0.4), pm = the d6d analogue (+ multiplier 15). Every leg a recipe-and-AI probe (10.118.3) continuing run 3 of F314 from its 1916.1.1 and its 1906.1.1 quarantine saves (two states of one economy, not two seeds) for two years, to a month past New Year so that the 1 January save is written and kept: the per-state reading needs it (in the first probe c0 and pm wrote no last save). A probe, never economy data.",
+  "_arms": {
+    "c0": "{kind: config, config: config/mod_config.1.2.d5.1.json} - the parent book (4cef9fda)",
+    "pc": "{kind: config, config: config/mod_config.1.2.d5.1-pc.json} - + T6 and T1a/T1b halved + PRODUCED_VALUE 0.05, EMPLOYMENT_CHANGE 0.4 (e64c7ea6)",
+    "pm": "{kind: config, config: config/mod_config.1.2.d5.1-pm.json} - pc + NO_AVAILABLE_LABOR_MULT 15 (8bb51a87)",
+    "pf1": "{kind: config, config: config/mod_config.1.2.d5.1-pf1.json} - pc with EMPLOYMENT_CHANGE 0.02 and NO_AVAILABLE_LABOR_MULT 100 (f6a8f418)",
+    "pf2": "{kind: config, config: config/mod_config.1.2.d5.1-pf2.json} - pc with EMPLOYMENT_CHANGE 0.04 and NO_AVAILABLE_LABOR_MULT 150 (e0773a2e)",
+    "pu": "{kind: config, config: config/mod_config.1.2.d5.1-pu.json} - pf2 + UNDESIRABLE_GOODS_PRICE_THRESHOLD 1.2, FACTOR_TRADEABLE -2, FACTOR_UNTRADEABLE -5 (57a0a703)"
+  },
+  "_reading": "Per STATE (the user, 2026-12-03), from each leg's kept 1 January save melted with every building (F321 addendum 2's reader): a building's class is its state's free labour at the parent save (scarce < 3%, tight 3-10%, plentiful >= 10%); per labour-saving method its weekly gain per level and rho = inputs added / wages saved (pays < 0.8, marginal 0.8-1.2, loses > 1.2), priced at the leg's own end-date dump. Tables: adoption by state class x category, automation and transport apart; the losing levels and the weekly profit they give up; groups whose method adds an input the market is short of (price >= 1.5 x base or buy / sell >= 1.25) against the others. error.log: each new define accepted (no out-of-range line, L33).",
+  "_predictions": {
+    "_note": "The agent's, written before the runs.",
+    "pf1": "Plentiful states as c0 (losing automation within 1-2 points of c0's ~4%); scarce states between pc and pm (2.0 against pm's 6.0); tight states below pm.",
+    "pf2": "Plentiful states as c0; scarce states as pm (both 6.0); tight states a little below pm.",
+    "pu": "If the penalty reaches ordinary scoring: the share running a method with a short input falls well below pf2's, and below the other groups' share, in scarce and tight states, while groups with no short input keep pf2's adoption. If it does not, pu reads as pf2 within noise.",
+    "c0_pc_pm": "Reproduce the first probe's per-state reading over two years (pm: scarce 66% or more, plentiful 12% or more)."
+  },
+  "_cost": "12 x two-year continuations at about 7 minutes each, the build included: about 1.5 h. After the five-arm batch ends (about Saturday 2026-12-05 21:00 local), on the user's go-ahead.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "c0": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json"
+    },
+    "pc": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pc.json"
+    },
+    "pm": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pm.json"
+    },
+    "pf1": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pf1.json"
+    },
+    "pf2": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pf2.json"
+    },
+    "pu": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1-pu.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "c0",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pc",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pm",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pf1",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pf2",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pu",
+      "until": "1918.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1916.1.1"
+    },
+    {
+      "setup": "pf1",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    },
+    {
+      "setup": "pf2",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    },
+    {
+      "setup": "pu",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    },
+    {
+      "setup": "c0",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    },
+    {
+      "setup": "pc",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    },
+    {
+      "setup": "pm",
+      "until": "1908.2.1",
+      "recipe_probe": true,
+      "probe_ai": true,
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "_save": "d5.1 run 3, 1906.1.1"
+    }
+  ]
+}
