@@ -128,10 +128,18 @@ Interface 10, Modding 8, Bugfixes 24.
   control leg 1836 → 1836.4.1 ran as run 1 of `20261206_130808_g1153-alt-vanilla1-canon1`, but the harness deleted its 1836.2.1 save after
   summarising it (only each run's latest save is kept, §10.142 item 8; the summary is no melt). The leg is re-run with `-KeepSaves` after the
   batch (five minutes), before the release build; the batch's canon run builds on 1.15.2's snapshot (W45), a small difference in where the
-  crafts' pops come from.
+  crafts' pops come from. **Re-run 2026-12-06 19:16 with `-KeepSaves`** (`20261206_191652_g1153-vanilla-1836-keep`, its 1836.2.1 and
+  1836.3.1 saves kept); the 1.15.3 snapshot made from the 1836.2.1 melt differs little from 1.15.2's (29 culture or religion picks, e.g.
+  Bhopal's and Free Frankfurt's clergy; 133 shares moved by more than 0.01; pop sizes by a few). It replaces
+  `config/measured_1836_pop_identity.json` after `20261206_192029_g1153-1.1.3.d1-n1` ends (the build reads it: CLAUDE.md §5.1 rule 7), so
+  1.1.3.d1's century is built on 1.15.2's snapshot and the release build on 1.15.3's — the crafts' pop sources move a little · **DONE
+  2026-12-06 22:40**: copied after the century ended; `build.ps1 -DryRun -Config config\mod_config.1.1.3.d1.json` passes on it.
 - **X44** · T · the smoke test (step 9) · the n = 1 serves as it: the init marker, the version line, `error.log` class by class against the
   vanilla run beside it (CLAUDE.md §2.12) · `1.2.d5.2` DONE (2026-12-06: init marker and version line present, every `error.log` class
-  vanilla's by the walk, F325 §7); **the 1.1 book (what 1.1.3 ships) still OPEN**: its first run on 1.15.3 serves as its smoke test.
+  vanilla's by the walk, F325 §7); the 1.1 book (what 1.1.3 ships) **DONE 2026-12-06** on `1.1.3.d1`'s century
+  (`20261206_192029_g1153-1.1.3.d1-n1`, F326 §5): init marker and version line present; every class on an owned or vanilla path inside
+  vanilla 1.15.2's counts; one line through our `zzz_pm_rehaul_research_place.txt:12` into vanilla's `00_ai_triggers.txt:579` (a country
+  without a capital), as in earlier canons' runs, harmless.
 - `supported_game_version` is "1.15.*" already; the mod's own `version` becomes 1.1.3 at release (the `release` skill).
 
 ## Phase 6 — re-measure
@@ -143,7 +151,11 @@ Interface 10, Modding 8, Bugfixes 24.
   persists on `1.2.d5.2`** — Britain's shipyards empty in 1860–1868 after a wholesale switch to metal shipbuilding, supply ships follow. ⚠ The
   mod arm was the wrong book for 1.1.3 (Q2's correction below); the 1.1 book on 1.15.3 is unmeasured · OPEN for 1.1.3: the 1.1 book's run,
   then the fix (the user's test arm `1.1.3.d1`: a method weight on the industrial and modern ports; `make_book12.mjs --port-weight`, built
-  for the 1.2 chain; the base book to confirm).
+  for the 1.2 chain; the base book to confirm). **Played 2026-12-06 19:21–22:27 (`20261206_192029_g1153-1.1.3.d1-n1`, F326): `1.1.3.d1`
+  (the 1.1 book + shipyard AI value 3000 + port method weights 20,000) brings the world's shipyards, steam ports and supply ships to vanilla
+  1.15.3's level; Britain 2 years under 1,000 supply ships, as vanilla; the USA and Russia below vanilla; past the barrier on the USA, as
+  mod 1.1.1 runs often were.** The 1.1 book without the fix on 1.15.3 has no run · OPEN: the user's decision whether `1.1.3.d1` is the fix
+  that ships as mod 1.1.3, or a 3v3 / 2v2 first.
 
 ## Phase 5 — the questions (2026-12-06)
 

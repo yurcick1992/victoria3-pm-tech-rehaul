@@ -471,6 +471,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line; addendum 2: the raises pull no measurable migration into labour-short states in two to four years; addendum 3: the standard-of-living raise line at 0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises, and the labour-short wage lift goes with it | 2026-12-06; 41 continuation legs |
 | F324 | The mod 1.2 AI-approach batch, five arms on `1.2.d5.2` (n = 5 each, alternating): the method AI at a fifth of vanilla's terms with the profit-led building AI (`1.2.d6c`) grows the largest economy (world GDP 1.12× vanilla 1.15.2, the shortlist 1.46×, W 0.93×) and ends Britain under 5% U* in 5 of 5 runs; the building AI alone (`1.2.d6b`) runs out of labour earliest (Britain from 1907–1919, the USA 7% at the end) at 1.00×; Kuromi's merged AI (`1.2.d6a`) and the labour-shortage multiplier 15 (`1.2.d6d`) automate into plentiful labour (Kuromi: 10% of the world's jobs removed by 1935, the canon 3.4%), end lowest in W (0.75×, 0.79×) and slowest in depeasantation; Kuromi* declined; no run past the barrier; play time the same in every arm; shipyards a quarter to a half of vanilla's in Britain in every arm | 2026-12-06; 25 × 1836–1936 |
 | F325 | Game 1.15.3 does not fix the shipyards: on `1.2.d5.2` (the wrong book for 1.1.3, a 1.2 reading) Britain's shipyards empty in 1860–1868 after a wholesale switch to metal shipbuilding (gantry cranes seven years before vanilla) into a market with no steamer buyers (steamers 0.56 of base; the ports stay basic, merchant marine short at 1.5–1.7); supply ships follow (0 + 1,121 in 1872, the AI on "high"), the save's figures checked on screen field for field; nothing of ours changes the ship economy's own content; the 1.2 books' steam fishing and whaling rungs earn no more per worker than the rung below (£7.3 vs vanilla's £12.5 a worker at base prices); mod 1.1.1's shortfall is a different one (fewer shipyards and ports, staffed, modern ports late) | 2026-12-06; 1 + 1 × 1836–1936 |
+| F326 | The shipyard fix `1.1.3.d1` (the 1.1 book + shipyard AI value 3000 + method weight 20,000 on the industrial and modern ports) brings the world's shipyards, steam ports and supply ships to vanilla 1.15.3's level (1935: 770 / 407 staffed shipyard levels against 665 / 415, 2,520 steam port levels against 2,018, 91,320 supply ships against 96,674); Britain never runs short (2 years under 1,000, as vanilla), the USA and Russia stay below vanilla; Britain's 1890s warships at 99% are vanilla's debt pause; ship lines 6.8% of state spending (vanilla 4.9%, mod 1.1.1 7.4%), no subsidy added; past the barrier on the USA (1.53), as mod 1.1.1 runs often are; errors vanilla's but one harmless callstack line | 2026-12-06; 1 × 1836–1936, game 1.15.3 |
 
 ---
 
@@ -27523,3 +27524,74 @@ technology timing, labour, fishing) unknown.
 *What it does NOT say.* Anything about mod 1.1.3's book (the 1.1 book on 1.15.3 is unmeasured); that a port method weight, a fishing
 recipe change or anything else fixes it (the user's test arm `1.1.3.d1`, a method weight on the industrial and modern ports, waits for its
 base book); whether vanilla 1.15.3 differs from 1.15.2 in the economy (n = 1); play time (the pauses).
+
+## F326 — THE SHIPYARD FIX `1.1.3.d1` (THE 1.1 BOOK + SHIPYARD AI VALUE 3000 + METHOD WEIGHT 20,000 ON THE INDUSTRIAL AND MODERN PORTS) BRINGS THE WORLD'S SHIPYARDS, STEAM PORTS AND SUPPLY SHIPS TO VANILLA 1.15.3'S LEVEL (1935: 770 / 407 STAFFED SHIPYARD LEVELS AGAINST 665 / 415, 2,520 STEAM PORT LEVELS AGAINST 2,018, 91,320 SUPPLY SHIPS AGAINST 96,674; `1.2.d5.2` 494 / 304, 900, 53,457); BRITAIN NEVER RUNS SHORT (2 YEARS UNDER 1,000, AS VANILLA); THE USA AND RUSSIA STAY BELOW VANILLA; THE RUN IS PAST THE BARRIER ON THE USA, AS MOD 1.1.1 RUNS OFTEN ARE (2026-12-06; 1 × 1836–1936, game 1.15.3)
+
+**Batch.** `20261206_192029_g1153-1.1.3.d1-n1` (game 1.15.3; GAME_UPDATE_1_15_3 X50): one century of the book `1.1.3.d1`
+(`d8becc5566a4ceb302fb`; the 1.1 book `697d4869` + `vanilla_value_overrides` shipyard AI value 3000 + `pm_ai_value` 20,000 on
+`pm_industrial_port` and `pm_modern_port`, `tools/make_fix_config.mjs`), 2026-12-06 19:21 → 22:27; reached 1936.1.1, no crash, no resume,
+100 save summaries (v21). Read against the same day's vanilla 1.15.3 and `1.2.d5.2` centuries of F325 (n = 1 each), and the register
+against `VANILLA_REF` (vanilla 1.15.2's eight). Not alternated: its play time is directional. The build read 1.15.2's 1836 pop-identity
+snapshot (X43). The user watched it to 1897 and paused it at times (Britain's ship queue, below); the reading at 1886 was reported then.
+
+**1 · The world** (all countries; shipyard levels / staffed levels · steam ports = levels on the industrial or modern method / all port
+levels · supply ships = available + assigned to formations; vanilla 1.15.3 | `1.2.d5.2` | `1.1.3.d1`):
+
+| year | shipyards | steam ports | supply ships |
+|---|---|---|---|
+| 1866 | 124/112 · 120/88 · 189/149 | 7/463 · 3/423 · 0/476 | 14,994 · 12,884 · 16,512 (available only) |
+| 1886 | 188/154 · 197/124 · 318/215 | 253/560 · 14/517 · 153/672 | 25,146 · 10,352 · 24,227 (available only) |
+| 1906 | 311/236 · 302/212 · 408/295 | 581/792 · 78/684 · 593/883 | 42,235 · 18,335 · 42,421 |
+| 1926 | 474/320 · 409/297 · 551/353 | 1,344/1,472 · 541/1,093 · 1,672/1,902 | 72,810 · 35,891 · 69,889 |
+| 1935 | 665/415 · 494/304 · 770/407 | 2,018/2,125 · 900/1,445 · 2,520/2,717 | 96,674 · 53,457 · 91,320 |
+
+The fix builds more shipyard levels than vanilla and staffs about as many (53% of its levels in 1935 against vanilla's 62%); its ports
+reach steam a decade after vanilla's (153 steam levels in 1886 against 253) and then overtake them; its supply ships match vanilla's from
+1906 on. Gantry cranes (metal shipbuilding, the industrial port) arrive in 1878 in Britain and the USA, 1886 in France, against vanilla's
+1866–1868: the mod's slower research, not the fix.
+
+**2 · The tracked countries** (`supply_ships.mjs`; run-years with fewer than 1,000 available supply ships, F315's provisional line;
+shipyard levels / staffed in 1935; vanilla 1.15.3 | `1.2.d5.2` | `1.1.3.d1`):
+
+| tag | years under 1,000 | shipyards 1935 | supply ships 1935, available + assigned |
+|---|---|---|---|
+| GBR | 2 of 100 · 18 of 82 · 2 of 100 | 121/93 · 48/24 · 81/59 | 32,782 · 18,028 · 21,486 |
+| USA | 13 · 53 of 98 · 19 | 70/58 · 41/28 · 26/22 | 12,066 · 7,296 · 7,521 |
+| FRA | 4 · 45 of 79 · 5 | 64/25 · 10/6 · 52/43 | 10,444 · 728 · 13,702 (740 available) |
+| GER (NGF, PRU) | 88 of 92 · 30 · 56 | 29/28 · 26/22 · 23/12 | 4,474 · 3,600 · 4,990 |
+| RUS | 33 of 97 · 95 of 99 · 65 of 98 | 42/22 · 10/2 · 14/3 | 5,173 · 627 · 177 |
+| JAP | 100 · 100 · 55 | 7/4 · 6/6 · 11/9 | 207 · 240 · 2,278 |
+
+Britain overbuilds in the 1880s (73 shipyard levels and 28 staffed in 1886, 57 / 33 in 1896) and staffs them fully by 1916 (51 / 51); its
+ports stay smaller than vanilla's (61 levels in 1935 against 240, 50 of them steam). Its warships sat at 99% for years in the 1890s: its
+ship queue was paused by vanilla's debt rule (debt 25–29% of the ceiling in 1895–1897, the pause at 30%, resume at 10%), and every ship
+in the queue progresses by the same weekly step, so they stall together just short of done; Britain ran a debt in 12 of 15 mod 1.1.1 runs
+and 12 of 15 vanilla runs on 1.15.1, so this is vanilla's behaviour on a poor seed, not the fix.
+
+**3 · Budgets** (every country's `weekly_expenses`, the slots matched against a melted 1.15.3 save's itemised building budget; the
+private pool's share of construction taken out): in 1896 the fix run's ship lines (warship maintenance, supply-ship maintenance and
+ship-building goods) are 6.8% of all countries' state-funded spending, against vanilla 1.15.3's 4.9% and mod 1.1.1's 7.4% on 1.15.1;
+subsidies 0.2% (£20,556 a week in 1897: railways 59%, ports 36%, power plants 5%, no shipyard). The fix adds no subsidy; since game
+1.15.1 the AI subsidises only loss-making buildings that are needed.
+
+**4 · The register** (n = 1, against `VANILLA_REF`): **past the barrier** on the USA (pool ÷ GDP 1.53 over 1927–1936); world GDP 1.60× vanilla
+1.15.2's median, while vanilla 1.15.3's one run reads 1.27× (so about 1.26× the same-version vanilla run); under 5% U\*: Britain only
+1932–1933, France since 1923, the Netherlands since 1915, Belgium since 1902. Mod 1.1.1 on 1.15.1 was past the barrier in 7 of 10 runs
+(§3.2), so a 1.1 book past it is its usual state, not evidence about the fix. Play time 185.9 minutes against the same day's vanilla
+1.15.3 run's 173.9 (×1.07, not alternated, the user's pauses inside it: directional).
+
+**5 · Errors** (`error_classes.mjs` against the same day's vanilla 1.15.3 run, every class with a mod or a replaced vanilla path counted
+in vanilla 1.15.2's eight runs; the init marker `1.1.3.d1` and the 1.15.3 version line present): 88,996 lines against vanilla's 11,937,
+37,029 of them the spline flood (vanilla, every run, TESTBED_OPERATIONS §4). On owned or vanilla paths: `00_scripted_triggers.txt` 5,583
+(vanilla 1.15.2 26–3,934, 1.15.1 up to 5,536), `00_communism.txt` 2,016 (12–2,796), `pm_events.txt` 194 (2–358), `00_default_strategy.txt` 36
+(0–152), `trade_route_events.txt` 6 (0–444): vanilla's, at seed-dependent counts. One line names a file we emit:
+`zzz_pm_rehaul_research_place.txt:12` as the entry point of a callstack that ends in vanilla's `00_ai_triggers.txt:579` (`capital` of a
+country that has none, reached through `00_diplomatic_catalysts.txt:2200`); one line, and 1–13 a run in the earlier canons' runs. Ours by
+its entry point, harmless; noted, not fixed. Nothing else of ours by that walk.
+
+*Confidence.* The world levels and Britain's: high for this run, low as a forecast (n = 1; F315's mod 1.1.1 shortfall was 4 of 15 runs).
+That the fix does it: inferred — the 1.1 book without the fix on 1.15.3 has no run.
+
+*What it does NOT say.* Which of the two changes does the work (shipyard AI value or the port weights); that the USA's and Russia's lower
+fleets are the fix's doing or the seed's; that 3000 rather than 2000 is needed (Britain's 1880s overbuild says it may be more than
+enough); anything about the 1.2 line (the fix is not in a 1.2 book).
