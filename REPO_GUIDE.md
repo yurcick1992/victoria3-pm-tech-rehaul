@@ -1869,7 +1869,10 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   by group; `table.mjs --p1906 … --p1916 … <arm>=<dir06>,<dir16> …` one row per arm on two saves; `macro.mjs <label>=<session>/<run> …`
   (`AT=<date>`) world and leaders' GDP and base wage from the harvest summaries; `fullraise.mjs <p.json.gz> <label>=<run dir> …` (F323
   addendum): of the buildings full at the parent in scarce and tight states, which raise in year 1, in month 1, and their staffing the
-  month before (an immediate raise, or one after losing workers). `lib.mjs` holds the classification.
+  month before (an immediate raise, or one after losing workers). `extract_mig.mjs <save.v3> <out.json.gz>` (F323 addendum 2) pulls each
+  state's population, average wage and weekly migration from one save (about 0.6 s a save); `migsum.mjs <p.json.gz> <parent mig extract>
+  <label>=<mig run dir> …` (first label the control): the labour-short states' population and estimated net internal immigration against
+  the control, and across states the population-on-wage slope. `lib.mjs` holds the classification.
 - **`ledger/misplaced_capital.mjs`** — misplaced capital: each year's new capital's expected payback against the country's best sector
   (fine ≤ 1.5× · a bit ≤ 3× · gross > 3× or loss-making) on ALL / OPEN / VALID benchmarks (VALID needs v15); infrastructure, shipyards,
   trade centres, government buildings and gold exempt, military measured. `--batch label:session[,session][:setup] [--json <file>]`

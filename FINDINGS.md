@@ -468,7 +468,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F320 | The subsidy fight is the cause: `pmprofit_subs` + `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.99 (the AI never wants to lift a subsidy) gives Britain back a government that adds and cuts its administrations — naval administration 356 and 437 levels in 1880, changed in 23 and 33 years of 44, against 135–145 and 0–5 in the five `pmprofit_subs` runs and 180–413 and 12–31 under profit-only; every railway stays subsidised; the USA the same, more weakly; Germany and France silent at this span. A scripted subsidy the AI keeps lifting stops its government-building decisions; F319's `pmprofit_subs` navy and administrations are that side effect; its hoard and treasuries probably too, past this span | 2026-12-03; 2 × 1836–1881 |
 | F321 | The AI can be made to automate where labour is short without automating where it is abundant, by a multiplier and not by a weight: a script `ai_value` on a method is rejected; the method AI at a fifth of vanilla's terms already automates selectively (short countries 29 → 50% of eligible levels in a year, abundant 36 → 43%); `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 adds 12 points where labour is short and 2 where it is abundant (the automated buildings' profit −11%, short countries' U\* 0.9 → 4.7%: labour freed); a flat `ai_value` 5000 adds little more; `1.2.d6d` = `1.2.d6c` + the multiplier 15; **addendum, split by whether automation pays:** about 88% of eligible automation loses money at building level in every labour class (median ρ = inputs added ÷ wages saved 3.4–4.5; the labour-short countries are small and pay lower wages than the abundant ones); where labour is plentiful the losing automation goes 4% → 17% under the employment term at 0.4 alone and → 21% with the multiplier (−£506k a week, 4.7% of those industries' profit; short countries 32%, Britain's mid class 18%); methods adding an input the market is short of are adopted as readily as any other (34% against 29%); **addendum 2, per STATE (supersedes the country split):** under `pm` losing automation reaches 66% of eligible levels in scarce states (< 3% free labour), 42% in tight ones and 12% in plentiful ones (4% before; −£296k a week, 2.8% of those buildings' profit), and short inputs are adopted as readily as others in every class (scarce 69% against 64%) | 2026-12-03; 5 × 1916–1918 continuations |
 | F322 | The weekend labour probe: a near-zero employment factor with a very large labour-shortage multiplier keeps the method AI's push where labour is scarce and removes it where labour is plentiful — `pf2` (0.04 × 150) automates losing methods on 67% / 51% of eligible levels in scarce states (1916 / 1906 saves; `pm` 73% / 53%) and 6% / 5% in plentiful ones (`pm` 16% / 12%, the profit-only control 4% / 3%); `pf1` (0.02 × 100) is a third weaker where scarce; the engine's undesirable-input-price defines (threshold 1.2, factors −2 / −5) change nothing measurable in ordinary method choice (`pu` reads as `pf2`; short inputs adopted as readily as others in every class) | 2026-12-06; 12 × two-year continuations |
-| F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line | 2026-12-06; 41 continuation legs |
+| F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line; addendum 2: the raises pull no measurable migration into labour-short states in two to four years | 2026-12-06; 41 continuation legs |
 
 ---
 
@@ -27276,4 +27276,48 @@ to break even. Eligible automation levels by ρ band:
 
 *What the addendum does NOT say.* Whether vanilla's automation methods pay at vanilla's wages (the same ρ bands on a vanilla 1.15.2 save
 would say whether the gap is the mod's: its input lift and tier-scaled lines make inputs dearer, its wages may be lower); migration between
-states (use 3); the round-4 fix.
+states (use 3, addendum 2); the round-4 fix.
+
+**Addendum 2 (2026-12-06, the user: "For tonight's saves, first analyse effects of wage rising on interstate migration"): the raises
+pull no measurable migration into the labour-short states in two to four years.** Every kept save of the four rounds (790 saves, the
+1906 and 1916 legs of every arm, the five-year `c`, `u` and `a8`) re-read per state by `extract_mig.mjs` (the state's population = its three
+strata, its average wage, and `pop_migration_statistics`' weekly immigration and emigration, this week's and last week's, × 100,000 people,
+checked: they sum to zero over the world), summed by `migsum.mjs`. States classed at the parent as before (scarce + tight = labour-short:
+131 states, 138M people at 1906; 150 states, 207M at 1916). Read at month 24 (two-year legs), month 36 and 45 (five-year legs).
+
+| arm | 1906: labour-short population vs `c` | 1916: vs `c` | their wage vs `c` (1906 / 1916) | slope across states, population % per wage % (r), labour-short states, 1906 / 1916 |
+|---|---|---|---|---|
+| `c` (since the parent) | +4.17% | +3.09% | — | — |
+| `z1` (null) | +0.19% | **+1.03%** | −0.3 / +1.4% | 0.008 (0.02) / 0.044 (0.16) |
+| `z2` (null) | −0.27% | +0.63% | −1.9 / −0.1% | 0.006 (0.02) / −0.056 (−0.16) |
+| `u` | +0.24% | +0.24% | +6.8 / +4.5% | 0.020 (0.15) / −0.020 (−0.06) |
+| `f1` | −0.14% | +0.45% | +13.2 / +11.6% | 0.002 (0.02) / 0.029 (0.13) |
+| `h5` | −0.18% | +0.22% | +7.2 / +4.6% | −0.031 (−0.09) / 0.014 (0.06) |
+| `lg` | −0.18% | +0.63% | +4.0 / +5.1% | 0.029 (0.21) / −0.013 (−0.05) |
+| `ag` | −0.05% | +0.41% | +14.7 / +15.6% | 0.000 (0.00) / −0.009 (−0.07) |
+| `a8` | +0.02% | +0.33% | +8.9 / +7.1% | −0.001 (−0.00) / −0.025 (−0.14) |
+| `lo` | −0.30% | +0.30% | +5.5 / +6.5% | −0.081 (−0.18) / 0.001 (0.00) |
+| `rh` | +0.02% | +0.53% | +12.1 / +14.0% | 0.043 (0.21) / 0.020 (0.11) |
+| `s2` | +0.02% | +0.47% | +13.5 / +13.9% | 0.002 (0.02) / −0.003 (−0.02) |
+| `w7` | +0.20% | +0.39% | +5.9 / +8.0% | 0.017 (0.15) / −0.001 (−0.01) |
+| `dv` | −0.00% | +0.29% | +12.7 / +13.4% | 0.013 (0.13) / −0.001 (−0.01) |
+
+Five years, the 1916 save: `u` +0.34% at month 36, `a8` +0.53% at 36 and +0.50% at 45 (wages +5.4%, +7.2–7.4%); no null arm ran five years.
+
+- **No arm moves the labour-short states' population beyond the two null arms**, which change nothing about wages: the arms span −0.30 to
+  +0.24% at 1906 against the nulls' −0.27 / +0.19%, and +0.22 to +0.63% at 1916 against +0.63 / +1.03% (the 1916 control sits low among its
+  own nulls). Wages 4–16% above the control's move nothing the chaos does not.
+- **Across states the same: a state's wage against the control's says nothing about its population against the control's** (slopes
+  within ±0.09 percentage points of population per percent of wage, |r| ≤ 0.21, every sign seen, on 100–124 labour-short states and on
+  all 735–745 with at least 200,000 people).
+- **The internal-migration estimate agrees** (the labour-short states' net immigration, summed from the monthly snapshots: about +0.5 to
+  +0.7M people in two years in the control, every arm inside the nulls' ±0.2–0.5M): the labour-short states already draw migrants; the raises
+  add nothing visible to that.
+- **Scale, so the null result is not a surprise:** two years of the control's whole net internal immigration is 0.2–0.5% of the
+  labour-short states' population, and the arms raise their wages 4–16%. Even a sizeable pull of migration on wages (a 10% raise lifting
+  that inflow by half) would add 0.1–0.25% of their population: at or under the chaos of these legs (±0.3–1%).
+
+*What addendum 2 does NOT say.* That wages do not draw migrants at all: an effect up to roughly half the control's inflow per 10% of wage
+would hide in the chaos, and no null arm ran five years to read the longer legs against. Why: the engine's migration attraction (standard
+of living, jobs, and what else) is not read, and the state's living standard (which a raise reaches only through pop wealth, slowly) is not
+in the extract. Mass migration abroad is in the population figures only, not separated.
