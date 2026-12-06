@@ -1,0 +1,84 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-wage-probe3b",
+  "_why": "THE WAGE-RESPONSE PROBES, ROUND 3B (2026-12-06, within the user's 8-hour window): the five-year legs of u (the user's lines with a valid cut line) and w7 on the 1916 save again, with YEARLY saves, because round 3 (20261206_044026) lost their late saves to the archiver's 8 GB disk floor. Read against round 3's c (kept to 1920.7.1) at +48 months. Engine probes, never economy data.",
+  "_arms": {
+    "u": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_u.json",
+    "w7": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_w7.json"
+  },
+  "_reading": "(1) The target group's staffing gain under z1 and z2 against round 1's control legs on the same saves: the spread is the chaos yardstick for every arm of rounds 1-2. (2) As rounds 1-2 at +12 / +24 / +60 months (scratchpad wage/resp.mjs, OFFS=12,24,60), plus world GDP and the leaders' GDP and base wage yearly from the harvest summaries.",
+  "_predictions": {
+    "_note": "The agent's, before the runs.",
+    "u": "At +48 months the target group keeps a gain of 10-25 levels over c; scarce-state private staffing 0-2% below c; the scarce wage level 3-6% above it.",
+    "w7": "As a8 at +45 months (+18 levels for the target group, scarce staffing about -2.5%), wages ~9% up."
+  },
+  "_cost": "2 x five-year continuations, about 12 minutes each: about 25 minutes.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "monthly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "u": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_u.json"
+    },
+    "w7": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_w7.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "u",
+      "until": "1921.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1919.1.1",
+        "1921.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "w7",
+      "until": "1921.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1919.1.1",
+        "1921.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "C1916",
+      "defines_probe": true
+    }
+  ]
+}

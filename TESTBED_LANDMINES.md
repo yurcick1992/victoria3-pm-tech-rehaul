@@ -1252,8 +1252,8 @@ run_kind `probe:recipe_ai`), also lets `ai_defines` and `pm_ai_value` differ and
 parent's book reproduces the parent's content layout (`Test-SbParentRebuild`). That rebuild check has been seen to pass, never to refuse.
 Since 2026-12-06 (the wage probes, F323) a book parent's DEFINES probe takes the same rebuild check when a build path drifted since the
 parent's commit (before, any drift but `build.ps1`'s overlay lines refused it); the built mod is then compared with the parent's
-fingerprint and the defines file must be the only addition, as before. Seen to pass (`20261206_015151`, `20261206_031332`), not yet to
-refuse.*
+fingerprint and the defines file must be the only addition, as before. Seen to pass (`20261206_015151`, `20261206_031332`) and to
+refuse once (2026-12-06 05:51: the parent's rebuild failed on a live L25 in a new reader; fixed, then it passed).*
 
 **Defect.** A config's economy is read on a short run (1836 to 1855, say) and the century is then played on a different book: a later
 copy, a sibling of the chain, the same name regenerated. Nothing fails. Both runs build, play and report, each `build_state.json` is

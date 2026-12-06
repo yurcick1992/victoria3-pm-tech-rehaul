@@ -468,7 +468,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F320 | The subsidy fight is the cause: `pmprofit_subs` + `SUBSIDIZE_REMOVE_PROFIT_MARGIN_BUFFER` 0.99 (the AI never wants to lift a subsidy) gives Britain back a government that adds and cuts its administrations — naval administration 356 and 437 levels in 1880, changed in 23 and 33 years of 44, against 135–145 and 0–5 in the five `pmprofit_subs` runs and 180–413 and 12–31 under profit-only; every railway stays subsidised; the USA the same, more weakly; Germany and France silent at this span. A scripted subsidy the AI keeps lifting stops its government-building decisions; F319's `pmprofit_subs` navy and administrations are that side effect; its hoard and treasuries probably too, past this span | 2026-12-03; 2 × 1836–1881 |
 | F321 | The AI can be made to automate where labour is short without automating where it is abundant, by a multiplier and not by a weight: a script `ai_value` on a method is rejected; the method AI at a fifth of vanilla's terms already automates selectively (short countries 29 → 50% of eligible levels in a year, abundant 36 → 43%); `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 adds 12 points where labour is short and 2 where it is abundant (the automated buildings' profit −11%, short countries' U\* 0.9 → 4.7%: labour freed); a flat `ai_value` 5000 adds little more; `1.2.d6d` = `1.2.d6c` + the multiplier 15; **addendum, split by whether automation pays:** about 88% of eligible automation loses money at building level in every labour class (median ρ = inputs added ÷ wages saved 3.4–4.5; the labour-short countries are small and pay lower wages than the abundant ones); where labour is plentiful the losing automation goes 4% → 17% under the employment term at 0.4 alone and → 21% with the multiplier (−£506k a week, 4.7% of those industries' profit; short countries 32%, Britain's mid class 18%); methods adding an input the market is short of are adopted as readily as any other (34% against 29%); **addendum 2, per STATE (supersedes the country split):** under `pm` losing automation reaches 66% of eligible levels in scarce states (< 3% free labour), 42% in tight ones and 12% in plentiful ones (4% before; −£296k a week, 2.8% of those buildings' profit), and short inputs are adopted as readily as others in every class (scarce 69% against 64%) | 2026-12-03; 5 × 1916–1918 continuations |
 | F322 | The weekend labour probe: a near-zero employment factor with a very large labour-shortage multiplier keeps the method AI's push where labour is scarce and removes it where labour is plentiful — `pf2` (0.04 × 150) automates losing methods on 67% / 51% of eligible levels in scarce states (1916 / 1906 saves; `pm` 73% / 53%) and 6% / 5% in plentiful ones (`pm` 16% / 12%, the profit-only control 4% / 3%); `pf1` (0.02 × 100) is a third weaker where scarce; the engine's undesirable-input-price defines (threshold 1.2, factors −2 / −5) change nothing measurable in ordinary method choice (`pu` reads as `pf2`; short inputs adopted as readily as others in every class) | 2026-12-06; 12 × two-year continuations |
-| F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow and over four years falls 2–3% as wages rise ~9%; half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line | 2026-12-06; 39 continuation legs |
+| F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line | 2026-12-06; 41 continuation legs |
 
 ---
 
@@ -27107,7 +27107,7 @@ whether to build it are the user's. Short-input avoidance has no lever among the
 *What it does NOT say.* Anything over more than two years or about GDP; prices per state or outside the eight markets; whether the
 undesirable-price terms act through the "most productive" selection (the canon uses none); more than one run's economy (two saves of it).
 
-## F323 — WAGES CAN BE MADE TO RISE RELIABLY WHERE A BUILDING IS SHORT OF WORKERS, BUT THE RAISE BUYS IT FEW: RELAXING THE ENGINE'S RAISE LINES MAKES 53–89% OF UNDERSTAFFED BUILDINGS THAT A RAISE WOULD PAY RAISE WITHIN TWO YEARS (17–29% WITHOUT), AND THEY GAIN 4–13% MORE STAFFING THAN THE CONTROL (CHAOS ±4%), ALL OF IT TAKEN FROM OTHER BUILDINGS: A LABOUR-SHORT STATE'S PRIVATE EMPLOYMENT DOES NOT GROW, AND OVER FOUR YEARS IT FALLS 2–3% AS WAGES RISE ~9%; HALF THE RAISES GO TO FULL BUILDINGS; BACK-AND-FORTH DOUBLES TO TRIPLES; RADICALS DO NOT RISE; AUTOMATION STILL DOES NOT PAY (2026-12-06; 39 continuation legs)
+## F323 — WAGES CAN BE MADE TO RISE RELIABLY WHERE A BUILDING IS SHORT OF WORKERS, BUT THE RAISE BUYS IT FEW: RELAXING THE ENGINE'S RAISE LINES MAKES 53–89% OF UNDERSTAFFED BUILDINGS THAT A RAISE WOULD PAY RAISE WITHIN TWO YEARS (17–29% WITHOUT), AND THEY GAIN 4–13% MORE STAFFING THAN THE CONTROL (CHAOS ±4%), ALL OF IT TAKEN FROM OTHER BUILDINGS: A LABOUR-SHORT STATE'S PRIVATE EMPLOYMENT DOES NOT GROW (OVER FOUR YEARS IT HOLDS UNDER THE USER'S LINES AND FALLS 2–3% UNDER A 5% RAISE LINE); HALF THE RAISES GO TO FULL BUILDINGS; BACK-AND-FORTH DOUBLES TO TRIPLES; RADICALS DO NOT RISE; AUTOMATION STILL DOES NOT PAY (2026-12-06; 41 continuation legs)
 
 **Asked by the user** (2026-12-06): *"Go with all the probes you need, you have 8 hours. We really need to understand whether we can make
 wages grow reliably where it would help the building that raises them get more workers."* The wage test the user set on 2026-11-30
@@ -27174,6 +27174,12 @@ staffing in scarce states 4,742 against 4,868 levels (−2.6%), tight 2,473 agai
 at a wage level +9% / +7% / +5%; the labour moved is worth more (value added per staffed level at the parent's prices +1.5% against +1.0%
 in scarce states), but value added falls 1.6% in scarce and 5.7% in tight states; world GDP +0.8%, −0.2%, −0.6% in 1917–1919 (chaos);
 Britain's free labour 3.7% against 2.1%; people in pops more than half radical 6.2% against 10.1%.
+**`u` at five years** (round 3b, `20261206_055344_g1152-wage-probe3b`, yearly saves; kept to 1920.1.1, the archiver again stopping under
+8 GB late in the leg; `w7` kept only its first save and is not read): against `c` at +48 months, T staffing +79 against +50 levels (+29,
+6% of T's staffing; +27 at two years: it lasts and grows a little); private staffing in scarce states 4,905 against 4,879 (+0.5%), tight
+2,559 against 2,548, plentiful 26,142 against 26,124 — **no employment lost**, unlike `a8`; the wage level +8% in scarce states, −2% in
+tight, +3% in plentiful (Britain's base wage +9 to +10% in every year); value added +1.9% scarce, −8.4% tight, +1.8% plentiful; world GDP
++0.1%, +0.4%, −0.6%, +1.8% in 1917–1920 (chaos); radicals as `c` (people in pops more than half radical 10.4% against 10.1%).
 
 **3 · Automation** (`ledger/automation_by_state.mjs`, the 1916 legs at their 1918 prices): the share of eligible levels running a
 labour-saving method in scarce states is 68–76% where it pays under `u`, `a8`, `w7`, `ag` against 79% for `c`; losing methods 3–4%
@@ -27187,8 +27193,8 @@ against 5%. A raise of 3–19% does not close the gap F321 measured (the median 
   +45 for the stronger arms on the save where they work best, against the nulls' −18 to +2; `f1`, `h5`, `lg`, `lo`, `rh` and `s2`
   stay within reach of chaos on at least one save. At five years the gain is the same size as at two.
 - **The workers come from other buildings, not from new labour.** A scarce state's private staffing does not grow in any arm in two
-  years (−52 to +30 levels on about 4,750, the nulls ±20) and falls 2.6% over four years under `a8`: the labour pool is fixed, a raise
-  moves workers, and the higher wage prices some jobs out. The losers are mostly understaffed buildings where a raise does not pay and
+  years (−52 to +30 levels on about 4,750, the nulls ±20); over four years it holds under the user's lines (`u`, +0.5%) and falls 2.6%
+  under `a8`'s 5% raise line: the labour pool is fixed, a raise moves workers, and a large wage rise prices some jobs out. The losers are mostly understaffed buildings where a raise does not pay and
   growth of full buildings, so the moved labour is worth a little more; total value added does not rise.
 - **Half the raises go where they buy nothing.** Of the buildings that raise in scarce and tight states, 48–64% are already full (raising
   for their workers' living standard) and 25–36% are T-like, in every arm; the fraction 0.8 (`u`, `a8`) and the living-standard line 0.7
@@ -27198,13 +27204,16 @@ against 5%. A raise of 3–19% does not close the gap F321 measured (the median 
   (`lo`, `lg`) halves the increase. **Radicals do not rise**; among the raising buildings' workers they fall.
 - **It does not make automation pay** (§10.140): the raises are an order of magnitude too small for that.
 
-**Recommendation (a proposal; the user's to rule).** If a wage-line change goes into a book, the user's lines with a valid cut line —
-fraction 0.8, raise 0.10, hire 0.10, cut 0.05 (`lg`'s form: `u`'s response with fewer reversals) — buy the most targeted raises per
-pound of wage drift; the envelope's 5% raise line buys about twice the gain at four times the drift and costs employment. Neither raises
+**Recommendation (a proposal; the user's to rule).** If a wage-line change goes into a book, the user's lines with the nearest valid cut
+line — fraction 0.8, raise 0.10, hire 0.10, cut 0.09 (`u`, read to four years: +29 levels for the target buildings, no employment lost,
+scarce-state wages +8%) — buy the most targeted raises per pound of wage drift; their cost is back-and-forth (three times the control's
+in low-margin buildings). A lower cut line (0.05, `lg`) halves that increase but also about halves the gain. The envelope's 5% raise line
+buys up to twice the gain at three to four times the wage drift and costs employment. Neither raises
 a labour-short state's output; that needs labour (migration, depeasantation elsewhere) or labour-saving methods that pay at the
 prevailing wage.
 
 *What it does NOT say.* Anything about a century or the register (probes, two saves of one run, chaos ±4% of T's staffing); how the
 engine computes the margin it compares with the lines (the save's profit ÷ expenses is a stand-in: T's median margin stays near 0.40 in
 every arm, so the raise line did not visibly bind on T, and why `ag` beats `rh` is not explained); five-year results for `u` or `w7`
-(not kept, disk); vanilla's economy (only the mod's `1.2.d5.1`); whether the extra wages change pop consumption enough to move prices.
+(not kept, disk) — `u` was re-run with yearly saves and is read at four years, `w7` is not; vanilla's economy (only the mod's
+`1.2.d5.1`); whether the extra wages change pop consumption enough to move prices.
