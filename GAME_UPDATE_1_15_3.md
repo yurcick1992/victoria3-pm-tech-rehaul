@@ -124,8 +124,11 @@ Interface 10, Modding 8, Bugfixes 24.
   emitters on the kept 1.15.2 (`mod_g1152chk`, with X20's rule set aside, the snapshot's `gfx` borrowed from the installed game by a
   junction, removed after) reproduces v1.1.2 exactly — 0 files differ · DONE.
 - **X43** · T · the 1836 pop-identity snapshot (step 6; `config/measured_1836_pop_identity.json`, the craft seeding) · it is 1.15.2's (W45);
-  1.15.3's 1836 moves naval administrations, American factories and Paraguay's ownership, so the 1836.2.1 state may move a little · OPEN: a
-  control leg 1836 → 1836.4.1 on monthly autosaves (about five minutes) with the n = 1 gives the save (Q2).
+  1.15.3's 1836 moves naval administrations, American factories and Paraguay's ownership, so the 1836.2.1 state may move a little · OPEN: the
+  control leg 1836 → 1836.4.1 ran as run 1 of `20261206_130808_g1153-alt-vanilla1-canon1`, but the harness deleted its 1836.2.1 save after
+  summarising it (only each run's latest save is kept, §10.142 item 8; the summary is no melt). The leg is re-run with `-KeepSaves` after the
+  batch (five minutes), before the release build; the batch's canon run builds on 1.15.2's snapshot (W45), a small difference in where the
+  crafts' pops come from.
 - **X44** · T · the smoke test (step 9) · the n = 1 serves as it: the init marker, the version line, `error.log` class by class against the
   vanilla run beside it (CLAUDE.md §2.12) · OPEN (Q2).
 - `supported_game_version` is "1.15.*" already; the mod's own `version` becomes 1.1.3 at release (the `release` skill).

@@ -1,0 +1,39 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-alt-vanilla1-canon1",
+  "_why": "THE FIRST RUNS ON GAME 1.15.3 (GAME_UPDATE_1_15_3.md X43, X44, X50; BALANCE_FRAMEWORK §10.142 item 4, §10.143). The user's go-ahead, 2026-12-06, answering 'Which n=1 batch on game 1.15.3 should I launch now': \"1.2.d5.2 canon + vanilla (~6.5 h)\". Three purposes: (1) the post-patch smoke test of the canon on 1.15.3, error.log read class by class against the vanilla run beside it (CLAUDE.md §2.12); (2) whether the shipyard shortfall persists on 1.15.3 (F315: the tiered books built a fifth to a half of vanilla's shipyards; supply ships short in Britain), before the shipyard diagnosis of mod 1.1.3; (3) the 1836.2.1 save of vanilla 1.15.3 for config/measured_1836_pop_identity.json (routine step 6). The canon is built on 1.15.3 with game 1.15.3's power-plant AI term held out (§10.143); its book is unchanged (the 1.15.3 regeneration differs only in two record labels, X41).",
+  "_arms": "canon = {kind: config, config: config/mod_config.1.2.d5.2.json} (sha256 2e0771b630ce587d463c, the named copy config/mod_config.json is), its debug build + telemetry. vanilla and vanilla_1836 = {kind: control}: vanilla 1.15.3 + telemetry and nothing else.",
+  "_comparison": "canon against vanilla 1.15.3, same days, n = 1 each: directional only (§2.9). Shipyards: shipyard and naval-logistics levels by country and year, the supply-ship pool (supply_ships.mjs), ship counts; world GDP and the register's lines as context; error.log by position against the vanilla run.",
+  "_predictions": {
+    "loads": "PM_TECH_REHAUL: init OK with no WARN; the version line reads 1.15.3; no version-mismatch line",
+    "errors": "no error.log class of ours beyond what the vanilla run shows; the 1.15.2 smoke test's classes recur in both arms",
+    "shipyards": "the shortfall persists: the canon's world shipyard levels 0.2-0.5 x vanilla's in 1900 and 1936 (F315), Britain's available supply-ship pool below vanilla's; 1.15.3's module gating and extra naval administration move both arms alike",
+    "gdp": "world GDP at the end 0.85-1.05 x this vanilla run (1.2.d5.1 measured 0.94 x vanilla 1.15.2 over six runs, F314; one run's spread is wide)",
+    "power_plants": "power-plant levels in the canon as on 1.15.2 (the 1.15.3 term held out); vanilla 1.15.3 builds more power plants in industrial states than vanilla 1.15.2 did",
+    "game": "the 1836.4.1 leg in about 5 minutes; each century 2.8-3.4 h"
+  },
+  "_stop_rule": "none: a fixed-setup batch, every run plays to its date; no stop watcher.",
+  "_cost": "1 x 1836 -> 1836.4.1 + 2 x 1836 -> 1936, about 6.5 hours",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Filter error.log by POSITION from each run's own first line, and judge vanilla's noise classes against the vanilla run.",
+    "Every vanilla reference (VANILLA_REF, the wages, the noise catalogue) is 1.15.2's: read the canon against THIS session's vanilla run."
+  ],
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1", "1890.1.1", "1900.1.1", "1910.1.1", "1920.1.1", "1930.1.1", "1935.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 330
+  },
+  "setups": {
+    "vanilla_1836": { "kind": "control" },
+    "vanilla": { "kind": "control" },
+    "canon": { "kind": "config", "config": "config/mod_config.1.2.d5.2.json" }
+  },
+  "runs": [
+    { "setup": "vanilla_1836", "until": "1836.4.1", "autosave_interval": "monthly", "timeout_minutes": 30 },
+    { "setup": "vanilla", "until": "1936.1.1", "timeout_minutes": 480 },
+    { "setup": "canon", "until": "1936.1.1", "timeout_minutes": 480 }
+  ]
+}
