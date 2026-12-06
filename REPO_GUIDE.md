@@ -1857,6 +1857,16 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   wage rate and its market's prices; pays < 0.8, loses > 1.2); the losing levels' weekly cost; adoption of methods that add an input the market
   is short of. Needs summaries written with `save_state_summary.mjs --buildings` from kept saves; a leg's label is its `setup` in markets_all.tsv.
   The per-state reading of the automation-under-shortage check (§10.140).
+- **`ledger/wage_response/`** (2026-12-06, F323): the wage-response reader, per BUILDING by id from KEPT saves (a batch run with `-KeepSaves`;
+  monthly saves for the back-and-forth reading). `extract.mjs <save.v3|melt.txt> <out.json.gz>` streams one save into buildings (type,
+  state, levels, staffing in levels, salary rate, ledger), each state's workforce and free labour (peasants + no workplace) and, per
+  workplace, workforce, wealth, job satisfaction and radicals (`loyalists_and_radicals` × 100,000, and people in pops more than half
+  radical) — run it on the parent save too; `extract_session.mjs <session> [run regex]` does every kept save of a session into
+  `$WAGE_EXT` (default `_score_work/wage_ext`), d_<game date>.json.gz per run; `resp.mjs --parent <p.json.gz> <label>=<run dir> …` (first
+  label the control; `OFFS` months, default 6,12,24): the target groups (understaffed where a 10% raise pays by the user's rule, by state
+  labour class), raise share, staffing gained, precision of the raises, wage level and composition by class, monthly reversals, radicals
+  by group; `table.mjs --p1906 … --p1916 … <arm>=<dir06>,<dir16> …` one row per arm on two saves; `macro.mjs <label>=<session>/<run> …`
+  (`AT=<date>`) world and leaders' GDP and base wage from the harvest summaries. `lib.mjs` holds the classification.
 - **`ledger/misplaced_capital.mjs`** — misplaced capital: each year's new capital's expected payback against the country's best sector
   (fine ≤ 1.5× · a bit ≤ 3× · gross > 3× or loss-making) on ALL / OPEN / VALID benchmarks (VALID needs v15); infrastructure, shipyards,
   trade centres, government buildings and gold exempt, military measured. `--batch label:session[,session][:setup] [--json <file>]`
