@@ -13,6 +13,12 @@ ruling or by order · **RESEARCH** = an unexplained measurement · **DEFECT** = 
 
 ## The order (from ROADMAP and the user's rulings; updated 2026-11-21)
 
+**Since 2026-12-06 the order is ROADMAP's "The plan for December 2026":**
+- mod 1.1.3 (the 1.15.3 hotfix and the shipyards) on the evening of 12-06 or the morning of 12-07;
+- mod 1.2 in one to two weeks: the `1.2.dN` canon, a wage rework, cheaper automation inputs, and the AI levers.
+
+Claude's proposed additions there (a–k) wait on the user. The lines below are the history up to then.
+
 **The canon is `1.2.d2` (2026-11-24, §10.133, §10.134), not yet played.** Books are numbered `major.minor.dN` from here, the number the user's decision.
 
 **Now (the user, 2026-11-21):** the vanilla 1.15.2 reference is done (F274), the same-book machinery merged and proven (F275), the
