@@ -16,8 +16,8 @@ renumber or retitle them.
 
 ## The plan for December 2026 (the user, 2026-12-06) — the guideline for the next weeks
 
-This section replaces the release dates and orderings below wherever they disagree. The user's plan is ruled. The additions after it
-are Claude's proposals from the same planning session. Each one stays a proposal until the user rules on it (CLAUDE.md §5.1 rule 13).
+This section replaces the release dates and orderings below wherever they disagree. The user's plan is ruled, and so are Claude's
+additions from the same session, in the user's answers (§10.142).
 
 ### The user's plan (ruled 2026-12-06)
 
@@ -33,80 +33,59 @@ are Claude's proposals from the same planning session. Each one stays a proposal
 4. AI levers, so that the AI does best under items 1–3. Kuromi's AI is retried first, then adapted. The minimum is profit-following
    method choice and construction choice.
 
-### Additions proposed by Claude (2026-12-06, not ruled)
+### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)
+
+**The goals that govern the calibration** (§10.142 items 1–2):
+- **The three Principal Main Design Goals:**
+  1. world GDP close to vanilla in the early and the late game (a vanilla reference);
+  2. no capital abundance, the hoard first and U\* second (independent of vanilla);
+  3. old rungs outcompeted, dying or shrinking (independent of vanilla).
+- **Below them, a separate goal of the mod's own: automation pays at building level.** In the high-tech majors, mid-game wages should
+  generally make mid-game automation profitable at building level, and late-game wages late-game automation.
+  - Where this fails, act: automation is made cheaper in input goods (1.2 item 3).
+  - Where it holds, leave it.
+  - It is measured on the version that directly precedes the change.
 
 **For 1.1.3**
-- **a. The shipyard defect has no diagnosed cause yet.** The desire 2000 of §10.141 was in all five arms of F324. Britain still built a
-  quarter to a half of vanilla's shipyards at every date, as in the canon before it. The shortage is older than 1.2 (F315's addendum:
-  mod 1.1 and 1.1.1 ran 0.6–0.7× vanilla's supply-ship pool). The 1.1 line plays a different book (`697d4869`, desire ladder
-  1000 / 1000 / 3000 / 5000, shipyard at vanilla's 1000), so a fix needs a diagnosis on that book first, for example continuation legs
-  from mod 1.1.1 saves. If no cause is found in time: ship 1.1.3 with the hotfix alone, and put the shipyard fix into 1.1.4 or 1.2. The
-  fix also moves the 1.1 line's balance a little. Its test is then a short probe beside vanilla, and the change note says what was
-  tested (the hotfix rule).
-- **b. Game 1.15.3 is not installed yet.** It has been queued on Steam since 2026-12-03 (build 26763837 → 27028128). The update pass:
-  1. install it and snapshot it to `C:\claude-code\vic3_game_1.15.3`;
-  2. run `tools/game_diff.mjs` against 1.15.2;
-  3. open the register `GAME_UPDATE_1_15_3.md`;
-  4. re-merge the owned vanilla files, which otherwise freeze 1.15.3's fixes for players (the notes-based list of 2026-12-03:
-     company types, history, state traits, static modifiers, `00_liberalism`);
-  5. put every vanilla AI change to the user as a question (named on 12-03: power-plant private construction, trade-centre
-     auto-expansion, the company rebalance, splinter armies, ship modules gated on technology);
-  6. replay the canon chain on 1.15.3;
-  7. run a ten-year smoke test beside vanilla and read `error.log` class by class (§2.12);
-  8. release through the `release` skill.
+- **Shipyards: today goes to finding the cause.** Supply ships and actual navy ships share it: something is wrong with shipyard
+  construction and operation. The diagnosis runs in a session of its own, after the n = 1 on game 1.15.3 (vanilla against the
+  canon).
+- **Game 1.15.3:** the user installs it once nothing more is to be read under 1.15.2 (likely nothing). Then comes the update pass:
+  1. a snapshot to `C:\claude-code\vic3_game_1.15.3` and `tools/game_diff.mjs` against 1.15.2;
+  2. the register `GAME_UPDATE_1_15_3.md`;
+  3. the owned vanilla files re-merged. The notes-based list of 2026-12-03: company types, history, state traits, static modifiers,
+     `00_liberalism`;
+  4. every vanilla AI change put to the user as a question;
+  5. the canon chain replayed;
+  6. the n = 1 against vanilla, with `error.log` read class by class (§2.12);
+  7. release through the `release` skill.
 
 **For 1.2**
-- **c. Game version.** 1.2 is built on 1.15.3. Every 1.2 measurement so far (F283–F324) is on 1.15.2, and runs pool only within one game
-  version (§3.5). Two things are needed:
-  - every 1.2 book rebuilt on 1.15.3;
-  - a vanilla 1.15.3 reference. Either eight centuries (about a day of machine time), or a ruling that the 1.15.2 reference stands if
-    the diff shows no economic change.
-- **d. Shipyards and the navy in 1.2.** The 1.1.3 fix carries into the 1.2 book. Shipyards are short in every 1.2 arm (F324). The 1.2 world
-  fields 0.65× vanilla's ships, with no dreadnought (F318). The technology pass left the military tree behind its anchors everywhere.
-- **e. Order and machine time.** The AI levers move world GDP the most: from +12% to +46% over vanilla (F319, F324). The material
-  cooling (`cost1`, C) therefore comes after the AI, wage and automation choices, not before. Proposed order:
-  1. the wage and automation designs ruled;
-  2. one decision batch on 1.15.3: the AI candidates on the book carrying items 2–3, including a Kuromi retry and `1.2.d6e`
-     (F322's `pf2`, the number the user's);
-  3. one or two material iterations on the loss (2+1);
-  4. the final fixed batch.
-
-  A century takes about 3–3.5 h, so five arms × five runs take about three days. Two weeks hold about three such batches, so each batch
-  needs its go-ahead quickly.
-- **f. Items 2–3 need design rulings before building.**
-  - **Wages.** F323's proposal: employment fraction 0.8, raise and hire lines 0.10, cut 0.09, and the standard-of-living raise line at
-    0.7 / 0.5 (addendum 3). F323 also found that raises buy only 4–13% more staffing, all of it from other buildings, and draw no
-    migration in two to four years. So the wage rework helps chiefly by making automation pay.
-  - **Automation.** To rule:
-    - which methods: the factory automation lines only, or also vanilla's extraction and agricultural automation;
-    - how much cheaper (F323: automation needs wages about 2.8× higher in labour-short states);
-    - one uniform rule, not per-method fitting (§2.5), and no money printers.
-
-    The measure is the §10.140 check.
-- **g. Readers owed before the batches, now that none plays:**
-  - the automation-adoption reader (`automation_share.mjs`, asked for on 2026-12-02);
-  - the §10.140 reader;
-  - `military_size.mjs` beside `supply_ships.mjs`;
-  - free disk space before the long batches. The archiver's floor voided F323's round 4 and its `w7` leg.
-- **h. Play time.** Play time is not read during the iterations (§10.123), but 1.2 needs one wall-clock reading against same-days
-  vanilla (the +10% budget, §3.4); the tiered deposits add buildings. The final batch can alternate with the vanilla 1.15.3 reference
-  and give both at once.
-- **i. Release work for 1.2:**
-  - the five public texts (`release_notes/1.2/`), the largest changelog since 1.0;
-  - `KNOWN_ISSUES.md` rewritten for 1.2;
-  - the open items tagged FOR 1.2, each to be ruled in or out:
-    - industry names in the research labels, in every language;
-    - the tropical entries' text;
-    - the technology-tooltip check;
-    - Pumping Engines' text and icon;
-    - concluded research entries out of the journal list;
-    - the State Assets compatibility signal;
-    - the script performance audit;
-    - the mandated looms check;
-    - the university entries (§10.131).
-- **j. Possibly dropped from 1.2:** the AI-value pass against misplaced capital (§10.121.2), unless it fits into item 4.
-- **k. Mod 1.3.** "Around 2026-12-20" (§10.110.1) now overlaps 1.2's window. Treaty ports, building groups, artisanal ownership and the AI
-  research-weight retune are "after 1.2, no release named" (§10.119). 1.3 needs a new date and a new content list.
+- **Game version:** 1.2 is built on 1.15.3. The 1.2 measurements made on 1.15.2 are kept, not re-made: given the scope of the changes,
+  any one of them very likely carries.
+- **Shipyards and the navy:** the 1.1.3 fix carries into the 1.2 book.
+- **Action point: a military-tree boost** (ruled for 1.2). F318: the 1.2 world fields 0.65× vanilla's ships with no dreadnought; the
+  technology pass left the military tree behind its anchors.
+- **Wages (item 2):** raised where labour is short, not through the low standard-of-living route. F323 addendum 3: the raise line at
+  0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises.
+- **Order:** the economy is reshaped significantly, so the features are finished first, then calibrated extensively. The AI levers move
+  world GDP the most (+12% to +46% over vanilla, F319, F324), so the material cooling comes after the AI, wage and automation choices.
+  A five-arm × five-run batch takes about three days.
+- **Readers owed before the batches:**
+  - `automation_share.mjs` (asked for on 2026-12-02);
+  - the §10.140 reader, which now carries the building-level automation goal;
+  - `military_size.mjs` beside `supply_ships.mjs`.
+- **Kept saves** (§10.142 item 8): every save except the latest of each run is deleted, over all history, after the user confirms the
+  inventory.
+- **Much later:** play time.
+- **The pre-release phase:**
+  - the five public texts;
+  - `KNOWN_ISSUES.md` rewritten;
+  - each small item tagged FOR 1.2 ruled in or out: the research labels' languages, the tropical entries' text, the tooltip check,
+    Pumping Engines' text and icon, concluded entries out of the journal list, the State Assets signal, the script performance audit,
+    the mandated looms, the university entries;
+  - the misplaced-capital AI-value pass (§10.121.2), if it fits.
+- **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
 
 ---
 

@@ -109,6 +109,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1, F310 §5); arcades 1,500 laborers / 2,600 clerks; no output boost (a centre earns nothing on its extra services, F309 §8) ; .2 (2026-11-28, after F310–F312): factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points, method weights only on the two passenger carriages (20,000 each) | in force; .3: the canon since 2026-11-28 `1.2.d5.1` (`4cef9fda`), 1.2.d5's book with the power lines' engines fixed (L59); not measured |
 | 10.140 | a standing check: in a labour-short high-tech country almost any automation must be very good economically at building level, i.e. wages must rise enough under shortage; read in every batch until the 1.2 config-tuning arc ends and on every game update | in force; the reader to build (F313 the first reading) |
 | 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (shipyards are exempt, §10.92.1; the tiered books build a fifth to a half of vanilla's, F315); supply ships an adequacy reading tracked in every batch (`supply_ships.mjs`), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
+| 10.142 | The December plan's rulings: three Principal Main Design Goals (GDP near vanilla early and late; no capital abundance, the hoard first and U\* second; old rungs outcompeted); automation paying at building level as a separate, smaller goal of the mod's own, acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low standard-of-living route; shipyards and the navy share one cause, diagnosed after the 1.15.3 n = 1, and a military-tree boost for 1.2; 1.15.2 measurements kept; no mod 1.3 planned; every save but each run's latest deleted | in force |
 
 ---
 
@@ -7195,3 +7196,37 @@ adequate supply a tracked metric (although not adding to the loss or usual ledge
    the AVAILABLE pool at the end (and every year from save summaries v21 on), the assigned ships beside it, the runs and run-years under a line
    (1,000 by default: F315's "near zero"; Claude's proposal, not ruled), and the shipyard and naval-logistics levels at 1880, 1906 and 1936. Older runs
    are read from their melted kept save (end state only). Read in every batch report beside the register (CLAUDE.md §3.3).
+
+## 10.142 — The December plan's rulings: the principal goals, building-level automation, wages, shipyards and the navy (2026-12-06)
+
+These rulings were made in a planning session after F324 (ROADMAP "The plan for December 2026"). The user's answers to Claude's
+proposed additions follow, item by item.
+
+1. **The three Principal Main Design Goals.** The user ranks them above every other goal:
+   - (a) world GDP close to vanilla in the early game and in the late game. Its type is a vanilla reference;
+   - (b) no capital abundance: the hoard first, U\* second. Its type is independent of vanilla;
+   - (c) old rungs are outcompeted, and die or shrink. Its type is independent of vanilla.
+2. **Automation pays at building level: a separate, explicit design goal.** Like U\*, it has no vanilla reference. It ranks somewhat
+   below the three principal goals. In the high-tech majors:
+   - mid-game wages should generally make mid-game automation profitable at building level;
+   - late-game wages should make late-game automation profitable at building level.
+
+   The intervention follows the goal. Where the goal fails, act, by making automation cheaper in input goods (the plan's item 3). Where
+   it holds, leave things as they are. The goal is measured on the version of the mod that directly precedes the change. This gives the
+   §10.140 check its aim.
+3. **Wages.** The solution raises wages where labour is short. It does not raise them through the low standard-of-living route (F323
+   addendum 3: a raise line at 0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises).
+4. **Shipyards and the navy share one cause.** The user: supply ships and actual navy ships share the cause; *"something's wrong with
+   shipyard construction and operation."* That cause is diagnosed in a session of its own, after the n = 1 on game 1.15.3 (vanilla
+   against the canon), and fixed for mod 1.1.3. **A military-tree boost is an action point for mod 1.2.**
+5. **Game 1.15.3.**
+   - The user installs it once nothing more is to be read under 1.15.2 (likely nothing).
+   - The 1.2 measurements made on 1.15.2 are not re-made. They do not carry over exactly, but given the scope of the changes, any one
+     measurement very likely carries.
+6. **Order.** Mod 1.2 is a significant reshape of the economy. It needs extensive calibration after its features are done.
+7. **Deferred or dropped:**
+   - play time is read much later;
+   - the release work (texts, known issues, the small items tagged FOR 1.2) belongs to the pre-release phase;
+   - **no mod 1.3 is currently planned.**
+8. **Kept saves.** Every save except the latest of each run is deleted, over all history. This amends CLAUDE.md §5.1 rule 8, which kept
+   the save archives. Sessions themselves are still never deleted.

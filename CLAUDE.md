@@ -506,6 +506,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.139 | `1.2.d5` canonised: street lighting that pays the urban centre — gas 0.1 coal → 5 services, −250 laborers; electric 0.5 coal → 10 services + 1 electricity, 50 engineers, −500 laborers (.1: the coal cut from 0.25 / 1 the same day, F310 §5); arcades 1,500 laborers / 2,600 clerks / 1,000 shopkeepers; no output boost (a centre’s services revenue does not answer its own output, F309 §8); .2 (2026-11-28, F310–F312): the cooling for the profit-following AI — factories `cost1` 1.5, the sixteen farms, ranches, vineyards and plantations at 400 points (vanilla 200), method weights only on the two passenger carriages, 20,000 each | in force; .3 (2026-11-28): `1.2.d5.1` (`4cef9fda`), the same book built with the power lines' engines where the game reads them (landmine L59), the canon since 2026-11-28; not measured |
 | 10.140 | a standing check: in a labour-short high-tech country almost any automation must be very good economically at building level, so wages must rise enough under shortage; read in every batch until the 1.2 config-tuning arc ends, and on every game update | in force; the reader to build (§3.3; F313 the first reading) |
 | 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (exempt, §10.92.1; the tiered books built a fifth to a half of vanilla's shipyards, F315); supply ships an adequacy reading in every batch (`supply_ships.mjs`, §3.3), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
+| 10.142 | the December plan: three Principal Main Design Goals — GDP near vanilla early and late (vanilla reference), no capital abundance (the hoard first, U* second), old rungs outcompeted (both independent of vanilla); below them, automation paying at building level in the high-tech majors (mid-game wages → mid-game automation, late → late), acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low-SoL route; shipyards and the navy one cause, diagnosed after the 1.15.3 n = 1; a military-tree boost for 1.2; no mod 1.3 planned; only each run's latest save kept | in force (ROADMAP "The plan for December 2026") |
 
 ---
 
@@ -548,6 +549,10 @@ the stop watcher ends a 2+1 book on a run past the barrier. T0–T3 and the old 
 `tools/testbed/ledger/lib_industries.mjs`. A "broken by stall / runoff" in a session read before that date is the old form's verdict.
 
 **The principle.**
+0. **The three Principal Main Design Goals** (§10.142, 2026-12-06) rank above every other line: world GDP close to vanilla in the early
+   and the late game (a vanilla reference); no capital abundance, the hoard first and U* second; old rungs outcompeted, dying or shrinking
+   (both independent of vanilla). Below them, a separate goal of the mod's own, like U*: in the high-tech majors mid-game wages make
+   mid-game automation profitable at building level, and late-game wages late-game automation (the §10.140 check reads it).
 1. **The important goals are levels of the mod's own**, worded in absolute percentages. They do not move when vanilla moves on a new game
    version, and that vanilla crosses a line says nothing about the line.
 2. **Goals in reference to vanilla are generally less important; of them only world GDP ÷ vanilla is an important target**, because
@@ -1089,9 +1094,9 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
    the mod is rebuilt before every run, so an edit splits the arms (L10). Queue it until `SCHEDULE DONE`; run `preflight.ps1 -RepoOnly` before
    committing any testbed script while a batch plays.
 8. **Every session that ran gets a `VERDICT.md`** (with the session) and a row in the committed `tools/testbed/SESSION_VERDICTS.md` before the
-   handover is written. **Sessions are never deleted**, nor the kept save archives (`tools/testbed/saves_*/`, `saves_debut/` above all; only
-   `_score_work/` is scratch) — gitignored is not backed up, and a session is a historical observation that no re-run reproduces. Short of disk,
-   ask and propose archiving.
+   handover is written. **Sessions are never deleted** — gitignored is not backed up, and a session is a historical observation that no re-run
+   reproduces. **Saves: only each run's latest is kept** (§10.142 item 8, 2026-12-06, amending the earlier rule that kept every save archive);
+   any other deletion, and anything short of disk, is asked first.
 9. **Record every batch in `FINDINGS.md`** in the same pass: claim and effect size, arms / n / span / session, the numbers in full, the confidence and
    an explicit "what it does NOT say". Check the next F-number at the moment of writing.
 
