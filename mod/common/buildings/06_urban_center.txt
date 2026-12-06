@@ -283,17 +283,7 @@ building_power_plant = {
 			add = 4000
 		}
 
-		# Favor industrialized and populous states, where electricity demand will follow
-		add = {
-			value = pmr_manufacturing_levels_nc
-			multiply = 100
-			multiply = {
-				value = state_population
-				divide = 1000000
-				max = 2
-			}
-			max = 8000
-		}
+		# PM & Tech Rehaul: vanilla 1.15.3's term favouring industrialized, populous states is held out - the power plant keeps 1.15.2's desire (BALANCE_FRAMEWORK §10.143)
 
 		if = {
 			limit = {

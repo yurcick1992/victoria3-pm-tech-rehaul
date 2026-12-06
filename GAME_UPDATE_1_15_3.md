@@ -76,9 +76,9 @@ Interface 10, Modding 8, Bugfixes 24.
   the diff: `ai_value` + `state_has_building_group_levels(bg_manufacturing)` × 100 × population ÷ 1M (at most 2), at most 8,000) · it counts
   the crafts (`bg_pmr_crafts` sits under light industry under manufacturing): landmine L48 failed the first build. The standing rule (§10.109.4:
   vanilla's group level counts take the crafts out, by native counts) applies: `emit_vanilla_refs.mjs` G8 rewrites the count to
-  `pmr_manufacturing_levels_nc` (manufacturing minus craft levels), in the build's own copy of `06_urban_center.txt`; TIER_REFERENCE_AUDIT G8 ·
-  DONE (the crafts-out form). **Whether the AI change passes through is Q1** (it is a vanilla AI change that touches us: our power plant costs
-  4 × vanilla's, §10.89.1, and the dams compete with it).
+  `pmr_manufacturing_levels_nc` (manufacturing minus craft levels), in the build's own copy of `06_urban_center.txt` (commit `346c5eff`).
+  **Superseded by Q1's ruling the same day (§10.143): the term is held out** — G8 removes it, one asserted match, and the power plant's block
+  equals vanilla 1.15.2's but for our 1,600-point cost (checked by diff on the canon's build); TIER_REFERENCE_AUDIT G8 · DONE.
 
 **Engine and content changes, no coupling to the economy (phase 3: unchanged):**
 - **X30** · N · two treaty articles, Become Protectorate and Become Tributary, with the AI's `ai_become_subject_value` (Features 1, Modding 3) ·
@@ -143,6 +143,7 @@ Interface 10, Modding 8, Bugfixes 24.
   us, and discuss details if they do"*. It touches us: power plants cost 1,600 points in the mod (4 × vanilla, §10.89.1), so the desire pulls
   more private capital per plant; the dams compete with coal plants for the same demand; power plants are exempt infrastructure whose AI
   value is set to get them built (§10.92.1). Options: (a) pass it through with the crafts out (built); (b) hold vanilla 1.15.2's desire.
-  Recommendation (a) · OPEN.
+  Recommendation (a) · **RULED 2026-12-06: (b), hold 1.15.2's desire** (BALANCE_FRAMEWORK §10.143); built (X20).
 - **Q2** · the n = 1's arms · which mod arm plays beside vanilla 1.15.3: the 1.1 book (`697d4869`, what 1.1.3 ships) or the canon
-  `1.2.d5.2`, or both; with the control leg of X43 · OPEN.
+  `1.2.d5.2`, or both; with the control leg of X43 · **RULED 2026-12-06: the canon `1.2.d5.2` against vanilla 1.15.3, n = 1 each, with the
+  control leg** (the user's go-ahead in the same answer, about 6.5 h).

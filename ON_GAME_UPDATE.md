@@ -127,8 +127,9 @@ none owned by a book without the fields that ask for them:
 **`common/buildings/01_industry.txt`, `06_urban_center.txt`** (2) — `build.ps1`; the power plant's cost by `emit_building_costs.mjs`.
 - *What:* each tiered industry's vanilla building block is replaced by its rungs (16 industries in 01, the art academy in 06); every other block is
   copied verbatim. In 06 the power plant's `required_construction` becomes 1,600 (§10.89.1: 4 × vanilla's `construction_cost_medium`, 400); the
-  line's comment names vanilla's value. Since game 1.15.3 `emit_vanilla_refs.mjs` also transforms the build's own copy of 06: the power plant's
-  `ai_value` counts the state's manufacturing levels, crafts out (TIER_REFERENCE_AUDIT G8; the snippet asserts one match).
+  line's comment names vanilla's value. Since game 1.15.3 `emit_vanilla_refs.mjs` also transforms the build's own copy of 06: vanilla 1.15.3's
+  power-plant `ai_value` term on the state's manufacturing levels is removed, so the desire stays 1.15.2's (BALANCE_FRAMEWORK §10.143,
+  TIER_REFERENCE_AUDIT G8; the snippet asserts one match, so a vanilla rewrite of the block stops the build).
 - *Breaks:* a renamed or moved vanilla building the config names throws. A rung is generated from config fields (group, icon, city type, cost,
   ownership type, background, the industry-ban `possible`, the coastal `potential`): any other field a patch adds to a tiered vanilla building — a
   conditional `ai_value`, `unique`, a new `potential` — does not reach the rungs (a new DLC gate does fail the build, through L39). If vanilla's

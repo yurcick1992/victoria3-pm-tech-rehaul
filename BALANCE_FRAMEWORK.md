@@ -110,6 +110,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.140 | a standing check: in a labour-short high-tech country almost any automation must be very good economically at building level, i.e. wages must rise enough under shortage; read in every batch until the 1.2 config-tuning arc ends and on every game update | in force; the reader to build (F313 the first reading) |
 | 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (shipyards are exempt, §10.92.1; the tiered books build a fifth to a half of vanilla's, F315); supply ships an adequacy reading tracked in every batch (`supply_ships.mjs`), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
 | 10.142 | The December plan's rulings: three Principal Main Design Goals (GDP near vanilla early and late; no capital abundance, the hoard first and U\* second; old rungs outcompeted); automation paying at building level as a separate, smaller goal of the mod's own, acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low standard-of-living route; shipyards and the navy share one cause, diagnosed after the 1.15.3 n = 1, and a military-tree boost for 1.2; 1.15.2 measurements kept; no mod 1.3 planned; every save but each run's latest deleted | in force |
+| 10.143 | Game 1.15.3's power-plant AI desire (manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire (our plant costs 4 × vanilla's, the dams compete with it) | in force; built (emit_vanilla_refs G8), from mod 1.1.3 and the canon's 1.15.3 build |
 
 ---
 
@@ -7233,3 +7234,15 @@ proposed additions follow, item by item.
    **Done 2026-12-06 on the user's yes:** 1,988 saves (63.8 GB) were deleted, keeping the newest save by file time of each of the 1,223
    session runs and of the five archives (`saves_debut`, `saves_playtest_rubber`, `saves_x10_1925`, `saves_x10_extra`, `vic3_paused_saves`).
    About 2.1 GB of melted and gamestate copies in `saves_debut` and `saves_x10_1925` were left. C: went from 42 GB free to 102 GB.
+
+## 10.143 — Game 1.15.3's power-plant AI desire held out (2026-12-06)
+
+Game 1.15.3 adds a term to the power plant's `ai_value` ("private construction now favors building power plants in industrialized,
+populous states"): the state's manufacturing levels × 100 × its population in millions (at most 2), at most +8,000 (GAME_UPDATE_1_15_3
+X20). It is a vanilla AI change that touches us: the mod's power plant costs 1,600 points (4 × vanilla, §10.89.1), and the dams compete
+with it for the same demand. Offered: (a) pass it through with the crafts taken out of the count (§10.109.4), as first built; (b) hold
+vanilla 1.15.2's desire. **The user chose (b)** (2026-12-06, the 1.15.3 pass, Q1).
+
+Built: `emit_vanilla_refs.mjs` G8 removes the term from the build's own copy of `common/buildings/06_urban_center.txt` (one asserted
+match; TIER_REFERENCE_AUDIT G8), so the power plant's desire is 1.15.2's in every book. It applies from mod 1.1.3 and the canon's build
+on 1.15.3; no book field changes.
