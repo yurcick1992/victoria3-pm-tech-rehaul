@@ -6,6 +6,13 @@ state_trait_zagros_mountains = {
 		state_construction_mult = -0.1
 		state_infrastructure_mult = -0.1
 	}
+
+	technology_modifier = {
+		technologies = { dynamite }
+		modifier = {
+			state_construction_mult = 0.05
+		}
+	}
 }
 
 state_trait_alborz_mountains = {
@@ -14,6 +21,13 @@ state_trait_alborz_mountains = {
 	modifier = {
 		state_construction_mult = -0.1
 		state_infrastructure_mult = -0.2
+	}
+
+	technology_modifier = {
+		technologies = { dynamite }
+		modifier = {
+			state_construction_mult = 0.05
+		}
 	}
 }
 
@@ -48,6 +62,13 @@ state_trait_baluchistan_mountains = {
 	modifier = {
 		state_construction_mult = -0.2
 		state_infrastructure_mult = -0.2
+	}
+
+	technology_modifier = {
+		technologies = { dynamite }
+		modifier = {
+			state_construction_mult = 0.05
+		}
 	}
 }
 
@@ -129,6 +150,13 @@ state_trait_mount_lebanon = {
 		state_construction_mult = -0.05
 		state_infrastructure_mult = -0.05
 		building_silk_plantation_throughput_add = 0.15
+	}
+
+	technology_modifier = {
+		technologies = { dynamite }
+		modifier = {
+			state_construction_mult = 0.05
+		}
 	}
 }
 

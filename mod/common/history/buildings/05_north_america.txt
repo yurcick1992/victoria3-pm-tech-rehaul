@@ -297,6 +297,30 @@
 				activate_production_methods={ "pm_main_artillery_cannons" "pm_automation_disabled"  }
 			}
 			create_building={
+				building="building_arms_industry"
+				add_ownership={
+					building={
+						type="building_financial_district"
+						country="c:USA"
+						levels=1
+						region="STATE_NEW_YORK"
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_main_arms_muskets" "pm_automation_disabled"  }
+			}
+			create_building={
+				building="building_munition_plant"
+				add_ownership={
+					country={
+						country="c:USA"
+						levels=1
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_main_munition_percussion_caps" "pm_automation_disabled"  }
+			}
+			create_building={
 				building="building_port"
 				add_ownership={
 					country={
@@ -323,7 +347,7 @@
 					building={
 						type="building_food_industry"
 						country="c:USA"
-						levels=8
+						levels=9
 						region="STATE_NEW_YORK"
 					}
 				}
@@ -357,23 +381,6 @@
 				}
 				reserves=1
 				activate_production_methods={ "pm_horizontal_drawer_cabinets" "pm_professional_bureaucrats" "pm_secular_bureaucrats" }
-			}
-			create_building={
-				building="building_arms_industry"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:USA"
-						levels=2
-						region="STATE_VIRGINIA"
-					}
-					country={
-						country="c:USA"
-						levels=1
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_arms_muskets" "pm_automation_disabled"  }
 			}
 			create_building={
 				building="building_iron_mine_atmospheric_engine_pump"
@@ -499,7 +506,7 @@
 					building={
 						type="building_food_industry"
 						country="c:USA"
-						levels=4
+						levels=3
 						region="STATE_VIRGINIA"
 					}
 				}
@@ -1547,6 +1554,17 @@
 				reserves=1
 				activate_production_methods={ "pm_saw_mills"  "pm_no_equipment" "pm_road_carts" "pm_hardwood" }
 			}
+			create_building={
+				building="building_arms_industry"
+				add_ownership={
+					country={
+						country="c:USA"
+						levels=1
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_main_arms_muskets" "pm_automation_disabled"  }
+			}
 		}
 	}
 	s:STATE_MARYLAND={
@@ -1693,6 +1711,19 @@
 				reserves=1
 				activate_production_methods={  "pm_sheep_farms" "pm_standard_fences" "pm_unrefrigerated" "pm_open_air_stockyards" }
 			}
+			create_building={
+				building="building_explosives_factory"
+				add_ownership={
+					building={
+						type="building_explosives_factory"
+						country="c:USA"
+						levels=1
+						region="STATE_DELAWARE"
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_main_explosives_leblanc_process"  }
+			}
 		}
 	}
 	s:STATE_PENNSYLVANIA={
@@ -1776,18 +1807,6 @@
 				}
 				reserves=1
 				activate_production_methods = { "pm_main_furniture_lathe"  "pm_automation_disabled" "pm_luxury_furniture_furniture_t1" }
-			}
-			create_building={
-				building="building_munition_plant"
-				add_ownership={
-					country={
-						country="c:USA"
-						levels=1
-					}
-				}
-				subsidized=yes
-				reserves=1
-				activate_production_methods={ "pm_main_munition_percussion_caps" "pm_automation_disabled"  }
 			}
 			create_building={
 				building = "building_glassworks_leaded_glass"
@@ -1925,20 +1944,6 @@
 				activate_production_methods={ "pm_saw_mills"  "pm_no_equipment" "pm_road_carts" "pm_hardwood" }
 			}
 			create_building={
-				building="building_explosives_factory"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:USA"
-						levels=1
-						region="STATE_PENNSYLVANIA"
-					}
-				}
-				subsidized=yes
-				reserves=1
-				activate_production_methods={ "pm_main_explosives_leblanc_process"  }
-			}
-			create_building={
 				building="building_motor_industry"
 				add_ownership={
 					company={
@@ -1956,7 +1961,7 @@
 					building={
 						type="building_food_industry"
 						country="c:USA"
-						levels=8
+						levels=7
 						region="STATE_PENNSYLVANIA"
 					}
 				}
@@ -2058,6 +2063,19 @@
 				}
 				reserves=1
 				activate_production_methods={ "pm_saw_mills"  "pm_no_equipment" "pm_road_carts" "pm_hardwood" }
+			}
+			create_building={
+				building="building_arms_industry"
+				add_ownership={
+					building={
+						type="building_financial_district"
+						country="c:USA"
+						levels=1
+						region="STATE_NEW_JERSEY"
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_main_arms_muskets" "pm_automation_disabled"  }
 			}
 		}
 	}
@@ -2432,7 +2450,7 @@
 					building={
 						type="building_food_industry"
 						country="c:USA"
-						levels=4
+						levels=5
 						region="STATE_MASSACHUSETTS"
 					}
 				}

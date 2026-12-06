@@ -917,7 +917,7 @@
 				add_ownership={
 					country={
 						country="c:MOR"
-						levels=2
+						levels=3
 					}
 				}
 				reserves=1
@@ -1186,7 +1186,7 @@
 				add_ownership={
 					country={
 						country="c:MAS"
-						levels=2
+						levels=3
 					}
 				}
 				reserves=1
@@ -1322,7 +1322,7 @@
 				add_ownership={
 					country={
 						country="c:CON"
-						levels=2
+						levels=3
 					}
 				}
 				reserves=1

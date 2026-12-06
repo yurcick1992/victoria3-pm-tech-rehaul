@@ -278,6 +278,13 @@ const SPEC = {
     crafts: true,
     snips: [{ re: /country_has_building_group_levels\s*=\s*\{\s*type\s*=\s*scope:ig\.var:promised_building_group\s*value\s*>=\s*(scope:ig\.var:building_group_level_increase)\s*\}/g,
       to: (_, tgt) => `scope:ig.building_group_levels_existing >= ${tgt}`, n: 1 }], n: 0 },
+  // ---- G8: game 1.15.3's power-plant AI desire ("private construction favors power plants in industrialized, populous states"): the
+  //      state's manufacturing levels × 100 × population (≤ 2M) ÷ 1M, ≤ 8,000; crafts out as G6 (GAME_UPDATE_1_15_3.md X20, landmine L48).
+  //      The file is the build's own copy (build.ps1 writes the owned urban-centre buildings first); emit_ai_value_adds runs after.
+  'common/buildings/06_urban_center.txt': {
+    crafts: true,
+    snips: [{ within: 'building_power_plant', re: /"state_has_building_group_levels\(bg_manufacturing\)"/g,
+      to: () => reg(VAL, 'pmr_manufacturing_levels_nc', manufacturingLevelsNc), n: 1 }], n: 0 },
   'common/laws/01_economic_system.txt': {                                                      // A17: the ban demolishes EVERY rung
     snips: [{ re: /if\s*=\s*\{\s*limit\s*=\s*\{\s*has_building\s*=\s*(building_[a-z_0-9]+)\s*\}\s*remove_building\s*=\s*\1\s*\}/g,
       to: (whole, k) => {

@@ -9,10 +9,11 @@ company_douro_wine_company = {
 
 	building_types = {
 		building_vineyard
-		building_food_industry_sweeteners
+		building_port
 	}
 
 	extension_building_types = {
+		building_food_industry_sweeteners
 		building_glassworks_leaded_glass
 		building_glassworks_crystal_glass
 		building_glassworks_houseware_plastics
@@ -767,6 +768,7 @@ company_pedro_domecq = {
 			region = STATE_LOWER_ANDALUSIA
 			building = building_vineyard
 			levels >= 5
+			is_incorporated = yes
 		}
 	}
 
@@ -907,11 +909,13 @@ company_hispano_suiza = {
 				region = STATE_CATALONIA
 				building = building_automotive_industry
 				levels >= 5
+				is_incorporated = yes
 			}
 			has_building_levels_in_state_region = {
 				region = STATE_CATALONIA
 				building = building_automotive_industry_mass_automobile_production
 				levels >= 5
+				is_incorporated = yes
 			}
 		}
 	}

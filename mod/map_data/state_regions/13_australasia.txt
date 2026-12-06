@@ -203,7 +203,7 @@ STATE_SOUTH_AUSTRALIA = {
         building_whaling_station = 2
         building_whaling_station_wooden_whaling_ships = 2
         building_whaling_station_steam_whaling_ships = 2
-        building_fishing_wharf = 8
+        building_fishing_wharf = 6
         building_fishing_wharf_fishing_trawlers = 6
         building_fishing_wharf_steam_trawlers = 6
     }

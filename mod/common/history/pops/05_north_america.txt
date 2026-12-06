@@ -82,8 +82,8 @@ POPS = {
 				culture = iroquoian
 				size = 8000
 			}
-			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 4800 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 11200 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 5400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 12600 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_VIRGINIA = { # population of VA proper minus Fairfax County, which had its population figures added to DC to inflate the pop count there
@@ -106,8 +106,8 @@ POPS = {
 				culture = afro_american
 				size = 312079
 			}
-			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 2400 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 5600 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 1800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 4200 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_ALASKA = {
@@ -830,7 +830,7 @@ POPS = {
 		region_state:USA = {
 			create_pop = {
 				culture = yankee
-				size = 1234496
+				size = 1236496
 			}
 			create_pop = {
 				culture = yankee
@@ -850,8 +850,8 @@ POPS = {
 				culture = afro_american
 				size = 43996
 			}
-			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 4800 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 11200 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 4200 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 9800 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_NEW_JERSEY = {
@@ -903,7 +903,7 @@ POPS = {
 		region_state:USA = {
 			create_pop = {
 				culture = yankee
-				size = 746484
+				size = 744484
 			}
 			create_pop = {
 				culture = afro_american
@@ -918,8 +918,8 @@ POPS = {
 				religion = catholic
 				size = 28400
 			}
-			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 2400 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 5600 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = yankee religion = protestant size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = yankee religion = protestant size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_NEW_HAMPSHIRE = {

@@ -447,6 +447,17 @@
 				}
 				activate_production_methods={ "pm_naval_fortification_basic"  }
 			}
+			create_building={
+				building="building_naval_administration"
+				add_ownership={
+					country={
+						country="c:FIN"
+						levels=1
+					}
+				}
+				reserves=1
+				activate_production_methods={ "pm_simple_sailor_recruitment" }
+			}
 		}
 	}
 	s:STATE_WEST_KARELIA={
@@ -733,7 +744,7 @@
 					building={
 						type="building_textile_mill"
 						country="c:RUS"
-						levels=46
+						levels=47
 						region="STATE_INGRIA"
 					}
 				}
@@ -806,7 +817,7 @@
 				add_ownership={
 					country={
 						country="c:RUS"
-						levels=14
+						levels=22
 					}
 				}
 				reserves=1
@@ -841,7 +852,7 @@
 					building={
 						type="building_food_industry"
 						country="c:RUS"
-						levels=8
+						levels=7
 						region="STATE_INGRIA"
 					}
 				}
@@ -941,7 +952,7 @@
 					building={
 						type="building_furniture_manufactory"
 						country="c:RUS"
-						levels=76
+						levels=74
 						region="STATE_MOSCOW"
 					}
 				}
@@ -997,7 +1008,7 @@
 					building={
 						type="building_food_industry"
 						country="c:RUS"
-						levels=40
+						levels=42
 						region="STATE_MOSCOW"
 					}
 				}
@@ -1223,7 +1234,7 @@
 					building={
 						type="building_furniture_manufactory"
 						country="c:RUS"
-						levels=36
+						levels=39
 						region="STATE_KIEV"
 					}
 				}
@@ -1810,7 +1821,7 @@
 				add_ownership={
 					country={
 						country="c:RUS"
-						levels=12
+						levels=19
 					}
 				}
 				reserves=1

@@ -247,11 +247,14 @@ company_allatini_mills = {
 
 	building_types = {
 		building_wheat_farm
-		building_rye_farm
+		building_food_industry_sweeteners
 	}
 
 	extension_building_types = {
-		building_food_industry_sweeteners
+		building_rye_farm
+		building_glassworks_leaded_glass
+		building_glassworks_crystal_glass
+		building_glassworks_houseware_plastics
 	}
 
 	possible_prestige_goods = {
@@ -607,6 +610,7 @@ company_tata = {
 company_sunhwaguk = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/korea_sunhwaguk.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -646,7 +650,7 @@ company_sunhwaguk = {
 	}
 
 	possible = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			state_region = {
 				is_homeland = cu:korean

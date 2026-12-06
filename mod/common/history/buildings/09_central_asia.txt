@@ -276,7 +276,7 @@
 					building={
 						type="building_food_industry"
 						country="c:RUS"
-						levels=26
+						levels=25
 						region="STATE_SAMARA"
 					}
 				}
@@ -341,7 +341,7 @@
 					building={
 						type="building_furniture_manufactory"
 						country="c:RUS"
-						levels=8
+						levels=7
 						region="STATE_SAMARA"
 					}
 				}
@@ -354,7 +354,7 @@
 					building={
 						type="building_textile_mill"
 						country="c:RUS"
-						levels=8
+						levels=7
 						region="STATE_SAMARA"
 					}
 				}

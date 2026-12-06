@@ -127,7 +127,8 @@ none owned by a book without the fields that ask for them:
 **`common/buildings/01_industry.txt`, `06_urban_center.txt`** (2) — `build.ps1`; the power plant's cost by `emit_building_costs.mjs`.
 - *What:* each tiered industry's vanilla building block is replaced by its rungs (16 industries in 01, the art academy in 06); every other block is
   copied verbatim. In 06 the power plant's `required_construction` becomes 1,600 (§10.89.1: 4 × vanilla's `construction_cost_medium`, 400); the
-  line's comment names vanilla's value.
+  line's comment names vanilla's value. Since game 1.15.3 `emit_vanilla_refs.mjs` also transforms the build's own copy of 06: the power plant's
+  `ai_value` counts the state's manufacturing levels, crafts out (TIER_REFERENCE_AUDIT G8; the snippet asserts one match).
 - *Breaks:* a renamed or moved vanilla building the config names throws. A rung is generated from config fields (group, icon, city type, cost,
   ownership type, background, the industry-ban `possible`, the coastal `potential`): any other field a patch adds to a tiered vanilla building — a
   conditional `ai_value`, `unique`, a new `potential` — does not reach the rungs (a new DLC gate does fail the build, through L39). If vanilla's
@@ -767,6 +768,14 @@ different versions are not comparable without saying so.
   1.15.2 vanilla batch of five centuries follows it as the new reference). The first session on it is `20261119_191707_g1152-smoke` (F273). Its vanilla reference, eight centuries
   `20261119_210048_g1152-vanilla8` (F274), replaced `VANILLA_REF`, `VANILLA_WALL_REF`, `measured_base_wages.json` and the noise catalogue on
   2026-11-20 (step 10); the older references stay under their version's name in `lib_runs.mjs`.
+  The last session on it is `20261206_104446_g1152-wage-probe4` (ended 11:07 local on 2026-12-06).
+- **1.15.3** — released 2026-12-01 (notes checksum `c055`, the GDFIX Day fixes); held back by *Only update this game when I launch
+  it* until the user installed it: committed **2026-12-06 12:07 local** (build 27028128, checksum `…c055`, exe sha256
+  `E7FE351A1428A6FC…`), after the last 1.15.2 session ended, so no session straddles it. A hotfix with a new exe: political strength
+  from laws as flat per-pop adds, ship modules gated on technologies, two subject treaty articles, trade centres auto-expand, the
+  power plant's AI desire on the state's manufacturing levels, the dynamite bonus on mountain state traits, companies re-pointed (Krupp to
+  munitions, Schneider to electrics and tooling), the 1836 map (America's arms, munitions and explosives states, more naval administration).
+  Kept at `C:\claude-code\vic3_game_1.15.3` (taken 2026-12-06 12:13, 350 MB). The pass's register is `GAME_UPDATE_1_15_3.md` (mod 1.1.3).
 
 ---
 
