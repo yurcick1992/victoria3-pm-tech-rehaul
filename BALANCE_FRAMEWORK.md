@@ -7230,3 +7230,6 @@ proposed additions follow, item by item.
    - **no mod 1.3 is currently planned.**
 8. **Kept saves.** Every save except the latest of each run is deleted, over all history. This amends CLAUDE.md §5.1 rule 8, which kept
    the save archives. Sessions themselves are still never deleted.
+   **Done 2026-12-06 on the user's yes:** 1,988 saves (63.8 GB) were deleted, keeping the newest save by file time of each of the 1,223
+   session runs and of the five archives (`saves_debut`, `saves_playtest_rubber`, `saves_x10_1925`, `saves_x10_extra`, `vic3_paused_saves`).
+   About 2.1 GB of melted and gamestate copies in `saves_debut` and `saves_x10_1925` were left. C: went from 42 GB free to 102 GB.
