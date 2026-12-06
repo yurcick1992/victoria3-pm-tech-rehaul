@@ -4,8 +4,11 @@
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
 //        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5] [--agri-cost 400]
-//        [--shipyard-ai 2000]
+//        [--shipyard-ai 2000] [--port-weight 20000]
 //
+// --port-weight <v> (the user, 2026-12-06, a test arm; off by default, so every earlier book regenerates): `pm_ai_value` v on
+//   pm_industrial_port and pm_modern_port (needs --pm-ai), so the profit-only method AI moves ports off the basic method and steamers
+//   get a sure buyer; record `_port_weight`.
 // --cost-ratio, --cost1, --ai-ladder (BALANCE_FRAMEWORK §10.137, ruled 2026-11-25; the defaults regenerate every earlier book): the cost
 //   step per tier C (make_ab_config --cost-ratio), the one multiplier on every manufacturing rung's cost (make_ab_config --cost1, §10.101.2;
 //   the crafts follow through their divisor, the deposits carry their own --deposit-cost-level) and the desire ladder that goes with C
@@ -108,6 +111,8 @@ const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new E
 const AGRI_COST = +opt('--agri-cost', '0'); if (!(Number.isInteger(AGRI_COST) && AGRI_COST >= 0)) throw new Error('--agri-cost <points, an integer; 0 = vanilla>');
 const AGRI_FILES = ['common/buildings/02_agro.txt', 'common/buildings/04_plantations.txt'];
 const SHIPYARD_AI = +opt('--shipyard-ai', '0'); if (!(Number.isInteger(SHIPYARD_AI) && SHIPYARD_AI >= 0)) throw new Error('--shipyard-ai <an integer; 0 = vanilla>');
+const PORT_WEIGHT = +opt('--port-weight', '0'); if (!(Number.isInteger(PORT_WEIGHT) && PORT_WEIGHT >= 0)) throw new Error('--port-weight <an integer; 0 = none>');
+if (PORT_WEIGHT && !PM_AI) throw new Error('--port-weight needs --pm-ai (it adds to the pm_ai_value table)');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
 if (!(+CRAFT_DIV >= 1)) throw new Error('--craft-cost-div <n >= 1>');
@@ -273,6 +278,18 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       j._pm_ai = { variant: 'c20', ruled: '2026-11-28, BALANCE_FRAMEWORK §10.139.2 (after FINDINGS F310 §4-§5); candidate C\'s defines, §10.138',
         why: 'profit only (no produced-value or employment term, vanilla profit weight 1); no method weight on street lighting or public transport; both passenger carriages at 20,000, so passenger trains are kept and profit picks the carriage' };
     }
+    if (PORT_WEIGHT) {
+      // --port-weight (the user, 2026-12-06, a test arm: the shipyard diagnosis of game 1.15.3's n = 1): the industrial and modern ports
+      // at one AI base value, so a port leaves the basic method once gantry cranes allow and profit picks between the two steam ports.
+      // The intent: a sure steamer demand from the ports, kickstarting the steamer market that the canon's metal shipyards flooded in
+      // 1860 and then left (no demand -> no supply -> steam trawlers and whalers never built).
+      for (const pm of ['pm_industrial_port', 'pm_modern_port']) {
+        if (pm in j.pm_ai_value) throw new Error(`--port-weight: pm_ai_value.${pm} is already set`);
+        j.pm_ai_value[pm] = PORT_WEIGHT;
+      }
+      j._port_weight = { weight: PORT_WEIGHT, methods: ['pm_industrial_port', 'pm_modern_port'], ruled: 'the user, 2026-12-06: a test arm (a method weight, not a mandate)',
+        why: 'the steamer market as a slippery slope: no demand -> no supply -> steam trawlers and whalers never built; a sure demand from the ports may kickstart it' };
+    }
   }
   if (LIGHTING === 'd5') {
     const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -332,6 +349,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
       ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: '§10.141 (ruled 2026-11-29)' } : {}),
+      ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: 'a test arm, the user 2026-12-06 (not ruled)' } : {}),
       ...(AGRI_COST ? { [`agriculture at ${AGRI_COST} points (building_required_construction, owned_building_files 02_agro + 04_plantations)`]: '§10.139.2 (ruled 2026-11-27)' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };

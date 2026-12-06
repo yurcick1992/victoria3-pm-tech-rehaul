@@ -130,7 +130,8 @@ Interface 10, Modding 8, Bugfixes 24.
   batch (five minutes), before the release build; the batch's canon run builds on 1.15.2's snapshot (W45), a small difference in where the
   crafts' pops come from.
 - **X44** · T · the smoke test (step 9) · the n = 1 serves as it: the init marker, the version line, `error.log` class by class against the
-  vanilla run beside it (CLAUDE.md §2.12) · OPEN (Q2).
+  vanilla run beside it (CLAUDE.md §2.12) · `1.2.d5.2` DONE (2026-12-06: init marker and version line present, every `error.log` class
+  vanilla's by the walk, F325 §7); **the 1.1 book (what 1.1.3 ships) still OPEN**: its first run on 1.15.3 serves as its smoke test.
 - `supported_game_version` is "1.15.*" already; the mod's own `version` becomes 1.1.3 at release (the `release` skill).
 
 ## Phase 6 — re-measure
@@ -138,7 +139,11 @@ Interface 10, Modding 8, Bugfixes 24.
 - **X50** · T · the n = 1 on 1.15.3, vanilla against the mod (§10.142 item 4): whether the shipyard shortfall persists (F315: the tiered books
   built a fifth to a half of vanilla's shipyards; mod 1.1.1's Britain ran short of supply ships in 4 of 15 runs) · OPEN (Q2). Readings:
   `supply_ships.mjs`, shipyard levels and naval-logistics levels by country and year, ship counts; X31's trade centres; X11's naval
-  administrations; X32's modules as context.
+  administrations; X32's modules as context. **Played 2026-12-06 (`20261206_130808_g1153-alt-vanilla1-canon1`, F325): the shortfall
+  persists on `1.2.d5.2`** — Britain's shipyards empty in 1860–1868 after a wholesale switch to metal shipbuilding, supply ships follow. ⚠ The
+  mod arm was the wrong book for 1.1.3 (Q2's correction below); the 1.1 book on 1.15.3 is unmeasured · OPEN for 1.1.3: the 1.1 book's run,
+  then the fix (the user's test arm `1.1.3.d1`: a method weight on the industrial and modern ports; `make_book12.mjs --port-weight`, built
+  for the 1.2 chain; the base book to confirm).
 
 ## Phase 5 — the questions (2026-12-06)
 
@@ -149,4 +154,6 @@ Interface 10, Modding 8, Bugfixes 24.
   Recommendation (a) · **RULED 2026-12-06: (b), hold 1.15.2's desire** (BALANCE_FRAMEWORK §10.143); built (X20).
 - **Q2** · the n = 1's arms · which mod arm plays beside vanilla 1.15.3: the 1.1 book (`697d4869`, what 1.1.3 ships) or the canon
   `1.2.d5.2`, or both; with the control leg of X43 · **RULED 2026-12-06: the canon `1.2.d5.2` against vanilla 1.15.3, n = 1 each, with the
-  control leg** (the user's go-ahead in the same answer, about 6.5 h).
+  control leg** (the user's go-ahead in the same answer, about 6.5 h). **Corrected by the user after the runs (2026-12-06):** *"1.1.3 is
+  1.1.2 with 1.15.3 compatch and shipyard fix. This means that it shouldn't have included all 1.2 canonised stuff."* Every 1.1.3 test and
+  build starts from the 1.1 book; its debug books are numbered `1.1.3.dN`.

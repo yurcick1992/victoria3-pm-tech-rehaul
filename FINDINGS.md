@@ -470,6 +470,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F322 | The weekend labour probe: a near-zero employment factor with a very large labour-shortage multiplier keeps the method AI's push where labour is scarce and removes it where labour is plentiful — `pf2` (0.04 × 150) automates losing methods on 67% / 51% of eligible levels in scarce states (1916 / 1906 saves; `pm` 73% / 53%) and 6% / 5% in plentiful ones (`pm` 16% / 12%, the profit-only control 4% / 3%); `pf1` (0.02 × 100) is a third weaker where scarce; the engine's undesirable-input-price defines (threshold 1.2, factors −2 / −5) change nothing measurable in ordinary method choice (`pu` reads as `pf2`; short inputs adopted as readily as others in every class) | 2026-12-06; 12 × two-year continuations |
 | F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line; addendum 2: the raises pull no measurable migration into labour-short states in two to four years; addendum 3: the standard-of-living raise line at 0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises, and the labour-short wage lift goes with it | 2026-12-06; 41 continuation legs |
 | F324 | The mod 1.2 AI-approach batch, five arms on `1.2.d5.2` (n = 5 each, alternating): the method AI at a fifth of vanilla's terms with the profit-led building AI (`1.2.d6c`) grows the largest economy (world GDP 1.12× vanilla 1.15.2, the shortlist 1.46×, W 0.93×) and ends Britain under 5% U* in 5 of 5 runs; the building AI alone (`1.2.d6b`) runs out of labour earliest (Britain from 1907–1919, the USA 7% at the end) at 1.00×; Kuromi's merged AI (`1.2.d6a`) and the labour-shortage multiplier 15 (`1.2.d6d`) automate into plentiful labour (Kuromi: 10% of the world's jobs removed by 1935, the canon 3.4%), end lowest in W (0.75×, 0.79×) and slowest in depeasantation; Kuromi* declined; no run past the barrier; play time the same in every arm; shipyards a quarter to a half of vanilla's in Britain in every arm | 2026-12-06; 25 × 1836–1936 |
+| F325 | Game 1.15.3 does not fix the shipyards: on `1.2.d5.2` (the wrong book for 1.1.3, a 1.2 reading) Britain's shipyards empty in 1860–1868 after a wholesale switch to metal shipbuilding (gantry cranes seven years before vanilla) into a market with no steamer buyers (steamers 0.56 of base; the ports stay basic, merchant marine short at 1.5–1.7); supply ships follow (0 + 1,121 in 1872, the AI on "high"), the save's figures checked on screen field for field; nothing of ours changes the ship economy's own content; the 1.2 books' steam fishing and whaling rungs earn no more per worker than the rung below (£7.3 vs vanilla's £12.5 a worker at base prices); mod 1.1.1's shortfall is a different one (fewer shipyards and ports, staffed, modern ports late) | 2026-12-06; 1 + 1 × 1836–1936 |
 
 ---
 
@@ -27433,3 +27434,92 @@ with it, the user's call.
 *What it does NOT say.* Anything about the register's loss or the mod's own aims (not applied to an AI-lever test); misplaced capital, the
 red flags, automation by state and whether it pays, the technology census and the ledger, all still to be read on this batch; vanilla's
 supply-ship pools; a difference in play time; the USA's research gap as a proven consequence of automation.
+
+## F325 — GAME 1.15.3 DOES NOT FIX THE SHIPYARDS: ON `1.2.d5.2` BRITAIN'S SHIPYARDS EMPTY IN 1860–1868 AFTER A WHOLESALE SWITCH TO METAL SHIPBUILDING INTO A MARKET WITH NO STEAMER BUYERS, AND ITS SUPPLY SHIPS FOLLOW; THE SAVE'S FIGURES ARE THE GAME'S OWN (CHECKED ON SCREEN); THE 1.2 BOOKS' STEAM FISHING AND WHALING RUNGS EARN NO MORE PER WORKER THAN THE RUNG BELOW; MOD 1.1.1'S SHORTFALL IS A DIFFERENT ONE (2026-12-06; 1 + 1 × 1836–1936, game 1.15.3)
+
+**Batch.** `20261206_130808_g1153-alt-vanilla1-canon1` (game 1.15.3, build 27028128; GAME_UPDATE_1_15_3 X50, Q2): the control leg
+1836 → 1836.4.1 (X43), then one century of vanilla 1.15.3 (`{kind: control}`) and one of the canon `1.2.d5.2` (`2e0771b6`), vanilla first,
+2026-12-06 13:08 → 18:57; every run reached its `until`, no crash, no resume, 101 summaries each (v21: supply ships every year). ⚠ **The
+mod arm is the wrong book for mod 1.1.3** (the user, 2026-12-06: *"1.1.3 is 1.1.2 with 1.15.3 compatch and shipyard fix. This means that
+it shouldn't have included all 1.2 canonised stuff"*): it is a 1.2 reading. The user paused the canon run twice to look at its screens
+(about 16:37 and after 1872.1.1), which voids its play time (not read).
+
+**1 · The collapse is back on 1.15.3, in the same years as on 1.15.2.** Britain's shipyards (levels / staffed levels) and supply ships
+(available + assigned to fleets and armies):
+
+| Britain | 1856 | 1860 | 1861 | 1862 | 1865 | 1868 | 1872 | 1880 | 1906 | 1936 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| vanilla 1.15.3, shipyards | 18 / 17 | 18 / 17 | 18 / 18 | 20 / 20 | 21 / 21 | 22 / 22 | 23 / 23 | 27 | 67 | 128 |
+| `1.2.d5.2`, shipyards | 18 / 17 | 18 / 16 | 16 / 8.4 | 10 / 6.9 | 6 / 2.9 | 4 / 1.5 | 5 / 1.4 | 5 | 18 | 50 |
+| `1.2.d5.2`, supply ships | 3,406 + — | 3,313 + 1,581 | 2,784 + 2,291 | 3,000 + 2,179 | 3,820 + 1,351 | 1,096 + 894 | 0 + 1,121 | | | 11,183 + 7,335 |
+
+The canon's Britain receives gantry cranes (the technology of both metal shipbuilding and the industrial port) during 1859, vanilla's
+during 1866. The canon's method AI moves 9 of 18 shipyard levels to metal shipbuilding in 1860 and 15 of 16 by 1861; vanilla's moves 6 of
+21 in 1867, together with 23 ports to the industrial method. The canon's ports stay basic (2–6 industrial of 45–57). The USA repeats it
+(metal 1864, 0 staffed levels of 4 by 1870, 14 + 5 supply ships in 1872); France's pool falls from 1,924 (1872) to 87 (1876). At the end
+of the century in the canon: Britain 11,183 available (vanilla 24,226), the USA 7,013 (11,237), France 4 (8,245), Russia 213 (3,184);
+run-years under 1,000 available: Britain 18 of 82, the USA 53 of 98, France 45 of 79 (vanilla 2, 13, 4).
+
+**2 · The save's figures are the game's own.** The user paused the canon run at 1872.1.1 and read five countries' supply ships on screen
+("unused", "allocated to fleets", "allocated to armies"); the melted save gave the same numbers field for field: Britain 0 (no field) ·
+666 · 455 (its fleets requesting 1.37k), Belgium 19 · 0 · 0, Canada 57 · 0 · 0, Qing 561 · 2 · 0, the USA 14 · 0 · 5. The save summaries'
+`supply_ships` is "unused"; the formations' `supply_ships` are the allocations; nothing else in the save holds supply ships but the build
+queue. ⚠ F315's and this session's first per-run table quoted the available pool alone; with the assigned ships added the 1.2 books'
+Britain still holds 19–100 supply ships for 15–25 years from about 1866 (`1.2.d5.2` on 1.15.2, five runs), vanilla never under ~4,000.
+
+**3 · The mechanism, as read (not tested).** In vanilla 1.15.3 a shipyard's ship-construction capacity is workforce-scaled (basic 5,
+complex 10, metal 15, arc-welded 20; `pm_*_shipbuilding`), supply ships and warships draw on it, and ships consume it as weekly maintenance
+(`SHIP_CONSTRUCTION_MAINTENANCE_FRACTION`, `SUPPLY_SHIP_CONSTRUCTION_MAINTENANCE_FRACTION` 0.0003); at a shortfall up to 5% of the supply
+ships are removed a week (`SUPPLY_SHIP_MAINTENANCE_STOCKPILE_REMOVAL_FRACTION`), which fits a pool of 4,705 falling to 0 in one year
+(1.15.2, run 13). The AI raises its supply-ship construction level to high below half its wanted pool (`SUPPLY_SHIP_ALLOCATION_HIGH_RATIO`):
+the canon's Britain is on "high" in all five 1.15.2 runs from 1870 to 1906 — it wants the ships and cannot build them. The shipyards empty
+because metal shipbuilding cannot pay its workers at the canon's prices: British market 1860, steamers 0.56 of base (571 offered, 359
+bought), steel 1.57, engines 1.34, coal 1.10 — a metal level's goods alone lose about £940 a week at those prices (complex shipbuilding
+earns about £1,630); vanilla's 1860 steel 1.25, engines 1.54, no steamers made yet. The method AI then mostly keeps the levels on metal,
+and the understaffed levels are lost. The canon's ports, which would buy the steamers, almost never take the industrial method although
+merchant marine is short in the British market (1.53–1.66 of base, 920–2,010 bought against 540–1,180 offered in 1860–1890; vanilla's falls
+to 0.45 by 1890 once its ports are industrial): at 1870 prices an industrial port adds about £1,230 a week on its goods, a basic one £360.
+Why the profit-only method AI passes it by is open. Across the 1.15.2 arms (Britain, 1876): vanilla 37–42 industrial ports, 14–20 staffed
+shipyard levels; vanilla + the profit-only method AI 6–29 industrial ports, 12–28 staffed; `1.2.d5.2` 0–3 industrial, 1–3 staffed — so the
+profit-only AI is not the whole of it.
+
+**4 · Nothing of ours changes the ship economy's own content.** The shipyard building, its method group and four methods are vanilla's
+(the AI base value 2000, §10.141); the port building (not owned) and its four methods are vanilla's; merchant marine, the ship types, the
+naval defines and the shipyards' maintenance payout (`SHIP_MAINTENANCE_SHIPYARD_PREMIUM_FACTOR` 0.2) are vanilla's; the strategies' subsidy
+entries are vanilla's default (ports must have, shipyards should have). Subsidies never fire on shipyards in any arm (0 subsidised levels
+at every reading, 1850–1935, every arm, 1.15.2 and 1.15.3) and seldom on ports (0–25), because the AI subsidises only a loss-making,
+needed building (§10.111.2). What reaches the ship economy: the method AI (§10.138); steel and engine prices (our ladders); the trade
+weights (`traded_quantity` of 15 goods, F159), which change merchant marine's demand per unit traded; the technology timing (gantry cranes
+seven years early); the labour market for engineers and machinists (a metal level 1,000 + 1,500; unmeasured); and the tiered fishing and
+whaling (§10.115, §10.126), next.
+
+**5 · The 1.2 books' steam fishing and whaling rungs earn no more per worker than the rung below.** At base prices, per level of 5,000:
+the steam trawler rung (50 fish for 1.9 steamers + 5.6 coal) adds £699 a week = £7.3 a worker a year, the fishing trawler rung £700, vanilla's
+steam trawlers (100 fish for 5 steamers + 15 coal) £1,200 = £12.5; the steam whaling rung £799 = £8.3, the wooden one £800, vanilla's steam
+whaling £1,250 = £13.0 — §10.115's flat output and equal value added per tier, by design. Realised (value added at market prices per worker
+a year): vanilla 1.15.3's Britain moves all its 57–60 wharves to steam trawlers in 1870–1875 and earns £24.1 a worker in fishing in 1880
+(1.6 × the country's average productivity); the canon's best rung stays at £12–14 (0.66 × the country average in 1900, 0.31 × in 1920),
+with about half vanilla's fishing (77 levels against 136 in 1900, 97 against 202 in 1920). The USA's steam trawlers £10–12 against its
+trawler rung's £8.5–11.6; France builds none. The steam rungs also buy a third of vanilla's steamers per level. With the ports, vanilla's
+steam fishing is the main buyer of steamers (about 285 a week in Britain by 1875); in the 1.2 books it barely exists.
+
+**6 · Mod 1.1.1's shortfall is a different one** (F271's ten runs on 1.15.1, re-read): its Britain keeps its shipyards staffed through the
+1860s–70s (16–34 staffed levels), and moves ports and shipyards to steam together around 1870–76 as vanilla does; it builds fewer shipyards
+(1906: 15–52 levels against vanilla's 31–134) and fewer ports (49–199 against 82–272), and its ports reach the modern method a decade or two
+later (vanilla from about 1896–1906, the mod 1916–1926).
+
+**7 · The register (context, n = 1, against `VANILLA_REF` = vanilla 1.15.2's eight):** `1.2.d5.2` world GDP 0.93×, not past the barrier,
+loss 6.14, industry prices 1935 ÷ 1900 0.79; vanilla 1.15.3's one run 1.27× vanilla 1.15.2's median (its eight ran 0.89–1.14 of it), not
+past the barrier — whether vanilla 1.15.3 is richer than 1.15.2 or this is a high seed, one run cannot say. **Errors:** the canon run's
+`error.log` holds 81,393 lines (vanilla's 14,386); every class absent from the vanilla run appears in vanilla runs of 1.15.2 or 1.15.1 at
+seed-dependent counts (`has_law_or_variant` 0–6,768, `trade_route_events` 0–1,297), the Hungary chain's comparison error is vanilla's
+`00_ip3_hungary_events.txt` (not owned) on an absent `c:HUN`, and the 1,457-line money-tooltip class (`SINGLE_GOODS_STATE_PRICE_TOOLTIP`)
+falls within three seconds at 16:37:26–28, the user's hovering in the paused game.
+
+*Confidence.* The collapse, its timing and the on-screen check: high (one run on 1.15.3, five on 1.15.2 agree). The causal chain of §3:
+inferred from prices, recipes and the method states, not tested by a perturbation; the weight of each contributor (method AI, prices,
+technology timing, labour, fishing) unknown.
+
+*What it does NOT say.* Anything about mod 1.1.3's book (the 1.1 book on 1.15.3 is unmeasured); that a port method weight, a fishing
+recipe change or anything else fixes it (the user's test arm `1.1.3.d1`, a method weight on the industrial and modern ports, waits for its
+base book); whether vanilla 1.15.3 differs from 1.15.2 in the economy (n = 1); play time (the pauses).
