@@ -14,6 +14,14 @@ here. Detail lives in the reference docs listed in §5.2 — this file states ea
 or implemented. Where this file and a dated ruling in `BALANCE_FRAMEWORK.md` disagree, the later ruling wins and this file is wrong:
 fix it in the same pass.
 
+**The plan for the coming weeks is ROADMAP.md "The plan for December 2026"** (ruled 2026-12-06, BALANCE_FRAMEWORK §10.142).
+It has three parts:
+- mod 1.1.3: the game 1.15.3 hotfix, and shipyards and the navy fixed after their diagnosis;
+- mod 1.2: the `1.2.dN` canon, a wage rework, cheaper automation where building-level automation fails to pay, and the AI levers,
+  then an extensive calibration;
+- no mod 1.3 is planned.
+Where older text in this file or another doc gives other dates or orders, that section wins.
+
 Section references: **§10.nn** = `BALANCE_FRAMEWORK.md`, **Fnnn** = `FINDINGS.md`, **Lnn** = `TESTBED_LANDMINES.md`. Terms (tier,
 tech era, W, U\*, H, PI, PP, the pool, the register, …) are defined once in **`GLOSSARY.md`**; a bare letter not on that page is not
 allowed in prose.
@@ -986,7 +994,7 @@ What §1.2 and §1.3 leave out:
     token, which `save_state_summary.mjs` tolerates and the other readers avoid with `--unknown-key ignore` (U07, Q3; TESTBED_METRICS §7), so
     the register reads 1.15 runs; the vanilla references are all 1.13.11 until a 1.15 vanilla batch (Q12).
 
-  The live list is `BACKLOG.md`. The releases ahead (§10.115 since 2026-11-16, ROADMAP "What is ahead"): **mod 1.2 is the extraction
+  **Superseded for the plan by ROADMAP "The plan for December 2026" (§10.142).** The live list is `BACKLOG.md`. The releases ahead (§10.115 since 2026-11-16, ROADMAP "What is ahead"): **mod 1.2 is the extraction
   overhaul** (tiered deposits), its numbers settled by experiments after the three-arm batch (1836–1855 runs first, then centuries); its date
   is "December" (2026), no details (§10.119 item 14). **Its century arms start at cost slope C 2.0** (§10.117, 2026-11-17: mod 1.1.1 is overheated against the mod's own
   aims; a start for iteration, not a target). Where §10.110.1's older 1.2 and 1.3 items go is ruled item by item in §10.119. **The engine rebalance is
