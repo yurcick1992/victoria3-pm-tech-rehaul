@@ -1,0 +1,106 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-wage-probe4",
+  "_why": "THE WAGE-RESPONSE PROBES, ROUND 4 (the user, 2026-12-06, on F323: \"About half the raises go to buildings that are already full - Immediately, or as a chain reaction from other buildings raises, to keep workers? The latter is absolutely fine, the former is weird and needs investigating.\"). The monthly saves of rounds 1-3 say immediately: 93-97% of the full buildings that raise are still full the month before, and under wr_u 166 of 425 raise in the first month (the control 33 of 252) - the standard-of-living raise, which shares the profit line BUILDING_PROFIT_TARGET_TO_RAISE_WAGES with the raise to hire, so the user's 0.10 opens both. A defines-probe continuation of 1.2.d5.1 run 3 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. Two arms, wr_u7 and wr_u5, one-year legs (to month 13) with monthly saves on both saves, read against round 1's control c and wr_u legs on the same saves: do the full buildings' raises fall back to the control's while the understaffed ones where a raise pays still raise. Every save kept.",
+  "_arms": {
+    "u7": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_u7.json",
+    "u5": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_u5.json"
+  },
+  "_reading": "Scratchpad wage/fullraise.mjs (full buildings in scarce and tight states: share raising >= 1% in the first year, in month 1, staffing the month before) and ledger/wage_response/resp.mjs at +12 months (OFFS=12): the target group's raise share and staffing gain, precision, radicals by workplace group; against c and u of 20261206_013726 / 20261206_015151.",
+  "_predictions": {
+    "_note": "The agent's, written before the runs.",
+    "u7": "Full buildings raising in the first year fall from wr_u's 37% (1916) / 32% (1906) to 25-30%, month-1 raises from 166 / 103 to about 80 / 50; the target group's raise share and +12 staffing gain within a few points of wr_u's; precision (full share of raisers) from about 55% to about 45%; radicals among full buildings' workers up by under a point.",
+    "u5": "Full raisers at or below the control's 22% / 19%; the target group as wr_u; precision about 35-40% full; radicals among full buildings' workers up 1-2 points."
+  },
+  "_cost": "4 x one-year legs (about 4-5 minutes each): about 20 minutes; about 5 GB of kept monthly saves (C: has 21 GB free).",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "monthly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "u7": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_u7.json"
+    },
+    "u5": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_u5.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "u7",
+      "until": "1907.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1"
+      ],
+      "autosave_interval": "monthly",
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "u7",
+      "until": "1917.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1"
+      ],
+      "autosave_interval": "monthly",
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "u5",
+      "until": "1907.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1"
+      ],
+      "autosave_interval": "monthly",
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "u5",
+      "until": "1917.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1"
+      ],
+      "autosave_interval": "monthly",
+      "_save": "C1916",
+      "defines_probe": true
+    }
+  ]
+}

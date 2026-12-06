@@ -27217,3 +27217,63 @@ engine computes the margin it compares with the lines (the save's profit ÷ expe
 every arm, so the raise line did not visibly bind on T, and why `ag` beats `rh` is not explained); five-year results for `u` or `w7`
 (not kept, disk) — `u` was re-run with yearly saves and is read at four years, `w7` is not; vanilla's economy (only the mod's
 `1.2.d5.1`); whether the extra wages change pop consumption enough to move prices.
+
+**Addendum (2026-12-06, the user's questions on this finding).** The user, on the workers coming from other buildings: *"It is intended.
+Pulling from other buildings to 1) rebalance workforce to more productive buildings 2) make some buildings automate for profit 3) increase
+migration attraction and hopefully pull from other states."* So the zero-sum move between a state's buildings is the intended first effect,
+not a failure. What the measurements say about the three intended uses: (1) the moved labour goes to buildings with a higher value added per
+staffed level than where it came from (a small composition gain, above); (2) does not happen yet (below); (3) not read (no migration reader).
+
+*1 · Full buildings raise at once, not as a chain* (`ledger/wage_response/fullraise.mjs`, the monthly extracts of months 1–12; buildings
+full at the parent, ≥ 0.95 staffed, in scarce and tight states; a raise = a month's rate ≥ 1% above the month before). The user: *"Immediately,
+or as a chain reaction from other buildings raises, to keep workers? The latter is absolutely fine, the former is weird and needs
+investigating."*
+
+| leg (1916 save · 1906 save) | full at the parent | raise in year 1 | of them in month 1 | staffing the month before the raise: ≥ .95 / .80–.95 / < .80 | median share of their state's buildings already raised |
+|---|---|---|---|---|---|
+| `c` | 1,140 · 876 | 22% · 19% | 33 · 31 | 230 / 14 / 8 · 151 / 7 / 5 | 11% · 13% |
+| `z1` (null) | 1,140 · 876 | 21% · 17% | 35 · 31 | 215 / 12 / 12 · 132 / 10 / 5 | 11% · 10% |
+| `u` | 1,140 · 876 | 37% · 32% | 166 · 103 | 394 / 20 / 11 · 261 / 14 / 6 | 29% · 28% |
+| `a8` | 1,140 · 876 | 40% · 34% | 200 · 132 | 416 / 24 / 17 · 285 / 10 / 5 | 36% · 33% |
+| `w7` | 1,140 · 876 | 57% · 50% | 264 · 150 | 632 / 15 / 6 · 421 / 8 / 5 | 38% · 33% |
+| `ag` | 1,140 | 70% | 371 | 775 / 12 / 8 | 44% |
+
+- **Immediately.** 93–97% of the full buildings that raise are still full in the month before they raise, in every arm, and the arms'
+  excess over the control comes mostly in month 1 (`u`: 166 against `c`'s 33 on the 1916 save), before any neighbour has raised. A raise
+  to keep workers would follow a loss of workers; that happens in 3–7% of cases, as in the control.
+- **The cause is the engine's standard-of-living raise.** `BUILDING_PROFIT_TARGET_TO_RAISE_WAGES` is the margin required "to consider
+  raising wages for SoL or employment reasons" (00_defines): one line opens both routes, so the user's 0.10 (vanilla 0.20) lets full
+  buildings at a 10–20% margin raise toward their workers' expected living standard (`BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT` 0.9). The
+  employment fraction (0.8) does not gate that route. Lowering the living-standard line (`w7`, 0.7, against `ag`, 0.9, both at fraction 1)
+  cut full raisers 70% → 57%.
+- **The test of the fix did not run:** round 4 (`wr_u7`, `wr_u5` = `u` with that line at 0.7 / 0.5; session `20261206_082138`) kept no
+  saves, the disk (VERDICT there). Prediction, written before it: full raisers in year 1 from `u`'s 37% / 32% to 25–30% (0.7) and to the
+  control's level (0.5), the target group's raises unchanged.
+
+*2 · How far automation is from paying* (`ledger/automation_by_state.mjs`, its new ρ-band section; the parent 1916.1.1 and the 1916 legs
+`c` (round 3) and `u` (round 3b) at 1920.1.1, priced at their own 1921.1.1 dumps). The user: *"How far are we? Can it be that probes were
+just too short?"* ρ of a group's best labour-saving method is the multiple the owner's wage must reach, input prices held, for that method
+to break even. Eligible automation levels by ρ band:
+
+| state labour | leg | median ρ | < 1 | 1–1.25 | 1.25–1.5 | 1.5–2 | 2–3 | 3–5 | ≥ 5 | levels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| scarce | parent 1916 | 2.80 | 4% | 4% | 3% | 12% | 29% | 25% | 21% | 2.8k |
+| | `c` 1920 | 3.02 | 4% | 5% | 2% | 10% | 26% | 26% | 25% | 3.3k |
+| | `u` 1920 | 2.74 | 4% | 5% | 3% | 16% | 25% | 28% | 17% | 3.3k |
+| tight | `c` 1920 | 2.85 | 4% | 2% | 3% | 12% | 24% | 24% | 23% | 1.5k |
+| | `u` 1920 | 2.44 | 3% | 1% | 4% | 16% | 22% | 25% | 19% | 1.5k |
+| plentiful | `c` 1920 | 2.61 | 4% | 3% | 4% | 14% | 25% | 23% | 19% | 9.2k |
+| | `u` 1920 | 2.53 | 4% | 4% | 6% | 14% | 24% | 23% | 17% | 9.2k |
+
+- **The typical automation method needs the wage about 2.8× higher in a labour-short state; a quarter of them need it under 2×, a tenth
+  under 1.5×.** Four years of the user's lines moved the scarce-state median from 3.02 (control) to 2.74, about the +8% the wages rose.
+- **The probes were not too short for this.** The wage gap closes at about 2% a year against the control (+3–5% at two years, +8% at four);
+  at that pace the median method pays after about half a century and the cheapest quarter after about thirty years. And the raise route is
+  bounded by the margin, not by time: a building raises only while its margin stays above the line (0.10), and wages are 15–23% of a
+  factory's costs (§2.10), so wages 2–3× higher would take most margins below the line long before the median method paid.
+- **So automation that pays under shortage is a recipe question, not a wage one** (§2.4: recipes steer): the automation methods add 2–3×
+  more in inputs than they save in wages at the mod's wage level.
+
+*What the addendum does NOT say.* Whether vanilla's automation methods pay at vanilla's wages (the same ρ bands on a vanilla 1.15.2 save
+would say whether the gap is the mod's: its input lift and tier-scaled lines make inputs dearer, its wages may be lower); migration between
+states (use 3); the round-4 fix.

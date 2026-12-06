@@ -129,3 +129,10 @@ for (const s of SC) console.log(s.padEnd(10) + NAMES.map(l => { let L = 0, A = 0
   if (r.best.shortIn.length) { L += r.L; if (r.on && r.on.shortIn.length) A += r.L; } else { Lo += r.L; if (r.on) Ao += r.L; } }
   return ` | ${l}: ${pct(A, L)} of ${k0(L)} (${pct(Ao, Lo)})`; }).join(''));
 console.log('\nleft out (not industry), buildings: ' + [...skipped].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k.replace('building_', '')} ${n}`).join(', '));
+// (2026-12-06, the user: "How far are we?") rho of a group's best labour-saving method is the multiple its owner's wage must reach, input prices
+// held, for that method to break even: every eligible automation level by state labour, in rho bands, per leg
+console.log('\n## automation: eligible levels by the best method\'s rho = the wage multiple at which it breaks even (input prices held)');
+const wb = [[0, 1], [1, 1.25], [1.25, 1.5], [1.5, 2], [2, 3], [3, 5], [5, Infinity]];
+for (const s of SC) for (const l of NAMES) { const v = wb.map(() => 0); let T = 0; const rr = [];
+  for (const r of out[l]) if (r.kind === 'automation' && r.scls === s) { v[wb.findIndex(([a, b]) => r.best.rho >= a && r.best.rho < b)] += r.L; T += r.L; for (let i = 0; i < Math.round(r.L); i++) rr.push(r.best.rho); }
+  console.log(`${s.padEnd(10)} ${l.padEnd(7)} median ${median(rr).toFixed(2)} | ` + wb.map(([a, b], i) => `${a}-${b === Infinity ? '' : b}: ${pct(v[i], T).padStart(4)}`).join('  ') + `  of ${k0(T)}`); }

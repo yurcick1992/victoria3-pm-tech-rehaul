@@ -1,0 +1,16 @@
+{
+  "_why": "THE WAGE-RESPONSE PROBES, ROUND 4 (the user, 2026-12-06, on F323: \"About half the raises go to buildings that are already full - Immediately, or as a chain reaction from other buildings raises, to keep workers? The latter is absolutely fine, the former is weird and needs investigating.\"). The monthly saves of rounds 1-3 say immediately: 93-97% of the full buildings that raise are still full the month before, and under wr_u 166 of 425 raise in the first month (the control 33 of 252) - the standard-of-living raise, which shares the profit line BUILDING_PROFIT_TARGET_TO_RAISE_WAGES with the raise to hire, so the user's 0.10 opens both. A defines-probe continuation of 1.2.d5.1 run 3 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. wr_u7: wr_u with the standard-of-living raise only for poorer workers (BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT 0.9 -> 0.7).",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 0.8,
+        "BUILDING_PROFIT_TARGET_TO_RAISE_WAGES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_LOWER_WAGES": 0.09,
+        "BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT": 0.7
+      }
+    }
+  }
+}
