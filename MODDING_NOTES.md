@@ -46,7 +46,9 @@ What script content costs the tick · AI subsidies · Automated headless runs ·
   }
   ```
   ⚠ A value outside the validator's hardcoded range is **discarded** with one `defines.cpp` "not valid with given value" line in
-  error.log, and the key keeps vanilla's value — the bound can be a cross-reference to another define (L33). ⚠ Some vanilla defines are
+  error.log, and the key keeps vanilla's value — the bound can be a cross-reference to another define (L33). One such pair (game 1.15.2,
+  2026-12-06, F323): `NEconomy.BUILDING_PROFIT_TARGET_TO_LOWER_WAGES` must lie in [0, `BUILDING_PROFIT_TARGET_TO_RAISE_WAGES`), so lowering
+  the raise line to 0.10 makes vanilla's own cut line 0.10 invalid ("Must be between 0 (included) and 0.1 (excluded)") — set both. ⚠ Some vanilla defines are
   **dead**: the engine never reads them, and debug.log says `Define 'X' defined in '<file>' not specified` for vanilla's own line too
   (15 keys in 1.13.11; `WORLD_MARKET_MONOPOLY_MIN_SHARE` is one — F241). `emit_techs.mjs` refuses the known dead keys.
 - **On_actions merge their DATA, not their blocks.** `<vanilla_on_action> = { on_actions = { <ours> } }` or `events = { … }` in our own

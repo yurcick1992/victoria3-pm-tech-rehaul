@@ -569,6 +569,7 @@ function Assert-SameBookContinuation {
         $drift = Get-SameBookBuildDrift -Repo $Repo -Commit $commit
         if (-not $drift.Ok) { $problems += "BUILD PATHS: cannot be verified - $($drift.Error)" }
         else {
+            $drifted = @()
             foreach ($path in @($drift.Committed)) {
                 $ok = $false
                 if ($path -eq 'tools/build.ps1') {
@@ -577,9 +578,17 @@ function Assert-SameBookContinuation {
                     $ok = ($d.Code -eq 0 -and $chg.Count -gt 0 -and -not @($chg | Where-Object { $_ -notmatch '^\+.*pm_ai_defines' }).Count)
                     if ($ok) { $notes += "build paths: tools/build.ps1 differs from $commit only by $($chg.Count) added line(s) naming pm_ai_defines (the overlay branch's path declaration, which a config build does not run)" }
                 }
-                if (-not $ok) { $problems += "BUILD PATHS: $path changed between the parent's commit $commit and HEAD - the same config would no longer build the parent's mod" }
+                if (-not $ok) { $drifted += $path }
             }
             if (@($drift.Dirty).Count) { $problems += "BUILD PATHS: uncommitted or untracked file(s) among what builds the mod: $(@($drift.Dirty) -join ', ')" }
+            if ($drifted.Count -and -not $problems.Count) {
+                # (2026-12-06, the wage probes) the recipe probe's rule, carried over: the build changed since the parent's commit, which is
+                # allowed only if TODAY'S build of the parent's book is the parent's mod (its recorded content layout, every file but the
+                # instrument) - built once per parent and cached for the process. The defines file is added after that build, as before.
+                $rb = Test-SbParentRebuild -ParentConfig $ConfigPath -ParentState $state -Repo $Repo
+                if ($rb.Ok) { $notes += "build paths: $($drifted -join ', ') changed since $commit, and today's build of the parent's book reproduces the parent's mod ($($rb.Message))" }
+                else { $problems += "BUILD PATHS: $($drifted -join ', ') changed since the parent's commit $commit, and today's build of the parent's book is not the parent's mod: $($rb.Message)" }
+            } elseif ($drifted.Count) { $problems += "BUILD PATHS: $($drifted -join ', ') changed between the parent's commit $commit and HEAD - the same config would no longer build the parent's mod" }
         }
         $notes += "defines probe: the parent's book $(Split-Path $ConfigPath -Leaf) plus the defines file of $(if ($DefinesOverlay) { Split-Path $DefinesOverlay -Leaf } else { "(no defines_overlay)" }); after the build the book's content fingerprint is compared with the parent's and the defines file must be the only addition"
         if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }

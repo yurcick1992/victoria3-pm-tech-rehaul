@@ -1,0 +1,12 @@
+{
+  "_why": "THE WAGE-RESPONSE PROBES, ROUND 3: A NULL ARM (the user, 2026-12-06: \"Go with all the probes you need, you have 8 hours. ...\"). A 1% change of a define unrelated to wage setting (MARKET_MIGRATION_PER_WEEK_FACTOR 5, how many migrate per point of pull difference), to measure how far chaos alone moves the wage probes' readings over two years (F307: a define change that moves behaviour diverges chaotically). A defines-probe continuation of 1.2.d5.1 run 3. An engine probe, never economy data. wr_z2: MARKET_MIGRATION_PER_WEEK_FACTOR 4.95.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NPops": {
+        "MARKET_MIGRATION_PER_WEEK_FACTOR": 4.95
+      }
+    }
+  }
+}

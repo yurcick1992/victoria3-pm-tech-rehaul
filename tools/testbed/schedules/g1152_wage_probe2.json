@@ -1,0 +1,238 @@
+{
+  "schedule_version": 1,
+  "label": "g1152-wage-probe2",
+  "_why": "THE WAGE-RESPONSE PROBES, ROUND 2 (the user, 2026-12-06: \"Go with all the probes you need, you have 8 hours. We really need to understand whether we can make wages grow reliably where it would help the building that raises them get more workers.\"). Round 1 (20261206_013726 + 20261206_015151): only the envelope arm wr_ag moved workers into the understaffed buildings where a raise pays. Round 2 takes it apart. A defines-probe continuation of 1.2.d5.1 run 3 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. Arms on both saves, two-year legs, monthly autosaves, every save kept (-KeepSaves); the controls are round 1's c legs on the same saves (deterministic continuations, F307).",
+  "_arms": {
+    "a8": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_a8.json - wr_ag with raises to compete only up to 80% staffing (fraction 0.8): do full buildings bidding back cost the understaffed ones their gain",
+    "lo": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_lo.json - the user's test (fraction 0.8, raise and hire 0.10) with the cut line at 0.02: is a low cut line what keeps a raise in place",
+    "rh": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_rh.json - wr_ag with the raise and hire lines back at 0.10: do the 5-10% margin buildings bidding matter",
+    "s2": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_s2.json - wr_ag with a 2% raise enough to switch (MIN_RAISE_TO_HIRE 0.02)",
+    "w7": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_w7.json - wr_ag with raises for the workers' standard of living only when they are poorer (BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT 0.9 -> 0.7): fewer raises in full buildings, so more of them where they buy workers",
+    "dv": "{kind: config, config: config/mod_config.1.2.d5.1.json} + defines overlay tools/testbed/overlays/wr_dv.json - wr_ag with a worker's dividends counted at face value when weighing a switch (EMPLOYMENT_DIVIDEND_ESTIMATE_MULT 2 -> 1)"
+  },
+  "_reading": "As round 1 (scratchpad wage/resp.mjs): the target buildings (understaffed 50-95% where a 10% raise pays, margin >= 0.10, scarce or tight states) - raised, staffing gained; precision of the raises; the wage level and employment by state class; back-and-forth; radicals.",
+  "_predictions": {
+    "_note": "The agent's, written before the runs, after round 1's 1906 save and three 1916 arms.",
+    "a8": "Target buildings gain at least as much as ag with fewer raises in full buildings (better precision); the wage level rises less.",
+    "lo": "Between u and ag: the cut line is part of ag's gain, not all of it; back-and-forth below u's.",
+    "rh": "Close to ag for the target group (margin >= 0.10 either way); less wage drift in low-margin buildings.",
+    "s2": "More switching than ag: the target buildings gain more, the buildings they draw from empty faster.",
+    "w7": "A smaller share of full buildings among the raisers; the target group's gain at least ag's; the wage level lower than ag's; radicals among full buildings' workers up a little.",
+    "dv": "Indistinguishable from ag (few workers of the target buildings' sources hold dividends)."
+  },
+  "_cost": "12 x two-year continuations, about 7 minutes each: about 1.4 h.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "monthly",
+    "timeout_minutes": 60
+  },
+  "setups": {
+    "a8": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_a8.json"
+    },
+    "lo": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_lo.json"
+    },
+    "rh": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_rh.json"
+    },
+    "s2": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_s2.json"
+    },
+    "w7": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_w7.json"
+    },
+    "dv": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d5.1.json",
+      "defines_overlay": "tools/testbed/overlays/wr_dv.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "a8",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "lo",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "rh",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "s2",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "w7",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "dv",
+      "until": "1908.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1906-01-01__ep1_before.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1907.1.1",
+        "1908.1.1"
+      ],
+      "_save": "C1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "a8",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "lo",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "rh",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "s2",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "w7",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    },
+    {
+      "setup": "dv",
+      "until": "1918.2.1",
+      "continue_save": "tools/testbed/sessions/20261128_183605_g1152-1.2.d5.1-n6/run003_canon/quarantine_saves/20261128_183605_g1152-1.2.d5.1-n6__run003_canon__1916-01-01__ep1_after2.v3",
+      "continue_expect_after": "1915.12.1",
+      "parent": "20261128_183605_g1152-1.2.d5.1-n6/run003_canon",
+      "dump_dates": [
+        "1917.1.1",
+        "1918.1.1"
+      ],
+      "_save": "C1916",
+      "defines_probe": true
+    }
+  ]
+}

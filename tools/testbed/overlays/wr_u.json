@@ -1,0 +1,15 @@
+{
+  "_why": "THE WAGE-RESPONSE PROBES (the user, 2026-12-06: \"Go with all the probes you need, you have 8 hours. We really need to understand whether we can make wages grow reliably where it would help the building that raises them get more workers.\"; the wage test set by the user 2026-11-30, BACKLOG D). A defines-probe continuation of 1.2.d5.1 run 3 (BALANCE_FRAMEWORK 10.118.1, widened by 10.118.4), read against the book itself on the same save. An engine probe, never economy data. wr_u: the user's test: a building may raise wages to compete up to 80% staffing (vanilla 50%) at a 10% margin (vanilla 20%), and hires from a 10% margin (vanilla 15%). The engine refuses BUILDING_PROFIT_TARGET_TO_LOWER_WAGES >= the raise line (\"Must be between 0 (included) and 0.1 (excluded)\", error.log of 20261206_013726 run 2, 2026-12-06): the user's three lines at 0.10 cannot all hold, so the cut line is set to 0.09, the nearest valid value.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 0.8,
+        "BUILDING_PROFIT_TARGET_TO_RAISE_WAGES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_LOWER_WAGES": 0.09
+      }
+    }
+  }
+}

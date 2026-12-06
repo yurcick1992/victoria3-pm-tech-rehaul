@@ -1460,6 +1460,8 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   vanilla NAI define and `game_defines: { <namespace>: { <KEY>: number } }`; `probe_overlay.mjs` checks each key against vanilla's
   `00_ai.txt` / `00_defines.txt` and writes one block per namespace; the config check accepts any define name only with the flag, and the
   built-mod checks (`Test-DefinesProbeLayout`, `Add-DefinesProbeFile`) accept any `<KEY> = <number>` inside closed namespace blocks.
+  A book parent's defines probe whose build paths drifted since the parent's commit passes only if today's build of the parent's book
+  reproduces the parent's content layout (`Test-SbParentRebuild`, as the recipe-and-AI probe; 2026-12-06).
   Proven by eight deliberate breaks before first use (the scratchpad `test_gate.ps1`, recorded in §10.118.4).
 - **`fixtures/same_book/`** — the gate's fixtures, never launched: twenty schedules, each with `_expect` (`throw` / `pass`),
   `_expect_message` or `_expect_kinds`, run by `Test-LmL54`; `reader_session/` (five stub runs) and `check_readers.mjs`, which requires
