@@ -10,7 +10,7 @@ const rows = [];
 for (const a of process.argv.slice(2)) {
   const [lab, rel] = a.split('=');
   const d0 = join(S, rel, 'save_summaries');
-  const files = readdirSync(d0).filter(f => f.endsWith('.json.gz')).sort();
+  const files = readdirSync(d0).filter(f => f.endsWith('.json.gz') && !f.includes('.partial.')).sort();   // L25: never the harvester's in-progress file
   // the summary dated 1 January of the leg's last year (the latest game date)
   let best = null;
   for (const f of files) { const d = JSON.parse(gunzipSync(readFileSync(join(d0, f)))); const dt = d.provenance?.game_date || d.provenance?.date || ''; if (process.env.AT ? dt === process.env.AT : (!best || dt > best.dt)) best = { dt, d }; }
