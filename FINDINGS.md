@@ -469,6 +469,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F321 | The AI can be made to automate where labour is short without automating where it is abundant, by a multiplier and not by a weight: a script `ai_value` on a method is rejected; the method AI at a fifth of vanilla's terms already automates selectively (short countries 29 → 50% of eligible levels in a year, abundant 36 → 43%); `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 adds 12 points where labour is short and 2 where it is abundant (the automated buildings' profit −11%, short countries' U\* 0.9 → 4.7%: labour freed); a flat `ai_value` 5000 adds little more; `1.2.d6d` = `1.2.d6c` + the multiplier 15; **addendum, split by whether automation pays:** about 88% of eligible automation loses money at building level in every labour class (median ρ = inputs added ÷ wages saved 3.4–4.5; the labour-short countries are small and pay lower wages than the abundant ones); where labour is plentiful the losing automation goes 4% → 17% under the employment term at 0.4 alone and → 21% with the multiplier (−£506k a week, 4.7% of those industries' profit; short countries 32%, Britain's mid class 18%); methods adding an input the market is short of are adopted as readily as any other (34% against 29%); **addendum 2, per STATE (supersedes the country split):** under `pm` losing automation reaches 66% of eligible levels in scarce states (< 3% free labour), 42% in tight ones and 12% in plentiful ones (4% before; −£296k a week, 2.8% of those buildings' profit), and short inputs are adopted as readily as others in every class (scarce 69% against 64%) | 2026-12-03; 5 × 1916–1918 continuations |
 | F322 | The weekend labour probe: a near-zero employment factor with a very large labour-shortage multiplier keeps the method AI's push where labour is scarce and removes it where labour is plentiful — `pf2` (0.04 × 150) automates losing methods on 67% / 51% of eligible levels in scarce states (1916 / 1906 saves; `pm` 73% / 53%) and 6% / 5% in plentiful ones (`pm` 16% / 12%, the profit-only control 4% / 3%); `pf1` (0.02 × 100) is a third weaker where scarce; the engine's undesirable-input-price defines (threshold 1.2, factors −2 / −5) change nothing measurable in ordinary method choice (`pu` reads as `pf2`; short inputs adopted as readily as others in every class) | 2026-12-06; 12 × two-year continuations |
 | F323 | Wages can be made to rise reliably where a building is short of workers, but the raise buys it few: relaxing the engine's raise lines makes 53–89% of understaffed buildings that a raise would pay raise within two years (17–29% without), and they gain 4–13% more staffing than the control (chaos ±4%), all of it taken from other buildings — a labour-short state's private employment does not grow (over four years it holds under the user's lines and falls 2–3% under a 5% raise line); half the raises go to full buildings; back-and-forth doubles to triples; radicals do not rise; automation still does not pay; the engine refuses a cut line at or above the raise line; addendum 2: the raises pull no measurable migration into labour-short states in two to four years; addendum 3: the standard-of-living raise line at 0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises, and the labour-short wage lift goes with it | 2026-12-06; 41 continuation legs |
+| F324 | The mod 1.2 AI-approach batch, five arms on `1.2.d5.2` (n = 5 each, alternating): the method AI at a fifth of vanilla's terms with the profit-led building AI (`1.2.d6c`) grows the largest economy (world GDP 1.12× vanilla 1.15.2, the shortlist 1.46×, W 0.93×) and ends Britain under 5% U* in 5 of 5 runs; the building AI alone (`1.2.d6b`) runs out of labour earliest (Britain from 1907–1919, the USA 7% at the end) at 1.00×; Kuromi's merged AI (`1.2.d6a`) and the labour-shortage multiplier 15 (`1.2.d6d`) automate into plentiful labour (Kuromi: 10% of the world's jobs removed by 1935, the canon 3.4%), end lowest in W (0.75×, 0.79×) and slowest in depeasantation; Kuromi* declined; no run past the barrier; play time the same in every arm; shipyards a quarter to a half of vanilla's in Britain in every arm | 2026-12-06; 25 × 1836–1936 |
 
 ---
 
@@ -27352,3 +27353,83 @@ read at +12 months against round 1–3's `c`, `u` and nulls (`fullraise.mjs`, `t
 
 *What addendum 3 does NOT say.* Anything past one year (no five-year leg of `u7` / `u5`); whether 0.7 or 0.5 hires more for the target
 group (inside the chaos); migration under these arms (not read: addendum 2 saw none under the larger lifts); a book.
+
+## F324 — THE MOD 1.2 AI-APPROACH BATCH (FIVE ARMS ON `1.2.d5.2`, n = 5 EACH, ALTERNATING): THE METHOD AI AT A FIFTH OF VANILLA'S TERMS WITH THE PROFIT-LED BUILDING AI (`1.2.d6c`) GROWS THE LARGEST ECONOMY (WORLD GDP 1.12× VANILLA 1.15.2, THE SHORTLIST 1.46×), THE BUILDING AI ALONE (`1.2.d6b`) RUNS OUT OF LABOUR FASTEST ON A SMALLER ONE (1.00×; THE USA 7% U\* AT THE END); KUROMI'S MERGED AI (`1.2.d6a`) AND THE LABOUR-SHORTAGE MULTIPLIER (`1.2.d6d`) AUTOMATE INTO PLENTIFUL LABOUR AND END POOREST IN WORKERS; NO RUN PAST THE BARRIER; SHIPYARDS SHORT OF VANILLA'S IN EVERY ARM (2026-12-06; 25 × 1836–1936)
+
+**Session** `20261203_014652_g1152-alt-m12ai-n25` (schedule `g1152_alt_m12ai_n25.json`), 2026-12-03 01:46 → 2026-12-05 23:18, 25 of 25 runs
+usable, three crash resumes (runs 7, 10, 22), no listed bug. A fixed-n batch, five rounds, each arm once per round rotated cyclically (a
+Latin square), every run played. **Arms** (all `{kind: config}`): `d6a` = `1.2.d6a` (`712a1190`), Kuromi's AI 8.0 merged into the canon
+(the tiers' values win where he contradicts ours, otherwise his; his method AI whole; he sets no `ai_value` on any industry, extraction or
+agricultural building); `d6b` = `1.2.d6b` (`6605afe7`), the canon + T6 (company-target factor 5) + T1a (the building AI's twelve non-profit
+scoring terms at half vanilla's) + T1b (the pool's industrial-goods multiplier 2); `d6c` = `1.2.d6c` (`2b150fea`), `d6b` + the method AI's
+produced-value and employment terms at a fifth of vanilla's (0.05, 0.4; the canon has both at 0); `d6d` = `1.2.d6d` (`1daefcdc`), `d6c` +
+`PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` 15 (F321); `canon` = `1.2.d5.2` (`2e0771b6`). The user, 2026-12-02: "On the
+numbers, I want 5 runs for each arm, alternating." **What kind of test.** An AI-lever test on one material book: the AIs are judged by the
+largest economy and labour running out soonest, not by the register's loss or the mod's own aims, which serve close material iterations
+only (the user, 2026-12-06). Reference: vanilla 1.15.2's eight centuries (`20261119_210048_g1152-vanilla8`). Readers: `criteria.mjs
+--consensus all` (quantities only), `wall_clusters.mjs`, `supply_ships.mjs --no-melt`, the scratchpad reader `kuromi_inv.mjs` (fixed dates,
+medians over runs; at 23 of 25 runs). Medians over the five runs.
+
+| | `d6a` Kuromi | `d6b` | `d6c` | `d6d` | `canon` |
+|---|---|---|---|---|---|
+| world GDP ÷ vanilla, the end (runs) | 0.91× (0.70–1.19) | 1.00× (0.71–1.03) | **1.12× (0.94–1.23)** | 0.90× (0.75–1.01) | 0.89× (0.78–1.06) |
+| the shortlist's GDP ÷ vanilla | 1.35× | 1.33× | **1.46×** | 1.14× | 1.31× |
+| productive workers per head (W) ÷ vanilla, world · shortlist | 0.75× · 0.77× | 0.91× · **0.98×** | **0.93×** · 0.92× | 0.79× · 0.83× | 0.84× · 0.92× |
+| U\* the USA, 1913 · the end | 47.8% · 26.5% | **28.4% · 7.4%** | 34.5% · 10.6% | 46.0% · 38.0% | 34.9% · 12.8% |
+| U\* Britain, 1913 · the end | 21.5% · 5.1% | **4.0% · 0.4%** | 14.4% · 2.0% | 23.0% · 1.6% | 18.3% · 2.0% |
+| U\* Germany, 1913 · the end | 60.3% · 48.2% | 24.7% · 6.2% | **24.5% · 2.8%** | 51.1% · 29.6% | 32.1% · 5.6% |
+| U\* the world, 1913 · the end | 65.4% · 52.5% | **56.0%** · 42.4% | 56.7% · **41.8%** | 63.4% · 51.0% | 61.7% · 48.8% |
+| runs with Britain under 5% U\* to the end (years it went under) | 4 (1926–1935) | 4 (1907–1919; one more 1905–27 and from 1930) | 5 (1922–1936; one 1920–30 only) | 5 (1921–1935) | 4 (1915–1936) |
+| … the USA | 0 | 3 (1932–1936) | 1 (1933) | 0 | 0 (one 1929–34 spell) |
+| … Germany | 0 | 2 (1921, 1935) | 3 (1921–1933) | 1 (1936) | 3 (1930–1935) |
+| the barrier: largest ten-year pool ÷ GDP of a member (runs) | 0.06–0.21 | 0.11–0.22 | 0.08–0.28 | 0.04–0.25 | 0.03–0.18 |
+| industry-output prices 1935 ÷ 1900 (vanilla 0.89) | 0.84 | 0.84 | 0.85 | 0.84 | 0.86 |
+| tier-3 share of tiered manufacturing workers | 37.3% | 27.3% | 34.7% | 34.3% | 29.6% |
+| backward industry's workers kept over a decade, in-market | 72.3% | 75.1% | 101.4% | 70.6% | 102.5% |
+| play time, clusters 1 + 2 (one cluster-2 run) | 166.8 min | 161.6 min | 161.1 min (run 24) | 169.9 min (run 8) | 164.2 min |
+
+No run of any arm is past the barrier, and no member hoards. Play time within one arm spans 20–30 minutes, so no arm differs from another
+(the arms alternated over the same days; no vanilla arm, so no reading against the +10% budget).
+
+**Kuromi's merged arm, investigated** (the user's instruction at n = 3; read at 23 of 25 runs). Its method AI automates almost everything
+from the 1870s, in an economy where labour stays plentiful: jobs removed by labour-saving methods (industry only, outside the main group,
+own employment below 0, taking transportation or coal / electricity / oil / tools / engines) are 1.7% / 3.3% / 4.9% / 10.0% of the world's
+workforce in 1880 / 1900 / 1913 / 1935 (53M in 1935) against the canon's 0.3% / 0.7% / 1.2% / 3.4% (16M), and 6.0% of the shortlist's
+already in 1880 against 1.3%; hence the lowest W and the slowest depeasantation, and £3–4M a week of building-level losses where labour is
+plentiful. It builds more and gets nothing for it: 1935 construction 43k points a week world (government 11.7k + private 31.3k) against the
+canon's 28k (6.0k + 21.7k), the shortlist 30k against 16k, infrastructure 5.4k levels against 3.4k, at the canon's GDP. Government
+administrations 566 / 1,036 levels fewer in 1880 / 1913 (his "excess bureaucracy is low priority"), universities 218 fewer in 1880, fewer
+barracks and conscription centres; laissez-faire and free trade a decade or two earlier. The USA completes 27 research-entry stages a run
+against 50–77 in the other arms (the world's total the same, about 3,050 a run) and holds about 15 fewer technologies in 1935 (147 against
+162–165; 115 against 125 in 1900), consistent with automation cutting the industry employment the entries count (not traced entry by entry).
+Not the cause: his building weights (none on industry), his construction target beside our pool term (pools stay at about 5% of GDP, as in
+the other arms). A Kuromi\* (his AI with our method AI) was proposed and declined by the user: his economic configuration does not help us.
+
+**Shipyards and supply ships.** Shipyard levels 1880 · 1906 · 1936, median:
+
+| | Britain | the USA | France | Germany | Russia | Japan |
+|---|---|---|---|---|---|---|
+| vanilla 1.15.2 (n = 8) | 19 · 43 · 53 | 7 · 16 · 34 | 8 · 9 · 21 | 7 · 9 · 36 | 9 · 7 · 24 | 3 · 4 · 6 |
+| `d6a` | 10 · 16 · 23 | 7 · 9 · 32 | 6 · 8 · 20 | 3 · 7 · 12 | 7 · 7 · 9 | 2 · 1 · 2 |
+| `d6b` | 5 · 11 · 21 | 8 · 11 · 22 | 5 · 6 · 35 | 3 · 9 · 14 | 12 · 9 · 9 | 2 · 4 · 6 |
+| `d6c` | 8 · 11 · 18 | 7 · 7 · 17 | 9 · 9 · 17 | 4 · 7 · 17 | 8 · 6 · 7 | 2 · 5 · 5 |
+| `d6d` | 8 · 11 · 16 | 7 · 13 · 27 | 8 · 8 · 20 | 4 · 4 · 8 | 7 · 6 · 11 | 2 · 3 · 2 |
+| `canon` | 5 · 9 · 26 | 8 · 7 · 21 | 6 · 6 · 9 | 6 · 6 · 28 | 8 · 7 · 6 | 4 · 6 · 5 |
+
+Every arm builds a quarter to a half of vanilla's shipyards in Britain at every date, and short of vanilla's in Germany and Russia; the
+shipyard's desire 2000 (§10.141, in every arm: Kuromi sets none) has not closed it. Britain's available supply-ship pool at the end is about
+the same in every arm (median 6,854–7,861; one run near zero in `d6b`, `d6c` and `d6d`); its run-years under 1,000 are 28 / 42 / 29 of about
+500 in `d6a` / `d6c` / `d6d` against 161 and 169 in `d6b` and the canon, unexplained (naval-logistics levels move with the pool: they are
+generated where overseas supply is needed, the same symptom, not a cause). Vanilla 1.15.2's pools are not read (its runs predate yearly
+supply readings; the kept saves would have to be melted).
+
+**What it says.** Among the mod's own AIs, `d6c` (the method AI at a fifth of vanilla's terms on the profit-led building AI) gives the
+largest economy and the most productive workers in the world, ends Germany and the world lowest in U\*, and runs out of labour in Britain in
+every run; `d6b` runs out of labour earliest in Britain and the USA, on a smaller economy and the fewest tier-3 workers. Adding a stronger
+labour-shortage response (`d6d`) or Kuromi's method AI takes automation into plentiful labour and costs workers, depeasantation and (in the
+USA) research. The labour-shortage response to try next is F322's `pf2` (employment 0.04 × multiplier 150), a candidate `1.2.d6e` = `d6c`
+with it, the user's call.
+
+*What it does NOT say.* Anything about the register's loss or the mod's own aims (not applied to an AI-lever test); misplaced capital, the
+red flags, automation by state and whether it pays, the technology census and the ledger, all still to be read on this batch; vanilla's
+supply-ship pools; a difference in play time; the USA's research gap as a proven consequence of automation.
