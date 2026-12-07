@@ -5,12 +5,6 @@ then in `CHANGELOG.md`.
 
 *Like the 1.1.3 changelogs, this list is AI-generated. Claude wrote it from the mod's repository and test records.*
 
-How 1.1.3 was tested
-
-* Mod 1.1.3 is mod 1.1.2 on Victoria 3 1.15.3, with a fix for shipyards and ports. It played three automated 1836–1936 campaigns (observer runs, no player) against two of vanilla 1.15.3. Figures marked "1.1.3" come from them.
-* Mod 1.1.1 played fifteen automated 1836–1936 campaigns against fifteen of vanilla 1.15.1, alternating on one machine. Figures marked "1.1.1" come from the first ten, on Victoria 3 1.15.1.
-* The balance is still mod 1.0's. Mod 1.0 was tuned on Victoria 3 1.13 and confirmed there over 64 automated campaigns against 56 of vanilla; mods 1.1 to 1.1.3 carry it over to game 1.15 without retuning. The retune for game 1.15 is planned for mod 1.2.
-
 Mechanical
 
 * Four buildings run only on electricity: Tier 3 Explosives Factory, Tier 2 Motor Industries, Tier 3 Automotive Industries and Tier 3 Arts Academy. They can be built in a state that produces no electricity, and they cannot run there. Before building one, make sure the state has a power plant, a dam or electric streetlights. A build condition is planned for a later version.
@@ -26,3 +20,9 @@ Balance
 * Old plants are not pushed out as strongly as intended. The design retires an old plant when newer plants' output pushes its prices down relative to wages. In mod 1.1.3's tests industrial goods fell to 0.76 of their 1900 price by 1935 (for reference, vanilla 1.15.3: 0.94), yet an industry two tiers behind a better plant in its own market still kept 103% of its workers over ten years. In mod 1.1.1's tests only the heavy and war industries shrank in that position (to 71%; vanilla 1.15.1: 102%), and in the 1930s about an eighth of textile and furniture workers were still on plants two or more tiers behind the best in their market. Older textile and furniture plants stay profitable on their luxury clothes and luxury furniture lines long after newer tiers exist.
 * Competition through trade is weak. Cheaper goods made in other markets hardly push a backward industry out: in mod 1.1.1's tests such an industry kept 116% of its workers over ten years (for reference, vanilla 1.15.1: 114%), and many markets have little or no trade capacity.
 * Research is uneven between the trees. Over half of the research journal entries cover the production tree, so that tree runs ahead of its intended pace while the military tree falls far behind. In mod 1.1.1's tests no country held a single last-era military technology by 1936 in any of the ten campaigns. For reference, Britain ended with 164 technologies (vanilla 1.15.1: 168): 58 production (vanilla 52), 43 military (54) and 62 society (62).
+
+How 1.1.3 was tested
+
+* Mod 1.1.3 is mod 1.1.2 on Victoria 3 1.15.3, with a fix for shipyards and ports. It played three automated 1836–1936 campaigns (observer runs, no player) against two of vanilla 1.15.3. Figures marked "1.1.3" come from them.
+* Mod 1.1.1 played fifteen automated 1836–1936 campaigns against fifteen of vanilla 1.15.1, alternating on one machine. Figures marked "1.1.1" come from the first ten, on Victoria 3 1.15.1.
+* The balance is still mod 1.0's. Mod 1.0 was tuned on Victoria 3 1.13 and confirmed there over 64 automated campaigns against 56 of vanilla; mods 1.1 to 1.1.3 carry it over to game 1.15 without retuning. The retune for game 1.15 is planned for mod 1.2.

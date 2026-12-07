@@ -145,19 +145,21 @@ says exactly that: the game version it follows, that vanilla's changes come thro
 changelog, not ours), no per-method figures for vanilla's own recipe moves, no re-statement of the balance standing (the known issues carry
 it). A few lines, at Workshop and forum length alike. The 1.1.2 change note is the counter-example; 1.1.1's is the upper bound.
 
-**Sections, in this order** (drop an empty one; precedents for the wording of each):
+**Sections, in this order** (drop an empty one; precedents for the wording of each). **The testing section always comes LAST** (the user,
+2026-12-07: *"I actively dislike that 'testing and balance' section goes first. It should go last"*), in every text and every changelog of
+the forum post, the older ones included; a back-reference to it reads "see Testing and balance below":
 - *over the previous version:* the header `<v> (for Victoria 3 <g>)`; the AI disclaimer line; an opening paragraph (what the release is, what it
   requires, that the design is unchanged except where said, "Small adjustments that only follow vanilla <g>'s own renames and moves are not
-  listed.", where the known issues are, the link to the forum for the full text); **Testing and balance**; **Game <g>** (what of the new
-  vanilla comes through); then the changes by kind — the feature names of the mod's own description, Research, AI, Balance, Content, Fixes
-  (forum: "(these issues were also in <previous>)"), Interface, Performance, Modding; **Not yet in <v>** (deferred items, pointing at the known
-  issues).
-- *over vanilla:* the header; "Every change below is against vanilla Victoria 3 <g>."; **Testing and balance**; **Features** (Production,
-  Artisan crafts, Merged methods, New technologies, Secondary and automation methods, Electricity, Hydroelectric dams, Research, Trade); **AI**;
-  **Balance**; **Content**; **Interface**; **Performance**; **Modding**. Start from the previous release's over-vanilla text and change only
-  what this release changed, re-counting every count (files replaced, companies, research entries, vanilla files touched) from the build.
+  listed.", where the known issues are, the link to the forum for the full text); **Game <g>** (what of the new vanilla comes through); then
+  the changes by kind — the feature names of the mod's own description, Research, AI, Balance, Content, Fixes (forum: "(these issues were also
+  in <previous>)"), Interface, Performance, Modding; **Not yet in <v>** (deferred items, pointing at the known issues); **Testing and balance**.
+- *over vanilla:* the header; "Every change below is against vanilla Victoria 3 <g>."; **Features** (Production, Artisan crafts, Merged
+  methods, New technologies, Secondary and automation methods, Electricity, Hydroelectric dams, Research, Trade); **AI**; **Balance**;
+  **Content**; **Interface**; **Performance**; **Modding**; **Testing and balance** (Workshop: "Testing and performance"). Start from the
+  previous release's over-vanilla text and change only what this release changed, re-counting every count (files replaced, companies,
+  research entries, vanilla files touched) from the build.
 - *known issues:* the header `Known issues in <v> (for Victoria 3 <g>)`; the AI disclaimer; "These are issues a player may notice in version
-  <v>. Each line goes when a release fixes it."; **How <v> was tested**; **Mechanical**; **Balance**.
+  <v>. Each line goes when a release fixes it."; **Mechanical**; **Balance**; **How <v> was tested**.
 
 ## 3. What goes in — the content rules
 

@@ -7,12 +7,6 @@
 
 Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more shipyards and steam ports. The design, recipes, costs and research of 1.1.2 are otherwise unchanged. Small adjustments that only follow vanilla 1.15.3's own renames and moves are not listed. Known issues are in this thread's first post.
 
-[B]Testing and balance[/B]
-[LIST]
-[*]On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
-[*]The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
-[/LIST]
-
 [B]Game 1.15.3[/B]
 [LIST]
 [*]Built on vanilla 1.15.3: its changes to the companies, the 1836 map, state traits, state regions, laws and journal entries come through, on the vanilla files the mod replaces too.
@@ -34,7 +28,13 @@ Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more ship
 [B]Not yet in 1.1.3[/B]
 [LIST]
 [*]Buildings that run only on electricity can still be built without it (see the known issues).
-[*]The balance has not been retuned for game 1.15 (see Testing and balance above).
+[*]The balance has not been retuned for game 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
+[*]The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
 [/LIST]
 [/SPOILER]
 
@@ -43,13 +43,6 @@ Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more ship
 [B][SIZE=4]1.1.2 (for Victoria 3 1.15.2)[/SIZE][/B]
 
 Mod 1.1.2 brings mod 1.1.1 to Victoria 3 1.15.2. The design, recipes, costs, research marks and AI values of 1.1.1 are unchanged, except where 1.15.2 changed something the mod takes from vanilla. Small adjustments that only follow vanilla 1.15.2's own renames and moves are not listed. Known issues are in this thread's first post.
-
-[B]Testing and balance[/B]
-[LIST]
-[*]On Victoria 3 1.15.2, mod 1.1.2 played one automated 1836–1846 campaign (an observer run, no player) beside one of vanilla 1.15.2, to check that it loads and runs. It has not been measured over a century on 1.15.2 yet.
-[*]The balance is 1.1.1's. Mod 1.1.1 has now played fifteen automated 1836–1936 campaigns with full telemetry against fifteen of vanilla 1.15.1, alternating on one machine. World GDP ended the 1930s at 1.19 times vanilla 1.15.1's, where the mod aims for slightly less than vanilla's. Britain, the USA, France, the Low Countries and Germany, taken together, had 4.8% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more; the world as a whole kept 33% (vanilla 1.15.1: 30%). The known issues give the detail.
-[*]The retune for game 1.15 is planned for mod 1.2.
-[/LIST]
 
 [B]Game 1.15.2[/B]
 [LIST]
@@ -80,7 +73,14 @@ Mod 1.1.2 brings mod 1.1.1 to Victoria 3 1.15.2. The design, recipes, costs, res
 [B]Not yet in 1.1.2[/B]
 [LIST]
 [*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
-[*]The balance has not been retuned for 1.15 (see Testing and balance above).
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]On Victoria 3 1.15.2, mod 1.1.2 played one automated 1836–1846 campaign (an observer run, no player) beside one of vanilla 1.15.2, to check that it loads and runs. It has not been measured over a century on 1.15.2 yet.
+[*]The balance is 1.1.1's. Mod 1.1.1 has now played fifteen automated 1836–1936 campaigns with full telemetry against fifteen of vanilla 1.15.1, alternating on one machine. World GDP ended the 1930s at 1.19 times vanilla 1.15.1's, where the mod aims for slightly less than vanilla's. Britain, the USA, France, the Low Countries and Germany, taken together, had 4.8% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more; the world as a whole kept 33% (vanilla 1.15.1: 30%). The known issues give the detail.
+[*]The retune for game 1.15 is planned for mod 1.2.
 [/LIST]
 [/SPOILER]
 
@@ -89,16 +89,6 @@ Mod 1.1.2 brings mod 1.1.1 to Victoria 3 1.15.2. The design, recipes, costs, res
 [B][SIZE=4]1.1.1 (for Victoria 3 1.15.1)[/SIZE][/B]
 
 Mod 1.1.1 brings mod 1.1 to Victoria 3 1.15.1. The design, recipes, costs, research marks and AI values of 1.1 are unchanged, except where 1.15.1 changed something the mod takes from vanilla. Small adjustments that only follow vanilla 1.15.1's own renames and moves are not listed. Known issues are in this thread's first post.
-
-[B]Testing and balance[/B]
-[LIST]
-[*]Mod 1.1.1 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) against ten of vanilla 1.15.1, alternating on one machine in the same days.
-[*]The balance is still mod 1.0's, carried over to game 1.15 without retuning.
-[*]World GDP ended the 1930s at 1.18 times vanilla 1.15.1's (1.02 to 1.36 across the ten campaigns), where the mod aims for slightly less than vanilla's. Most of the gap is vanilla's own change: vanilla 1.15.1's world ends about 9% poorer than vanilla 1.15.0's, while the mod's ends the same size on both versions.
-[*]Britain, the USA, France, the Low Countries and Germany, taken together, had only 3.6% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more than an unmodded game. The world as a whole kept 34% (vanilla 1.15.1: 30%). Capital piled up unspent in Britain or Germany in three of the ten campaigns. The known issues give the detail.
-[*]A century took 1.09 times as long to play as vanilla 1.15.1's (177 minutes against 163).
-[*]The retune for game 1.15 is planned for mod 1.2.
-[/LIST]
 
 [B]Game 1.15.1[/B]
 [LIST]
@@ -124,7 +114,17 @@ Mod 1.1.1 brings mod 1.1 to Victoria 3 1.15.1. The design, recipes, costs, resea
 [B]Not yet in 1.1.1[/B]
 [LIST]
 [*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
-[*]The balance has not been retuned for 1.15 (see Testing and balance above).
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.1.1 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) against ten of vanilla 1.15.1, alternating on one machine in the same days.
+[*]The balance is still mod 1.0's, carried over to game 1.15 without retuning.
+[*]World GDP ended the 1930s at 1.18 times vanilla 1.15.1's (1.02 to 1.36 across the ten campaigns), where the mod aims for slightly less than vanilla's. Most of the gap is vanilla's own change: vanilla 1.15.1's world ends about 9% poorer than vanilla 1.15.0's, while the mod's ends the same size on both versions.
+[*]Britain, the USA, France, the Low Countries and Germany, taken together, had only 3.6% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more than an unmodded game. The world as a whole kept 34% (vanilla 1.15.1: 30%). Capital piled up unspent in Britain or Germany in three of the ten campaigns. The known issues give the detail.
+[*]A century took 1.09 times as long to play as vanilla 1.15.1's (177 minutes against 163).
+[*]The retune for game 1.15 is planned for mod 1.2.
 [/LIST]
 [/SPOILER]
 
@@ -133,13 +133,6 @@ Mod 1.1.1 brings mod 1.1 to Victoria 3 1.15.1. The design, recipes, costs, resea
 [B][SIZE=4]1.1.0 (for Victoria 3 1.15)[/SIZE][/B]
 
 Mod 1.1 brings mod 1.0 to Victoria 3 1.15 "Ivan-Chai". It requires game 1.15 and does not run on 1.13. The design, recipes, costs, research marks and AI values of 1.0 are unchanged, except where 1.15 added something the mod has to take in, mostly copper. Small adjustments that only follow vanilla 1.15's own renames and moves are not listed. Known issues are in this thread's first post.
-
-[B]Testing and balance[/B]
-[LIST]
-[*]Mod 1.1 was neither measured nor tuned as thoroughly as mod 1.0. Mod 1.0 played 64 automated 1836–1936 campaigns with full telemetry (48 of 1.0 itself and 16 of its 0.99 pre-release; observer runs with no player) against 56 of vanilla. This was done after balance finalisation to ensure that the targets are met.
-[*]Mod 1.1 carries that balance over to game 1.15 without retuning it. On 1.15 it was tested with one automated campaign beside one of vanilla 1.15.0 and several hours of manual play.
-[*]The proper way would be to measure the mod on 1.15, rebalance it, and measure again to make sure the targets are met. That is planned for mod 1.2 and should take about a month; vanilla 1.15 will likely get a couple of hotfixes in the meantime.
-[/LIST]
 
 [B]Game 1.15[/B]
 [LIST]
@@ -212,7 +205,14 @@ Mod 1.1 brings mod 1.0 to Victoria 3 1.15 "Ivan-Chai". It requires game 1.15 and
 [B]Not yet in 1.1[/B]
 [LIST]
 [*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
-[*]The balance has not been retuned for 1.15 (see Testing and balance above).
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.1 was neither measured nor tuned as thoroughly as mod 1.0. Mod 1.0 played 64 automated 1836–1936 campaigns with full telemetry (48 of 1.0 itself and 16 of its 0.99 pre-release; observer runs with no player) against 56 of vanilla. This was done after balance finalisation to ensure that the targets are met.
+[*]Mod 1.1 carries that balance over to game 1.15 without retuning it. On 1.15 it was tested with one automated campaign beside one of vanilla 1.15.0 and several hours of manual play.
+[*]The proper way would be to measure the mod on 1.15, rebalance it, and measure again to make sure the targets are met. That is planned for mod 1.2 and should take about a month; vanilla 1.15 will likely get a couple of hotfixes in the meantime.
 [/LIST]
 [/SPOILER]
 
@@ -221,13 +221,6 @@ Mod 1.1 brings mod 1.0 to Victoria 3 1.15 "Ivan-Chai". It requires game 1.15 and
 [B][SIZE=4]1.1.3 (for Victoria 3 1.15.3)[/SIZE][/B]
 
 Every change below is against vanilla Victoria 3 1.15.3. Known issues are in this thread's first post.
-
-[B]Testing and balance[/B]
-[LIST]
-[*]Mod 1.0's balance was tuned on Victoria 3 1.13 and confirmed there over 64 automated 1836–1936 campaigns with full telemetry (48 of 1.0 itself and 16 of its 0.99 pre-release; observer runs with no player) against 56 of vanilla. Mods 1.1 to 1.1.3 carry it over to game 1.15 without retuning.
-[*]Mod 1.1.1 played fifteen automated campaigns against fifteen of vanilla 1.15.1, alternating on one machine. Mod 1.1.3 played three against two of vanilla 1.15.3. The world economy ends larger than intended, the leading industrial economies find work for more people than intended, and capital piles up in them; the figures are in the known issues.
-[*]The retune for game 1.15 is planned for mod 1.2.
-[/LIST]
 
 [B]Features[/B]
 [LIST]
@@ -349,5 +342,12 @@ Every change below is against vanilla Victoria 3 1.15.3. Known issues are in thi
 [*]The monopoly threshold is set through NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD.
 [*]The mod never unlocks DLC content. The build checks every DLC gate in the vanilla files it replaces.
 [*]The mod is built by a generator from a configuration file. Its source, tools and design record are public and dedicated to the public domain (CC0 1.0).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.0's balance was tuned on Victoria 3 1.13 and confirmed there over 64 automated 1836–1936 campaigns with full telemetry (48 of 1.0 itself and 16 of its 0.99 pre-release; observer runs with no player) against 56 of vanilla. Mods 1.1 to 1.1.3 carry it over to game 1.15 without retuning.
+[*]Mod 1.1.1 played fifteen automated campaigns against fifteen of vanilla 1.15.1, alternating on one machine. Mod 1.1.3 played three against two of vanilla 1.15.3. The world economy ends larger than intended, the leading industrial economies find work for more people than intended, and capital piles up in them; the figures are in the known issues.
+[*]The retune for game 1.15 is planned for mod 1.2.
 [/LIST]
 [/SPOILER]

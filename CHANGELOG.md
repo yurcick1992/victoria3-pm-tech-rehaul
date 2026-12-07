@@ -6,11 +6,6 @@
 
 Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more shipyards and steam ports. The design, recipes, costs and research of 1.1.2 are otherwise unchanged. Small adjustments that only follow vanilla 1.15.3's own renames and moves are not listed. Known issues are in `KNOWN_ISSUES.md`.
 
-Testing and balance
-
-* On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
-* The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
-
 Game 1.15.3
 
 * Built on vanilla 1.15.3: its changes to the companies, the 1836 map, state traits, state regions, laws and journal entries come through, on the vanilla files the mod replaces too.
@@ -29,7 +24,12 @@ Modding
 Not yet in 1.1.3
 
 * Buildings that run only on electricity can still be built without it (see the known issues).
-* The balance has not been retuned for game 1.15 (see Testing and balance above).
+* The balance has not been retuned for game 1.15 (see Testing and balance below).
+
+Testing and balance
+
+* On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
+* The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
 
 ## 1.1.2 (for Victoria 3 1.15.2)
 
