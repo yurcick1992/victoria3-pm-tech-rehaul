@@ -78,12 +78,21 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
   - `military_size.mjs` beside `supply_ships.mjs`.
 - **Kept saves** (§10.142 item 8): every save except the latest of each run is deleted, over all history, after the user confirms the
   inventory.
+- **Added by the user on 2026-12-07, after the 1.1.3 release:**
+  - **State Assets compatibility** (the user's mod State Assets, Workshop 3669482073), which the plan of 2026-12-06 carried only as
+    "the State Assets signal" among the small pre-release items to rule in or out: plan A of 2026-11-18 (BACKLOG H) — the init on_action sets a global
+    version variable, and NFU's build emits the per-building cost table from the book and ships it over State Assets' value file,
+    loading after it. The three checks of a local session with both repositories come first (the load-error premise, whether State
+    Assets' GUI can read a construction cost directly, the value file's path and format).
+  - **The clipper fleets of the late game** (minor, not to be forgotten): the tiered fishing wharf and whaling station keep their t1
+    rung on clippers (Fishing Trawlers, Wooden Whaling Ships, 5 clippers a level) on slots of its own, which the steam rung (t2) cannot
+    take, so sail fleets fish and whale into 1936 on a good the shipyards stop making. It probably should not exist. Design open.
 - **Much later:** play time.
 - **The pre-release phase:**
   - the five public texts;
   - `KNOWN_ISSUES.md` rewritten;
   - each small item tagged FOR 1.2 ruled in or out: the research labels' languages, the tropical entries' text, the tooltip check,
-    Pumping Engines' text and icon, concluded entries out of the journal list, the State Assets signal, the script performance audit,
+    Pumping Engines' text and icon, concluded entries out of the journal list, the script performance audit,
     the mandated looms, the university entries;
   - the misplaced-capital AI-value pass (§10.121.2), if it fits.
 - **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
