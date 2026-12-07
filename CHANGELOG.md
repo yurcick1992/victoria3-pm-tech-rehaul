@@ -1,5 +1,36 @@
 # No Free Upgrades: An industrial realism overhaul — changelog
 
+## 1.1.3 (for Victoria 3 1.15.3)
+
+*Unlike all my other public communication, this changelog is AI-generated. Claude wrote it from the mod's repository and design record.*
+
+Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more shipyards and steam ports. The design, recipes, costs and research of 1.1.2 are otherwise unchanged. Small adjustments that only follow vanilla 1.15.3's own renames and moves are not listed. Known issues are in `KNOWN_ISSUES.md`.
+
+Testing and balance
+
+* On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
+* The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
+
+Game 1.15.3
+
+* Built on vanilla 1.15.3: its changes to the companies, the 1836 map, state traits, state regions, laws and journal entries come through, on the vanilla files the mod replaces too.
+
+AI
+
+* Shipyards: the AI's desire to build them is 3,000 (1.1.2 and vanilla: 1,000).
+* Ports: the AI prefers the Industrial Port and Modern Port methods (an AI weight of 20,000 on each), so the market has buyers for the steamships the shipyards make.
+* Why: in mod 1.1.1's tests on Victoria 3 1.15.1 Britain ended with about 0.6 of vanilla's supply ships and ran out of them in 4 of 15 campaigns. In mod 1.1.3's tests the world's staffed shipyards, steam ports and supply ships ended at 0.86–0.94 of vanilla 1.15.3's in 1935, and Britain never ran short, though it kept about half of vanilla's shipyards and supply ships.
+* Power Plants keep vanilla 1.15.2's building desire. Vanilla 1.15.3 adds a pull toward industrial, populous states (up to +8,000); the mod leaves it out, since its power plants cost four times vanilla's and compete with its dams for the same demand.
+
+Modding
+
+* The mod now also replaces common/production_methods/11_private_infrastructure.txt, for the port methods' AI weights: 164 vanilla files in all.
+
+Not yet in 1.1.3
+
+* Buildings that run only on electricity can still be built without it (see the known issues).
+* The balance has not been retuned for game 1.15 (see Testing and balance above).
+
 ## 1.1.2 (for Victoria 3 1.15.2)
 
 *Unlike all my other public communication, this changelog is AI-generated. Claude wrote it from the mod's repository and design record.*

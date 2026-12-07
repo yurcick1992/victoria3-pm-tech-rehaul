@@ -111,6 +111,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (shipyards are exempt, §10.92.1; the tiered books build a fifth to a half of vanilla's, F315); supply ships an adequacy reading tracked in every batch (`supply_ships.mjs`), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
 | 10.142 | The December plan's rulings: three Principal Main Design Goals (GDP near vanilla early and late; no capital abundance, the hoard first and U\* second; old rungs outcompeted); automation paying at building level as a separate, smaller goal of the mod's own, acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low standard-of-living route; shipyards and the navy share one cause, diagnosed after the 1.15.3 n = 1, and a military-tree boost for 1.2; 1.15.2 measurements kept; no mod 1.3 planned; every save but each run's latest deleted | in force |
 | 10.143 | Game 1.15.3's power-plant AI desire (manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire (our plant costs 4 × vanilla's, the dams compete with it) | in force; built (emit_vanilla_refs G8), from mod 1.1.3 and the canon's 1.15.3 build |
+| 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book `697d4869` + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods; measured F326, F327; released 2026-12-07 from a one-commit swap of the canon | in force; the release build made 2026-12-07 (`75481a6f`), the Workshop upload the user's |
 
 ---
 
@@ -7246,3 +7247,17 @@ vanilla 1.15.2's desire. **The user chose (b)** (2026-12-06, the 1.15.3 pass, Q1
 Built: `emit_vanilla_refs.mjs` G8 removes the term from the build's own copy of `common/buildings/06_urban_center.txt` (one asserted
 match; TIER_REFERENCE_AUDIT G8), so the power plant's desire is 1.15.2's in every book. It applies from mod 1.1.3 and the canon's build
 on 1.15.3; no book field changes.
+
+## 10.144 — Mod 1.1.3 is the book `1.1.3.d1`: the 1.1 book with a shipyard fix (2026-12-06 / 12-07)
+
+Mod 1.1.3 is the 1.1 book (`697d4869`) with game 1.15.3's changes and a shipyard fix, never 1.2 content (the user, 2026-12-06: *"1.1.3 is
+1.1.2 with 1.15.3 compatch and shipyard fix"*). The fix, built by `tools/make_fix_config.mjs` as `config/mod_config.1.1.3.d1.json`
+(`d8becc5566a4ceb302fb`): the shipyard's AI base desire 1000 → 3000 (`vanilla_value_overrides`; shipyards are exempt and their AI value set
+to get them built, §10.92.1) and the AI base value 20,000 on the Industrial Port and Modern Port methods (`pm_ai_value`; the build owns
+vanilla's `11_private_infrastructure.txt` for it). The user, on the port weights: *"3000 OK. 50000 on modern port isn't, oil is too
+expensive to force this. Make the same base on two steamer PMs for ports."* Measured: F326 (n = 1) and F327 (n = 3 against vanilla
+1.15.3's 2: the world's fleet support 0.86–0.94× vanilla's, Britain's about half yet supplied, every run past the barrier as the 1.1 book
+usually is). **Released as mod 1.1.3** (the user, 2026-12-07: *"Ship now."*): the release build copied the book over
+`config/mod_config.json` for one commit (`75481a6f`, the user's choice: swap, then restore) and the canon returned to `1.2.d5.2` in the
+next (`df6d9d35`). The 1.2 line keeps its own shipyard desire (2000, §10.141); whether the port weights go into the 1.2 book is ROADMAP's
+"the 1.1.3 fix carries into the 1.2 book", not yet built.

@@ -158,7 +158,8 @@ Interface 10, Modding 8, Bugfixes 24.
   23:30 → 12-07 08:37 (`20261206_233043_g1153-1.1.3.d1-plus2-vanilla1`, F327; `1.1.3.d1` n = 3 against vanilla 1.15.3 n = 2): the world's
   staffed shipyards, steam ports and supply ships at 0.86–0.94× vanilla's in 1935; Britain's fleet support about half of vanilla's, yet
   under 1,000 available supply ships in only 2 / 3 / 6 years (vanilla 2 / 1); the USA about 0.65× vanilla's supply ships; all three mod runs
-  past the barrier, vanilla one of two.** · OPEN: the user's decision whether `1.1.3.d1` ships as mod 1.1.3.
+  past the barrier, vanilla one of two.** · DONE 2026-12-07: the user, "Ship now." — `1.1.3.d1` is mod 1.1.3 (BALANCE_FRAMEWORK §10.144); the
+  release build `75481a6f`.
 
 ## Phase 5 — the questions (2026-12-06)
 
