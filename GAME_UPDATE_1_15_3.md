@@ -154,8 +154,11 @@ Interface 10, Modding 8, Bugfixes 24.
   for the 1.2 chain; the base book to confirm). **Played 2026-12-06 19:21–22:27 (`20261206_192029_g1153-1.1.3.d1-n1`, F326): `1.1.3.d1`
   (the 1.1 book + shipyard AI value 3000 + port method weights 20,000) brings the world's shipyards, steam ports and supply ships to vanilla
   1.15.3's level; Britain 2 years under 1,000 supply ships, as vanilla; the USA and Russia below vanilla; past the barrier on the USA, as
-  mod 1.1.1 runs often were.** The 1.1 book without the fix on 1.15.3 has no run · OPEN: the user's decision whether `1.1.3.d1` is the fix
-  that ships as mod 1.1.3, or a 3v3 / 2v2 first.
+  mod 1.1.1 runs often were.** The 1.1 book without the fix on 1.15.3 has no run. **Two more centuries and one vanilla played 2026-12-06
+  23:30 → 12-07 08:37 (`20261206_233043_g1153-1.1.3.d1-plus2-vanilla1`, F327; `1.1.3.d1` n = 3 against vanilla 1.15.3 n = 2): the world's
+  staffed shipyards, steam ports and supply ships at 0.86–0.94× vanilla's in 1935; Britain's fleet support about half of vanilla's, yet
+  under 1,000 available supply ships in only 2 / 3 / 6 years (vanilla 2 / 1); the USA about 0.65× vanilla's supply ships; all three mod runs
+  past the barrier, vanilla one of two.** · OPEN: the user's decision whether `1.1.3.d1` ships as mod 1.1.3.
 
 ## Phase 5 — the questions (2026-12-06)
 
