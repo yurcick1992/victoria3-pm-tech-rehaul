@@ -256,6 +256,22 @@ grp('Do the tiers arrive on time?', 'A tier is defined by its anchor year: the t
   row('Tiers holding half the tiered workers, ' + YS.join(' · '), `<b>${g7.map(r => tl(r.f)).join(' · ')}</b>`, g7.map(r => tl(r.a)).join(' · '),
     pill(cls, !miss.length ? 'on the anchors' : miss.every(r => r.late) ? 'old tiers linger' : miss.every(r => !r.late) ? 'tiers arrive early' : 'off the anchors')); }
 
+// ================================================================ THE 1836 START (goal tier 2) AND BUILD HEALTH (goal tier 3), BALANCE_FRAMEWORK §10.145–146
+// Both silent when clean: one line each; what trips is listed under it. start.json from start_fidelity.mjs, health.json from health.mjs.
+{ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const ST = JO('start.json'), HE = JO('health.json');
+  grp('Does the 1836 start stay vanilla? Is the build healthy?', 'Goal tier 2’s 1836 start (its four measures by importance) and goal tier 3’s build-health register: each silent unless something trips, which then demands a fix, a new reference or a recorded acceptance (§10.146).');
+  if (ST) { const trips = Object.values(ST).flat();
+    row('The 1836 start: world GDP 1837–1846, new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map',
+      `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>` + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>')) : ''),
+      'no trip', trips.length ? pill('bad', 'tripped') : pill('ok', 'clean'));
+  } else notRead('The 1836 start', 'no trip', 'no start.json');
+  if (HE) { const v = Object.entries(HE).filter(([k]) => k !== 'holdout').flatMap(([, x]) => x);
+    row('Build health: the army and the navy, every good, every building type, population, money, the map, technology, the error log, the dams (HEALTH_REGISTER.md)',
+      `<b>${v.length ? v.length + ' violation' + (v.length > 1 ? 's' : '') : 'no violation'}</b>` + (v.length ? dim(v.slice(0, 12).map(x => esc(x.id + ' ' + x.name + (x.item ? ' — ' + String(x.item).slice(0, 80) : ''))).join('<br>') + (v.length > 12 ? '<br>… ' + (v.length - 12) + ' more' : '')) : ''),
+      'no violation', v.length ? pill('bad', 'violated') : pill('ok', 'clean'));
+  } else notRead('Build health', 'no violation', 'no health.json'); }
+
 // the card's body: how to read it, then the table (the template wraps both in a scrolling card)
 const consWords = C.mode === 'all'
   ? `the median of all ${C.runs.length} runs, those past the barrier included; the register’s own reading takes only the runs not past it, and ${C.intact ? C.intact + (C.intact === 1 ? ' is' : ' are') : 'none is'} not past it here`

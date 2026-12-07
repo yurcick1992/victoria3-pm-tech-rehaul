@@ -2087,6 +2087,11 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   summarised once into `cache/kept/`. Traps: a craft rung carries VANILLA'S OWN KEY (`building_textile_mill`), so craft levels are weighted 0.1
   only in runs built from a config (`provenance.built_from_config`), never by key alone; sector shares are at market prices over goods producers
   (at base prices the mod reads ~20 pp too much manufacturing; administration and barracks read as a large negative "other").
+- **`ledger/start_fidelity.mjs`** `--arm <label>=<group>[:<setup>] [--arm …] [--ref <group>] [--all] [--json out]` — goal tier 2's 1836 start
+  (BALANCE_FRAMEWORK §10.146, CLAUDE.md §3.3): (a) world GDP 1837/1841/1846, (b) new shortages in the markets of the yearly GW feed 1836–1845
+  (telemetry, by the run's token), (c) each good's 1837–38 world output by value at stake, (d) the 1836 map and world population — each tripping on
+  importance beside "every arm run outside vanilla's range". Silent unless it trips. Traps: read it against vanilla on the SAME game version (it
+  warns on a different `gNNNN` session prefix; F329 shows four false shortages across versions); a run without GW lines is listed, not counted.
 - **`ledger/supply_ships.mjs`** `<label>=<group>[:<setup>] [...] [--tags GBR,USA,FRA,GER,RUS,JAP] [--threshold 1000] [--no-melt] [--json out]` —
   is a country's supply-ship pool adequate (§10.141, CLAUDE.md §3.3; F315): per arm and tracked country the AVAILABLE pool at the end (median, the
   total with the assigned ships, runs under the line), the run-years under the line from save summaries v21 on, and the shipyard and naval-logistics

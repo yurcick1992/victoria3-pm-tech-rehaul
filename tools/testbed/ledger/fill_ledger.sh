@@ -107,6 +107,10 @@ step node $L/fill_deposits.mjs $OUT --mod $MOD --van $VAN --config $BOOK --map "
 step node $L/fill_prices.mjs $OUT --mod $MOD --van $VAN
 # the dams inside their slots (§3.3; breaches must be 0; not run on the 1.2 batches before 2026-11-24, FINDINGS F298): one whole session at a time
 for s in $(echo "$SESSION" | tr "," "\n" | sed "s|/.*||" | sort -u); do step node $L/dam_slots.mjs "$s:$SETUP" --list 5 | tee -a $OUT/dam_slots.txt; done
+# ⭐ THE 1836 START (goal tier 2) AND BUILD HEALTH (goal tier 3), BALANCE_FRAMEWORK §10.145–146: one scorecard line each, silent when clean.
+#   ⚠ Both read against vanilla on the SAME game version: VANS_OVERRIDE when VANILLA_REF is another version's (F329).
+step node $L/start_fidelity.mjs --arm "$SETUP=$SESSION:$SETUP" --ref "$VANS:vanilla" --json $OUT/start.json
+step node $L/health.mjs --arm "$SETUP=$SESSION:$SETUP" --ref "$VANS:vanilla" --json $OUT/health.json
 step node $L/fill_scorecard.mjs $OUT --config $BOOK
 echo; echo "data filled in $OUT — now write lede.html incidents.html footer.html tokens.json title.txt, and redflags_summary.html with the"
 echo "redflag-summary skill (.claude/skills/redflag-summary/SKILL.md, from redflags_digest.md); then fill_assemble + fill_verify, and copy redflags_full.html"

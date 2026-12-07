@@ -192,6 +192,13 @@ export const marketCollisions = names => collisions(
 /** The telemetry `tags` a new schedule should carry (HANDOVER §0.4 + the 2026-09-20 ruling). */
 export const TELEMETRY_TAGS = ['GBR', 'FRA', 'USA', 'PRU', 'NGF', 'GER', 'NET', 'BEL', 'UNL', 'RUS', 'JAP'];
 
+/** The yearly order-book feed (`market_goods_wide`, 1 July) carries these markets BESIDE the eleven (BALANCE_FRAMEWORK §10.146; the user,
+ *  2026-12-07: China's market must be visible to the 1836 goal's shortage test). The largest markets of 1837 and 1886 outside the eleven, by
+ *  vanilla 1.15.2's GDP (China 23% of the world in 1837, the Ottoman Empire 5%, Austria 4%, Spain 3%, Brazil, Persia, Mexico; Italy once it
+ *  forms). run_schedule.ps1 reads this list beside TELEMETRY_TAGS; ~50 lines a market a year, 19 markets in all. The red-flag readers keep to
+ *  the eleven (their MAJOR filter); the 1836 start reader (start_fidelity.mjs) reads every market the feed carries. */
+export const WIDE_FEED_EXTRA_TAGS = ['CHI', 'TUR', 'AUS', 'SPA', 'BRZ', 'PER', 'MEX', 'ITA'];
+
 /** market display name -> the tag that leads it, for every name above. Ambiguous names map to the FIRST tag. */
 export const TAG_OF_MARKET = (() => {
   const m = {};

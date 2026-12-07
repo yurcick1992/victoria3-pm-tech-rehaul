@@ -415,7 +415,7 @@ see §2.5.
 ### 2.4½ The yearly red-flag feed — `market_goods_wide` in EVERY run (user-ruled 2026-10-03, BALANCE_FRAMEWORK §10.94)
 
 `run_schedule.ps1` adds `market_goods_wide` to every run on **1 July of every year** from 1836 to the year before `until`, over the
-eleven tags of `ledger/lib_markets.mjs` (`TELEMETRY_TAGS`, read from that file), merged with whatever the schedule asks (a union of
+eleven tags of `ledger/lib_markets.mjs` (`TELEMETRY_TAGS`, read from that file) and, since 2026-12-07, the eight of `WIDE_FEED_EXTRA_TAGS` (China, the Ottoman Empire, Austria, Spain, Brazil, Persia, Mexico, Italy: the 1836 goal's shortage test, BALANCE_FRAMEWORK §10.146 — 19 markets, ~950 lines a date; the red-flag readers keep to the eleven), merged with whatever the schedule asks (a union of
 dates and tags); `-NoRedFlagFeed` drops it, only for a re-run that must match an old batch byte for byte. The line is
 `V3TB|<token>|GW|<date>|<market>|<good>|<buy>|<sell>|<price>|<production>` — ~50 a market a year, ≤ 11 markets: guarded tags (L1),
 bounded at any end date (L3), July so it never shares a tick with the January dumps' phases. The lines stay in

@@ -27801,3 +27801,14 @@ and luxury clothes where 1.1.3 does not: not read (the 1.2 crafts' lines and cos
 
 **What it does NOT say.** That porcelain needs a fix: by §10.146 it is silent for the released mod, and for the 1.2 line fix or accept is the
 user's decision. Anything about China's market: it is not among the eleven instrumented markets, and the save summaries price no pop demand.
+
+**Addendum (2026-12-07, the same day): the reader built, its thresholds tuned on the hold-out.** `tools/testbed/ledger/start_fidelity.mjs`
+reads all four measures (§10.146 item 5). Each vanilla 1.15.2 run read as a one-run arm against the other seven tripped 1–3 times under the
+first thresholds: the 1846 GDP point (run 1, −3.2% where vanilla's range is ±2.3%), single seeds' shortages of tiny goods (Japanese artillery
+0.02% of the market's buy-order value, Dutch engines 0.00%, Prussian and Belgian silk 0.26–0.32%) and of goods vanilla is sometimes short of
+(Japanese porcelain, Japanese tools, Belgian hardwood), and one or two states a year of history moves in one seed (Dagestan, Niger Delta,
+Chiapas, Rio Grande do Sul). With the bands ±3/4/5%, the value floor 0.5% (the real trips sit at 0.73–6.06%), the stricter one-run rule and
+the map floor, the eight hold-out arms trip nothing; `1.2.d5.1` (n = 6) trips the five shortages above (porcelain in the French, Prussian and
+American markets, luxury clothes in the Russian and Japanese), its first run alone the three porcelain ones and luxury clothes' 1837 output
+(1.00% of world goods value at stake, on the line); mod 1.1.3 trips nothing. China's market enters the yearly feed from the next batch
+(`WIDE_FEED_EXTRA_TAGS`), so no run yet reads it.

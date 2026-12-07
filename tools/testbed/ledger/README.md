@@ -80,6 +80,8 @@ writing prose, because `fill_assemble` stops on any missing output.
 | 20b | `fill_downsizing.mjs <out>` | `downsize_world.html`, `downsize_pool.html` | `__DOWNSIZE_W__`, `__DOWNSIZE_S__` (levels by tier class, after the old-plant tables) |
 | 20c | `fill_deposits.mjs <out> --mod --van --config --map <build>` | `deposits.json`, `deposits_world.html`, `deposits_pool.html` | `__DEPOSITS_W__`, `__DEPOSITS_S__` (the tiered deposits' section, after the downsizing tables), the scorecard's three deposit lines (since 2026-11-22, F285) |
 | 20d | `fill_prices.mjs <out> --mod --van` | `prices.json` | `PRICES` (prices by goods class, decade by decade, the chart above the pages; since 2026-11-22, §10.128, F285 §5) |
+| 20e | `start_fidelity.mjs --arm "<setup>=<session>:<setup>" --ref "<VANS>:vanilla" --json <out>/start.json` | `start.json` | the scorecard's 1836-start line (goal tier 2, BALANCE_FRAMEWORK §10.146; since 2026-12-07) |
+| 20f | `health.mjs --arm "<setup>=<session>:<setup>" --ref "<VANS>:vanilla" --json <out>/health.json` | `health.json` | the scorecard's build-health line (goal tier 3, §10.145, `HEALTH_REGISTER.md`; since 2026-12-07). ⚠ Both read vanilla on the SAME game version: set `VANS_OVERRIDE` when `VANILLA_REF` is another version's |
 | 21 | `fill_scorecard.mjs <out> --config` | `scorecard.html`, `scorecard_loss.html`, `intro.json` | `__SCORECARD__`, `__LOSS__`, `INTRO` |
 
 **Traps.**

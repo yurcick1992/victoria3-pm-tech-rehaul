@@ -7330,3 +7330,13 @@ importance-based trips for the 1836 goal; the user: *"Yep, go on."*
    same. (b) silent for mod 1.1.3 against vanilla 1.15.3. (b) **trips for the 1.2 books** (`1.2.d5.1`: new shortages in the French, Prussian
    and American markets in nearly every year, Britain's sell ÷ buy 0.11 against 0.50; also luxury clothes in the Russian and Japanese
    markets): for the 1.2 line, fix or accept is the user's decision.
+5. **Built the same day** (the user: *"China's market isn't one of the eleven tracked ones … We need to fix that. Same goes to other things that
+   waited on the other session … implement all we need now"*), the vanilla 1.15.3 batch being stopped. The yearly order-book feed carries 19
+   markets: the eleven tags' and `WIDE_FEED_EXTRA_TAGS` (China, the Ottoman Empire, Austria, Spain, Brazil, Persia, Mexico, Italy — the largest
+   markets of 1837 and 1886 outside the eleven), from the next batch; the red-flag readers keep to the eleven. The reader is
+   `tools/testbed/ledger/start_fidelity.mjs`. The hold-out test (each vanilla 1.15.2 run against the other seven) refined item 3's thresholds
+   before any trip was accepted: (a) ±3% / ±4% / ±5% at 1837 / 1841 / 1846, the seeds spreading with time; (b) the good at least 0.5% of
+   the market's buy-order value, and a one-run arm short in four-fifths of its readings where no vanilla run is short in more than a tenth;
+   (d) two states owned otherwise in every run where the vanilla runs agree (five for a one-run arm) and world population within ±2%. With
+   them the eight hold-out arms trip nothing; `1.2.d5.1` trips five (porcelain in three markets, luxury clothes in two), its first run alone
+   four; mod 1.1.3 trips nothing (Belgian silk falls under the value floor). Still a proposal (F329's addendum).

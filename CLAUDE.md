@@ -698,11 +698,14 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
   (under the profit-only method AI 7–60% of eligible factory levels automate at 0–1% U*, against 91–100% with vanilla's method AI).
 
 - **The 1836 start stays vanilla** (§1.4, §10.146; a goal-tier-2 goal since 2026-12-07) — its four measures in §10.132's order, each
-  tripping on importance: (a) world GDP within ±3% of vanilla's median at 1837, 1841 and 1846; (b) no new shortage in a major market in
-  1836–1845 (a market and good the arm's runs spend at least half their yearly readings short in, sell ÷ buy under 0.5, where vanilla's
-  median is at most a fifth; telemetry's yearly GW lines); (c) a good's combined 1837–1838 output only where at least 1% of the world's
-  goods output value is at stake; (d) the 1836 map (L13). Read against vanilla on the same game version, in the first-run report and the
-  ledger; the thresholds are a proposal (F329), the reader queued until the vanilla 1.15.3 batch ends.
+  tripping on importance: (a) world GDP within ±3% / ±4% / ±5% of vanilla's median at 1837 / 1841 / 1846; (b) no new shortage in a major
+  market in 1836–1845 (a market and good the arm's runs spend at least half their yearly readings short in, sell ÷ buy under 0.5, where
+  vanilla's median is at most a fifth; a one-run arm: short in four-fifths, no vanilla run in more than a tenth; the good at least 0.5% of
+  the market's buy-order value), read from telemetry's yearly GW lines over 19 markets — the eleven tags' and, since 2026-12-07, China's
+  and seven more large ones (`WIDE_FEED_EXTRA_TAGS`); (c) a good's combined 1837–1838 output only where at least 1% of the world's goods
+  output value is at stake; (d) the 1836 map (two states owned otherwise in every run where vanilla is unanimous; five for one run) and
+  world population within ±2% (L13 holds the map at build time). Read against vanilla on the same game version by
+  `tools/testbed/ledger/start_fidelity.mjs`, in the first-run report and the ledger's scorecard; the thresholds are a proposal (F329).
 
 **Moved to goal tier 3** (§3.6, 2026-12-07): the dams' slot breaches (`dam_slots.mjs`, H63) and the supply ships (`supply_ships.mjs`, H06),
 both read against vanilla with the rest of the build-health register.
@@ -757,7 +760,7 @@ is **`HEALTH_REGISTER.md`** (each metric's measure, reading years and rule, and 
 `tools/testbed/ledger/health.mjs`; save summary v22 carries the army and the navy by unit type for it (TESTBED_METRICS). The reference is
 vanilla on the current game version, an older version standing in while the current one has few runs. Each metric has its own rule; a rule
 changes only with the hold-out test re-run (each vanilla run as a one-run arm against the others: one false alarm in eight today) and the
-back-test of F328. Read in the first-run report of every batch and in the ledger as one line. Never a loss term.
+back-test of F328. Read in the first-run report of every batch and in the ledger's scorecard as one line (`fill_ledger.sh` runs it). Never a loss term.
 
 ---
 
@@ -1423,6 +1426,7 @@ Run from the repo root. `<group>` = a session, a comma list of sessions, or `<se
 | the ledger (batch report) | `bash tools/testbed/ledger/fill_ledger.sh <group> <setup> <book> <outName>` (then the prose, `fill_assemble`, `fill_verify` — ledger README) |
 | misplaced capital | `node tools/testbed/ledger/misplaced_capital.mjs --batch <label>:<session>[:<setup>]` |
 | build health (goal tier 3) | `node tools/testbed/ledger/health.mjs --arm <label>=<group> [--all] [--holdout]` (silent unless violated; HEALTH_REGISTER.md) |
+| the 1836 start (goal tier 2) | `node tools/testbed/ledger/start_fidelity.mjs --arm <label>=<group> [--ref <same-version vanilla>] [--all]` (silent unless it trips; §10.146) |
 | wall clock in clusters | `node tools/testbed/ledger/wall_clusters.mjs <label>=<group> [...] [--runs]` |
 | red-flag headline | `node tools/testbed/ledger/redflag_metrics.mjs <outDir>` (summary with the `redflag-summary` skill) |
 | technology census | `node tools/testbed/ledger/tech_census.mjs <label>=<group> ...` |

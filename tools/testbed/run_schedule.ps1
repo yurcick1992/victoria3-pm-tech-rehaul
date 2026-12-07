@@ -176,7 +176,8 @@ $defDumps    = @(Val $defaults "dump_dates" @())
 # 1836 to the year before `until` (July: clear of the January dumps and their phases, the canon_ports_n2 precedent) on the eleven tags of
 # tools/testbed/ledger/lib_markets.mjs — ONE definition of the list, read from there. MERGED with any wide_dates / wide_tags a schedule sets
 # (a union; the emitter takes one tag list for all wide dates, so a schedule's own longer list also covers the July readings). ~50 lines a market
-# a year, ≤ 11 markets: bounded at any end date (L3). `-NoRedFlagFeed` drops it.
+# a year, ≤ 11 markets: bounded at any end date (L3). `-NoRedFlagFeed` drops it. Since 2026-12-07 the feed also carries WIDE_FEED_EXTRA_TAGS
+# (eight more large markets, China first: the 1836 goal's shortage test, BALANCE_FRAMEWORK §10.146) — 19 markets, ~950 lines a reading date.
 $RedFlagTags = @()
 if (-not $NoRedFlagFeed) {
     $lm = Get-Content (Join-Path $Repo 'tools\testbed\ledger\lib_markets.mjs') -Raw -Encoding UTF8
@@ -184,6 +185,11 @@ if (-not $NoRedFlagFeed) {
     if (-not $mt.Success) { throw "red-flag feed: TELEMETRY_TAGS not found in tools\testbed\ledger\lib_markets.mjs - the one tag list moved" }
     $RedFlagTags = @([regex]::Matches($mt.Groups[1].Value, "'([A-Z]{3})'") | ForEach-Object { $_.Groups[1].Value })
     if ($RedFlagTags.Count -lt 8) { throw "red-flag feed: read only $($RedFlagTags.Count) tag(s) from TELEMETRY_TAGS - refusing a feed that would miss the majors" }
+    # ⭐ The large markets beside the eleven (BALANCE_FRAMEWORK §10.146, 2026-12-07: the 1836 goal's shortage test must see China's market):
+    # WIDE_FEED_EXTRA_TAGS in the same file. The red-flag readers keep to the eleven; start_fidelity.mjs reads them all.
+    $mx = [regex]::Match($lm, "export const WIDE_FEED_EXTRA_TAGS\s*=\s*\[([^\]]*)\]")
+    if (-not $mx.Success) { throw "wide feed: WIDE_FEED_EXTRA_TAGS not found in tools\testbed\ledger\lib_markets.mjs - the list moved" }
+    $RedFlagTags = @(@($RedFlagTags) + @([regex]::Matches($mx.Groups[1].Value, "'([A-Z]{3})'") | ForEach-Object { $_.Groups[1].Value }) | Select-Object -Unique)
 }
 # The downsize feed's default for a run that does not say (`downsize_feed` in the run or the defaults); -NoDownsizeFeed overrides all.
 $DOWNSIZE_FEED_DEFAULT = $true

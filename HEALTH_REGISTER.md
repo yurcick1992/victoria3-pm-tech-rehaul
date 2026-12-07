@@ -44,17 +44,19 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 
 | id | metric | measure | years | rule | status |
 |---|---|---|---|---|---|
-| **H01** | battalions, world | Σ combat units (summary v22 `military`) | 1936 | ratio 0.5–2, sep | built |
-| **H02** | battalions, the top 5 by GDP | Σ over the top 5 | 1936 | ratio 0.5–2, sep | built |
-| **H03** | warships, world | Σ hit points of the ships in owned fleets (hit points weigh a dreadnought above a frigate; the ownerless supply pool left out) | 1936 | ratio 0.7–1.5, sep | built |
-| **H04** | warships, the top 5 by GDP | the same over the top 5 | 1936 | ratio 0.6–1.7, sep | built |
-| **H05** | unit types and ship classes in service | per type, world count | 1936 | absent (vanilla median ≥ 5; one-run arm: every vanilla run ≥ 10) | built |
-| **H06** | supply ships available, world | Σ the countries' available pools (summary v21; a kept save before) | 1936 | ratio 0.5–2, sep | built; `supply_ships.mjs` reads the tracked countries |
+| **H01** | battalions, world | Σ combat units (summary v22 `military`) | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.5–2, sep, 2 consecutive (1 where only 1936 exists) | built |
+| **H02** | battalions, the top 5 by GDP | Σ over the top 5 | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.5–2, sep, 2 consecutive | built |
+| **H03** | warships, world | Σ hit points of the ships in owned fleets (hit points weigh a dreadnought above a frigate; the ownerless supply pool left out) | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.7–1.5, sep, 2 consecutive | built |
+| **H04** | warships, the top 5 by GDP | the same over the top 5 | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.6–1.7, sep, 2 consecutive | built |
+| **H05** | unit types and ship classes in service | per type, world count | 1906 (v22 runs), 1936 | absent (vanilla median ≥ 5; one-run arm: every vanilla run ≥ 10) | built |
+| **H06** | supply ships available, world | Σ the countries' available pools (summary v21; a kept save before) | decades (v21 runs; else 1936) | ratio 0.5–2, sep, 2 consecutive | built; `supply_ships.mjs` reads the tracked countries |
 | **H10** | world output of each good | `top_producers.<good>.world` × base price | decades | ratio 1/3–3, sep, 2 consecutive readings; a good under 0.5% of vanilla's output value is immaterial | built |
 | **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio 1/3–3, sep, 2 consecutive, vanilla median ≥ 50 levels; **0.5–2** for shipyards, naval logistics, naval administration, ports, railways, construction, barracks, conscription, administration, universities | built |
 | **H12** | sector shares of value added, world | goods producers' value added at market prices (`goods_sales − goods_cost`), by sector: agriculture, extraction, manufacturing, infrastructure, urban and services, subsistence | 1886, 1936 | diff ±10 pp, sep | built |
 | **H13** | the same, the top 10 by GDP | | 1886, 1936 | diff ±12 pp, sep | built |
 | **H14** | infrastructure shortfall, world | Σ max(0, usage − infrastructure) ÷ Σ usage over the states | 1866–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
+| **H16** | electricity output, the top 5 by GDP | Σ the top 5's `goods_out.electricity` (the world's is in H10) | 1936 | ratio 0.2–5, sep, vanilla median ≥ 500 (vanilla's own top 5 spread tenfold by seed: 137–3,109 in 1916, so earlier decades are not read) | built |
+| **H17** | private construction | the private queues' share of the world's construction speed, pp | 1886, 1906, 1936 | diff ±20 pp, sep | built |
 | **H15** | companies, world | count | 1886, 1936 | ratio 0.5–2, sep | built |
 | **H20** | world population | `world.population` | 1886, 1936 | ratio 0.93–1.07, sep | built |
 | **H21** | standard of living, world | population-weighted mean of `avg_sol` | 1886, 1936 | diff ±2, sep | built |
@@ -66,17 +68,16 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H40** | countries | main records, not decentralized | 1886, 1936 | ratio 0.8–1.25, sep | built |
 | **H41** | colonisation pace | states owned by decentralized nations | 1876, 1896 | ratio 0.5–2, sep | built |
 | **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median | 1886, 1936 | absent | built |
+| **H44** | unifications | Germany and Italy exist as main records | 1886, 1936 | absent (judged where every vanilla run has the country) | built |
 | **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
 | **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built |
-| **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | absent in vanilla, present in the arm | planned: `error_classes.mjs` reads them today |
+| **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | a class in every arm run (≥ 20 lines each) and in no vanilla run, or ≥ 10 × vanilla's median at ≥ 1,000 lines; arms of two runs or more only (a single seed carries classes of its own — the first-run smoke check reads one run by hand); never across game versions | built (`errorClasses()`, error_classes.mjs's class rule) |
 | **H61** | crash resumes | `meta.json` resumes per run | the run | excess × 2, floor 2 | built |
 | **H62** | live pop objects | `world.pop_objects_live` (the tick's scale) | 1936 | ratio above 1.15, sep | built |
-| **H63** | dam slots | built + queued dam levels against the state's slots | every year | zero breaches | planned: `dam_slots.mjs` reads them today |
+| **H63** | dam slots | built + queued dam levels against the state's slots | every year | zero breaches, config arms | built (runs `dam_slots.mjs` per session) |
 
-**Still to add** (the user's list of 2026-12-07; no rule yet): the top 5's electricity output beside the world's (H10 has the world's); the
-government / private split of construction; unifications (whether Germany and Italy form — H42 sees a missing country only where vanilla always
-has it); the army and the navy every decade (needs v22 runs). And a second reference for metrics the mod moves on purpose: the previous measured
-canon, which would name the book that broke something (proposed, not ruled).
+**Still to add:** a second reference for metrics the mod moves on purpose — the previous measured canon, which would name the book that
+broke something (proposed, not ruled).
 
 ## What a violation demands (§10.146)
 
@@ -92,6 +93,6 @@ and trips again if it grows past that size.
 
 ## Changing a rule
 
-A rule changes with a reason in data. Re-run `--holdout` (the bar today: one false alarm in eight one-run arms over every metric) and the
+A rule changes with a reason in data. Re-run `--holdout` (the bar today, 31 metrics: one false alarm in eight one-run arms over every metric) and the
 back-test arms of F328, and record the change here and in the finding that motivated it. A metric the user rules to a mod reference, or to an
 expected divergence from vanilla, says so in its row.
