@@ -114,7 +114,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book `697d4869` + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods; measured F326, F327; released 2026-12-07 from a one-commit swap of the canon | in force; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f` |
 | 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
 | 10.146 | a material trip (beyond ~3σ AND the metric's own size floor) demands fix, re-reference, or acceptance at a recorded size (watched against it, an exception row); the 1836 start stays vanilla becomes a goal-tier-2 goal with four importance-ordered measures: world GDP 1837–1846 within ±3%, no new shortage in a major market 1836–1845, a good's 1837–38 output only when ≥ 1% of world goods value is at stake, the 1836 map | in force; the thresholds a proposal (F329); its reader queued until the vanilla 1.15.3 batch ends; porcelain silent in mod 1.1.3, trips (b) in the 1.2 books — the user's fix-or-accept |
-| 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; no fleet-loop fixing; research inside the industry-driven premise, entry grants free; narrative realism counts; full runs | in force (the record catching up; each item dated and quoted) |
+| 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion, for configs that break nothing else); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; research inside the industry-driven premise, entry grants free; narrative realism counts; a config judged on full runs, not early decades (item 8, the fleet-loop ruling, dropped as obsolete; item 2 holds only for AI configs that break nothing else) | in force (the record catching up; each item dated and quoted) |
 
 ---
 
@@ -7369,7 +7369,12 @@ points here. Nothing in this section is new: it is the record catching up.
    **AI-lever tests** (defines, method AI, building scoring, subsidies, someone else's AI), on vanilla or on any mod book: the aim is the
    highest GDP and labour exhausted as deep and early as possible; never quoted or ranked by the loss, never graded against the mod's
    depeasantation or price aims; report GDP, productive workers per head, U\* and when the leaders go under 5%, the barrier and the hoard
-   (a validity line, a material-config defect when it bites), automation that pays or loses, play time. (c) **Vanilla-based arms in
+   (a validity line, a material-config defect when it bites), automation that pays or loses, play time. **Only for an AI config that breaks
+   nothing else** (the user, 2026-12-07: *"an AI config that gets +100% GDP because AI never invests in any army or navy is unsustainable,
+   but if it's surrounded by exactly the same AIs it could not bite country GDP immediately, or world GDP — at all. But generally true"*):
+   GDP bought by starving another part of the game (the army, the navy, administration …) is not a better AI, even when every country
+   does it alike and no GDP figure shows the cost. Claude's reading: goal tier 3's build-health register (army and navy every decade, every
+   building type) is where such a cost shows, so an AI-lever arm is read with it. (c) **Vanilla-based arms in
    general** (overlays, external mods): quantities against vanilla only; no aim column, no loss. Name which kind a batch is before
    choosing what to report.
 3. **Labour exhaustion and hoarding with no alternative are config defects, not the AI's** (the user, 2026-12-02: *"Running out of labour or
@@ -7394,8 +7399,9 @@ points here. Nothing in this section is new: it is the record catching up.
 7. **No legacy-save contingencies** (the user, 2026-10-05, on the dam level-cap fix) unless the user asks for one: setup runs at the
    campaign start only; no guard variables or periodic checks to retrofit saves begun on an older build (a small drag that stays forever,
    for games nobody plays). Say in the reply that saves begun on the old build lack the change.
-8. **No fleet-loop fixing** (defines or scripts) unless vanilla on the current game version has the same problem (the user, 2026-10-15:
-   *"we won't go to fleet fixing, unless vanilla 1.15 has the same problem"*). F270 found the loop absent on 1.15.
+8. *(Dropped the same day.)* The fleet-loop ruling of 2026-10-15 ("no fleet fixing unless vanilla 1.15 has the same problem") is
+   obsolete — the loop is absent on game 1.15 (F270) — and is not carried (the user, 2026-12-07: *"Obsolete, why carry this?"*). The
+   number stays so the items after it keep theirs.
 9. **Research proposals stay inside the industry-driven premise** (the user, 2026-10-11, ruling §10.97: innovation is industry-driven —
    pressure plus a concentration of capital and minds — not a product of the state or academia). Never propose marks as a share of the
    economy (a count cap in disguise), science or institution gates, per-state clusters, or capital-inflow conditions on an entry; research
@@ -7406,5 +7412,10 @@ points here. Nothing in this section is new: it is the record catching up.
 10. **Narrative realism counts in a design's favour** (the user, 2026-10-02, on the artisan and merge arm before its canonisation: *"So far,
     doesn't work, but we're not giving up on it yet, it's narratively much better than canon, and this is an economic realism mod."*): a
     worse register reading is not by itself a reason to drop a design that is more realistic.
-11. **Full runs, never truncated** (the user, on F165's early-reading evidence: *"unconvincing. Full runs it still is."*): batches play
-    1836 → 1936; early-decade correlations may be quoted as analysis, never as a reason to cut runs short or to add mid-run stops.
+11. **A config's economy is judged on full runs, not on early decades** (the user, on F165's evidence that 1900 world GDP ranks configs at
+    r 0.86 and that a censored fit recovers lever effects from data ending 1920–25: *"unconvincing. Full runs it still is."*). Early-decade
+    correlations may be quoted as analysis, never offered as a substitute for full runs or as a reason to truncate them at 1900/1920/1925.
+    This is not "never a short run": probes of syntax and performance, short runs on the exact book of their centuries as checkpoint legs
+    (§10.118), continuations, and the 2+1 stop watcher's end of a config after a broken run all stand (the user, 2026-12-07, on a blunter
+    first wording here, "full centuries, never cut short": *"This is wrong from many aspects. However, since the process seems to work,
+    probably the actual wording is more adequate."*).

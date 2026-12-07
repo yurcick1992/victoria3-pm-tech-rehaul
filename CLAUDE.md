@@ -532,7 +532,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods | in force; released 2026-12-07 (tag `v1.1.3`) |
 | 10.145 | the goals in three goal tiers (a goal = a principle read by measures that may change): 1 the three principal goals and every reading of them, 2 automation paying under shortage, the technology census, misplaced capital, play time, 3 build health against the current vanilla, silent unless violated, each metric its own rule; the barrier a gate above them | in force (§3.0, §3.6); Tier 3's per-metric rules a proposal until reviewed (F328) |
 | 10.146 | a material trip (beyond ~3σ and the measure's own size floor) demands fix, re-reference or acceptance at a recorded size; the 1836 start a goal-tier-2 goal, its four measures in §10.132's order, tripping on importance | in force (§3.0, §3.3); the thresholds a proposal (F329) |
-| 10.147 | rulings until now only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs; labour exhaustion and hoarding are config defects; automation where labour is short, by state; the external-AI merge; naval logistics a symptom; no legacy-save code; no fleet-loop fixing; research inside the industry premise, entry grants free; narrative realism counts; full runs | in force (§2.5, §5.1, §5.4, §5.6) |
+| 10.147 | rulings until now only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs; labour exhaustion and hoarding are config defects; automation where labour is short, by state; the external-AI merge; naval logistics a symptom; no legacy-save code; research inside the industry premise, entry grants free; narrative realism counts; a config judged on full runs (item 8 dropped as obsolete) | in force (§2.5, §5.1, §5.4, §5.6) |
 
 ---
 
@@ -1171,7 +1171,8 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
    `<count> × <span>` with a time (a 1836→1936 run is ~3–3.5 h: the canon 182 min and the same days' vanilla 174 min on 1.13.11, F264). Permission for
    one batch is not permission for the next. **An allotted window is a standing go-ahead** for probes and short tests inside it: run the measurement
    instead of asking; a window never ends sooner than 12 hours after the last reply, a status request does not end it, and no long test starts with
-   under 3 hours of it left. Batches play **full centuries**: never truncated or read early to save time, no new mid-run stops (§10.147 item 11).
+   under 3 hours of it left. A config's economy is judged on full runs, never on early decades
+   offered in their place (§10.147 item 11); probes, checkpoint legs on the same book (§10.118) and the 2+1 stop watcher stand.
 5. **All measurement goes through `tools/testbed/run_schedule.ps1`** (never `build.ps1` directly for test data), launched only through
    **`tools/testbed/launch_detached.ps1`** called directly from the PowerShell tool
    (`& 'tools\testbed\launch_detached.ps1' -File 'tools\testbed\run_schedule.ps1' -ArgumentList '-Schedule','<spec>' -NoExit`) — never
@@ -1293,7 +1294,6 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
   later). A building with no `ownership_type` cannot be built in a foreign state.
 - **No legacy-save contingencies** (§10.147 item 7): setup runs at the campaign start only; no guard variables or periodic checks to retrofit
   saves begun on an older build, unless the user asks. Say that such saves lack the change.
-- **No fleet-loop fixes** (defines or scripts) unless vanilla on the current game version has the problem (§10.147 item 8).
 - **Own a vanilla file only when changing it**, and assert every transform's match count (a no-op must throw). A mod `effect` block on a VANILLA on_action
   replaces vanilla's (L22). An out-of-range define is rejected at load and the key keeps vanilla's value (L33); some vanilla defines are dead — the engine
   does not read them (F241); `game_defines` refuses the known dead ones.
@@ -1383,7 +1383,9 @@ vanilla script can reach what we changed, so no class is cleared by its path (§
   welded 527 (F53). Say which rate a payback uses.
 - Read quantities, not prices, where a good sits at the band edge (§2.7).
 - **Name the kind of test before choosing what to report** (§10.147 item 2): the loss and the mod's aims only for close material mod configs; an
-  AI-lever test (on vanilla or any book) is judged by GDP and how deep and early labour runs out, never by the loss; a vanilla-based arm by
+  AI-lever test (on vanilla or any book) is judged by GDP and how deep and early labour runs out, never by the loss — provided it breaks
+  nothing else (GDP bought by starving the army, the navy or administration is no better AI, even when every country does it alike: read
+  the build-health register beside it); a vanilla-based arm by
   quantities against vanilla. Labour exhaustion or a hoard with no alternative is a material-config defect, never the AI's (item 3).
 - **Every batch summary carries world GDP, U\* and the hoard, per arm**, whatever the batch was for (the user, 2026-12-07: *"Why don't you report
   GDP, U\*, hoarding? Do so."*): world GDP ÷ the same-version vanilla; U\* of the world, the USA, Britain and Germany at 1913 and the end; the
