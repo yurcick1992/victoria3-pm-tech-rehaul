@@ -112,6 +112,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.142 | The December plan's rulings: three Principal Main Design Goals (GDP near vanilla early and late; no capital abundance, the hoard first and U\* second; old rungs outcompeted); automation paying at building level as a separate, smaller goal of the mod's own, acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low standard-of-living route; shipyards and the navy share one cause, diagnosed after the 1.15.3 n = 1, and a military-tree boost for 1.2; 1.15.2 measurements kept; no mod 1.3 planned; every save but each run's latest deleted | in force |
 | 10.143 | Game 1.15.3's power-plant AI desire (manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire (our plant costs 4 × vanilla's, the dams compete with it) | in force; built (emit_vanilla_refs G8), from mod 1.1.3 and the canon's 1.15.3 build |
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book `697d4869` + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods; measured F326, F327; released 2026-12-07 from a one-commit swap of the canon | in force; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f` |
+| 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
 
 ---
 
@@ -7261,3 +7262,37 @@ usually is). **Released as mod 1.1.3** (the user, 2026-12-07: *"Ship now."*): th
 `config/mod_config.json` for one commit (`75481a6f`, the user's choice: swap, then restore) and the canon returned to `1.2.d5.2` in the
 next (`df6d9d35`). The 1.2 line keeps its own shipyard desire (2000, §10.141); whether the port weights go into the 1.2 book is ROADMAP's
 "the 1.1.3 fix carries into the 1.2 book", not yet built.
+
+## 10.145 — The goals in three tiers; a build-health register (Tier 3) read against vanilla (2026-12-07)
+
+The user asked for the tracked metrics to be systematised again, with a much broader tracking of things the mod is not about, *"just to
+monitor build health. For example, it took us way too long to learn that we broke shipyards and supply ships. This shouldn't happen: when
+the problem is as severe, it should be highlighted immediately. Metrics that aren't broken shouldn't be highlighted at all, this isn't for
+the regular ledger."* Claude proposed a structure and a list; the user ruled on both the same day.
+
+1. **The goals sort into three tiers.** A tier holds GOALS, and a goal is a principle, read by one or more independent measures (the user:
+   *"there are three main goals, but this doesn't necessarily mean we have precisely 3 numbers to watch as the main ones. The precise measured
+   numbers under the principles can change or drift"* — the measure of "old rungs outcompeted" is the example: the principle stays, how it is
+   measured may change). The word is **goal tier** (GLOSSARY), never a bare "tier", which is a rung's (CLAUDE.md §2.3).
+   - **Tier 1: the three Principal Main Design Goals of §10.142** — world GDP near vanilla early and late; no capital abundance, the hoard
+     first and U\* second; old rungs outcompeted. Every reading that measures one of them is a sub-reading of that goal, whatever it is called
+     today: the 1886 point, W and the shortlist's GDP, the 1836–1845 start (goal a); the hoard terms, the per-country and world U\* aims, H
+     (goal b); T0, T3's share, the backward-industry test, the industry-price fall, PI and PP, the input-price red flags (goal c).
+   - **Tier 2: the other balance goals, not sub-readings of Tier 1** — the user names four: **automation paying under labour shortage**
+     (§10.140, §10.142 item 2; the automation and transport adoption shares are its sub-readings), **the technology census**, **misplaced
+     capital**, **play time**. They may or may not enter a loss; they are always in the ledger.
+   - **Tier 3: build health** — the new register. Most of its goals are one metric each. Silent unless violated; not part of the regular
+     ledger beyond one line. **Dam slots are Tier 3** (the user), and so are the supply ships (§10.141).
+   - The **barrier** (§10.120) stays above the tiers as a validity gate, not a goal (Claude's proposal, not objected to).
+2. **Each Tier 3 metric has its own measure, reading years and violation rule** (the user: the one-size rule Claude first proposed is
+   *"unnecessarily narrow and one-size-fits-all … 'in which decades it's measured' should also be defined on individual metric level"*).
+   Generally a minor deviation must not trigger; the 1.2 books' shipyard and supply-ship shortage must (the user's test case).
+3. **The reference is vanilla on the current game version** unless a metric is ruled to a mod reference. An older vanilla version may stand
+   in while the current one has few runs (the user: *"most metrics shouldn't deviate too much between vanilla builds so that a decision …
+   made on 1.15.2 reference would change under true infinite-batch 1.15.3"*), switching to the current version as its runs accumulate.
+4. **The list starts from Claude's proposal** (the user: *"I'm reasonably happy with your list of individual metrics, let's start with them
+   (although … some of them might need a different measurement approach …)"*). The register is `HEALTH_REGISTER.md`; its reader is
+   `tools/testbed/ledger/health.mjs`; save summary v22 adds the army and the navy by unit type for it (TESTBED_METRICS). The per-metric rules
+   there are **Claude's calibration, recorded as a proposal until the user reviews them**: tuned so that the hold-out test on vanilla 1.15.2's
+   eight runs (each run as a one-run arm against the other seven) raises one false alarm in eight, and the 1.2 books' navy is named by four
+   independent checks (F328).

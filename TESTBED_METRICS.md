@@ -40,7 +40,7 @@ Read off the current schedules (e.g. `tools/testbed/schedules/alt_vanilla_canon_
   1836.2.1, 1840.1.1, then 1 January of every decade to 1930, and 1935.1.1;
 - the red-flag feed, which the scheduler adds to every run: `market_goods_wide` on 1 July of every year (§2.4½);
 - the downsize feed, which the scheduler adds to every telemetry run: `downsizing`, the monthly poll of auto-downsized levels (§2.4¾);
-- yearly autosaves, each melted into a summary (v21 today); each run's newest save is kept (§7½);
+- yearly autosaves, each melted into a summary (v22 today); each run's newest save is kept (§7½);
 - the observer's tick lines in `run.log`, `meta.json`, and the machine-load monitor (§7⅜).
 
 ## The metric catalogue
@@ -115,7 +115,7 @@ scheduler (L5).
 ⚠ Sessions `20260803_014037` and `20260803_022027` stamp v9 while carrying early v10 content (both were stopped part-way and are the
 evidence for §5.6 and §5.7, not usable runs). Read their schema from `schedule.json`, not the `BOOT` line.
 
-### The save-summary schema — `SAVE_SUMMARY_VERSION` in `tools/testbed/save_state_summary.mjs` (today **21**)
+### The save-summary schema — `SAVE_SUMMARY_VERSION` in `tools/testbed/save_state_summary.mjs` (today **22**)
 
 Written into every summary as `save_summary_version`; the version notes in the reader's header are the authoritative list. A field
 absent from a summary older than the version that added it means "not captured", never zero. Saves are reaped, so a summary
@@ -142,6 +142,7 @@ version cannot be back-filled: add fields between batches, never during one (the
 | v18 | research flows: `innovation`, `max_innovation`, `population_incorporated`, `spreading`, `progress_unheld` |
 | v19 | `world.war_goals`, `world.treaty_port_goals`, `world.treaty_ports` |
 | v20 | `overlord` from the subject pacts read live from `common/subject_types` (+ `protectorate`): crown lands and chartered companies now count (Hungary under Austria read as independent before, F268) |
+| v22 | the army and the navy by unit type (2026-12-07, the build-health register, BALANCE_FRAMEWORK §10.145; F318 read the same from kept saves): per country `military` = { `battalions`, `manpower`, `mobilised`, `units` (combat unit type → count, prefix dropped), `ships`, `ship_hp`, `ship_classes` (ship type → count) }, absent = neither; `world.military` the same + `unowned_classes`. Battalions from `new_combat_unit_manager`; a ship's class from its `version` through `ship_templates_manager`, its owner through its fleet. ⚠ About half of a 1936 save's ship records sit in fleets with no owner, nearly all supply ships (a pool): they are kept OUT of every count and listed in `unowned_classes`, so `ships` is F318's "ships in fleets". Proven on `1.2.d5.1` run 1's 1936 save against F318 (world ships, battalions, classes) |
 | v21 | supply ships (2026-11-29, F315, the user: "Please track this explicitly"): per country `supply_ships` (the AVAILABLE pool, its own depth-3 field; assigned ships leave it) and `supply_ship_construction_level` (null = the default); per country `formations` and `world.formations` + `supply_assigned_fleets`, `supply_assigned_armies`, `fleets_without_supply`. Proven field for field against F315's melted-save reader on a 1936 save (six countries) |
 
 ---
@@ -1298,6 +1299,7 @@ member is the plain TAG. Each entry:
 | politics | `interest_groups.<ig>` = { clout, ps, rad, loy }; `ig_by_workplace` | v13, v14 | `ledger/ig_clout.mjs` back-fills pre-v13 runs from a kept save's 521-week `clout_trend` ring (ten years before each kept save; F190) |
 | trade | `trade` = { `capacity`, `usage`, `goods.<good>.{imp, exp}` } | v10 | summed over the states the country owns; in capacity units — volume = capacity × `traded_quantity` × (1 + the trade-centre quantity multiplier, not in the summary) |
 | military | `formations` (absent = none) | v16 | counts, Σ moves, Σ path length, loops — for the fleet-loop slowdowns (F218 §8) |
+| army and navy | `military` = { battalions, manpower, mobilised, units, ships, ship_hp, ship_classes } (absent = none) | v22 | by unit type and ship class; ships of owned fleets only (the ownerless supply pool in `world.military.unowned_classes`) |
 | construction | `queues.government/private` = { `n`, `left`, `speed`, `by_type` } | v5 | queue COMPOSITION, which script cannot see; ⚠ a queue element is an anonymous block holding a nested `identity={}` — close it on its own depth |
 
 **`world`** — `buildings.<type>` (summed, incl. `pms`), `gdp` and `population` (over every country record — v≤11 summed the keyed map and

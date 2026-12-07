@@ -1,0 +1,85 @@
+# The build-health register (goal tier 3)
+
+Ruled 2026-12-07 as **BALANCE_FRAMEWORK §10.145**. Tier 3 watches things the mod is not about — the army and the navy, every good, every
+building type, population, money, the map, technology — so that a severe break is named in the first report that can see it (the 1.2 books'
+shipyards and supply ships took weeks to find: F315, F318, F325). It is **silent unless violated**: a clean batch shows one line, "Tier 3: no
+violation in N metrics"; a violated metric shows its own numbers and nothing else.
+
+**The reader:** `tools/testbed/ledger/health.mjs` (the table `METRICS` in it is this register's code side — change both together).
+
+```
+node tools/testbed/ledger/health.mjs --arm <label>=<group>[:<setup>] [--arm …] [--ref <group>] [--all] [--holdout] [--only H03,H10] [--json out.json]
+```
+`<group>` is a session, a comma list of sessions, or `<session>/runNNN_<setup>` folders, usable runs only (`lib_runs.usableRuns`). `--ref`
+defaults to `VANILLA_REF`. `--all` prints every check's numbers (calibration); `--holdout` plays each reference run as a one-run arm against
+the others (the false-alarm test, to be re-run after every change to a rule). Profiles are cached in `tools/testbed/ledger/out_health/cache`
+(gitignored), and a pre-v22 run's 1936 army and navy come from its kept final save, summarised once into the same cache (`--no-melt` skips it).
+
+**When it is read:** in the first-run report of every batch (TESTBED_OPERATIONS §8), so a break is seen after one century rather than after a
+whole batch, and in the ledger as one line, its violations listed under it. Not in any loss.
+
+**The reference** (§10.145 item 3): vanilla on the current game version. Today `VANILLA_REF` = vanilla 1.15.2's eight centuries stands in
+for game 1.15.3, which has two vanilla runs: read against the 1.15.2 eight, those two raise no violation in any metric (F328), as the user
+expected. Switch to 1.15.3's runs once there are about six.
+
+**Why its rules differ by metric** (§10.145 item 2): what a break looks like differs. A class of ship can vanish (absence); a good can be made
+at a sixth of vanilla's rate for decades (a ratio held over consecutive readings); a world total that vanilla holds within a few percent moves
+in a narrow band, while an event count needs a floor. The bands below are Claude's calibration on vanilla 1.15.2's spread and the 1.2 books
+(F328), recorded as a proposal until the user reviews them.
+
+## The rule kinds
+
+| kind | violated when |
+|---|---|
+| **ratio** | the arm's median ÷ the reference median is outside the band, AND (where `sep`) every arm run lies beyond the reference's whole range on that side, at the number of CONSECUTIVE reading years the metric names. A floor or a share makes an item immaterial below it |
+| **diff** | the same, on the difference arm − reference in the metric's own unit (percentage points, SoL points) |
+| **absent** | present in EVERY reference run and in at most a quarter of the arm's runs. A one-run arm is judged only where the metric sets a minimum count every reference run reaches (`n1min`): a single seed lacking a country or a technology that seven of eight vanilla runs have is noise |
+| **excess** | an event count: the arm's median above both a multiple of the reference median and the reference maximum, by at least a floor |
+| **zero** | must be 0 in every run |
+
+## The metrics
+
+Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 5 / top 10 = the countries largest by GDP in that summary
+(main records), whoever they are.
+
+| id | metric | measure | years | rule | status |
+|---|---|---|---|---|---|
+| **H01** | battalions, world | Σ combat units (summary v22 `military`) | 1936 | ratio 0.5–2, sep | built |
+| **H02** | battalions, the top 5 by GDP | Σ over the top 5 | 1936 | ratio 0.5–2, sep | built |
+| **H03** | warships, world | Σ hit points of the ships in owned fleets (hit points weigh a dreadnought above a frigate; the ownerless supply pool left out) | 1936 | ratio 0.7–1.5, sep | built |
+| **H04** | warships, the top 5 by GDP | the same over the top 5 | 1936 | ratio 0.6–1.7, sep | built |
+| **H05** | unit types and ship classes in service | per type, world count | 1936 | absent (vanilla median ≥ 5; one-run arm: every vanilla run ≥ 10) | built |
+| **H06** | supply ships available, world | Σ the countries' available pools (summary v21; a kept save before) | 1936 | ratio 0.5–2, sep | built; `supply_ships.mjs` reads the tracked countries |
+| **H10** | world output of each good | `top_producers.<good>.world` × base price | decades | ratio 1/3–3, sep, 2 consecutive readings; a good under 0.5% of vanilla's output value is immaterial | built |
+| **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio 1/3–3, sep, 2 consecutive, vanilla median ≥ 50 levels; **0.5–2** for shipyards, naval logistics, naval administration, ports, railways, construction, barracks, conscription, administration, universities | built |
+| **H12** | sector shares of value added, world | goods producers' value added at market prices (`goods_sales − goods_cost`), by sector: agriculture, extraction, manufacturing, infrastructure, urban and services, subsistence | 1886, 1936 | diff ±10 pp, sep | built |
+| **H13** | the same, the top 10 by GDP | | 1886, 1936 | diff ±12 pp, sep | built |
+| **H14** | infrastructure shortfall, world | Σ max(0, usage − infrastructure) ÷ Σ usage over the states | 1866–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
+| **H15** | companies, world | count | 1886, 1936 | ratio 0.5–2, sep | built |
+| **H20** | world population | `world.population` | 1886, 1936 | ratio 0.93–1.07, sep | built |
+| **H21** | standard of living, world | population-weighted mean of `avg_sol` | 1886, 1936 | diff ±2, sep | built |
+| **H22** | literacy, world | population-weighted mean, pp | 1886, 1936 | diff ±8 pp, sep | built |
+| **H23** | civil wars won and secessions | telemetry events per run | the century | excess × 2, floor 10 | built |
+| **H30** | bankruptcies | telemetry BANKRUPTCY events per run, a chain under 13 months one episode (TESTBED_METRICS §1) | the century | excess × 2, floor 10 | built |
+| **H31** | countries at their credit limit | share of world GDP in countries whose debt is ≥ 90% of their credit | 1856–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
+| **H32** | building subsidies | Σ subsidies ÷ Σ government expense, world, pp | 1886, 1906, 1936 | diff ±10 pp, sep | built |
+| **H40** | countries | main records, not decentralized | 1886, 1936 | ratio 0.8–1.25, sep | built |
+| **H41** | colonisation pace | states owned by decentralized nations | 1876, 1896 | ratio 0.5–2, sep | built |
+| **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median | 1886, 1936 | absent | built |
+| **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
+| **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built |
+| **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | absent in vanilla, present in the arm | planned: `error_classes.mjs` reads them today |
+| **H61** | crash resumes | `meta.json` resumes per run | the run | excess × 2, floor 2 | built |
+| **H62** | live pop objects | `world.pop_objects_live` (the tick's scale) | 1936 | ratio above 1.15, sep | built |
+| **H63** | dam slots | built + queued dam levels against the state's slots | every year | zero breaches | planned: `dam_slots.mjs` reads them today |
+
+**Still to add** (the user's list of 2026-12-07; no rule yet): the top 5's electricity output beside the world's (H10 has the world's); the
+government / private split of construction; unifications (whether Germany and Italy form — H42 sees a missing country only where vanilla always
+has it); the army and the navy every decade (needs v22 runs). And a second reference for metrics the mod moves on purpose: the previous measured
+canon, which would name the book that broke something (proposed, not ruled).
+
+## Changing a rule
+
+A rule changes with a reason in data. Re-run `--holdout` (the bar today: one false alarm in eight one-run arms over every metric) and the
+back-test arms of F328, and record the change here and in the finding that motivated it. A metric the user rules to a mod reference, or to an
+expected divergence from vanilla, says so in its row.

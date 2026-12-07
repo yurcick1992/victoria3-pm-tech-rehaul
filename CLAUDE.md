@@ -9,7 +9,7 @@ set on its Steam page. "PM & Tech Rehaul" is the working name and lives on in ev
 headless measurement harness (`tools/testbed/`) and the design record (the `.md` files).
 
 **How this file is organised.** Part 1 is the GOALS, what the mod changes to reach them, and the recipe formula. Part 2 is the PRINCIPLES that turn them into design rules. Part 3 is the METRICS:
-the divergences from vanilla we expect, and the register that says how close we are. Part 4 describes THE CANON (the book the mod ships) and where it stands. Part 5 holds the RULES, notes and caveats for working
+the goals in three goal tiers, the divergences from vanilla we expect, the register that says how close we are, and the build-health register. Part 4 describes THE CANON (the book the mod ships) and where it stands. Part 5 holds the RULES, notes and caveats for working
 here. Detail lives in the reference docs listed in §5.2 — this file states each rule once and points at where it is argued, measured
 or implemented. Where this file and a dated ruling in `BALANCE_FRAMEWORK.md` disagree, the later ruling wins and this file is wrong:
 fix it in the same pass.
@@ -516,10 +516,25 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.141 | `1.2.d5.2` canonised: the shipyard's AI base desire 1000 → 2000 (exempt, §10.92.1; the tiered books built a fifth to a half of vanilla's shipyards, F315); supply ships an adequacy reading in every batch (`supply_ships.mjs`, §3.3), not in the loss or the ledger | in force; the canon since 2026-11-29 (`2e0771b6`); not measured |
 | 10.142 | the December plan: three Principal Main Design Goals — GDP near vanilla early and late (vanilla reference), no capital abundance (the hoard first, U* second), old rungs outcompeted (both independent of vanilla); below them, automation paying at building level in the high-tech majors (mid-game wages → mid-game automation, late → late), acted on only where it fails, measured on the preceding version; wages raised where labour is short, not by the low-SoL route; shipyards and the navy one cause, diagnosed after the 1.15.3 n = 1; a military-tree boost for 1.2; no mod 1.3 planned; only each run's latest save kept | in force (ROADMAP "The plan for December 2026") |
 | 10.143 | game 1.15.3's power-plant AI desire (the state's manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire, since ours costs 4 × vanilla's and the dams compete with it (GAME_UPDATE_1_15_3 Q1) | in force; built (`emit_vanilla_refs.mjs` G8) |
+| 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods | in force; released 2026-12-07 (tag `v1.1.3`) |
+| 10.145 | the goals in three goal tiers (a goal = a principle read by measures that may change): 1 the three principal goals and every reading of them, 2 automation paying under shortage, the technology census, misplaced capital, play time, 3 build health against the current vanilla, silent unless violated, each metric its own rule; the barrier a gate above them | in force (§3.0, §3.6); Tier 3's per-metric rules a proposal until reviewed (F328) |
 
 ---
 
 # Part 3 — Metrics: how close we are
+
+## 3.0 The goals in three goal tiers
+
+Ruled 2026-12-07 as §10.145. A **goal tier** holds GOALS, and a goal is a principle read by one or more independent measures; the measures
+under a principle may change while the principle stays (the user's example: how "old rungs outcompeted" is measured). "Goal tier" is never
+shortened to "tier", which is a rung's (§2.3).
+
+| goal tier | the goals | read by | in the loss | shown |
+|---|---|---|---|---|
+| — (a gate) | the investment loop never breaks (the barrier) | §3.2 | its value printed per run | always |
+| **1** | the three Principal Main Design Goals (§10.142): **(a)** world GDP near vanilla early and late; **(b)** no capital abundance, the hoard first, U* second; **(c)** old rungs outcompeted | the criteria register (§3.2) and every reading that measures one of them (§3.3) | the register's terms | the ledger, in full |
+| **2** | the other balance goals: automation paying under labour shortage (§10.140); the technology census; misplaced capital; play time (§3.4) | §3.3, §3.4 | not today (any may enter one) | the ledger, in full |
+| **3** | build health: things the mod is not about, read against vanilla, each metric with its own measure, years and rule | `HEALTH_REGISTER.md`, `health.mjs` (§3.6) | never | one line when clean; violations in full |
 
 ## 3.1 Expected divergences from vanilla
 
@@ -527,26 +542,26 @@ What the goals (§1.1) and the changes (§1.2) should do to the numbers. The reg
 important ones being levels of the mod's own and not ratios to vanilla (§10.120); the others are expectations, read in every report but not scored. A ratio is to vanilla's per-run median (§3.5) at the end
 state (the 1932–1936 mean) unless a date is given.
 
-| quantity | vanilla | expected in the mod | why | read by |
-|---|---|---|---|---|
-| the 1836 start: map, output, prices | — | the same, inside vanilla's seed spread | 1836 stays vanilla (§1.4); the crafts are seeded to vanilla's output; the input lift is the one ruled exception | a minor reading (the 1836–1845 start) |
-| world GDP, as displayed | 1.0 | 0.90–1.00× at the end; a dip around 1890–1910 is expected, 1886 inside 0.79–1.01× (centred on 0.90) | modernising costs capital, so the world ends slightly poorer | register: the one important aim against vanilla |
-| unemployment including peasants (U\*) | — | **levels of the mod's own (§10.120): the USA 25% in 1913 and 15% at the end; Britain 10% and 5%; Germany 20% and 20%; the world 60% and 50%** | goal 4: capital is scarce, so fewer people find productive work | register: the eight depeasantation aims |
-| the investment loop | — | **never broken: no shortlist member of at least 2% of world GDP with a pool ÷ GDP averaging 1 or more over ten years** | past that point every other reading is unreliable (§10.120) | register: the barrier |
-| the hoard (investment pool ÷ yearly GDP), each major | — | as few majors as possible above 0.5 in 1935–36, and the shortlist's hoard above half its GDP as low as possible, levels of the mod's own | capital is spent on dear modern plants, not piled up | register |
-| industry-output prices, £ ÷ base, the markets' aggregate | 0.89–0.91 of its 1900 level in 1935 (1.15.1, 1.15.2) | **a fall of a quarter over 1900–1935** (0.75 or under), an aim of the mod's own (§10.128) | the frontier floods the market (§2.1); the main obsolescence driver; sized so t0 sheds workers once t2 is significant and t1 once t3 is | register |
-| building-input prices (PI), pop-goods prices in wage units (PP) | fall 9–15% and 8–13% over 1900–1935 | falling | obsolescence works through wages, not £ (F97) | minor readings since §10.128 |
-| productive workers per capita (W), world and shortlist; GDP of the shortlist | 1.0 | fewer workers per capita than vanilla, more output each | goal 4 seen against vanilla | minor readings, no weight |
-| workers on tier-0 rungs (T0) | vanilla's first methods survive wherever the AI does not switch | zero by 1936, or falling decade over decade | goal 2: old plants lose their market | register |
-| workers on t3 rungs ÷ all other tiers | — | as high as possible | the frontier takes over | register |
-| construction cost of a modern plant | one building cost for every method | t2 ×1.9, t3 ×3.6 of the vanilla building's cost (§1.3) | goal 3 | design |
-| misplaced capital | 10–19% of each decade's new capital | as low as possible | §2.4 | `misplaced_capital.mjs` |
-| the technology leader's share of a tier's technologies | — | about half at the tier's anchor year (t1 1875, t2 1905; somewhat under half of t3 at 1936) | the anchor principle (§2.2) | `tech_census.mjs` |
-| the technology majors' technology count | 77 at 1900, 107 at 1936 | near vanilla's | research cut, industry entries compensate (§1.2) | `tech_census.mjs` |
-| world trade | 1.0 | about 2× | traded quantities by class (§1.2, F161) | `trade_vs_gdp.mjs` |
-| play time for a century | 1.0 | ≤ 1.10× of the same days' vanilla | §1.4 | `wall_clusters.mjs` |
+| quantity | vanilla | expected in the mod | why | read by | goal tier |
+|---|---|---|---|---|---|
+| the 1836 start: map, output, prices | — | the same, inside vanilla's seed spread | 1836 stays vanilla (§1.4); the crafts are seeded to vanilla's output; the input lift is the one ruled exception | a minor reading (the 1836–1845 start) | 1 (a) |
+| world GDP, as displayed | 1.0 | 0.90–1.00× at the end; a dip around 1890–1910 is expected, 1886 inside 0.79–1.01× (centred on 0.90) | modernising costs capital, so the world ends slightly poorer | register: the one important aim against vanilla | 1 (a) |
+| unemployment including peasants (U\*) | — | **levels of the mod's own (§10.120): the USA 25% in 1913 and 15% at the end; Britain 10% and 5%; Germany 20% and 20%; the world 60% and 50%** | goal 4: capital is scarce, so fewer people find productive work | register: the eight depeasantation aims | 1 (b) |
+| the investment loop | — | **never broken: no shortlist member of at least 2% of world GDP with a pool ÷ GDP averaging 1 or more over ten years** | past that point every other reading is unreliable (§10.120) | register: the barrier | the barrier |
+| the hoard (investment pool ÷ yearly GDP), each major | — | as few majors as possible above 0.5 in 1935–36, and the shortlist's hoard above half its GDP as low as possible, levels of the mod's own | capital is spent on dear modern plants, not piled up | register | 1 (b) |
+| industry-output prices, £ ÷ base, the markets' aggregate | 0.89–0.91 of its 1900 level in 1935 (1.15.1, 1.15.2) | **a fall of a quarter over 1900–1935** (0.75 or under), an aim of the mod's own (§10.128) | the frontier floods the market (§2.1); the main obsolescence driver; sized so t0 sheds workers once t2 is significant and t1 once t3 is | register | 1 (c) |
+| building-input prices (PI), pop-goods prices in wage units (PP) | fall 9–15% and 8–13% over 1900–1935 | falling | obsolescence works through wages, not £ (F97) | minor readings since §10.128 | 1 (c) |
+| productive workers per capita (W), world and shortlist; GDP of the shortlist | 1.0 | fewer workers per capita than vanilla, more output each | goal 4 seen against vanilla | minor readings, no weight | 1 (a) |
+| workers on tier-0 rungs (T0) | vanilla's first methods survive wherever the AI does not switch | zero by 1936, or falling decade over decade | goal 2: old plants lose their market | register | 1 (c) |
+| workers on t3 rungs ÷ all other tiers | — | as high as possible | the frontier takes over | register | 1 (c) |
+| construction cost of a modern plant | one building cost for every method | t2 ×1.9, t3 ×3.6 of the vanilla building's cost (§1.3) | goal 3 | design | — (design) |
+| misplaced capital | 10–19% of each decade's new capital | as low as possible | §2.4 | `misplaced_capital.mjs` | 2 |
+| the technology leader's share of a tier's technologies | — | about half at the tier's anchor year (t1 1875, t2 1905; somewhat under half of t3 at 1936) | the anchor principle (§2.2) | `tech_census.mjs` | 2 |
+| the technology majors' technology count | 77 at 1900, 107 at 1936 | near vanilla's | research cut, industry entries compensate (§1.2) | `tech_census.mjs` | 2 |
+| world trade | 1.0 | about 2× | traded quantities by class (§1.2, F161) | `trade_vs_gdp.mjs` | 3 (an expected divergence; no band ruled) |
+| play time for a century | 1.0 | ≤ 1.10× of the same days' vanilla | §1.4 | `wall_clusters.mjs` | 2 |
 
-## 3.2 The criteria register
+## 3.2 The criteria register: goal tier 1's measures, the barrier and the loss
 
 User-ruled 2026-11-17 as **§10.120**, which redoes the register of §10.83 (+ .4–.8), §10.85, §10.86.1 and §10.100 on the principle of
 §10.113; those sections are now the record of the form before it. One rule set for the config iterator and for every batch report.
@@ -558,10 +573,11 @@ the stop watcher ends a 2+1 book on a run past the barrier. T0–T3 and the old 
 `tools/testbed/ledger/lib_industries.mjs`. A "broken by stall / runoff" in a session read before that date is the old form's verdict.
 
 **The principle.**
-0. **The three Principal Main Design Goals** (§10.142, 2026-12-06) rank above every other line: world GDP close to vanilla in the early
+0. **The three Principal Main Design Goals** (§10.142, 2026-12-06) are goal tier 1 (§3.0, §10.145) and rank above every other line;
+   every line of this register measures one of them: world GDP close to vanilla in the early
    and the late game (a vanilla reference); no capital abundance, the hoard first and U* second; old rungs outcompeted, dying or shrinking
    (both independent of vanilla). Below them, a separate goal of the mod's own, like U*: in the high-tech majors mid-game wages make
-   mid-game automation profitable at building level, and late-game wages late-game automation (the §10.140 check reads it).
+   mid-game automation profitable at building level, and late-game wages late-game automation (the §10.140 check reads it; goal tier 2).
 1. **The important goals are levels of the mod's own**, worded in absolute percentages. They do not move when vanilla moves on a new game
    version, and that vanilla crosses a line says nothing about the line.
 2. **Goals in reference to vanilla are generally less important; of them only world GDP ÷ vanilla is an important target**, because
@@ -642,11 +658,12 @@ the four fixes to the old loss.
 §10.79's hoarding tests, §10.82's workers ceilings and plateau test (`majors_workers.mjs`, `major_series.mjs`), F114's target bands (still
 the divergence test of the 2+1 rule, `alignment_check.mjs`) and the 1.3× GDP stop.
 
-## 3.3 Readings beside the register
+## 3.3 Readings beside the register, by goal tier
 
-Not loss terms; each is read in every batch report.
+Not loss terms; each is read in every batch report. Grouped by the goal tier they serve (§3.0, §10.145).
 
-- **Misplaced capital** (§2.4, F206/F207) — `tools/testbed/ledger/misplaced_capital.mjs`; the yardstick of every AI-value change.
+**Goal tier 1: readings of the three principal goals outside the loss**
+
 - **The old rung beside its replacement** — per industry, workers on a rung two or more tiers behind the best rung their own country staffs
   (`old_rungs_by_industry.mjs`, the ledger's tables); the obsolescence census by regime, in-market vs trade (`trade_obsolescence.mjs`). This separates
   the ladder failing to retire a rung from a country that runs nothing newer; it does not see a backward country under another country's better
@@ -659,19 +676,21 @@ Not loss terms; each is read in every batch report.
   years), with a 3–15-sentence summary written with the `redflag-summary` skill (`redflag_metrics.mjs`; listing kept in `redflags_full.html`, not on the
   page). No flag is dismissed for want of demand: an industry that cannot start because its inputs are dear shows exactly that. SWING is common in
   vanilla itself — read it against vanilla's line.
+- **The first-run decomposition** after each arm's first run: GDP = population × productive workers per capita × GDP per productive worker, world and
+  pool (`first_run_decomp.mjs`).
+
+**Goal tier 2: the other balance goals** (play time: §3.4)
+
+- **Misplaced capital** (§2.4, F206/F207) — `tools/testbed/ledger/misplaced_capital.mjs`; the yardstick of every AI-value change.
 - **Technology** — the majors' technology gain against vanilla and the anchor principle (`tech_census.mjs`), timing against the narrative onsets
   (`tech_timing.mjs`), reliance on the research entries.
 - **Automation under labour shortage** (§10.140, the user 2026-11-28; until the 1.2 config-tuning arc ends and on every game update): in the tracked
   countries under 5% U*, the wage the buildings pay beside U*, each labour-saving method's profit gain a level at that wage and its market's prices,
   and the share of eligible levels running it. Almost every such method should pay clearly. The reader is to be built; F313 is the first reading
   (under the profit-only method AI 7–60% of eligible factory levels automate at 0–1% U*, against 91–100% with vanilla's method AI).
-- **Dams** — slot breaches (must be 0) and who builds (`dam_slots.mjs`).
-- **Supply ships** (§10.141, the user 2026-11-29; not in the loss or the ledger yet) — is each tracked country's AVAILABLE pool adequate: the pool at the
-  end and, from save summaries v21 on, every year; the assigned ships beside it; runs and run-years under 1,000 (F315's "near zero", a provisional line);
-  the shipyard and naval-logistics levels that build them (`supply_ships.mjs`; a pre-v21 run is read from its melted kept save, end state only). The
-  canons before 1.2 already ran short in Britain (mod 1.1.1: median 0.58× vanilla's pool, 4 of 15 runs near zero against 0, F315's addendum).
-- **The first-run decomposition** after each arm's first run: GDP = population × productive workers per capita × GDP per productive worker, world and
-  pool (`first_run_decomp.mjs`).
+
+**Moved to goal tier 3** (§3.6, 2026-12-07): the dams' slot breaches (`dam_slots.mjs`, H63) and the supply ships (`supply_ships.mjs`, H06),
+both read against vanilla with the rest of the build-health register.
 
 ## 3.4 Play speed
 
@@ -713,6 +732,17 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 - **Only usable runs count** — a run that reached its own `until` date with no `abandoned_reason` (L17; `lib_runs.usableRuns`, the only definition).
   A run count in a session's name is not evidence. Runs pool across sessions only within one config FAMILY (same structure; `configFamilies`).
 - Pre-v12 save summaries may have lost a country record to a civil war or revolt (L38): check with `summary_drops.mjs`.
+
+
+## 3.6 Goal tier 3: build health
+
+Things the mod is not about, read against vanilla so that a severe break is named at once (the 1.2 books' shipyards and navy went weeks
+unseen, F315, F318, F325). **Silent unless violated** (§10.145): a clean batch shows one line, a violated metric its own numbers. The register
+is **`HEALTH_REGISTER.md`** (each metric's measure, reading years and rule, and the metrics still to add), its reader
+`tools/testbed/ledger/health.mjs`; save summary v22 carries the army and the navy by unit type for it (TESTBED_METRICS). The reference is
+vanilla on the current game version, an older version standing in while the current one has few runs. Each metric has its own rule; a rule
+changes only with the hold-out test re-run (each vanilla run as a one-run arm against the others: one false alarm in eight today) and the
+back-test of F328. Read in the first-run report of every batch and in the ledger as one line. Never a loss term.
 
 ---
 
@@ -1155,6 +1185,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 | `*_ARCHIVE.md` (BALANCE_FRAMEWORK, FINDINGS, BUGS_AND_FIXES, `tools/testbed/SESSION_VERDICTS`) | the superseded sections and entries of the records, verbatim under their own numbers; a stub stays in the live file | never written to except to archive a block the user agrees is fully superseded |
 | `TIER_REFERENCE_AUDIT.md`, `MISSING_BUILDING_CONDITIONS.md` | vanilla references the tier split affects; dropped building conditionals | a new case is found (catalogue, do not fix inline) |
 | `VANILLA_CONFIG_AUDIT.md` (+ `vanilla_config_audit_1.15.2/`) | the game 1.15.2 configuration audit: vanilla settings likely to destroy value with no modelled gain, ranked, with proposed tests | a flag is tested or ruled (point to the F-number or §) |
+| `HEALTH_REGISTER.md` | goal tier 3, the build-health register: every metric with its measure, reading years and violation rule, the rule kinds, the metrics still to add, how a rule changes | a Tier 3 metric or rule is added, changed or ruled (same pass as `health.mjs`) |
 | `tools/testbed/SESSION_VERDICTS.md` | one committed line per session's verdict | every session |
 | `KNOWN_ISSUES.md` | the public list of issues a player would notice in the current release, mechanical and balance | a noticeable issue is deferred or accepted (same pass), or a release fixes one |
 | `CHANGELOG.md`, `CHANGELOG_WORKSHOP/<version>.txt` | each release's changes: the full entry, and the Workshop change note as published (Steam BBCode, under 8,000 bytes as Steam counts them; REPO_GUIDE) | a release is prepared; a published note is never rewritten |
@@ -1376,6 +1407,7 @@ Run from the repo root. `<group>` = a session, a comma list of sessions, or `<se
 | the register | `node tools/testbed/ledger/criteria.mjs --arm <group> [--arm …]` |
 | the ledger (batch report) | `bash tools/testbed/ledger/fill_ledger.sh <group> <setup> <book> <outName>` (then the prose, `fill_assemble`, `fill_verify` — ledger README) |
 | misplaced capital | `node tools/testbed/ledger/misplaced_capital.mjs --batch <label>:<session>[:<setup>]` |
+| build health (goal tier 3) | `node tools/testbed/ledger/health.mjs --arm <label>=<group> [--all] [--holdout]` (silent unless violated; HEALTH_REGISTER.md) |
 | wall clock in clusters | `node tools/testbed/ledger/wall_clusters.mjs <label>=<group> [...] [--runs]` |
 | red-flag headline | `node tools/testbed/ledger/redflag_metrics.mjs <outDir>` (summary with the `redflag-summary` skill) |
 | technology census | `node tools/testbed/ledger/tech_census.mjs <label>=<group> ...` |

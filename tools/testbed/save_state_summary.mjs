@@ -99,7 +99,13 @@ import { fileURLToPath } from 'node:url';
 // Readers: a key is opaque. `c.tag ?? key.split('@')[0]` is the definition in every version; a pool member is the plain
 // TAG, i.e. the MAIN record — a rebel side, or a country a revolt left behind, is a country of its own. FINDINGS F186,
 // landmine L38. ⚠ A pre-v12 summary cannot be repaired (its save is reaped); summary_drops.mjs says which ones are hit.
-export const SAVE_SUMMARY_VERSION = 21;
+export const SAVE_SUMMARY_VERSION = 22;
+// v22 (2026-12-07): + THE ARMY AND THE NAVY BY UNIT TYPE (the build-health register, BALANCE_FRAMEWORK §10.145; FINDINGS F318 read the same
+//   from kept saves). Per country `military` = { battalions, manpower, mobilised, units: { <combat unit type without its prefix>: n }, ships,
+//   ship_hp, ship_classes: { <ship type without its prefix>: n } } (absent = no battalion and no ship); `world.military` the same world-wide +
+//   `unowned_classes` (the ships of fleets with no owner — in 1936 about half of all ship records, nearly all supply ships in a pool — kept
+//   out of every count, so `ships` is F318's "ships in fleets"). Battalions from `new_combat_unit_manager`; a ship's class from its `version` through `ship_templates_manager`, its owner
+//   through its fleet's country. Everything else as v21.
 // v21 (2026-11-29): + SUPPLY SHIPS (FINDINGS F315; the user: "Please track this explicitly"). Per country `supply_ships` = the country's
 //   AVAILABLE pool (its own depth-3 `supply_ships=`, the ships "retained in a pool unless currently needed"; assigned ships leave it, so the
 //   formations' assignments can exceed it; null when the save holds no such field) and `supply_ship_construction_level` (very_low / low / high;
@@ -248,7 +254,8 @@ const TREND_KEYS = new Map([['gdp', 'gdp'], ['prestige', 'prestige'], ['literacy
 // Sections we actually walk.  Everything else is skipped in O(1) per line: a top-level section always
 // closes with a `}` in COLUMN 0, so skipping never needs brace arithmetic.
 const WANT = new Set(['country_manager', 'states', 'technology', 'pacts', 'building_manager', 'building_ownership_manager', 'companies', 'market_manager', 'laws', 'interest_groups',
-                      'military_formation_manager', 'ship_manager', 'ai', 'war_goal_manager', 'treaty_article_manager']);   // v16; ai v18; war goals + treaty articles v19
+                      'military_formation_manager', 'ship_manager', 'ai', 'war_goal_manager', 'treaty_article_manager',   // v16; ai v18; war goals + treaty articles v19
+                      'new_combat_unit_manager', 'ship_templates_manager']);                                              // v22
 
 // ---------------------------------------------------------------- collectors
 let saveDate = '';
@@ -401,6 +408,14 @@ const fmRecs = [];                         // compact per-formation records, own
 let fm = null, fmBlk = null, fmNodes = null;
 let sh = null;
 const shipsByFleet = new Map();            // fleet formation id -> { n, hp, hpMin, names: first ship's name list }
+// v22 — THE ARMY AND THE NAVY BY UNIT TYPE (the build-health register, BALANCE_FRAMEWORK §10.145; FINDINGS F318 read them from kept saves).
+// A battalion is a record of `new_combat_unit_manager.database` (type, owner country, manpower, mobilisation); a ship's class is its `version`
+// resolved through `ship_templates_manager` (a template's `versions={ … }` lists the version ids it owns, its `type` the class).
+const unitsByCountry = new Map();          // country id -> { n, manpower, mobilised, types: { type: n } }
+let cu = null;
+const shipRecs = [];                       // [fleet id, version id, hit points] per ship
+const shipClassOfVersion = new Map();      // version id -> ship type
+let tpl = null, tplBlk = null;
 const closeFm = () => {
   if (fmNodes && fmNodes.size) {
     const top = [...fmNodes.values()].sort((a, z) => z - a);
@@ -1019,13 +1034,51 @@ for await (const line of rl) {
       } else if (depth === 5 && !sh.name && t.startsWith('definition="')) sh.name = t.slice(12, -1);
     }
     const nd = depth + opens - closes;
+    if (sh && depth === 3 && !opens && t.startsWith('version=')) sh.version = +t.slice(8);                        // v22
     if (sh && nd <= 2) {
+      if (sh.fleet != null) shipRecs.push([sh.fleet, sh.version ?? null, sh.hp ?? 0]);                             // v22
       if (sh.fleet != null) {
         const e = shipsByFleet.get(sh.fleet) ?? shipsByFleet.set(sh.fleet, { n: 0, hp: 0, hpMin: Infinity, names: sh.name }).get(sh.fleet);
         e.n++; if (sh.hp != null) { e.hp += sh.hp; e.hpMin = Math.min(e.hpMin, sh.hp); }
       }
       sh = null;
     }
+    depth = nd; if (depth <= 0) mode = 'top';
+    continue;
+  }
+
+  // v22 — BATTALIONS: one record per combat unit; `type`, `country`, `current_manpower`, `mobilization` at depth 3.
+  if (mode === 'new_combat_unit_manager') {
+    if (depth === 2 && opens && /^\d+=\{$/.test(t)) cu = { type: null, country: null, mp: 0, mob: false };
+    else if (cu && depth === 3 && !opens) {
+      if (t.startsWith('type="')) cu.type = t.slice(6, -1).replace(/^combat_unit_type_/, '');
+      else if (t.startsWith('country=')) cu.country = +t.slice(8);
+      else if (t.startsWith('current_manpower=')) cu.mp = +t.slice(17);
+      else if (t.startsWith('mobilization=')) cu.mob = +t.slice(13) > 0;
+    }
+    const nd = depth + opens - closes;
+    if (cu && nd <= 2) {
+      if (cu.country != null && cu.type) {
+        const u = unitsByCountry.get(cu.country) ?? unitsByCountry.set(cu.country, { n: 0, manpower: 0, mobilised: 0, types: {} }).get(cu.country);
+        u.n++; u.manpower += cu.mp; if (cu.mob) u.mobilised++; u.types[cu.type] = (u.types[cu.type] || 0) + 1;
+      }
+      cu = null;
+    }
+    depth = nd; if (depth <= 0) mode = 'top';
+    continue;
+  }
+
+  // v22 — SHIP TEMPLATES: version id -> ship class.
+  if (mode === 'ship_templates_manager') {
+    if (depth === 2 && opens && /^\d+=\{$/.test(t)) { tpl = { type: null, versions: [] }; tplBlk = null; }
+    else if (tpl) {
+      if (depth === 3 && opens) tplBlk = t === 'versions={' ? 'v' : null;
+      else if (depth === 3 && t.startsWith('type="')) tpl.type = t.slice(6, -1).replace(/^ship_type_/, '');
+      else if (depth === 4 && tplBlk === 'v') tpl.versions.push(...numsOf(t));
+    }
+    const nd = depth + opens - closes;
+    if (tpl && nd <= 3) tplBlk = null;
+    if (tpl && nd <= 2) { if (tpl.type) for (const v of tpl.versions) shipClassOfVersion.set(v, tpl.type); tpl = null; }
     depth = nd; if (depth <= 0) mode = 'top';
     continue;
   }
@@ -1199,6 +1252,27 @@ for (const f of fmRecs) {
   if (f.moves) fmHist[f.moves < 10 ? '1-9' : f.moves < 50 ? '10-49' : f.moves < 200 ? '50-199' : f.moves < 1000 ? '200-999' : f.moves < 5000 ? '1000-4999' : '5000+']++;
 }
 for (const a of fmByCountry.values()) fmRound(a);
+// v22: the army and the navy by unit type, per country and world-wide. A ship's owner is its fleet's country; a ship whose version resolves to
+// no template is counted under `unknown` (F318: 0.8 ships a run in 1936).
+const milZero = () => ({ battalions: 0, manpower: 0, mobilised: 0, units: {}, ships: 0, ship_hp: 0, ship_classes: {} });
+const milByCountry = new Map(), milWorld = milZero();
+const milOf = id => milByCountry.get(id) ?? milByCountry.set(id, milZero()).get(id);
+for (const [id, u] of unitsByCountry) for (const m of [milOf(id), milWorld]) {
+  m.battalions += u.n; m.manpower += u.manpower; m.mobilised += u.mobilised;
+  for (const [k, n] of Object.entries(u.types)) m.units[k] = (m.units[k] || 0) + n;
+}
+const fleetCountry = new Map(fmRecs.map(f => [f.id, f.country]));
+// ⚠ A ship whose fleet has no owner (1,034 of 2,080 in a 1936 save, 1,032 of them supply ships — a pool, not a fleet at sea) is kept OUT of
+// every count and listed by class in `world.military.unowned_classes`; the owned counts reproduce F318's "ships in fleets".
+const unownedClasses = {};
+for (const [fleet, ver, hp] of shipRecs) {
+  const cls = shipClassOfVersion.get(ver) ?? 'unknown', owner = fleetCountry.get(fleet);
+  if (owner == null) { unownedClasses[cls] = (unownedClasses[cls] || 0) + 1; continue; }
+  for (const m of [milOf(owner), milWorld]) { m.ships++; m.ship_hp += hp; m.ship_classes[cls] = (m.ship_classes[cls] || 0) + 1; }
+}
+for (const m of [...milByCountry.values(), milWorld]) { m.manpower = Math.round(m.manpower); m.ship_hp = Math.round(m.ship_hp); }
+if (!unitsByCountry.size) console.error('WARN: no new_combat_unit_manager records parsed — the save layout may have moved');
+if (shipRecs.length && !shipClassOfVersion.size) console.error('WARN: ships parsed but no ship_templates_manager versions — the save layout may have moved');
 if (!fmRecs.length) console.error('WARN: no military_formation_manager records parsed — the save layout may have moved');
 // the WORST OFFENDERS: the 15 longest travel paths by distance and the 15 by move count, plus every loop, capped at 40 — each with what
 // a later reader needs to tell a repair loop from an ordinary long voyage: the recall flag, the repair target (and whether that state still
@@ -1291,6 +1365,8 @@ for (const [id, c] of C) {
     ig_by_workplace: igWpByCountry.get(id) ?? {},
     // v16: this country's military formations and their travel paths (counts, Σ moves, Σ path length, Σ (length/1000)², loops) — absent = none
     ...(fmByCountry.has(id) ? { formations: fmByCountry.get(id) } : {}),
+    // v22: battalions (count, manpower, mobilised, by unit type) and ships (count, hit points, by class) — absent = neither
+    ...(milByCountry.has(id) ? { military: milByCountry.get(id) } : {}),
     // v5: queue COMPOSITION per country — n elements, total work left (points), total speed
     // (points/wk), and per-building-type breakdown. Retired the CQ telemetry (§9).
     queues: {
@@ -1381,6 +1457,8 @@ world.world_market_price = wmPrice;
 // v16: formations world-wide, by owner bucket (id mod 4), the travel-path move histogram, the supply paths' move totals and the worst offenders
 world.formations = { ...fmRound(fmWorld), unowned: fmNoOwner, by_bucket: fmByBucket.map(fmRound), hist_moves: fmHist,
                      supply_moves: { full: fmSupplyFull, naval: fmSupplyNaval }, worst: fmWorst };
+// v22: the army and the navy world-wide, by unit type and ship class (ships of fleets with an owner); the ownerless fleets' ships by class beside
+world.military = { ...milWorld, unowned_classes: unownedClasses };
 
 const out = {
   save_summary_version: SAVE_SUMMARY_VERSION,

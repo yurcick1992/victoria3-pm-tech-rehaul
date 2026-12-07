@@ -115,6 +115,10 @@ but we probably need an internal terminology cheat sheet."* So: one letter, one 
 
 | name | what |
 |---|---|
+| **goal tier 1 / 2 / 3** | the rank of a GOAL (BALANCE_FRAMEWORK §10.145, CLAUDE.md §3.0). A goal is a principle read by one or more measures that may change. **1** = the three Principal Main Design Goals (§10.142) and every reading that measures one of them; **2** = automation paying under labour shortage, the technology census, misplaced capital, play time; **3** = build health. ⚠ Never shortened to "tier", which is a rung's (§5 below) |
+| **build health**, **the health register**, **H01 … H63** | goal tier 3: things the mod is not about (the army and the navy, every good, every building type, population, money, the map, technology), read against vanilla on the current game version, each metric with its own measure, years and rule; silent unless violated (`HEALTH_REGISTER.md`, `health.mjs`) |
+| **a violation** (goal tier 3) | a Tier 3 metric outside its rule — never "a miss", which is an aim of the register's (§3.2) |
+| **the hold-out test** | each reference run played as a one-run arm against the other reference runs; the count of violations it raises is the false-alarm rate of the Tier 3 rules (one in eight on vanilla 1.15.2, F328) |
 | **arm** | one thing under test in a batch: `{kind: control}` (vanilla + telemetry, nothing else, ever) or `{kind: config, config: …}` |
 | **setup** | the schedule's name for an arm |
 | **run** | one 1836 → 1936 campaign. **session** — one scheduler invocation's folder. **batch** — the runs a schedule was written for |

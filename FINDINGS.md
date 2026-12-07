@@ -473,6 +473,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F325 | Game 1.15.3 does not fix the shipyards: on `1.2.d5.2` (the wrong book for 1.1.3, a 1.2 reading) Britain's shipyards empty in 1860–1868 after a wholesale switch to metal shipbuilding (gantry cranes seven years before vanilla) into a market with no steamer buyers (steamers 0.56 of base; the ports stay basic, merchant marine short at 1.5–1.7); supply ships follow (0 + 1,121 in 1872, the AI on "high"), the save's figures checked on screen field for field; nothing of ours changes the ship economy's own content; the 1.2 books' steam fishing and whaling rungs earn no more per worker than the rung below (£7.3 vs vanilla's £12.5 a worker at base prices); mod 1.1.1's shortfall is a different one (fewer shipyards and ports, staffed, modern ports late) | 2026-12-06; 1 + 1 × 1836–1936 |
 | F326 | The shipyard fix `1.1.3.d1` (the 1.1 book + shipyard AI value 3000 + method weight 20,000 on the industrial and modern ports) brings the world's shipyards, steam ports and supply ships to vanilla 1.15.3's level (1935: 770 / 407 staffed shipyard levels against 665 / 415, 2,520 steam port levels against 2,018, 91,320 supply ships against 96,674); Britain never runs short (2 years under 1,000, as vanilla), the USA and Russia stay below vanilla; Britain's 1890s warships at 99% are vanilla's debt pause; ship lines 6.8% of state spending (vanilla 4.9%, mod 1.1.1 7.4%), no subsidy added; past the barrier on the USA (1.53), as mod 1.1.1 runs often are; errors vanilla's but one harmless callstack line | 2026-12-06; 1 × 1836–1936, game 1.15.3 |
 | F327 | The shipyard fix `1.1.3.d1` over three centuries against vanilla 1.15.3's two: the world's staffed shipyards, steam ports and supply ships end at 0.86–0.94× vanilla's on the median (shipyard levels 0.83×); Britain builds about half of vanilla's fleet support (staffed shipyards 42 against 86, supply ships 21,486 against 40,986 in 1935) yet runs under 1,000 available supply ships in only 2 / 3 / 6 years (vanilla 2 / 1); the USA about 0.65× vanilla's supply ships; world GDP 1.12× vanilla 1.15.3's at the same world U* (about 33%); the shortlist hoards about twice vanilla's (0.55–0.78 of its GDP above half, against 0.19–0.37) and all three mod runs are past the barrier, vanilla 1.15.3 one of two; play ×1.048; errors vanilla's | 2026-12-07; 2 + 1 × 1836–1936, game 1.15.3 |
+| F328 | The build-health register (goal tier 3) back-tested: one false alarm when each of vanilla 1.15.2's eight runs is checked against the other seven; vanilla 1.15.3 reads clean against 1.15.2; the 1.2 books' navy named by four checks (warships' hit points 0.58×, no dreadnought, steamers 0.15–0.23×, naval logistics 0.39–0.47×), none of them raised by mod 1.1.3; leads: porcelain 1846–56, railways under the profit-only method AI, synthetics, bankruptcies, literacy |
 
 ---
 
@@ -27696,3 +27697,56 @@ for these runs. That the fix rather than the seed lifts the 1.1 book: inferred �
 
 *What it does NOT say.* That Britain's smaller fleet support is a defect: its pool stays above the line, and the 1.1 book's Britain is past
 the barrier, not short of capital. Which of the two changes does the work. That the spline flood is ours. Anything about the 1.2 line.
+
+## F328 — THE BUILD-HEALTH REGISTER (GOAL TIER 3) BACK-TESTED: ON VANILLA 1.15.2'S EIGHT RUNS, EACH PLAYED AS A ONE-RUN ARM AGAINST THE OTHER SEVEN, IT RAISES ONE FALSE ALARM IN 27 METRICS; VANILLA 1.15.3'S TWO RUNS READ CLEAN AGAINST 1.15.2; THE 1.2 BOOKS' NAVY IS NAMED BY FOUR INDEPENDENT CHECKS (WARSHIPS' HIT POINTS 0.58×, NO DREADNOUGHT, STEAMERS 0.15–0.23× FOR FOUR DECADES, NAVAL LOGISTICS 0.39–0.47×), AND THE REGISTER ALSO NAMES THINGS NO REPORT HAD FLAGGED: PORCELAIN AT A SIXTH OF VANILLA'S IN 1846–1856, RAILWAYS AT 0.41–0.45× FROM 1906 IN `1.2.d5.1`, SYNTHETICS AT 0.09–0.19×, `1.2.d5.2`'S BANKRUPTCIES 2.3× (2026-12-07; no game time)
+
+**Asked by the user** (2026-12-07, BALANCE_FRAMEWORK §10.145): a broad build-health tracking, silent unless something is badly wrong,
+*"Example: the shipyard and / or supply ship shortage in 1.2.draft definitely should trigger it."* This finding calibrates the register's
+first rules (`HEALTH_REGISTER.md`, `tools/testbed/ledger/health.mjs`) on runs already played.
+
+**What was read.** The reference: vanilla 1.15.2's eight centuries (`VANILLA_REF`, `20261119_210048_g1152-vanilla8`). The arms, usable runs
+only: `1.2.d5.1` (`20261128_183605`, n = 6, the navy known broken: F315, F318); `1.2.d3` (`20261125_102801` + `20261125_171121`, n = 10);
+vanilla 1.15.3 (`20261206_130808` run 2 + `20261206_233043` run 2, n = 2); mod 1.1.3 `1.1.3.d1` (`20261206_192029` run 1 + `20261206_233043`
+runs 1 and 3, n = 3, game 1.15.3, the shipyard fix: F326, F327); `1.2.d5.2` on game 1.15.3 (`20261206_130808` run 3, n = 1, F325). The save
+summaries at 1846, 1856 … 1936; each pre-v22 run's 1936 army and navy from its kept final save, summarised by save summary v22 (built for
+this; on `1.2.d5.1` run 1 it reproduces F318's classes and counts); telemetry's `events.tsv` for wars and bankruptcies. 27 metrics, each
+with its own rule (the register's table).
+
+**1 · The hold-out test.** Each vanilla 1.15.2 run against the other seven, as a one-run arm: one violation in the eight (silk's world output
+in one run, H10). Two rule changes were needed to get there, both kept: an `absent` item must be present in EVERY reference run, and a
+one-run arm is judged on it only where every reference run holds at least a minimum count (with "¾ of the reference" every one-run arm tripped on
+several items: countries and technologies a single seed lacks); and company headquarters are left out of the building-type check.
+
+**2 · Vanilla 1.15.3 against vanilla 1.15.2: no violation in any metric** (n = 2). The user's premise of §10.145 item 3 holds on this
+evidence: a decision taken on the 1.15.2 reference is not one an infinite 1.15.3 batch would reverse, for these metrics.
+
+**3 · The navy, `1.2.d5.1` (n = 6):** warships' hit points 3.27M against 5.65M, 0.58× (vanilla 5.06M–6.52M; H03); no dreadnought in any run
+against a median 50 in every vanilla run (H05); steamers' world output 0.15–0.23× vanilla's in every reading 1876–1916 (H10); naval logistics
+centres 0.39–0.47× in 1896–1926 (H11). The same in `1.2.d3` (n = 10: hit points 0.58×, no dreadnought, naval logistics 0.48× in 1916–1936)
+and in `1.2.d5.2` on game 1.15.3 (n = 1: hit points 0.68×, steamers 0.09–0.19×, naval logistics 0.36–0.47×). **Mod 1.1.3 with the shipyard fix
+raises none of the hit-point, steamer or logistics checks**; what it keeps is the military technology gap (H05: no dreadnought, no squad
+infantry; H50: dreadnought, battleship, carrier technologies, NCO training and stormtroopers held by nobody in any run, all held in every
+vanilla run) — the known gap of BACKLOG and §10.142 item 4's military-tree boost, not a shipyard defect.
+
+**4 · What else it names** (none flagged by any report before):
+- **Porcelain** at 0.16–0.17× vanilla's world output in 1846 and 1856 in every 1.2 book read (H10; 0.13–0.33× to 1886 in `1.2.d3` and
+  `1.2.d5.2`). An 1836-fidelity question (CLAUDE.md §1.4: each good's combined output in 1836–1838), not yet looked into.
+- **Railways** 0.41–0.45× vanilla's levels from 1906 in `1.2.d5.1` and 0.32–0.47× from 1896 in `1.2.d5.2` (H11), but not in `1.2.d3`: the
+  books with the profit-only method AI (§10.138 onwards). And **transportation** 0.26–0.31× in 1906–1926 in `1.2.d5.2` (H10).
+- **Synthetics** 0.09–0.19× vanilla's levels from 1916 in every 1.2 book, and **electrics** 0.25–0.28× in 1916–1926 in `1.2.d3` (H11).
+- **Rubber** (output 0.23–0.32× in 1916–1926, plantations 0.26–0.33×): the known rubber shortage, read outside the loss (§10.121).
+- **Bankruptcies**: `1.2.d5.2` on 1.15.3, 137 episodes against vanilla 1.15.2's 50–75 (H30; n = 1).
+- **Literacy**: mod 1.1.3's world 64.3% against 55.8% in 1936 (+8.6 pp; vanilla 48.6–61.9%, H22). Not seen in the 1.2 books.
+- **Technologies** reached by nobody in the 1.2 books and by somebody in every vanilla run, beyond the military ones: antibiotics, mass
+  propaganda (and mass surveillance in `1.2.d3`).
+- The manufacturing share of value added at market prices, the top 10 by GDP in 1936: +12.0 pp in `1.2.d3` (H13, the one structure check that
+  trips; at base prices the same reading was +20 to +34 pp, which is why the check reads market prices).
+
+**Confidence.** The hold-out rate and the navy reading: high (every navy check separates every mod run from every vanilla run). The other
+items are readings of the register as calibrated today, real in the numbers; whether each is a defect is a question for the user, item by
+item. A one-run arm's readings (`1.2.d5.2` on 1.15.3) are directional.
+
+**What it does NOT say.** That the rules are final: they are Claude's calibration, a proposal until the user reviews them (§10.145 item 4).
+That a metric that does not trip is fine in every respect: the bands are wide on purpose. That porcelain, railways, synthetics or literacy are
+defects: each is a lead. Anything about Britain alone (the register reads the world and the top 5 / top 10 by GDP; `supply_ships.mjs` reads
+the tracked countries).

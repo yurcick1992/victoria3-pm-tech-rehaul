@@ -1,0 +1,312 @@
+// THE BUILD-HEALTH REGISTER (Tier 3; BALANCE_FRAMEWORK §10.145, HEALTH_REGISTER.md). Broad checks of things the mod is not about —
+// the army and the navy, every good, every building type, population, money, the map, technology — read against vanilla on the current game
+// version, so that a severe break (the 1.2 books' shipyards and navy, F315/F318/F325) is named in the first report that can see it. SILENT
+// BY DESIGN: it prints only what is violated; `--all` prints every check's numbers (for calibration), `--holdout` plays each reference run as a
+// one-run arm against the others (the false-alarm test).
+//
+//   node tools/testbed/ledger/health.mjs --arm <label>=<group>[:<setup>] [--arm …] [--ref <group>[:<setup>]] [--all] [--holdout]
+//        [--only H03,H10] [--json <out.json>] [--no-melt]
+//
+// <group> = a session, a comma list of sessions, or <session>/runNNN_<setup> folders (lib_runs.usableRuns). --ref defaults to VANILLA_REF.
+// Each metric has its OWN measure, reading years and violation rule (the user, 2026-12-07: "different for the metrics"); the table METRICS
+// below is the code side of HEALTH_REGISTER.md — change both together.
+//
+// Sources: the yearly save summaries (every metric but the events); v22 summaries carry the army and the navy by type every year, and for an
+// older run the 1936 reading comes from its KEPT final save, summarised once into out_health/cache (--no-melt skips that); telemetry's
+// events.tsv for wars, bankruptcies, civil wars and secessions (TESTBED_METRICS §1); meta.json for resumes.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { usableRuns, reportDropped, VANILLA_REF } from './lib_runs.mjs';
+import { indexRun, readSum, firstOf, med } from './lib_sumidx.mjs';
+import { goodsTable } from './lib_goods.mjs';
+import { MANUFACTURING } from './lib_industries.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(HERE, '../../..');
+const SES = path.join(REPO, 'tools/testbed/sessions');
+const CACHE = path.join(HERE, 'out_health/cache');
+const PROFILE_VERSION = 6;                                    // bump when extract() changes: cached profiles of an older version are rebuilt
+const args = process.argv.slice(2);
+const all = n => args.flatMap((a, i) => a === n && args[i + 1] ? [args[i + 1]] : []);
+const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+const SHOW_ALL = args.includes('--all'), HOLDOUT = args.includes('--holdout'), NO_MELT = args.includes('--no-melt');
+const ONLY = argOf('--only', null)?.split(',');
+const DECADES = [1846, 1856, 1866, 1876, 1886, 1896, 1906, 1916, 1926, 1936];
+
+// ---------------------------------------------------------------- folding: a tiered industry's rungs (and crafts, merged hosts, the 1836
+// pair) are ONE industry on both sides, so a building-type check compares vanilla's building with the mod's whole ladder (CLAUDE.md §3.1).
+const CANON = JSON.parse(fs.readFileSync(path.join(REPO, 'config/mod_config.json'), 'utf8'));
+const FOLD = [];                                              // [prefix or exact key, industry id]
+for (const ind of CANON.industries) {
+  if (ind.disabled) continue;
+  FOLD.push([ind.tiers[0].key, ind.id]);
+  for (const a of ind.building?.aliases ?? []) FOLD.push([a, ind.id]);
+}
+FOLD.sort((a, b) => b[0].length - a[0].length);
+const foldKey = k => { for (const [p, id] of FOLD) if (k === p || k.startsWith(p + '_')) return 'industry:' + id; return k; };
+// a craft level is a tenth of a factory level's workforce (500 heads against 5,000, CLAUDE.md §5.4): counted as 0.1 of a level, so the
+// industry's levels compare with vanilla's building like for like. ⚠ A craft rung takes VANILLA'S OWN KEY (building_textile_mill is the
+// craft in the mod and the mill in vanilla), so the craft set is the run's own book's (provenance.built_from_config); a control run has none.
+const craftSets = new Map();
+const craftsOf = prov => {
+  if (!prov || prov.arm_kind !== 'config') return new Set();
+  const p = prov.built_from_config; if (craftSets.has(p)) return craftSets.get(p);
+  let cfg = CANON; try { if (p && fs.existsSync(p)) cfg = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { /* the canon's crafts stand in */ }
+  const set = new Set(cfg.industries.filter(i => !i.disabled).flatMap(i => i.tiers.filter(t => t.craft).map(t => t.key)));   // L27: a disabled industry's key is vanilla's craftSets.set(p, set); return set;
+};
+const DEPOSIT = new Set(CANON.industries.filter(i => !i.disabled && i.deposit).map(i => i.id));
+const sectorOf = k => {
+  const f = foldKey(k);
+  if (f.startsWith('industry:')) return DEPOSIT.has(f.slice(9)) ? 'extraction' : 'manufacturing';
+  if (/farm|plantation|ranch|orchard|vineyard/.test(k)) return 'agriculture';
+  if (/_mine|logging|oil_rig|rubber|fishing|whaling|gold_field/.test(k)) return 'extraction';
+  if (/subsistence/.test(k)) return 'subsistence';
+  if (/railway|_port$|building_port|power_plant|_dam|hydro/.test(k)) return 'infrastructure';
+  if (/urban_center|trade_center|financial|manor|company_/.test(k)) return 'urban and services';
+  if (/industry|mill|works|plant|factory|foundry|shipyard|manufactor|workshop|academy|refinery/.test(k)) return 'manufacturing';
+  return 'other';
+};
+
+// ---------------------------------------------------------------- one run's profile: everything every check reads, cached
+const G = goodsTable();
+const isMain = (key, c) => !key.includes('@') && !c.civil_war;
+const popOf = c => { const p = c.pop_statistics || {}; return (p.population_lower_strata || 0) + (p.population_middle_strata || 0) + (p.population_upper_strata || 0); };
+const sumArr = v => Array.isArray(v) ? v.reduce((a, x) => a + (+x || 0), 0) : (+v || 0);
+
+function milOf(c) { return c.military ? { battalions: c.military.battalions, ships: c.military.ships, ship_hp: c.military.ship_hp } : null; }
+function yearProfile(s, withTechs) {
+  const CRAFT = craftsOf(s.provenance);
+  const C = Object.entries(s.countries).filter(([k, c]) => isMain(k, c));
+  const byGdp = [...C].sort((a, b) => (b[1].gdp || 0) - (a[1].gdp || 0));
+  const top = n => byGdp.slice(0, n);
+  const wgdp = C.reduce((a, [, c]) => a + (c.gdp || 0), 0);
+  const y = { gdp: wgdp, pop: s.world.population, popobj: s.world.pop_objects_live ?? s.world.pop_objects ?? null };
+  y.goods = {}; for (const [g, v] of Object.entries(s.top_producers || {})) if (G[g]?.cost) y.goods[g] = v.world * G[g].cost;   // £ a week at base
+  y.bld = {}; for (const [k, b] of Object.entries(s.world.buildings || {})) { if (/^building_(regional_)?company_/.test(k)) continue; const f = foldKey(k); y.bld[f] = (y.bld[f] || 0) + (b.levels || 0) * (CRAFT.has(k) ? 0.1 : 1); }
+  const sect = list => { const o = {}; for (const [, c] of list) for (const [k, b] of Object.entries(c.buildings || {})) { if (!(b.va_out > 0)) continue; const v = b.goods_sales != null ? b.goods_sales - (b.goods_cost || 0) : (b.va_out || 0) - (b.va_in || 0); if (v) o[sectorOf(k)] = (o[sectorOf(k)] || 0) + v; }
+    const t = Object.values(o).reduce((a, x) => a + x, 0) || 1; for (const k in o) o[k] = 100 * o[k] / t; return o; };
+  // value added at MARKET prices (goods_sales − goods_cost, summary v9+): at base prices the mod's cheap frontier output reads ~20 pp too much
+  // manufacturing (the first back-test, 2026-12-07). Goods PRODUCERS only (va_out > 0), as in the displayed GDP (CLAUDE.md §5.6): administration,
+  // barracks, the construction sector and universities are final demand and would read as a large negative "other"
+  y.sect_world = sect(C); y.sect_top10 = sect(top(10));
+  let use = 0, short = 0; for (const st of Object.values(s.states || {})) { const u = st.infrastructure_usage || 0; use += u; short += Math.max(0, u - (st.infrastructure || 0)); }
+  y.infra_short = use ? 100 * short / use : null;
+  y.companies = typeof s.world.companies === 'number' ? s.world.companies : Object.keys(s.world.companies || {}).length;
+  let pw = 0, sol = 0, lit = 0; for (const [, c] of C) { const p = popOf(c); pw += p; sol += p * (c.avg_sol || 0); lit += p * (c.literacy || 0); }
+  y.sol = pw ? sol / pw : null; y.lit = pw ? 100 * lit / pw : null;
+  let debt = 0; for (const [, c] of C) if ((c.money || 0) < 0 && c.credit > 0 && -c.money >= 0.9 * c.credit) debt += c.gdp || 0;
+  y.debt_share = wgdp ? 100 * debt / wgdp : null;
+  let subs = 0, exp = 0; for (const [, c] of C) { subs += Object.values(c.building_budget?.subsidies || {}).reduce((a, x) => a + x, 0); exp += sumArr(c.weekly_expenses); }
+  y.subs_share = exp ? 100 * subs / exp : null;
+  y.countries = C.filter(([, c]) => c.country_type !== 'decentralized').length;
+  const typeOf = new Map(C.map(([k, c]) => [k, c.country_type]));
+  y.dec_states = Object.values(s.states || {}).filter(st => typeOf.get(st.country) === 'decentralized').length;
+  y.tags = Object.fromEntries(C.filter(([, c]) => c.country_type !== 'decentralized').map(([k, c]) => [k, wgdp ? (c.gdp || 0) / wgdp : 0]));
+  if (withTechs) { const t = new Set(); for (const [, c] of C) for (const x of c.technologies_held || []) t.add(x); y.techs = [...t]; }
+  if (s.world.military) y.mil = worldMil(s, top(5));
+  const sup = C.map(([, c]) => c.supply_ships).filter(v => v != null); y.supply = sup.length ? sup.reduce((a, x) => a + x, 0) : null;
+  return y;
+}
+function worldMil(s, top5) {
+  const w = s.world.military, t = { battalions: 0, ships: 0, ship_hp: 0 };
+  for (const [, c] of top5) { const m = milOf(c); if (m) for (const k in t) t[k] += m[k]; }
+  return { world: { battalions: w.battalions, ships: w.ships, ship_hp: w.ship_hp }, top5: t, units: w.units, classes: w.ship_classes };
+}
+function events(runDir) {
+  const f = path.join(runDir, 'events.tsv'); if (!fs.existsSync(f)) return null;
+  const e = { wars: 0, bankruptcies: 0, civilwars: 0, secessions: 0 }; const lastBank = new Map();
+  for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/).slice(1)) {
+    const p = line.split('\t'); const k = p[1];
+    if (k === 'WARSTART') e.wars++; else if (k === 'CIVILWARWON') e.civilwars++; else if (k === 'SECESSION') e.secessions++;
+    else if (k === 'BANKRUPTCY') {                            // a chain with < 13 months between neighbours is one episode (TESTBED_METRICS §1)
+      const d = Date.parse(p[3]); const prev = lastBank.get(p[2]);
+      if (!(prev != null && Number.isFinite(d) && d - prev < 395 * 864e5)) e.bankruptcies++;
+      lastBank.set(p[2], d);
+    }
+  }
+  return e;
+}
+function keptMil(runDir) {                                     // the 1936 army and navy of a pre-v22 run, from its kept final save
+  const sv = path.join(runDir, 'saves'); if (!fs.existsSync(sv)) return null;
+  const kept = fs.readdirSync(sv).filter(f => f.endsWith('.v3')).sort(); if (!kept.length) return null;
+  const out = path.join(CACHE, 'kept', runDir.split(path.sep).slice(-2).join('__') + '__' + kept.at(-1).replace(/\.v3$/, '') + '.json.gz');
+  if (!fs.existsSync(out)) {
+    if (NO_MELT) return null;
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const tmp = out.replace(/\.gz$/, '');
+    const r = spawnSync(process.execPath, [path.join(REPO, 'tools/testbed/save_state_summary.mjs'), path.join(sv, kept.at(-1)), '--out', tmp], { encoding: 'utf8', maxBuffer: 1 << 26 });
+    if (r.status !== 0) { console.error(`WARN: summarising ${kept.at(-1)} of ${runDir} failed: ${(r.stderr || '').slice(-300)}`); return null; }
+    fs.writeFileSync(out, zlib.gzipSync(fs.readFileSync(tmp))); fs.unlinkSync(tmp);
+  }
+  return readSum(out);
+}
+function profile(rel) {
+  const runDir = path.join(SES, rel);
+  const cf = path.join(CACHE, rel.replace(/[\\/]/g, '__') + '.json');
+  const idx = indexRun(runDir); const stamp = Object.values(idx).map(f => fs.statSync(f).mtimeMs).reduce((a, x) => Math.max(a, x), 0);
+  if (fs.existsSync(cf)) { const c = JSON.parse(fs.readFileSync(cf, 'utf8')); if (c.v === PROFILE_VERSION && c.stamp === stamp) return c; }
+  const p = { v: PROFILE_VERSION, stamp, run: rel, years: {} };
+  for (const Y of DECADES) {
+    const d = firstOf(idx, Y); if (!d) continue;
+    const s = readSum(idx[d]); p.summary_version ??= s.save_summary_version;
+    p.years[Y] = yearProfile(s, Y === 1936);
+    if (Y === 1936 && !p.years[Y].mil) {
+      const k = keptMil(runDir);
+      if (k && /^193[67]\./.test(k.provenance.date)) {
+        const C = Object.entries(k.countries).filter(([key, c]) => isMain(key, c)).sort((a, b) => (b[1].gdp || 0) - (a[1].gdp || 0));
+        p.years[Y].mil = worldMil(k, C.slice(0, 5)); p.years[Y].mil.from = 'kept ' + k.provenance.date;
+        const sup = C.map(([, c]) => c.supply_ships).filter(v => v != null); if (sup.length) p.years[Y].supply = sup.reduce((a, x) => a + x, 0);
+      }
+    }
+  }
+  p.events = events(runDir);
+  try { p.resumes = +JSON.parse(fs.readFileSync(path.join(runDir, 'meta.json'), 'utf8')).resumes || 0; } catch { p.resumes = null; }
+  fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(cf, JSON.stringify(p));
+  return p;
+}
+
+// ---------------------------------------------------------------- the rules
+// ratio  — the arm's median ÷ the reference's median outside [lo, hi]; `sep`: every arm run beyond the reference's whole range on that side;
+//          `need` = how many CONSECUTIVE reading years must violate; `floor` = the reference median below which the item is immaterial
+// diff   — the arm's median − the reference's, in the metric's own unit (pp), outside [lo, hi]; same `sep`, `need`
+// absent — present (≥ `min`) in EVERY reference run and in at most ¼ of the arm's (with ¾ of the reference a one-run arm tripped on a quarter of
+//          the items in the hold-out test: a seed's own absences); a ONE-run arm is judged only where the metric sets `n1min` and every
+//          reference run holds at least that many (a single seed lacking a country or a technology that 7 of 8 vanilla runs have is noise)
+// excess — an event count: the arm's median above both `f` × the reference median and the reference maximum, by at least `floor`
+// zero   — must be 0 in every arm run
+const M = (id, name, o) => ({ id, name, ...o });
+const val = (y, f) => y == null ? null : f(y);
+const METRICS = [
+  // ---- the army and the navy
+  M('H01', 'battalions, world', { years: [1936], get: y => val(y.mil, m => m.world.battalions), rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  M('H02', 'battalions, the top 5 by GDP', { years: [1936], get: y => val(y.mil, m => m.top5.battalions), rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  M('H03', 'warships\' hit points, world', { years: [1936], get: y => val(y.mil, m => m.world.ship_hp), rule: 'ratio', lo: 0.7, hi: 1.5, sep: true, need: 1 }),
+  M('H04', 'warships\' hit points, the top 5 by GDP', { years: [1936], get: y => val(y.mil, m => m.top5.ship_hp), rule: 'ratio', lo: 0.6, hi: 1.7, sep: true, need: 1 }),
+  M('H05', 'unit types and ship classes in service, world', { years: [1936], each: y => val(y.mil, m => ({ ...prefix('unit ', m.units), ...prefix('ship ', m.classes) })), rule: 'absent', min: 1, floorMed: 5, n1min: 10 }),
+  M('H06', 'supply ships available, world', { years: [1936], get: y => y.supply, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  // ---- the economy's structure
+  M('H10', 'world output of each good (base-priced)', { years: DECADES, each: y => y.goods, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2, share: 0.005 }),
+  M('H11', 'world levels of each building type (a tiered industry as one)', { years: DECADES, each: y => y.bld, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2, floor: 50,
+    tight: { building_shipyard: [0.5, 2], building_naval_logistics_center: [0.5, 2], building_construction_sector: [0.5, 2], building_port: [0.5, 2],
+             building_railway: [0.5, 2], building_naval_administration: [0.5, 2], building_barrack: [0.5, 2], building_conscription_center: [0.5, 2],
+             building_government_administration: [0.5, 2], building_university: [0.5, 2] } }),
+  M('H12', 'sector shares of value added, world (pp)', { years: [1886, 1936], each: y => y.sect_world, rule: 'diff', lo: -10, hi: 10, sep: true, need: 1 }),
+  M('H13', 'sector shares of value added, the top 10 by GDP (pp)', { years: [1886, 1936], each: y => y.sect_top10, rule: 'diff', lo: -12, hi: 12, sep: true, need: 1 }),
+  M('H14', 'infrastructure shortfall, world (% of usage)', { years: DECADES.filter(y => y >= 1866), get: y => y.infra_short, rule: 'diff', lo: -100, hi: 10, sep: true, need: 2 }),
+  M('H15', 'companies, world', { years: [1886, 1936], get: y => y.companies, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  // ---- society
+  M('H20', 'world population', { years: [1886, 1936], get: y => y.pop, rule: 'ratio', lo: 0.93, hi: 1.07, sep: true, need: 1 }),
+  M('H21', 'standard of living, population-weighted world mean', { years: [1886, 1936], get: y => y.sol, rule: 'diff', lo: -2, hi: 2, sep: true, need: 1 }),
+  M('H22', 'literacy, population-weighted world mean (pp)', { years: [1886, 1936], get: y => y.lit, rule: 'diff', lo: -8, hi: 8, sep: true, need: 1 }),
+  M('H23', 'civil wars won and secessions per century', { run: p => p.events && p.events.civilwars + p.events.secessions, rule: 'excess', f: 2, floor: 10 }),
+  // ---- money
+  M('H30', 'bankruptcies per century (chains < 13 months as one)', { run: p => p.events?.bankruptcies, rule: 'excess', f: 2, floor: 10 }),
+  M('H31', 'share of world GDP in countries at ≥ 90% of their credit limit (pp)', { years: DECADES.filter(y => y >= 1856), get: y => y.debt_share, rule: 'diff', lo: -100, hi: 10, sep: true, need: 2 }),
+  M('H32', 'building subsidies, share of government expense (pp)', { years: [1886, 1906, 1936], get: y => y.subs_share, rule: 'diff', lo: -10, hi: 10, sep: true, need: 1 }),
+  // ---- the map
+  M('H40', 'countries (not decentralized)', { years: [1886, 1936], get: y => y.countries, rule: 'ratio', lo: 0.8, hi: 1.25, sep: true, need: 1 }),
+  M('H41', 'states of decentralized nations (colonisation pace)', { years: [1876, 1896], get: y => y.dec_states, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  M('H42', 'countries that exist in vanilla (≥ 0.5% of world GDP)', { years: [1886, 1936], each: y => Object.fromEntries(Object.entries(y.tags).map(([k, v]) => [k, v])), rule: 'absent', min: 1e-9, floorMed: 0.005 }),
+  M('H43', 'wars started per century', { run: p => p.events?.wars, rule: 'ratio1', lo: 0.5, hi: 2, sep: true }),
+  // ---- technology
+  M('H50', 'technologies anyone holds by 1936', { years: [1936], each: y => y.techs ? Object.fromEntries(y.techs.map(t => [t, 1])) : null, rule: 'absent', min: 1, floorMed: 1, missingIsZero: true }),
+  // ---- the run itself
+  M('H61', 'crash resumes per run', { run: p => p.resumes, rule: 'excess', f: 2, floor: 2 }),
+  M('H62', 'live pop objects at the end (tick cost)', { years: [1936], get: y => y.popobj, rule: 'ratio', lo: 0, hi: 1.15, sep: true, need: 1 }),
+];
+function prefix(p, o) { return Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [p + k, v])); }
+
+const fmt = v => v == null || !Number.isFinite(v) ? '—' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(0) + 'k' : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2);
+const fin = v => v.filter(x => x != null && Number.isFinite(x));
+// one reading: is it violated, and why
+function judge(m, A, R, item) {
+  const a = fin(A), r = fin(R);
+  if (!a.length || !r.length) return { na: true };
+  const am = med(a), rm = med(r), rmin = Math.min(...r), rmax = Math.max(...r);
+  const base = { am, rm, rmin, rmax, n: a.length, nr: r.length };
+  if (m.rule === 'ratio' || m.rule === 'ratio1') {
+    if (m.floor != null && rm < m.floor) return { ...base, immaterial: true };
+    const [lo, hi] = m.tight?.[item] ?? [m.lo, m.hi];
+    if (rm <= 0) return am > 0 && !(m.floor > 0) ? base : { ...base, immaterial: true };
+    const q = am / rm; const low = q < lo, high = q > hi;
+    const sepLo = Math.max(...a) < rmin, sepHi = Math.min(...a) > rmax;
+    return { ...base, q, lo, hi, bad: (low && (!m.sep || sepLo)) || (high && (!m.sep || sepHi)) };
+  }
+  if (m.rule === 'diff') {
+    const d = am - rm; const sepLo = Math.max(...a) < rmin, sepHi = Math.min(...a) > rmax;
+    return { ...base, d, bad: (d < m.lo && (!m.sep || sepLo)) || (d > m.hi && (!m.sep || sepHi)) };
+  }
+  if (m.rule === 'excess') return { ...base, bad: am > Math.max(m.f * rm, rmax) && am - rm >= m.floor };
+  return { na: true };
+}
+function evaluate(arm, ref) {
+  const out = [];
+  for (const m of METRICS) {
+    if (ONLY && !ONLY.includes(m.id)) continue;
+    if (m.run) { const j = judge(m.rule === 'ratio1' ? { ...m, rule: 'ratio' } : m, arm.map(m.run), ref.map(m.run)); out.push({ m, item: null, years: { all: j }, bad: !!j.bad }); continue; }
+    if (m.rule === 'absent') {
+      for (const Y of m.years) {
+        const ra = ref.map(p => val(p.years[Y], m.each)), aa = arm.map(p => val(p.years[Y], m.each));
+        if (ra.some(x => x == null) || aa.some(x => x == null)) { out.push({ m, item: null, years: { [Y]: { na: true } }, bad: false }); continue; }
+        const items = new Set(ra.flatMap(Object.keys));
+        for (const it of items) {
+          const rv = ra.map(o => o[it] ?? 0), av = aa.map(o => o[it] ?? 0);
+          if (med(rv) < m.floorMed) continue;
+          const rp = rv.filter(v => v >= m.min).length / rv.length, ap = av.filter(v => v >= m.min).length / av.length;
+          const j = { rp, ap, rm: med(rv), am: med(av), rmin: Math.min(...rv), bad: rp === 1 && ap <= 0.25 && (av.length >= 2 || (m.n1min != null && Math.min(...rv) >= m.n1min)) };
+          if (j.bad || SHOW_ALL) out.push({ m, item: it, years: { [Y]: j }, bad: j.bad });
+        }
+      }
+      continue;
+    }
+    const itemsOf = Y => m.each ? [...new Set(ref.flatMap(p => Object.keys(val(p.years[Y], m.each) ?? {})))] : [null];
+    const items = new Set(m.years.flatMap(itemsOf));
+    for (const it of items) {
+      const years = {}; let run = 0, worst = 0;
+      for (const Y of m.years) {
+        const get = p => { const y = p.years[Y]; if (!y) return null; if (!m.each) return m.get(y); const o = m.each(y); return o == null ? null : (o[it] ?? 0); };
+        let j = judge(m, arm.map(get), ref.map(get), it);
+        if (m.share && !j.na) { const tot = med(ref.map(p => Object.values(p.years[Y]?.goods ?? {}).reduce((a, x) => a + x, 0))); if (j.rm < m.share * tot) j = { ...j, immaterial: true, bad: false }; }
+        years[Y] = j; run = j.bad ? run + 1 : 0; worst = Math.max(worst, run);
+      }
+      const bad = worst >= (m.need ?? 1);
+      if (bad || SHOW_ALL) out.push({ m, item: it, years, bad });
+    }
+  }
+  return out;
+}
+function show(rows, label) {
+  const bad = rows.filter(r => r.bad);
+  console.log(`\n=== ${label}: ${bad.length ? bad.length + ' VIOLATION(S)' : 'no violation'} in ${METRICS.filter(m => !ONLY || ONLY.includes(m.id)).length} metrics${SHOW_ALL ? ' (every check printed)' : ''}`);
+  for (const r of (SHOW_ALL ? rows : bad)) {
+    const ys = Object.entries(r.years).map(([Y, j]) => {
+      if (j.na) return `${Y} n/a`;
+      const tag = j.bad ? '✖' : j.immaterial ? '·' : ' ';
+      if ('rp' in j) return `${Y}${tag} vanilla in ${(100 * j.rp).toFixed(0)}% of runs (median ${fmt(j.rm)}), this arm in ${(100 * j.ap).toFixed(0)}% (median ${fmt(j.am)})`;
+      if ('q' in j) return `${Y}${tag} ${fmt(j.am)} / ${fmt(j.rm)} = ${j.q.toFixed(2)} [vanilla ${fmt(j.rmin)}–${fmt(j.rmax)}]`;
+      if ('d' in j) return `${Y}${tag} ${fmt(j.am)} − ${fmt(j.rm)} = ${j.d >= 0 ? '+' : ''}${j.d.toFixed(1)} [vanilla ${fmt(j.rmin)}–${fmt(j.rmax)}]`;
+      return `${Y}${tag} ${fmt(j.am)} vs ${fmt(j.rm)} [vanilla ${fmt(j.rmin)}–${fmt(j.rmax)}]`;
+    });
+    console.log(`${r.bad ? '✖' : ' '} ${r.m.id} ${r.m.name}${r.item ? ' — ' + r.item : ''}\n      ${ys.join('\n      ')}`);
+  }
+  return bad;
+}
+
+// ---------------------------------------------------------------- main
+const group = spec => { const [g, setup = ''] = spec.split(':'); const r = usableRuns(SES, g, setup); reportDropped(r.dropped); return r.runs; };
+const refRuns = group(argOf('--ref', VANILLA_REF)); const ref = refRuns.map(profile);
+console.log(`reference: ${refRuns.length} run(s) of ${argOf('--ref', VANILLA_REF)} (summary v${[...new Set(ref.map(p => p.summary_version))].join('/')})`);
+const json = {};
+if (HOLDOUT) {
+  const counts = {};
+  ref.forEach((p, i) => { const rows = evaluate([p], ref.filter((_, j) => j !== i)); const bad = show(rows, `hold-out ${p.run}`); for (const r of bad) counts[r.m.id + (r.item ? ' ' + r.item : '')] = (counts[r.m.id + (r.item ? ' ' + r.item : '')] || 0) + 1; });
+  console.log('\n=== hold-out false alarms, by check (of ' + ref.length + ' runs):'); for (const [k, n] of Object.entries(counts).sort((a, b) => b[1] - a[1])) console.log(`  ${n}  ${k}`);
+  json.holdout = counts;
+}
+for (const spec of all('--arm')) {
+  const [label, g] = spec.includes('=') ? spec.split(/=(.*)/s) : [spec, spec];
+  const runs = group(g); const arm = runs.map(profile);
+  const bad = show(evaluate(arm, ref), `${label} (n = ${runs.length})`);
+  json[label] = bad.map(r => ({ id: r.m.id, name: r.m.name, item: r.item, years: r.years }));
+}
+if (argOf('--json', null)) fs.writeFileSync(argOf('--json'), JSON.stringify(json, null, 1));

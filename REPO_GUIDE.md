@@ -2078,6 +2078,15 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
 - **`ledger/finish_force.mjs`** `--session <stamp>` — the finish boost's force test (counts only choices while the tech is unacquired;
   F160 §6). `finish_probe.mjs` (record) reads the retired first form (`20260923_203339` only).
 - **`ledger/tech_finish_gap.mjs`** `--arm <s>:<setup>[:<label>] [--list]` — acquisition at the second stage once the penalty is zero. Refs: F162.
+- **`ledger/health.mjs`** `--arm <label>=<group>[:<setup>] [--arm …] [--ref <group>] [--all] [--holdout] [--only H03,H10] [--json out] [--no-melt]` —
+  goal tier 3, the build-health register (BALANCE_FRAMEWORK §10.145, `HEALTH_REGISTER.md`, CLAUDE.md §3.6): about thirty checks of the army and
+  the navy, every good, every building type, sector shares, population, money, the map, technology and the run itself, each with its own measure,
+  reading years and rule (its table `METRICS` is the register's code side), against `VANILLA_REF` by default. Silent unless violated; `--all`
+  prints every check, `--holdout` plays each reference run against the others (the false-alarm test). Per-run profiles are cached in
+  `ledger/out_health/cache/` (gitignored; `PROFILE_VERSION` invalidates them); a pre-v22 run's 1936 army and navy come from its kept final save,
+  summarised once into `cache/kept/`. Traps: a craft rung carries VANILLA'S OWN KEY (`building_textile_mill`), so craft levels are weighted 0.1
+  only in runs built from a config (`provenance.built_from_config`), never by key alone; sector shares are at market prices over goods producers
+  (at base prices the mod reads ~20 pp too much manufacturing; administration and barracks read as a large negative "other").
 - **`ledger/supply_ships.mjs`** `<label>=<group>[:<setup>] [...] [--tags GBR,USA,FRA,GER,RUS,JAP] [--threshold 1000] [--no-melt] [--json out]` —
   is a country's supply-ship pool adequate (§10.141, CLAUDE.md §3.3; F315): per arm and tracked country the AVAILABLE pool at the end (median, the
   total with the assigned ships, runs under the line), the run-years under the line from save summaries v21 on, and the shipyard and naval-logistics

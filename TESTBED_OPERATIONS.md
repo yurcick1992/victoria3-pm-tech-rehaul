@@ -761,6 +761,10 @@ diagnostic where it is computable; and any machine-load evidence used to set a r
   procedure in `tools/testbed/ledger/README.md`.
 - After each arm's FIRST run, before the batch completes, report the first-run decomposition — GDP = population × productive workers
   per capita × GDP per productive worker, world and pool, beside vanilla's median (`tools/testbed/ledger/first_run_decomp.mjs`).
+- **With it, the build-health check** (goal tier 3, BALANCE_FRAMEWORK §10.145, `HEALTH_REGISTER.md`): `node tools/testbed/ledger/health.mjs
+  --arm <label>=<session>/<run>` against the current vanilla reference. It is silent unless something is violated; a violation goes into the
+  first-run report at once, with its own numbers, and is not left for the ledger. At full n it runs again over the whole arm and the ledger
+  carries one line ("Tier 3: no violation in N metrics", or the violations under it).
 
 ### 8.3 Every session gets a `VERDICT.md` — the deadline is the handover
 
