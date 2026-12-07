@@ -34,6 +34,21 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 4. AI levers, so that the AI does best under items 1–3. Kuromi's AI is retried first, then adapted. The minimum is profit-following
    method choice and construction choice.
 
+**The 1.2 work order (the user, 2026-12-07, after the 1.1.3 release).** The feature work runs in this order, then the calibration:
+1. The `1.2.dN` books as canonised (above, item 1).
+2. **The clipper fleets of the late game** — in principle only, no details yet: the tiered fishing wharf and whaling station keep
+   their t1 rung on clippers (Fishing Trawlers, Wooden Whaling Ships, 5 clippers a level) on slots of its own, which the steam rung
+   (t2) cannot take, so sail fleets fish and whale into 1936 on a good the shipyards stop making. It probably should not exist
+   (BACKLOG B).
+3. **Shipyards and the navy:** the 1.1.3 fix carried into the 1.2 book (§10.144). The user doubts it will help the 1.2 builds.
+4. The wage rework (item 2).
+5. Cheaper automation (item 3).
+6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
+7. The AI levers (item 4).
+8. The calibration (below, "Order").
+9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
+   in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
+
 ### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)
 
 **The goals that govern the calibration** (§10.142 items 1–2):
@@ -78,15 +93,6 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
   - `military_size.mjs` beside `supply_ships.mjs`.
 - **Kept saves** (§10.142 item 8): every save except the latest of each run is deleted, over all history, after the user confirms the
   inventory.
-- **Added by the user on 2026-12-07, after the 1.1.3 release:**
-  - **State Assets compatibility** (the user's mod State Assets, Workshop 3669482073), which the plan of 2026-12-06 carried only as
-    "the State Assets signal" among the small pre-release items to rule in or out: plan A of 2026-11-18 (BACKLOG H) — the init on_action sets a global
-    version variable, and NFU's build emits the per-building cost table from the book and ships it over State Assets' value file,
-    loading after it. The three checks of a local session with both repositories come first (the load-error premise, whether State
-    Assets' GUI can read a construction cost directly, the value file's path and format).
-  - **The clipper fleets of the late game** (minor, not to be forgotten): the tiered fishing wharf and whaling station keep their t1
-    rung on clippers (Fishing Trawlers, Wooden Whaling Ships, 5 clippers a level) on slots of its own, which the steam rung (t2) cannot
-    take, so sail fleets fish and whale into 1936 on a good the shipyards stop making. It probably should not exist. Design open.
 - **Much later:** play time.
 - **The pre-release phase:**
   - the five public texts;
