@@ -67,6 +67,14 @@ may now be wrong or unnecessary), **taken over** (vanilla now does it: keep ours
 "unchanged" is a register line for the user, with what it would cost to measure. Engine-behaviour changes (class B) usually land here: the
 mod's mechanisms run through hiring, wages, prices and the AI, so a bugfix in any of them is a design question until measured.
 
+**Every change vanilla makes to the AI is a question, never a pass-through** (the user, 2026-11-12, after the 1.15.1 pass filed seven
+technologies' new AI research weights as "copied with the files · DONE": *"I'm reasonably sure we'd want to override those, as our JEs affect
+the natural situation by a lot … Why haven't you discussed this with me …?"*). Technologies' `ai_weight`, strategies' goods stances,
+subsidies, building weights, AI defines: list each from the FULL diff (owned and not owned files) as an open register line and a phase-5
+question with options and a recommendation, even when the build carries it without breaking. Without the old game folder, run `game_diff.mjs`
+from the oldest kept snapshot to the new version and diff that against the earlier pass's output. Never cut a diff's output short with `head`
+while classifying it.
+
 ## Phase 4 — adoption: each new thing against everything we author
 
 For every N item — a good, building, method, technology, mechanic, script hook — walk ON_GAME_UPDATE §5.3 and ask of each entry two

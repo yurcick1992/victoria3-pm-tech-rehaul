@@ -308,6 +308,11 @@ values is that it's not low naturally, not for some desire to steer it away."*
 
 ## 2.5 The levers — what may move, what is decided, what is closed
 
+**Material, immaterial, backend-material** (§10.147 item 1): an IMMATERIAL lever only changes how the AI ranks options every country has (AI
+defines, strategies, `ai_value`, AI weights) — a player could make the same choice; a MATERIAL one changes what an option yields or which options
+exist (recipes, costs, modifiers, non-AI defines, scripts, the technology set); a BACKEND-MATERIAL one decides how often a non-decision calculation
+runs. An AI-only comparison admits immaterial levers only; what cannot be done with them is said before building.
+
 **The routine levers** (§10.83, §10.101.1) — what a search for the optimum moves:
 - the ladder: **A** (output step per tier), **B** (input-value step), **C** (cost step: `building_cost` = anchor × C^tier), **cost1** (one multiplier
   on every rung's cost, §10.101.2 — cost LEVEL beside C's SLOPE);
@@ -368,6 +373,10 @@ one industry on vanilla's own recipe runs −48% to +116% across the seven instr
 
 - Design a recipe against a measured price DISTRIBUTION (`tools/era0_solvency.mjs` on the recipe side; PI/PP on the end-state side), never against
   base prices or one run's prices. A margin quoted at base prices says so and is never presented as what the building will earn.
+- **A recipe change moves prices AND consumption** (the user, 2026-09-30): pops shift spending to the need-mates (clothes → fabric, furniture →
+  wood …), which moves the rung's own input prices too. For 1836, re-solve the changed recipes in the vanilla-1836 preset markets through
+  `ui/econ.js` (`tools/econ_host.mjs`: `applyPreset` → edit → `syncPricesFromOrders`; `needSplit` does the substitution); for later decades,
+  anchor on a measured batch's realised prices (save summaries v9+) and say that build decisions will differ.
 - **At the band edge only quantities carry information.** A price pinned at 25% or 175% of base can no longer signal scarcity; read sell orders,
   production and the producer's staffed levels (`tools/testbed/ledger/good_market.mjs`) — buy orders include demand that was never met.
 
@@ -432,6 +441,9 @@ the finding: a "transportation ÷ automobiles" collapse looked like displacement
   exemptions and still leaked into the first metric that widened its population).
 - **A branch that has never executed is not known to work, and a guardrail that has never failed is not known to work** — prove a detector by
   breaking the thing on purpose. A detector outperforms a hand pass (the hand fix of one landmine found 6 sites; its detector then found 13 more).
+- **Separate the measured quantity from the proposed mechanism, in the wording** (the user, 2026-08-12: *"Don't use more confident wording
+  than reasonable"*): "X is Y" for what was counted; "the likeliest reading is …", "consistent with, though not established by …" for why; name
+  what would tell the candidates apart, and say n = 1 in the same sentence, not in a closing caveat.
 - **Report only a final state.** A number read before the last step that mutates its inputs is void, however plausible it looks.
 - **A rule that declines or skips cases prints what it declined.** A silent skip is indistinguishable from a rule that never ran; a generator that
   cannot do its job throws rather than warning and continuing.
@@ -520,6 +532,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods | in force; released 2026-12-07 (tag `v1.1.3`) |
 | 10.145 | the goals in three goal tiers (a goal = a principle read by measures that may change): 1 the three principal goals and every reading of them, 2 automation paying under shortage, the technology census, misplaced capital, play time, 3 build health against the current vanilla, silent unless violated, each metric its own rule; the barrier a gate above them | in force (§3.0, §3.6); Tier 3's per-metric rules a proposal until reviewed (F328) |
 | 10.146 | a material trip (beyond ~3σ and the measure's own size floor) demands fix, re-reference or acceptance at a recorded size; the 1836 start a goal-tier-2 goal, its four measures in §10.132's order, tripping on importance | in force (§3.0, §3.3); the thresholds a proposal (F329) |
+| 10.147 | rulings until now only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs; labour exhaustion and hoarding are config defects; automation where labour is short, by state; the external-AI merge; naval logistics a symptom; no legacy-save code; no fleet-loop fixing; research inside the industry premise, entry grants free; narrative realism counts; full runs | in force (§2.5, §5.1, §5.4, §5.6) |
 
 ---
 
@@ -683,7 +696,9 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
   (electricity, transportation, services); the eleven tags' major markets. Headline: **problem market-years** (of 800) and **chronic markets** (≥ 20
   years), with a 3–15-sentence summary written with the `redflag-summary` skill (`redflag_metrics.mjs`; listing kept in `redflags_full.html`, not on the
   page). No flag is dismissed for want of demand: an industry that cannot start because its inputs are dear shows exactly that. SWING is common in
-  vanilla itself — read it against vanilla's line.
+  vanilla itself — read it against vanilla's line. Trace a flag before describing it: who buys, how much, by which method, in how many
+  readings, and what vanilla's same market shows on the same dates (F215: "tooling workshops short of oil in Germany" was seven Assembly Lines
+  levels at one reading of four, in a market with no oil economy).
 - **The first-run decomposition** after each arm's first run: GDP = population × productive workers per capita × GDP per productive worker, world and
   pool (`first_run_decomp.mjs`).
 
@@ -696,6 +711,12 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
   countries under 5% U*, the wage the buildings pay beside U*, each labour-saving method's profit gain a level at that wage and its market's prices,
   and the share of eligible levels running it. Almost every such method should pay clearly. The reader is to be built; F313 is the first reading
   (under the profit-only method AI 7–60% of eligible factory levels automate at 0–1% U*, against 91–100% with vanilla's method AI).
+  **Its two adoption shares** (the user, 2026-12-02), in every batch report, world and shortlist, by sector (farms, plantations, mining with oil,
+  manufacturing; logging and fishing apart) and in total, by decade: the share of eligible levels running a **transport method** (one that cuts the
+  workforce and adds transportation demand) and an **automation method** (any other workforce-cutting method outside the main group, taking coal,
+  electricity, oil, tools and/or engines). Eligible = the owner holds the technology of at least one such method in the group; methods classified
+  from the game files (a mod arm from its own built method files); levels from the summaries' `pms`. The reader is still to be committed
+  (`automation_share.mjs`, BACKLOG).
 
 - **The 1836 start stays vanilla** (§1.4, §10.146; a goal-tier-2 goal since 2026-12-07) — its four measures in §10.132's order, each
   tripping on importance: (a) world GDP within ±3% / ±4% / ±5% of vanilla's median at 1837 / 1841 / 1846; (b) no new shortage in a major
@@ -1150,7 +1171,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
    `<count> × <span>` with a time (a 1836→1936 run is ~3–3.5 h: the canon 182 min and the same days' vanilla 174 min on 1.13.11, F264). Permission for
    one batch is not permission for the next. **An allotted window is a standing go-ahead** for probes and short tests inside it: run the measurement
    instead of asking; a window never ends sooner than 12 hours after the last reply, a status request does not end it, and no long test starts with
-   under 3 hours of it left.
+   under 3 hours of it left. Batches play **full centuries**: never truncated or read early to save time, no new mid-run stops (§10.147 item 11).
 5. **All measurement goes through `tools/testbed/run_schedule.ps1`** (never `build.ps1` directly for test data), launched only through
    **`tools/testbed/launch_detached.ps1`** called directly from the PowerShell tool
    (`& 'tools\testbed\launch_detached.ps1' -File 'tools\testbed\run_schedule.ps1' -ArgumentList '-Schedule','<spec>' -NoExit`) — never
@@ -1175,10 +1196,14 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 11. **Commit with explicit paths; never `git add -A` / `git add .`.** Other sessions write in this repo (FINDINGS above all); check `git status --short`
     before committing and account for every staged path. Never amend or force-push shared history to clean up. Work goes straight to `main`;
     every Workshop release is an annotated tag `vX.Y.Z` on the commit of its release build (`v1.0.0`, `v1.1.0`, `v1.1.1`); a release branch is cut only
-    when a released version needs a fix around newer work on `main`, and never checked out in the checkout a batch builds from (rule 7).
+    when a released version needs a fix around newer work on `main`, and never checked out in the checkout a batch builds from (rule 7). Findings —
+    a FINDINGS entry or addendum, its VERDICT and SESSION_VERDICTS rows and the docs that go with them — are committed and pushed without asking
+    (the user, 2026-12-03), unless they need discussing first; so are findings another session wrote and left uncommitted.
 12. **Write prose with the Write/Edit tools, never through bash** — backticks are command substitution and Windows paths lose their backslashes, with
     exit code 0. Read a doc back after editing it.
-13. **Ask when a decision is the user's.** Rulings are the user's; a recommendation of yours is recorded as a proposal until ruled.
+13. **Ask when a decision is the user's.** Rulings are the user's; a recommendation of yours is recorded as a proposal until ruled. A ruling the user
+    names that the docs lack (or hold only as a proposal) is asked about in the same turn, before any long build or wait: other sessions sometimes
+    rule in conversation without committing the record, and a late question costs idle machine hours.
 
 ## 5.2 The documents — what goes where
 
@@ -1205,7 +1230,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 | `VANILLA_CONFIG_AUDIT.md` (+ `vanilla_config_audit_1.15.2/`) | the game 1.15.2 configuration audit: vanilla settings likely to destroy value with no modelled gain, ranked, with proposed tests | a flag is tested or ruled (point to the F-number or §) |
 | `HEALTH_REGISTER.md` | goal tier 3, the build-health register: every metric with its measure, reading years and violation rule, the rule kinds, the metrics still to add, how a rule changes | a Tier 3 metric or rule is added, changed or ruled (same pass as `health.mjs`) |
 | `tools/testbed/SESSION_VERDICTS.md` | one committed line per session's verdict | every session |
-| `KNOWN_ISSUES.md` | the public list of issues a player would notice in the current release, mechanical and balance | a noticeable issue is deferred or accepted (same pass), or a release fixes one |
+| `KNOWN_ISSUES.md` | the public list of issues a player would notice in the current release, mechanical and balance | a noticeable issue is deferred or accepted (same pass), or a release fixes one; a measured balance shortfall goes here (its Balance section), never into BACKLOG as a work item — BACKLOG holds features, fixes and decisions (the user, 2026-11-18) |
 | `CHANGELOG.md`, `CHANGELOG_WORKSHOP/<version>.txt` | each release's changes: the full entry, and the Workshop change note as published (Steam BBCode, under 8,000 bytes as Steam counts them; REPO_GUIDE) | a release is prepared; a published note is never rewritten |
 | `release_notes/<version>/` | every public text of a release as drafted: the Workshop change note, the Workshop over-vanilla and known-issues posts, the forum post (both changelogs) and the forum known issues — the `release` skill's procedure | a release is prepared (the `release` skill) |
 | `README.md` | building and editing the mod (players come from the Steam Workshop): what it changes, the vanilla files it replaces, the build, the editor | the build, the editor or the replaced files change |
@@ -1266,6 +1291,9 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
 - **Never mark a PM-gated copy `is_hidden_when_unavailable`** — the player can then never select it.
 - **`create_building` is gated on the STATE OWNER's technology and fails silently** — whoever `add_ownership` names (L14; check at 1836.2.1, not a year
   later). A building with no `ownership_type` cannot be built in a foreign state.
+- **No legacy-save contingencies** (§10.147 item 7): setup runs at the campaign start only; no guard variables or periodic checks to retrofit
+  saves begun on an older build, unless the user asks. Say that such saves lack the change.
+- **No fleet-loop fixes** (defines or scripts) unless vanilla on the current game version has the problem (§10.147 item 8).
 - **Own a vanilla file only when changing it**, and assert every transform's match count (a no-op must throw). A mod `effect` block on a VANILLA on_action
   replaces vanilla's (L22). An out-of-range define is rejected at load and the key keeps vanilla's value (L33); some vanilla defines are dead — the engine
   does not read them (F241); `game_defines` refuses the known dead ones.
@@ -1354,6 +1382,18 @@ vanilla script can reach what we changed, so no class is cleared by its path (§
 - A payback in years needs a £ per construction point, and that depends on the construction method: wooden 1000 · iron frame 720 · steel 540 · arc
   welded 527 (F53). Say which rate a payback uses.
 - Read quantities, not prices, where a good sits at the band edge (§2.7).
+- **Name the kind of test before choosing what to report** (§10.147 item 2): the loss and the mod's aims only for close material mod configs; an
+  AI-lever test (on vanilla or any book) is judged by GDP and how deep and early labour runs out, never by the loss; a vanilla-based arm by
+  quantities against vanilla. Labour exhaustion or a hoard with no alternative is a material-config defect, never the AI's (item 3).
+- **Every batch summary carries world GDP, U\* and the hoard, per arm**, whatever the batch was for (the user, 2026-12-07: *"Why don't you report
+  GDP, U\*, hoarding? Do so."*): world GDP ÷ the same-version vanilla; U\* of the world, the USA, Britain and Germany at 1913 and the end; the
+  leaders' pool ÷ GDP and the shortlist's hoard above half its GDP. Past the barrier, read them with `criteria.mjs --consensus all` and a per-run
+  table.
+- **U\* is quoted as an absolute percentage with vanilla beside it** ("41.1% (vanilla 21.3%)"), never as the register's ×-vanilla ratio.
+- **A band is two-sided**: a reading above its upper bound is a miss ("above the band"), never "met"; a one-sided target says so.
+- **`target_be` is the "base-price break-even"** in prose (the field's name aside): derived from the recipe, never a target.
+- **Naval logistics is a symptom**, never a cause or a lever (§10.147 item 6): report it beside the supply-ship pool, look for causes in shipyards,
+  their desire, the military industries and ship technology.
 - The standard batch report is **the ledger** (`tools/testbed/ledger/`), published as an Artifact per batch and copied into the session as `REPORT.html`.
   Its form is CANONISED (user, 2026-10-29); the reference example is F249's report, which the user shares externally — never republish a
   shared report's link: a refill or a later form publishes a new artifact. It is written to be read from outside the project (§10.104.1): a preface (observer runs, no player), the batch's description, then **one

@@ -114,6 +114,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book `697d4869` + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods; measured F326, F327; released 2026-12-07 from a one-commit swap of the canon | in force; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f` |
 | 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
 | 10.146 | a material trip (beyond ~3σ AND the metric's own size floor) demands fix, re-reference, or acceptance at a recorded size (watched against it, an exception row); the 1836 start stays vanilla becomes a goal-tier-2 goal with four importance-ordered measures: world GDP 1837–1846 within ±3%, no new shortage in a major market 1836–1845, a good's 1837–38 output only when ≥ 1% of world goods value is at stake, the 1836 map | in force; the thresholds a proposal (F329); its reader queued until the vanilla 1.15.3 batch ends; porcelain silent in mod 1.1.3, trips (b) in the 1.2 books — the user's fix-or-accept |
+| 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; no fleet-loop fixing; research inside the industry-driven premise, entry grants free; narrative realism counts; full runs | in force (the record catching up; each item dated and quoted) |
 
 ---
 
@@ -7340,3 +7341,70 @@ importance-based trips for the 1836 goal; the user: *"Yep, go on."*
    (d) two states owned otherwise in every run where the vanilla runs agree (five for a one-run arm) and world population within ±2%. With
    them the eight hold-out arms trip nothing; `1.2.d5.1` trips five (porcelain in three markets, luxury clothes in two), its first run alone
    four; mod 1.1.3 trips nothing (Belgian silk falls under the value floor). Still a proposal (F329's addendum).
+
+## 10.147 — Rulings until now recorded only in Claude's memory, brought into the record (2026-12-07)
+
+The user (2026-12-07), on finding design principles in Claude's out-of-repository memory: *"I don't object to having out-of-repo memory, but
+these principles clearly belong in the repo."* Each item below is the user's own ruling or correction, dated, with its words; memory now only
+points here. Nothing in this section is new: it is the record catching up.
+
+1. **Material, immaterial and backend-material levers** (the user, 2026-11-30, 2026-12-02, 2026-12-03). A lever is **immaterial** when it only
+   changes how an AI country ranks options every country has, so that a player could make exactly the same choice: AI defines (`NAI`),
+   strategies, `ai_value`, `ai_weight`, `ai_chance`, `will_propose`, subsidy priorities, AI tax targets. It is **material** when it changes
+   what an option yields or which options exist: recipes, costs, modifiers, non-AI defines (dividend and pool coefficients), scripted effects,
+   the conditions that open an option; the technology set counts as material. **Backend-material**: a lever that leaves the formulas linking
+   the public numbers alone but decides how often a non-decision calculation runs (the user's example: how often the engine checks whether
+   private wages should change). The wage triad: the civil-administration wage choice is immaterial; how strongly private wages rise is
+   material; how often the wage check runs is backend-material. An AI mod moves only immaterial levers; material ones conditioned on AI
+   choices (petitions reading AI weights) are vanilla's design, outside the classification. **Scope (2026-12-03):** an AI-only comparison
+   admits immaterial levers ONLY; scripted mandates and every other non-AI lever are out. If an idea cannot be realised with AI-only levers,
+   say so before building, so the user can tune it down or drop it (the miss: the `pmprofit_subs` arm's monthly `set_subsidized` script,
+   whose fight with the AI froze government buildings, F320). Kuromi's AI 8.0 was checked file by file against game 1.15.2: immaterial
+   only, no backend-material lever.
+2. **What each kind of test optimises; the loss only for close material mod configs** (the user, 2026-12-02: *"Applying loss function or
+   price aim to vanilla with variations is incorrect, it's an in-mod consideration"*; 2026-12-06: *"Once and for all: loss only makes sense
+   when we're comparing close mod material configs. Never bring it up when we're comparing AI levers (in vanilla or any mod config), they're
+   meant to try and get the highest GDP and run out of labour."*). Three kinds: (a) **material iterations of the mod** (recipes, costs,
+   ladders, deposits, research marks): the register applies — the loss, the barrier, the mod's own aims; the only use of the loss. (b)
+   **AI-lever tests** (defines, method AI, building scoring, subsidies, someone else's AI), on vanilla or on any mod book: the aim is the
+   highest GDP and labour exhausted as deep and early as possible; never quoted or ranked by the loss, never graded against the mod's
+   depeasantation or price aims; report GDP, productive workers per head, U\* and when the leaders go under 5%, the barrier and the hoard
+   (a validity line, a material-config defect when it bites), automation that pays or loses, play time. (c) **Vanilla-based arms in
+   general** (overlays, external mods): quantities against vanilla only; no aim column, no loss. Name which kind a batch is before
+   choosing what to report.
+3. **Labour exhaustion and hoarding with no alternative are config defects, not the AI's** (the user, 2026-12-02: *"Running out of labour or
+   hoarding when there's genuinely no alternatives is recipe and material config defects, not AIs"*; and *"the AI running out of labour
+   earlier is a reasonably reliable sign of its high quality (although there are automation caveats). We want the recipes and other
+   material levers to make an AI unlikely to do so, but AI levers should absolutely try to get the maximum out of all material levers."*).
+   Only profitable, staffable options the AI passed over are its fault; labour freed by money-losing automation is not quality (F319's
+   second addendum).
+4. **The method AI should automate where labour is short, not where it is plentiful** (the user, 2026-12-02: *"I want the AI to actually
+   choose automation when short on labour"*): automation that loses at building level and gains the state nothing (free labour) is not
+   chosen, unlike vanilla; automation that loses at building level but gains the state (labour short) is chosen, unless it leads to input
+   shortages. Labour is classed by STATE (2026-12-03: a high-U\* country can have labour-scarce states). Judge any method-AI lever on both
+   halves (F321 and its addenda; F322).
+5. **An external AI merged into the mod** (the user, 2026-12-02, on Kuromi's AI 8.0 in book `1.2.d6a`): where it clearly contradicts the
+   mod's AI values or decisions, the tiers' values win (its vanilla base knows no tiers, so later-tier values stay boosted); otherwise its
+   decisions are followed; the method AI is *"All Kuromi's"*. `tools/emit_external_ai.mjs` merges, carries composable additions of ours onto
+   his, and throws on a real contradiction (REPO_GUIDE).
+6. **Naval logistics is a symptom, never a cause** (the user, 2026-12-06: *"they're the same symptom under a different angle, not at all
+   the cause"*). The game generates naval logistics buildings where units or territory overseas need supplying; nobody builds them by
+   choice. Report them, if at all, beside the supply-ship pool; look for causes in what is built by choice (shipyards, their desire, the
+   military industries, ship technology).
+7. **No legacy-save contingencies** (the user, 2026-10-05, on the dam level-cap fix) unless the user asks for one: setup runs at the
+   campaign start only; no guard variables or periodic checks to retrofit saves begun on an older build (a small drag that stays forever,
+   for games nobody plays). Say in the reply that saves begun on the old build lack the change.
+8. **No fleet-loop fixing** (defines or scripts) unless vanilla on the current game version has the same problem (the user, 2026-10-15:
+   *"we won't go to fleet fixing, unless vanilla 1.15 has the same problem"*). F270 found the loop absent on 1.15.
+9. **Research proposals stay inside the industry-driven premise** (the user, 2026-10-11, ruling §10.97: innovation is industry-driven —
+   pressure plus a concentration of capital and minds — not a product of the state or academia). Never propose marks as a share of the
+   economy (a count cap in disguise), science or institution gates, per-state clusters, or capital-inflow conditions on an entry; research
+   proposals move §10.97 / §10.101.1's levers or add entries tied to industry, units, laws or the country's condition (§10.98). **Research
+   entry grants are free** (the user, 2026-11-22, on the ahead-of-time penalty: *"acceptable, requires no intervention"*): a technology that
+   needs a third stage instead of a second loses nothing; research wasted on the penalty is read on DIRECTED research only (the AI's
+   `researching` choice; about 1% in vanilla and the mod alike).
+10. **Narrative realism counts in a design's favour** (the user, 2026-10-02, on the artisan and merge arm before its canonisation: *"So far,
+    doesn't work, but we're not giving up on it yet, it's narratively much better than canon, and this is an economic realism mod."*): a
+    worse register reading is not by itself a reason to drop a design that is more realistic.
+11. **Full runs, never truncated** (the user, on F165's early-reading evidence: *"unconvincing. Full runs it still is."*): batches play
+    1836 → 1936; early-decade correlations may be quoted as analysis, never as a reason to cut runs short or to add mid-run stops.

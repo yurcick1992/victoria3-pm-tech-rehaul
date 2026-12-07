@@ -550,6 +550,12 @@ the meantime, say which session it affects (L10, MANUAL — the `preflight` skil
 
 ### 5.3 Crashes and resumes
 
+**What the user hears while a batch runs** (the user, 2026-09-03; the notes are read on another device): a note only when a run crashes,
+resumes or stalls, plus the first-run reports (§8); otherwise nothing until `SCHEDULE DONE`. **Count crashes from each run's `meta.json`**
+(`resumes`, `quarantined_saves`) and from `resume attempt` lines in the live `run.log` — never from a `crashes/` folder in the run, which the
+harness does not keep (the minidumps live in the game's own `Documents\Paradox Interactive\Victoria 3\crashes`); say "N crashes, all
+resumed", never "no crashes" unchecked (2026-10-23: five unreported CTDs in four runs).
+
 The mechanics are engine behaviour (MODDING_NOTES → *Surviving a crash* and *Resuming*); the policy:
 
 - **Detection.** A CTD is a new `crashes\victoria3_*` minidump inside the attempt, never an exit code. An unexplained early exit with
