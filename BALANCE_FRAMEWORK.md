@@ -113,6 +113,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.143 | Game 1.15.3's power-plant AI desire (manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire (our plant costs 4 × vanilla's, the dams compete with it) | in force; built (emit_vanilla_refs G8), from mod 1.1.3 and the canon's 1.15.3 build |
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book `697d4869` + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods; measured F326, F327; released 2026-12-07 from a one-commit swap of the canon | in force; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f` |
 | 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
+| 10.146 | a material trip (beyond ~3σ AND the metric's own size floor) demands fix, re-reference, or acceptance at a recorded size (watched against it, an exception row); the 1836 start stays vanilla becomes a goal-tier-2 goal with four importance-ordered measures: world GDP 1837–1846 within ±3%, no new shortage in a major market 1836–1845, a good's 1837–38 output only when ≥ 1% of world goods value is at stake, the 1836 map | in force; the thresholds a proposal (F329); its reader queued until the vanilla 1.15.3 batch ends; porcelain silent in mod 1.1.3, trips (b) in the 1.2 books — the user's fix-or-accept |
 
 ---
 
@@ -7296,3 +7297,36 @@ the regular ledger."* Claude proposed a structure and a list; the user ruled on 
    there are **Claude's calibration, recorded as a proposal until the user reviews them**: tuned so that the hold-out test on vanilla 1.15.2's
    eight runs (each run as a one-run arm against the other seven) raises one false alarm in eight, and the 1.2 books' navy is named by four
    independent checks (F328).
+
+## 10.146 — What a material trip demands (fix, re-reference, or accept at a recorded size); the 1836 start a goal-tier-2 goal (2026-12-07)
+
+The user, on goals in general: *"I want tripping materially (say, over 3sigma for most tier3 goals) over a goal to mandate a lot of
+attention, and require either rebalancing (fixing), or re-referencing ('this is normal in the mod, from now on let's check the in-mod
+distribution, and not vanilla one, to understand deviations')."* On the first case at hand, porcelain's 1836 output: *"1) minor enough that I
+don't really find it necessary to intervene 2) by nature of the goal, it can't be re-referenced."* Claude advised a third outcome and
+importance-based trips for the 1836 goal; the user: *"Yep, go on."*
+
+1. **A material trip demands one of three outcomes**, each recorded: **fix** it; **re-reference** it (the mod's own distribution becomes the
+   reference for that metric); or **accept it at a recorded size** — for a deviation that is real, too small to fix and cannot be
+   re-referenced. An accepted item keeps vanilla as its reference and is watched against its accepted size: it trips again if it grows. It is
+   an exception row in the register that holds the metric (`HEALTH_REGISTER.md` for Tier 3), with its size, its reason and the date.
+2. **"Material" = beyond about 3σ of the reference AND beyond the metric's own size floor**, both written per metric. Sigma alone trips on
+   trivial offsets wherever vanilla barely varies — the 1836 start above all (porcelain 1,105–1,152 units across vanilla runs in 1837–1838, a
+   3% spread), country counts, world population — and with eight reference runs the sigma itself is rough. The Tier 3 rules already take this
+   form (a ratio or difference band beside "every arm run outside the reference's whole range").
+3. **The 1836 start stays vanilla (§1.4) becomes a goal-tier-2 goal**, its measures in §10.132's order of what it protects, each tripping on
+   importance rather than on sigma. The thresholds are Claude's proposal, calibrated on F329:
+   - **(a) world GDP, 1837–1846:** the arm's median within ±3% of the reference median at 1837, 1841 and 1846 (the earliest readings of goal
+     tier 1's goal (a), which this goal shares rather than counts twice);
+   - **(b) no new shortage in a major market, 1836–1845:** a market and good where the arm's runs spend at least half their yearly readings
+     in shortage (sell ÷ buy under 0.5, the engine's `GOODS_SHORTAGE_PENALTY_THRESHOLD`; buy orders of 5 units or more) while the reference's
+     median is at most a fifth and its maximum below the arm's median; the eleven tags' markets, from telemetry's yearly GW lines;
+   - **(c) each good's combined output, 1837–1838:** trips only when the value at stake, at base prices, is at least 1% of the world's goods
+     output value;
+   - **(d) the 1836 map and population:** checked at 1836.2.1; the start-conversion linter (L13) already holds the map.
+   It is read in the first-run report (everything is in the first decade) and in the ledger. Its reader is queued until the vanilla 1.15.3
+   batch ends (CLAUDE.md §5.1 rule 7); F329 read it with a scratch reader.
+4. **Porcelain under these rules (F329):** (c) silent — the shortfall is 0.5–0.6% of world goods output value, and total goods output is the
+   same. (b) silent for mod 1.1.3 against vanilla 1.15.3. (b) **trips for the 1.2 books** (`1.2.d5.1`: new shortages in the French, Prussian
+   and American markets in nearly every year, Britain's sell ÷ buy 0.11 against 0.50; also luxury clothes in the Russian and Japanese
+   markets): for the 1.2 line, fix or accept is the user's decision.

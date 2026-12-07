@@ -207,7 +207,8 @@ canon:  A = 2.2   B = 1.64   C = 1.9   L = in1 = 1.2
   held close to vanilla where possible (the start is converted from vanilla's own history, §5.4; the input lift is the ruled exception, and the craft rungs
   are seeded to vanilla's 1836 output). What that protects, by decreasing importance (§10.132): world GDP; no new shortages in the
   major markets (removing some where vanilla is off balance is fine); each good's combined output, worldwide and in the major markets, in
-  1836–1838; the geography and the social and demographic picture of exactly 1836. Vanilla's build costs are not part of it. After 1836
+  1836–1838; the geography and the social and demographic picture of exactly 1836. Vanilla's build costs are not part of it. It is measured
+  as a goal-tier-2 goal, each of those four in its order and tripping on importance, not on sigma (§3.3, §10.146). After 1836
   only **world GDP as the game displays it**
   must stay near vanilla — because government minting and prestige/rank scale with it (§10.90); the technology distribution, prices and
   employment are expected to diverge.
@@ -518,6 +519,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.143 | game 1.15.3's power-plant AI desire (the state's manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire, since ours costs 4 × vanilla's and the dams compete with it (GAME_UPDATE_1_15_3 Q1) | in force; built (`emit_vanilla_refs.mjs` G8) |
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods | in force; released 2026-12-07 (tag `v1.1.3`) |
 | 10.145 | the goals in three goal tiers (a goal = a principle read by measures that may change): 1 the three principal goals and every reading of them, 2 automation paying under shortage, the technology census, misplaced capital, play time, 3 build health against the current vanilla, silent unless violated, each metric its own rule; the barrier a gate above them | in force (§3.0, §3.6); Tier 3's per-metric rules a proposal until reviewed (F328) |
+| 10.146 | a material trip (beyond ~3σ and the measure's own size floor) demands fix, re-reference or acceptance at a recorded size; the 1836 start a goal-tier-2 goal, its four measures in §10.132's order, tripping on importance | in force (§3.0, §3.3); the thresholds a proposal (F329) |
 
 ---
 
@@ -533,8 +535,14 @@ shortened to "tier", which is a rung's (§2.3).
 |---|---|---|---|---|
 | — (a gate) | the investment loop never breaks (the barrier) | §3.2 | its value printed per run | always |
 | **1** | the three Principal Main Design Goals (§10.142): **(a)** world GDP near vanilla early and late; **(b)** no capital abundance, the hoard first, U* second; **(c)** old rungs outcompeted | the criteria register (§3.2) and every reading that measures one of them (§3.3) | the register's terms | the ledger, in full |
-| **2** | the other balance goals: automation paying under labour shortage (§10.140); the technology census; misplaced capital; play time (§3.4) | §3.3, §3.4 | not today (any may enter one) | the ledger, in full |
+| **2** | the other balance goals: automation paying under labour shortage (§10.140); the technology census; misplaced capital; play time (§3.4); the 1836 start stays vanilla (§10.146) | §3.3, §3.4 | not today (any may enter one) | the ledger, in full |
 | **3** | build health: things the mod is not about, read against vanilla, each metric with its own measure, years and rule | `HEALTH_REGISTER.md`, `health.mjs` (§3.6) | never | one line when clean; violations in full |
+
+**A material trip** of any goal's measure — beyond about 3σ of its reference AND beyond the measure's own size floor, both written per
+measure (sigma alone trips on trivial offsets wherever vanilla barely varies) — **demands one of three recorded outcomes** (§10.146): **fix**
+it; **re-reference** it (the mod's own distribution becomes that measure's reference); or **accept it at a recorded size** (for a deviation
+too small to fix that cannot be re-referenced: the reference stays, the item is an exception row watched against its accepted size, and it
+trips again if it grows).
 
 ## 3.1 Expected divergences from vanilla
 
@@ -544,7 +552,7 @@ state (the 1932–1936 mean) unless a date is given.
 
 | quantity | vanilla | expected in the mod | why | read by | goal tier |
 |---|---|---|---|---|---|
-| the 1836 start: map, output, prices | — | the same, inside vanilla's seed spread | 1836 stays vanilla (§1.4); the crafts are seeded to vanilla's output; the input lift is the one ruled exception | a minor reading (the 1836–1845 start) | 1 (a) |
+| the 1836 start: map, output, prices | — | the same, inside vanilla's seed spread | 1836 stays vanilla (§1.4); the crafts are seeded to vanilla's output; the input lift is the one ruled exception | the 1836 start goal (§3.3, §10.146) | 2 |
 | world GDP, as displayed | 1.0 | 0.90–1.00× at the end; a dip around 1890–1910 is expected, 1886 inside 0.79–1.01× (centred on 0.90) | modernising costs capital, so the world ends slightly poorer | register: the one important aim against vanilla | 1 (a) |
 | unemployment including peasants (U\*) | — | **levels of the mod's own (§10.120): the USA 25% in 1913 and 15% at the end; Britain 10% and 5%; Germany 20% and 20%; the world 60% and 50%** | goal 4: capital is scarce, so fewer people find productive work | register: the eight depeasantation aims | 1 (b) |
 | the investment loop | — | **never broken: no shortlist member of at least 2% of world GDP with a pool ÷ GDP averaging 1 or more over ten years** | past that point every other reading is unreliable (§10.120) | register: the barrier | the barrier |
@@ -629,7 +637,7 @@ capital may get an AI-value pass of its own close to finalising the 1.2 balance,
 for what that pass adds: the 0.90–1.00 band, below vanilla because a focused player can exploit the mod's economy better, is the room (§10.121.2).
 
 **Minor readings** (reported, flagged when far out, no weight in the loss): productive workers per capita (W) of the world and the
-shortlist ÷ vanilla; the shortlist's GDP ÷ vanilla; the pool ÷ GDP (H) ÷ vanilla; the 1836–1845 start against vanilla's spread; war-goods
+shortlist ÷ vanilla; the shortlist's GDP ÷ vanilla; the pool ÷ GDP (H) ÷ vanilla; war-goods
 prices (PM); and the path of world GDP — a dip around 1890–1910 is expected, because countries hold technologies before they have built
 the rungs where vanilla just switches (§10.82), but the 1886 point outside **0.79–1.01** of vanilla (centred on 0.90, 2σ of the 1.0
 canon's own spread, §10.96.1) says something has likely broken.
@@ -688,6 +696,13 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
   countries under 5% U*, the wage the buildings pay beside U*, each labour-saving method's profit gain a level at that wage and its market's prices,
   and the share of eligible levels running it. Almost every such method should pay clearly. The reader is to be built; F313 is the first reading
   (under the profit-only method AI 7–60% of eligible factory levels automate at 0–1% U*, against 91–100% with vanilla's method AI).
+
+- **The 1836 start stays vanilla** (§1.4, §10.146; a goal-tier-2 goal since 2026-12-07) — its four measures in §10.132's order, each
+  tripping on importance: (a) world GDP within ±3% of vanilla's median at 1837, 1841 and 1846; (b) no new shortage in a major market in
+  1836–1845 (a market and good the arm's runs spend at least half their yearly readings short in, sell ÷ buy under 0.5, where vanilla's
+  median is at most a fifth; telemetry's yearly GW lines); (c) a good's combined 1837–1838 output only where at least 1% of the world's
+  goods output value is at stake; (d) the 1836 map (L13). Read against vanilla on the same game version, in the first-run report and the
+  ledger; the thresholds are a proposal (F329), the reader queued until the vanilla 1.15.3 batch ends.
 
 **Moved to goal tier 3** (§3.6, 2026-12-07): the dams' slot breaches (`dam_slots.mjs`, H63) and the supply ships (`supply_ships.mjs`, H06),
 both read against vanilla with the rest of the build-health register.

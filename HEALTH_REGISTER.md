@@ -78,6 +78,18 @@ government / private split of construction; unifications (whether Germany and It
 has it); the army and the navy every decade (needs v22 runs). And a second reference for metrics the mod moves on purpose: the previous measured
 canon, which would name the book that broke something (proposed, not ruled).
 
+## What a violation demands (§10.146)
+
+A violation is material by construction (each rule pairs a size floor with "every arm run outside the reference's whole range", the
+register's form of "beyond about 3σ"), so it demands one of three recorded outcomes: **fix** it; **re-reference** it (the mod's own
+distribution becomes the metric's reference, said in its row above); or **accept it at a recorded size**, for a deviation that is real, too
+small to fix and cannot be re-referenced. An accepted item keeps vanilla as its reference, is listed below with its size, reason and date,
+and trips again if it grows past that size.
+
+| metric — item | accepted size | reason | ruled |
+|---|---|---|---|
+| (none yet) | | | |
+
 ## Changing a rule
 
 A rule changes with a reason in data. Re-run `--holdout` (the bar today: one false alarm in eight one-run arms over every metric) and the

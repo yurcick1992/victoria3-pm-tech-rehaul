@@ -474,6 +474,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F326 | The shipyard fix `1.1.3.d1` (the 1.1 book + shipyard AI value 3000 + method weight 20,000 on the industrial and modern ports) brings the world's shipyards, steam ports and supply ships to vanilla 1.15.3's level (1935: 770 / 407 staffed shipyard levels against 665 / 415, 2,520 steam port levels against 2,018, 91,320 supply ships against 96,674); Britain never runs short (2 years under 1,000, as vanilla), the USA and Russia stay below vanilla; Britain's 1890s warships at 99% are vanilla's debt pause; ship lines 6.8% of state spending (vanilla 4.9%, mod 1.1.1 7.4%), no subsidy added; past the barrier on the USA (1.53), as mod 1.1.1 runs often are; errors vanilla's but one harmless callstack line | 2026-12-06; 1 × 1836–1936, game 1.15.3 |
 | F327 | The shipyard fix `1.1.3.d1` over three centuries against vanilla 1.15.3's two: the world's staffed shipyards, steam ports and supply ships end at 0.86–0.94× vanilla's on the median (shipyard levels 0.83×); Britain builds about half of vanilla's fleet support (staffed shipyards 42 against 86, supply ships 21,486 against 40,986 in 1935) yet runs under 1,000 available supply ships in only 2 / 3 / 6 years (vanilla 2 / 1); the USA about 0.65× vanilla's supply ships; world GDP 1.12× vanilla 1.15.3's at the same world U* (about 33%); the shortlist hoards about twice vanilla's (0.55–0.78 of its GDP above half, against 0.19–0.37) and all three mod runs are past the barrier, vanilla 1.15.3 one of two; play ×1.048; errors vanilla's | 2026-12-07; 2 + 1 × 1836–1936, game 1.15.3 |
 | F328 | The build-health register (goal tier 3) back-tested: one false alarm when each of vanilla 1.15.2's eight runs is checked against the other seven; vanilla 1.15.3 reads clean against 1.15.2; the 1.2 books' navy named by four checks (warships' hit points 0.58×, no dreadnought, steamers 0.15–0.23×, naval logistics 0.39–0.47×), none of them raised by mod 1.1.3; leads: porcelain 1846–56, railways under the profit-only method AI, synthetics, bankruptcies, literacy |
+| F329 | The 1836 start under its importance-ordered measures (§10.146): porcelain a sixth to a quarter of vanilla's world output from 1837 in both lines but only 0.5–0.6% of world goods value; mod 1.1.3 makes no new shortage in a major market against vanilla 1.15.3 (Belgian silk apart); `1.2.d5.1` makes porcelain short in the French, Prussian and American markets and luxury clothes in the Russian and Japanese; world GDP 1837–1846 within ±3% in both |
 
 ---
 
@@ -27750,3 +27751,53 @@ item. A one-run arm's readings (`1.2.d5.2` on 1.15.3) are directional.
 That a metric that does not trip is fine in every respect: the bands are wide on purpose. That porcelain, railways, synthetics or literacy are
 defects: each is a lead. Anything about Britain alone (the register reads the world and the top 5 / top 10 by GDP; `supply_ships.mjs` reads
 the tracked countries).
+
+## F329 — THE 1836 START UNDER ITS IMPORTANCE-ORDERED MEASURES (BALANCE_FRAMEWORK §10.146): PORCELAIN IS A SIXTH TO A QUARTER OF VANILLA'S WORLD OUTPUT FROM 1837 IN BOTH LINES, BUT ONLY 0.5–0.6% OF THE WORLD'S GOODS OUTPUT VALUE (TOTAL GOODS OUTPUT UNCHANGED); MOD 1.1.3 MAKES NO NEW SHORTAGE IN A MAJOR MARKET AGAINST VANILLA 1.15.3 (BELGIAN SILK APART), WHILE `1.2.d5.1` MAKES PORCELAIN SHORT IN THE FRENCH, PRUSSIAN AND AMERICAN MARKETS IN NEARLY EVERY YEAR 1836–1845 AND LUXURY CLOTHES IN THE RUSSIAN AND JAPANESE; WORLD GDP 1837–1846 WITHIN ±3% IN BOTH (2026-12-07; no game time)
+
+**Asked by the user** (2026-12-07): porcelain's early shortfall, read under the 1836 goal's measures (§10.146 item 3), after the
+build-health register named it (F328).
+
+**What was read.** The arms, usable runs only: vanilla 1.15.2 (`20261119_210048`, n = 8), `1.2.d5.1` (`20261128_183605`, n = 6, game 1.15.2),
+vanilla 1.15.3 (`20261206_233043` run 2, `20261206_130808` run 2, n = 2), mod 1.1.3 `1.1.3.d1` (`20261206_192029` run 1, `20261206_233043`
+runs 1 and 3, n = 3, game 1.15.3). Each mod line is read against vanilla on its own game version. World output and GDP from the save
+summaries at 1837, 1838, 1841 and 1846; the order books from telemetry's yearly GW lines (1 July 1836 … 1845, the eleven tags' markets,
+`logs_live/debug.log` by the run's token), with a scratch reader (`gw_early.mjs`, `short.mjs`; to go into `tools/testbed/ledger/` after the
+vanilla 1.15.3 batch, CLAUDE.md §5.1 rule 7).
+
+**(c) Porcelain's output.** World output in units a week, 1837 · 1838 · 1846: vanilla 1.15.2 run 1 1,113 · 1,105 · 1,232 (run 2: 1,152 ·
+1,146 · 1,254); `1.2.d5.1` run 1 280 · 279 · 209; mod 1.1.3 run 1 187 · 199 · 279. In vanilla China makes most of it (616 of 1,113 in 1837);
+in `1.2.d5.1` China makes 174, and in mod 1.1.3 China is not among the top producers. At base prices (£70) porcelain is 0.69% of the world's
+goods output value in vanilla's 1837 (£77.9k of £11.35M a week), 0.17% in `1.2.d5.1` and 0.11% in mod 1.1.3, while the total is the same
+(£11.36M, £11.52M): the value at stake is 0.5–0.6% of world goods output, under the 1% line, so (c) is silent.
+
+**(b) Shortages, 1836–1845** (a year in shortage: sell ÷ buy under 0.5 with buy orders of 5 units or more; per run the share of its ten
+readings in shortage):
+
+| porcelain | vanilla 1.15.2 (8 runs) | `1.2.d5.1` (6) | vanilla 1.15.3 (2) | mod 1.1.3 (3) |
+|---|---|---|---|---|
+| French market | 0.0 in every run (sell ÷ buy 0.67) | 1.0 in every run (0.30) | 0.0, 0.0 (0.64) | 0.1, 0.0, 0.0 (0.56) |
+| Prussian market | 0.0 in every run (0.73) | 0.6–1.0 (0.39) | 0.0, 0.0 (0.68) | 0.0 in every run (0.61) |
+| American market | 0.0 in every run (0.73) | 0.9–1.0 (0.41) | 0.0, 0.0 (0.74) | 0.0 in every run (0.69) |
+| British market | 0.3–0.6 (0.50) | 1.0 in every run (0.11) | 0.3, 0.6 (0.50) | 0.5–0.8 (0.43) |
+| Japanese market | 0.0–0.9 (0.53) | 1.0 in every run (0.17) | 0.5, 0.7 (0.49) | 1.0 in every run (0.00) |
+| Russian market | 0.2–1.0 (0.52) | 1.0 in every run (0.00) | 0.8, 1.0 (0.25) | 1.0 in every run (0.00) |
+
+The Dutch and Belgian markets are short of porcelain in vanilla too. New shortages by the rule of §10.146 (b), every good:
+- **`1.2.d5.1` against vanilla 1.15.2:** porcelain in the French, Prussian and American markets; luxury clothes in the Russian (0.5–0.8) and
+  Japanese (1.0) markets, against 0.0–0.3 in vanilla; Belgian silk.
+- **Mod 1.1.3 against vanilla 1.15.3:** Belgian silk only (1.0 in every run against 0.0 and 0.2). Porcelain trips nothing: the markets
+  where 1.1.3 is short (Britain, Japan, Russia) are short in vanilla 1.15.3 as well, though deeper in 1.1.3.
+- **Vanilla 1.15.3 against vanilla 1.15.2:** Russian ammunition in one of two runs. Read against the wrong version, mod 1.1.3 would show four
+  "new" shortages (Japanese luxury clothes and fine art, Belgian silk and luxury clothes) that vanilla 1.15.3 has as well: this reading
+  needs the same game version.
+
+**(a) World GDP**, £M a year, median [range], 1837 · 1841 · 1846: vanilla 1.15.2 418 [412–422] · 463 [456–467] · 549 [534–559]; `1.2.d5.1`
+430 [426–433] · 464 · 534 (+2.9%, +0.2%, −2.7%); vanilla 1.15.3 416 · 458 · 545; mod 1.1.3 414 · 452 · 534 (−0.5%, −1.3%, −2.0%). Within ±3%
+in both lines.
+
+**Confidence.** The output and shortage readings: high for these runs (every `1.2.d5.1` run short where every vanilla run is not). Against
+vanilla 1.15.3, n = 2 is a thin reference; the batch of eight now playing (`20261207_112722`) re-reads it. Why the 1.2 books short porcelain
+and luxury clothes where 1.1.3 does not: not read (the 1.2 crafts' lines and costs are the first candidates).
+
+**What it does NOT say.** That porcelain needs a fix: by §10.146 it is silent for the released mod, and for the 1.2 line fix or accept is the
+user's decision. Anything about China's market: it is not among the eleven instrumented markets, and the save summaries price no pop demand.
