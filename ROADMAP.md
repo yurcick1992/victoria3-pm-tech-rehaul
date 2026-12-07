@@ -41,6 +41,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    (t2) cannot take, so sail fleets fish and whale into 1936 on a good the shipyards stop making. It probably should not exist
    (BACKLOG B).
 3. **Shipyards and the navy:** the 1.1.3 fix carried into the 1.2 book (§10.144). The user doubts it will help the 1.2 builds.
+   **Shipyards and supply ships must be solved before the wage rework starts** (the user, 2026-12-07: "absolutely"). If the 1.1.3
+   fix does not work in the 1.2 book, a separate work point follows here to get it done, and the wage rework waits for it.
 4. The wage rework (item 2).
 5. Cheaper automation (item 3).
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
