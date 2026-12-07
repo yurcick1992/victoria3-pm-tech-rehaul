@@ -3,6 +3,7 @@
 One line per change the update raises: its id, its class, what changed, what of ours it touches, the decision and its status, and where it is
 argued. The procedure is the `game-update` skill (`.claude/skills/game-update/SKILL.md`); the coupling inventory and the reference tables are
 ON_GAME_UPDATE.md §2 and §5. Opened 2026-12-06. It closes at the 1.1.3 release with every line DONE, RULED-and-built, DEFERRED or DROPPED.
+**Closed 2026-12-07: mod 1.1.3 released on the Workshop (tag `v1.1.3` on `75481a6f`; BALANCE_FRAMEWORK §10.144).**
 
 **Classes:** **N** new · **R** removed or renamed · **C** changed value · **B** engine behaviour · **T** a task of the pass itself.
 **Statuses:** **OPEN** (to find out or to decide) · **RULED §x** (decided, not built) · **DONE** · **DEFERRED** (with where to) · **DROPPED**.

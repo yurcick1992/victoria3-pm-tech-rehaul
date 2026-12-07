@@ -1,9 +1,9 @@
 # PM & Tech Rehaul — Victoria 3 mod
 
 An economic-realism mod for **Victoria 3**. Mod 1.0 shipped on game 1.13 ("Matcha", 2026-10-30); mod 1.1 is built on game 1.15 ("Ivan-Chai"),
-where the canon has been since 2026-11-08, mod 1.1.1 on game 1.15.1 since 2026-11-12, and mod 1.1.2 on game 1.15.2 since 2026-11-19 (Part 4). Players see it as **No Free Upgrades: An industrial realism overhaul** (the public files' titles since 2026-10-29). Since mod 1.1.2 the
+where the canon has been since 2026-11-08, mod 1.1.1 on game 1.15.1 since 2026-11-12, mod 1.1.2 on game 1.15.2 since 2026-11-19, and mod 1.1.3 on game 1.15.3 since 2026-12-07 (Part 4). Players see it as **No Free Upgrades: An industrial realism overhaul** (the public files' titles since 2026-10-29). Since mod 1.1.2 the
 name in `mod/.metadata/metadata.json` takes the Workshop item's title form, `[<game macro version>] No Free Upgrades: An industrial realism
-overhaul. Version <mod version>` ("[1.15] … Version 1.1.2"), updated each release (the `release` skill); the Workshop item's title itself is
+overhaul. Version <mod version>` ("[1.15] … Version 1.1.3"), updated each release (the `release` skill); the Workshop item's title itself is
 set on its Steam page. "PM & Tech Rehaul" is the working name and lives on in every identifier — the folder
 `pm_tech_rehaul`, the id `com.yurcick.pm_tech_rehaul`, the `PM_TECH_REHAUL` log markers — which stay so subscribed playsets keep working. This repository holds the mod's generator (`config/` + `tools/`), the generated mod (`mod/`), a balance editor (`ui/`), a
 headless measurement harness (`tools/testbed/`) and the design record (the `.md` files).
@@ -793,10 +793,22 @@ Engines), C 2.0, the desire ladder 455 / 1000 / 2200 / 4840, the quarter, nine t
 (logging untiered), the research mark and weight rules, tier-scaled and craft lines, engines on the power lines, the craft seeding fixes,
 the world gate and irrigation's drives (§10.115–§10.126); naval technologies lowered only while their entry ticks (§10.127); the
 technology pass (§10.129, §10.130); the administration and urban-centre entries held, every held follower a quarter (§10.131). Measured by
-five centuries (F289: world GDP 0.61× vanilla 1.15.2; `20261122_142920_g1152-canon12-n3` and its continuations). **Mod 1.1.2 on the
-Workshop stays mod 1.1.1's book** until mod 1.2 is released. Its predecessors, unmeasured or measured as non-canon books, are
-`m12b-first` (F283, F284), `m12c-first` and `m12d-first`. Parts 1–3 still describe mod 1.1.x where the 1.2 rulings have not been
-folded in; the rulings in BALANCE_FRAMEWORK win (see the header).
+five centuries (F289: world GDP 0.61× vanilla 1.15.2; `20261122_142920_g1152-canon12-n3` and its continuations). **The Workshop
+carries mod 1.1.3** (the 1.1 book with a shipyard fix, below) until mod 1.2 is released. Its predecessors, unmeasured or measured as
+non-canon books, are `m12b-first` (F283, F284), `m12c-first` and `m12d-first`. Parts 1–3 still describe mod 1.1.x where the 1.2 rulings
+have not been folded in; the rulings in BALANCE_FRAMEWORK win (see the header).
+
+**Mod 1.1.3 on the Workshop (game 1.15.3, released 2026-12-07; §10.144) is the book `config/mod_config.1.1.3.d1.json` + twin** — sha256
+prefix **`d8becc5566a4ceb302fb`** (the tree twin `2928a5bf79758281`, the 1.1 canon's): the 1.15.1 canon below (`697d4869`) with the
+shipyard's AI base desire 1000 → 3000 and the AI base value 20,000 on the Industrial Port and Modern Port methods
+(`tools/make_fix_config.mjs`, its record `_fix_variant`), built on 1.15.3 by today's emitters (GAME_UPDATE_1_15_3 X41–X42: vanilla 1.15.3
+moves nothing the 1.1 book stores; the power plant keeps 1.15.2's AI desire, §10.143). Measured by F326 and F327: three centuries against
+two of vanilla 1.15.3, the world's fleet support 0.86–0.94× vanilla's, Britain's about half yet never short, world GDP 1.12× vanilla
+1.15.3's, every run past the barrier on a hoard about twice vanilla's. The release build copied the book over `config/mod_config.json` for
+one commit, `75481a6f` (tag `v1.1.3`); the canon returned to `1.2.d5.2` in the next. The change note as published is
+`CHANGELOG_WORKSHOP/1.1.3.txt`: the user's edit says "AI-generated and then human-edited", and its testing section stands before "Not yet in
+1.1.3". The known issues as published drop the draft's shipyard line (the user: importance × severity too low once the world is near
+vanilla). `mod/` and the deployed copy are the 1.1.3 release build until the next default build.
 
 **The 1.15.1 canon (mod 1.1.1 and 1.1.2; kept as the record) is the named book
 `config/mod_config.g1151-canon-bz-dcu-ra-il-aw.json` + `config/tech_tree_options.g1151-canon-bz-dcu-ra-il-aw.json`** — sha256 prefix

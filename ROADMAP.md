@@ -21,7 +21,8 @@ additions from the same session, in the user's answers (§10.142).
 
 ### The user's plan (ruled 2026-12-06)
 
-**Mod 1.1.3, the evening of 2026-12-06 or the morning of 2026-12-07.**
+**Mod 1.1.3, the evening of 2026-12-06 or the morning of 2026-12-07.** — **Done: released on the Workshop 2026-12-07** (tag `v1.1.3`;
+the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK §10.144; F326, F327).
 1. Game 1.15.3's hotfix changes, incorporated.
 2. Shipyards built and/or operated properly.
 

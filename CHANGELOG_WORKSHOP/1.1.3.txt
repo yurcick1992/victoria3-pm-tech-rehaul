@@ -1,0 +1,30 @@
+[h1]1.1.3 (for Victoria 3 1.15.3)[/h1]
+[i]Unlike all my other public communication, this changelog is AI-generated and then human-edited. Claude wrote it from the mod's repository and design record.[/i]
+Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more shipyards and steam ports. The design, recipes, costs and research of 1.1.2 are otherwise unchanged. Small adjustments that only follow vanilla 1.15.3's own renames and moves are not listed. Known issues are in the Workshop item's discussions.
+The full changelog against vanilla 1.15.3 is on the [url=https://forum.paradoxplaza.com/forum/threads/mod-no-free-upgrades-an-industrial-realism-overhaul.1947073/]Paradox forum[/url].
+
+[h2]Game 1.15.3[/h2]
+[list]
+[*]Built on vanilla 1.15.3: its changes to the companies, the 1836 map, state traits, laws and journal entries come through, on the vanilla files the mod replaces too.
+[/list]
+
+[h2]AI[/h2]
+[list]
+[*]Shipyards: the AI's desire to build them is 3,000 (1.1.2 and vanilla: 1,000).
+[*]Ports: the AI prefers the Industrial Port and Modern Port methods, so the market has buyers for steamships.
+[*]In mod 1.1.1's tests on Victoria 3 1.15.1 Britain ended with about 0.6 of vanilla's supply ships and ran out in 4 of 15 campaigns. In 1.1.3's tests the world's staffed shipyards, steam ports and supply ships ended at 0.86–0.94 of vanilla 1.15.3's, and Britain never ran short (see the known issues).
+[*]Power Plants keep vanilla 1.15.2's building desire: vanilla 1.15.3's new pull toward industrial, populous states is left out, since the mod's power plants cost four times vanilla's and compete with its dams.
+[/list]
+
+
+[h2]Testing and balance[/h2]
+[list]
+[*]On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns (observer runs, no player) against two of vanilla 1.15.3.
+[*]The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies (see the known issues). The retune is planned for mod 1.2.
+[/list]
+
+[h2]Not yet in 1.1.3[/h2]
+[list]
+[*]Buildings that run only on electricity can still be built without it (see the known issues).
+[*]The balance has not been retuned for 1.15 (see Testing and balance above).
+[/list]

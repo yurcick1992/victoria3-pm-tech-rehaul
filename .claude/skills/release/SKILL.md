@@ -174,7 +174,10 @@ the forum post, the older ones included; a back-reference to it reads "see Testi
   `patch-notes-skip-minor-repegs`); **internal** (tools, telemetry, linters, docs, the testbed) → no line, except a Modding line where it
   changes what a modder sees.
 
-**Known issues — what goes in.** Only what a player may notice (memory `public-known-issues-list`), in two kinds:
+**Known issues — what goes in.** Only what a player may notice (memory `public-known-issues-list`), and only where **importance × severity
+is high**: a line whose importance is low needs a very high severity to stand, and the other way round (the user, 2026-12-07, removing
+1.1.3's shipyard and supply-ship line: the world near vanilla and Britain never short is no longer severe enough; the 1.2 draft books'
+shortfall, extremely severe, would merit one). A measured gap against vanilla that does not hurt play is not a known issue. In two kinds:
 - *Mechanical:* problems the mod introduces or makes worse over vanilla — deferred build conditions, interface trouble, a mechanic that misleads
   (the literacy-gated entries). Sources: `KNOWN_ISSUES.md`, BACKLOG's items for the next release, the lint WARNs of the release build
   (`lint_pm_combos.mjs`'s electricity line), playtest reports. Not: an old release failing on a newer game (`supported_game_version` says it).
