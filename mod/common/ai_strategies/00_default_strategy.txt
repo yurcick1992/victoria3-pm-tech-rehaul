@@ -3497,7 +3497,7 @@ ai_strategy_default = {
 						is_in_geographic_region = geographic_region_africa
 						any_scope_building = {
 							OR = {
-								pmr_is_gold_mine = yes
+								is_building_type = building_gold_mine
 								is_building_type = building_gold_field
 							}
 						}
@@ -5580,16 +5580,6 @@ ai_strategy_default = {
 			value = investment_pool_income
 			subtract = 7500 # So small nations don't overshoot early on
 			divide = 750 # 1 construction output per this much into the investment pool
-			min = 0
-		}
-
-		add = { # PM & Tech Rehaul (§10.135): the pool above a share of yearly GDP, as income spread over weeks
-			value = investment_pool
-			subtract = {
-				value = gdp
-				multiply = 0.1
-			}
-			divide = 58500 # 750 a point x 78 weeks
 			min = 0
 		}
 

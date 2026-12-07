@@ -25,7 +25,7 @@ Players get the mod from the Steam Workshop; this README is for building and edi
 ## Compatibility with other mods
 
 <!-- replaced-files:start -->
-The mod replaces **163 vanilla files** whole, in 29 folders (generated from the 1.1.2 build by `tools/list_replaced_files.mjs`),
+The mod replaces **164 vanilla files** whole, in 29 folders (generated from the 1.1.3 build by `tools/list_replaced_files.mjs`),
 and the whole folder `common/history/buildings/` (the converted 1836 start). Another mod that changes
 any of these files conflicts with this one: the one loaded later wins the whole file.
 
@@ -42,7 +42,7 @@ any of these files conflicts with this one: the one loaded later wins the whole 
 - `common/journal_entries/` (12): `00_art_jes.txt`, `00_belle_epoque.txt`, `00_canals.txt`, `00_communism.txt`, `00_liberalism.txt`, `00_negotiation_quests_je.txt`, `00_player_objectives_economic_dominance.txt`, `00_prohibition_laws.txt`, `00_trade_route_event_missions.txt`, `03_russia.txt`, `06_economic_regeneration.txt`, `08_tsarpoints.txt`
 - `common/laws/` (2): `01_economic_system.txt`, `01_education_system.txt`
 - `common/power_bloc_principles/` (1): `00_power_bloc_principles.txt`
-- `common/production_methods/` (3): `01_industry.txt`, `06_urban_center.txt`, `07_government.txt`
+- `common/production_methods/` (4): `01_industry.txt`, `06_urban_center.txt`, `07_government.txt`, `11_private_infrastructure.txt`
 - `common/script_values/` (2): `ip5_je_values.txt`, `negotiation_values.txt`
 - `common/scripted_buttons/` (5): `00_balkan_wars_buttons.txt`, `03_paraguay_scripted_buttons.txt`, `05_serbia_buttons.txt`, `06_vernacular_buttons.txt`, `08_tsarpoints_buttons.txt`
 - `common/scripted_effects/` (4): `00_ai_decree_effects.txt`, `00_scripted_effects.txt`, `00_victoria_scripted_effects.txt`, `04_negotiation_scripted_effects.txt`

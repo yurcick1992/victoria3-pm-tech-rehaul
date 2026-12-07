@@ -343,15 +343,15 @@ POPS = {
 				size = 37678
 			}
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 1200 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 2800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 2800 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 		region_state:RUS = {
 			create_pop = {
@@ -434,9 +434,9 @@ POPS = {
 			}
 			create_pop = {
 				culture = polish
-				size = 1859469
+				size = 1863469
 			}
-			create_pop = { pop_type = shopkeepers culture = polish size = 40000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = polish size = 36000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = polish
 				religion = protestant
@@ -455,15 +455,15 @@ POPS = {
 				size = 58300
 			}
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 12000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 28000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 28000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 
@@ -471,9 +471,9 @@ POPS = {
 		region_state:POL = {
 			create_pop = {
 				culture = polish
-				size = 602163
+				size = 603163
 			}
-			create_pop = { pop_type = shopkeepers culture = polish size = 13000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = polish size = 12000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = polish
 				religion = protestant
@@ -497,15 +497,15 @@ POPS = {
 				size = 35435
 			}
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 3000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 7000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = polish religion = catholic size = 600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = polish religion = catholic size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = ashkenazi religion = jewish size = 1400 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 
@@ -517,9 +517,9 @@ POPS = {
 			}
 			create_pop = {
 				culture = finnish
-				size = 402941
+				size = 406941
 			}
-			create_pop = { pop_type = shopkeepers culture = finnish size = 16000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = finnish size = 12000 }   # craft rung workforce (emit_craft_start)
 			create_pop = { pop_type = shopkeepers culture = swedish religion = protestant size = 5400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = laborers culture = finnish religion = protestant size = 12600 }   # seeded craft workforce (emit_craft_start, F197)
 		}
@@ -740,9 +740,9 @@ POPS = {
 			create_pop = {
 				culture = byelorussian
 				religion = catholic # Uniate Greek Catholic Church (Pre Synod of Polotsk)
-				size = 272068
+				size = 274068
 			}
-			create_pop = { pop_type = shopkeepers culture = byelorussian religion = catholic size = 20000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = byelorussian religion = catholic size = 18000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = byelorussian
 				size = 277646
@@ -863,10 +863,9 @@ POPS = {
 			}
 			create_pop = {
 				culture = ukrainian
-				size = 2283220
+				size = 2230020
 			}
-			create_pop = { pop_type = machinists culture = ukrainian size = 2000 }   # craft rung workforce (emit_craft_start)
-			create_pop = { pop_type = shopkeepers culture = ukrainian size = 30800 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = ukrainian size = 30000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = east_german
 				size = 30125
@@ -891,10 +890,10 @@ POPS = {
 			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 74200 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 6000 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 14000 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 23400 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 54600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 8400 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 19600 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 37800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 88200 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 10800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 25200 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 8400 }   # seeded craft workforce (emit_craft_start, F197)
 			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 19600 }   # seeded craft workforce (emit_craft_start, F197)
 		}
@@ -1270,9 +1269,9 @@ POPS = {
 		region_state:RUS = {
 			create_pop = {
 				culture = russian
-				size = 1207720
+				size = 1211720
 			}
-			create_pop = { pop_type = shopkeepers culture = russian size = 28000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = russian size = 24000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = tatar
 				size = 7452
@@ -1301,9 +1300,9 @@ POPS = {
 		region_state:RUS = {
 			create_pop = {
 				culture = russian
-				size = 1416715
+				size = 1420715
 			}
-			create_pop = { pop_type = shopkeepers culture = russian size = 16000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = russian size = 12000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = chuvash
 				size = 34193

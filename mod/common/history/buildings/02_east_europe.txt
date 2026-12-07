@@ -37,7 +37,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_tooling_workshop"
@@ -76,7 +76,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_textile_mill"
@@ -89,7 +89,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -139,19 +139,6 @@
 				activate_production_methods={ "pm_iron_frame_buildings" }
 			}
 			create_building={
-				building="building_coal_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_coal_mine_atmospheric_engine_pump"
-						country="c:PRU"
-						levels=1
-						region="STATE_LOWER_SILESIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
 				building="building_coal_mine"
 				add_ownership={
 					building={
@@ -162,20 +149,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_iron_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_iron_mine_atmospheric_engine_pump"
-						country="c:PRU"
-						levels=1
-						region="STATE_LOWER_SILESIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_iron_mine"
@@ -188,7 +162,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -251,61 +225,23 @@
 				activate_production_methods={ "pm_iron_frame_buildings" }
 			}
 			create_building={
-				building="building_coal_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_coal_mine_atmospheric_engine_pump"
-						country="c:PRU"
-						levels=1
-						region="STATE_UPPER_SILESIA"
-					}
-					building={
-						type="building_financial_district"
-						country="c:PRU"
-						levels=3
-						region="STATE_UPPER_SILESIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
 				building="building_coal_mine"
 				add_ownership={
 					building={
 						type="building_coal_mine"
 						country="c:PRU"
-						levels=1
+						levels=2
 						region="STATE_UPPER_SILESIA"
 					}
 					building={
 						type="building_financial_district"
 						country="c:PRU"
-						levels=3
+						levels=4
 						region="STATE_UPPER_SILESIA"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_lead_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_lead_mine_atmospheric_engine_pump"
-						country="c:PRU"
-						levels=1
-						region="STATE_UPPER_SILESIA"
-					}
-					building={
-						type="building_financial_district"
-						country="c:PRU"
-						levels=1
-						region="STATE_UPPER_SILESIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_lead_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_lead_mine"
@@ -319,31 +255,12 @@
 					building={
 						type="building_financial_district"
 						country="c:PRU"
-						levels=1
+						levels=2
 						region="STATE_UPPER_SILESIA"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_lead_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
-				building="building_iron_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_iron_mine_atmospheric_engine_pump"
-						country="c:PRU"
-						levels=1
-						region="STATE_UPPER_SILESIA"
-					}
-					building={
-						type="building_financial_district"
-						country="c:PRU"
-						levels=1
-						region="STATE_UPPER_SILESIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_iron_mine"
@@ -357,12 +274,12 @@
 					building={
 						type="building_financial_district"
 						country="c:PRU"
-						levels=1
+						levels=2
 						region="STATE_UPPER_SILESIA"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -416,7 +333,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_trade_center"
@@ -442,7 +359,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building = "building_paper_mill"
@@ -504,7 +421,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 		}
 	}
@@ -557,7 +474,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_glass_forest_glass" "pm_ceramics_glass_t0"  }
+				activate_production_methods = { "pm_main_glass_forest_glass"  }
 			}
 			create_building={
 				building="building_tooling_workshop"
@@ -583,7 +500,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_textile_mill"
@@ -596,7 +513,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -626,7 +543,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_rye_farm"
@@ -803,19 +720,6 @@
 				activate_production_methods={ "pm_open_air_stockyards" "pm_simple_ranch" "pm_standard_fences" "pm_unrefrigerated"  }
 			}
 			create_building={
-				building="building_iron_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_iron_mine_atmospheric_engine_pump"
-						country="c:AUS"
-						levels=1
-						region="STATE_WEST_GALICIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
-			}
-			create_building={
 				building="building_iron_mine"
 				add_ownership={
 					building={
@@ -826,7 +730,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 		}
 		region_state:KRA={
@@ -871,7 +775,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_rye_farm"
@@ -993,7 +897,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building = "building_food_industry"
@@ -1006,7 +910,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery"  }
+				activate_production_methods = { "pm_main_food_bakery"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -1106,7 +1010,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -1123,7 +1027,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery"  }
+				activate_production_methods = { "pm_main_food_bakery"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -1259,7 +1163,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -1304,7 +1208,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_lathe" "pm_luxury_furniture_furniture_t1" "pm_automation_disabled"  }
+				activate_production_methods = { "pm_main_furniture_lathe" "pm_luxury_furniture_furniture" "pm_automation_disabled"  }
 			}
 			create_building={
 				building="building_iron_mine"
@@ -1317,7 +1221,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -1343,7 +1247,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -1454,7 +1358,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_furniture_manufactory"
@@ -1467,7 +1371,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 		}
 	}
@@ -1501,7 +1405,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_no_luxuries" }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_logging_camp"
@@ -1685,7 +1589,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery"  }
+				activate_production_methods = { "pm_main_food_bakery"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -1749,7 +1653,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_sulfur_mine"
@@ -1763,7 +1667,7 @@
 				}
 				subsidized=yes
 				reserves=1
-				activate_production_methods={ "pm_main_sulfur_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -1813,7 +1717,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_vineyard"

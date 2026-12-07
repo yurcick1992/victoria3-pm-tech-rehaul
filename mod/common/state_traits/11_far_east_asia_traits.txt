@@ -1,5 +1,4 @@
-﻿# PM & Tech Rehaul: regenerated from vanilla every build by tools/emit_vanilla_refs.mjs (the tier-reference fix, TIER_REFERENCE_AUDIT.md). Do not hand-edit.
-state_trait_the_loess_plateau = {
+﻿state_trait_the_loess_plateau = {
 	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
 
 	modifier = {
@@ -107,9 +106,6 @@ state_trait_kaiping_coalfield = {
 
 	modifier = {
 		building_coal_mine_throughput_add = 0.1
-		building_coal_mine_atmospheric_engine_pump_throughput_add = 0.1
-		building_coal_mine_condensing_engine_pump_throughput_add = 0.1
-		building_coal_mine_diesel_pump_throughput_add = 0.1
 	}
 }
 
@@ -131,9 +127,6 @@ state_trait_chikuho_coalfield = {
 
 	modifier = {
 		building_coal_mine_throughput_add = 0.1
-		building_coal_mine_atmospheric_engine_pump_throughput_add = 0.1
-		building_coal_mine_condensing_engine_pump_throughput_add = 0.1
-		building_coal_mine_diesel_pump_throughput_add = 0.1
 	}
 }
 
@@ -142,9 +135,6 @@ state_trait_ishikari_coalfield = {
 
 	modifier = {
 		building_coal_mine_throughput_add = 0.1
-		building_coal_mine_atmospheric_engine_pump_throughput_add = 0.1
-		building_coal_mine_condensing_engine_pump_throughput_add = 0.1
-		building_coal_mine_diesel_pump_throughput_add = 0.1
 	}
 }
 

@@ -38,6 +38,7 @@ pm_basic_port = {
 }
 
 pm_industrial_port = {
+	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/industrial_port.dds"
 
 	unlocking_technologies = {
@@ -66,6 +67,7 @@ pm_industrial_port = {
 }
 
 pm_modern_port = {
+	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/modern_port.dds"
 	unlocking_technologies = {
 		concrete_dockyards
@@ -314,7 +316,6 @@ pm_no_passenger_trains = {
 }
 
 pm_wooden_passenger_carriages = {
-	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/passenger_trains.dds"
 
 	building_modifiers = {
@@ -329,7 +330,6 @@ pm_wooden_passenger_carriages = {
 }
 
 pm_steel_passenger_carriages = {
-	ai_value = 20000	# pm_tech_rehaul: the method's AI base value (BALANCE_FRAMEWORK 10.138)
 	texture = "gfx/interface/icons/production_method_icons/passenger_carriages.dds"
 
 	unlocking_technologies = {

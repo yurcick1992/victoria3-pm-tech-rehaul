@@ -4,9 +4,9 @@ POPS = {
 		region_state:RUS = {
 			create_pop = {
 				culture = russian
-				size = 722543
+				size = 780543
 			}
-			create_pop = { pop_type = shopkeepers culture = russian size = 26000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = russian size = 24000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = estonian
 				size = 29910
@@ -32,39 +32,34 @@ POPS = {
 				culture = polish
 				size = 20937
 			}
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 4200 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 9800 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 16200 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 37800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 3600 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 8400 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_MOSCOW = {
 		region_state:RUS = {
 			create_pop = {
 				culture = russian
-				size = 980711
+				size = 996711
 			}
-			create_pop = { pop_type = shopkeepers culture = russian size = 64000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = russian size = 48000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = east_german
 				size = 18590
 			}
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 14400 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 33600 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 25200 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 58800 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 13200 }   # seeded craft workforce (emit_craft_start, F197)
-			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 30800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 27000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 63000 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = shopkeepers culture = russian religion = orthodox size = 25800 }   # seeded craft workforce (emit_craft_start, F197)
+			create_pop = { pop_type = laborers culture = russian religion = orthodox size = 60200 }   # seeded craft workforce (emit_craft_start, F197)
 		}
 	}
 	s:STATE_ORYOL = {
 		region_state:RUS = {
 			create_pop = {
 				culture = russian
-				size = 1320190
+				size = 1321590
 			}
-			create_pop = { pop_type = machinists culture = russian size = 1000 }   # craft rung workforce (emit_craft_start)
-			create_pop = { pop_type = shopkeepers culture = russian size = 6400 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = russian size = 6000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = ashkenazi
 				size = 13410

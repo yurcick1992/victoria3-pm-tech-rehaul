@@ -432,9 +432,9 @@ POPS = {
 		region_state:NPU = {
 			create_pop = {
 				culture = south_andean
-				size = 240000
+				size = 242000
 			}
-			create_pop = { pop_type = shopkeepers culture = south_andean size = 8000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = south_andean size = 6000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = quechua
 				size = 212000
@@ -575,7 +575,7 @@ POPS = {
 		region_state:PRG = {
 			create_pop = { # Creoles + Mixed (~3/4)
 				culture = platinean
-				size = 119676
+				size = 119692
 			}
 			create_pop = { pop_type = shopkeepers culture = platinean size = 6000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
@@ -941,7 +941,7 @@ POPS = {
 		region_state:PRG = {
 			create_pop = {
 				culture = guarani
-				size = 12088
+				size = 12072
 			}
 			create_pop = {
 				culture = guarani
@@ -973,7 +973,7 @@ POPS = {
 			}
 			create_pop = {
 				culture = amazonian
-				size = 40486
+				size = 44000
 			}
 		}
 		region_state:BOL = {
@@ -1179,7 +1179,7 @@ POPS = {
 			}
 			create_pop = {
 				culture = afro_brazilian
-				size = 78902
+				size = 80986
 			}
 		}
 	}
@@ -1200,7 +1200,7 @@ POPS = {
 			}
 			create_pop = {
 				culture = afro_brazilian
-				size = 4060
+				size = 6877
 			}
 		}
 	}
@@ -1221,7 +1221,7 @@ POPS = {
 			}
 			create_pop = {
 				culture = afro_brazilian
-				size = 253473
+				size = 253389
 			}
 			create_pop = { pop_type = shopkeepers culture = afro_brazilian size = 18000 }   # craft rung workforce (emit_craft_start)
 			create_pop = { pop_type = shopkeepers culture = nordestino religion = catholic size = 5400 }   # seeded craft workforce (emit_craft_start, F197)
@@ -1238,7 +1238,7 @@ POPS = {
 		region_state:BRZ = {
 			create_pop = {
 				culture = nordestino
-				size = 45114
+				size = 38783
 			}
 			create_pop = {
 				culture = tupinamba
@@ -1251,7 +1251,7 @@ POPS = {
 			}
 			create_pop = {
 				culture = afro_brazilian
-				size = 43245
+				size = 41245
 			}
 			create_pop = { pop_type = shopkeepers culture = afro_brazilian size = 6000 }   # craft rung workforce (emit_craft_start)
 		}

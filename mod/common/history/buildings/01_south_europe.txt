@@ -72,7 +72,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_arms_industry"
@@ -132,7 +132,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_food_industry"
@@ -145,7 +145,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -229,7 +229,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods = { "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_university"
@@ -289,7 +289,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_tooling_workshop_pig_iron"
@@ -344,30 +344,17 @@
 				activate_production_methods={ "pm_basic_shipbuilding"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:SAR"
-						levels=1
-						region="STATE_PIEDMONT"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_fishing_trawlers" "pm_unrefrigerated"  }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
 						type="building_fishing_wharf"
 						country="c:SAR"
-						levels=1
+						levels=2
 						region="STATE_PIEDMONT"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_fishing_trawlers" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -417,7 +404,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -452,30 +439,17 @@
 				activate_production_methods={ "pm_saw_mills" "pm_hardwood" "pm_no_equipment" "pm_road_carts"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:SAR"
-						levels=1
-						region="STATE_SARDINIA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_fishing_trawlers" "pm_unrefrigerated"  }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
 						type="building_fishing_wharf"
 						country="c:SAR"
-						levels=1
+						levels=2
 						region="STATE_SARDINIA"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_fishing_trawlers" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -499,7 +473,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -525,7 +499,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -542,7 +516,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_fishing_wharf_simple_fishing" }
+				activate_production_methods={  "pm_unrefrigerated" "pm_simple_fishing" }
 			}
 			create_building={
 				building="building_port"
@@ -580,7 +554,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -651,7 +625,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -684,19 +658,6 @@
 				activate_production_methods={ "default_building_vineyard" "pm_road_carts"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:FRA"
-						levels=1
-						region="STATE_CORSICA"
-					}
-				}
-				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_fishing_wharf_fishing_trawlers" }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
@@ -707,7 +668,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_fishing_wharf_simple_fishing" }
+				activate_production_methods={  "pm_unrefrigerated" "pm_fishing_trawlers" }
 			}
 			create_building={
 				building="building_port"
@@ -815,7 +776,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods = { "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_tooling_workshop_pig_iron"
@@ -864,7 +825,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_silk_plantation"
@@ -968,7 +929,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_food_industry"
@@ -981,7 +942,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -998,7 +959,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods = { "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_iron_mine"
@@ -1011,7 +972,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -1063,7 +1024,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -1101,7 +1062,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -1127,7 +1088,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_glassworks"
@@ -1140,7 +1101,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 		}
 	}
@@ -1196,7 +1157,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -1222,7 +1183,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -1239,7 +1200,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_no_luxuries"  }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -1304,7 +1265,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -1330,7 +1291,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_glassworks"
@@ -1343,7 +1304,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 		}
 	}
@@ -1410,7 +1371,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -1436,7 +1397,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -1494,7 +1455,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -1691,7 +1652,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_glass_forest_glass" "pm_disabled_ceramics" }
+				activate_production_methods = { "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building = "building_textile_mill"
@@ -1704,7 +1665,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -1788,7 +1749,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_port"
@@ -1827,7 +1788,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -1885,7 +1846,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -2047,7 +2008,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -2136,7 +2097,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods = { "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building = "building_textile_mill"
@@ -2161,7 +2122,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -2174,7 +2135,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_silk_plantation"
@@ -2242,7 +2203,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 		}
 	}
@@ -2289,7 +2250,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_sulfur_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -2315,7 +2276,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_trade_center"
@@ -2352,7 +2313,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_food_industry"
@@ -2365,7 +2326,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -2391,7 +2352,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_glassworks"
@@ -2404,7 +2365,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 		}
 	}
@@ -2465,7 +2426,7 @@
 					building={
 						type="building_paper_mill"
 						country="c:SPA"
-						levels=29
+						levels=27
 						region="STATE_NEW_CASTILE"
 					}
 				}
@@ -2505,7 +2466,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_pot_stills_food_t1_2" "pm_disabled_canning" "pm_main_food_sweeteners" "pm_manual_dough_processing"  }
+				activate_production_methods = { "pm_pot_stills_food" "pm_disabled_canning" "pm_main_food_sweeteners" "pm_manual_dough_processing"  }
 			}
 			create_building={
 				building = "building_furniture_manufactory"
@@ -2513,12 +2474,12 @@
 					building={
 						type="building_furniture_manufactory"
 						country="c:SPA"
-						levels=16
+						levels=15
 						region="STATE_NEW_CASTILE"
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -2576,7 +2537,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -2658,7 +2619,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -2725,7 +2686,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_gold_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_gold_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_livestock_ranch"
@@ -2776,20 +2737,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_coal_mine_atmospheric_engine_pump"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:SPA"
-						levels=2
-						region="STATE_ASTURIAS"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_atmospheric_engine_pump" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_coal_mine"
@@ -2797,12 +2745,12 @@
 					building={
 						type="building_financial_district"
 						country="c:SPA"
-						levels=2
+						levels=3
 						region="STATE_ASTURIAS"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_coal_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_artillery_foundry"
@@ -2833,7 +2781,7 @@
 					building={
 						type="building_paper_mill"
 						country="c:SPA"
-						levels=2
+						levels=3
 						region="STATE_ASTURIAS"
 					}
 				}
@@ -3034,7 +2982,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 
 			create_building={
@@ -3070,19 +3018,6 @@
 				activate_production_methods={ "pm_saw_mills" "pm_no_hardwood" "pm_no_equipment" "pm_road_carts"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:SPC"
-						levels=1
-						region="STATE_BASQUE_COUNTRY"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_fishing_trawlers" "pm_unrefrigerated"  }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
@@ -3093,7 +3028,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_fishing_trawlers" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -3348,7 +3283,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building = "building_paper_mill"
@@ -3362,7 +3297,7 @@
 					building={
 						type="building_paper_mill"
 						country="c:SPA"
-						levels=21
+						levels=22
 						region="STATE_CATALONIA"
 					}
 				}
@@ -3380,7 +3315,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -3431,7 +3366,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_port"
@@ -3493,7 +3428,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -3649,7 +3584,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_furniture_manufactory"
@@ -3657,12 +3592,12 @@
 					building={
 						type="building_furniture_manufactory"
 						country="c:SPA"
-						levels=1
+						levels=2
 						region="STATE_LOWER_ANDALUSIA"
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -3755,7 +3690,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_lead_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 		}
 		region_state:GBR={
@@ -3895,7 +3830,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_lead_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -3908,7 +3843,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_silk_plantation"
@@ -4045,7 +3980,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building = "building_paper_mill"
@@ -4059,7 +3994,7 @@
 					building={
 						type="building_paper_mill"
 						country="c:SPA"
-						levels=9
+						levels=22
 						region="STATE_VALENCIA"
 					}
 				}
@@ -4103,7 +4038,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_silk_plantation"
@@ -4152,7 +4087,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 		}
 	}
@@ -4180,7 +4115,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -4264,7 +4199,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -4320,7 +4255,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -4333,7 +4268,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -4497,7 +4432,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -4510,7 +4445,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -4678,7 +4613,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -4704,7 +4639,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 		}
 	}
@@ -4747,7 +4682,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -4788,7 +4723,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -4830,20 +4765,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
-			}
-			create_building={
-				building="building_whaling_station_wooden_whaling_ships"
-				add_ownership={
-					building={
-						type="building_financial_district"
-						country="c:POR"
-						levels=1
-						region="STATE_ESTREMADURA"
-					}
-				}
-				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_whaling_station_wooden_whaling_ships" }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_whaling_station"
@@ -4856,7 +4778,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_whaling_station_simple_whaling" }
+				activate_production_methods={  "pm_unrefrigerated" "pm_wooden_whaling_ships" }
 			}
 			create_building={
 				building="building_port"
@@ -4910,7 +4832,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_banana_plantation"
@@ -5025,7 +4947,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -5038,7 +4960,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_tobacco_plantation"
@@ -5115,7 +5037,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_food_industry"
@@ -5128,7 +5050,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_furniture_manufactory"
@@ -5141,7 +5063,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 		}
 	}
@@ -5158,7 +5080,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -5222,7 +5144,7 @@
 				}
 				subsidized=yes
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes"  }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes"  }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -5235,7 +5157,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_logging_camp"
@@ -5325,7 +5247,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_logging_camp"
@@ -5364,7 +5286,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods={ "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_food_industry"
@@ -5377,7 +5299,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_furniture_manufactory"
@@ -5390,7 +5312,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_textile_mill"
@@ -5403,7 +5325,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods={ "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -5439,7 +5361,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_vineyard"
@@ -5471,7 +5393,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -5533,7 +5455,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_furniture_handcrafted_furniture" "pm_no_luxuries"  }
+				activate_production_methods = { "pm_main_furniture_handcrafted_furniture"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -5675,7 +5597,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_vineyard"
@@ -5820,7 +5742,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -5937,7 +5859,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -6105,7 +6027,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -6123,19 +6045,6 @@
 	s:STATE_WEST_AEGEAN_ISLANDS={
 		region_state:GRE={
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:GRE"
-						levels=1
-						region="STATE_WEST_AEGEAN_ISLANDS"
-					}
-				}
-				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_fishing_wharf_fishing_trawlers" }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
@@ -6146,7 +6055,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={  "pm_unrefrigerated" "pm_main_fishing_wharf_simple_fishing" }
+				activate_production_methods={  "pm_unrefrigerated" "pm_fishing_trawlers" }
 			}
 			create_building={
 				building="building_naval_administration"
@@ -6174,7 +6083,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 		}
 	}
@@ -6244,19 +6153,6 @@
 				activate_production_methods={ "pm_simple_farming" "pm_no_secondary" "pm_tools_disabled"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:GRE"
-						levels=1
-						region="STATE_ATTICA"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_fishing_trawlers" "pm_unrefrigerated"  }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
@@ -6267,7 +6163,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_fishing_trawlers" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_tobacco_plantation"
@@ -6351,7 +6247,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_no_luxury_clothes" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -6377,7 +6273,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_cotton_plantation"
@@ -6413,7 +6309,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_iron_mine_picks_and_shovels" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
+				activate_production_methods={ "pm_picks_and_shovels_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts"  }
 			}
 			create_building={
 				building="building_tobacco_plantation"
@@ -6469,7 +6365,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_food_bakery" "pm_disabled_distillery"  }
+				activate_production_methods = { "pm_main_food_bakery"  }
 			}
 			create_building={
 				building="building_cotton_plantation"
@@ -6495,7 +6391,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -6542,7 +6438,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods = { "pm_main_textile_handsewn_clothes" "pm_craftsman_sewing_textile_t0" }
+				activate_production_methods = { "pm_main_textile_handsewn_clothes" }
 			}
 			create_building={
 				building = "building_glassworks"
@@ -6562,7 +6458,7 @@
 				}
 				subsidized=yes
 				reserves=1
-				activate_production_methods = { "pm_main_glass_forest_glass" "pm_ceramics_glass_t0" }
+				activate_production_methods = { "pm_main_glass_forest_glass" }
 			}
 			create_building={
 				building="building_fishing_wharf"
@@ -6575,7 +6471,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_wheat_farm"
@@ -6626,7 +6522,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_food_bakery" "pm_disabled_distillery" }
+				activate_production_methods={ "pm_main_food_bakery" }
 			}
 			create_building={
 				building="building_furniture_manufactory"
@@ -6639,7 +6535,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" "pm_luxury_furniture_furniture_t0" }
+				activate_production_methods={ "pm_main_furniture_handcrafted_furniture" }
 			}
 			create_building={
 				building="building_paper_mill"
@@ -6682,7 +6578,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_simple_fishing" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
@@ -6736,19 +6632,6 @@
 				activate_production_methods={ "default_building_vineyard" "pm_road_carts"  }
 			}
 			create_building={
-				building="building_fishing_wharf_fishing_trawlers"
-				add_ownership={
-					building={
-						type="building_fishing_wharf_fishing_trawlers"
-						country="c:GRE"
-						levels=1
-						region="STATE_PELOPONNESE"
-					}
-				}
-				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_fishing_trawlers" "pm_unrefrigerated"  }
-			}
-			create_building={
 				building="building_fishing_wharf"
 				add_ownership={
 					building={
@@ -6759,7 +6642,7 @@
 					}
 				}
 				reserves=1
-				activate_production_methods={ "pm_main_fishing_wharf_simple_fishing" "pm_unrefrigerated"  }
+				activate_production_methods={ "pm_fishing_trawlers" "pm_unrefrigerated"  }
 			}
 			create_building={
 				building="building_port"
