@@ -513,6 +513,40 @@ reference" 5,137 (3); the invalid country handle 5,076 (8); `range directive use
 judged against this table and against the same session's control (§4 item 3): present in many of the eight → vanilla's; absent from all eight
 and from the control → ours until shown otherwise.
 
+**Game 1.15.3 baseline** (2026-12-08, the reference batch `20261207_120618_g1153-vanilla8`, eight vanilla centuries, FINDINGS F330; the full
+table is `error_classes.tsv` in that session folder: one line per class with its lines and the number of runs showing it, numbers of three or
+more digits normalised and the timestamp dropped; the 1.15.2 table also normalised handles and parentheses, so compare the two by a class's
+words, not by exact match). 389,820 lines over eight runs (29k–103k a run, about half 1.15.2's), 1,941 distinct shapes: 108 in all eight
+runs, 1,259 in one only.
+
+The large ones, by lines (runs of 8):
+- "Script system error!" 65,448 (8).
+- The spline flood 63,660 + 21,387 (7, 6).
+- The landlocked navy law 25,452 (7).
+- `'market' returned an invalid object` 15,321 (8).
+- The naval-battle loc quartet 12,313 each (8).
+- `Script location:` lines:
+  - `00_scripted_triggers.txt` 11,640 (7);
+  - `00_communism` 10,914 (8);
+  - `00_corn_laws:22` 3,680 (8);
+  - the treaty articles `21_no_tariffs` and `26_no_subventions:90` 2,700 each (8), `17_prohibit_trade_with_global_market:82` 2,106 (8);
+  - `conservative_party` 2,988 (3).
+- `has_law_or_variant … diplomatic_pact` with `00_diplomacy_values` 10,938 (5).
+- `'leader' returned an unset scope` 6,377 (8).
+- The invalid country handle 5,564 (8).
+- `range directive used, but no randomization` 3,332 (8).
+- `pdx_persistent_reader` "Failed to read key reference" 2,910 (2).
+- The interest-group leaders: Saxe-Weimar's landowners 3,904 (1).
+- The HQ travel-position lines (`hq.cpp`, "no coastal state controlled by …"), dozens of countries, 5–900 each.
+
+Since 1.15.2, by a class's words:
+- `00_fascism` almost vanishes: 31,040 (5) to one line, a playthrough's journal entry.
+- `Div/0 near 00_victoria_ip5_scripted_effects.txt:28` rises from 32 (8) to 473 (5). The file is byte-identical in 1.15.2 and 1.15.3, so
+  this is playthrough-dependent (the socialist-revolution journal entry).
+- Once per launch, a quartet: `Failed to find type '1' in '1.15'`, `Could not find promote for '1' in '1.15'`,
+  `Failed converting statement for '1.15'` and the loc string `MISSING_DLC_ENTRY`. Each is 10 lines over 10 launches (8), also in F325's and
+  F327's vanilla 1.15.3 runs: vanilla 1.15.3's own, read at load.
+
 A watch item, not a noise class: `Failed to create battle in <Front> due to 'land_battle_size'` (`battle_manager.cpp`) runs 0–4 a run
 in vanilla but reached thousands in a few runs of the ai_value-3^tier books. Judge it per batch: recurring across many runs of an
 arm could mean the arm fields armies too small to spawn battles.

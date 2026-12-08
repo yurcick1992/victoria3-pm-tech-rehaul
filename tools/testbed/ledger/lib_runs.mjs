@@ -50,6 +50,11 @@ import { createHash } from 'node:crypto';
 //   under their game version's name, for re-reading a session on the game it ran on: VANILLA_REF_1_13_11 (n=56, the reference until now) and
 //   VANILLA_REF_1_15_1 (n=16: F271's ten, run 22 of 20261109_005943, F272's five; pass the vanilla setup). ⚠ The 1.15.2 batch alternated
 //   with no mod arm, so VANILLA_WALL_REF is its own days only: a mod run's wall clock against it is DIRECTIONAL (§3.4).
+// ⭐ SINCE 2026-12-08 (the game 1.15.3 pass, ON_GAME_UPDATE §1 step 10; FINDINGS F330; the user: "Switch the reference"): the default
+//   references are vanilla 1.15.3's eight centuries (`20261207_120618_g1153-vanilla8`, n=8, save summary v22, the 19-tag yearly market feed).
+//   1.15.2's eight stay as VANILLA_REF_1_15_2. F325's and F327's two earlier vanilla 1.15.3 centuries (20261206_130808 run002,
+//   20261206_233043 run002, summaries before v22 and the eleven-tag feed) are not in it. Again no mod arm alternated: a mod run's wall clock
+//   against VANILLA_WALL_REF is DIRECTIONAL (§3.4).
 export const VANILLA_REF_1_13_11 = ['20260821_131149_vanilla-baseline-n16', '20260823_113218_vanilla-baseline-extra-n2',
   '20261020_121619_vanilla-now-n8', '20261020_222433_vanilla-now-n8-rest',
   '20261021_224949_alt-vanilla-canon-n16', '20261023_161802_alt-vanilla-canon-rest20',
@@ -57,8 +62,10 @@ export const VANILLA_REF_1_13_11 = ['20260821_131149_vanilla-baseline-n16', '202
 export const VANILLA_WALL_REF_1_13_11 = ['20261030_233342_alt-canon48-vanilla16'].join(',');
 export const VANILLA_REF_1_15_1 = ['20261112_113429_g1151-alt-vanilla10-canon10', '20261109_005943_g115-alt-canon24-vanilla24/run022_vanilla',
   '20261116_005659_g1151-alt-pmr15-vanilla5-canon5'].join(',');
-export const VANILLA_REF = ['20261119_210048_g1152-vanilla8'].join(',');
-export const VANILLA_WALL_REF = ['20261119_210048_g1152-vanilla8'].join(',');
+export const VANILLA_REF_1_15_2 = ['20261119_210048_g1152-vanilla8'].join(',');
+export const VANILLA_WALL_REF_1_15_2 = ['20261119_210048_g1152-vanilla8'].join(',');
+export const VANILLA_REF = ['20261207_120618_g1153-vanilla8'].join(',');
+export const VANILLA_WALL_REF = ['20261207_120618_g1153-vanilla8'].join(',');
 
 const parseDate = s => String(s || '').split('.').map(Number);
 const reached = (got, want) => {

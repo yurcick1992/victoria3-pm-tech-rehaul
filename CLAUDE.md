@@ -756,12 +756,16 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
 
 ## 3.5 References, pools and which runs count
 
-- **Vanilla references** (`tools/testbed/ledger/lib_runs.mjs`): since 2026-11-20 `VANILLA_REF` = `VANILLA_WALL_REF` = **vanilla 1.15.2's
-  eight centuries** (`20261119_210048_g1152-vanilla8`, F274; runs pool only within one game version), the default for every reading; the
-  batch alternated with no mod arm, so a mod run's wall clock against it is directional (§3.4). The older references keep their game version's
-  name for re-reading a session on the game it ran on: `VANILLA_REF_1_15_1` (n=16: F271's ten, run 22 of `20261109_005943`, F272's five) and
-  `VANILLA_REF_1_13_11` (n=56: the summer n=18 + the October n=6 + F249's n=16 + the n=48 batch's n=16) with `VANILLA_WALL_REF_1_13_11` (F264's
-  vanilla n=16). `config/measured_base_wages.json` is the same eight runs' wages since 2026-11-20.
+- **Vanilla references** (`tools/testbed/ledger/lib_runs.mjs`).
+  - **Today:** since 2026-12-08, `VANILLA_REF` = `VANILLA_WALL_REF` = **vanilla 1.15.3's eight centuries**
+    (`20261207_120618_g1153-vanilla8`, F330; save summary v22, the 19-tag yearly market feed). Runs pool only within one game version, and
+    this is the default for every reading. The batch alternated with no mod arm, so a mod run's wall clock against it is directional (§3.4).
+  - **Older references** keep their game version's name, for re-reading a session on the game it ran on:
+    - `VANILLA_REF_1_15_2` / `VANILLA_WALL_REF_1_15_2` (F274's eight, the reference from 2026-11-20 to 12-08);
+    - `VANILLA_REF_1_15_1` (n=16: F271's ten, run 22 of `20261109_005943`, F272's five);
+    - `VANILLA_REF_1_13_11` (n=56: the summer n=18 + the October n=6 + F249's n=16 + the n=48 batch's n=16), with
+      `VANILLA_WALL_REF_1_13_11` (F264's vanilla n=16).
+  - `config/measured_base_wages.json` is the same eight 1.15.3 runs' wages since 2026-12-08.
 - **The instrumented tags are eleven:** GBR · FRA · USA · PRU · NGF · GER · NET · BEL · UNL · RUS · JAP. `tools/testbed/ledger/lib_markets.mjs` is the ONE
   definition of the shortlist pool, the majors, the per-country members and the price-tracked markets. UNL (the United Netherlands) replaces NET and
   BEL where it forms. A market is named after its leader's adjective, so prices are keyed by TAG and resolved per run.

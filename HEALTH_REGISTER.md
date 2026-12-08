@@ -18,9 +18,9 @@ the others (the false-alarm test, to be re-run after every change to a rule). Pr
 **When it is read:** in the first-run report of every batch (TESTBED_OPERATIONS §8), so a break is seen after one century rather than after a
 whole batch, and in the ledger as one line, its violations listed under it. Not in any loss.
 
-**The reference** (§10.145 item 3): vanilla on the current game version. Today `VANILLA_REF` = vanilla 1.15.2's eight centuries stands in
-for game 1.15.3, which has two vanilla runs: read against the 1.15.2 eight, those two raise no violation in any metric (F328), as the user
-expected. Switch to 1.15.3's runs once there are about six.
+**The reference** (§10.145 item 3): vanilla on the current game version. Since 2026-12-08 `VANILLA_REF` = vanilla 1.15.3's eight centuries
+(`20261207_120618_g1153-vanilla8`, F330). Read against vanilla 1.15.2's eight, which stood in until then, they raise no violation in 31
+metrics, and neither did F325's and F327's two earlier 1.15.3 runs (F328). The hold-out test has not yet been re-run on the new reference.
 
 **Why its rules differ by metric** (§10.145 item 2): what a break looks like differs. A class of ship can vanish (absence); a good can be made
 at a sixth of vanilla's rate for decades (a ratio held over consecutive readings); a world total that vanilla holds within a few percent moves

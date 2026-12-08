@@ -27907,7 +27907,25 @@ mod-against-vanilla lines is read here.
   gaps here are of the size seed scatter makes.
 - Not pooled with F325's and F327's two vanilla 1.15.3 centuries. F327's vanilla pair had one of two runs past the barrier, in line with
   this 3 of 8.
-- Not the batch report (the ledger), the 1.15.3 error-noise baseline, the base-wage table or the `VANILLA_REF` move: these are owed and
-  wait for the user.
+- No batch report (the ledger): the user ruled none is needed for this batch (2026-12-08).
+
+**Added 2026-12-08: the re-baseline (ON_GAME_UPDATE §1 step 10; the user: "Switch the reference. No need for the ledger, but do the other
+stuff").**
+- **The references:** `VANILLA_REF` and `VANILLA_WALL_REF` (`tools/testbed/ledger/lib_runs.mjs`) are now this session's eight runs. 1.15.2's
+  eight stay as `VANILLA_REF_1_15_2` / `VANILLA_WALL_REF_1_15_2`. F325's and F327's two earlier 1.15.3 vanilla centuries are not pooled in:
+  they carry older summaries and the eleven-tag feed.
+- **The wage table:** `config/measured_base_wages.json` is regenerated from the eight runs (`measure_wage_share.mjs --write-wages`).
+  - Against 1.15.2's table, the 1840s and 1880 are within ±4% for the large countries (the Netherlands 0.89× in 1880, Belgium 1.08×, Germany
+    1.06×).
+  - The late wages are lower where the leaders depeasant later: Britain 0.71× in 1920 and 0.84× in 1935, Germany 0.83× and 0.67×, France
+    0.87× and 0.83×, the Netherlands 0.85× in 1935.
+  - The USA is 0.83× in 1920 but 1.19× in 1935; Russia 1.03–1.05×; Japan 0.93–0.97×.
+  - The table feeds the book generators' derived `wage_pct` and `target_be` (the "Recipe BE" of a debug name and the solvency lint, not the
+    game), so the next regeneration of any book shows drift there, as after F274's re-baseline (GAME_UPDATE_1_15_3 X41).
+- **The noise catalogue:** TESTBED_OPERATIONS §4.2 has a 1.15.3 baseline, with the full table as `error_classes.tsv` in the session folder.
+  - 389,820 lines over eight runs (about half 1.15.2's), 1,941 shapes: 108 in all eight runs, 1,259 in one only.
+  - No class in many runs is new to 1.15.3 except a once-per-launch load quartet (`Failed to find type '1' in '1.15'` and its three
+    companions), which F325's and F327's vanilla 1.15.3 runs also show.
+  - `Div/0 near 00_victoria_ip5_scripted_effects.txt:28` rises from 32 to 473 lines over a byte-identical file: playthrough-dependent.
 - The wall-clock clusters say "no listed bug observed", but on 1.15 the summaries cannot see fleet paths (L52), so that is not an
   observation.

@@ -27,7 +27,9 @@ Interface 10, Modding 8, Bugfixes 24.
   `C:\claude-code\vic3_game_1.15.3` (350 MB: `game\common`, `events`, `map_data`, `localization`, `gui`, `binaries\victoria3.exe` +
   `checksum.txt`, `launcher\launcher-settings.json` "1.15.3 (Ivan-Chai)", `binaries_hash.txt`). No `script_docs` dump; the exe strings stand in.
 - **X03** · T · the version boundary · DONE (ON_GAME_UPDATE §3): the last session on 1.15.2 is `20261206_104446_g1152-wage-probe4` (ended
-  11:07); no session has run on 1.15.3. Every vanilla reference is 1.15.2's until a 1.15.3 vanilla run replaces it.
+  11:07); no session has run on 1.15.3. Every vanilla reference is 1.15.2's until a 1.15.3 vanilla run replaces it. **Replaced 2026-12-08**
+  (step 10, F330): `VANILLA_REF`, `VANILLA_WALL_REF`, `measured_base_wages.json` and the noise catalogue are vanilla 1.15.3's eight
+  centuries `20261207_120618_g1153-vanilla8`.
 - **X04** · T · the intake · DONE: `node tools/game_diff.mjs C:\claude-code\vic3_game_1.15.2\game C:\claude-code\vic3_game_1.15.3\game` (1,709
   lines; the session's scratchpad). The good order (54), the pop types (15) and the interest groups (8) are unchanged: the save readers read
   1.15.3 saves as 1.15.2's. **40 of the 1.2 build's owned vanilla files changed** (byte comparison of the two trees): the amendments file,
