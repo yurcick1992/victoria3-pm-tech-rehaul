@@ -1409,6 +1409,10 @@ vanilla script can reach what we changed, so no class is cleared by its path (§
   GDP, U\*, hoarding? Do so."*): world GDP ÷ the same-version vanilla; U\* of the world, the USA, Britain and Germany at 1913 and the end; the
   leaders' pool ÷ GDP and the shortlist's hoard above half its GDP. Past the barrier, read them with `criteria.mjs --consensus all` and a per-run
   table.
+- **Every batch report walks goal tiers 2 and 3** (§3.0, §10.146; the user, 2026-12-08): each measure that trips (the 1836 start,
+  `health.mjs`'s build health, the other goal-tier-2 readings) is listed with its numbers and a proposed outcome — fix, re-reference or
+  accept at a recorded size — for the user to rule, and the ruling is recorded where the measure lives. A one-line "violations" entry in
+  the scorecard is not the report. The procedure: TESTBED_OPERATIONS §8.2.
 - **U\* is quoted as an absolute percentage with vanilla beside it** ("41.1% (vanilla 21.3%)"), never as the register's ×-vanilla ratio.
 - **A band is two-sided**: a reading above its upper bound is a miss ("above the band"), never "met"; a one-sided target says so.
 - **`target_be` is the "base-price break-even"** in prose (the field's name aside): derived from the recipe, never a target.
