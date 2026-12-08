@@ -115,6 +115,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
 | 10.146 | a material trip (beyond ~3σ AND the metric's own size floor) demands fix, re-reference, or acceptance at a recorded size (watched against it, an exception row); the 1836 start stays vanilla becomes a goal-tier-2 goal with four importance-ordered measures: world GDP 1837–1846 within ±3%, no new shortage in a major market 1836–1845, a good's 1837–38 output only when ≥ 1% of world goods value is at stake, the 1836 map | in force; the thresholds a proposal (F329); its reader queued until the vanilla 1.15.3 batch ends; porcelain silent in mod 1.1.3, trips (b) in the 1.2 books — the user's fix-or-accept |
 | 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion, for configs that break nothing else); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; research inside the industry-driven premise, entry grants free; narrative realism counts; a config judged on full runs, not early decades (item 8, the fleet-loop ruling, dropped as obsolete; item 2 holds only for AI configs that break nothing else) | in force (the record catching up; each item dated and quoted) |
+| 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2 | in force; not built (the debug number and the technology gate to ask) |
 
 ---
 
@@ -7419,3 +7420,47 @@ points here. Nothing in this section is new: it is the record catching up.
     (§10.118), continuations, and the 2+1 stop watcher's end of a config after a broken run all stand (the user, 2026-12-07, on a blunter
     first wording here, "full centuries, never cut short": *"This is wrong from many aspects. However, since the process seems to work,
     probably the actual wording is more adequate."*).
+
+## 10.148 — The sail fleets: a sail-to-steam switch on the t1 fishing and whaling rungs (2026-12-08)
+
+**The reading** (`1.2.d5.1` runs 1–4 against vanilla 1.15.2 runs 1–4, 1936.1.1, n = 4 each; BACKLOG B): sail trawlers 482–725 levels
+(vanilla 34–102), still growing every decade, steam trawlers 148–276 (vanilla 1,029–1,275); wooden whaling ships 110–157 (vanilla 1–9),
+steam whaling 53–97 (163–212); shipyards on basic shipbuilding 142–299 (vanilla 10–28), on metal 99–215 (438–685); clippers £39–54 in both
+arms, never dear; fish £22–24 (vanilla £17–18), the wharves' base-priced output £1.0–1.5M from about vanilla's level count (£2.4–3.1M). The
+cause is the book (§10.115, §10.126): output flat across the rungs (the steam rungs at 50 fish, and 20 oil + 10 meat, as the sail ones),
+equal value added at base prices, the sail rung cheaper (150 against 195 points) and on slots of its own, so sail fills first and never
+leaves.
+
+**The history** (Claude, from memory, not web-checked): steam trawlers took over the same North Sea banks the sailing smacks worked before
+they reached distant waters; what steam brought there was independence from the wind, the heavier otter trawl and several times the catch
+per crew. Sail fished widely into the 1910s and in remnant and auxiliary-engined fleets into the 1930s (Lowestoft and Brixham, the Grand
+Banks schooners, the French and Portuguese dory fleets). Sail whaling faded from the 1860s and was gone by the 1920s; the steam catcher
+with the harpoon cannon reached a new resource (the rorquals), which is the t2 rung's access story.
+
+**The options put** (2026-12-08): A, a switch on the t1 rung to vanilla's steam method, the t2 rung back to vanilla's output; B, no switch:
+steam better on t2 only and the sail rung's slot share cut, new capital going to steam and sail dying on price; C, a capstan / auxiliary
+motor secondary line on the sail rung. The user's concern with a switch: *"since the ships themselves are the capital investments, I'm very
+reluctant to make them upgrade for free"*; the user's own alternative was to shift cost from construction to operating inputs. Claude's
+answer: in these buildings the fleet already IS an operating input (sail spends £300 a week, 30% of its revenue at base prices, on 5
+clippers), so the building is the shore works and the boats are bought weekly; a switch to steam pays for steamers from its first week, out
+of the building's revenue before profit, so it is self-financed fleet replacement, not a free upgrade; only its timing is free (no lump).
+Claude leaned to B. Depletion of the sail whaling grounds was put and set aside: **not for 1.2** (the user: maybe in the distant future;
+hard to balance, and which owner of a shared deposit loses the level is unsolved).
+
+**The ruling** (the user, 2026-12-08: *"Ruling: going option A for both."* — fishing and whaling):
+1. **The t1 rung of the fishing wharf** (`building_fishing_wharf_fishing_trawlers`) gains a second main method, Steam Trawlers, on vanilla's
+   recipe: 100 fish for 5 steamers + 15 coal, vanilla's staffing (500 shopkeepers, 3,000 laborers, 1,000 machinists, 500 engineers: 5,000,
+   as the sail method), vanilla's pollution.
+2. **The t1 rung of the whaling station** (`building_whaling_station_wooden_whaling_ships`) gains Steam Whaling Ships on vanilla's recipe:
+   20 meat + 40 oil for 5 steamers + 20 coal, vanilla's staffing.
+3. **The t2 rungs** (`…_steam_trawlers`, `…_steam_whaling_ships`) return to the same vanilla recipes, so the ladder stays flat between the
+   two steam steps and the distant grounds are no worse than the near ones; their cost (195) and the t1 rungs' (150) are unchanged.
+4. Unchanged: the slots, the 1836 pair (no steam in 1836), the secondary lines, the t0 rungs.
+
+**What it departs from:** §10.115's flat output across the deposit tiers no longer holds between a t1 rung's sail and steam methods; it
+holds between t1's steam method and t2. **Predicted** (directional, §2.8): the sail fleets switch within a few years of the steam technology,
+faster than history; world fish and whale output rise toward vanilla's and their prices fall; clipper demand falls and the vanilla shipyards
+move to metal shipbuilding, which may bear on the shipyard problem (ROADMAP December plan, 1.2 work order item 3).
+
+**Open, to ask before building:** the book's debug number (§4.4); whether the switch is gated on the owner's technology (vanilla's
+`gantry_cranes`, tech era 3) or on the world's, as §10.124 item 1 put the tech-era-3+ same-acre steps of agriculture.
