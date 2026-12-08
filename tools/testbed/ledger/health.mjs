@@ -120,17 +120,37 @@ function worldMil(s, top5) {
   for (const [, c] of top5) { const m = milOf(c); if (m) for (const k in t) t[k] += m[k]; }
   return { world: { battalions: w.battalions, ships: w.ships, ship_hp: w.ship_hp }, top5: t, units: w.units, classes: w.ship_classes };
 }
+// USER-SANCTIONED EXCLUSIONS (health_exclusions.json, HEALTH_REGISTER.md 'Exclusions'; the user, 2026-12-08): an event episode the user has
+// ruled extraordinary is counted as one ('one') or dropped ('none'). Never applied without a 'ruled' line; every application is printed.
+const EXCL = (() => {
+  const f = path.join(HERE, 'health_exclusions.json'); if (!fs.existsSync(f)) return [];
+  const x = JSON.parse(fs.readFileSync(f, 'utf8')).exclusions || [];
+  for (const e of x) {
+    if (!e.ruled) throw new Error(`health_exclusions.json ${e.id}: no 'ruled' line - an exclusion is applied only when the user sanctioned it`);
+    if (!['one', 'none'].includes(e.treat)) throw new Error(`health_exclusions.json ${e.id}: treat must be 'one' or 'none', got ${e.treat}`);
+  }
+  return x;
+})();
+const EXCL_USED = new Map();                                  // id → { run, lines }
 function events(runDir) {
   const f = path.join(runDir, 'events.tsv'); if (!fs.existsSync(f)) return null;
+  const rel = path.relative(SES, runDir).replace(/\\/g, '/');
+  const mine = EXCL.filter(x => x.run === rel).map(x => ({ ...x, a: Date.parse(x.from + 'T00:00:00'), b: Date.parse(x.to + 'T23:59:59'), n: 0 }));
   const e = { wars: 0, bankruptcies: 0, civilwars: 0, secessions: 0 }; const lastBank = new Map();
   for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/).slice(1)) {
     const p = line.split('\t'); const k = p[1];
+    const hit = mine.find(x => x.event === k && x.country === p[2] && (d => d >= x.a && d <= x.b)(Date.parse(p[3])));
+    if (hit) { hit.n++; if (hit.treat === 'none' || hit.n > 1) continue; }
     if (k === 'WARSTART') e.wars++; else if (k === 'CIVILWARWON') e.civilwars++; else if (k === 'SECESSION') e.secessions++;
     else if (k === 'BANKRUPTCY') {                            // a chain with < 13 months between neighbours is one episode (TESTBED_METRICS §1)
       const d = Date.parse(p[3]); const prev = lastBank.get(p[2]);
       if (!(prev != null && Number.isFinite(d) && d - prev < 395 * 864e5)) e.bankruptcies++;
       lastBank.set(p[2], d);
     }
+  }
+  for (const x of mine) {
+    if (!x.n) throw new Error(`health_exclusions.json ${x.id}: matched no line of ${rel}/events.tsv - the exclusion is stale or mistyped`);
+    EXCL_USED.set(x.id, { run: rel, lines: x.n, treat: x.treat, what: `${x.event} ${x.country} ${x.from}…${x.to}` });
   }
   return e;
 }
@@ -175,7 +195,8 @@ function profile(rel) {
   const runDir = path.join(SES, rel);
   const cf = path.join(CACHE, rel.replace(/[\\/]/g, '__') + '.json');
   const idx = indexRun(runDir); const stamp = Object.values(idx).map(f => fs.statSync(f).mtimeMs).reduce((a, x) => Math.max(a, x), 0);
-  if (fs.existsSync(cf)) { const c = JSON.parse(fs.readFileSync(cf, 'utf8')); if (c.v === PROFILE_VERSION && c.stamp === stamp) return c; }
+  // the events are re-read on every call (cheap), so an exclusion added or removed applies without rebuilding the cached profile
+  if (fs.existsSync(cf)) { const c = JSON.parse(fs.readFileSync(cf, 'utf8')); if (c.v === PROFILE_VERSION && c.stamp === stamp) { c.events = events(runDir); return c; } }
   const p = { v: PROFILE_VERSION, stamp, run: rel, years: {} };
   for (const Y of DECADES) {
     const d = firstOf(idx, Y); if (!d) continue;
@@ -213,13 +234,14 @@ const METRICS = [
   // the army and the navy every decade from v22 runs on; a pre-v22 run reads 1936 alone (from its kept save), and the need is capped to it
   M('H01', 'battalions, world', { years: DECADES, get: y => val(y.mil, m => m.world.battalions), rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 2 }),
   M('H02', 'battalions, the top 5 by GDP', { years: DECADES, get: y => val(y.mil, m => m.top5.battalions), rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 2 }),
-  M('H03', 'warships\' hit points, world', { years: DECADES, get: y => val(y.mil, m => m.world.ship_hp), rule: 'ratio', lo: 0.7, hi: 1.5, sep: true, need: 2 }),
+  M('H03', 'warships\' hit points, world', { years: DECADES, get: y => val(y.mil, m => m.world.ship_hp), rule: 'ratio', lo: 0.65, hi: 1.5, sep: true, need: 2 }),   // lo 0.7 → 0.65 (2026-12-08, F330 hold-out)
   M('H04', 'warships\' hit points, the top 5 by GDP', { years: DECADES, get: y => val(y.mil, m => m.top5.ship_hp), rule: 'ratio', lo: 0.6, hi: 1.7, sep: true, need: 2 }),
   M('H05', 'unit types and ship classes in service, world', { years: [1906, 1936], each: y => val(y.mil, m => ({ ...prefix('unit ', m.units), ...prefix('ship ', m.classes) })), rule: 'absent', min: 1, floorMed: 5, n1min: 10 }),
   M('H06', 'supply ships available, world', { years: DECADES, get: y => y.supply, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 2 }),
   // ---- the economy's structure
-  M('H10', 'world output of each good (base-priced)', { years: DECADES, each: y => y.goods, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2, share: 0.005 }),
-  M('H11', 'world levels of each building type (a tiered industry as one)', { years: DECADES, each: y => y.bld, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2, floor: 50,
+  M('H10', 'world output of each good (base-priced)', { years: DECADES, each: y => y.goods, rule: 'ratio', lo: 1 / 4, hi: 4, sep: true, need: 2, share: 0.005 }),   // ⅓–3 → ¼–4 (2026-12-08, F330 hold-out)
+  M('H11', 'world levels of each building type (a tiered industry as one)', { years: DECADES, each: y => y.bld, rule: 'ratio', lo: 1 / 4, hi: 4, sep: true, need: 2, floor: 50,   // ⅓–3 → ¼–4 (2026-12-08, F330 hold-out); the tight list unchanged
+   
     tight: { building_shipyard: [0.5, 2], building_naval_logistics_center: [0.5, 2], building_construction_sector: [0.5, 2], building_port: [0.5, 2],
              building_railway: [0.5, 2], building_naval_administration: [0.5, 2], building_barrack: [0.5, 2], building_conscription_center: [0.5, 2],
              building_government_administration: [0.5, 2], building_university: [0.5, 2] } }),
@@ -228,12 +250,12 @@ const METRICS = [
   M('H14', 'infrastructure shortfall, world (% of usage)', { years: DECADES.filter(y => y >= 1866), get: y => y.infra_short, rule: 'diff', lo: -100, hi: 10, sep: true, need: 2 }),
   // vanilla's own top-5 electricity spreads tenfold by seed (137–3,109 in 1916): only a collapse or an explosion at the end is read
   M('H16', 'electricity output, the top 5 by GDP', { years: [1936], get: y => y.elec_top5, rule: 'ratio', lo: 0.2, hi: 5, sep: true, need: 1, floor: 500 }),
-  M('H17', 'private share of the world construction speed (pp)', { years: [1886, 1906, 1936], get: y => y.private_construction, rule: 'diff', lo: -20, hi: 20, sep: true, need: 1 }),
+  M('H17', 'private share of the world construction speed (pp)', { years: [1886, 1906, 1936], get: y => y.private_construction, rule: 'diff', lo: -20, hi: 20, sep: true, need: 2 }),   // need 1 → 2 (2026-12-08, F330 hold-out)
   M('H15', 'companies, world', { years: [1886, 1936], get: y => y.companies, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
   // ---- society
   M('H20', 'world population', { years: [1886, 1936], get: y => y.pop, rule: 'ratio', lo: 0.93, hi: 1.07, sep: true, need: 1 }),
   M('H21', 'standard of living, population-weighted world mean', { years: [1886, 1936], get: y => y.sol, rule: 'diff', lo: -2, hi: 2, sep: true, need: 1 }),
-  M('H22', 'literacy, population-weighted world mean (pp)', { years: [1886, 1936], get: y => y.lit, rule: 'diff', lo: -8, hi: 8, sep: true, need: 1 }),
+  M('H22', 'literacy, population-weighted world mean (pp)', { years: [1886, 1936], get: y => y.lit, rule: 'diff', lo: -8, hi: 8, sep: true, need: 2 }),   // need 1 → 2: 1886 and 1936 both (2026-12-08, F330 hold-out)
   M('H23', 'civil wars won and secessions per century', { run: p => p.events && p.events.civilwars + p.events.secessions, rule: 'excess', f: 2, floor: 10 }),
   // ---- money
   M('H30', 'bankruptcies per century (chains < 13 months as one)', { run: p => p.events?.bankruptcies, rule: 'excess', f: 2, floor: 10 }),
@@ -378,5 +400,10 @@ for (const spec of all('--arm')) {
   const runs = group(g); const arm = runs.map(profile);
   const bad = show(evaluate(arm, ref), `${label} (n = ${runs.length})`);
   json[label] = bad.map(r => ({ id: r.m.id, name: r.m.name, item: r.item, years: r.years }));
+}
+if (EXCL_USED.size) {
+  console.log('\n=== user-sanctioned exclusions applied (health_exclusions.json):');
+  for (const [id, u] of EXCL_USED) console.log(`  ${id}  ${u.run}: ${u.what} — ${u.lines} line(s) counted as ${u.treat === 'one' ? 'one event' : 'none'}`);
+  json.exclusions = Object.fromEntries(EXCL_USED);
 }
 if (argOf('--json', null)) fs.writeFileSync(argOf('--json'), JSON.stringify(json, null, 1));

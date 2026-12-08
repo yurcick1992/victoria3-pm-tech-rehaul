@@ -1,0 +1,16 @@
+{
+ "_comment": "USER-SANCTIONED EXCLUSIONS from the build-health register (HEALTH_REGISTER.md 'Exclusions'; the user, 2026-12-08: allow user-sanctioned exclusions in extraordinary circumstances). Only an entry with a 'ruled' line naming the user's decision is applied; health.mjs throws on one without it and prints every exclusion it applies. Today only telemetry events (events.tsv) can be excluded: 'treat' = 'one' counts the matching lines as a single event, 'none' drops them. Match: the run folder (session/runNNN_setup), the event kind, the country as events.tsv names it, and an inclusive date range.",
+ "exclusions": [
+  {
+   "id": "X1",
+   "run": "20261207_120618_g1153-vanilla8/run003_vanilla",
+   "event": "SECESSION",
+   "country": "Gwalior",
+   "from": "1892-11-03",
+   "to": "1915-04-05",
+   "treat": "one",
+   "reason": "One SECESSION of Gwalior logged every week for 22 years (1,170 lines); no other run of vanilla 1.15.2 or 1.15.3 repeats one country's secession more than 21 times (FINDINGS F330 addendum).",
+   "ruled": "2026-12-08, the user: \"exclude this Gwalior episode (or count it as one, or anything, your choice)\"; counted as one"
+  }
+ ]
+}

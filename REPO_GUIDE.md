@@ -2085,7 +2085,9 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   goal tier 3, the build-health register (BALANCE_FRAMEWORK §10.145, `HEALTH_REGISTER.md`, CLAUDE.md §3.6): about thirty checks of the army and
   the navy, every good, every building type, sector shares, population, money, the map, technology and the run itself, each with its own measure,
   reading years and rule (its table `METRICS` is the register's code side), against `VANILLA_REF` by default. Silent unless violated; `--all`
-  prints every check, `--holdout` plays each reference run against the others (the false-alarm test). Per-run profiles are cached in
+  prints every check, `--holdout` plays each reference run against the others (the false-alarm test). User-sanctioned exclusions (an event
+  episode counted as one or dropped) are read from `ledger/health_exclusions.json`: applied only with a `ruled` line, printed when applied, and
+  an entry that matches nothing throws (HEALTH_REGISTER "Exclusions"). Events are re-read on every call, outside the cache. Per-run profiles are cached in
   `ledger/out_health/cache/` (gitignored; `PROFILE_VERSION` invalidates them); a pre-v22 run's 1936 army and navy come from its kept final save,
   summarised once into `cache/kept/`. Traps: a craft rung carries VANILLA'S OWN KEY (`building_textile_mill`), so craft levels are weighted 0.1
   only in runs built from a config (`provenance.built_from_config`), never by key alone; sector shares are at market prices over goods producers

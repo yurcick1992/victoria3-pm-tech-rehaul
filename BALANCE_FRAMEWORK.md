@@ -117,6 +117,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion, for configs that break nothing else); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; research inside the industry-driven premise, entry grants free; narrative realism counts; a config judged on full runs, not early decades (item 8, the fleet-loop ruling, dropped as obsolete; item 2 holds only for AI configs that break nothing else) | in force (the record catching up; each item dated and quoted) |
 | 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2; the switch on the owner's technology, as vanilla | in force; built into `1.2.d6` (§10.149) |
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
+| 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior weekly secession counted as one | in force; built; the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 
 ---
 
@@ -7499,3 +7500,26 @@ Go on building this. Don't forget that it must incorporate 1.1.3 additions (both
    `pm_ai_value` (the two ports, new); `tech_ai_weights`' rule label and game (1.15.2 → 1.15.3, the weights unchanged); and the records
    (`_deposits`, `_port_weight`, `_book12`, `_debug_version`, the chain's prefixes and timestamps). The tree twin differs only in its timestamp.
 3. **Canonised before its runs** (§4.4; canonisation declares the main line, §10.109.5). Not measured.
+
+## 10.150 — The build-health rules on the vanilla 1.15.3 reference: five rules widened, user-sanctioned exclusions (2026-12-08)
+
+**The occasion.** The reference moved to vanilla 1.15.3's eight centuries (F330; the user: "Switch the reference"). The build-health
+hold-out test on it raised 9 false alarms in 6 of 8 one-run arms, against the bar of one in eight. Eight were seed scatter beyond rules
+fitted on 1.15.2's runs. The ninth was one country's secession logged every week for 22 years (Gwalior, 1,170 lines in run 3).
+
+**The rulings** (the user, 2026-12-08, on Claude's two proposals):
+1. **Five rules widened**: *"OK"*.
+   - H10 (each good's world output) and H11 (each building type's levels): ⅓–3 → ¼–4;
+   - H03 (warships' hit points, world): 0.7 → 0.65;
+   - H17 (private construction share) and H22 (world literacy): a breach must hold for two consecutive readings.
+2. **No general once-per-episode count for civil wars and secessions** (proposed by Claude). Instead, *"allow user-sanctioned exclusions in
+   extraordinary circumstances, and exclude this Gwalior episode (or count it as one, or anything, your choice)"*.
+   - Exclusions live in `tools/testbed/ledger/health_exclusions.json`, each with its `ruled` line, and are listed in HEALTH_REGISTER
+     "Exclusions".
+   - The Gwalior episode is X1, counted as one by Claude's choice.
+
+**Built and checked** (F330 addendum):
+- The hold-out raises 1 false alarm in 8 on 1.15.3 and none on 1.15.2.
+- F328's back-test arms still name every navy defect.
+- No longer named: `1.2.d3`'s electrics (one decade at 0.25×), `1.2.d5.2`'s transportation (0.28–0.31×) and `1.2.d3`'s rubber output
+  (0.33–0.39×).

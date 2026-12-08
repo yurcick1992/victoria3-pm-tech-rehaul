@@ -20,19 +20,31 @@ whole batch, and in the ledger as one line, its violations listed under it. Not 
 
 **The reference** (§10.145 item 3): vanilla on the current game version. Since 2026-12-08 `VANILLA_REF` = vanilla 1.15.3's eight centuries
 (`20261207_120618_g1153-vanilla8`, F330). Read against vanilla 1.15.2's eight, which stood in until then, they raise no violation in 31
-metrics, and neither did F325's and F327's two earlier 1.15.3 runs (F328). **The hold-out on the new reference (2026-12-08, F330) fails the bar.**
-- It raises 9 false alarms in 6 of the 8 one-run arms. Today's tool on 1.15.2's eight raises 1 (H10 silk).
-- 8 of the 9 are seed scatter beyond rules set on 1.15.2's runs:
-  - H10 luxury furniture: 4.3× in one run, 0.28× in another;
-  - H10 tea: 3–4×;
-  - H11 maize farms: 3.5×;
-  - H11 rubber plantations: 0.19× in 1896–1906;
-  - H03 warships' hit points: 0.68× in 1896–1906;
-  - H17: −21.5 pp in 1886;
-  - H22: +9.8 pp in 1886.
-- The ninth is a counting artefact: H23's 1,527 civil wars and secessions in run 3 are 1,170 weekly `SECESSION Gwalior` lines,
-  1892–1915.
-- No rule is changed until the user rules. Until then, read a one-run arm's violations with this in mind.
+metrics, and neither did F325's and F327's two earlier 1.15.3 runs (F328).
+
+**The hold-out on the new reference (2026-12-08, F330).** Under the rules as they stood, it raised 9 false alarms in 6 of the 8 one-run
+arms:
+- 8 were seed scatter beyond rules set on 1.15.2's runs: luxury furniture, tea, maize farms, rubber plantations, warships' hit points,
+  private construction (1886) and literacy (1886).
+- 1 was H23's weekly-logged Gwalior secession.
+
+The user ruled two changes the same day:
+- **Five rules widened:** H10 and H11 ⅓–3 → ¼–4; H03 0.7 → 0.65; H17 and H22 two consecutive readings.
+- **An exclusion:** user-sanctioned exclusions are allowed, and the Gwalior episode is counted as one (X1 below). The ruling: *"Count
+  secessions and civil wars once per country per episode"*: *"No. However, allow user-sanctioned exclusions in extraordinary circumstances,
+  and exclude this Gwalior episode"*.
+
+**The hold-out now:**
+- 1.15.3's eight raise 1 false alarm in 8 (H11 rubber plantations, 0.19× in 1896–1906); 1.15.2's eight raise none. The bar holds.
+- F328's back-test arms still name the navy:
+  - `1.2.d5.1` and `1.2.d3` against 1.15.2: warships' hit points, no dreadnought, steamers, naval logistics, synthetics, porcelain, and
+    `1.2.d5.1`'s railways;
+  - `1.2.d5.2` against 1.15.3: supply ships, steamers, naval logistics, railways, synthetics;
+  - mod 1.1.3: the military technology gap.
+- No longer named:
+  - `1.2.d3`'s electrics: 0.25× in 1926 alone, where two decades are needed;
+  - `1.2.d5.2`'s transportation: 0.28–0.31×;
+  - rubber output: 0.33–0.39×.
 
 **Why its rules differ by metric** (§10.145 item 2): what a break looks like differs. A class of ship can vanish (absence); a good can be made
 at a sixth of vanilla's rate for decades (a ratio held over consecutive readings); a world total that vanilla holds within a few percent moves
@@ -58,22 +70,22 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 |---|---|---|---|---|---|
 | **H01** | battalions, world | Σ combat units (summary v22 `military`) | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.5–2, sep, 2 consecutive (1 where only 1936 exists) | built |
 | **H02** | battalions, the top 5 by GDP | Σ over the top 5 | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.5–2, sep, 2 consecutive | built |
-| **H03** | warships, world | Σ hit points of the ships in owned fleets (hit points weigh a dreadnought above a frigate; the ownerless supply pool left out) | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.7–1.5, sep, 2 consecutive | built |
+| **H03** | warships, world | Σ hit points of the ships in owned fleets (hit points weigh a dreadnought above a frigate; the ownerless supply pool left out) | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio **0.65**–1.5, sep, 2 consecutive (0.7 until 2026-12-08) | built |
 | **H04** | warships, the top 5 by GDP | the same over the top 5 | decades (v22 runs; an older run 1936 alone, from its kept save) | ratio 0.6–1.7, sep, 2 consecutive | built |
 | **H05** | unit types and ship classes in service | per type, world count | 1906 (v22 runs), 1936 | absent (vanilla median ≥ 5; one-run arm: every vanilla run ≥ 10) | built |
 | **H06** | supply ships available, world | Σ the countries' available pools (summary v21; a kept save before) | decades (v21 runs; else 1936) | ratio 0.5–2, sep, 2 consecutive | built; `supply_ships.mjs` reads the tracked countries |
-| **H10** | world output of each good | `top_producers.<good>.world` × base price | decades | ratio 1/3–3, sep, 2 consecutive readings; a good under 0.5% of vanilla's output value is immaterial | built |
-| **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio 1/3–3, sep, 2 consecutive, vanilla median ≥ 50 levels; **0.5–2** for shipyards, naval logistics (a symptom of what is built by choice, never a cause: §10.147 item 6), naval administration, ports, railways, construction, barracks, conscription, administration, universities | built |
+| **H10** | world output of each good | `top_producers.<good>.world` × base price | decades | ratio **1/4–4**, sep, 2 consecutive readings (1/3–3 until 2026-12-08); a good under 0.5% of vanilla's output value is immaterial | built |
+| **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio **1/4–4**, sep, 2 consecutive, vanilla median ≥ 50 levels (1/3–3 until 2026-12-08); **0.5–2** for shipyards, naval logistics (a symptom of what is built by choice, never a cause: §10.147 item 6), naval administration, ports, railways, construction, barracks, conscription, administration, universities | built |
 | **H12** | sector shares of value added, world | goods producers' value added at market prices (`goods_sales − goods_cost`), by sector: agriculture, extraction, manufacturing, infrastructure, urban and services, subsistence | 1886, 1936 | diff ±10 pp, sep | built |
 | **H13** | the same, the top 10 by GDP | | 1886, 1936 | diff ±12 pp, sep | built |
 | **H14** | infrastructure shortfall, world | Σ max(0, usage − infrastructure) ÷ Σ usage over the states | 1866–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
 | **H16** | electricity output, the top 5 by GDP | Σ the top 5's `goods_out.electricity` (the world's is in H10) | 1936 | ratio 0.2–5, sep, vanilla median ≥ 500 (vanilla's own top 5 spread tenfold by seed: 137–3,109 in 1916, so earlier decades are not read) | built |
-| **H17** | private construction | the private queues' share of the world's construction speed, pp | 1886, 1906, 1936 | diff ±20 pp, sep | built |
+| **H17** | private construction | the private queues' share of the world's construction speed, pp | 1886, 1906, 1936 | diff ±20 pp, sep, **2 consecutive** (1 until 2026-12-08) | built |
 | **H15** | companies, world | count | 1886, 1936 | ratio 0.5–2, sep | built |
 | **H20** | world population | `world.population` | 1886, 1936 | ratio 0.93–1.07, sep | built |
 | **H21** | standard of living, world | population-weighted mean of `avg_sol` | 1886, 1936 | diff ±2, sep | built |
-| **H22** | literacy, world | population-weighted mean, pp | 1886, 1936 | diff ±8 pp, sep | built |
-| **H23** | civil wars won and secessions | telemetry events per run | the century | excess × 2, floor 10 | built |
+| **H22** | literacy, world | population-weighted mean, pp | 1886, 1936 | diff ±8 pp, sep, **2 consecutive** (both readings; 1 until 2026-12-08) | built |
+| **H23** | civil wars won and secessions | telemetry events per run | the century | excess × 2, floor 10; user-sanctioned exclusions applied (below) | built |
 | **H30** | bankruptcies | telemetry BANKRUPTCY events per run, a chain under 13 months one episode (TESTBED_METRICS §1) | the century | excess × 2, floor 10 | built |
 | **H31** | countries at their credit limit | share of world GDP in countries whose debt is ≥ 90% of their credit | 1856–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
 | **H32** | building subsidies | Σ subsidies ÷ Σ government expense, world, pp | 1886, 1906, 1936 | diff ±10 pp, sep | built |
@@ -102,6 +114,17 @@ and trips again if it grows past that size.
 | metric — item | accepted size | reason | ruled |
 |---|---|---|---|
 | (none yet) | | | |
+
+## Exclusions (user-sanctioned)
+
+The user, 2026-12-08: exclusions are allowed **in extraordinary circumstances, each sanctioned by the user**. They live in
+`tools/testbed/ledger/health_exclusions.json`, one entry per episode. `health.mjs` applies an entry only if it carries a `ruled` line,
+throws on an entry that matches nothing, and prints every exclusion it applies. Today only telemetry events can be excluded: counted as one
+event (`one`) or dropped (`none`).
+
+| id | run | what | treated as | reason | ruled |
+|---|---|---|---|---|---|
+| X1 | `20261207_120618_g1153-vanilla8/run003_vanilla` | `SECESSION` of Gwalior, 1892-11-03 … 1915-04-05: 1,170 lines, one a week | one event (H23) | no other run of vanilla 1.15.2 or 1.15.3 repeats one country's secession more than 21 times (F330) | 2026-12-08, the user; counted as one by Claude's choice, which the ruling left open |
 
 ## Changing a rule
 

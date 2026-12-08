@@ -27960,5 +27960,37 @@ Each alarm also lies outside the other seven runs' whole range, as every rule re
   multi-run arm rarely does by chance.
 - No rule is changed: the bounds, the `need` of the one-reading rules and a once-per-episode count for H23 are the user's decision
   (HEALTH_REGISTER "Changing a rule").
+
+**Added 2026-12-08: the rules widened and an exclusion, by the user's ruling.** The user declined a general once-per-episode count for H23:
+*"No. However, allow user-sanctioned exclusions in extraordinary circumstances, and exclude this Gwalior episode (or count it as one, or
+anything, your choice)"*. To the five wider rules: *"OK"*.
+
+**What was built** (HEALTH_REGISTER, `health.mjs`):
+- H10 and H11 ⅓–3 → ¼–4;
+- H03 0.7 → 0.65;
+- H17 and H22 need two consecutive readings;
+- `tools/testbed/ledger/health_exclusions.json` with X1, the Gwalior episode counted as one. It is applied only with a `ruled` line,
+  printed, and an entry matching nothing throws.
+
+**The hold-out now:** 1.15.3's eight raise 1 false alarm in 8 (H11 rubber plantations, 0.19× in 1896 and 1906, run 6); 1.15.2's eight raise
+none. X1 applies to 1,170 lines.
+
+**F328's back-test arms under the new rules:**
+- `1.2.d5.1` (n = 6) and `1.2.d3` (n = 10) against 1.15.2: 14 violations each, still naming:
+  - the navy: warships' hit points, no dreadnought, naval logistics centres, and `1.2.d5.1`'s steamers;
+  - synthetics and porcelain;
+  - `1.2.d5.1`'s railways and `1.2.d3`'s manufacturing share;
+  - the technologies nobody reaches.
+- `1.2.d5.2` on 1.15.3 (n = 1) against the new reference: supply ships, steamers, naval logistics, railways, synthetics. Its 1936 warships'
+  hit points read 0.70× of vanilla 1.15.3's: a pre-v22 run reads that one year only.
+- Mod 1.1.3 (n = 3) against the new reference: the military technology gap, now with seaplane tenders, aircraft carriers and light
+  cruisers absent as well.
+- Vanilla 1.15.3's two earlier runs: none.
+- **No longer named:**
+  - `1.2.d3`'s electrics: 0.25× in 1926 alone, where two decades are needed;
+  - `1.2.d5.2`'s transportation: 0.28–0.31× in 1906–1926, inside ¼;
+  - `1.2.d3`'s rubber output: 0.33–0.39×.
+
+  Each is weaker than the navy readings, which every navy check still separates.
 - The wall-clock clusters say "no listed bug observed", but on 1.15 the summaries cannot see fleet paths (L52), so that is not an
   observation.
