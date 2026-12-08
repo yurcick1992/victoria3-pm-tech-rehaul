@@ -797,7 +797,8 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 switch to vanilla's steam methods on the owner's `gantry_cranes`, and the steam rungs return to vanilla's recipe, 100 fish and 40 oil + 20 meat) and
 mod 1.1.3's two levers carried in (§10.144: the shipyard's AI base desire 3000, the industrial and modern ports' AI base value 20,000)
 (`node tools/make_book12.mjs --prefix d6 --name 1.2.d6 … --shipyard-ai 3000 --port-weight 20000 --sail-steam 1`, `1.2.d5.2`'s other flags). By
-field diff nothing else moves but records and `tech_ai_weights`' label (vanilla 1.15.3 moves no weight). Not measured.
+field diff nothing else moves but records and `tech_ai_weights`' label (vanilla 1.15.3 moves no weight). `mod/` and the deployed copy are its
+debug build (2026-12-08 10:35, "Version 1.2.d6"; every linter and the preflight pass), replacing the 1.1.3 release build. Not measured.
 
 **From 2026-11-29 to 12-08 the canon was the book `1.2.d5.2`
 (`config/mod_config.1.2.d5.2.json` + twin)** — sha256 prefix **`2e0771b630ce587d463c`** (the tree twin `af6d9128fe618becf266`), canonised before its runs
@@ -887,7 +888,7 @@ two of vanilla 1.15.3, the world's fleet support 0.86–0.94× vanilla's, Britai
 one commit, `75481a6f` (tag `v1.1.3`); the canon returned to `1.2.d5.2` in the next. The change note as published is
 `CHANGELOG_WORKSHOP/1.1.3.txt`: the user's edit says "AI-generated and then human-edited", and its testing section stands before "Not yet in
 1.1.3". The known issues as published drop the draft's shipyard line (the user: importance × severity too low once the world is near
-vanilla). `mod/` and the deployed copy are the 1.1.3 release build until the next default build.
+vanilla). `mod/` and the deployed copy were the 1.1.3 release build until `1.2.d6`'s debug build replaced them (2026-12-08).
 
 **The 1.15.1 canon (mod 1.1.1 and 1.1.2; kept as the record) is the named book
 `config/mod_config.g1151-canon-bz-dcu-ra-il-aw.json` + `config/tech_tree_options.g1151-canon-bz-dcu-ra-il-aw.json`** — sha256 prefix
