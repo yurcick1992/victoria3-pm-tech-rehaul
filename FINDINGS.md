@@ -476,6 +476,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F328 | The build-health register (goal tier 3) back-tested: one false alarm when each of vanilla 1.15.2's eight runs is checked against the other seven; vanilla 1.15.3 reads clean against 1.15.2; the 1.2 books' navy named by four checks (warships' hit points 0.58×, no dreadnought, steamers 0.15–0.23×, naval logistics 0.39–0.47×), none of them raised by mod 1.1.3; leads: porcelain 1846–56, railways under the profit-only method AI, synthetics, bankruptcies, literacy |
 | F329 | The 1836 start under its importance-ordered measures (§10.146): porcelain a sixth to a quarter of vanilla's world output from 1837 in both lines but only 0.5–0.6% of world goods value; mod 1.1.3 makes no new shortage in a major market against vanilla 1.15.3 (Belgian silk apart); `1.2.d5.1` makes porcelain short in the French, Prussian and American markets and luxury clothes in the Russian and Japanese; world GDP 1837–1846 within ±3% in both |
 | F330 | Vanilla 1.15.3 over eight centuries against vanilla 1.15.2's eight: world GDP 0.98× at the end (0.81–1.13), world U* 36.6% against 36.8%; Britain and Germany depeasant later (Britain under 5% in 1922 against 1915; Germany 10.5% against 2.8% at the end); the shortlist's pool 0.64 of its GDP against 0.41, the barrier in 3 of 8 runs against 4; industry prices 1935 ÷ 1900 0.94 against 0.89; build health clean in 31 metrics, the 1836 start no trip; play 165.8 against 167.6 min (different days) | 2026-12-08; vanilla 1.15.3 n = 8 against vanilla 1.15.2 n = 8, 1836–1936 |
+| F331 | `1.2.d6` over three centuries on 1.15.3: the navy mended (Britain's supply ships 14,277 against 18,377, no shipyard collapse); world GDP 1.03× (0.80, 1.03, 1.22), none past the barrier, no hoard, loss 10.76; Britain 2.8% and Germany 1.2% U* at the end; the first mod arm under goal tiers 2 and 3: the 1836 start trips 10 times (porcelain, luxury clothes: the tier-scaled luxury lines shrink the 1836 rungs' lines), build health 14 times (tech-era-5 military, railways 0.41–0.46×, synthetics 0.21–0.23×), six decision items D1–D6 | 2026-12-08; `1.2.d6` n = 3 against vanilla 1.15.3 n = 8, 1836–1936 |
 
 ---
 
@@ -27994,3 +27995,153 @@ none. X1 applies to 1,170 lines.
   Each is weaker than the navy readings, which every navy check still separates.
 - The wall-clock clusters say "no listed bug observed", but on 1.15 the summaries cannot see fleet paths (L52), so that is not an
   observation.
+
+---
+
+## F331 — `1.2.d6` OVER THREE CENTURIES ON GAME 1.15.3: THE NAVY IS MENDED (BRITAIN'S SUPPLY SHIPS 14,277 AT THE END AGAINST VANILLA'S 18,377, NEVER UNDER 1,000 AT THE END; NO SHIPYARD COLLAPSE), WORLD GDP 1.03× (RUNS 0.80, 1.03, 1.22), NONE PAST THE BARRIER, NO HOARD, LOSS 10.76; BRITAIN AND GERMANY END UNDER THEIR U\* AIMS (2.8%, 1.2%); THE FIRST MOD ARM UNDER GOAL TIERS 2 AND 3: THE 1836 START TRIPS 10 TIMES (PORCELAIN AND LUXURY CLOTHES, A DEFECT OF THE TIER-SCALED LUXURY LINES) AND BUILD HEALTH 14 TIMES (TECH-ERA-5 MILITARY, RAILWAYS 0.41–0.46×, SYNTHETICS 0.21–0.23×), EACH A DECISION ITEM (2026-12-08; sessions `20261208_104155_g1153-1.2.d6-n1` + `20261208_132758_g1153-1.2.d6-n2`, `{kind: config, config: config/mod_config.1.2.d6.json}` n = 3, 1836→1936.1.1, game 1.15.3)
+
+**Why it ran.** `1.2.d6` (`2223aa46`, §10.148, §10.149) is the first 1.2 book with the sail fleets' steam switch and mod 1.1.3's shipyard
+and port levers, and the first 1.2 book on game 1.15.3. The user, 2026-12-08: "go with n=1 on the newly-built config, let's see how it goes
+with supply ships and navy overall", then "Let this run finish, and then go with n=2 more. Then make a ledger and on the new n=3."
+
+**Arms and runs.**
+- **Arm:** `{kind: config, config: config/mod_config.1.2.d6.json}` × 3, fixed n, no stop watcher; the debug build `1.2.d6` (2026-12-08
+  10:35), rebuilt before each run.
+- **Runs:** all 3 usable, played 2026-12-08 10:41 → 19:08. The third run crashed at 1900.3.1 (an access violation, no symbols) and
+  resumed once from its own autosave; the other two ran clean. DLC 18 of 18 in every launch (L50). `preflight.ps1 -Session` PASSED on
+  both sessions.
+- **Reference:** vanilla 1.15.3's eight (`20261207_120618_g1153-vanilla8`, F330), played a day earlier and not alternated, so play time is
+  directional only.
+- **Method:** `fill_ledger.sh` over the three runs (the ledger, https://claude.ai/artifact/DZhQS6jpJdfJygsynRGGjY, copied into both
+  sessions as `REPORT.html`); `criteria.mjs --consensus all` (no run past the barrier, so this is also the ruled form's median; the 2+1
+  rule's divergence test does not apply to a fixed batch); `start_fidelity.mjs`, `health.mjs`, `supply_ships.mjs`; working scripts
+  over the save summaries for navy spending, fleet methods, 1840 luxury output, railways and infrastructure.
+
+**The register** (the end = 1932–1936; median of three, runs in brackets where they matter).
+
+| line | `1.2.d6` | vanilla 1.15.3 | aim |
+|---|---|---|---|
+| past the barrier | **0 of 3** (worst 0.06 · 0.18 · 0.27) | 3 of 8 | none |
+| world GDP ÷ vanilla, the end | **1.03×** (0.80, 1.03, 1.22) | 1.00 (0.85–1.15) | 0.90–1.00 |
+| world GDP by decade | 1846 0.96 · 1866 0.96 · 1886 0.91 · 1906 0.94 · 1926 0.93 · 1936 1.06 | — | 1886 in 0.79–1.01 |
+| U\* the USA, 1913 · end | 30.7% · 14.7% | 28.4% · 2.1% | 25% · 15% |
+| U\* Britain, 1913 · end | 20.3% · **2.8%** | 15.5% · 2.0% | 10% · 5% |
+| U\* Germany, 1913 · end | 26.1% · **1.2%** | 50.4% · 10.5% | 20% · 20% |
+| U\* the world, 1913 · end | 55.9% · 41.2% | 53.2% · 36.6% | 60% · 50% |
+| Britain under 5% U\* | never · since 1931 · since 1918 | 7 of 8, median 1922 | — |
+| Germany under 5% U\* | since 1925 · since 1917 · never | 4 of 8, median 1925 | — |
+| pool ÷ GDP, world · shortlist | 0.06 · **0.05** | 0.40 · 0.64 | — |
+| the shortlist's hoard above half its GDP | 0.000 | 0.255 | 0 |
+| industry prices 1935 ÷ 1900 | **0.88** | 0.94 | ≤ 0.75 |
+| T0, shortlist manufacturing, 1935 ÷ 1900s | 0.39, falling | — | 0 or falling |
+| T3 share of tiered workers | **27.9%** | — | the more the better |
+| old plants kept over a decade (in-market) | **75%**, shrinking | +26% growth | < 100%, shrinking |
+| loss | **10.76** (prices 6.04, T3 2.11) | 13.41 (its own register) | — |
+| W world · shortlist; the shortlist's GDP | 0.92× · 0.96×; 1.11× | — | — |
+
+- **Play:** 162 · 163 · 171 min (the third over both legs) against vanilla's 165.8, ×0.98, different days.
+- **Misplaced capital:** 33% of new capital in 1926–36, 21–33% by decade (mod only).
+- **Technology:** Britain 164 against 168 (military 47 against 54). The leader holds 55% · 36% · 42% of tech eras 3 · 4 · 5 at 1875 ·
+  1905 · 1936, against 63% · 51% · 62%.
+- **Red flags:** 174 problem market-years of 800 (147–177) against 159.5 (133–213). Japanese paper leads (a capacity lag, government
+  administration's demand), then supply failures with no domestic producer: Dutch silk, Japanese hardwood and engines, Dutch steel.
+
+**The navy** (the question the batch was for).
+- **Supply ships** (`supply_ships.mjs`, the available pool at the end, median):
+  - Britain **14,277** (11,053 · 15,834 · 14,277) against 18,377 (175–30,109); under 1,000 at the end in no run, and in 8 of 301
+    run-years against vanilla's 27 of 802;
+  - the USA 4,750 against 4,733; France 4,514 against 3,949; Germany 3,924 against 2,165; Japan 1,831 against 1,562.
+- **Shipyards** (Britain 1880 · 1906 · 1936): 18 · 27 · 52 against 20 · 48 · 77. Naval logistics centres 89 · 202 · 380 against
+  106 · 291 · 636. There is no 1860s collapse like `1.2.d5.2`'s (F325).
+- **Spending, % of GDP** (government upkeep of the naval bases and forts plus the naval logistics centres, from building profit):
+
+  | | run 1 | run 2 | vanilla median [range] |
+  |---|---|---|---|
+  | Britain 1896 | 5.3 | 4.9 | 4.9 [3.1–5.9] |
+  | Britain 1935 | 2.3 | 4.3 | 6.2 [3.6–8.9] |
+  | shortlist 1935 | 1.7 | 2.0 | 2.9 [2.1–3.6] |
+  | world 1935 | 1.5 | 1.4 | 1.6 [1.4–2.2] |
+
+  - In 1935 navy and supply take 4.7% and 6.8% of Britain's budget, against vanilla's 15.3%.
+  - Naval construction takes 0.4–1.4% of the shortlist's construction points, as vanilla's 0.5–1.1%.
+  - The army's share is near vanilla's (world 2.3% of GDP in 1935 against 3.3%).
+  - The earlier 1.2 books (`1.2.d5.1` ×6, `1.2.d5.2` ×1) spent the same total on the navy, but in a different place: little on supply
+    (Britain's logistics centres 0.02–0.4% of GDP in five of seven runs, against vanilla's 2–3%) and more on the naval bases (3.4–5.8%).
+    So navy spending does not explain those books' larger shortlist (n = 1–2 per reading, directional).
+- **Fishing and whaling (§10.148)** in 1936, levels by method:
+  - t1 fishing rung: steam 525 · 610 · 671, clippers 93 · 152 · 70.
+  - Sail-age fishing rung (simple fishing): 576–685.
+  - t2 steam trawlers: 390–478.
+  - Whaling: t1 steam 95 · 90 · 98, clippers 40 · 42 · 29; t2 78–119.
+  - Shipyards on basic shipbuilding 154–194 against vanilla's 33, on metal 272–405 against 516.
+
+**Goal tier 2: the 1836 start, 10 trips** (`start_fidelity.mjs`, all under measure (b), a new shortage in a major market 1836–1845).
+
+| market · good | short in, per run | vanilla's eight | share of the market's buy orders (vanilla) |
+|---|---|---|---|
+| French · porcelain | 1.0 · 1.0 · 1.0 | 0.0–0.1 | 0.66% |
+| Prussian · porcelain | 0.9 · 0.9 · 0.9 | 0.0 | 1.16% |
+| Austrian · porcelain | 1.0 · 1.0 · 1.0 | 0.0 | 1.13% |
+| American · porcelain | 1.0 · 0.9 · 0.9 | 0.0 | 0.90% |
+| Qing · porcelain | 1.0 · 1.0 · 1.0 | 0.0–0.4 | 5.21% |
+| Russian · luxury clothes | 0.8 · 0.6 · 0.5 | 0.0–0.3 | 1.70% |
+| Japanese · luxury clothes | 1.0 · 1.0 · 1.0 | 0.0–0.4 | 5.78% |
+| Brazilian · luxury clothes | 0.5 · 0.3 · 0.5 | 0.1–0.4 | 3.15% |
+| Persian · luxury clothes | 1.0 · 1.0 · 0.9 | 0.0–0.1 | 5.43% |
+| Persian · clippers | 1.0 · 1.0 · 0.9 | 0.0–0.3 | 0.74% |
+
+- **World output in 1840**, units a week, the three runs against vanilla's eight:
+  - porcelain 237 · 281 · 222 against 1,139–1,209;
+  - luxury clothes 2,851 · 2,517 · 2,792 against 4,344–4,847;
+  - luxury furniture 2,513–2,911 against 2,315–3,581;
+  - fine art 49–56 against 62–87.
+
+  China makes 114–169 porcelain against vanilla's 620–635.
+- **The cause of the porcelain and luxury-clothes trips is ours, by the emitted files.** The tier-scaled lines of §10.119 item 2 give each
+  rung the t2 rung's share of its own output. Vanilla's lines are a fixed amount per worker, so on the 1836 map's rungs the line shrinks:
+  - craft ceramics (`pm_ceramics_glass_t0`): 0.18 porcelain per 500-worker level, against vanilla's 10 per 5,000 workers (1.0 per 500);
+  - the t1 glassworks: 4 against 10;
+  - craft sewing (`pm_craftsman_sewing_textile_t0`): 0.58 luxury clothes per 500 workers, against 3;
+  - the t1 textile mill: 12.86 against 30.
+
+  Luxury furniture's line is not short. F329 saw the same shortages in `1.2.d5.1` and left the cause unread.
+- **The Persian clippers trip is not a change of ours.** Persia buys 0.16 clippers a week in 1840, against vanilla's 0.13–0.22, from the
+  same buildings (one fishing wharf, two ports, two naval forts) and makes none in either arm. It is a near-zero quantity over the 0.5%
+  value floor of a small market.
+
+**Goal tier 3: build health, 14 violations in 31 metrics** (`health.mjs`). The first run alone also tripped fertilizer
+output and rubber plantations (its VERDICT). At n = 3 they do not trip, because not every run lies outside vanilla's range (rubber output
+0.46× and plantations 0.46× in 1936).
+- **H05, units and ships in service, absent where every vanilla run has them:**
+  - high-tier marines in 1906 (vanilla median 38), which hang on landing craft, a tech-era-4 technology;
+  - in 1936 squad infantry (340), dreadnoughts (105), aircraft carriers (17), seaplane tenders (15) and light cruisers (35).
+- **H50, technologies anyone holds by 1936,** held in every vanilla run and none of ours, all tech era 5: NCO training, stormtroopers,
+  battleship technology, carrier technology (military), mass propaganda and antibiotics (society).
+- **H11 railways:** 0.41–0.46× of vanilla's world levels in 1916–1936 (0.56–0.70 before), in every run below vanilla's range.
+  - It runs through the 1.2 line: `1.2.d3` 1,875–3,518 levels in 1936 and `1.2.d5.1` 1,333–1,862, against vanilla 1.15.2's 3,418–5,020.
+    Mod 1.1.3 has 3,520–4,148.
+  - Infrastructure is not short. The world's shortfall is at or under vanilla's every decade (1936: 1.4% of usage against 2.0%), and
+    infrastructure covers usage 1.6–1.8 times over in both arms. Usage is 0.65–0.9× vanilla's, the producing buildings' levels 0.74–0.99×.
+- **H11 synthetics:** 0.23× and 0.21× of vanilla's levels in 1926 and 1936. The goods synthetics make (dye, silk, rubber) do not trip H10.
+
+**Decision items** (§10.146, TESTBED_OPERATIONS §8.2), each with a proposed outcome for the user to rule:
+
+| # | trip | proposed outcome | the attitude it assumes, and why |
+|---|---|---|---|
+| D1 | the 1836 start: porcelain (5 markets) and luxury clothes (4 markets) | **fix** | A defect of ours: §10.119 item 2's share rule shrinks the 1836 map's luxury lines to a fifth (crafts) and two fifths (t1) of vanilla's per worker. Proposed amendment: on t0 and t1 a line keeps its vanilla method's amount per worker, and from t2 up the share rule stands. The amendment needs the user's ruling. Measure (b) is the second most important measure of the 1836 goal (§10.132). |
+| D2 | the 1836 start: Persian clippers | **accept at a recorded size** (0.16 a week; vanilla 0.13–0.22) | Not ours; a value floor cannot tell a fraction of a unit from a market. Alternatively give (b) an absolute floor on the quantity, which is a change of the measure. |
+| D3 | H05 and H50: tech-era-5 military equipment and technologies (4 technologies, 6 unit and ship types) | **fix, already planned**: the military-tree boost of §10.142 for 1.2 | Undesirable and not minor: the armies and navies of 1936 are a generation behind vanilla's. Until the boost lands the trip stands. Neither re-reference nor accept fits a known gap with a planned fix. |
+| D4 | H50: mass propaganda and antibiotics | **re-reference** | By design tech era 5 arrives around and after 1936 (§2.2: the leader holds under half of t3 at 1936; here 42%). That nobody holds these two by 1936 follows from the research cut, so the mod's distribution is as acceptable as vanilla's. |
+| D5 | H11 railways, 0.41–0.46× from 1916 | **fix after a diagnosis** (none ruled explains it, so it is treated as ours until shown otherwise) | Infrastructure is not short, so the likeliest readings are a leaner demand for infrastructure or railways that pay less in the 1.2 economy (engines, the motor ladder, transportation's price). A railway's profit and its inputs' prices, 1.1.3 against `1.2.d6`, would tell them apart. If the diagnosis finds only the first, propose re-reference. |
+| D6 | H11 synthetics, 0.21–0.23× from 1926 | **re-reference** | The goods are supplied: dye, silk and rubber do not trip. Synthetics is one t1 rung, and its later recipes come with slower research. |
+
+**Confidence.** The navy readings and the start's cause: high for these runs, since every run agrees and the cause is read from the
+emitted files. World GDP and U\* by country: n = 3, directional (§2.9), with runs spread 0.80–1.22. The navy-spending comparison with the
+earlier books: n = 1–2 per reading. Railways' cause: not read.
+
+**What it does NOT say.**
+- That `1.2.d6`'s world is too large: the median 1.03× sits inside one spread of the aim, and the runs straddle vanilla's whole range.
+- Why the first run is the poorest. Germany forms only in 1893 there, but no reader separates that from the rest.
+- That the luxury lines' fix would end the start trips in every market: it is proposed, not built or measured.
+- Anything about the wall clock beyond direction: the vanilla runs played a day earlier.
+- That the third run's post-1900 path is the seed's own: it resumed from a crash.

@@ -263,10 +263,10 @@ grp('Do the tiers arrive on time?', 'A tier is defined by its anchor year: the t
   grp('Does the 1836 start stay vanilla? Is the build healthy?', 'Goal tier 2’s 1836 start (its four measures by importance) and goal tier 3’s build-health register: each silent unless something trips, which then demands a fix, a new reference or a recorded acceptance (§10.146).');
   if (ST) { const trips = Object.values(ST).flat();
     row('The 1836 start: world GDP 1837–1846, new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map',
-      `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>` + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>')) : ''),
+      `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>` + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
       'no trip', trips.length ? pill('bad', 'tripped') : pill('ok', 'clean'));
   } else notRead('The 1836 start', 'no trip', 'no start.json');
-  if (HE) { const v = Object.entries(HE).filter(([k]) => k !== 'holdout').flatMap(([, x]) => x);
+  if (HE) { const v = Object.entries(HE).filter(([k]) => k !== 'holdout' && k !== 'exclusions').flatMap(([, x]) => x);
     row('Build health: the army and the navy, every good, every building type, population, money, the map, technology, the error log, the dams (HEALTH_REGISTER.md)',
       `<b>${v.length ? v.length + ' violation' + (v.length > 1 ? 's' : '') : 'no violation'}</b>` + (v.length ? dim(v.slice(0, 12).map(x => esc(x.id + ' ' + x.name + (x.item ? ' — ' + String(x.item).slice(0, 80) : ''))).join('<br>') + (v.length > 12 ? '<br>… ' + (v.length - 12) + ' more' : '')) : ''),
       'no violation', v.length ? pill('bad', 'violated') : pill('ok', 'clean'));
