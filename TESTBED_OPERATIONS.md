@@ -808,15 +808,17 @@ diagnostic where it is computable; and any machine-load evidence used to set a r
   ledger's scorecard carries one line each ("no trip" / "no violation", or what tripped under it).
 - **A trip is a decision item, not a scorecard line** (§10.146; the user, 2026-12-08). The report of a batch does not end at the scorecard:
   every goal-tier-2 or goal-tier-3 measure that trips is listed in the reply and the finding, each with its own numbers and a PROPOSED
-  outcome — **fix** (a defect of ours: what to change), **re-reference** (the mod moves it on purpose or by its design: the mod's own
-  distribution becomes the reference, and the row of `HEALTH_REGISTER.md` or §3.3 says so), or **accept at a recorded size** (real, too
-  small to fix, not re-referenceable: an exception row with its size). The user rules each one; the ruling is recorded where the measure
+  outcome — **fix** (a defect of ours: what to change), **re-reference** (the user is indifferent: the mod's value is as acceptable as vanilla's,
+  whatever moved it; the mod's own distribution becomes the reference, and the row of `HEALTH_REGISTER.md` or §3.3 says so), or **accept
+  at a recorded size** (undesirable but too minor to act on, or not re-referenceable: an exception row with its size). Re-reference and
+  accept differ by the user's attitude, not by the cause (§10.146 item 6), so a proposal says which attitude it assumes. The user rules each one; the ruling is recorded where the measure
   lives (the register's row or its "accepted" table, the 1836 start's thresholds in §10.146) in the same pass. A trip left without an
   outcome trips again in every later batch and teaches the reader to skip the line.
 - **The first mod arms under the goal tiers** (from `1.2.d6`, 2026-12-08): every reference so far is vanilla's, fitted on vanilla's runs, so
   the first mod batches are expected to trip measures the mod moves by design (the navy's composition, steamers, synthetics, railways and
-  technologies nobody reaches were named on the back-test arms, F328, F330 addendum). Sort each trip: a design consequence → propose a
-  re-reference; something no ruling explains → treat as a defect until shown otherwise.
+  technologies nobody reaches were named on the back-test arms, F328, F330 addendum). Sort each trip: first whether it is a defect of ours (something
+  no ruling or design explains is treated as one until shown otherwise), then, if not, whether the new value looks as acceptable as
+  vanilla's (propose re-reference) or worse but minor (propose accept).
 
 ### 8.3 Every session gets a `VERDICT.md` — the deadline is the handover
 

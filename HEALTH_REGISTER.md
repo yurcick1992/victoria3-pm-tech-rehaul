@@ -106,10 +106,11 @@ broke something (proposed, not ruled).
 ## What a violation demands (§10.146)
 
 A violation is material by construction (each rule pairs a size floor with "every arm run outside the reference's whole range", the
-register's form of "beyond about 3σ"), so it demands one of three recorded outcomes: **fix** it; **re-reference** it (the mod's own
-distribution becomes the metric's reference, said in its row above); or **accept it at a recorded size**, for a deviation that is real, too
-small to fix and cannot be re-referenced. An accepted item keeps vanilla as its reference, is listed below with its size, reason and date,
-and trips again if it grows past that size.
+register's form of "beyond about 3σ"), so it demands one of three recorded outcomes: **fix** it; **re-reference** it (the user is
+indifferent: the mod's value is as acceptable as vanilla's, whatever moved it; the mod's own distribution becomes the metric's reference,
+said in its row above); or **accept it at a recorded size** (the deviation is undesirable but too minor to act on, or cannot be
+re-referenced). An accepted item keeps vanilla as its reference, is listed below with its size, reason and date, and trips again if it
+grows past that size. Re-reference and accept differ by the user's attitude, not by the deviation's cause (§10.146 item 6).
 
 | metric — item | accepted size | reason | ruled |
 |---|---|---|---|

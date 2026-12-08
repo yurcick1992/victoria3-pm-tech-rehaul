@@ -531,7 +531,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.143 | game 1.15.3's power-plant AI desire (the state's manufacturing levels × population, ≤ +8,000) held out: the power plant keeps vanilla 1.15.2's desire, since ours costs 4 × vanilla's and the dams compete with it (GAME_UPDATE_1_15_3 Q1) | in force; built (`emit_vanilla_refs.mjs` G8) |
 | 10.144 | mod 1.1.3 = the book `1.1.3.d1`: the 1.1 book + the shipyard's AI base desire 3000 + AI base value 20,000 on the Industrial and Modern Port methods | in force; released 2026-12-07 (tag `v1.1.3`) |
 | 10.145 | the goals in three goal tiers (a goal = a principle read by measures that may change): 1 the three principal goals and every reading of them, 2 automation paying under shortage, the technology census, misplaced capital, play time, 3 build health against the current vanilla, silent unless violated, each metric its own rule; the barrier a gate above them | in force (§3.0, §3.6); Tier 3's per-metric rules a proposal until reviewed (F328) |
-| 10.146 | a material trip (beyond ~3σ and the measure's own size floor) demands fix, re-reference or acceptance at a recorded size; the 1836 start a goal-tier-2 goal, its four measures in §10.132's order, tripping on importance | in force (§3.0, §3.3); the thresholds a proposal (F329) |
+| 10.146 | a material trip (beyond ~3σ and the measure's own size floor) demands fix, re-reference or acceptance at a recorded size (.6: re-reference when the user is indifferent to the new value, accept when it is undesirable but minor — an attitude, not a cause); the 1836 start a goal-tier-2 goal, its four measures in §10.132's order, tripping on importance | in force (§3.0, §3.3); the thresholds a proposal (F329) |
 | 10.147 | rulings until now only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs; labour exhaustion and hoarding are config defects; automation where labour is short, by state; the external-AI merge; naval logistics a symptom; no legacy-save code; research inside the industry premise, entry grants free; narrative realism counts; a config judged on full runs (item 8 dropped as obsolete) | in force (§2.5, §5.1, §5.4, §5.6) |
 | 10.148 | the sail fleets: a sail-to-steam switch on the t1 fishing and whaling rungs on vanilla's steam recipes, the t2 rungs back to the same; the fleet is an operating input, so the switch is self-financed; depletion not for 1.2; the owner's technology, as vanilla | in force; built into `1.2.d6` |
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, built on game 1.15.3 | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
@@ -556,9 +556,10 @@ shortened to "tier", which is a rung's (§2.3).
 
 **A material trip** of any goal's measure — beyond about 3σ of its reference AND beyond the measure's own size floor, both written per
 measure (sigma alone trips on trivial offsets wherever vanilla barely varies) — **demands one of three recorded outcomes** (§10.146): **fix**
-it; **re-reference** it (the mod's own distribution becomes that measure's reference); or **accept it at a recorded size** (for a deviation
-too small to fix that cannot be re-referenced: the reference stays, the item is an exception row watched against its accepted size, and it
-trips again if it grows).
+it; **re-reference** it (the user is indifferent: the mod's value is as acceptable as vanilla's, whether or not the mod moved it on
+purpose, and the mod's own distribution becomes that measure's reference); or **accept it at a recorded size** (the deviation is undesirable
+but too minor to act on, or the measure cannot be re-referenced by its nature: the reference stays, the item is an exception row watched
+against its accepted size, and it trips again if it grows). The two differ by the user's attitude, not by the cause (§10.146 item 6).
 
 ## 3.1 Expected divergences from vanilla
 
