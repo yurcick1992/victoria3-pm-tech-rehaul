@@ -20,7 +20,19 @@ whole batch, and in the ledger as one line, its violations listed under it. Not 
 
 **The reference** (§10.145 item 3): vanilla on the current game version. Since 2026-12-08 `VANILLA_REF` = vanilla 1.15.3's eight centuries
 (`20261207_120618_g1153-vanilla8`, F330). Read against vanilla 1.15.2's eight, which stood in until then, they raise no violation in 31
-metrics, and neither did F325's and F327's two earlier 1.15.3 runs (F328). The hold-out test has not yet been re-run on the new reference.
+metrics, and neither did F325's and F327's two earlier 1.15.3 runs (F328). **The hold-out on the new reference (2026-12-08, F330) fails the bar.**
+- It raises 9 false alarms in 6 of the 8 one-run arms. Today's tool on 1.15.2's eight raises 1 (H10 silk).
+- 8 of the 9 are seed scatter beyond rules set on 1.15.2's runs:
+  - H10 luxury furniture: 4.3× in one run, 0.28× in another;
+  - H10 tea: 3–4×;
+  - H11 maize farms: 3.5×;
+  - H11 rubber plantations: 0.19× in 1896–1906;
+  - H03 warships' hit points: 0.68× in 1896–1906;
+  - H17: −21.5 pp in 1886;
+  - H22: +9.8 pp in 1886.
+- The ninth is a counting artefact: H23's 1,527 civil wars and secessions in run 3 are 1,170 weekly `SECESSION Gwalior` lines,
+  1892–1915.
+- No rule is changed until the user rules. Until then, read a one-run arm's violations with this in mind.
 
 **Why its rules differ by metric** (§10.145 item 2): what a break looks like differs. A class of ship can vanish (absence); a good can be made
 at a sixth of vanilla's rate for decades (a ratio held over consecutive readings); a world total that vanilla holds within a few percent moves

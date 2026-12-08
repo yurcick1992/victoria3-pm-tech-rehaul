@@ -27927,5 +27927,38 @@ stuff").**
   - No class in many runs is new to 1.15.3 except a once-per-launch load quartet (`Failed to find type '1' in '1.15'` and its three
     companions), which F325's and F327's vanilla 1.15.3 runs also show.
   - `Div/0 near 00_victoria_ip5_scripted_effects.txt:28` rises from 32 to 473 lines over a byte-identical file: playthrough-dependent.
+
+**Added 2026-12-08: the build-health hold-out test on the new reference** (`health.mjs --holdout`: each of the eight runs read as a one-run
+arm against the other seven; the user's go-ahead "Yep, go on.").
+
+**The result.** It raises 9 false alarms in 6 of 8 one-run arms (runs 7 and 8 clean). The same tool on 1.15.2's eight raises 1 (H10 silk,
+run 5). F328's bar is one in eight.
+
+| check | run | reading | the rule |
+|---|---|---|---|
+| H10 luxury furniture | 1 | 4.31× / 3.93× the others' median in 1886 / 1896 | outside ⅓–3×, two decades |
+| H10 luxury furniture | 5 | 0.30× / 0.28× in 1926 / 1936 | the same |
+| H10 tea | 5 | 3.03× in 1906, 3.51× / 3.98× in 1926 / 1936 | the same |
+| H11 maize farms | 4 | 3.47× / 3.50× in 1916 / 1926 | the same |
+| H11 rubber plantations | 6 | 0.19× in 1896 and 1906 | the same |
+| H03 warships' hit points, world | 2 | 0.68× in 1896 and 1906 | outside 0.7–1.5×, two decades |
+| H17 private share of construction | 3 | −21.5 pp in 1886 | ±20 pp |
+| H22 literacy, world | 6 | +9.8 pp in 1886 | ±8 pp |
+| H23 civil wars won and secessions | 3 | 1,527 against the others' 381 | above 2× and the maximum |
+
+Each alarm also lies outside the other seven runs' whole range, as every rule requires.
+
+**What the alarms are.**
+- **Eight are seed scatter:** vanilla 1.15.3's own runs spread wider on these items than the rules allow. The rules were set and checked on
+  1.15.2's eight (an in-sample fit), so this is the first test of them on runs they were not fitted to.
+- **The ninth is a counting artefact.** Run 3's events carry 1,170 `SECESSION Gwalior` lines, one a week from 1892-11-03 to 1915-04-05. The
+  telemetry logs the event each time the game fires it. No other run of either version has more than 21 secessions of one country. Counted
+  once, run 3 would read about 360.
+
+**What it does NOT say.**
+- Not that any rule is wrong for a multi-run arm. With `sep` set, every run of an arm must lie beyond the whole reference range, which a
+  multi-run arm rarely does by chance.
+- No rule is changed: the bounds, the `need` of the one-reading rules and a once-per-episode count for H23 are the user's decision
+  (HEALTH_REGISTER "Changing a rule").
 - The wall-clock clusters say "no listed bug observed", but on 1.15 the summaries cannot see fleet paths (L52), so that is not an
   observation.
