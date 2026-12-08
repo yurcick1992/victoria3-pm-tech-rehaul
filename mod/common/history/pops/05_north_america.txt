@@ -1674,9 +1674,9 @@ POPS = {
 		region_state:MEX = {
 			create_pop = {
 				culture = mexican
-				size = 691486
+				size = 690486
 			}
-			create_pop = { pop_type = shopkeepers culture = mexican size = 30000 }   # craft rung workforce (emit_craft_start)
+			create_pop = { pop_type = shopkeepers culture = mexican size = 31000 }   # craft rung workforce (emit_craft_start)
 			create_pop = {
 				culture = mixtec
 				religion = catholic

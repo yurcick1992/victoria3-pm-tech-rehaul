@@ -14,6 +14,7 @@ company_sao_paulo_railway = {
 	extension_building_types = {
 		building_logging_camp
 		building_motor_industry
+		building_motor_industry_compound_engines
 		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
 	}
@@ -303,10 +304,16 @@ company_fundicao_ipanema = {
 		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
 		building_iron_mine
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_diesel_pump
 	}
 
 	extension_building_types = {
 		building_coal_mine
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_diesel_pump
 	}
 
 	possible_prestige_goods = {
@@ -396,6 +403,24 @@ company_fundicao_ipanema = {
 			}
 		}
 		building_iron_mine = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+		building_iron_mine_atmospheric_engine_pump = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+		building_iron_mine_condensing_engine_pump = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+		building_iron_mine_diesel_pump = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_MINAS_GERAIS
@@ -547,12 +572,24 @@ company_estanifera_llallagua = {
 
 	building_types = {
 		building_lead_mine
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_diesel_pump
 		building_copper_mine
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_diesel_pump
 	}
 
 	extension_building_types = {
 		building_iron_mine
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_diesel_pump
 		building_sulfur_mine
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_diesel_pump
 	}
 
 	potential = {
@@ -573,16 +610,39 @@ company_estanifera_llallagua = {
 			state_region = s:STATE_POTOSI
 			is_incorporated = yes
 		}
-		has_building_levels_in_state_region = {
-			region = STATE_POTOSI
-			building = building_lead_mine
-			levels >= 5
-			is_incorporated = yes
+		OR = {
+			has_building_levels_in_state_region = {
+				region = STATE_POTOSI
+				building = building_lead_mine
+				levels >= 5
+				is_incorporated = yes
+			}
+			has_building_levels_in_state_region = {
+				region = STATE_POTOSI
+				building = building_lead_mine_atmospheric_engine_pump
+				levels >= 5
+				is_incorporated = yes
+			}
+			has_building_levels_in_state_region = {
+				region = STATE_POTOSI
+				building = building_lead_mine_condensing_engine_pump
+				levels >= 5
+				is_incorporated = yes
+			}
+			has_building_levels_in_state_region = {
+				region = STATE_POTOSI
+				building = building_lead_mine_diesel_pump
+				levels >= 5
+				is_incorporated = yes
+			}
 		}
 	}
 
 	prosperity_modifier = {
 		building_lead_mine_throughput_add = 0.1
+		building_lead_mine_atmospheric_engine_pump_throughput_add = 0.1
+		building_lead_mine_condensing_engine_pump_throughput_add = 0.1
+		building_lead_mine_diesel_pump_throughput_add = 0.1
 		interest_group_ig_industrialists_pol_str_mult = 0.15
 	}
 
@@ -595,6 +655,24 @@ company_estanifera_llallagua = {
 
 	ai_construction_targets = {
 		building_lead_mine = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_POTOSI
+			}
+		}
+		building_lead_mine_atmospheric_engine_pump = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_POTOSI
+			}
+		}
+		building_lead_mine_condensing_engine_pump = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_POTOSI
+			}
+		}
+		building_lead_mine_diesel_pump = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_POTOSI
@@ -754,9 +832,13 @@ company_electricidad_de_caracas = {
 
 	extension_building_types = {
 		building_motor_industry
+		building_motor_industry_compound_engines
 		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
 		building_coal_mine
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_diesel_pump
 	}
 
 	potential = {
@@ -828,7 +910,11 @@ company_cordoba_railway = {
 
 	extension_building_types = {
 		building_coal_mine
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_diesel_pump
 		building_motor_industry
+		building_motor_industry_compound_engines
 		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
 	}
@@ -907,7 +993,13 @@ company_eea = {
 
 	extension_building_types = {
 		building_coal_mine
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_diesel_pump
 		building_copper_mine
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_diesel_pump
 	}
 
 	potential = {
