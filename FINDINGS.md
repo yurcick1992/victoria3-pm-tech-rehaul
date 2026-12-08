@@ -475,6 +475,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F327 | The shipyard fix `1.1.3.d1` over three centuries against vanilla 1.15.3's two: the world's staffed shipyards, steam ports and supply ships end at 0.86–0.94× vanilla's on the median (shipyard levels 0.83×); Britain builds about half of vanilla's fleet support (staffed shipyards 42 against 86, supply ships 21,486 against 40,986 in 1935) yet runs under 1,000 available supply ships in only 2 / 3 / 6 years (vanilla 2 / 1); the USA about 0.65× vanilla's supply ships; world GDP 1.12× vanilla 1.15.3's at the same world U* (about 33%); the shortlist hoards about twice vanilla's (0.55–0.78 of its GDP above half, against 0.19–0.37) and all three mod runs are past the barrier, vanilla 1.15.3 one of two; play ×1.048; errors vanilla's | 2026-12-07; 2 + 1 × 1836–1936, game 1.15.3 |
 | F328 | The build-health register (goal tier 3) back-tested: one false alarm when each of vanilla 1.15.2's eight runs is checked against the other seven; vanilla 1.15.3 reads clean against 1.15.2; the 1.2 books' navy named by four checks (warships' hit points 0.58×, no dreadnought, steamers 0.15–0.23×, naval logistics 0.39–0.47×), none of them raised by mod 1.1.3; leads: porcelain 1846–56, railways under the profit-only method AI, synthetics, bankruptcies, literacy |
 | F329 | The 1836 start under its importance-ordered measures (§10.146): porcelain a sixth to a quarter of vanilla's world output from 1837 in both lines but only 0.5–0.6% of world goods value; mod 1.1.3 makes no new shortage in a major market against vanilla 1.15.3 (Belgian silk apart); `1.2.d5.1` makes porcelain short in the French, Prussian and American markets and luxury clothes in the Russian and Japanese; world GDP 1837–1846 within ±3% in both |
+| F330 | Vanilla 1.15.3 over eight centuries against vanilla 1.15.2's eight: world GDP 0.98× at the end (0.81–1.13), world U* 36.6% against 36.8%; Britain and Germany depeasant later (Britain under 5% in 1922 against 1915; Germany 10.5% against 2.8% at the end); the shortlist's pool 0.64 of its GDP against 0.41, the barrier in 3 of 8 runs against 4; industry prices 1935 ÷ 1900 0.94 against 0.89; build health clean in 31 metrics, the 1836 start no trip; play 165.8 against 167.6 min (different days) | 2026-12-08; vanilla 1.15.3 n = 8 against vanilla 1.15.2 n = 8, 1836–1936 |
 
 ---
 
@@ -27812,3 +27813,101 @@ the map floor, the eight hold-out arms trip nothing; `1.2.d5.1` (n = 6) trips th
 American markets, luxury clothes in the Russian and Japanese), its first run alone the three porcelain ones and luxury clothes' 1837 output
 (1.00% of world goods value at stake, on the line); mod 1.1.3 trips nothing. China's market enters the yearly feed from the next batch
 (`WIDE_FEED_EXTRA_TAGS`), so no run yet reads it.
+
+## F330 — VANILLA 1.15.3 OVER EIGHT CENTURIES IS VANILLA 1.15.2'S WORLD: WORLD GDP 0.98× AT THE END (RUNS 0.81–1.13), WORLD U\* 36.6% AGAINST 36.8%; ITS LEADERS DEPEASANT LATER (BRITAIN UNDER 5% U\* IN 1922 AGAINST 1915, GERMANY 10.5% AGAINST 2.8% AT THE END) AND THE SHORTLIST HOARDS MORE (POOL 0.64 OF ITS GDP AGAINST 0.41), THE BARRIER IN 3 OF 8 RUNS AGAINST 4; INDUSTRY PRICES FALL LESS (0.94 AGAINST 0.89); BUILD HEALTH CLEAN, THE 1836 START NO TRIP; PLAY ABOUT THE SAME (2026-12-08; session `20261207_120618_g1153-vanilla8`, vanilla 1.15.3 + telemetry n=8, 1836→1936.1.1, game 1.15.3)
+
+**Why it ran.** This is the vanilla reference batch of the game 1.15.3 pass (ON_GAME_UPDATE §1 step 10). It is to 1.15.3 what F274 was to
+1.15.2. The user, 2026-12-07: "Go with n=8 on vanilla 1.15.3." It was restarted once the other session's measurement changes were committed
+(save summary v22 with the army and navy by unit type; the yearly market feed over 19 tags). No mod arm ran, so none of the register's
+mod-against-vanilla lines is read here.
+
+**Arms and runs.**
+- **Arm:** `{kind: control}` × 8, 1836 → 1936.1.1, yearly autosaves, fixed n.
+- **Runs:** all 8 usable; launched 2026-12-07 12:06, `SCHEDULE DONE` 2026-12-08 10:34.
+- **Crashes:** two game deaths, each resumed once from the run's own autosaves: run 4 at 1890.3.1 and run 5 at 1860.3.1.
+- **DLC:** all 10 launches mounted all 18 (L50 PASS).
+- **Preflight:** `preflight.ps1 -Session` PASSED (L20 warning only).
+- **Void predecessors:** `20261207_111509` (L50) and `20261207_112722` (stopped by the user).
+- **Reference:** vanilla 1.15.2's eight (`20261119_210048_g1152-vanilla8`, F274, today's `VANILLA_REF`).
+- **Not pooled here:** F325's and F327's two vanilla 1.15.3 centuries (which would make n = 10).
+- **Method:** `criteria.mjs --consensus all` on each set, with the same register read on 1.15.2 against itself for its own levels, plus
+  `health.mjs --all`, `start_fidelity.mjs --all`, `supply_ships.mjs`, `tech_census.mjs` and `wall_clusters.mjs`. Medians of all runs; the
+  end is the 1932–1936 mean.
+
+**Predictions** (written into the schedule before the run):
+- world GDP at the end within ±5% of 1.15.2's;
+- world U\* within 3 pp of 36.8%;
+- the shortlist's pool about 0.4 of its GDP;
+- past the barrier in at most a third of runs;
+- industry-output prices 1935 ÷ 1900 about 0.89–0.91;
+- each century 2 h 40 – 3 h 20 of play.
+
+**Result.**
+
+| | vanilla 1.15.3 | vanilla 1.15.2 |
+|---|---|---|
+| world GDP at the end ÷ 1.15.2's median | **0.98×** (runs 0.81, 0.92, 0.94, 0.97, 0.98, 1.06, 1.07, 1.13) | 1.00 (0.89–1.14) |
+| world GDP by decade ÷ 1.15.2 | 1846 1.00 · 1866 1.03 · 1886 0.99 · 1906 0.97 · 1926 1.00 · 1936 0.95 | — |
+| U\* the world, 1913 · end | 53.2% · **36.6%** | 53.0% · 36.8% |
+| U\* the USA, 1913 · end | 28.4% · 2.1% | 28.8% · 1.1% |
+| U\* Britain, 1913 · end | **15.5%** · 2.0% | 4.9% · 0.6% |
+| U\* Germany, 1913 · end | **50.4%** · **10.5%** | 38.3% · 2.8% |
+| the shortlist's U\*, 1913 · end | 32.9% · 9.0% | 29.7% · 9.2% |
+| Britain under 5% U\* | 7 of 8 runs, median 1922 (1903–1933) | 8 of 8, median 1915 (1901–1924) |
+| the USA under 5% U\* | 7 of 8 runs, median 1925 | 6 of 8, median 1925 |
+| Germany under 5% U\* | 4 of 8 runs, median 1925 | 4 of 8, median 1929 |
+| pool ÷ GDP (H), world · shortlist | 0.40 · **0.64** | 0.28 · 0.41 |
+| the shortlist's hoard above half its GDP | 0.255 | 0.163 |
+| members of ≥ 2% of world GDP with a pool above 0.5 GDP, 1935–36 | 1 | 1.5 |
+| past the barrier | **3 of 8** (Britain 2.34 and 2.51, the USA 1.03) | 4 of 8 (all Britain) |
+| industry-output prices 1935 ÷ 1900 | **0.94** | 0.89 |
+| W world · shortlist ÷ 1.15.2 | 1.03 · 1.05; the shortlist's GDP 1.09× | — |
+| play, clusters 1 + 2 | 165.8 min (7 normal, 1 slowed) | 167.6 min |
+
+- **Build health** (`health.mjs`, goal tier 3) against 1.15.2: no violation in 31 metrics. In 1936:
+  - battalions, world 1.03×;
+  - warships' hit points, world 0.97×, the top five by GDP 1.09×.
+- **The 1836 start** (`start_fidelity.mjs`): no trip.
+  - World GDP is within +0.6% / −0.4% / +0.5% of 1.15.2's at 1837 / 1841 / 1846.
+  - Every shortage listed is also vanilla 1.15.2's, at a similar share of readings.
+  - The eight markets the 1.15.2 feed did not carry (China, Austria, Brazil, Mexico, Spain, Persia, the Ottomans, Italy) are not judged:
+    their 1.15.3 lines are the first of their kind. The reader warns that this goal is meant to be read on the same game version (F329).
+- **Supply ships** (`supply_ships.mjs`, available pool at the end, median):
+  - Britain 18,377 against 13,874, under 1,000 at the end in 1 of 8 runs (run 4: 175) and in 27 of its 802 run-years;
+  - the USA 4,733 against 4,323;
+  - France 3,949 against 1,957;
+  - Germany 2,165 against 3,565;
+  - Japan 1,562 against 717;
+  - Britain's shipyards 77 levels in 1936 against 53.
+
+  1.15.2's per-year counts are not read: its summaries are older than v21, so it has the end state only.
+- **Technology** (`tech_census.mjs`): the majors at the end are within a few technologies of 1.15.2's: Britain 168.3 against 169.3, the
+  USA 161.9 against 167.5, Germany 163.8 against 168.3. The leader holds 62.5% of tech era 3 in 1875 (1.15.2: 55.0%), 51.3% of tech era 4
+  in 1905 (51.3%) and 61.5% of tech era 5 at the end (69.2%).
+- **The predictions:**
+  - world GDP: right (−2%);
+  - world U\*: right (−0.2 pp);
+  - the shortlist's pool: wrong (0.64, not about 0.4);
+  - the barrier: right at the edge (3 of 8, just over a third);
+  - industry prices: wrong (0.94, outside 0.89–0.91);
+  - play time: right.
+
+**Confidence.**
+- **World GDP and world U\*:** the same as 1.15.2's well inside both versions' run spreads, so they are no version effect at n = 8.
+- **The leaders' later depeasantation and the higher hoard:** directional. They are consistent with each other (Britain fully employed
+  later, yet with a pool of 2.34 and 2.51 GDP in its two past-the-barrier runs), but not established by eight runs. F274's
+  own three-run reading reversed at n = 8. Single countries scatter widely between runs (Britain goes under 5% U\* anywhere from 1903 to
+  1933 here).
+- **Industry prices:** a gap of 0.05 against the line's spread of 0.042 (§10.128). That is about one spread, a weak direction.
+- **Play time:** directional only (different days, F248/F249).
+
+**What it does NOT say.**
+- Nothing about any mod book on 1.15.3: no mod arm ran.
+- Not which 1.15.3 change, if any, moves the leaders' depeasantation or the hoard. 1.15.3 is a hotfix (GAME_UPDATE_1_15_3), and the
+  gaps here are of the size seed scatter makes.
+- Not pooled with F325's and F327's two vanilla 1.15.3 centuries. F327's vanilla pair had one of two runs past the barrier, in line with
+  this 3 of 8.
+- Not the batch report (the ledger), the 1.15.3 error-noise baseline, the base-wage table or the `VANILLA_REF` move: these are owed and
+  wait for the user.
+- The wall-clock clusters say "no listed bug observed", but on 1.15 the summaries cannot see fleet paths (L52), so that is not an
+  observation.
