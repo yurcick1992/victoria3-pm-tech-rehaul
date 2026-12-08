@@ -1,0 +1,79 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d6-n2",
+  "_why": "TWO MORE CENTURIES OF 1.2.d6 (BALANCE_FRAMEWORK §10.148, §10.149), the same book as 20261208_104155_g1153-1.2.d6-n1, so the three pool to n = 3 for the ledger. The user, 2026-12-08: \"Let this run finish, and then go with n=2 more. Then make a ledger and on the new n=3.\"",
+  "_arms": "d6 = {kind: config, config: config/mod_config.1.2.d6.json} (sha256 2223aa4623747fc5eec1, the canon since 2026-12-08; field diff against 1.2.d5.2: the two steam rungs on vanilla's recipe, the two switch tiers, the shipyard override 2000 -> 3000, the two port weights, records), its debug build + telemetry.",
+  "_comparison": "pooled with 20261208_104155_g1153-1.2.d6-n1 (n = 3) against vanilla 1.15.3's eight centuries (20261207_120618_g1153-vanilla8); the ledger on the three. Readings as in the first session: supply ships, shipyards, ports, the navy and build health, fishing and whaling by rung and method, world GDP, U* and the hoard.",
+  "_predictions": {
+    "loads": "PM_TECH_REHAUL: init OK (1.2.d6) with no WARN; the version line reads 1.15.3",
+    "sail_fleets": "sail trawlers and wooden whalers switch to steam within about ten years of gantry cranes in the countries that hold it; by 1936 the sail method on at most a third of the t1 levels (1.2.d5.1: sail outnumbered steam about 3:1 and kept growing); shipyard levels on basic shipbuilding far fewer than 1.2.d5.1's 142-299 in 1936, toward vanilla's 10-28",
+    "ports": "Britain's ports off the basic method within a few years of gantry cranes, as in 1.1.3.d1",
+    "shipyards": "Britain's shipyards 1906 and 1936 near 1.1.3.d1's (22 and 47) or above, against vanilla 1.15.3's medians 48 and 77; no 1860s collapse like 1.2.d5.2's (5 in 1880)",
+    "supply_ships": "as run 1 of 20261208_104155 (Britain's pool never under 1,000; no 1860s shipyard collapse), Britain's shipyards about half of vanilla's from 1890; direction only",
+    "fish": "fish output toward vanilla's and the fish price down from 1.2.d5.1's about 23 toward vanilla's about 17-18",
+    "gdp": "world GDP about where 1.2.d5.1 ran (0.94 x vanilla 1.15.2), a little up from the cheaper fish and whale oil; direction only (n = 1)",
+    "game": "about 3 hours"
+  },
+  "_stop_rule": "none: a fixed n = 2, every run played; no stop watcher.",
+  "_cost": "2 x 1836 -> 1936, about 6 hours",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Filter error.log by POSITION from the run's own first line; judge every class against a vanilla 1.15.3 run (CLAUDE.md §2.12).",
+    "VANILLA_REF in lib_runs.mjs is still 1.15.2's: read the arm against 20261207_120618_g1153-vanilla8 by name."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d6": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d6",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6",
+      "until": "1936.1.1"
+    }
+  ]
+}
