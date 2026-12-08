@@ -131,7 +131,24 @@ const EXCL = (() => {
   }
   return x;
 })();
-const EXCL_USED = new Map();                                  // id → { run, lines }
+const EXCL_USED = new Map();
+// USER RULINGS ON TRIPPED ITEMS (health_item_rulings.json, HEALTH_REGISTER.md 'Rulings on items'; §10.146): an item the user ruled
+// 'ignore' is not read; one ruled 'rereference' is judged against the runs the ruling names (the mod's own distribution) instead of --ref.
+// Applied to --arm readings only, never to the hold-out (vanilla against vanilla); every ruling applied is printed. A ruling that matches no
+// item of its metric in the reference throws (stale or mistyped).
+const RULINGS = (() => {
+  const f = path.join(HERE, 'health_item_rulings.json'); if (!fs.existsSync(f)) return [];
+  const x = JSON.parse(fs.readFileSync(f, 'utf8')).rulings || [];
+  for (const r of x) {
+    if (!r.ruled) throw new Error(`health_item_rulings.json ${r.id}: no 'ruled' line - a ruling is applied only when the user made it`);
+    if (!['ignore', 'rereference'].includes(r.outcome)) throw new Error(`health_item_rulings.json ${r.id}: outcome must be 'ignore' or 'rereference', got ${r.outcome}`);
+    if (r.outcome === 'rereference' && !r.ref) throw new Error(`health_item_rulings.json ${r.id}: a re-reference names its runs (ref)`);
+  }
+  return x;
+})();
+const RULED_USED = new Map();                                 // id → what it did
+const rulingOf = (m, it) => RULINGS.find(r => r.metric === m.id && r.item === it);
+const REREF = new Map();                                      // ref group → profiles (loaded once)                                  // id → { run, lines }
 function events(runDir) {
   const f = path.join(runDir, 'events.tsv'); if (!fs.existsSync(f)) return null;
   const rel = path.relative(SES, runDir).replace(/\\/g, '/');
@@ -300,8 +317,12 @@ function judge(m, A, R, item) {
   if (m.rule === 'excess') return { ...base, bad: am > Math.max(m.f * rm, rmax) && am - rm >= m.floor };
   return { na: true };
 }
-function evaluate(arm, ref) {
-  const out = [];
+function evaluate(arm, ref, applyRulings = false) {
+  const out = []; const seenRuled = new Set();
+  const ruled = (m, it) => { if (!applyRulings) return null; const r = rulingOf(m, it); if (r) seenRuled.add(r.id); return r; };
+  const refFor = (m, it) => { const r = ruled(m, it); if (r?.outcome !== 'rereference') return ref;
+    if (!REREF.has(r.ref)) REREF.set(r.ref, group(r.ref).map(profile));
+    RULED_USED.set(r.id, `${r.metric} ${r.item}: judged against ${r.ref} (${REREF.get(r.ref).length} runs), re-referenced`); return REREF.get(r.ref); };
   for (const m of METRICS) {
     if (ONLY && !ONLY.includes(m.id)) continue;
     if (m.special === 'errors') { out.push(...errorRows(m, arm, ref)); continue; }
@@ -315,6 +336,7 @@ function evaluate(arm, ref) {
         for (const it of items) {
           const rv = ra.map(o => o[it] ?? 0), av = aa.map(o => o[it] ?? 0);
           if (med(rv) < m.floorMed) continue;
+          if (ruled(m, it)?.outcome === 'ignore') { RULED_USED.set(rulingOf(m, it).id, `${m.id} ${it}: ignored`); continue; }
           const rp = rv.filter(v => v >= m.min).length / rv.length, ap = av.filter(v => v >= m.min).length / av.length;
           const j = { rp, ap, rm: med(rv), am: med(av), rmin: Math.min(...rv), bad: rp === 1 && ap <= 0.25 && (av.length >= 2 || (m.n1min != null && Math.min(...rv) >= m.n1min)) };
           if (j.bad || SHOW_ALL) out.push({ m, item: it, years: { [Y]: j }, bad: j.bad });
@@ -325,11 +347,13 @@ function evaluate(arm, ref) {
     const itemsOf = Y => m.each ? [...new Set(ref.flatMap(p => Object.keys(val(p.years[Y], m.each) ?? {})))] : [null];
     const items = new Set(m.years.flatMap(itemsOf));
     for (const it of items) {
+      if (ruled(m, it)?.outcome === 'ignore') { RULED_USED.set(rulingOf(m, it).id, `${m.id} ${it}: ignored`); continue; }
+      const R0 = refFor(m, it);
       const years = {}; let run = 0, worst = 0;
       for (const Y of m.years) {
         const get = p => { const y = p.years[Y]; if (!y) return null; if (!m.each) return m.get(y); const o = m.each(y); return o == null ? null : (o[it] ?? 0); };
-        let j = judge(m, arm.map(get), ref.map(get), it);
-        if (m.share && !j.na) { const tot = med(ref.map(p => Object.values(p.years[Y]?.goods ?? {}).reduce((a, x) => a + x, 0))); if (j.rm < m.share * tot) j = { ...j, immaterial: true, bad: false }; }
+        let j = judge(m, arm.map(get), R0.map(get), it);
+        if (m.share && !j.na) { const tot = med(R0.map(p => Object.values(p.years[Y]?.goods ?? {}).reduce((a, x) => a + x, 0))); if (j.rm < m.share * tot) j = { ...j, immaterial: true, bad: false }; }
         years[Y] = j; run = j.bad ? run + 1 : 0; worst = Math.max(worst, run);
       }
       // a pre-v22 run has its army and navy at 1936 only: the need is capped at the readings that exist
@@ -338,6 +362,8 @@ function evaluate(arm, ref) {
       if (bad || SHOW_ALL) out.push({ m, item: it, years, bad });
     }
   }
+  if (applyRulings) for (const r of RULINGS) if (!seenRuled.has(r.id) && (!ONLY || ONLY.includes(r.metric)))
+    throw new Error(`health_item_rulings.json ${r.id}: ${r.metric} ${r.item} matched no item - the ruling is stale or mistyped`);
   return out;
 }
 // H60: a class in EVERY arm run (≥ min lines each) and in NO reference run; or in both at ≥ ratio × the reference's median and ≥ minLines.
@@ -398,12 +424,17 @@ if (HOLDOUT) {
 for (const spec of all('--arm')) {
   const [label, g] = spec.includes('=') ? spec.split(/=(.*)/s) : [spec, spec];
   const runs = group(g); const arm = runs.map(profile);
-  const bad = show(evaluate(arm, ref), `${label} (n = ${runs.length})`);
+  const bad = show(evaluate(arm, ref, true), `${label} (n = ${runs.length})`);
   json[label] = bad.map(r => ({ id: r.m.id, name: r.m.name, item: r.item, years: r.years }));
 }
 if (EXCL_USED.size) {
   console.log('\n=== user-sanctioned exclusions applied (health_exclusions.json):');
   for (const [id, u] of EXCL_USED) console.log(`  ${id}  ${u.run}: ${u.what} — ${u.lines} line(s) counted as ${u.treat === 'one' ? 'one event' : 'none'}`);
   json.exclusions = Object.fromEntries(EXCL_USED);
+}
+if (RULED_USED.size) {
+  console.log('\n=== user rulings on items applied (health_item_rulings.json):');
+  for (const [id, w] of RULED_USED) console.log(`  ${id}  ${w}`);
+  json.rulings = Object.fromEntries(RULED_USED);
 }
 if (argOf('--json', null)) fs.writeFileSync(argOf('--json'), JSON.stringify(json, null, 1));

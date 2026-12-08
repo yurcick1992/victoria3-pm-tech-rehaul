@@ -266,7 +266,7 @@ grp('Do the tiers arrive on time?', 'A tier is defined by its anchor year: the t
       `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>` + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
       'no trip', trips.length ? pill('bad', 'tripped') : pill('ok', 'clean'));
   } else notRead('The 1836 start', 'no trip', 'no start.json');
-  if (HE) { const v = Object.entries(HE).filter(([k]) => k !== 'holdout' && k !== 'exclusions').flatMap(([, x]) => x);
+  if (HE) { const v = Object.entries(HE).filter(([k]) => !['holdout', 'exclusions', 'rulings'].includes(k)).flatMap(([, x]) => x);
     row('Build health: the army and the navy, every good, every building type, population, money, the map, technology, the error log, the dams (HEALTH_REGISTER.md)',
       `<b>${v.length ? v.length + ' violation' + (v.length > 1 ? 's' : '') : 'no violation'}</b>` + (v.length ? dim(v.slice(0, 12).map(x => esc(x.id + ' ' + x.name + (x.item ? ' — ' + String(x.item).slice(0, 80) : ''))).join('<br>') + (v.length > 12 ? '<br>… ' + (v.length - 12) + ' more' : '')) : ''),
       'no violation', v.length ? pill('bad', 'violated') : pill('ok', 'clean'));

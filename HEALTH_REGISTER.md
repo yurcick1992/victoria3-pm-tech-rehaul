@@ -75,7 +75,7 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H05** | unit types and ship classes in service | per type, world count | 1906 (v22 runs), 1936 | absent (vanilla median ≥ 5; one-run arm: every vanilla run ≥ 10) | built |
 | **H06** | supply ships available, world | Σ the countries' available pools (summary v21; a kept save before) | decades (v21 runs; else 1936) | ratio 0.5–2, sep, 2 consecutive | built; `supply_ships.mjs` reads the tracked countries |
 | **H10** | world output of each good | `top_producers.<good>.world` × base price | decades | ratio **1/4–4**, sep, 2 consecutive readings (1/3–3 until 2026-12-08); a good under 0.5% of vanilla's output value is immaterial | built |
-| **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio **1/4–4**, sep, 2 consecutive, vanilla median ≥ 50 levels (1/3–3 until 2026-12-08); **0.5–2** for shipyards, naval logistics (a symptom of what is built by choice, never a cause: §10.147 item 6), naval administration, ports, railways, construction, barracks, conscription, administration, universities | built |
+| **H11** | world levels of each building type | levels, a tiered industry's rungs as ONE industry (a craft level 0.1, its workforce share), company headquarters left out | decades | ratio **1/4–4**, sep, 2 consecutive, vanilla median ≥ 50 levels (1/3–3 until 2026-12-08); **0.5–2** for shipyards, naval logistics (a symptom of what is built by choice, never a cause: §10.147 item 6), naval administration, ports, railways, construction, barracks, conscription, administration, universities | built; synthetics re-referenced to `1.2.d6` (R3) |
 | **H12** | sector shares of value added, world | goods producers' value added at market prices (`goods_sales − goods_cost`), by sector: agriculture, extraction, manufacturing, infrastructure, urban and services, subsistence | 1886, 1936 | diff ±10 pp, sep | built |
 | **H13** | the same, the top 10 by GDP | | 1886, 1936 | diff ±12 pp, sep | built |
 | **H14** | infrastructure shortfall, world | Σ max(0, usage − infrastructure) ÷ Σ usage over the states | 1866–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
@@ -94,7 +94,7 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median | 1886, 1936 | absent | built |
 | **H44** | unifications | Germany and Italy exist as main records | 1886, 1936 | absent (judged where every vanilla run has the country) | built |
 | **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
-| **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built |
+| **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built; mass propaganda and antibiotics ignored (R1, R2) |
 | **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | a class in every arm run (≥ 20 lines each) and in no vanilla run, or ≥ 10 × vanilla's median at ≥ 1,000 lines; arms of two runs or more only (a single seed carries classes of its own — the first-run smoke check reads one run by hand); never across game versions | built (`errorClasses()`, error_classes.mjs's class rule) |
 | **H61** | crash resumes | `meta.json` resumes per run | the run | excess × 2, floor 2 | built |
 | **H62** | live pop objects | `world.pop_objects_live` (the tick's scale) | 1936 | ratio above 1.15, sep | built |
@@ -115,6 +115,21 @@ grows past that size. Re-reference and accept differ by the user's attitude, not
 | metric — item | accepted size | reason | ruled |
 |---|---|---|---|
 | (none yet) | | | |
+
+## Rulings on items (user-ruled)
+
+A tripped item the user ruled on (§10.146 items 6 and 8). An item ruled **ignore** is not read; an item **re-referenced** is judged
+against the runs its ruling names instead of vanilla. Both live in `tools/testbed/ledger/health_item_rulings.json`. `health.mjs` applies them
+to arm readings only, never to the hold-out. It throws on an entry without a `ruled` line or one that matches no item, and prints every
+ruling it applies. An item ruled **fix** or left pending stays a violation until the fix lands.
+
+| id | metric — item | ruling | reason | ruled |
+|---|---|---|---|---|
+| R1 | H50 — mass_propaganda | ignore | tech era 5, held by nobody by 1936 in `1.2.d6`; tech era 5 arrives around and after 1936 by design (F331 D4) | 2026-12-08, the user |
+| R2 | H50 — antibiotics | ignore | as R1 (F331 D4) | 2026-12-08, the user |
+| R3 | H11 — industry:synthetics | re-reference: `1.2.d6`'s three runs | 0.21–0.23× of vanilla's levels from 1926 while dye, silk and rubber output do not trip (F331 D6) | 2026-12-08, the user |
+| — | H05, H50 — tech-era-5 military equipment and technologies | fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3) | 2026-12-08, the user |
+| — | H11 — building_railway | pending: likely re-referenced after the automation rework before 1.2 | buildings buy a tenth of vanilla's transportation: the method AI leaves rail transport unadopted (F331 D5 and addendum) | 2026-12-08, the user |
 
 ## Exclusions (user-sanctioned)
 

@@ -11,7 +11,10 @@
 //       runs spend a median ≥ half their readings short, the reference's median ≤ a fifth, and the reference's maximum below the arm's median;
 //       a ONE-run arm: the run short in ≥ 0.8 of its readings and no reference run in more than 0.1 (vanilla's own runs are short now and then:
 //       the hold-out test). Either way the good must hold ≥ 0.5% of the market's buy-order value (buy × price) in the reference (F329's trips
-//       0.7–6%; the hold-out's tiny goods 0–0.3%).
+//       0.7–6%; the hold-out's tiny goods 0–0.3%), AND an absolute floor (the user, 2026-12-08, F331 D2): the larger of the arm's and the
+//       reference's median buy-order value at BASE prices is at least £1,000 a week (a small market's share says nothing of size: Persia's
+//       6.8 clippers a week, £475, were 0.74% of its market; the smallest real trip, Prussian porcelain, ~£2,800). A value, so a unit of a
+//       cheap good and of a dear one compare.
 //       Source: telemetry's yearly GW lines (`market_goods_wide`, 1 July; logs_live/debug.log[.gz] by the run's token) — every market the feed
 //       carries: the eleven tags' and, from 2026-12-07, WIDE_FEED_EXTRA_TAGS' (China first). A run with no GW lines is listed, not counted.
 //   (c) EACH GOOD'S COMBINED OUTPUT, 1837–1838: the world's output at base prices (save summaries' top_producers); trips only when the value at
@@ -31,7 +34,7 @@ const args = process.argv.slice(2);
 const all = n => args.flatMap((a, i) => a === n && args[i + 1] ? [args[i + 1]] : []);
 const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SHOW_ALL = args.includes('--all');
-const T = { gdp: { 1837: 0.03, 1841: 0.04, 1846: 0.05 }, buyMin: 5, shortRatio: 0.5, armShare: 0.5, refShare: 0.2, marketWeight: 0.005,
+const T = { gdp: { 1837: 0.03, 1841: 0.04, 1846: 0.05 }, buyMin: 5, shortRatio: 0.5, armShare: 0.5, refShare: 0.2, marketWeight: 0.005, buyValueMin: 1000,
             one: { armShare: 0.8, refMax: 0.1 }, valueShare: 0.01, pop: 0.02, mapStates: { one: 5, more: 2 } };
 const G = goodsTable();
 
@@ -69,6 +72,7 @@ async function profile(rel) {
   }));
   // each market-good's share of its market's buy-order value (buy × price), the median over the readings — (b)'s materiality
   if (gw) { const mk = {}; for (const [k, rows] of Object.entries(gw)) { const mkt = k.split('|')[0]; for (const r of rows) (mk[mkt] ??= {})[r[0]] = (mk[mkt][r[0]] || 0) + r[1] * r[3]; }
+    p.buyVal = Object.fromEntries(Object.entries(gw).map(([k, rows]) => [k, med(rows.map(r => r[1] * (G[k.split('|')[1]]?.cost || 0)))]));
     p.weight = Object.fromEntries(Object.entries(gw).map(([k, rows]) => { const mkt = k.split('|')[0]; return [k, med(rows.map(r => mk[mkt][r[0]] ? r[1] * r[3] / mk[mkt][r[0]] : 0))]; })); }
   return p;
 }
@@ -99,11 +103,12 @@ for (const spec of all('--arm')) {
       const a = aS.map(p => p.short[k] ?? 0), r = rS.map(p => p.short[k] ?? 0), am = med(a);
       const inRef = rS.some(p => k in p.short);
       const w = med(rS.map(p => p.weight?.[k] ?? 0));
-      const bad = inRef && w >= T.marketWeight && (aS.length >= 2
+      const bv = Math.max(med(aS.map(p => p.buyVal?.[k] ?? 0)), med(rS.map(p => p.buyVal?.[k] ?? 0)));   // the absolute floor, base-priced £ a week
+      const bad = inRef && w >= T.marketWeight && bv >= T.buyValueMin && (aS.length >= 2
         ? am >= T.armShare && med(r) <= T.refShare && Math.max(...r) < am
         : am >= T.one.armShare && Math.max(...r) <= T.one.refMax);           // a one-run arm: vanilla (nearly) never short, the run (nearly) always
       if (bad || (SHOW_ALL && am >= T.armShare)) rows.push({ m: '(b) new shortage, 1836–1845', item: k.replace('|', ' — '), bad,
-        txt: inRef ? `short in ${a.map(x => x.toFixed(1)).join(' ')} of the readings, against vanilla ${r.map(x => x.toFixed(1)).join(' ')}; ${(100 * med(rS.map(p => p.weight?.[k] ?? 0))).toFixed(2)}% of the market's buy-order value in vanilla` : 'a market the reference\'s feed does not carry (not judged)' });
+        txt: inRef ? `short in ${a.map(x => x.toFixed(1)).join(' ')} of the readings, against vanilla ${r.map(x => x.toFixed(1)).join(' ')}; ${(100 * med(rS.map(p => p.weight?.[k] ?? 0))).toFixed(2)}% of the market's buy-order value in vanilla; buy orders £${Math.round(bv)} a week at base prices` : 'a market the reference\'s feed does not carry (not judged)' });
     }
   }
   // (c)

@@ -28145,3 +28145,77 @@ earlier books: n = 1–2 per reading. Railways' cause: not read.
 - That the luxury lines' fix would end the start trips in every market: it is proposed, not built or measured.
 - Anything about the wall clock beyond direction: the vanilla runs played a day earlier.
 - That the third run's post-1900 path is the seed's own: it resumed from a crash.
+
+**Addendum (2026-12-08, the same evening): the shortages' effects, railways diagnosed, the trips ruled.**
+
+*What the porcelain and luxury-clothes shortages do* (the user: "What are the effects …? Does upper strata SOL dip? Anything else?").
+- **Both goods sit in one pop need**, luxury items (`common/pop_needs`), beside silk, luxury furniture and, later, radios. Each good may
+  cover 10–50% of the need, so a shortage is partly substitutable, at the basket's price.
+- **Prices and unmet demand, 1837–1850** (the 1 July feed; price ÷ base | sell ÷ buy | buy orders a week; the median of the readings, then
+  of the runs; `1.2.d6` against vanilla 1.15.3):
+
+  | market | porcelain | luxury clothes | luxury furniture | silk |
+  |---|---|---|---|---|
+  | French | 1.75 \| 0.30 \| 48 against 1.40 \| 0.65 \| 63 | 1.12 \| 0.86 \| 574 against 0.79 \| 1.28 \| 522 | 1.06 \| 0.93 \| 270 against 0.86 \| 1.19 \| 108 | 0.85 \| 1.20 \| 239 against 1.19 \| 0.79 \| 395 |
+  | Prussian | 1.75 \| 0.42 \| 40 against 1.35 \| 0.68 \| 94 | 1.14 \| 0.84 \| 225 against 1.57 \| 0.57 \| 56 | 1.10 \| 0.88 \| 220 against 1.06 \| 0.93 \| 277 | 1.03 \| 0.97 \| 103 against 1.52 \| 0.59 \| 41 |
+  | Austrian | 1.75 \| 0.00 \| 40 against 1.26 \| 0.75 \| 85 | 1.18 \| 0.81 \| 208 against 0.88 \| 1.15 \| 323 | 1.23 \| 0.77 \| 220 against 1.59 \| 0.55 \| 65 | 1.01 \| 0.98 \| 108 against 1.08 \| 0.90 \| 236 |
+  | American | 1.75 \| 0.45 \| 45 against 1.25 \| 0.75 \| 70 | 1.19 \| 0.80 \| 196 against 1.20 \| 0.79 \| 112 | 1.19 \| 0.80 \| 226 against 1.08 \| 0.91 \| 252 | 0.92 \| 1.10 \| 99 against 1.27 \| 0.74 \| 39 |
+  | Russian | 1.75 \| 0.00 \| 59 against 1.69 \| 0.52 \| 75 | 1.75 \| 0.50 \| 280 against 1.30 \| 0.72 \| 214 | 1.72 \| 0.51 \| 344 against 1.07 \| 0.91 \| 435 | 1.56 \| 0.57 \| 99 against 1.58 \| 0.56 \| 138 |
+  | Japanese | 1.75 \| 0.15 \| 43 against 1.71 \| 0.51 \| 73 | 1.75 \| 0.24 \| 208 against 1.51 \| 0.59 \| 220 | 1.75 \| 0.12 \| 72 against 1.75 \| 0.09 \| 50 | 1.20 \| 0.79 \| 109 against 1.21 \| 0.78 \| 126 |
+  | Qing | 1.75 \| 0.23 \| 535 against 1.66 \| 0.53 \| 1,284 | 1.75 \| 0.46 \| 1,763 against 1.66 \| 0.53 \| 1,429 | 1.75 \| 0.43 \| 1,118 against 1.73 \| 0.45 \| 599 | 0.87 \| 1.17 \| 1,713 against 0.83 \| 1.22 \| 1,632 |
+  | British | 1.75 \| 0.10 \| 326 against 1.71 \| 0.51 \| 359 | 1.34 \| 0.69 \| 1,844 against 0.94 \| 1.08 \| 2,477 | 1.24 \| 0.76 \| 1,857 against 1.05 \| 0.93 \| 1,366 | 0.92 \| 1.11 \| 991 against 1.00 \| 1.00 \| 1,753 |
+
+- **Read together:**
+  - Porcelain is pinned at the 1.75 ceiling in every market, and its buy orders shrink (Prussia 40 against 94).
+  - Demand moves to luxury furniture (France 270 against 108, China 1,118 against 599), whose price rises too.
+  - Luxury clothes are dearer in the Western markets (France 1.12 against 0.79).
+  - Silk, the input the shrunken lines no longer buy, is cheaper there (France 0.85 against 1.19). Silk plantations lose revenue, and
+    luxury furniture makers gain it.
+  - So the luxury-items basket costs the upper and middle strata more in the 1840s.
+- **Upper-strata SoL cannot be read.** The save summaries carry one population-weighted `avg_sol` per country, not one per stratum, and of
+  the 1840s saves none is kept. The country averages in 1841 · 1846 · 1851 are inside vanilla's for France, Prussia, Austria, the USA,
+  China, Russia, Brazil and Persia (France 11.06 · 10.12 · 10.56 against 11.05 · 10.05 · 10.52). Britain is lower: 10.58 · 10.44 · 10.49
+  against 10.97 · 10.87 · 11.52, on a market whose luxury clothes sell ÷ buy is 0.69 against 1.08. No reader separates that from Britain's
+  other 1840s differences, and the average is dominated by the lower strata, so this is n = 3 and directional. A per-strata SoL in the save
+  summaries would answer the question; it is not there today.
+- **Elsewhere:** the start's GDP measure (a) does not trip, and luxury furniture's 1840 world output is inside vanilla's range
+  (2,513–2,911 against 2,315–3,581).
+
+*Railways (D5), diagnosed.* Per railway level, the world median of runs, 1936: `1.2.d6` sells £591 a week, earns £89 and is 48% staffed;
+vanilla 1.15.3 sells £1,017, earns £244 and is 164% staffed; mod 1.1.3 sells £1,053 and earns £324. Railways sell less because buildings buy
+less transportation:
+
+| buildings' transportation input, world, a week | 1886 | 1906 | 1936 |
+|---|---|---|---|
+| `1.2.d6` (median of 3) | 725 | 2,726 | 22,857 |
+| vanilla 1.15.3 (median of 8) | 15,537 | 47,416 | 167,473 |
+| mod 1.1.3 (median of 3) | 14,031 | 51,282 | 179,979 |
+
+The methods that buy it, world levels in 1926, one run each:
+
+| method | vanilla r1 | `1.2.d6` r1 | `1.2.d3` r1 · r2 | 1.1.3 r1 |
+|---|---|---|---|---|
+| buildings' transportation input | 145,536 | 13,512 | 62,854 · 107,571 | 153,044 |
+| rail transport on mines | 6,915 | 1,308 | 4,604 · 6,975 | 5,876 |
+| steam rail transport | 8,655 | 416 | 3,316 · 5,633 | 10,442 |
+| road carts (no rail) | 6,877 | 18,543 | 6,845 · 7,602 | 6,498 |
+| rail transport on logging camps | 1,545 | 175 | 805 · 825 | 890 |
+
+The likeliest reading: since `1.2.d4` the production-method AI follows profit alone (§10.138). It leaves the labour-saving rail-transport
+methods unadopted where labour is not short, so the transportation they would buy is never demanded, and the railways that would sell it
+are neither profitable nor built. This is consistent with the user's statement that the AI is meant to use much less automation under the
+current recipes. `1.2.d3` (vanilla's method AI) sits in between, at 0.43–0.74× vanilla's transportation input, so part of the gap predates
+the profit-only AI. Infrastructure is not short (F331 above), so no railway is missing for infrastructure's sake.
+
+*The rulings* (§10.146 items 7 and 8):
+- **D1** is not yet ruled. The user leans toward deferring it to a possible mod 1.3 with a heavier rework, in which crafts get more varied
+  luxury output, including switching all production to luxury, and factories a less effective luxury ladder.
+- **D2:** an absolute floor for measure (b), built. The larger of the arm's and vanilla's median buy orders must be worth £1,000 a week at
+  base prices. Re-read on `1.2.d6`: 9 trips, the Persian clippers gone.
+- **D3:** the military-tree boost already planned.
+- **D4:** ignored.
+- **D5:** stands until the automation rework, likely re-referenced then.
+- **D6:** re-referenced.
+
+D4 and D6 sit in `tools/testbed/ledger/health_item_rulings.json` (new, read by `health.mjs`). Re-read on `1.2.d6`: 11 violations in 31
+metrics. The hold-out is unchanged (1 false alarm in 8), and a mistyped ruling throws (tested by breaking one on purpose).
