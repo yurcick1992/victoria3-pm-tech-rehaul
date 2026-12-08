@@ -1,0 +1,81 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d6-n3",
+  "_why": "THREE MORE CENTURIES OF 1.2.d6 (BALANCE_FRAMEWORK §10.148, §10.149), the same book as 20261208_104155_g1153-1.2.d6-n1 and 20261208_132758_g1153-1.2.d6-n2, so the six pool to n = 6. The user, 2026-12-08: \"Go with n=3 more on the save config, let's run n=3 more on the current canon.\"",
+  "_arms": "d6 = {kind: config, config: config/mod_config.1.2.d6.json} (sha256 2223aa4623747fc5eec1, the canon since 2026-12-08; field diff against 1.2.d5.2: the two steam rungs on vanilla's recipe, the two switch tiers, the shipyard override 2000 -> 3000, the two port weights, records), its debug build + telemetry.",
+  "_comparison": "pooled with the first three (F331) to n = 6 against vanilla 1.15.3's eight (20261207_120618_g1153-vanilla8, VANILLA_REF); the ledger on the six. Readings: world GDP, U* and the hoard; supply ships and the navy; goal tiers 2 and 3 under the rulings of §10.146 items 7-8.",
+  "_predictions": {
+    "loads": "PM_TECH_REHAUL: init OK (1.2.d6) with no WARN; game 1.15.3",
+    "gdp": "world GDP at the end within F331's 0.80-1.22x per run; the median of six near 1.0x (direction only)",
+    "barrier": "none past it, or at most one (F331: worst 0.27)",
+    "supply_ships": "Britain's available pool at the end above 1,000 in every run, as in F331",
+    "health": "the same items as F331 under the rulings: tech-era-5 military (H05, H50) and railways (H11); nothing new in more than one run",
+    "start": "the 9 porcelain and luxury-clothes trips of F331, no new class",
+    "game": "about 2 h 45 min a century"
+  },
+  "_stop_rule": "none: a fixed n = 3, every run played; no stop watcher.",
+  "_cost": "3 x 1836 -> 1936, about 8.5 hours",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Filter error.log by POSITION from the run's own first line; judge every class against a vanilla 1.15.3 run (CLAUDE.md §2.12)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d6": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d6",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d6",
+      "until": "1936.1.1"
+    }
+  ]
+}
