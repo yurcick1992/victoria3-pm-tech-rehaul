@@ -1,0 +1,37 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d6-n1",
+  "_why": "THE FIRST CENTURY OF 1.2.d6 (BALANCE_FRAMEWORK §10.148, §10.149): the sail fleets' steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, built on game 1.15.3. The user, 2026-12-08: 'go with n=1 on the newly-built config, let's see how it goes with supply ships and navy overall.' ROADMAP 1.2 work order item 3: shipyards and supply ships must be solved before the wage rework starts.",
+  "_arms": "d6 = {kind: config, config: config/mod_config.1.2.d6.json} (sha256 2223aa4623747fc5eec1, the canon since 2026-12-08; field diff against 1.2.d5.2: the two steam rungs on vanilla's recipe, the two switch tiers, the shipyard override 2000 -> 3000, the two port weights, records), its debug build + telemetry.",
+  "_comparison": "against vanilla 1.15.3's eight centuries (20261207_120618_g1153-vanilla8, the same game version), and as shapes against 1.2.d5.2's run of 20261206_130808 (n = 1, no port weights, shipyard desire 2000) and 1.1.3.d1's three (20261206_192029, 20261206_233043; the 1.1 book with the same two levers). Readings: supply ships available and assigned (supply_ships.mjs, yearly), shipyard levels and methods, port methods, naval-logistics levels, the navy by unit type and build health (health.mjs), fishing and whaling levels by rung and method, the clipper and steamer markets; world GDP, U* and the hoard as always (CLAUDE.md §5.6); error.log class by class against a vanilla 1.15.3 run.",
+  "_predictions": {
+    "loads": "PM_TECH_REHAUL: init OK (1.2.d6) with no WARN; the version line reads 1.15.3",
+    "sail_fleets": "sail trawlers and wooden whalers switch to steam within about ten years of gantry cranes in the countries that hold it; by 1936 the sail method on at most a third of the t1 levels (1.2.d5.1: sail outnumbered steam about 3:1 and kept growing); shipyard levels on basic shipbuilding far fewer than 1.2.d5.1's 142-299 in 1936, toward vanilla's 10-28",
+    "ports": "Britain's ports off the basic method within a few years of gantry cranes, as in 1.1.3.d1",
+    "shipyards": "Britain's shipyards 1906 and 1936 near 1.1.3.d1's (22 and 47) or above, against vanilla 1.15.3's medians 48 and 77; no 1860s collapse like 1.2.d5.2's (5 in 1880)",
+    "supply_ships": "Britain's available pool at the end at least 1.2.d5.2's 11,183 and near vanilla 1.15.3's median 18,377; France, Russia and Japan off zero (1.2.d5.2: 4, 213, 238)",
+    "fish": "fish output toward vanilla's and the fish price down from 1.2.d5.1's about 23 toward vanilla's about 17-18",
+    "gdp": "world GDP about where 1.2.d5.1 ran (0.94 x vanilla 1.15.2), a little up from the cheaper fish and whale oil; direction only (n = 1)",
+    "game": "about 3 hours"
+  },
+  "_stop_rule": "none: a fixed n = 1, played to the end; no stop watcher.",
+  "_cost": "1 x 1836 -> 1936, about 3 hours",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Filter error.log by POSITION from the run's own first line; judge every class against a vanilla 1.15.3 run (CLAUDE.md §2.12).",
+    "VANILLA_REF in lib_runs.mjs is still 1.15.2's: read the arm against 20261207_120618_g1153-vanilla8 by name."
+  ],
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1", "1890.1.1", "1900.1.1", "1910.1.1", "1920.1.1", "1930.1.1", "1935.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d6": { "kind": "config", "config": "config/mod_config.1.2.d6.json" }
+  },
+  "runs": [
+    { "setup": "d6", "until": "1936.1.1" }
+  ]
+}
