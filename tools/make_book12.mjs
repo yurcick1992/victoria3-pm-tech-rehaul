@@ -4,11 +4,15 @@
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
 //        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5] [--agri-cost 400]
-//        [--shipyard-ai 2000] [--port-weight 20000]
+//        [--shipyard-ai 2000] [--port-weight 20000] [--sail-steam 1]
 //
+// --sail-steam 1 (BALANCE_FRAMEWORK §10.148, user-ruled 2026-12-08; off by default, so every earlier book regenerates): passed to
+//   make_deposit_config.mjs — the sail rungs of the fishing wharf and the whaling station gain vanilla's steam method as a switch (the
+//   owner's technology, as vanilla), and the steam rungs return to vanilla's own recipe. 1.2.d6 since 2026-12-08.
 // --port-weight <v> (the user, 2026-12-06, a test arm; off by default, so every earlier book regenerates): `pm_ai_value` v on
 //   pm_industrial_port and pm_modern_port (needs --pm-ai), so the profit-only method AI moves ports off the basic method and steamers
-//   get a sure buyer; record `_port_weight`.
+//   get a sure buyer; record `_port_weight`. Released in mod 1.1.3 (§10.144, 20,000 with the shipyard desire 3000) and carried into the
+//   1.2 book with it from 1.2.d6 (the user, 2026-12-08: "it must incorporate 1.1.3 additions").
 // --cost-ratio, --cost1, --ai-ladder (BALANCE_FRAMEWORK §10.137, ruled 2026-11-25; the defaults regenerate every earlier book): the cost
 //   step per tier C (make_ab_config --cost-ratio), the one multiplier on every manufacturing rung's cost (make_ab_config --cost1, §10.101.2;
 //   the crafts follow through their divisor, the deposits carry their own --deposit-cost-level) and the desire ladder that goes with C
@@ -113,6 +117,7 @@ const AGRI_FILES = ['common/buildings/02_agro.txt', 'common/buildings/04_plantat
 const SHIPYARD_AI = +opt('--shipyard-ai', '0'); if (!(Number.isInteger(SHIPYARD_AI) && SHIPYARD_AI >= 0)) throw new Error('--shipyard-ai <an integer; 0 = vanilla>');
 const PORT_WEIGHT = +opt('--port-weight', '0'); if (!(Number.isInteger(PORT_WEIGHT) && PORT_WEIGHT >= 0)) throw new Error('--port-weight <an integer; 0 = none>');
 if (PORT_WEIGHT && !PM_AI) throw new Error('--port-weight needs --pm-ai (it adds to the pm_ai_value table)');
+const SAIL_STEAM = opt('--sail-steam', '0'); if (!['0', '1'].includes(SAIL_STEAM)) throw new Error('--sail-steam 0 | 1');
 if (!['0', '1'].includes(EFFECTS)) throw new Error('--country-effects 0 | 1');
 if (!(+A_STEP > 1)) throw new Error('--A <the output step per tier, > 1>');
 if (!(+CRAFT_DIV >= 1)) throw new Error('--craft-cost-div <n >= 1>');
@@ -180,7 +185,7 @@ run(['tools/make_dam_inputs_config.mjs', '--base', b('bz'), '--suffix', `${P}-dc
 run(['tools/make_value_overrides_config.mjs', '--base', b('dcu'), '--suffix', `${P}-ra`, '--set', 'g115-research-adds']);
 run(['tools/make_research_conditions_config.mjs', '--base', b('ra'), '--suffix', `${P}-il`, '--set', 'g115-idea-laws']);
 // ---- the 1.2 additions --------------------------------------------------------------------------------------------------------------
-run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`, '--cost-step', '1.3', '--start-1836', 'pair', ...(DEP_SET ? ['--cost-level', DEP_LEVEL] : []), ...(EFFECTS === '1' ? ['--country-effects', '1'] : [])]);
+run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`, '--cost-step', '1.3', '--start-1836', 'pair', ...(DEP_SET ? ['--cost-level', DEP_LEVEL] : []), ...(EFFECTS === '1' ? ['--country-effects', '1'] : []), ...(SAIL_STEAM === '1' ? ['--sail-steam', '1'] : [])]);
 {
   const j = JSON.parse(readFileSync(b('dep'), 'utf8'));
   // the same-acre steps on the world's technology: every vanilla method of the four named steps (§10.124 item 1), read from the game
@@ -324,7 +329,8 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
   if (SHIPYARD_AI) {
     // §10.141 (ruled 2026-11-29 after FINDINGS F315 and its addendum): the shipyard's AI base desire, through the ruled-vanilla-value list
     const e = { file: 'common/buildings/01_industry.txt', block: 'building_shipyard', key: 'value', vanilla: 1000, value: SHIPYARD_AI,
-      why: 'BALANCE_FRAMEWORK 10.141 (user-ruled 2026-11-29, F315): shipyards are exempt, their AI value set to get them built (10.92.1)' };
+      why: SHIPYARD_AI === 2000 ? 'BALANCE_FRAMEWORK 10.141 (user-ruled 2026-11-29, F315): shipyards are exempt, their AI value set to get them built (10.92.1)'
+        : `BALANCE_FRAMEWORK 10.144 (mod 1.1.3's ${SHIPYARD_AI}, F326, F327), carried into the 1.2 book (the user, 2026-12-08); 10.141 before it: shipyards are exempt, their AI value set to get them built (10.92.1)` };
     const list = j.vanilla_value_overrides || [];
     if (list.some(x => x.file === e.file && x.block === e.block && x.key === e.key)) throw new Error('--shipyard-ai: the book already overrides building_shipyard.value');
     j.vanilla_value_overrides = [...list, e];
@@ -348,8 +354,9 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(PM_AI === 'c20' ? { 'the production-method AI, candidate C\'s defines; pm_ai_value only on the two passenger carriages, 20,000 each': '§10.138, §10.139.2 (ruled 2026-11-28)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
-      ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: '§10.141 (ruled 2026-11-29)' } : {}),
-      ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: 'a test arm, the user 2026-12-06 (not ruled)' } : {}),
+      ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: SHIPYARD_AI === 2000 ? '§10.141 (ruled 2026-11-29)' : '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08); §10.141' } : {}),
+      ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: SAIL_STEAM === '1' ? '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08)' : 'a test arm, the user 2026-12-06 (not ruled)' } : {}),
+      ...(SAIL_STEAM === '1' ? { 'the sail fleets: a steam switch on the sail fishing and whaling rungs, the steam rungs on vanilla\'s recipe (_deposits.sail_steam)': '§10.148 (ruled 2026-12-08)' } : {}),
       ...(AGRI_COST ? { [`agriculture at ${AGRI_COST} points (building_required_construction, owned_building_files 02_agro + 04_plantations)`]: '§10.139.2 (ruled 2026-11-27)' } : {}),
       ...(CRAFT_SET ? { [`craft cost divisor ${CRAFT_DIV}`]: '§10.132 item 5 (ruled 2026-11-23)' } : {}),
       ...(DEP_SET ? { [`deposit cost level ${DEP_LEVEL} (every derived deposit cost; oil's own list kept)`]: '§10.132 items 1, 4 and 6 (ruled 2026-11-23)' } : {}) } };

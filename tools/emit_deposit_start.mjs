@@ -42,7 +42,7 @@ const PAIR = {};   // second-rung key -> { id, k0 (first-rung key), pm0, pm1, sh
 for (const ind of cfg.industries.filter(i => i.deposit && !i.disabled)) {
   const R = D.industries[ind.id]; if (!R) die(`${ind.id} has no _deposits record`);
   if (R.map_rungs !== 2) continue;   // oil: one map rung, nothing on the 1836 map
-  const [t0, t1] = ind.tiers.slice().sort((a, b) => a.era - b.era);
+  const [t0, t1] = ind.tiers.filter(t => !t.method_of).sort((a, b) => a.era - b.era);
   const v0 = valueOf(t0), v1 = valueOf(t1);
   PAIR[t1.key] = { id: ind.id, k0: t0.key, k1: t1.key, pm0: t0.pm_key, pm1: t1.pm_key, share: v1 / (v0 + v1), v0, v1 };
 }

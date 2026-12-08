@@ -16,7 +16,7 @@ const rd = p => readFileSync(p, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, 
 const cfg = JSON.parse(rd(CFG)), err = [], note = [];
 const dams = new Map();
 if (cfg.dams?.enabled !== false && cfg.dams?.layout === 'resource4') { const { P, projects } = deriveAll(cfg); for (const p of resourceLayout(P, projects).projects) dams.set(p.state, [`building_dam_${p.dcls}`, p.stages]); }
-const dep = {}; if (cfg._deposits) for (const i of cfg.industries.filter(i => i.deposit && !i.disabled)) dep[i.tiers[0].key] = { rungs: i.tiers.map(t => t.key), mult: +cfg._deposits.industries[i.id].slot_mult };
+const dep = {}; if (cfg._deposits) for (const i of cfg.industries.filter(i => i.deposit && !i.disabled)) dep[i.tiers[0].key] = { rungs: i.tiers.filter(t => !t.method_of).map(t => t.key), mult: +cfg._deposits.industries[i.id].slot_mult };
 const ours = new Set([...Object.values(dep).flatMap(x => x.rungs)]), vanKeys = new Set(Object.keys(dep));
 if (!dams.size && !ours.size) { console.log('MAP SLOTS: the book puts no slots on the map'); process.exit(0); }
 const blocks = t => { const o = {}; for (const m of t.matchAll(/^(STATE_[A-Z0-9_]+)\s*=\s*\{[\s\S]*?\n\}/gm)) o[m[1]] = m[0]; return o; };

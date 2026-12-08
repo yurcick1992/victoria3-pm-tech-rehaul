@@ -39,9 +39,10 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 2. **The clipper fleets of the late game** — in principle only, no details yet: the tiered fishing wharf and whaling station keep
    their t1 rung on clippers (Fishing Trawlers, Wooden Whaling Ships, 5 clippers a level) on slots of its own, which the steam rung
    (t2) cannot take, so sail fleets fish and whale into 1936 on a good the shipyards stop making. It probably should not exist
-   (BACKLOG B). **Ruled 2026-12-08 (§10.148):** the t1 rungs gain vanilla's steam method as a switch, the t2 rungs back to the same
-   vanilla recipes; not built.
-3. **Shipyards and the navy:** the 1.1.3 fix carried into the 1.2 book (§10.144). The user doubts it will help the 1.2 builds.
+   (BACKLOG B). **Ruled 2026-12-08 (§10.148):** the t1 rungs gain vanilla's steam method as a switch (the owner's technology), the t2 rungs back to the
+   same vanilla recipes. **Built into `1.2.d6`** (§10.149, 2026-12-08); not measured.
+3. **Shipyards and the navy:** the 1.1.3 fix carried into the 1.2 book (§10.144) — **built into `1.2.d6`** (shipyard AI desire 3000, the two
+   steam-port methods at 20,000; §10.149, 2026-12-08), not measured. The user doubts it will help the 1.2 builds.
    **Shipyards and supply ships must be solved before the wage rework starts** (the user, 2026-12-07: "absolutely"). If the 1.1.3
    fix does not work in the 1.2 book, a separate work point follows here to get it done, and the wage rework waits for it.
 4. The wage rework (item 2).

@@ -115,7 +115,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.145 | the goals in three goal tiers, a goal being a principle read by one or more measures that may change: Tier 1 the three Principal Main Design Goals with every reading that measures them; Tier 2 automation paying under labour shortage, the technology census, misplaced capital, play time; Tier 3 build health, silent unless violated, each metric with its own measure, years and rule, against the current vanilla (dam slots and supply ships in it); the barrier a validity gate above the tiers | in force; Tier 3 built (`HEALTH_REGISTER.md`, `health.mjs`, summary v22), its per-metric rules a proposal until reviewed (F328); the docs regrouped by goal tier |
 | 10.146 | a material trip (beyond ~3σ AND the metric's own size floor) demands fix, re-reference, or acceptance at a recorded size (watched against it, an exception row); the 1836 start stays vanilla becomes a goal-tier-2 goal with four importance-ordered measures: world GDP 1837–1846 within ±3%, no new shortage in a major market 1836–1845, a good's 1837–38 output only when ≥ 1% of world goods value is at stake, the 1836 map | in force; the thresholds a proposal (F329); its reader queued until the vanilla 1.15.3 batch ends; porcelain silent in mod 1.1.3, trips (b) in the 1.2 books — the user's fix-or-accept |
 | 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion, for configs that break nothing else); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; research inside the industry-driven premise, entry grants free; narrative realism counts; a config judged on full runs, not early decades (item 8, the fleet-loop ruling, dropped as obsolete; item 2 holds only for AI configs that break nothing else) | in force (the record catching up; each item dated and quoted) |
-| 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2 | in force; not built (the debug number and the technology gate to ask) |
+| 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2; the switch on the owner's technology, as vanilla | in force; built into `1.2.d6` (§10.149) |
+| 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
 
 ---
 
@@ -7462,5 +7463,39 @@ holds between t1's steam method and t2. **Predicted** (directional, §2.8): the 
 faster than history; world fish and whale output rise toward vanilla's and their prices fall; clipper demand falls and the vanilla shipyards
 move to metal shipbuilding, which may bear on the shipyard problem (ROADMAP December plan, 1.2 work order item 3).
 
-**Open, to ask before building:** the book's debug number (§4.4); whether the switch is gated on the owner's technology (vanilla's
-`gantry_cranes`, tech era 3) or on the world's, as §10.124 item 1 put the tech-era-3+ same-acre steps of agriculture.
+**Asked before building, ruled 2026-12-08** (the user: *"1.2.d6. Country's own technology, same as vanilla."*): the book is `1.2.d6`
+(§10.149), and the switch is gated on the owner's own `gantry_cranes` (tech era 3), as vanilla gates the method — not the world gate of
+§10.124 item 1. Claude's reason for leaning so: a backward country's fleet stays under sail, as Portugal's did, and a foreign investor reaches
+the steam grounds through the steam rung, which any holder of the technology builds.
+
+**Built** (2026-12-08, the book `1.2.d6`, §10.149): `make_deposit_config.mjs --sail-steam 1` (through `make_book12.mjs --sail-steam 1`). The
+switch is a variant tier (`method_of` the sail rung, `variant: true`) appended after the steam rung: `building_fishing_wharf_fishing_trawlers_steam_trawlers`
+(method `pm_main_fishing_wharf_fishing_trawlers_steam_trawlers`) and `building_whaling_station_wooden_whaling_ships_steam_whaling_ships`
+(`pm_main_whaling_station_wooden_whaling_ships_steam_whaling_ships`); the record is `_deposits.sail_steam` and, per industry, `switch` (with
+the steam rung's flat recipe it replaced). The sail building keeps its name ("Tier 1. Fishing Wharves (Fishing Trawlers)"), as a host of variants
+does (§10.108.2). What it took in the tools: `build.ps1` lets a cloned (deposit) industry carry a variant, and only that; the deposit tools
+(`emit_deposit_slots.mjs`, `emit_deposit_start.mjs`, `lint_map_slots.mjs`) skip a `method_of` rung, so the slots stay three ways and the 1836
+pair reads its two buildings; `lint_tier_eras.mjs` checks the switch against its record AND against vanilla's own method, and reads the
+rungs above as flat against the switch; any other variant on a deposit fails it. The slot rule is unchanged (three equal shares of vanilla's slots × 2), and the map lint (L58) passes.
+
+## 10.149 — `1.2.d6` canonised: the sail fleets' steam switch, mod 1.1.3's shipyard and port levers, built on game 1.15.3 (2026-12-08)
+
+The user, 2026-12-08, ruling the number and the gate of §10.148 and asking for the book: *"1.2.d6. Country's own technology, same as vanilla.
+Go on building this. Don't forget that it must incorporate 1.1.3 additions (both to shipyards / ports AI levers and vanilla 1.15.3 sync)."*
+
+1. **What it carries over `1.2.d5.2`:**
+   - **§10.148, the sail fleets:** the sail fishing and whaling rungs switch to vanilla's steam methods on the owner's `gantry_cranes`; the steam
+     rungs on vanilla's own recipe (100 fish for 5 steamers + 15 coal; 40 oil + 20 meat for 5 steamers + 20 coal).
+   - **Mod 1.1.3's levers (§10.144), carried into the 1.2 book** (ROADMAP December plan, 1.2 work order item 3): the shipyard's AI base desire
+     3000 (from `1.2.d5.2`'s 2000, §10.141) and the AI base value 20,000 on `pm_industrial_port` and `pm_modern_port` (`--port-weight 20000`).
+   - **Game 1.15.3:** the book is generated and built on the installed 1.15.3 (its snapshot `C:\claude-code\vic3_game_1.15.3` for the AI-weights
+     step; the 1836 pop identity of 1.15.3, GAME_UPDATE_1_15_3 X43; the power plant's AI desire held at 1.15.2's, §10.143, G8). As X41 found for
+     `1.2.d5.2`, vanilla 1.15.3 moves nothing the book stores: the AI research weights are the same numbers (the rule's label names 1.15.3).
+2. **The book** `config/mod_config.1.2.d6.json` + twin, sha256 prefix `2223aa4623747fc5eec1` (tree twin `c7698b333811876d2d49`):
+   `node tools/make_book12.mjs --prefix d6 --name 1.2.d6 --naval-lowered 1 --tech-pass 2 --A 2.35 --craft-cost-div 10 --deposit-cost-level 0.75
+   --country-effects 1 --pool-term 78 --cost-ratio 2.2 --cost1 1.5 --ai-ladder 413,1000,2420,5856 --pm-ai c20 --lighting d5 --agri-cost 400
+   --shipyard-ai 3000 --port-weight 20000 --sail-steam 1`. **By field diff against `1.2.d5.2`:** the two steam rungs' output, inputs, meat line
+   and derived `wage_pct` / `target_be`; the two switch tiers (new); `vanilla_value_overrides` (the shipyard 2000 → 3000 and its reason);
+   `pm_ai_value` (the two ports, new); `tech_ai_weights`' rule label and game (1.15.2 → 1.15.3, the weights unchanged); and the records
+   (`_deposits`, `_port_weight`, `_book12`, `_debug_version`, the chain's prefixes and timestamps). The tree twin differs only in its timestamp.
+3. **Canonised before its runs** (§4.4; canonisation declares the main line, §10.109.5). Not measured.

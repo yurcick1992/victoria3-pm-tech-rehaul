@@ -670,7 +670,9 @@ foreach ($ind in $cfg.industries) {
         if ($h.Count -ne 1) { throw "method_of: $($t.key) names host '$($t.method_of)', which is not one rung of $($ind.id)" }
         if ($h[0].method_of) { throw "method_of: $($t.key)'s host $($t.method_of) is itself a method of another rung - one step per building" }
         if (-not $t.tech) { throw "method_of: $($t.key) has no technology to gate its method" }
-        if ($ind.clone_from_vanilla) { throw "method_of: $($ind.id) is a cloned industry - not supported" }
+        # a cloned industry (the mod 1.2 book's deposits) takes a VARIANT only (BALANCE_FRAMEWORK 10.148: the sail fleets' steam switch): the
+        #   host's own main group lists it beside the host's method (below), and the cloned block names that group, so nothing else changes
+        if ($ind.clone_from_vanilla -and -not ($t.variant -and $ind.deposit)) { throw "method_of: $($ind.id) is a cloned industry - only a deposit's variant is supported (10.148)" }
         if (-not $methodsOf.ContainsKey($t.method_of)) { $methodsOf[$t.method_of] = @() }
         $methodsOf[$t.method_of] += $t
     }

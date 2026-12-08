@@ -94,6 +94,29 @@ for (const ind of cfg.industries || []) {
     const DR = cfg._deposits || {}, R = (DR.industries || {})[ind.id];
     if (!R) { faults.push(`${ind.id}: a deposit industry with no _deposits record — regenerate with make_deposit_config`); continue; }
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    // ⭐ THE SAIL FLEETS' STEAM SWITCH (§10.148, `_deposits.industries[id].switch`): the sail rung carries vanilla's steam method as a variant,
+    //   and the rungs above it are flat against THAT method (vanilla's own recipe), not against the sail rung. Both are checked against
+    //   vanilla's method itself, so the record cannot drift from the game.
+    const SW = R.switch || null;
+    let swT = null;
+    if (SW) {
+      if (!(DR.sail_steam && (DR.sail_steam.industries || []).includes(ind.id))) faults.push(`${ind.id}: a switch recorded without _deposits.sail_steam naming the industry`);
+      swT = tiers.find(t => t.key === SW.key);
+      const host = ladder.find(t => t.key === SW.host);
+      if (!swT || !swT.variant || swT.method_of !== SW.host) faults.push(`${ind.id}: the switch ${SW.key} is not carried as a variant of ${SW.host}`);
+      else if (!host) faults.push(`${ind.id}: the switch's host ${SW.host} is not a rung`);
+      else {
+        if (swT.era !== host.era) faults.push(`${ind.id} ${swT.key}: the switch sits at e${swT.era}, its host at e${host.era}`);
+        if (swT.output_qty !== SW.output_qty || !same(swT.inputs, SW.inputs) || swT.tech !== SW.tech) faults.push(`${ind.id} ${swT.key}: output/inputs/technology differ from the switch record — hand-edited?`);
+        const v = vanillaRec(swT.vanilla_pm), g = swT.output_good || ind.output_good;
+        if (v && (v.out[g] !== swT.output_qty || !same(Object.fromEntries(Object.entries(v.in).sort()), Object.fromEntries(Object.entries(swT.inputs).sort()))))
+          faults.push(`${ind.id} ${swT.key}: not vanilla's ${swT.vanilla_pm} (${JSON.stringify(v)}) — §10.148 puts vanilla's own recipe on the switch`);
+        const emp = Object.values(swT.employment || {}).reduce((s, x) => s + x, 0);
+        if (emp !== +DR.workers_per_level) faults.push(`${ind.id} ${swT.key}: ${emp} workers a level, the ruling says ${DR.workers_per_level}`);
+        notes.push(`${ind.id} e${swT.era}: ${swT.key} switches ${SW.host} to ${swT.vanilla_pm} on ${swT.tech} (§10.148) — vanilla's recipe, ${swT.output_qty} ${g}`);
+      }
+    }
+    for (const t of tiers.filter(x => x.variant && !(SW && x.key === SW.key))) faults.push(`${ind.id} ${t.key}: a variant on a deposit that no _deposits switch records`);
     ladder.forEach((t, k) => {
       const r = R.rungs[k];
       if (!r || r.key !== t.key) { faults.push(`${ind.id} ${t.key}: not the _deposits record's rung ${k}`); return; }
@@ -101,8 +124,8 @@ for (const ind of cfg.industries || []) {
       const emp = Object.values(t.employment || {}).reduce((s, x) => s + x, 0);
       if (emp !== +DR.workers_per_level) faults.push(`${ind.id} ${t.key}: ${emp} workers a level, the ruling says ${DR.workers_per_level} (§10.115, §10.124 item 6)`);
       if (k >= R.map_rungs) {
-        const top = ladder[R.map_rungs - 1], g = t.output_good || ind.output_good;
-        if (t.output_qty !== top.output_qty) faults.push(`${ind.id} ${t.key}: output ${t.output_qty}, flat output says the highest 1836-map rung's ${top.output_qty}`);
+        const top = swT || ladder[R.map_rungs - 1], g = t.output_good || ind.output_good;
+        if (t.output_qty !== top.output_qty) faults.push(`${ind.id} ${t.key}: output ${t.output_qty}, flat output says ${swT ? `the switch's (§10.148)` : `the highest 1836-map rung's`} ${top.output_qty}`);
         const vaT = t.output_qty * (PRICE[g] || 0) - val(t.inputs), vaTop = top.output_qty * (PRICE[g] || 0) - val(top.inputs);
         if (Math.abs(vaT - vaTop) > 0.03 * Math.abs(vaTop) + 2) faults.push(`${ind.id} ${t.key}: value added £${vaT.toFixed(0)} a level, equal value added says £${vaTop.toFixed(0)}`);
       }

@@ -2,7 +2,7 @@
 // ruled 2026-11-17 and 2026-11-21; the cost step and the names, references and research of the deposit rungs ruled 2026-11-21, §10.125).
 //
 //   node tools/make_deposit_config.mjs --base config/mod_config.<book>.json --suffix <name> --cost-step 1.3 [--start-1836 map|pair]
-//        [--cost-level 0.75] [--country-effects 1]
+//        [--cost-level 0.75] [--country-effects 1] [--sail-steam 1]
 //
 // Each main method of a resource-capped building (lib_tier4_spec DEPOSITS: the five mines, gold, fishing, whaling, oil; logging left the
 // list on 2026-11-21, §10.126) becomes a
@@ -52,6 +52,14 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/common/Victoria 3/game';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
 const BASE = arg('--base'), SFX = arg('--suffix'), STEP = +arg('--cost-step', 'NaN'), START = arg('--start-1836', 'map'), LEVEL = +arg('--cost-level', '1'), EFFECTS = arg('--country-effects', '0') === '1';
+// --sail-steam 1 (BALANCE_FRAMEWORK §10.148, user-ruled 2026-12-08; off by default, so every earlier book regenerates): the sail rung of the
+//   fishing wharf and the whaling station gains vanilla's steam method as a switchable second main method (a variant, method_of its host,
+//   gated by the steam method's own technology on the owner's technology, as vanilla), and the steam rung above it returns to the same
+//   vanilla recipe, so the ladder stays flat between the two steam steps. The fleet is an operating input (clippers, then steamers, bought
+//   weekly), so the switch pays for its ships out of revenue; the shore works are the building. Recorded as `_deposits.sail_steam` and per
+//   industry `switch`.
+const SAIL_STEAM = arg('--sail-steam', '0') === '1';
+const SAIL_STEAM_IDS = ['fishing_wharf', 'whaling_station'];
 if (!(LEVEL > 0 && LEVEL <= 2)) throw new Error('--cost-level <L in (0, 2]> multiplies the derived deposit costs');
 if (!BASE || !SFX || !(STEP >= 1)) throw new Error('usage: node tools/make_deposit_config.mjs --base config/mod_config.<book>.json --suffix <name> --cost-step <s ≥ 1> [--start-1836 map|pair]');
 if (!['map', 'pair'].includes(START)) throw new Error(`--start-1836 ${START}: map or pair`);
@@ -81,13 +89,19 @@ const PRICE = {}; for (const l of rd(join(REPO, 'tools/goods_prices.tsv')).split
 const val = o => Object.entries(o || {}).reduce((s, [g, q]) => s + q * (PRICE[g] ?? NaN), 0);
 const ANCH = { construction_cost_low: 200, construction_cost_medium: 400, construction_cost_high: 600, construction_cost_very_high: 800 };
 const r1 = x => Math.round(x * 10) / 10;
+// the config-side BE convention (lint_solvency L18, the building name's Recipe BE): the rung's era wage over its own staffing, as make_ab_config
+let eraWage = null;   // set once the base book is read
+const beOf = t => {
+  const O = val({ [t.output_good]: t.output_qty, ...(t.extra_outputs || {}) }), I = val(t.inputs), W = eraWage(t.era) * wageUnits(t.employment);
+  t.wage_pct = Math.round(W / (I + W) * 10000) / 10000; t.target_be = Math.round((I + W) / O * 100);
+};
 
 // every vanilla building that can run a method (through any of its groups)
 const PM_USERS = {};
 for (const [bk, b] of Object.entries(BLD)) for (const g of list(b, 'production_method_groups')) for (const pm of list(PMG[g] || '', 'production_methods')) (PM_USERS[pm] ||= []).includes(bk) || PM_USERS[pm].push(bk);
 const cfg = JSON.parse(rd(join(REPO, BASE)));
 if (cfg.industries.some(i => i.deposit)) throw new Error(`${BASE} already carries deposit industries — run on a book without them`);
-const eraWage = eraReferenceWage(cfg.era_anchor_years);
+eraWage = eraReferenceWage(cfg.era_anchor_years);
 const report = [], record = { rule: 'BALANCE_FRAMEWORK §10.115 (slots, flat output, equal value added, cost), §10.116 ruling 5 (engines on the pump rungs), §10.124 (5,000 workers, oil 200/200, vanilla AI desire), §10.125 (cost step, names, references, research), §10.126 (logging not a deposit; the 1836 pair under start_1836 = pair)',
   cost_step: STEP, ...(LEVEL !== 1 ? { cost_level: LEVEL, cost_level_rule: 'BALANCE_FRAMEWORK §10.132 (every derived cost × the level; a DEPOSITS cost list untouched)' } : {}), workers_per_level: WORKERS, start_1836: START, slot_rule: { two: 1.5, three_or_four: 2, round: 'up to a multiple of the rung count, at least one a rung', floor_1836: 'gold' },
   secondary_rule: 'output-adding lines × vanilla slots ÷ tiered slots on every rung; labour-saving lines unchanged', industries: {} };
@@ -146,11 +160,34 @@ for (const D of DEPOSITS) {
       if (EFFECTS) t.country_effects = eff;
       effectNotes.push(`${t.key}: ${JSON.stringify(r.eff)} (top ${JSON.stringify(topEff)} ÷ ${slotMult}) → ${EFFECTS ? JSON.stringify(eff) : 'DROPPED (no --country-effects)'}`);
     }
-    // the config-side BE convention (lint_solvency L18, the building name's Recipe BE): the rung's era wage over its own staffing, as make_ab_config
-    const O = val(out), I = val(inputs), W = eraWage(eras[k]) * wageUnits(t.employment);
-    t.wage_pct = Math.round(W / (I + W) * 10000) / 10000; t.target_be = Math.round((I + W) / O * 100);
+    beOf(t);
     return t;
   });
+  // ---- §10.148 (--sail-steam 1): the sail rung's steam switch, and the steam rung back on vanilla's own recipe ---------------------------
+  let sw = null;
+  if (SAIL_STEAM && SAIL_STEAM_IDS.includes(D.id)) {
+    if (n !== 3 || D.map_rungs !== 2) throw new Error(`${D.id}: the sail-steam rule (§10.148) is for a three-rung deposit with two rungs on the 1836 map (${n} rungs, ${D.map_rungs} on the map)`);
+    const host = tiers[1], steam = tiers[2], r = recs[2];
+    if (!/steam/.test(r.pm)) throw new Error(`${D.id}: the third main method is ${r.pm}, not a steam method - re-rule §10.148`);
+    if (host.country_effects || steam.country_effects) throw new Error(`${D.id}: a country effect on the sail or steam rung - the switch was not designed with one`);
+    const extraOf = o => Object.fromEntries(Object.entries(o).filter(([g]) => g !== mainGood));
+    // 1. the steam rung on vanilla's own recipe (output and inputs; staffing, pollution and icon were its own already)
+    const flat = { output_qty: steam.output_qty, inputs: steam.inputs, ...(steam.extra_outputs ? { extra_outputs: steam.extra_outputs } : {}) };
+    steam.output_qty = r.out[mainGood]; steam.inputs = { ...r.in };
+    if (Object.keys(extraOf(r.out)).length) steam.extra_outputs = extraOf(r.out); else delete steam.extra_outputs;
+    beOf(steam);
+    // 2. the same method on the sail rung, as a switch: a variant (method_of, variant) at the host's tier, cost and desire
+    const s = slug(r.pm), hs = slug(host.vanilla_pm);
+    const v = { ...host, key: `${host.key}_${s}`, name: bldName(vb, name(r.pm)), pm_key: `pm_main_${D.id}_${hs}_${s}`, pmg_key: `pmg_main_${D.id}_${hs}_${s}`,
+      pm_name: name(r.pm), vanilla_pm: r.pm, tech: gateOf(r.pm), output_qty: steam.output_qty, inputs: { ...r.in }, employment: { ...r.emp },
+      pollution: r.pol, texture: r.tex, method_of: host.key, variant: true };
+    if (steam.extra_outputs) v.extra_outputs = { ...steam.extra_outputs }; else delete v.extra_outputs;
+    if (!v.tech) throw new Error(`${D.id}: ${r.pm} has no technology to gate the switch`);
+    beOf(v);
+    tiers.push(v);   // LAST, after the steam rung: a lookup that takes the first rung running a vanilla method finds the building, not the switch
+    sw = { key: v.key, host: host.key, pm_key: v.pm_key, vanilla_pm: r.pm, tech: v.tech, era: v.era, output_qty: v.output_qty, inputs: v.inputs,
+      ...(v.extra_outputs ? { extra_outputs: v.extra_outputs } : {}), steam_rung: { key: steam.key, flat_was: flat } };
+  }
   // ---- secondary lines: output-adding / converting ones × vanilla slots ÷ tiered slots (½ or ⅔), on vanilla's own method -----------------
   const lineMult = 1 / slotMult;
   for (const g of secondaries) for (const pm of list(PMG[g], 'production_methods')) {
@@ -175,8 +212,9 @@ for (const D of DEPOSITS) {
     secondary_pmgs: secondaries, tiers };
   cfg.industries.push(ind);
   record.industries[D.id] = { building: D.building, map_rungs: D.map_rungs, slot_mult: slotMult, line_mult: +lineMult.toFixed(4), discover: D.discover || null, floor_1836: !!D.floor_1836,
-    rungs: tiers.map(t => ({ key: t.key, era: t.era, output_qty: t.output_qty, inputs: t.inputs, building_cost: t.building_cost })) };
-  report.push(...tiers.map((t, k) => `${D.id.padEnd(16)} t${t.era}${k < D.map_rungs ? '*' : ' '} ${t.pm_name.padEnd(28)} ${String(t.output_qty).padStart(5)} ${t.output_good}${t.extra_outputs ? ' + ' + JSON.stringify(t.extra_outputs) : ''}  from ${Object.entries(t.inputs).map(([g, q]) => q + ' ' + g).join(' + ') || '(nothing)'}  cost ${t.building_cost}  [${t.tech || 'no gate'}]`));
+    rungs: tiers.filter(t => !t.variant).map(t => ({ key: t.key, era: t.era, output_qty: t.output_qty, inputs: t.inputs, building_cost: t.building_cost })),
+    ...(sw ? { switch: sw } : {}) };
+  report.push(...tiers.map((t, k) => `${D.id.padEnd(16)} t${t.era}${t.variant ? '~' : k < D.map_rungs ? '*' : ' '} ${(t.variant ? `${t.pm_name} (switch on ${t.method_of})` : t.pm_name).padEnd(28)} ${String(t.output_qty).padStart(5)} ${t.output_good}${t.extra_outputs ? ' + ' + JSON.stringify(t.extra_outputs) : ''}  from ${Object.entries(t.inputs).map(([g, q]) => q + ' ' + g).join(' + ') || '(nothing)'}  cost ${t.building_cost}  [${t.tech || 'no gate'}]`));
 }
 cfg.pm_goods = pmGoods; cfg.pm_employment = pmEmp; if (Object.keys(pmCountry).length) cfg.pm_country = pmCountry;
 if (EFFECTS) record.country_effects = effectNotes;
@@ -186,12 +224,14 @@ const NA = (cfg.research_events || {}).necessity_anchors || {};
 // an entry is a building key, a bg_ group, a good:, or a LIST (one summed source); a deposit key becomes the list of its rungs (one source,
 // as a single building was), and a list naming deposit keys takes their rungs in their place
 for (const [k, v] of Object.entries(NA)) NA[k] = v.map(x => Array.isArray(x) ? [...new Set(x.flatMap(y => RUNGS_OF[y] || [y]))] : (RUNGS_OF[x] || x));
+if (SAIL_STEAM) record.sail_steam = { rule: 'BALANCE_FRAMEWORK §10.148 (user-ruled 2026-12-08): the sail rung of the fishing wharf and the whaling station gains vanilla\'s steam method as a switch (method_of, variant; the owner\'s technology), and the steam rung returns to the same vanilla recipe; flat output holds between the two steam steps',
+  industries: SAIL_STEAM_IDS };
 cfg._deposits = { ...record, command: 'node tools/make_deposit_config.mjs ' + process.argv.slice(2).join(' '), base: BASE, generated: new Date().toISOString() };
 writeFileSync(join(REPO, `config/mod_config.${SFX}.json`), JSON.stringify(cfg));
 const twinSrc = join(REPO, BASE.replace('mod_config.', 'tech_tree_options.'));
 if (!existsSync(twinSrc)) throw new Error(`no tree twin ${twinSrc}`);
 writeFileSync(join(REPO, `config/tech_tree_options.${SFX}.json`), rd(twinSrc));
-console.log(`TIERED DEPOSITS (${SFX}) from ${BASE} — cost step ${STEP} above the 1836-map rungs, ${WORKERS} workers a level (* = on the 1836 map)`);
+console.log(`TIERED DEPOSITS (${SFX}) from ${BASE} — cost step ${STEP} above the 1836-map rungs, ${WORKERS} workers a level (* = on the 1836 map, ~ = a switch on the rung named, §10.148)`);
 for (const l of report) console.log('  ' + l);
 console.log('  secondary lines scaled (vanilla methods overridden):');
 for (const l of lineNotes) console.log('    ' + l);

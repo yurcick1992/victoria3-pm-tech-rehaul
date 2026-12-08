@@ -39,7 +39,7 @@ if (!D) { console.log('emit_deposit_slots: the book carries no _deposits record 
 const IND = cfg.industries.filter(i => i.deposit && !i.disabled);
 const byKey = {};   // vanilla key -> { ind, rungs: [keys], mult }
 for (const ind of IND) { const R = D.industries[ind.id]; if (!R) throw new Error(`emit_deposit_slots: ${ind.id} has no _deposits record`);
-  byKey[ind.tiers[0].key] = { ind, rungs: ind.tiers.slice().sort((a, b) => a.era - b.era).map(t => t.key), mult: +R.slot_mult, floor: !!R.floor_1836, discover: R.discover }; }
+  byKey[ind.tiers[0].key] = { ind, rungs: ind.tiers.filter(t => !t.method_of).slice().sort((a, b) => a.era - b.era).map(t => t.key), mult: +R.slot_mult, floor: !!R.floor_1836, discover: R.discover }; }
 const share = (N, x) => Math.max(1, Math.ceil(N * x.mult / x.rungs.length - 1e-9));
 
 // ---- 1836 levels by region and rung, from the CONVERTED history this build wrote (convert_history.ps1 runs first) -------------------------
@@ -187,7 +187,7 @@ const bfiles = [...new Set(IND.map(i => i.source_file))];
 for (const rel of bfiles) {
   const p = join(MOD, rel); if (!existsSync(p)) throw new Error(`emit_deposit_slots: ${rel} was not emitted`);
   let text = rd(p), changed = false;
-  for (const ind of IND.filter(i => i.source_file === rel)) for (const t of ind.tiers) {
+  for (const ind of IND.filter(i => i.source_file === rel)) for (const t of ind.tiers.filter(t => !t.method_of)) {   // a switch (method_of, §10.148) is a method, not a building
     const m = new RegExp('^' + t.key + '\\s*=\\s*\\{', 'm').exec(text); if (!m) throw new Error(`emit_deposit_slots: ${t.key} not in ${rel}`);
     let i = m.index + m[0].length, d = 1; while (i < text.length && d > 0) { if (text[i] === '{') d++; else if (text[i] === '}') d--; i++; }
     const blk = text.slice(m.index, i);
