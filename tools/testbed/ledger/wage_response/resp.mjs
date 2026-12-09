@@ -64,6 +64,23 @@ for (const leg of legData) {
   console.log(`  ${leg.lab.padEnd(4)} raised ${n}: understaffed where a raise pays ${pct(k.pays_under, n)} · understaffed, does not pay ${pct(k.under_nopay, n)} · full ${pct(k.full, n)}`);
 }
 
+// 1c. the user's rule (2026-12-09): (1) a building short of labour in a state with no free labour left raises its wage; (2) unless the
+// raise makes it unprofitable. Rule 1 = the share of understaffed buildings (f < .95) that raised >= 5%, by the state's class at the
+// parent (plentiful should stay near the control); rule 2 = of the buildings that raised >= 5%, the share with profit < 0 at that save,
+// beside the same share among the understaffed that did not raise.
+for (const off of OFFS) {
+  console.log(`\n== the user's rule at +${off} months: understaffed (f<.95) that raised >=5% by state class · of raisers, share now loss-making (non-raisers beside)`);
+  for (const leg of legData) {
+    const s = at(leg, off); if (!s) continue;
+    const C = {}; let rN = 0, rL = 0, nN = 0, nL = 0;
+    for (const x of base.values()) { if (x.f >= 0.95) continue; const c = sc[x.state] || 'none'; const y = s.b.get(x.id); if (!y) continue;
+      const a = C[c] ??= [0, 0]; a[0]++; const up = y.rate / x.rate >= 1.05; if (up) a[1]++;
+      if (up) { rN++; if (y.profit < 0) rL++; } else { nN++; if (y.profit < 0) nL++; } }
+    console.log(`  ${leg.lab.padEnd(6)} ` + ['scarce', 'tight', 'plentiful'].map(c => { const a = C[c] || [0, 0]; return `${c} ${pct(a[1], a[0])} of ${a[0]}`; }).join(' · ')
+      + `  | raisers loss-making ${pct(rL, rN)} of ${rN} · non-raisers ${pct(nL, nN)} of ${nN}`);
+  }
+}
+
 // 2. economy-wide: private staffed levels, wage level, free labour, radicals — per class and leaders, at the last common offset
 const last = Math.min(...legData.map(l => Math.max(...l.ser.keys())));
 console.log(`\n== economy at +${last} months (private producing buildings; wage level = staffing-weighted mean salary_rate)`);

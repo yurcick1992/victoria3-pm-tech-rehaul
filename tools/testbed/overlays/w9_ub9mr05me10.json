@@ -1,0 +1,17 @@
+{
+  "_why": "THE WAGE-REWORK PROBES, ROUND 3 (the user, 2026-12-09, launching round 2: \"Yep, go ahead. More than that, if after you're finished it's less than 6AM 10 Dec local, and you still have viable hypotheses on what to check or try -- go ahead with building and testing them without another explicit permission.\"). On round 2 (20261209_223947_g1153-wage-rework-r2): w9_ub's raise to hire raises in plentiful states nearly as often as in scarce ones, and its standard-of-living line 0.7 lets full buildings drift down, so its 1936 wages sit at or under the control's. A defines-probe continuation of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1 from its 1926 save (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against round 2's c, z1 and z2 on the same save. An engine probe, never economy data. w9_ub9mr05me10: all three: w9_ub9 + w9_mr05 + the hiring earnings floor 10.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 0.8,
+        "BUILDING_PROFIT_TARGET_TO_RAISE_WAGES": 0.03,
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.03,
+        "BUILDING_PROFIT_TARGET_TO_LOWER_WAGES": 0.02,
+        "MIN_RAISE_TO_HIRE": 0.05,
+        "BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES": 10
+      }
+    }
+  }
+}
