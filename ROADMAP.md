@@ -112,7 +112,17 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
      and moves no old plant.
    - **Goal 1 (c) cannot come from wages alone:** 76–78% of the old in-market workers sit with owners at 10% U\* or more, where an old plant
      refills from the unemployed and peasants whatever the frontier pays. Wages act on the rest; (c) needs the price path (§2.1) or B.
-3. **Round 2** (prepared 2026-12-09, not launched: the user, *"Prepare, but don't launch without a specific go-ahead."*; about 3.5–4 h).
+3. **Round 2** (launched 2026-12-09 22:39 on the user's go-ahead, done 01:35, session `20261209_223947_g1153-wage-rework-r2`; **F334**).
+   **What it said:** the raise to hire (`ub`, `u7`) makes understaffed buildings raise 1.5–2× as often (56% in states with no free labour,
+   control 34%) but NOT more where the state has no free labour (51% where it is plentiful, control 26%): the engine raises on a failed
+   hire, which happens per profession; raisers stay about as profitable (11% loss-making, control 10%); `ub`'s 0.7 line leaves 1936 wages at
+   the control's. `wt30` alone lifts the leaders' wages (+44–66%) and automation's payback, with industry prices +15%. `me10` takes 30% off
+   old in-market workers at GDP −8.5%; `ubme10` 19% at GDP −0.7% (n = 1).
+   **Round 3** (launched 2026-12-10 01:40 under the user's standing go-ahead to 06:00; session `20261210_014111_g1153-wage-rework-r3`,
+   schedule `g1153_wage_rework_r3.json`, read against round 2's `c`, `z1`, `z2`): `c2` (the control replayed), `ub9` (`ub` with the vanilla
+   0.9 line), `mr05` / `mr02` (`MIN_RAISE_TO_HIRE` 0.10 → 0.05 / 0.02: workers change jobs for a smaller raise, so buildings bid for each
+   other's workers where no free labour is left — the state selectivity `ub` lacks), `ub9mr05`, `ub9me10`, `ub9mr05me10`.
+   *Round 2 as prepared:*
    **The user's rule for a wage lever** (2026-12-09, on round 1): *"if it reaches the goal that 1) buildings raise wages when they're short
    on labour and there's no unemployed/ unlocked peasants left in the state 2) unless it would make the building unprofitable then
    probably OK."* D does not meet rule 1: it raises wages by tier whatever the state's labour (Germany's t3 wages ×3.9 at 30% U\* in
@@ -140,7 +150,6 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
   on its owner buildings; the crafts keep their own 0.01). It lays off no one; an old plant stops refilling. Its cost in round 1: world
   GDP −2 to −4%, and U\* up — in Britain and the USA toward their aims (5% and 15% at the end), in Germany away from its 20%.
 - `ub`'s margins (raise and hire at 3%, lower at 2%) and its 80% staffing line are the agent's reading of rule 2, open to the user.
-- The go-ahead for round 2.
 
 ### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)
 
