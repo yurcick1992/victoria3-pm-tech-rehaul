@@ -3,7 +3,7 @@
   "label": "g1153-wage-rework-r1",
   "_why": "THE WAGE-REWORK PROBES (the user, 2026-12-09: \"Yes, build it. And plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK. We need to understand whether we can achieve principal aims. OK to first have a draft plan and run several probes and then finalize.\"). Defines-probe continuations (BALANCE_FRAMEWORK 10.118.1, 10.118.4) of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1/run001_d6 from its 1906 and 1916 saves, 5-year legs, each arm against the book itself (c) on the same save, the two null arms (z1 / z2: the migration factor 5.05 / 4.95, nothing about wages) as the chaos yardstick. Engine probes, never economy data. Read by tools/testbed/ledger/wage_rework/legs.mjs (old plants in market, tiers, U*, GDP, the hoard, wages, industry prices) and automation_pays.mjs.",
   "_arms": {
-    "c": "1.2.d6 itself (2223aa46), the matched control",
+    "c": "1.2.d6 itself (2223aa46), the matched control, run as a recipe probe with no recipe change (as the configuration audit ran its control)",
     "z1": "1.2.d6 + tools/testbed/overlays/wr_z1.json (a defines probe)",
     "z2": "1.2.d6 + tools/testbed/overlays/wr_z2.json (a defines probe)",
     "u7": "1.2.d6 + tools/testbed/overlays/wr_u7.json (a defines probe)",
@@ -107,7 +107,8 @@
         "1911.1.1"
       ],
       "autosave_interval": "yearly",
-      "_save": "D1906"
+      "_save": "D1906",
+      "recipe_probe": true
     },
     {
       "setup": "z1",
@@ -232,7 +233,8 @@
         "1921.1.1"
       ],
       "autosave_interval": "yearly",
-      "_save": "D1916"
+      "_save": "D1916",
+      "recipe_probe": true
     },
     {
       "setup": "z1",
