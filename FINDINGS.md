@@ -477,6 +477,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F329 | The 1836 start under its importance-ordered measures (§10.146): porcelain a sixth to a quarter of vanilla's world output from 1837 in both lines but only 0.5–0.6% of world goods value; mod 1.1.3 makes no new shortage in a major market against vanilla 1.15.3 (Belgian silk apart); `1.2.d5.1` makes porcelain short in the French, Prussian and American markets and luxury clothes in the Russian and Japanese; world GDP 1837–1846 within ±3% in both |
 | F330 | Vanilla 1.15.3 over eight centuries against vanilla 1.15.2's eight: world GDP 0.98× at the end (0.81–1.13), world U* 36.6% against 36.8%; Britain and Germany depeasant later (Britain under 5% in 1922 against 1915; Germany 10.5% against 2.8% at the end); the shortlist's pool 0.64 of its GDP against 0.41, the barrier in 3 of 8 runs against 4; industry prices 1935 ÷ 1900 0.94 against 0.89; build health clean in 31 metrics, the 1836 start no trip; play 165.8 against 167.6 min (different days) | 2026-12-08; vanilla 1.15.3 n = 8 against vanilla 1.15.2 n = 8, 1836–1936 |
 | F331 | `1.2.d6` over three centuries on 1.15.3: the navy mended (Britain's supply ships 14,277 against 18,377, no shipyard collapse); world GDP 1.03× (0.80, 1.03, 1.22), none past the barrier, no hoard, loss 10.76; Britain 2.8% and Germany 1.2% U* at the end; the first mod arm under goal tiers 2 and 3: the 1836 start trips 10 times (porcelain, luxury clothes: the tier-scaled luxury lines shrink the 1836 rungs' lines), build health 14 times (tech-era-5 military, railways 0.41–0.46×, synthetics 0.21–0.23×), six decision items D1–D6 | 2026-12-08; `1.2.d6` n = 3 against vanilla 1.15.3 n = 8, 1836–1936 |
+| F332 | `1.2.d6` over six centuries on 1.15.3: world GDP 0.94× (0.75–1.22), none past the barrier, no hoard, loss 10.73; the three added runs the poorer set (0.89 · 1.00 · 0.75); U* at the end Britain 3.1%, the USA 19.2%, Germany 27.5%; Britain's supply ships 11,260; old plants +2% in-market (the first three −25%), T3 20.9%; the same 8 start trips; 13 health violations, trench infantry (into D3) and mass surveillance (its mark recalibrated later) new at n = 6 | 2026-12-09; `1.2.d6` n = 6 against vanilla 1.15.3 n = 8, 1836–1936 |
 
 ---
 
@@ -28219,3 +28220,90 @@ the profit-only AI. Infrastructure is not short (F331 above), so no railway is m
 
 D4 and D6 sit in `tools/testbed/ledger/health_item_rulings.json` (new, read by `health.mjs`). Re-read on `1.2.d6`: 11 violations in 31
 metrics. The hold-out is unchanged (1 false alarm in 8), and a mistyped ruling throws (tested by breaking one on purpose).
+
+## F332 — `1.2.d6` OVER SIX CENTURIES ON GAME 1.15.3: WORLD GDP 0.94× VANILLA'S (RUNS 0.75–1.22), INSIDE THE AIM, NONE PAST THE BARRIER, NO HOARD, LOSS 10.73; THE THREE ADDED RUNS ARE THE POORER SET (0.89 · 1.00 · 0.75); BRITAIN RUNS OUT OF PEOPLE (3.1% U\* AT THE END) WHILE THE USA (19.2%) AND GERMANY (27.5%) DO NOT; THE NAVY HOLDS (BRITAIN'S SUPPLY SHIPS 11,260); OLD PLANTS NO LONGER SHRINK IN THEIR OWN MARKET (+2% OVER A DECADE, THE FIRST THREE RUNS −25%); GOAL TIERS 2 AND 3: THE SAME 8 START TRIPS, 13 HEALTH VIOLATIONS, TWO NEW AT n = 6 (TRENCH INFANTRY, MASS SURVEILLANCE), BOTH RULED (2026-12-09; sessions `20261208_104155_g1153-1.2.d6-n1` + `20261208_132758_g1153-1.2.d6-n2` + `20261208_225308_g1153-1.2.d6-n3`, `{kind: config, config: config/mod_config.1.2.d6.json}` n = 6, 1836→1936.1.1, game 1.15.3)
+
+**Why it ran.** F331 read `1.2.d6` on three runs with a wide spread (0.80 · 1.03 · 1.22). The user, 2026-12-08: "Go with n=3 more on
+the save config, let's run n=3 more on the current canon", then, 2026-12-09, "Go with the ledger."
+
+**Arms and runs.**
+- **Arm:** `{kind: config, config: config/mod_config.1.2.d6.json}` × 3 more (schedule `tools/testbed/schedules/g1153_1.2.d6_n3.json`),
+  fixed n, no stop watcher; the debug build `1.2.d6` (init marker read, no WARN), rebuilt before each run. Pooled with F331's three.
+- **Runs:** all 6 usable. The added three played 2026-12-08 22:54 → 12-09 06:35 (158.7 · 144.5 · 151.8 min). The fourth run (the first
+  of `20261208_225308`) crashed at 1904.8.27 and resumed once from its own autosave; F331's third crashed at 1900.3.1. DLC 18 of 18 (L50).
+  `preflight.ps1 -Session` PASSED.
+- **Reference:** vanilla 1.15.3's eight (`20261207_120618_g1153-vanilla8`, F330), played on 2026-12-07, not alternated: play time is
+  directional only.
+- **Method:** `fill_ledger.sh` over the six runs with `CRITERIA_CONSENSUS=all` (none is past the barrier, so this is also the ruled
+  form's median), `DOWNSIZE_MOD_PATH=mod`, `MOD_BUILD=mod` (the runs' build folders were removed). The ledger,
+  https://claude.ai/artifact/93QhiU5mBs2yW3n8LAfsTd, is copied into `20261208_225308` as `REPORT.html` and into the two earlier sessions
+  as `REPORT_n6.html`. Working scripts over the save summaries and the runs' logs for the incidents and mass surveillance's stages.
+
+**The register** (the end = 1932–1936; the median of six, the added three's median beside it).
+
+| line | `1.2.d6` n = 6 | the added three | vanilla 1.15.3 | aim |
+|---|---|---|---|---|
+| past the barrier | **0 of 6** (worst 0.27, Britain 1927–36) | 0 of 3 (0.12 · 0.27 · 0.20) | 3 of 8 | none |
+| world GDP ÷ vanilla, the end | **0.94×** (0.75, 0.80, 0.89, 1.00, 1.03, 1.22) | 0.89× | 1.00 (0.85–1.15) | 0.90–1.00 |
+| world GDP by decade | 1886 0.86 · 1906 0.87 · 1916 0.84 · 1926 0.85 · 1936 0.97 | — | — | 1886 in 0.79–1.01 |
+| U\* the USA, 1913 · end | 34.4% · 19.2% | — · 34.3% | 28.4% · 2.1% | 25% · 15% |
+| U\* Britain, 1913 · end | 19.9% · **3.1%** | — · 3.3% | 15.5% · 2.0% | 10% · 5% |
+| U\* Germany, 1913 · end | 40.9% · 27.5% | — · 36.0% | 50.4% · 10.5% | 20% · 20% |
+| U\* the world, 1913 · end | 60.5% · 48.6% | — · 50.1% | 53.2% · 36.6% | 60% · 50% |
+| Britain under 5% U\* | never · 1931 · 1918 · 1928 · 1923 · never | | 7 of 8, median 1922 | — |
+| Germany under 5% U\* | 1925 · 1917 · never × 4 | | 4 of 8, median 1925 | — |
+| pool ÷ GDP, world · shortlist | 0.07 · **0.09** | | 0.40 · 0.64 | — |
+| the shortlist's hoard above half its GDP | 0.00 | | 0.25 | 0 |
+| industry prices 1935 ÷ 1900 | **0.88** | | 0.94 | ≤ 0.75 |
+| T0, shortlist manufacturing, 1935 ÷ 1900s | 0.56, falling | | — | 0 or falling |
+| T3 share of tiered workers | **20.9%** | 13.4% | — | the more the better |
+| old plants kept over a decade (in-market) | **+2%** (50 cases), not shrinking | +10% | +26% | a loss, shrinking |
+| old plants, better producers all abroad | +8% (159 cases) | | +19% (493) | — |
+| loss | **10.73** (prices 6.04, T3 2.94; runs 10.7–22.6) | 12.88 | — | — |
+| W world · shortlist; the shortlist's GDP | 0.81× · 0.89×; 1.02× | | — | — |
+
+- **Play:** ×0.96 of vanilla's, different days. **Construction delivered 1880–1935:** 0.86× vanilla's.
+- **Misplaced capital:** 30% of new capital in 1926–36, 22–30% by decade (mod only). **New plants below their owner's best tier:** 32.8%.
+- **Technology:** Britain 164 against 168 (military 46 against 54). The leader holds 50% · 36% · 46% of tech eras 3 · 4 · 5 at 1875 ·
+  1905 · 1936, against 63% · 51% · 62%.
+- **Tier-1 workers, world (millions):** 5.0 · 6.0 · 6.8 · 7.5 · 6.8 in 1900 · 1910 · 1920 · 1930 · 1935: they fall only after 1930.
+- **Red flags:** 175.5 problem market-years of 800 (135–252) against 159.5 (133–213), the excess in 1836–69; Japanese paper leads at 36 a run
+  (a capacity lag, government administration's demand; vanilla's line 12.4); Japanese engines 7.8 a run against vanilla's 27.4.
+- **The navy:** Britain's available supply ships 11,260 at the end (11,053 · 15,834 · 14,277 · 8,091 · 6,169 · 11,467) against 18,377;
+  under 1,000 in 14 of 602 run-years (vanilla 27 of 802), never at the end of a run. Britain's shipyards 17 · 27 · 43 in 1880 · 1906 · 1936
+  against vanilla's 20 · 48 · 77.
+
+**What the three added runs add.**
+1. **The spread is the book's, not F331's luck.** The six end at 0.75–1.22× vanilla's world GDP; vanilla's eight at 0.85–1.15. The
+   median at six (0.94) sits inside the aim where three (1.03) sat above it.
+2. **The poorest world is France's civil wars.** The sixth run (0.75×) has three French civil wars (1906, 1924, 1930–31), each splitting
+   off a third or more of France's people. The likeliest reading is that the French market's breakups drag the world total; n = 1, not
+   traced further.
+3. **Germany forms late** in the added three (1888, 1886, 1873, straight from Prussia, no North German Federation) and never goes under
+   5% U\* in them; Germany's end-state U\* (27.5% at six against 1.2% at three) moves with the map, as per-country levels do (§3.2's
+   reading gate).
+4. **Old plants: the first three runs' shrinkage does not hold.** In-market backward industries keep +2% of their workers over a decade
+   at six (+10% on the added three, −25% on the first three); T3 holds 20.9% of tiered workers at six (13.4% and 27.9%). Both move with
+   the world's size run to run: the poorer worlds build less tier 3.
+
+**Goal tiers 2 and 3** (§10.146; the rulings of item 8 applied).
+- **The 1836 start: 8 trips** — porcelain newly short in the French, Prussian, Austrian, American and Qing markets, luxury clothes in the
+  Russian, Japanese and Persian: F331's D1, not yet ruled. Brazilian luxury clothes (one of F331's ten) no longer trips at six.
+- **Build health: 13 violations in 31 metrics** — F331's tech-era-5 military items (H05 squad infantry, high-tier marines, dreadnought,
+  seaplane tender, aircraft carrier, light cruiser; H50 nco training, battleship tech, carrier tech, stormtroopers), railways (H11, 0.45×
+  in 1916, 0.38× in 1926, 0.37× in 1936), and two new at n = 6:
+  - **trench infantry absent (H05).** Ruled by the user, 2026-12-09: "Trench infantry goes into D3" — the planned military-tree boost.
+  - **mass surveillance held by nobody by 1936 (H50).** Its research entry (220 counted government administration levels, literacy 65%,
+    §10.131) completes stages for the USA (two in two runs, one in a third), Britain and Russia (one each), all in 1931–1935: on track but
+    late. In the second added run Britain's counted levels (levels × occupancy) fall from 311 to 240 in 1930 and swing around 220 after
+    (222 · 222 · 198 · 238 · 200 on 1 January 1932–1936), so its second stage never completes; the USA holds 269 fully staffed levels
+    and completes its stages 36 months apart. Ruled by the user, 2026-12-09: "We'll recalibrate it later. Almost getting it across 6 runs
+    is reasonably normal." The user's reading of Britain's staffing gap: qualifications unmet in unincorporated, recently conquered,
+    low-literacy states, since bureaucracy jobs take priority (unchecked). A possible side effect not looked into: an advanced bureaucracy
+    method changing the staffing and stopping the timer (BACKLOG C).
+- Synthetics (R3) is re-referenced to F331's three runs; widening that reference to all six is not ruled.
+
+**What it does NOT say.** n = 6 separates nothing finer than the spread shown; the per-country U\* levels move with the map (Germany's
+forming late, France's civil wars). Play time is not a cost reading (different days). The incidents and mass surveillance's stages come
+from working scripts, not ledger readers; Britain's months above 220 levels are not observed (yearly summaries, the bar's progress not
+recorded).

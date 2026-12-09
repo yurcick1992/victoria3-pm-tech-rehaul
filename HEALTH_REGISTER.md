@@ -128,7 +128,8 @@ ruling it applies. An item ruled **fix** or left pending stays a violation until
 | R1 | H50 — mass_propaganda | ignore | tech era 5, held by nobody by 1936 in `1.2.d6`; tech era 5 arrives around and after 1936 by design (F331 D4) | 2026-12-08, the user |
 | R2 | H50 — antibiotics | ignore | as R1 (F331 D4) | 2026-12-08, the user |
 | R3 | H11 — industry:synthetics | re-reference: `1.2.d6`'s three runs | 0.21–0.23× of vanilla's levels from 1926 while dye, silk and rubber output do not trip (F331 D6) | 2026-12-08, the user |
-| — | H05, H50 — tech-era-5 military equipment and technologies | fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3) | 2026-12-08, the user |
+| — | H05, H50 — tech-era-5 military equipment and technologies | fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3); trench infantry (H05, absent at n = 6) joins it (F332) | 2026-12-08, the user; trench infantry 2026-12-09 |
+| — | H50 — mass_surveillance | fix, later: its research mark recalibrated (BACKLOG C) | held by nobody at n = 6; its entry completes one or two stages for the USA, Britain and Russia in 1931–1935, on track but late (F332) | 2026-12-09, the user |
 | — | H11 — building_railway | pending: likely re-referenced after the automation rework before 1.2 | buildings buy a tenth of vanilla's transportation: the method AI leaves rail transport unadopted (F331 D5 and addendum) | 2026-12-08, the user |
 
 ## Exclusions (user-sanctioned)
