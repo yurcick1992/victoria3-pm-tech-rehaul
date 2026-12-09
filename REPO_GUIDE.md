@@ -1884,6 +1884,9 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   summary world GDP, U\* (world, GBR, USA, GER, FRA), the shortlist's pool ÷ GDP and hoard, manufacturing workers by tier (world, shortlist),
   the OLD IN MARKET workers (on a rung two or more tiers below the best rung staffed in the same industry in the same market) and those one
   tier or more behind, the leaders' base wages, and the industry-output price index at the leg's last dump (lib_prices.mjs's rules).
+  The old in-market workers are also split by owner: the countries under 10% U\* at the PARENT save (a fixed set, so a lever that moves
+  U\* does not move it) and the rest. `--at <YYYY>` reads every leg at `<YYYY>.1.1` instead of its last summary (for a leg that lost its
+  last autosave; no price index then, the dumps are not yearly). F333 is its first reading.
 - **`ledger/wage_response/`** (2026-12-06, F323): the wage-response reader, per BUILDING by id from KEPT saves (a batch run with `-KeepSaves`;
   monthly saves for the back-and-forth reading). `extract.mjs <save.v3|melt.txt> <out.json.gz>` streams one save into buildings (type,
   state, levels, staffing in levels, salary rate, ledger), each state's workforce and free labour (peasants + no workplace) and, per

@@ -55,7 +55,7 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
 
-### The wage rework: the plan (DRAFT 2026-12-09, a proposal; to be finalised after the first probes)
+### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333; a proposal until the user rules the points under "Open for the user")
 
 The user, 2026-12-09: *"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK.
 We need to understand whether we can achieve principal aims. OK to first have a draft plan and run several probes and then finalize."*
@@ -99,18 +99,36 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
   2026-11-30). It says how far old rungs answer a higher wage level at all.
 
 **The stages.**
-1. **The parent** (running): one more `1.2.d6` century with every yearly save kept (`20261209_111350_g1153-1.2.d6-keep1`); it pools with
-   F332 to n = 7, and its 1906 and 1916 saves are the probes' parents.
-2. **Round 1** (`g1153_wage_rework_r1`): five-year continuations from 1906 and 1916 — `c` (the book), the nulls `z1` / `z2`, the
-   defines probes `u7` (A), `me10` (B), `u7me10` (A + B), `sol85` (E), and the recipe probes `wt15` / `wt30` (D: the wage target 0 / 0.15 /
-   0.30 / 0.45 and 0 / 0.30 / 0.60 / 0.90 by tier, books `1.2.d6-wt15` / `-wt30`, branch `wage-target` until merged); 18 legs, about
-   4.5 h. Read by `ledger/wage_rework/legs.mjs` (old in-market workers, tiers, U\*, GDP, the hoard, wages, industry prices) and
-   `automation_pays.mjs` against `c`, the nulls as the chaos yardstick. Predictions in the schedule. (`u5` and C are left out: F323 read
-   `u5` beside `u7`, and C acts inside a rung only.)
-3. **Round 2:** the best one or two of round 1 on the 1926 save and as ten-year legs, combinations a probe cannot carry (A + D) as a
-   short book; then the plan is finalised.
-4. **Candidate books** (`1.2.d7…`, numbered by the user): the chosen levers in the book, judged on full centuries (§10.147 item 11) —
-   n = 3 each against `1.2.d6`'s seven, by the register, with `automation_pays.mjs` beside it. Then the ruling, and item 5 builds on it.
+1. **The parent** (done): one more `1.2.d6` century with every yearly save kept (`20261209_111350_g1153-1.2.d6-keep1`); pooled with
+   F332, n = 7: world GDP 0.90×, no hoard, industry prices 0.88, old plants kept 97.5%, loss 10.19.
+2. **Round 1** (done, F333; `20261209_140409_g1153-wage-rework-r1`): five-year legs from 1906 and 1916 — `c`, the nulls `z1` / `z2`,
+   `u7` (A), `me10` (B), `u7me10`, `sol85` (E), `wt15` / `wt30` (D); 18 legs, 3 h 18 min. **What it settled:**
+   - **D (`wt30`) is the wage lever.** The only one that raises the leaders' wages beyond the noise (Britain +28–46%, the USA +29–35%) and
+     doubles where automation pays (16–24% of eligible levels under 5% U\*, break-even ×1.6 against ×2.2), with GDP, U\* and the hoard
+     inside the nulls. It moves no old plant and no price in five years.
+   - **B (`me10`) is the only lever that moves old plants** (−8 to −12% in market; the shortlist's T0 −19%), through unemployment (U\*
+     +2–7 points in the leaders) at −2 to −4% of world GDP; it raises no wage.
+   - **A and E are dropped:** the raise lines raise no wage beyond the noise; the general standard-of-living target raises wages a fifth
+     and moves no old plant.
+   - **Goal 1 (c) cannot come from wages alone:** 76–78% of the old in-market workers sit with owners at 10% U\* or more, where an old plant
+     refills from the unemployed and peasants whatever the frontier pays. Wages act on the rest; (c) needs the price path (§2.1) or B.
+3. **Round 2** (proposed; about 4 h): ten-year legs from the 1926 save to 1936, so the end-state aims read (U\* at the end, industry
+   prices 1935 ÷ 1900 on the parent's 1900, the barrier), and a decade lets a lever act through what the AI builds. Arms: `c`, the nulls
+   `z1` / `z2`, D at two sizes (`wt30` and a stronger `wt60`: 0 / 0.60 / 1.20 / 1.80, a new probe book), B at two sizes (`me10` and a
+   gentler `me6`), and D + B (`wt30` with the `me10` overlay, if the same-book gate takes a recipe probe with a defines overlay; else that
+   gate is widened first, a harness change between batches). Read as round 1, the 1916 set's T2 surge checked again.
+4. **Candidate books** (`1.2.d7…`, numbered by the user): D at the size round 2 picks, with B if the user rules it in, judged on full
+   centuries (§10.147 item 11) — n = 3 against `1.2.d6`'s seven, by the register, with `automation_pays.mjs` beside it (about 10.5 h). Then
+   the ruling, and item 5 (cheaper automation) builds on it: even `wt30` leaves the median break-even wage at ×1.6 of the actual.
+5. **Old rungs (goal 1 (c)) beyond the wage rework:** if B is ruled out, or too dear in GDP at the size that matters, the price path is the
+   remaining route — a step of the calibration (item 8), proposed with round 2's results.
+
+**Open for the user:**
+- **Is B, the hiring earnings floor, an artificial limit (§1.4)?** It is a define, uniform, never triggered by technology: a building that
+  is not subsidised stops hiring while its annual earnings per employee would fall under 10 (vanilla's default 3; vanilla itself sets 10
+  on its owner buildings; the crafts keep their own 0.01). It lays off no one; an old plant stops refilling. Its cost in round 1: world
+  GDP −2 to −4%, and U\* up — in Britain and the USA toward their aims (5% and 15% at the end), in Germany away from its 20%.
+- The go-ahead for round 2.
 
 ### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)
 

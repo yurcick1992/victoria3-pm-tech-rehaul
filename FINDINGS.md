@@ -478,6 +478,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F330 | Vanilla 1.15.3 over eight centuries against vanilla 1.15.2's eight: world GDP 0.98× at the end (0.81–1.13), world U* 36.6% against 36.8%; Britain and Germany depeasant later (Britain under 5% in 1922 against 1915; Germany 10.5% against 2.8% at the end); the shortlist's pool 0.64 of its GDP against 0.41, the barrier in 3 of 8 runs against 4; industry prices 1935 ÷ 1900 0.94 against 0.89; build health clean in 31 metrics, the 1836 start no trip; play 165.8 against 167.6 min (different days) | 2026-12-08; vanilla 1.15.3 n = 8 against vanilla 1.15.2 n = 8, 1836–1936 |
 | F331 | `1.2.d6` over three centuries on 1.15.3: the navy mended (Britain's supply ships 14,277 against 18,377, no shipyard collapse); world GDP 1.03× (0.80, 1.03, 1.22), none past the barrier, no hoard, loss 10.76; Britain 2.8% and Germany 1.2% U* at the end; the first mod arm under goal tiers 2 and 3: the 1836 start trips 10 times (porcelain, luxury clothes: the tier-scaled luxury lines shrink the 1836 rungs' lines), build health 14 times (tech-era-5 military, railways 0.41–0.46×, synthetics 0.21–0.23×), six decision items D1–D6 | 2026-12-08; `1.2.d6` n = 3 against vanilla 1.15.3 n = 8, 1836–1936 |
 | F332 | `1.2.d6` over six centuries on 1.15.3: world GDP 0.94× (0.75–1.22), none past the barrier, no hoard, loss 10.73; the three added runs the poorer set (0.89 · 1.00 · 0.75); U* at the end Britain 3.1%, the USA 19.2%, Germany 27.5%; Britain's supply ships 11,260; old plants +2% in-market (the first three −25%), T3 20.9%; the same 8 start trips; 13 health violations, trench infantry (into D3) and mass surveillance (its mark recalibrated later) new at n = 6 | 2026-12-09; `1.2.d6` n = 6 against vanilla 1.15.3 n = 8, 1836–1936 |
+| F333 | the wage rework's round 1: the tier wage target `wt30` (lever D) raises the leaders' wages +28–46% and doubles where automation pays (16–24% of eligible levels, break-even ×1.6), no cost to GDP or U*, old plants and prices unmoved in five years; the hiring earnings floor `me10` (B) the only lever moving old plants (−8 to −12% in market, the shortlist's T0 −19%), through U* +3–7 points and GDP −2 to −4%; raise lines (A) and the SoL target (E) move no old plant; 76–78% of old in-market workers sit where U* ≥ 10% | 2026-12-09; 18 five-year probe legs of `1.2.d6` from 1906 and 1916, game 1.15.3 |
 
 ---
 
@@ -28307,3 +28308,84 @@ the save config, let's run n=3 more on the current canon", then, 2026-12-09, "Go
 forming late, France's civil wars). Play time is not a cost reading (different days). The incidents and mass surveillance's stages come
 from working scripts, not ledger readers; Britain's months above 220 levels are not observed (yearly summaries, the bar's progress not
 recorded).
+
+## F333 — THE WAGE REWORK'S FIRST PROBES: THE TIER WAGE TARGET (LEVER D, `wt30`) IS THE ONE LEVER THAT RAISES THE LEADERS' WAGES BEYOND THE NOISE (BRITAIN +28–46%, THE USA +29–35%) AND MAKES AUTOMATION PAY MORE (THE BEST METHOD PAYS ON 16–24% OF ELIGIBLE LEVELS IN COUNTRIES UNDER 5% U\* AGAINST 6–11%), WITH NO COST TO GDP OR U\*, BUT DOES NOT MOVE OLD PLANTS OR PRICES IN FIVE YEARS; THE HIRING EARNINGS FLOOR (LEVER B, `me10`) IS THE ONE LEVER THAT MOVES OLD PLANTS (OLD IN-MARKET WORKERS −8 TO −12%, THE SHORTLIST'S T0 −19%), BY UNEMPLOYMENT (U\* UP 3–7 POINTS IN THE LEADERS) AT 2–5% OF WORLD GDP; FOUR-FIFTHS OF THE OLD IN-MARKET WORKERS SIT IN COUNTRIES WITH LABOUR TO SPARE, WHERE NO WAGE CAN BID FOR THEM (2026-12-09; session `20261209_140409_g1153-wage-rework-r1`, 18 five-year continuation legs of `20261209_111350_g1153-1.2.d6-keep1/run001_d6` from its 1906 and 1916 saves, game 1.15.3)
+
+**What was run.** The wage rework's round 1 (ROADMAP "The wage rework: the plan"; the user, 2026-12-09: *"plan the wage rework … We need
+to understand whether we can achieve principal aims. OK to first have a draft plan and run several probes and then finalize."*). Nine arms,
+each played on for five years from the 1906 save (to 1911.1.2) and from the 1916 save (to 1921.1.2) of one `1.2.d6` century, all ENGINE
+PROBES (never economy data; the readers drop them, L54), read against the control leg on the same save:
+- `c`: `1.2.d6` itself (`2223aa46`), run as a recipe probe with no recipe change (the same-book rule refuses a plain short continuation);
+- `z1` / `z2`: the nulls, the migration factor 5.05 / 4.95, nothing about wages — the chaos yardstick;
+- `u7` (lever A): F323's relaxed raise lines with the standard-of-living raise at 0.7; `me10` (lever B): `BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES`
+  3 → 10; `u7me10`: both; `sol85` (lever E, a reference): `BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR` 0.67 → 0.85 — defines probes;
+- `wt15` / `wt30` (lever D): the books `1.2.d6-wt15` / `-wt30`, `building_minimum_wage_mult` on every manufacturing main method by its
+  rung's tier, 0 / 0.15 / 0.30 / 0.45 and 0 / 0.30 / 0.60 / 0.90 — recipe probes (§10.118.5).
+
+Every leg finished, none crashed; the first leg's smoke check found nothing of ours (the "Failed to read key reference" lines on loading a
+save are the engine's, one per completed journal entry; no init marker on a loaded save, as expected). Two legs of the 1916 set (`z1`, `u7`)
+lost their 1921 autosave, so that set is read at 1920.1.1 for every arm (the industry-price index from each leg's 1921 market dump).
+Readers: `tools/testbed/ledger/wage_rework/legs.mjs` (with `--at` and the labour-short split added for this reading) and
+`automation_pays.mjs --raw`.
+
+**The numbers** (each arm against `c` on the same save; the two nulls are the yardstick: whatever they move is noise).
+
+| arm | world GDP vs c, 1911 · 1920 | U\* GBR · USA · GER, 1911 | U\* GBR · USA · GER, 1920 | wage GBR · USA · GER, 1911 | 1920 | old in market, world, vs c, 1911 · 1920 | old in market, labour-short owners, vs c | industry prices vs c, 1911 · 1921 |
+|---|---|---|---|---|---|---|---|---|
+| c | £2.28bn · £2.75bn | 2.4% · 17.2% · 35.6% | 2.2% · 9.0% · 30.2% | 83 · 62 · 72 | 88 · 77 · 75 | 4.45M · 5.34M | 1.00M · 1.23M | 1.170 · 1.113 |
+| z1 | +0.9% · +4.0% | 4.4 · 17.6 · 37.9 | 1.1 · 8.1 · 31.2 | 82 · 62 · 73 | 90 · 71 · 84 | −0.1% · +3.1% | −15.1% · −1.5% | −1.3% · +3.7% |
+| z2 | +0.4% · +5.2% | 1.1 · 17.1 · 35.4 | 1.2 · 8.4 · 31.0 | 81 · 67 · 72 | 88 · 73 · 92 | +4.8% · +0.5% | −6.5% · +1.5% | +0.1% · +2.7% |
+| u7 (A) | +2.4% · +1.0% | 0.8 · 9.8 · 37.2 | 0.9 · 9.5 · 29.8 | 86 · 62 · 66 | 81 · 68 · 89 | +9.7% · −0.8% | −17.0% · −11.4% | −0.2% · −1.1% |
+| me10 (B) | −1.7% · −3.7% | 8.8 · 21.2 · 41.0 | 4.6 · 16.2 · 35.7 | 82 · 64 · 77 | 88 · 72 · 74 | −7.5% · −12.1% | −29.0% · −14.1% | −0.5% · −5.5% |
+| u7me10 | −1.5% · −1.6% | 7.4 · 21.1 · 42.7 | 3.5 · 16.2 · 36.7 | 81 · 65 · 71 | 83 · 70 · 91 | −10.5% · −9.9% | −28.6% · −16.4% | +0.3% · −0.1% |
+| sol85 (E) | +3.0% · +2.4% | 3.7 · 16.8 · 38.4 | 1.9 · 9.1 · 32.2 | 100 · 78 · 86 | 96 · 90 · 85 | +10.1% · +0.8% | −2.4% · +1.7% | +2.1% · −1.1% |
+| wt15 (D) | −4.9% · −0.3% | 2.7 · 15.0 · 39.4 | 2.3 · 9.2 · 30.9 | 99 · 70 · 85 | 90 · 81 · 86 | −4.3% · −5.7% | −21.4% · −8.6% | −0.5% · +0.5% |
+| wt30 (D) | +3.6% · +2.2% | 3.7 · 13.9 · 39.8 | 1.3 · 11.3 · 29.5 | 121 · 84 · 79 | 113 · 99 · 98 | +4.2% · −0.4% | −12.4% · −0.8% | −1.0% · −2.3% |
+
+Wages are the base wage, £ a week per 1,000 employees. "Old in market" = manufacturing workers on a rung two or more tiers below the best
+rung staffed in the same industry in the same market, on one date (§10.121's idea, not its decade test). "Labour-short owners" = the
+countries under 10% U\* at the parent save, a fixed set (Britain, Belgium, Sweden, the Company's India, Mexico and some fifty smaller ones),
+so a lever that moves U\* does not move the set. The hoard is nil in every leg (the shortlist's pool 0.01–0.05 of its GDP, nothing above
+half). World U\* moves only under `me10` / `u7me10` (58.3% against 55.0% in 1911, 54.3–54.6% against 51.1% in 1920); the nulls move it
+under a point.
+
+**Automation under labour shortage** (§10.140; `automation_pays.mjs`, the tracked countries under 5% U\*, pooled over the leg's years):
+
+| arm | 1906 legs: best method pays (with the staffing gain) · break-even wage ×, median | 1916 legs | Britain's manufacturing, break-even ×, 1911 · 1920 |
+|---|---|---|---|
+| c | 6% (15%) · 2.28 | 11% (23%) · 2.17 | 2.55 · 2.79 |
+| z1 · z2 | 6% (18%) · 2.10 · 6% (13%) · 2.08 | 16% (25%) · 2.03 · 11% (12%) · 2.19 | 3.03, 2.78 · 2.05, 2.59 |
+| u7 | 6% (13%) · 2.49 | 6% (15%) · 2.34 | 2.82 · 2.86 |
+| me10 | no tracked country under 5% | 9% (14%) · 1.90 | – · 2.52 |
+| sol85 | 12% (17%) · 1.82 | 16% (22%) · 1.61 | 2.20 · 2.15 |
+| wt15 | 12% (20%) · 1.99 | 14% (22%) · 1.70 | 2.26 · 2.08 |
+| wt30 | 16% (24%) · 1.69 | 24% (30%) · 1.62 | 1.50 · 1.62 |
+
+Under `wt30` the USA's manufacturing break-even falls to ×1.43 (1911) and ×1.96 (1920), against `c`'s ×3.85 and ×3.56. The share
+RUNNING automation barely answers within five years (Britain's manufacturing 26% against 11% in 1911, 12% against 9% in 1920).
+
+**Readings, lever by lever** (n = 1 a leg, two dates; a reading counts only where both dates agree and the nulls stay inside it):
+- **D, the tier wage target, at `wt30`:** the one lever that raises the leaders' wages well beyond the nulls (Britain +46% and +28%, the USA
+  +35% and +29%; Germany +10% and +31%, its wage noisy in the nulls too: 72–92). Automation's break-even falls to about ×1.6, the paying share
+  roughly doubles. World GDP, U\* and the hoard stay inside the nulls. **Old plants and industry prices do not answer in five years** (old in
+  market −0.4% and +4.2% worldwide, −12% and −1% among labour-short owners; prices −1% and −2%). `wt15` raises wages by about half as much
+  and has the same profile. Under `wt15`, `wt30` and `sol85` the shortlist's T2 workers end 17–21% above `c`'s in the 1916 set (the nulls
+  ±1%), but not in the 1906 set; unexplained.
+- **B, the hiring earnings floor, `me10`:** the one lever that moves old plants at both dates beyond the nulls: old in-market workers −7.5%
+  and −12.1% worldwide, among labour-short owners −29% and −14%; the shortlist's T0 −19% and T1 −10% in the 1916 set. It does so through
+  unemployment, not wages (wages as `c`'s): U\* +6.4 and +2.4 points in Britain, +4.0 and +7.2 in the USA, +5.4 and +5.5 in Germany,
+  world GDP −1.7% and −3.7% (the nulls +0.4% to +5.2%). Combined with A (`u7me10`) it reads the same.
+- **A, the raise lines, `u7`:** no wage rise beyond the nulls; nothing else beyond them but the labour-short old plants at 1920 (−11%),
+  which the nulls bound only from one side at 1911 (−15%).
+- **E, the general standard-of-living target, `sol85`** (a reference): wages up about a fifth everywhere, automation pays about as under
+  `wt15`; old plants untouched (+10% and +1% worldwide). A higher wage level alone does not push old rungs out.
+- **Where the old plants are.** At the parent saves 76–78% of the old in-market workers sit with owners at 10% U\* or more (3.1M of 4.1M in
+  1906, 3.9M of 5.0M in 1916), where an old plant fills its places from the unemployed and peasants whatever the frontier pays. A wage lever
+  can bid only for the rest. The likeliest reading is that the wage rework can move goal 1 (c) only at the margin, and that (c) needs the
+  price path (§2.1: output prices low enough that an old rung's value added per worker falls under the wage) or a floor on what a building
+  must earn to hire (B), which acts on earnings wherever the labour is; consistent with, not established by, five-year legs.
+
+**What it does NOT say.** Five-year legs at n = 1 an arm: a lever whose effect builds over decades (a dearer frontier wage changing what the
+AI builds) cannot show here, and no lever's size is fitted; the nulls are two, so the yardstick is rough (old in market among labour-short
+owners moved −15% in one null). Nothing here reads the end of the game, the register's loss or the 1913 U\* aims. B's GDP cost and U\* rise
+are five-year sizes; whether B counts as an artificial limit (§1.4) is unruled. The T2 surge of the 1916 set is a single observation.
