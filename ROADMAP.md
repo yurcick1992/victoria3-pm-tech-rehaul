@@ -77,10 +77,12 @@ We need to understand whether we can achieve principal aims. OK to first have a 
 
 **What is known** (F323, on `1.2.d5.1`): relaxed raise lines make short buildings raise (53–89%), the workers come from other buildings
 (intended, the user: rebalance to the productive), no new labour and no measurable migration; the standard-of-living raise of full
-buildings is the wage drift, and its line at 0.7 / 0.5 removes it (addendum 3). A hypothesis, not measured: **in the mod each rung is its
-own building type, so the engine's productivity premium (a building more productive than its TYPE's average pays more generously,
-`BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR`) never compares a t2 plant with the t1 plant beside it** — the in-type premium that lets a
-modern vanilla mill outbid an old one does not cross the tier split.
+buildings is the wage drift, and its line at 0.7 / 0.5 removes it (addendum 3). **In the mod each rung is its own building type, so the
+engine's productivity premium (a building more productive than its TYPE's average pays more generously,
+`BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR`) never compares a t2 plant with the t1 plant beside it.** Read on `1.2.d6`'s six runs
+(2026-12-09, manufacturing, exact wages per wage unit): the frontier pays the same as or less than the old rungs while it earns 2–4× more a
+worker — Britain 1935: wage per wage unit t1 1,376 · t2 1,198 · t3 1,011, value added a worker 26 · 43 · 82, the wage share of value added
+t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing lets the frontier outbid an old plant for its workers.
 
 **The levers** (each the user's to rule; all MATERIAL by §10.147 item 1 except where said):
 - **A. The raise lines** (F323's `u`) with the standard-of-living raise line at 0.7 or 0.5 (`u7`, `u5`). Defines.
@@ -90,19 +92,23 @@ modern vanilla mill outbid an old one does not cross the tier split.
 - **C. The in-type productivity premium** `BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR` 0.5 → 1.5. A define; acts inside a rung only.
 - **D. A cross-rung premium:** `building_minimum_wage_mult` (a method modifier vanilla puts on plantation methods) on the t2 and t3 main
   methods, so a modern plant pays more and draws labour from older ones — a recipe property of the modern plant, not a penalty on the old.
-  Its semantics are unknown (what the multiplier multiplies): a syntax-and-semantics probe first; it needs the builder and a widened recipe
-  probe (§10.118.2 allows only `pm_goods` / `pm_employment`).
+  Vanilla calls it the "Building Wage Target" (*"Increasing this will result in higher average wages over time"*); labour laws add 0.10–0.15,
+  slave plantation methods −0.25. Built 2026-12-09 on branch `wage-target`: the book key `pm_wage_target`, `make_wage_target_config.mjs`,
+  the recipe probe widened to it (§10.118.5).
 - **E. Reference only:** `BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR` 0.67 → 0.85 (the general wage level; the user left it for now on
   2026-11-30). It says how far old rungs answer a higher wage level at all.
 
 **The stages.**
 1. **The parent** (running): one more `1.2.d6` century with every yearly save kept (`20261209_111350_g1153-1.2.d6-keep1`); it pools with
    F332 to n = 7, and its 1906 and 1916 saves are the probes' parents.
-2. **Round 1, defines probes** (`g1153_wage_rework_r1`): five-year continuations from 1906 and 1916 — `c` (the book), the nulls `z1` /
-   `z2`, `u7`, `u5`, `me10` (B), `u7me10` (A + B), `pf15` (C), `sol85` (E); 18 legs, about 4.5 h. Read by
-   `ledger/wage_rework/legs.mjs` (old in-market workers, tiers, U\*, GDP, the hoard, wages, industry prices) and `automation_pays.mjs`
-   against `c`, the nulls as the chaos yardstick. Predictions in the schedule.
-3. **Round 2:** the lever D probe; the best one or two of round 1 on the 1926 save and as ten-year legs; then the plan is finalised.
+2. **Round 1** (`g1153_wage_rework_r1`): five-year continuations from 1906 and 1916 — `c` (the book), the nulls `z1` / `z2`, the
+   defines probes `u7` (A), `me10` (B), `u7me10` (A + B), `sol85` (E), and the recipe probes `wt15` / `wt30` (D: the wage target 0 / 0.15 /
+   0.30 / 0.45 and 0 / 0.30 / 0.60 / 0.90 by tier, books `1.2.d6-wt15` / `-wt30`, branch `wage-target` until merged); 18 legs, about
+   4.5 h. Read by `ledger/wage_rework/legs.mjs` (old in-market workers, tiers, U\*, GDP, the hoard, wages, industry prices) and
+   `automation_pays.mjs` against `c`, the nulls as the chaos yardstick. Predictions in the schedule. (`u5` and C are left out: F323 read
+   `u5` beside `u7`, and C acts inside a rung only.)
+3. **Round 2:** the best one or two of round 1 on the 1926 save and as ten-year legs, combinations a probe cannot carry (A + D) as a
+   short book; then the plan is finalised.
 4. **Candidate books** (`1.2.d7…`, numbered by the user): the chosen levers in the book, judged on full centuries (§10.147 item 11) —
    n = 3 each against `1.2.d6`'s seven, by the register, with `automation_pays.mjs` beside it. Then the ruling, and item 5 builds on it.
 
