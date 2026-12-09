@@ -1096,6 +1096,13 @@ The canon's chain, read from its records: `tier4-e1` (make_tier4_config `--deriv
 hand: `dams.private = all`, `game_defines` (monopoly threshold 0.99), the 2026-10-21 polish keys. ⚠ Intermediate books on disk may carry
 stale tree twins; re-run the chain from its root rather than one step. **`tools/replay_canon_chain.mjs` runs exactly this chain** (below).
 
+- **`tools/make_wage_target_config.mjs`** `--base <book> --name <name> --by-tier t0,t1,t2,t3` (2026-12-09, the wage rework's lever D): the
+  base book plus the top-level key `pm_wage_target`: every main method of the seventeen manufacturing industries (lib_industries.mjs; merged
+  rungs and crafts included) gets the value of its rung's tier (0 writes nothing), which build.ps1 emits as `unscaled = {
+  building_minimum_wage_mult = v }` (vanilla's "Building Wage Target"; a key naming a method build.ps1 does not write throws); the tree twin
+  copied; the record `_wage_target_variant`. Refuses a base that already carries the key and an existing output (a named book is a record).
+  `recipe_probe_diff.mjs` allows the key (BALANCE_FRAMEWORK §10.118.5). Probe books `1.2.d6-wt15` (0 / 0.15 / 0.30 / 0.45) and `1.2.d6-wt30`
+  (0 / 0.30 / 0.60 / 0.90).
 - **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|kuromi --name <1.2.dNx[-p<label>]> [--overlay <json>]
   [--labour-mult <m>] [--group-ai <number|script>]` (2026-12-02): the AI-approach books of mod 1.2 — the base book with one AI approach laid
   over it, the tree twin copied, the record `_ai_variant_variant`. `t6half` = the 14 non-method NAI defines of
