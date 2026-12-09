@@ -28384,6 +28384,19 @@ RUNNING automation barely answers within five years (Britain's manufacturing 26%
   can bid only for the rest. The likeliest reading is that the wage rework can move goal 1 (c) only at the margin, and that (c) needs the
   price path (§2.1: output prices low enough that an old rung's value added per worker falls under the wage) or a floor on what a building
   must earn to hire (B), which acts on earnings wherever the labour is; consistent with, not established by, five-year legs.
+- **Protected subsistence employment does not change that** (the user asked, 2026-12-09). Serfdom and Manorialism keep half of a
+  subsistence building's jobs in incorporated states (`building_minimum_incorporated_subsistence_employment_add = 0.5`), peasants who
+  cannot leave; U\* counts them as free labour. At the parent saves only 2.1% (1906) and 0.8% (1916) of the old in-market workers have an
+  owner under either law (Persia the largest); counting half their peasants as protected moves no owner under 10% U\*. The owners holding
+  the most are China (U\* 82–87%), Germany (36–40%), Russia (71–75%) and the USA (15–19%) beside Britain (1–4%), all on Tenant Farmers or
+  Commercialized Agriculture. (A national U\* does not see labour state by state, nor qualifications.)
+- **What D did to wages by rung** (the 1916 legs at 1920, wages per wage unit from the summaries' flows, manufacturing; `c` → `wt30`):
+  Britain t0 771 → 1,006, t1 1,320 → 2,170, t2 1,020 → 2,091, t3 1,172 → 3,840; the USA t1 1,400 → 2,454, t2 1,091 → 1,733, t3 926 →
+  2,641; Germany t1 986 → 1,965, t2 1,111 → 1,961, t3 1,219 → 4,762, its t0 499 → 435. Under `c` the frontier pays no more than t1 (the
+  plan's premise); under `wt30` it pays the most and t0 stays near the country's normal. The rises run past ×(1 + the modifier) (t3 ×2.3–3.9
+  against 1.9): the modifier moves the wage the building drifts toward, and it keeps raising while its margin allows. Profit a worker falls
+  (Britain t3 £79 → £53 a year) and the wage share of value added rises (t3 11–13% → 39–51%). One null (`z1`) also moves single cells far
+  (Britain t3 2,715, t0 1,880), so a cell is noisy; the pattern across three countries and three tiers is what reads.
 
 **What it does NOT say.** Five-year legs at n = 1 an arm: a lever whose effect builds over decades (a dearer frontier wage changing what the
 AI builds) cannot show here, and no lever's size is fitted; the nulls are two, so the yardstick is rough (old in market among labour-short
