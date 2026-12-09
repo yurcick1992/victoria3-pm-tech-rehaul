@@ -14,7 +14,7 @@ const AI = process.argv.includes('--ai');
 const [pb, rb, pt, rt] = process.argv.slice(2).filter(a => a !== '--ai');
 const read = f => JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, ''));
 const problems = [], notes = [];
-const RECIPE = ['pm_goods', 'pm_employment', ...(AI ? ['ai_defines', 'pm_ai_value', 'pm_ai_value_groups'] : [])];   // pm_ai_value_groups: emit_pm_group_ai_value.mjs (2026-12-02)
+const RECIPE = ['pm_goods', 'pm_employment', 'pm_wage_target', ...(AI ? ['ai_defines', 'pm_ai_value', 'pm_ai_value_groups'] : [])];   // pm_ai_value_groups: emit_pm_group_ai_value.mjs (2026-12-02)
 const READ_BY_BUILD = ['_ab', '_artisan', '_debug_version', '_deposits', '_merge', '_method_variants'];
 const leafDiffs = (a, b, path, out) => {
   if (typeof a === 'string' && typeof b === 'string') { if (a !== b) out.push({ path, string: true }); return; }

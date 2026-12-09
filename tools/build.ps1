@@ -547,7 +547,14 @@ foreach ($pair in @(@('art\thumbnail.png', 'thumbnail.png'), @('art\thumbnail_la
 }
 
 $pmOut = @($genHeader); $pmgOut = @($genHeader)
-$genByBase = @{}        # base building key -> generated text for that whole industry (base + tiers)
+# THE WAGE TARGET OF A RUNG'S MAIN METHOD (2026-12-09, the wage rework's lever D, ROADMAP "The wage rework: the plan"): config key
+# `pm_wage_target` = { <main method key>: <value> } emits `unscaled = { building_minimum_wage_mult = <value> }` in that method's
+# building_modifiers - vanilla's "Building Wage Target" ("a bonus or penalty to what is considered an acceptable wage for a building to pay",
+# on its plantation methods), so a modern rung targets a higher wage than an old one. Only the mod's own main methods (written below); a key
+# naming any other method THROWS after the loop (a silent skip would read as a rule that ran). Absent = nothing emitted, the build unchanged.
+$pmWageTarget = @{}; $pmWageTargetUsed = @{}
+if ($cfg.pm_wage_target) { foreach ($p in $cfg.pm_wage_target.PSObject.Properties) { $pmWageTarget[$p.Name] = [double]$p.Value } }
+$genByBase = @{}       # base building key -> generated text for that whole industry (base + tiers)
 $genFileOf = @{}        # base building key -> which vanilla buildings file we emit it into (we whole-file-replace that file)
 $locBody = @()          # localization entries (identical across languages)
 
@@ -752,6 +759,10 @@ foreach ($ind in $cfg.industries) {
             }
             $pm += "`t`t}"
         }
+        if ($pmWageTarget.ContainsKey($t.pm_key) -and $pmWageTarget[$t.pm_key] -ne 0) {
+            $pm += "`t`tunscaled = {", "`t`t`tbuilding_minimum_wage_mult = $(QtyMul $pmWageTarget[$t.pm_key] 1)", "`t`t}"
+        }
+        if ($pmWageTarget.ContainsKey($t.pm_key)) { $pmWageTargetUsed[$t.pm_key] = $true }
         $pm += "`t}"
         if ($null -ne $t.required_input_goods) { $pm += "`trequired_input_goods = $($t.required_input_goods)" }
         $pm += "}",""
@@ -953,6 +964,9 @@ function WriteText($rel, $text, $enc) {
     [System.IO.File]::WriteAllText($path, $text, $enc)
     if ($env:PMR_EMIT_TRACE) { [System.IO.File]::AppendAllText($env:PMR_EMIT_TRACE, "W`tbuild.ps1`t$path`n") }
 }
+$pmWageTargetUnused = @($pmWageTarget.Keys | Where-Object { -not $pmWageTargetUsed.ContainsKey($_) })
+if ($pmWageTargetUnused.Count) { throw "pm_wage_target names $($pmWageTargetUnused.Count) method(s) that are not the mod's own main methods: $(($pmWageTargetUnused | Sort-Object | Select-Object -First 8) -join ', ')" }
+if ($pmWageTarget.Count) { Write-Host "pm_wage_target: building_minimum_wage_mult on $(@($pmWageTarget.Values | Where-Object { $_ -ne 0 }).Count) main method(s)" }
 WriteText "$modRel\common\production_methods\zzz_pm_rehaul_01_industry.txt"        (($pmOut  -join "`n") + "`n") $bom
 WriteText "$modRel\common\production_method_groups\zzz_pm_rehaul_01_industry.txt"  (($pmgOut -join "`n") + "`n") $bom
 # Linter tier map: canonical build writes the committed tools\ladder_tiers.txt; alternate builds
