@@ -1889,7 +1889,9 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   last autosave; no price index then, the dumps are not yearly). F333 is its first reading.
 - **`ledger/wage_response/`** (2026-12-06, F323): the wage-response reader, per BUILDING by id from KEPT saves (a batch run with `-KeepSaves`;
   monthly saves for the back-and-forth reading). `extract.mjs <save.v3|melt.txt> <out.json.gz>` streams one save into buildings (type,
-  state, levels, staffing in levels, salary rate, ledger), each state's workforce and free labour (peasants + no workplace) and, per
+  state, levels, staffing in levels, salary rate, ledger), each state's workforce, free labour (peasants + no workplace) and subsistence
+  workforce, `prot` (since 2026-12-09: the subsistence workforce of every incorporated state whose owner has Serfdom or Manorialism, which
+  lock half the subsistence jobs; `lib.mjs`'s `freeLabour` / `stateClass` net that half out, older extractions read as before) and, per
   workplace, workforce, wealth, job satisfaction and radicals (`loyalists_and_radicals` × 100,000, and people in pops more than half
   radical) — run it on the parent save too; `extract_session.mjs <session> [run regex]` does every kept save of a session into
   `$WAGE_EXT` (default `_score_work/wage_ext`), d_<game date>.json.gz per run; `resp.mjs --parent <p.json.gz> <label>=<run dir> …` (first

@@ -1,0 +1,17 @@
+{
+  "_why": "THE WAGE-REWORK PROBES, ROUND 2 (the user, 2026-12-09, on round 1 (F333): \"if it reaches the goal that 1) buildings raise wages when they're short on labour and there's no unemployed/ unlocked peasants left in the state 2) unless it would make the building unprofitable then probably OK.\"). A defines-probe continuation of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1 from its 1926 save (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. w9_ubme10: w9_ub + the hiring earnings floor 10 (BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES 3 -> 10): the frontier bids to the edge of profit, the low earner stops refilling.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 0.8,
+        "BUILDING_PROFIT_TARGET_TO_RAISE_WAGES": 0.03,
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.03,
+        "BUILDING_PROFIT_TARGET_TO_LOWER_WAGES": 0.02,
+        "BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT": 0.7,
+        "BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES": 10
+      }
+    }
+  }
+}

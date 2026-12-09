@@ -112,12 +112,23 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
      and moves no old plant.
    - **Goal 1 (c) cannot come from wages alone:** 76–78% of the old in-market workers sit with owners at 10% U\* or more, where an old plant
      refills from the unemployed and peasants whatever the frontier pays. Wages act on the rest; (c) needs the price path (§2.1) or B.
-3. **Round 2** (proposed; about 4 h): ten-year legs from the 1926 save to 1936, so the end-state aims read (U\* at the end, industry
-   prices 1935 ÷ 1900 on the parent's 1900, the barrier), and a decade lets a lever act through what the AI builds. Arms: `c`, the nulls
-   `z1` / `z2`, D at two sizes (`wt30` and a stronger `wt60`: 0 / 0.60 / 1.20 / 1.80, a new probe book), B at two sizes (`me10` and a
-   gentler `me6`), and D + B (`wt30` with the `me10` overlay, if the same-book gate takes a recipe probe with a defines overlay; else that
-   gate is widened first, a harness change between batches). Read as round 1, the 1916 set's T2 surge checked again.
-4. **Candidate books** (`1.2.d7…`, numbered by the user): D at the size round 2 picks, with B if the user rules it in, judged on full
+3. **Round 2** (prepared 2026-12-09, not launched: the user, *"Prepare, but don't launch without a specific go-ahead."*; about 3.5–4 h).
+   **The user's rule for a wage lever** (2026-12-09, on round 1): *"if it reaches the goal that 1) buildings raise wages when they're short
+   on labour and there's no unemployed/ unlocked peasants left in the state 2) unless it would make the building unprofitable then
+   probably OK."* D does not meet rule 1: it raises wages by tier whatever the state's labour (Germany's t3 wages ×3.9 at 30% U\* in
+   round 1). The behaviour the rule describes is the engine's raise to hire, which A tunes; round 2 therefore tests A pushed to rule 2 and
+   keeps D as the comparison that ignores the state's labour. Schedule `g1153_wage_rework_r2.json`, **launched with `-KeepSaves`** (the
+   per-building reader needs every yearly save, about 3 GB): eight ten-year legs from the parent's 1926 save to 1936 — `c`, `z1`, `z2`,
+   `u7` (A as F323), **`ub`** (overlay `w9_ub.json`: raise and hire at a 3% margin, lower at 2%, employment line 0.8, the
+   standard-of-living raise only under 0.7), `wt30` (D), `me10` (B) and `ubme10` (`ub` + B in one overlay). All eight pass the same-book
+   gate (checked 2026-12-09). **Read:** (1) the user's rules per building at +12 / +24 months (`wage_response/resp.mjs` on the
+   extracted saves; free labour now nets out the half of subsistence jobs Serfdom / Manorialism lock in an incorporated state — in 1926
+   no state changes class by it): short buildings in states with no free labour raise, gain staff and stay profitable; short buildings in
+   states with free labour barely raise (the scope test); full buildings do not drift; (2) the principal aims at 1936 (`legs.mjs`: world
+   GDP, U\* of Britain, the USA, Germany and the world, the hoard, industry prices, old plants in market split by labour-short owner,
+   T3); (3) `automation_pays.mjs` under 5% U\*; (4) the 1916 set's T2 surge checked again. Dropped from the earlier proposal: `wt60`,
+   `me6`, `wt30` + `me10`.
+4. **Candidate books** (`1.2.d7…`, numbered by the user): the wage lever round 2 picks (A to the user's rule, or D), with B if the user rules it in, judged on full
    centuries (§10.147 item 11) — n = 3 against `1.2.d6`'s seven, by the register, with `automation_pays.mjs` beside it (about 10.5 h). Then
    the ruling, and item 5 (cheaper automation) builds on it: even `wt30` leaves the median break-even wage at ×1.6 of the actual.
 5. **Old rungs (goal 1 (c)) beyond the wage rework:** if B is ruled out, or too dear in GDP at the size that matters, the price path is the
@@ -128,6 +139,7 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
   is not subsidised stops hiring while its annual earnings per employee would fall under 10 (vanilla's default 3; vanilla itself sets 10
   on its owner buildings; the crafts keep their own 0.01). It lays off no one; an old plant stops refilling. Its cost in round 1: world
   GDP −2 to −4%, and U\* up — in Britain and the USA toward their aims (5% and 15% at the end), in Germany away from its 20%.
+- `ub`'s margins (raise and hire at 3%, lower at 2%) and its 80% staffing line are the agent's reading of rule 2, open to the user.
 - The go-ahead for round 2.
 
 ### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)

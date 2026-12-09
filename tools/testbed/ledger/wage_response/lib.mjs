@@ -16,9 +16,12 @@ export function row(r) {
   const pays = wages > 0 && staffing > 0 && e * (va / wages - 1 - DELTA) > DELTA;
   return { id, type, state, levels, staffing, rate, sales, cost, profit, wages, va, f, margin, pays, cash, hire };
 }
+// Free labour = the unemployed + peasants + subsistence workers, less the half of the subsistence jobs Serfdom or Manorialism locks in
+// an incorporated state (d.prot, extractions from 2026-12-09 on; older ones carry none and read as before).
+export const freeLabour = (d, s) => { const [, fr] = d.states[s]; return Math.max(0, fr - 0.5 * ((d.prot || {})[s] || 0)); };
 export function stateClass(d) {
   const out = {};
-  for (const [s, [wf, fr]] of Object.entries(d.states)) out[s] = wf <= 0 ? 'none' : fr / wf < 0.03 ? 'scarce' : fr / wf < 0.10 ? 'tight' : 'plentiful';
+  for (const [s, [wf]] of Object.entries(d.states)) { const fr = freeLabour(d, s); out[s] = wf <= 0 ? 'none' : fr / wf < 0.03 ? 'scarce' : fr / wf < 0.10 ? 'tight' : 'plentiful'; }
   return out;
 }
 export const med = a => { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
