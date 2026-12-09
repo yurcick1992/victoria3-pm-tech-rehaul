@@ -1,0 +1,12 @@
+{
+  "_why": "THE WAGE-REWORK PROBES, ROUND 1 (the user, 2026-12-09: \"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK. We need to understand whether we can achieve principal aims.\"). A defines-probe continuation of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. w9_me10: the hiring earnings floor: a building that is not subsidised does not hire while its annual earnings per employee would fall below 10 (BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES 3 -> 10; the crafts keep their own 0.01, vanilla sets 10 on its owner buildings). Does a low-earning old rung stop refilling, and does the labour go to the frontier?",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES": 10
+      }
+    }
+  }
+}

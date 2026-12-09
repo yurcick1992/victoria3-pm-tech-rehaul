@@ -713,14 +713,16 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
   (`tech_timing.mjs`), reliance on the research entries.
 - **Automation under labour shortage** (§10.140, the user 2026-11-28; until the 1.2 config-tuning arc ends and on every game update): in the tracked
   countries under 5% U*, the wage the buildings pay beside U*, each labour-saving method's profit gain a level at that wage and its market's prices,
-  and the share of eligible levels running it. Almost every such method should pay clearly. The reader is to be built; F313 is the first reading
-  (under the profit-only method AI 7–60% of eligible factory levels automate at 0–1% U*, against 91–100% with vanilla's method AI).
+  and the share of eligible levels running it. Almost every such method should pay clearly. The reader is `tools/testbed/ledger/automation_pays.mjs`
+  (built 2026-12-09, with the adoption shares below); F313 was the first reading (under the profit-only method AI 7–60% of eligible factory levels
+  automate at 0–1% U*, against 91–100% with vanilla's method AI). On `1.2.d6` (n = 6) the best method pays on 10% of eligible levels in the
+  tracked countries under 5% U* (23% with the staffing gain), the median break-even wage ×1.85 of the actual; vanilla 1.15.3 reads 10% and ×2.45.
   **Its two adoption shares** (the user, 2026-12-02), in every batch report, world and shortlist, by sector (farms, plantations, mining with oil,
   manufacturing; logging and fishing apart) and in total, by decade: the share of eligible levels running a **transport method** (one that cuts the
   workforce and adds transportation demand) and an **automation method** (any other workforce-cutting method outside the main group, taking coal,
   electricity, oil, tools and/or engines). Eligible = the owner holds the technology of at least one such method in the group; methods classified
-  from the game files (a mod arm from its own built method files); levels from the summaries' `pms`. The reader is still to be committed
-  (`automation_share.mjs`, BACKLOG).
+  from the game files (a mod arm from its own built method files); levels from the summaries' `pms`. Read by `automation_pays.mjs` (its first
+  section; the name `automation_share.mjs` was never used).
 
 - **The 1836 start stays vanilla** (§1.4, §10.146; a goal-tier-2 goal since 2026-12-07) — its four measures in §10.132's order, each
   tripping on importance: (a) world GDP within ±3% / ±4% / ±5% of vanilla's median at 1837 / 1841 / 1846; (b) no new shortage in a major

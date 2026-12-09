@@ -1863,6 +1863,20 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   is short of. Needs summaries written with `save_state_summary.mjs --buildings` from kept saves; a leg's label is its `setup` in markets_all.tsv.
   The per-state reading of the automation-under-shortage check (§10.140). Since 2026-12-06 (F323 addendum) it also prints every eligible
   automation level by the best method's ρ band, which is the wage multiple at which it breaks even, input prices held.
+- **`ledger/automation_pays.mjs`** `--arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs] [--years …] [--json out]`
+  (2026-12-09): the standing check of §10.140 and the two adoption shares of CLAUDE.md §3.3, from a batch's ordinary yearly summaries and each
+  run's `markets.tsv` (no kept saves). (A) per sector (farms, plantations, mining with oil, manufacturing, logging, fishing) and in total, world
+  and shortlist, by dump year: the share of eligible levels running an automation or a transport method (median of the runs). (B) per tracked
+  country and year: U\*, the base wage, eligible automation levels, the levels-weighted median ρ of each group's best method (the wage multiple
+  at which it breaks even), the share whose best method pays (ρ < 0.8), pays counting the output a short-staffed building gains, runs one, and
+  runs one where it pays / loses; every sector and manufacturing alone. (C) a summary over every tracked country-year under 5% U\*. Wages are
+  exact per building type ((goods_sales − goods_cost − profit) ÷ staffing ÷ the active methods' wage units); `--mod` must be the build whose
+  methods the arm ran (default `mod/`; `vanilla` for a control arm). Reads usable runs only (lib_runs), so probe legs need their own reader.
+- **`ledger/wage_rework/legs.mjs`** `--parent <runDir>@<year> --leg <label>=<runDir> [--leg …] [--config <book>] [--json out]` (2026-12-09): the
+  wage-rework probe legs against the control leg `c`, read by folder (engine probes, which the economy readers drop): at each leg's last
+  summary world GDP, U\* (world, GBR, USA, GER, FRA), the shortlist's pool ÷ GDP and hoard, manufacturing workers by tier (world, shortlist),
+  the OLD IN MARKET workers (on a rung two or more tiers below the best rung staffed in the same industry in the same market) and those one
+  tier or more behind, the leaders' base wages, and the industry-output price index at the leg's last dump (lib_prices.mjs's rules).
 - **`ledger/wage_response/`** (2026-12-06, F323): the wage-response reader, per BUILDING by id from KEPT saves (a batch run with `-KeepSaves`;
   monthly saves for the back-and-forth reading). `extract.mjs <save.v3|melt.txt> <out.json.gz>` streams one save into buildings (type,
   state, levels, staffing in levels, salary rate, ledger), each state's workforce and free labour (peasants + no workplace) and, per

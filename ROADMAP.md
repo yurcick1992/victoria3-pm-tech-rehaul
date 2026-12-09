@@ -45,13 +45,66 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    steam-port methods at 20,000; §10.149, 2026-12-08), not measured. The user doubts it will help the 1.2 builds.
    **Shipyards and supply ships must be solved before the wage rework starts** (the user, 2026-12-07: "absolutely"). If the 1.1.3
    fix does not work in the 1.2 book, a separate work point follows here to get it done, and the wage rework waits for it.
-4. The wage rework (item 2).
+   **Done (the user, 2026-12-09: "Seems that navy is fixed, more or less"):** measured on `1.2.d6` by F331 and F332 (n = 6: Britain's
+   supply ships 11,260 at the end against vanilla's 18,377, never under 1,000 at a run's end; shipyards 0.5–0.6× vanilla's).
+4. The wage rework (item 2) — **started 2026-12-09; its plan below, "The wage rework: the plan".**
 5. Cheaper automation (item 3).
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
 7. The AI levers (item 4).
 8. The calibration (below, "Order").
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
+
+### The wage rework: the plan (DRAFT 2026-12-09, a proposal; to be finalised after the first probes)
+
+The user, 2026-12-09: *"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK.
+We need to understand whether we can achieve principal aims. OK to first have a draft plan and run several probes and then finalize."*
+
+**What it is for — the principal aims on `1.2.d6` (F332, n = 6), and where wages could act.**
+- (a) world GDP 0.94×, inside the aim: the rework must not take it under 0.90.
+- (b) no hoard (the shortlist's pool 0.09 of its GDP against vanilla's 0.64); U\* at the end on or near its aims (Britain 3.1%, the USA
+  19.2%, Germany 27.5%, the world 48.6%), the leaders' 1913 U\* above them (the USA 34%, Britain 20%, Germany 41%). Dearer labour lowers
+  profits and so the pool's inflow and construction: a risk to U\* and to (a), not a remedy.
+- (c) **the failing aim.** Industry prices 0.88 of 1900 (aim 0.75; the loss's largest term), old plants in their own market keep +2% of
+  their workers over a decade (aim: shrinking), T3 20.9% of tiered workers. Obsolescence works in wage units (§2.1): an old rung dies when
+  its value added per worker no longer covers the wage the frontier pays. So the rework's main test is whether old rungs lose workers
+  to the frontier where labour is short.
+- Goal tier 2 (§10.140, read 2026-12-09 by `automation_pays.mjs`): in tracked countries under 5% U\*, automation's best method pays at
+  building level on **10%** of eligible levels (23% counting the output a short-staffed building gains), the median break-even wage
+  ×1.85 of today's. Vanilla 1.15.3 is no closer (10%, ×2.45) but automates 90% through its method AI. F323 found the raise lines lift
+  wages a few percent in four years. **So wages alone cannot make automation pay; item 5 (cheaper automation inputs) carries most of
+  that gap**, and the rework narrows it.
+
+**What is known** (F323, on `1.2.d5.1`): relaxed raise lines make short buildings raise (53–89%), the workers come from other buildings
+(intended, the user: rebalance to the productive), no new labour and no measurable migration; the standard-of-living raise of full
+buildings is the wage drift, and its line at 0.7 / 0.5 removes it (addendum 3). A hypothesis, not measured: **in the mod each rung is its
+own building type, so the engine's productivity premium (a building more productive than its TYPE's average pays more generously,
+`BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR`) never compares a t2 plant with the t1 plant beside it** — the in-type premium that lets a
+modern vanilla mill outbid an old one does not cross the tier split.
+
+**The levers** (each the user's to rule; all MATERIAL by §10.147 item 1 except where said):
+- **A. The raise lines** (F323's `u`) with the standard-of-living raise line at 0.7 or 0.5 (`u7`, `u5`). Defines.
+- **B. The hiring earnings floor** `BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES` 3 → 10 (the crafts keep their own 0.01; vanilla sets 10
+  on its owner buildings): a building earning little per worker stops refilling, so its workers drift to those that bid. A define, uniform,
+  not triggered by technology; whether it counts as an artificial limit (§1.4) is the user's call.
+- **C. The in-type productivity premium** `BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR` 0.5 → 1.5. A define; acts inside a rung only.
+- **D. A cross-rung premium:** `building_minimum_wage_mult` (a method modifier vanilla puts on plantation methods) on the t2 and t3 main
+  methods, so a modern plant pays more and draws labour from older ones — a recipe property of the modern plant, not a penalty on the old.
+  Its semantics are unknown (what the multiplier multiplies): a syntax-and-semantics probe first; it needs the builder and a widened recipe
+  probe (§10.118.2 allows only `pm_goods` / `pm_employment`).
+- **E. Reference only:** `BUILDING_WAGES_EXPECTED_SOL_TARGET_FACTOR` 0.67 → 0.85 (the general wage level; the user left it for now on
+  2026-11-30). It says how far old rungs answer a higher wage level at all.
+
+**The stages.**
+1. **The parent** (running): one more `1.2.d6` century with every yearly save kept (`20261209_111350_g1153-1.2.d6-keep1`); it pools with
+   F332 to n = 7, and its 1906 and 1916 saves are the probes' parents.
+2. **Round 1, defines probes** (`g1153_wage_rework_r1`): five-year continuations from 1906 and 1916 — `c` (the book), the nulls `z1` /
+   `z2`, `u7`, `u5`, `me10` (B), `u7me10` (A + B), `pf15` (C), `sol85` (E); 18 legs, about 4.5 h. Read by
+   `ledger/wage_rework/legs.mjs` (old in-market workers, tiers, U\*, GDP, the hoard, wages, industry prices) and `automation_pays.mjs`
+   against `c`, the nulls as the chaos yardstick. Predictions in the schedule.
+3. **Round 2:** the lever D probe; the best one or two of round 1 on the 1926 save and as ten-year legs; then the plan is finalised.
+4. **Candidate books** (`1.2.d7…`, numbered by the user): the chosen levers in the book, judged on full centuries (§10.147 item 11) —
+   n = 3 each against `1.2.d6`'s seven, by the register, with `automation_pays.mjs` beside it. Then the ruling, and item 5 builds on it.
 
 ### Claude's additions, as ruled by the user on 2026-12-06 (BALANCE_FRAMEWORK §10.142)
 

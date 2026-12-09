@@ -1,0 +1,12 @@
+{
+  "_why": "THE WAGE-REWORK PROBES, ROUND 1 (the user, 2026-12-09: \"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK. We need to understand whether we can achieve principal aims.\"). A defines-probe continuation of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. w9_pf15: the productivity premium: a building above 0.75 of its building type's average productivity sets its wage target more generously (BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR 0.5 -> 1.5, the cap 2.5 kept). In the mod each rung is its own type, so this acts inside a rung only.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_WAGES_AVERAGE_PRODUCTIVITY_FACTOR": 1.5
+      }
+    }
+  }
+}

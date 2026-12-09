@@ -1,0 +1,17 @@
+{
+  "_why": "THE WAGE-REWORK PROBES, ROUND 1 (the user, 2026-12-09: \"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK. We need to understand whether we can achieve principal aims.\"). A defines-probe continuation of the 1.2.d6 parent century 20261209_111350_g1153-1.2.d6-keep1 (BALANCE_FRAMEWORK 10.118.1, 10.118.4), read against the book itself on the same save. An engine probe, never economy data. w9_u7me10: wr_u7 (F323 addendum 3: raises to hire at a 10% margin up to 80% staffing, the standard-of-living raise only for workers under 0.7 of their target) + the hiring earnings floor 10: the frontier bids, the low earner stops refilling.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "wide_defines": true,
+    "game_defines": {
+      "NEconomy": {
+        "BUILDING_MAX_EMPLOYMENT_FRACTION_TO_RAISE_WAGES": 0.8,
+        "BUILDING_PROFIT_TARGET_TO_RAISE_WAGES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES": 0.1,
+        "BUILDING_PROFIT_TARGET_TO_LOWER_WAGES": 0.09,
+        "BUILDING_RAISE_WAGES_TARGET_WEALTH_MULT": 0.7,
+        "BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES": 10
+      }
+    }
+  }
+}
