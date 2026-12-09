@@ -21,7 +21,9 @@
 // manufacturing (light, heavy, military industry, crafts, arts), logging, fishing (fishing, whaling). Everything else is left out.
 //
 //   node tools/testbed/ledger/automation_pays.mjs --arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs]
-//        [--years 1880,1900,…] [--json <out.json>]
+//        [--years 1880,1900,…] [--json <out.json>] [--raw]
+//   --raw: each group is a comma list of <session>/<runNNN_setup> folders read as they are, probe legs included (a probe leg is
+//          never economy data: read it only against its matched control leg from the same save)
 //   <group> = a session, a comma list, or <session>/runNNN_<setup> folders, optionally :<setup> (lib_runs.usableRunsPooled).
 //   --mod: the build whose methods the arm ran (default mod/, the canon's build); `vanilla` reads the game's files alone.
 import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
@@ -43,6 +45,7 @@ const MODOPT = opt('--mod') || 'mod';
 const MODDIR = MODOPT === 'vanilla' ? null : (existsSync(MODOPT) ? MODOPT : join(REPO, MODOPT));
 const YEARS = (opt('--years') || '1870,1880,1890,1900,1910,1920,1930,1935').split(',').map(Number);
 const PER_RUN = args.includes('--runs'), JSON_OUT = opt('--json');
+const RAW = args.includes('--raw');   // probe legs: never economy data, read only beside their matched control
 const BASE = Object.fromEntries(readFileSync(join(TOOLS, 'goods_prices.tsv'), 'utf8').split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => l.split('\t')).map(([g, p]) => [g, +p]));
 const word = v => v?.s?.replace(/^"|"$/g, '');
 const blockOf = (st, k) => st.find(s => s.k === k)?.v?.b;
@@ -170,8 +173,9 @@ const f2 = v => Number.isFinite(v) ? v.toFixed(2) : '–';
 const k0 = n => !Number.isFinite(n) ? '–' : Math.abs(n) >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : Math.round(n) + '';
 const JOUT = {};
 for (const [label, group] of ARMS) {
-  const [g, setup] = group.split(':'); const { runs, dropped } = usableRunsPooled(SES, g, setup || '');
-  console.log(`\n==================== ${label}: ${runs.length} usable run(s)${dropped.length ? `, ${dropped.length} dropped (${dropped.map(d => d.run + ': ' + d.reason).join('; ')})` : ''}; methods from ${MODDIR || 'vanilla'}`);
+  // --raw: the group is a comma list of <session>/<runNNN_setup> folders read as they are (probe legs, which usableRunsPooled drops by design, L54)
+  const [g, setup] = group.split(':'); const { runs, dropped } = RAW ? { runs: g.split(','), dropped: [] } : usableRunsPooled(SES, g, setup || '');
+  console.log(`\n==================== ${label}: ${runs.length} ${RAW ? "raw run folder(s), probes included" : "usable run(s)"}${dropped.length ? `, ${dropped.length} dropped (${dropped.map(d => d.run + ': ' + d.reason).join('; ')})` : ''}; methods from ${MODDIR || 'vanilla'}`);
   const R = runs.map(rel => ({ rel, y: readRun(rel) }));
   const across = (fn) => YEARS.map(y => median(R.map(r => r.y[y] ? fn(r.y[y]) : NaN)));
   // A · the adoption shares (CLAUDE.md §3.3): share of eligible levels running a method of the kind, world and shortlist, by sector

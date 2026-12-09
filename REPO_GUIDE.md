@@ -1870,7 +1870,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   is short of. Needs summaries written with `save_state_summary.mjs --buildings` from kept saves; a leg's label is its `setup` in markets_all.tsv.
   The per-state reading of the automation-under-shortage check (§10.140). Since 2026-12-06 (F323 addendum) it also prints every eligible
   automation level by the best method's ρ band, which is the wage multiple at which it breaks even, input prices held.
-- **`ledger/automation_pays.mjs`** `--arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs] [--years …] [--json out]`
+- **`ledger/automation_pays.mjs`** `--arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs] [--years …] [--json out] [--raw]` (`--raw`: each group a comma list of run folders read as they are, probe legs included — read only against the matched control leg from the same save)
   (2026-12-09): the standing check of §10.140 and the two adoption shares of CLAUDE.md §3.3, from a batch's ordinary yearly summaries and each
   run's `markets.tsv` (no kept saves). (A) per sector (farms, plantations, mining with oil, manufacturing, logging, fishing) and in total, world
   and shortlist, by dump year: the share of eligible levels running an automation or a transport method (median of the runs). (B) per tracked
