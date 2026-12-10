@@ -128,7 +128,16 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
    `ub9me10` replicates `ubme10` (old in market −23%, GDP −1.3%, world U\* +5 points). No define tried makes the raise selective by state.
    **Round 4** (launched 2026-12-10 04:19 under the same go-ahead; session `20261210_041939_g1153-wage-rework-r4`, schedule
    `g1153_wage_rework_r4.json`): whether the same levers do the same a phase earlier — `c`, the null `z1`, `me10`, `ubme10`, `ub9me10`,
-   `ub9`, `wt30`, ten years from the parent's 1906 save.
+   `ub9`, `wt30`, ten years from the parent's 1906 save. Done 06:36; **F336. What it said:** the 1906 economy is about three times as
+   sensitive as 1926's (the null: GDP +7%, old in market +14%), so `ubme10`'s old-plant push is not confirmed from 1906 (−10%, `ub9me10`
+   −5%, inside the null). Robust at both dates: `me10` and its pairs raise the world's U\* ~5 points; the raise to hire at a 3% margin
+   raises ~2× as often, mostly still where labour is plentiful (from 1906 10–13 points more in scarce states); `wt30` lifts Britain's and
+   the USA's wages ~+50% and automation's payback. From 1906 `ub9` lifts Britain's and the USA's wages +19% / +38%.
+   **Where the stage stands** (after four rounds, no new arc started after the user's 06:00 line): no define tried makes the engine's
+   raise selective by state (rule 1); the hiring floor B is the only lever that reliably pushes old plants, through unemployment; D is the
+   only lever that makes automation pay, and it ignores the state's labour. Open for the user: whether B is an artificial limit (§1.4),
+   whether `ub`'s margins pass rule 2, and whether D's state-blindness is acceptable; then the next step (a recipe-side lever, or a
+   second save for the 1906 readings).
    *Round 2 as prepared:*
    **The user's rule for a wage lever** (2026-12-09, on round 1): *"if it reaches the goal that 1) buildings raise wages when they're short
    on labour and there's no unemployed/ unlocked peasants left in the state 2) unless it would make the building unprofitable then
