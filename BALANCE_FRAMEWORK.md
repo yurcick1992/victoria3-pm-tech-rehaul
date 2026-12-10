@@ -117,7 +117,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.147 | rulings until now recorded only in Claude's memory: material / immaterial / backend-material levers and the AI-only scope; the loss only for close material mod configs (AI-lever tests aim at GDP and labour exhaustion, for configs that break nothing else); labour exhaustion and hoarding are config defects; the method AI automates where labour is short, by state; the external-AI merge rule; naval logistics a symptom; no legacy-save contingencies; research inside the industry-driven premise, entry grants free; narrative realism counts; a config judged on full runs, not early decades (item 8, the fleet-loop ruling, dropped as obsolete; item 2 holds only for AI configs that break nothing else) | in force (the record catching up; each item dated and quoted) |
 | 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2; the switch on the owner's technology, as vanilla | in force; built into `1.2.d6` (§10.149) |
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
-| 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior weekly secession counted as one | in force; built; the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
+| 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior and Yogyakarta weekly secessions each counted as one | in force; built (Yogyakarta's entry after the automation batch); the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 
 ---
@@ -7557,6 +7557,9 @@ fitted on 1.15.2's runs. The ninth was one country's secession logged every week
    - Exclusions live in `tools/testbed/ledger/health_exclusions.json`, each with its `ruled` line, and are listed in HEALTH_REGISTER
      "Exclusions".
    - The Gwalior episode is X1, counted as one by Claude's choice.
+   - **X2 (the user, 2026-12-10: *"Count Yogyakarta's secession as one event, like Gwalior"*):** Yogyakarta's weekly secession in
+     `20261210_110834_g1153-automation-r1/run001_au75`, 567 lines from 1925-02-19 to 1935-12-28, counted as one. The JSON entry waits for the
+     batch's `SCHEDULE DONE` (CLAUDE.md §5.1 rule 7).
 
 **Built and checked** (F330 addendum):
 - The hold-out raises 1 false alarm in 8 on 1.15.3 and none on 1.15.2.
