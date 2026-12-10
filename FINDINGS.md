@@ -482,6 +482,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F334 | the wage rework's round 2 (ten years from 1926): the raise to hire at a 3% margin (`ub`) makes understaffed buildings raise 1.5–2× as often but not more where the state has no free labour (56% scarce, 51% plentiful; control 34% / 26%), raisers stay about as profitable (11% loss-making, control 10%), wages end at the control's; `wt30` alone lifts the leaders' wages (+44–66%) and automation's payback, industry prices +15%; `me10` old in-market −30% at GDP −8.5%; `ubme10` −19% at GDP −0.7% | 2026-12-10; 8 ten-year probe legs of `1.2.d6` from 1926, game 1.15.3 |
 | F335 | the wage rework's round 3 (ten years from 1926): the control replayed reproduces round 2's exactly (the engine is deterministic from a loaded save); `MIN_RAISE_TO_HIRE` 0.05 / 0.02 inert; `ub9` (vanilla's 0.9 line) raises in 61% / 55% of understaffed buildings (scarce / plentiful), still not by place, Germany's wage +21%, Britain's and the USA's +3% / +7%; `ub9me10` replicates `ubme10` (old in market −23%, GDP −1.3%); automation's payback unmoved | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1926, game 1.15.3 |
 | F336 | the wage rework's round 4 (ten years from 1906): the 1906 economy is ~3× as sensitive as 1926's (the null: GDP +7%, old in market +14%), so `ubme10`'s old-plant push is not confirmed (−10%, `ub9me10` −5%); robust at both dates: `me10` raises the world's U* ~5 points, the raise to hire at a 3% margin raises ~2× as often, `wt30` lifts Britain's and the USA's wages ~+50% and automation's payback (Britain's manufacturing break-even ×1.56 against ×2.60); from 1906 `ub9` lifts wages (+19%, +38%) and raises 10–13 points more in scarce states than plentiful | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1906, game 1.15.3 |
+| F337 | One-ship fleet pile-ups are vanilla's, rarer on game 1.15 than on 1.13.11 but not gone, and no more frequent in the mod: a country with 30 or more fleets at some reading in 3 of 107 mod runs and 2 of 50 vanilla runs on 1.15 (20 or more: 20 and 8), against 21 of 95 and 10 of 37 on 1.13.11; at the end of the game 14.4 one-ship fleets a run in the mod and 15.4 in vanilla, tiny armies alike; nothing the mod emits names a fleet or formation. The case seen on screen: Britain, 48 one-ship fleets idle in the Home Counties in 1881, merged by the AI itself in 1887 | 2026-12-10; 289 runs' summaries, 106 end-of-game saves, game 1.13.11–1.15.3 |
 
 ---
 
@@ -28653,3 +28654,49 @@ margins are acceptable under the user's rule 2 are unruled.
 
 **Closed (2026-12-10).** On this round and F333–F335 the user cancelled the wage rework (§10.151): mod 1.2 does not touch wages. The open
 questions above (B as an artificial limit, `ub`’s margins) are void.
+
+---
+
+## F337 — ONE-SHIP FLEET PILE-UPS ARE VANILLA'S: RARER ON GAME 1.15 THAN ON 1.13.11 BUT NOT GONE, AND NO MORE FREQUENT IN THE MOD; NOTHING THE MOD EMITS NAMES A FLEET OR A FORMATION (2026-12-10; the save summaries of 289 full runs on games 1.13.11–1.15.3, and 106 end-of-game saves on 1.15.1–1.15.3; the case that raised it: `20261210_110834_g1153-automation-r1/run004_au75`, read while it played)
+
+**The question** (the user, who saw a stack of one-ship fleets in Britain on the batch's screen): did an old vanilla bug come back, and did
+we bring it back?
+
+**The case.** Britain held 8 fleets in 1861, 31 in 1870, 57 in 1881 (307 ships), 54 in January 1887, 15 in January 1888. In 1881, 48 of the
+57 held one ship. They were made in bursts, one fleet every six hours (six of the survivors on 12–14 December 1868, seven on 25–26 December
+1869), 19 of them, made from 1874 on, split off one 20-ship reserve fleet; 44 of them stood idle in the Home Counties, where that reserve fleet also stood. The AI
+merged most of them itself during 1887.
+
+**How often a country has that many fleets** (runs in which some country reaches the count at a two-yearly reading):
+
+| game | arm | runs | 20 or more | 25 or more | 30 or more | 40 or more |
+|---|---|---|---|---|---|---|
+| 1.13.11 | vanilla | 37 | 27 | 18 | 10 | 5 |
+| 1.13.11 | the mod | 95 | 55 | 31 | 21 | 10 |
+| 1.15.0–1.15.3 | vanilla | 50 | 8 | 5 | 2 | 0 |
+| 1.15.0–1.15.3 | the mod, this run included | 107 | 20 | 7 | 3 | 1 |
+
+On 1.15 this run's is our largest; vanilla's largest is 34 (the USA, 1910). Production Method Rework, another author's mod, reached 60
+(Turkey, 1930). On 1.13.11 vanilla reached 88 and the mod 171.
+
+**One-ship fleets and tiny armies at the end of the game** (1.15.1–1.15.3):
+
+| arm | saves | one-ship fleets a run | share of all fleets | armies of 1–3 battalions a run | share of all armies |
+|---|---|---|---|---|---|
+| vanilla | 32 | 15.4 | 12.4% | 89 | 18.1% |
+| the mod | 62 | 14.4 | 13.4% | 84 | 18.8% |
+
+**The same signature in vanilla.** In `20261206_233043` run 2 (vanilla 1.15.3) Turkey holds 11 one-ship fleets of 28 in 1936, four of them
+split off one fleet on four consecutive ticks in May 1932 and idle in Aleppo since.
+
+**What of ours could reach it.** The diff of every vanilla file the mod owns has no changed line naming a fleet, a ship or a formation; of
+the defines we set, ten are the investment, construction and method AI's and one is the world-market monopoly's. The only other path is
+indirect: a different economy builds a different navy.
+
+**Vanilla's own history.** The 1.15.1 notes fix a fleet stuck trying to merge with one it cannot reach; the 1.15.3 notes say the AI shuffles
+small splinter armies less. The define `MIN_SHIPS_TO_TRANSFER = 5` is gone since 1.15; it was there on 1.13.11, where the pile-ups were far
+more common, so its removal does not explain them (the user also read it as bearing on reshuffles between large fleets only).
+
+**What it does NOT say.** The table over time counts fleets, not one-ship fleets, because the summaries do not carry ships per fleet. On 1.15 the counts
+are small (3 of 107 against 2 of 50), so a modest difference between the arms either way would not show. Why the AI splits single ships off
+and leaves them is not established. The 1.15.0 patch notes could not be read.
