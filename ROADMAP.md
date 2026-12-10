@@ -56,6 +56,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    building level to automate with contemporary automation methods"*, hopefully more so in higher-technology countries and labour-scarce
    states. Then each automation type gets its own discount against the canon (`automation_inputs.by_type`), read by
    `ledger/automation_by_type.mjs`.
+   Right after the batch, with the user's go-ahead: the method AI's switch hurdle at 1.10 (vanilla 1.33) on a kept 1926 save of each
+   discount, with a control leg each (BACKLOG §G).
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
 7. The AI levers (item 4).
 8. The calibration (below, "Order").
