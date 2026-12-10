@@ -185,6 +185,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `industries` | above | everything |
 | `pm_goods` {pm: {in, out}}, `pm_employment` {pm: {profession: n}} | per-method overrides written into the owned method files. ⚠ Replacement semantics: the override is the method's whole goods (or employment) block. Canon: the urban-centre electric streetlights as an electricity source (§10.43.0) | build.ps1 |
 | `pm_ai_value` {pm: number} | each named method's AI base value (`ai_value`, in place of NAI `PRODUCTION_METHOD_BASE_VALUE` 1000 in that method's score; F309), one line added at the top of the method in the owned method file (`build.ps1` transform 5); a name no file defines, or a method that already has an `ai_value`, throws. Since `1.2.d4` (`make_book12.mjs --pm-ai c`, §10.138). |
+| `automation_inputs` {mult, by_type} | every goods input of every automation and transport method × mult, or × its type's own number (the types of `lib_automation_methods.mjs`). Test arms `1.2.d6-au75` / `-au50` / `-au25` (2026-12-10). | emit_automation_inputs |
 | `pm_ai_value_groups` {group_re, value, include_off} | `ai_value` on every method of the matching groups (emit_pm_group_ai_value; a number only, F321). Probe books only. | emit_pm_group_ai_value |
 | `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies). `1.2.d6a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
 | `research_events` | the research journal entries — see below | emit_research_events, emit_tech_finish |
@@ -840,6 +841,12 @@ stale output except under `common/history`, which an emitter writing there must 
   and finish boost after `# pmr_` stay), copies its other files verbatim, carries our purely added lines onto an INJECT of a definition we own
   (the schooling +500 onto its school laws) and THROWS on a real contradiction (a REPLACE of a definition we changed, a define set by both, a
   tiered reference the fix would rewrite). The user's merge rule: the tiers' values win, otherwise the external mod's (memory, CLAUDE.md §2.4).
+- **`tools/lib_automation_methods.mjs`** (2026-12-10) — the one definition of an automation / transport method for the build and the per-type
+  reader: outside the main group, cuts the building's workforce, takes goods, makes no more of any good (so never irrigation, the sugar presses
+  or the tobacco rollers); `FAMILY` sorts the methods into automation types and an unknown one throws. The urban centre is left out (§10.139).
+- **`tools/emit_automation_inputs.mjs`** `<modDir> <config>` (2026-12-10) — `automation_inputs`: those methods' goods inputs multiplied on the
+  final state of the build (a negative output, the coal a colliery's donkey engine burns, is an input). Throws on an unknown type, a method in
+  a file the build does not own, or a goods line it parsed but could not rewrite. Absent → nothing.
 - **`tools/emit_pm_group_ai_value.mjs`** `<modDir> <config>` (2026-12-02) — `pm_ai_value_groups` {group_re, value, include_off}: `ai_value = <value>`
   on every method of the matching production-method groups, from the mod's groups then vanilla's; owns a vanilla method file it must touch; throws on
   a method that already carries an `ai_value`. A NUMBER only: a script value is rejected by the engine (F321). Used by the probe book
@@ -1096,6 +1103,8 @@ The canon's chain, read from its records: `tier4-e1` (make_tier4_config `--deriv
 hand: `dams.private = all`, `game_defines` (monopoly threshold 0.99), the 2026-10-21 polish keys. ⚠ Intermediate books on disk may carry
 stale tree twins; re-run the chain from its root rather than one step. **`tools/replay_canon_chain.mjs` runs exactly this chain** (below).
 
+- **`tools/make_automation_inputs_config.mjs`** `--base <book> --name <name> [--mult m] [--by-type '<json>'] [--ruling "…"]` (2026-12-10): the base
+  book plus `automation_inputs`, with its tree twin; the record `_automation_inputs_variant`. Never overwrites a book.
 - **`tools/make_wage_target_config.mjs`** `--base <book> --name <name> --by-tier t0,t1,t2,t3` (2026-12-09, the wage rework's lever D): the
   base book plus the top-level key `pm_wage_target`: every main method of the seventeen manufacturing industries (lib_industries.mjs; merged
   rungs and crafts included) gets the value of its rung's tier (0 writes nothing), which build.ps1 emits as `unscaled = {
@@ -1870,6 +1879,13 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   is short of. Needs summaries written with `save_state_summary.mjs --buildings` from kept saves; a leg's label is its `setup` in markets_all.tsv.
   The per-state reading of the automation-under-shortage check (§10.140). Since 2026-12-06 (F323 addendum) it also prints every eligible
   automation level by the best method's ρ band, which is the wage multiple at which it breaks even, input prices held.
+- **`ledger/automation_by_type.mjs`** `--extract <run dir> …`, then `--arm <label>=<run dir>,… --mod [<label>=]<built mod dir> [--years …]
+  [--mults 1,0.75,…] [--by-key] [--json out]` (2026-12-10, the automation rework) — every automation and transport method one by one: its input
+  cost ÷ wages saved, the step over the next-lower one, the share of levels where it pays and the share running it, by decade, state labour and
+  country technology; the newest step each owner holds as the "contemporary" reading; and a check that adoption falls as the ratio rises. Needs
+  KEPT saves (`--extract` writes `<run dir>/bld_summaries/<year>.json.gz`) and the arm's built mod (launch with `-KeepSaves -KeepMods`).
+  `--mults` re-prices with wages and prices held: a guess, never a reading. ⚠ Its method list differs from the two older readers: iron-only
+  fences in, sugar and tobacco lines out, so its shares are not theirs.
 - **`ledger/automation_pays.mjs`** `--arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs] [--years …] [--json out] [--raw]` (`--raw`: each group a comma list of run folders read as they are, probe legs included — read only against the matched control leg from the same save)
   (2026-12-09): the standing check of §10.140 and the two adoption shares of CLAUDE.md §3.3, from a batch's ordinary yearly summaries and each
   run's `markets.tsv` (no kept saves). (A) per sector (farms, plantations, mining with oil, manufacturing, logging, fishing) and in total, world

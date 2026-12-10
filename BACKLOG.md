@@ -381,6 +381,7 @@ Closed:
 
 ## G. Testbed instrument (TESTBED_LANDMINES)
 
+- **OPEN (found 2026-12-10)** · a Commonwealth of Britain renames its market to "Commonwealth Market" (1,013 rows over the `1.2.d6` centuries), which `lib_markets.mjs` MARKET_NAMES and `automation_pays.mjs` MKT_TAG do not know: Britain's price series breaks there, as France's did under the Commune. `automation_by_type.mjs` reads it. Fix in `lib_markets.mjs` after the automation batch, then re-read the price terms of F331 and F332 · CLAUDE.md §3.5
 - **BUILT 2026-12-09 inside `ledger/automation_pays.mjs` (its section A). Was OWED (the user, 2026-12-02; CLAUDE.md §3.3)** · THE AUTOMATION AND TRANSPORT ADOPTION SHARES' READER `ledger/automation_share.mjs`: the share of eligible levels running a transport or an automation method, world and shortlist, by sector and decade (definitions in CLAUDE.md §3.3). The first reading used scratchpad scripts (`lib_pm_class.mjs`, `aiw_automation.mjs`) that were never committed; rebuild from the definitions, a mod arm reading its own built method files.
 
 - **BUILT 2026-12-07 (RULED §10.146)** · the 1836 start goal's reader `ledger/start_fidelity.mjs` (four measures, thresholds tuned on the hold-out: F329's addendum), in `fill_ledger.sh` and the scorecard; China and seven more large markets in the yearly GW feed (`WIDE_FEED_EXTRA_TAGS`), from the next batch. Owed: the user's review of the thresholds; the first batch's GW lines checked for the Chinese market (smoke check).

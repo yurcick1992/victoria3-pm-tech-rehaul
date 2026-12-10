@@ -50,7 +50,12 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    supply ships 11,260 at the end against vanilla's 18,377, never under 1,000 at a run's end; shipyards 0.5–0.6× vanilla's).
 4. The wage rework (item 2) — started 2026-12-09, four probe rounds (F333–F336); **CANCELLED 2026-12-10 (§10.151).** Its plan below,
    "The wage rework: the plan", is now a record.
-5. Cheaper automation (item 3).
+5. Cheaper automation (item 3). **Started 2026-12-10, the first pass:** three arms on the canon `1.2.d6`, n = 4 each, with every goods input of
+   every automation and transport method (iron for fences included; not irrigation, the user) × 0.75 (`1.2.d6-au75`), × 0.5 (`-au50`) and
+   × 0.25 (`-au25`); schedule `g1153_automation_r1.json`. The aim, in the user's words: *"it is usually, but not always, profitable on a
+   building level to automate with contemporary automation methods"*, hopefully more so in higher-technology countries and labour-scarce
+   states. Then each automation type gets its own discount against the canon (`automation_inputs.by_type`), read by
+   `ledger/automation_by_type.mjs`.
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
 7. The AI levers (item 4).
 8. The calibration (below, "Order").

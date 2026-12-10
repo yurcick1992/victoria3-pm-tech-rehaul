@@ -2054,6 +2054,11 @@ if ($LASTEXITCODE -ne 0) { throw "emit_ai_construction.mjs failed (exit $LASTEXI
 & node (Join-Path $PSScriptRoot 'emit_pm_group_ai_value.mjs') $modAbs $cfgPath
 if ($LASTEXITCODE -ne 0) { throw "emit_pm_group_ai_value.mjs failed (exit $LASTEXITCODE)." }
 
+# CHEAPER AUTOMATION (config `automation_inputs`, tools/emit_automation_inputs.mjs; 2026-12-10, the automation rework): every goods input of every
+#   automation and transport method of the FINAL build, multiplied; the methods are tools/lib_automation_methods.mjs's. Absent -> nothing.
+& node (Join-Path $PSScriptRoot 'emit_automation_inputs.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_automation_inputs.mjs failed (exit $LASTEXITCODE) - the automation lines would keep their full inputs." }
+
 # the external AI's stage post (see its stage base above): its other files, its technologies' AI weights merged into ours, every check
 if ($extBaseDir) {
     & node (Join-Path $PSScriptRoot 'emit_external_ai.mjs') $modAbs $cfgPath --stage post
