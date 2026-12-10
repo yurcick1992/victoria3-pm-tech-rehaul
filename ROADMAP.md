@@ -121,7 +121,14 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
    **Round 3** (launched 2026-12-10 01:40 under the user's standing go-ahead to 06:00; session `20261210_014111_g1153-wage-rework-r3`,
    schedule `g1153_wage_rework_r3.json`, read against round 2's `c`, `z1`, `z2`): `c2` (the control replayed), `ub9` (`ub` with the vanilla
    0.9 line), `mr05` / `mr02` (`MIN_RAISE_TO_HIRE` 0.10 → 0.05 / 0.02: workers change jobs for a smaller raise, so buildings bid for each
-   other's workers where no free labour is left — the state selectivity `ub` lacks), `ub9mr05`, `ub9me10`, `ub9mr05me10`.
+   other's workers where no free labour is left — the state selectivity `ub` lacks), `ub9mr05`, `ub9me10`, `ub9mr05me10`. Done 04:14;
+   **F335. What it said:** `c2` reproduces `c` exactly (the engine is deterministic from a loaded save: the nulls measure sensitivity,
+   not noise); `MIN_RAISE_TO_HIRE` is inert (`mr05`, `mr02` inside the nulls on every reading); `ub9` raises in 61% / 55% of understaffed
+   buildings (scarce / plentiful), still not by place, and lifts Germany's wage +21% but the labour-short leaders' only +3% / +7%;
+   `ub9me10` replicates `ubme10` (old in market −23%, GDP −1.3%, world U\* +5 points). No define tried makes the raise selective by state.
+   **Round 4** (launched 2026-12-10 04:19 under the same go-ahead; session `20261210_041939_g1153-wage-rework-r4`, schedule
+   `g1153_wage_rework_r4.json`): whether the same levers do the same a phase earlier — `c`, the null `z1`, `me10`, `ubme10`, `ub9me10`,
+   `ub9`, `wt30`, ten years from the parent's 1906 save.
    *Round 2 as prepared:*
    **The user's rule for a wage lever** (2026-12-09, on round 1): *"if it reaches the goal that 1) buildings raise wages when they're short
    on labour and there's no unemployed/ unlocked peasants left in the state 2) unless it would make the building unprofitable then

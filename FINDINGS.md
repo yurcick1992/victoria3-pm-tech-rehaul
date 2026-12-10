@@ -480,6 +480,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F332 | `1.2.d6` over six centuries on 1.15.3: world GDP 0.94× (0.75–1.22), none past the barrier, no hoard, loss 10.73; the three added runs the poorer set (0.89 · 1.00 · 0.75); U* at the end Britain 3.1%, the USA 19.2%, Germany 27.5%; Britain's supply ships 11,260; old plants +2% in-market (the first three −25%), T3 20.9%; the same 8 start trips; 13 health violations, trench infantry (into D3) and mass surveillance (its mark recalibrated later) new at n = 6 | 2026-12-09; `1.2.d6` n = 6 against vanilla 1.15.3 n = 8, 1836–1936 |
 | F333 | the wage rework's round 1: the tier wage target `wt30` (lever D) raises the leaders' wages +28–46% and doubles where automation pays (16–24% of eligible levels, break-even ×1.6), no cost to GDP or U*, old plants and prices unmoved in five years; the hiring earnings floor `me10` (B) the only lever moving old plants (−8 to −12% in market, the shortlist's T0 −19%), through U* +3–7 points and GDP −2 to −4%; raise lines (A) and the SoL target (E) move no old plant; 76–78% of old in-market workers sit where U* ≥ 10% | 2026-12-09; 18 five-year probe legs of `1.2.d6` from 1906 and 1916, game 1.15.3 |
 | F334 | the wage rework's round 2 (ten years from 1926): the raise to hire at a 3% margin (`ub`) makes understaffed buildings raise 1.5–2× as often but not more where the state has no free labour (56% scarce, 51% plentiful; control 34% / 26%), raisers stay about as profitable (11% loss-making, control 10%), wages end at the control's; `wt30` alone lifts the leaders' wages (+44–66%) and automation's payback, industry prices +15%; `me10` old in-market −30% at GDP −8.5%; `ubme10` −19% at GDP −0.7% | 2026-12-10; 8 ten-year probe legs of `1.2.d6` from 1926, game 1.15.3 |
+| F335 | the wage rework's round 3 (ten years from 1926): the control replayed reproduces round 2's exactly (the engine is deterministic from a loaded save); `MIN_RAISE_TO_HIRE` 0.05 / 0.02 inert; `ub9` (vanilla's 0.9 line) raises in 61% / 55% of understaffed buildings (scarce / plentiful), still not by place, Germany's wage +21%, Britain's and the USA's +3% / +7%; `ub9me10` replicates `ubme10` (old in market −23%, GDP −1.3%); automation's payback unmoved | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1926, game 1.15.3 |
 
 ---
 
@@ -28484,3 +28485,81 @@ them under any arm but `me10`).
 yardstick is two nulls. The state class is read once at 1926 and counts every profession's free labour alike. Nothing here is the end of a
 century, the register's loss or a 1913 aim. Whether B is an artificial limit (§1.4) is unruled. Round 3 (session
 `20261210_014111_g1153-wage-rework-r3`) tests `ub` with the vanilla standard-of-living line and the job-switch threshold `MIN_RAISE_TO_HIRE`.
+
+## F335 — THE WAGE REWORK'S THIRD PROBES, TEN YEARS FROM 1926: THE ENGINE IS DETERMINISTIC FROM A LOADED SAVE (THE CONTROL REPLAYED REPRODUCES ROUND 2'S EXACTLY); THE JOB-SWITCH THRESHOLD `MIN_RAISE_TO_HIRE` (0.05, 0.02) IS INERT; THE RAISE TO HIRE WITH VANILLA'S STANDARD-OF-LIVING LINE (`ub9`) RAISES STILL MORE OFTEN AND STILL NOT BY STATE; `ub9me10` REPLICATES `ubme10` (OLD IN MARKET −23% AT GDP −1.3%) (2026-12-10; session `20261210_014111_g1153-wage-rework-r3`, 7 ten-year continuation legs of `20261209_111350_g1153-1.2.d6-keep1/run001_d6` from its 1926 save, every yearly save kept, game 1.15.3)
+
+**What was run.** The wage rework's round 3, under the user's standing go-ahead of 2026-12-09 (new arms until 06:00 on 2026-12-10), on the
+same 1926.1.1 save as round 2 (F334) and read beside round 2's `c`, `z1`, `z2`. ENGINE PROBES (never economy data, L54):
+- `c2`: `1.2.d6` itself, a recipe probe with no recipe change — round 2's control replayed;
+- `ub9`: round 2's `ub` (raise and hire at a 3% margin, lower at 2%, employment line 0.8) with the standard-of-living raise line at
+  vanilla's 0.9 (round 2: 0.7);
+- `mr05` / `mr02`: `NEconomy.MIN_RAISE_TO_HIRE` 0.10 → 0.05 / 0.02 ("minimum required increase in wages for an employee to switch jobs").
+  The hypothesis: with free labour a building fills from it, without it buildings bid for each other's workers, so wages would rise only
+  where no free labour is left — the user's rule 1 by place;
+- `ub9mr05`, `ub9me10` (+ the hiring earnings floor 10, B), `ub9mr05me10` — defines probes.
+
+Every leg finished, none crashed or resumed; 01:41 → 04:14. Readers as F334 (`resp.mjs` with round 2's `c` first, `legs.mjs`,
+`automation_pays.mjs --raw --years 1926,1931,1936`). Population: the 9,021 private producing buildings of the 1926 save.
+
+**The user's rule, building by building** (understaffed at 1926: 1,040 in scarce states, 431 tight, 2,092 plentiful; F334's definitions):
+
+| arm | raised ≥ 5% by 1927: scarce · tight · plentiful | raisers loss-making 1927 · non-raisers | by 1931: scarce · plentiful | raisers loss-making 1931 |
+|---|---|---|---|---|
+| c (round 2) | 33.9% · 30.9% · 26.4% | 9.6% · 17.9% | 45.5% · 39.5% | 10.9% |
+| c2 | identical to c | identical | identical | identical |
+| z1 · z2 | 31.2% · 31.8% · 25.7% / 31.4% · 30.2% · 24.5% | 10.2% · 17.7% / 10.5% · 17.7% | 43.8% · 41.8% / 45.5% · 42.7% | 9.4% / 10.4% |
+| mr05 | 33.2% · 31.1% · 25.7% | 7.8% · 18.2% | 45.2% · 42.3% | 10.6% |
+| mr02 | 30.7% · 31.6% · 25.9% | 8.3% · 18.0% | 44.5% · 36.9% | 11.1% |
+| ub (round 2) | 56.0% · 54.3% · 50.6% | 11.3% · 26.0% | 57.0% · 53.8% | 13.3% |
+| ub9 | 60.9% · 57.3% · 55.0% | 10.7% · 29.9% | 64.4% · 59.7% | 16.4% |
+| ub9mr05 | 60.6% · 58.7% · 56.5% | 10.8% · 28.0% | 60.5% · 59.0% | 15.9% |
+| ubme10 (round 2) | 58.4% · 54.5% · 52.5% | 8.9% · 27.4% | 61.9% · 60.8% | 11.7% |
+| ub9me10 | 65.1% · 64.0% · 56.5% | 7.6% · 29.4% | 66.4% · 63.1% | 14.9% |
+| ub9mr05me10 | 62.9% · 56.8% · 55.9% | 7.7% · 29.7% | 63.5% · 58.8% | 12.8% |
+
+**The aims at 1936** (legs.mjs; against `c`):
+
+| arm | world GDP · vs c | U\* world · GBR · USA · GER | old in market · vs c | shortlist T0 · T3 vs c | wage GBR · USA · GER | industry prices vs c | automation: best method pays (with staffing gain), under 5% U\* |
+|---|---|---|---|---|---|---|---|
+| c | £4.36bn | 42.9% · 2.0% · 2.0% · 37.9% | 5.75M | | 91 · 94 · 149 | 1.082 | 17% (27%) |
+| c2 | +0.0% | 42.9% · 2.0% · 2.0% · 37.9% | +0.0% | +0% · +0% | 91 · 94 · 149 | +0.0% | — |
+| z1 · z2 | −2.3% · −2.7% | 44.0% · 43.8% (world) | −10.0% · −7.6% | −5% · +12% / −7% · −4% | 92 · 97 · 151 / 94 · 99 · 153 | +2.3% · +6.1% | 17% / 18% |
+| mr05 | −3.5% | 43.8% · 0.5% · 6.6% · 38.3% | −4.4% | −13% · +7% | 90 · 91 · 146 | −2.4% | 17% (25%) |
+| mr02 | −0.6% | 42.7% · 0.6% · 1.5% · 27.9% | −2.3% | −9% · −3% | 92 · 95 · 156 | +4.9% | 17% (27%) |
+| ub9 | −4.2% | 44.9% · 0.8% · 4.3% · 45.8% | −10.7% | −5% · +1% | 94 · 101 · 180 | −6.0% | 15% (23%) |
+| ub9mr05 | −3.8% | 42.8% · 0.6% · 1.5% · 40.0% | +3.9% | −13% · −3% | 97 · 104 · 191 | −0.2% | 19% (27%) |
+| ub9me10 | −1.3% | 48.0% · 0.7% · 3.5% · 43.2% | −22.8% | −28% · +6% | 93 · 100 · 181 | −4.2% | 16% (23%) |
+| ub9mr05me10 | −7.0% | 48.6% · 1.5% · 3.2% · 45.0% | −32.1% | −28% · +1% | 94 · 96 · 185 | −0.3% | 16% (25%) |
+
+The hoard is nil in every leg (the shortlist's pool 0.01–0.18 of its GDP). Old in-market workers with labour-short owners (under 10% U\*)
+against `c`'s 1.40M: `ub9` +29%, `mr05` +19%, `ub9me10` −14%, `ub9mr05me10` −4% (the nulls +10%); elsewhere against 4.34M: −24%, −12%,
+−26%, −41% (the nulls −13 to −17%).
+
+**Readings** (n = 1 an arm; the nulls move GDP 2–3% and old plants 8–10%):
+- **Determinism.** `c2` matches `c` on every number. A continuation from a loaded save with nothing changed replays exactly, so every
+  divergence of a leg is caused by its change, and the nulls measure how far a 1% change unrelated to wages sends the run — the chaos
+  yardstick is the system's sensitivity, not noise in the engine. Two legs of one arm are therefore never two samples; a second sample
+  needs another save or a null-perturbed twin.
+- **`MIN_RAISE_TO_HIRE` does not give rule 1 by place.** At 0.05 and 0.02 the raise shares, the raisers' profits, the wages and every aim sit
+  inside the nulls. The likeliest reading: a building's hiring is not limited by workers' reluctance to switch but by its own decision to
+  raise, which the engine takes on a failed hire per profession (F334) — so the threshold workers apply barely binds. Not established:
+  whether the define is read at all (no reading distinguishes an inert define from a dead one here).
+- **`ub9`** (vanilla's 0.9 line) raises in more buildings than `ub` (61% / 55% scarce / plentiful), still with a 6-point gap by place like
+  the control's 7, and its raisers stay as profitable a year on (10.7%) but less so five years on (16.4% against 10.9%). Germany's wage
+  +21%, Britain's +3%, the USA's +7% — the leaders, already out of labour in 1926, gain least.
+- **`ub9me10` reproduces `ubme10`** within the nulls of each other (old −22.8% against −19.0%, the shortlist's T0 −28% against −31%, GDP −1.3%
+  against −0.7%, the world's U\* +5.1 against +4.1 points): the pair's effect on old plants stands, at about twice the nulls, without a GDP
+  cost beyond them. Its old plants fall both among labour-short owners (−14%) and elsewhere (−26%). Adding `mr05` (`ub9mr05me10`) pushes
+  old plants further (−32%) at GDP −7.0%.
+- **Automation's payback does not move** under any of these levers (15–19% of eligible levels in countries under 5% U\*); only D (`wt30`,
+  F333, F334) has moved it.
+
+**Predictions** (written in the schedule before the legs): `c2` was predicted to diverge as far as the nulls (it did not diverge at all);
+`mr05` to raise scarce-state wages and leave plentiful ones within ±3% (no change anywhere); `mr02` larger (nothing); `ub9` wages +3–10% in
+Britain and the USA (+3%, +7%; Germany +21%); `ub9me10` like `ubme10` with wages +3–10% (old −22.8%, wages +2% / +6% / +21%);
+`ub9mr05me10` old −20 to −35%, U\* +1–4 points, GDP −2 to −6% (−32.1%, world U\* +5.7, GDP −7.0%).
+
+**What it does NOT say.** n = 1 a leg from one save, ten years; the yardstick is two nulls. It does not say that no define can make a
+raise selective by state — only that the job-switch threshold and the raise lines tried do not. Nothing here is a century, the register's
+loss or a 1913 aim. Whether B (the hiring earnings floor) is an artificial limit (§1.4) is unruled. Round 4 (session
+`20261210_041939_g1153-wage-rework-r4`) replays `me10`, `ubme10`, `ub9me10`, `ub9` and `wt30` from the 1906 save for ten years.

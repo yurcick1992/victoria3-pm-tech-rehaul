@@ -1,0 +1,192 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-wage-rework-r4",
+  "_why": "THE WAGE-REWORK PROBES, ROUND 4 (under the user's standing go-ahead of 2026-12-09: \"if after you're finished it's less than 6AM 10 Dec local, and you still have viable hypotheses on what to check or try -- go ahead with building and testing them without another explicit permission\"). Rounds 2 and 3 (F334, F335) read every lever from ONE parent save, 1926.1.1, where Britain and the USA are already out of labour. This round asks whether the same levers do the same thing a phase earlier: the same 1.2.d6 parent century (20261209_111350_g1153-1.2.d6-keep1) from its 1906.1.1 save, ten-year legs to 1916, with the control c and one null (wr_z1) as the chaos yardstick on this save. Defines-probe and recipe-probe continuations (BALANCE_FRAMEWORK 10.118.1, 10.118.4): engine probes, never economy data. LAUNCH WITH -KeepSaves. Read by wage_response/resp.mjs (c first; needs the parent 1906 save extracted), wage_rework/legs.mjs (--parent ...@1906) and automation_pays.mjs --raw.",
+  "_arms": {
+    "c": "1.2.d6 itself (2223aa46), a recipe probe with no recipe change: the control on the 1906 save",
+    "z1": "1.2.d6 + tools/testbed/overlays/wr_z1.json (round 2's null: migration per point of pull 5 -> 5.05, a 1% change unrelated to wages): the chaos yardstick on this save",
+    "me10": "1.2.d6 + w9_me10.json: the hiring earnings floor 3 -> 10 (lever B)",
+    "ubme10": "1.2.d6 + w9_ubme10.json: round 2's best pair (raise to hire to the edge of profit, standard-of-living line 0.7, + B)",
+    "ub9me10": "1.2.d6 + w9_ub9me10.json: round 3's replicate of it with the line at vanilla 0.9",
+    "ub9": "1.2.d6 + w9_ub9.json: the raise to hire alone",
+    "wt30": "the book 1.2.d6-wt30 (lever D, the tier wage target) as a recipe probe"
+  },
+  "_predictions": {
+    "_note": "The agent's, written before the legs (directional; magnitudes not argued). In 1906 the shortlist still has peasants and unemployed (more free labour), so a hiring floor binds on more old plants and the raise to hire less often.",
+    "c": "the reference; old in-market workers fall or hold over 1906-1916.",
+    "z1": "GDP within +-3% of c, old in-market within +-10%.",
+    "me10": "old in-market -25 to -45% vs c (more old crafts and t0 plants under the floor than in 1926), GDP -5 to -12%, world U* +3 to +7 pp.",
+    "ubme10": "old in-market -15 to -30%, GDP -4 to +1%, Britain and USA wages +0 to +8%.",
+    "ub9me10": "as ubme10 within the nulls.",
+    "ub9": "GDP -2 to -6%, old in-market within the nulls, wages up 3-10% in the labour-short tracked countries, smaller than in 1926 because fewer of them are short.",
+    "wt30": "wages +20 to +50% in Britain and the USA, old in-market -5 to -15%, industry prices +5 to +15%, GDP -2 to -6%."
+  },
+  "_cost": "7 x 10-year continuations (1906 -> 1916), yearly autosaves kept (about 2 GB), about 20 minutes each with the build: about 2 h 20 min.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 150
+  },
+  "setups": {
+    "c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json"
+    },
+    "z1": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json",
+      "defines_overlay": "tools/testbed/overlays/wr_z1.json"
+    },
+    "me10": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json",
+      "defines_overlay": "tools/testbed/overlays/w9_me10.json"
+    },
+    "ubme10": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json",
+      "defines_overlay": "tools/testbed/overlays/w9_ubme10.json"
+    },
+    "ub9me10": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json",
+      "defines_overlay": "tools/testbed/overlays/w9_ub9me10.json"
+    },
+    "ub9": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6.json",
+      "defines_overlay": "tools/testbed/overlays/w9_ub9.json"
+    },
+    "wt30": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-wt30.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "c",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "recipe_probe": true
+    },
+    {
+      "setup": "z1",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "me10",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "ubme10",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "ub9me10",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "ub9",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "defines_probe": true
+    },
+    {
+      "setup": "wt30",
+      "until": "1916.1.2",
+      "continue_save": "tools/testbed/sessions/20261209_111350_g1153-1.2.d6-keep1/run001_d6/saves/0070_20261209_125156_autosave.v3",
+      "continue_expect_after": "1905.12.1",
+      "parent": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+      "dump_dates": [
+        "1908.1.1",
+        "1911.1.1",
+        "1916.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1906",
+      "recipe_probe": true
+    }
+  ]
+}
