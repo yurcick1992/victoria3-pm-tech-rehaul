@@ -28,7 +28,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 
 **Mod 1.2, in one to two weeks (about 2026-12-13 to 12-20).** An extensive rework that must contain:
 1. Everything ruled, built and canonised in the `1.2.dN` books. The most important is the extraction tiering (§10.115–§10.141).
-2. A wage rework, so that short-staffed industries raise wages more.
+2. A wage rework, so that short-staffed industries raise wages more. — **CANCELLED 2026-12-10 (§10.151):** mod 1.2 does not touch
+   wages; revisited only if a game update gives more relevant levers.
 3. Automation made cheaper in input goods. Together with item 2, automating should then often pay at building level, not only at
    state level.
 4. AI levers, so that the AI does best under items 1–3. Kuromi's AI is retried first, then adapted. The minimum is profit-following
@@ -47,7 +48,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    fix does not work in the 1.2 book, a separate work point follows here to get it done, and the wage rework waits for it.
    **Done (the user, 2026-12-09: "Seems that navy is fixed, more or less"):** measured on `1.2.d6` by F331 and F332 (n = 6: Britain's
    supply ships 11,260 at the end against vanilla's 18,377, never under 1,000 at a run's end; shipyards 0.5–0.6× vanilla's).
-4. The wage rework (item 2) — **started 2026-12-09; its plan below, "The wage rework: the plan".**
+4. The wage rework (item 2) — started 2026-12-09, four probe rounds (F333–F336); **CANCELLED 2026-12-10 (§10.151).** Its plan below,
+   "The wage rework: the plan", is now a record.
 5. Cheaper automation (item 3).
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
 7. The AI levers (item 4).
@@ -55,7 +57,11 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
 
-### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333; a proposal until the user rules the points under "Open for the user")
+### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333) — CANCELLED 2026-12-10, a record
+
+**Cancelled** (the user, 2026-12-10, §10.151): *"we won't touch wages yet: too unreliable, fiddly, complex and overarching result to do
+so. If vanilla ever fixes more relevant levers, we might get back to the idea."* Mod 1.2 carries no wage change. The text below is the
+plan as it stood and is kept as a record; its "Open for the user" questions are void.
 
 The user, 2026-12-09: *"plan the wage rework. Full runs, half-runs, probes, random savegames continuation with config changes are all OK.
 We need to understand whether we can achieve principal aims. OK to first have a draft plan and run several probes and then finalize."*

@@ -118,6 +118,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.148 | the sail fleets: the t1 fishing and whaling rungs gain vanilla's steam method as a switch (100 fish for 5 steamers + 15 coal; 20 meat + 40 oil for 5 steamers + 20 coal), the t2 rungs back to the same vanilla recipes, costs and slots unchanged; the fleet is an operating input, so the switch is self-financed, not free; depletion of the sail whaling grounds not for 1.2; the switch on the owner's technology, as vanilla | in force; built into `1.2.d6` (§10.149) |
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
 | 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior weekly secession counted as one | in force; built; the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
+| 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 
 ---
 
@@ -7562,3 +7563,26 @@ fitted on 1.15.2's runs. The ninth was one country's secession logged every week
 - F328's back-test arms still name every navy defect.
 - No longer named: `1.2.d3`'s electrics (one decade at 0.25×), `1.2.d5.2`'s transportation (0.28–0.31×) and `1.2.d3`'s rubber output
   (0.33–0.39×).
+
+## 10.151 — The wage rework cancelled: mod 1.2 does not touch wages (2026-12-10)
+
+**The occasion.** Four rounds of continuation probes on `1.2.d6` (F333–F336, 2026-12-09/10) tested every wage lever of ROADMAP "The wage
+rework: the plan". The results, as the user read them in one table: no define tried makes the engine's raise to hire selective by the
+state's labour; the hiring earnings floor (`BUILDING_DEFAULT_MIN_EARNINGS_TO_HIRE_EMPLOYEES` 3 → 10) is the only lever that pushes old
+plants out, and it does so through unemployment (the world's U\* about +5 points); the tier wage target (`building_minimum_wage_mult` by
+tier) is the only lever that makes automation pay, and it ignores the state's labour; `MIN_RAISE_TO_HIRE`, `u7` and the lowered
+standard-of-living raise line are inert or cancel themselves; the 1906 economy answers a null change by +7% of GDP and +14% of old-plant
+workers, so ten-year legs cannot confirm an old-plant effect.
+
+**The ruling** (the user, 2026-12-10): *"We're cancelling this branch (whether it was technically a branch or not), we won't touch wages
+yet: too unreliable, fiddly, complex and overarching result to do so. If vanilla ever fixes more relevant levers, we might get back to the
+idea (although PDS themselves might just fix the wages themselves at that point)."*
+1. **Mod 1.2 carries no wage change**: no wage define, no hiring floor, no wage target on any method. The December plan's item 2 (a wage
+   rework) and §10.142's "wages raised where labour is short" are cancelled for 1.2.
+2. **Revisited only if a game update gives more relevant levers** (or fixes wages itself). No release named.
+3. **Kept as records, not used:** F323 and F333–F336, the overlays `tools/testbed/overlays/wr_*.json` and `w9_*.json`, the wage reader
+   `tools/testbed/_score_work/wage_ext/`, the book key `pm_wage_target` with `tools/make_wage_target_config.mjs` and the recipe probe's
+   widening (§10.118.5), and the books `config/mod_config.1.2.d6-wt15.json` / `-wt30.json`.
+4. **Not touched by this ruling:** the standing check on automation under labour shortage (§10.140, `automation_pays.mjs`) and the plan's
+   later items (cheaper automation, the military-tree boost, the AI levers, the calibration). The old rungs' aim (goal 1 (c)) is left to
+   the price path (§2.1) and the calibration.

@@ -28650,3 +28650,6 @@ running one is 26% and 29% against `c`'s 11% and 10%.
 zero. It does not say that `ubme10` fails from 1906, only that ten years from this save cannot tell; a second 1906 sample needs a second
 save or more nulls. Nothing here is a century, the register's loss or a 1913 aim. Whether B is an artificial limit (§1.4) and whether `ub`'s
 margins are acceptable under the user's rule 2 are unruled.
+
+**Closed (2026-12-10).** On this round and F333–F335 the user cancelled the wage rework (§10.151): mod 1.2 does not touch wages. The open
+questions above (B as an artificial limit, `ub`’s margins) are void.
