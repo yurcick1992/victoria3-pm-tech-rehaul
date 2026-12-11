@@ -144,6 +144,7 @@ event (`one`) or dropped (`none`).
 | X1 | `20261207_120618_g1153-vanilla8/run003_vanilla` | `SECESSION` of Gwalior, 1892-11-03 … 1915-04-05: 1,170 lines, one a week | one event (H23) | no other run of vanilla 1.15.2 or 1.15.3 repeats one country's secession more than 21 times (F330) | 2026-12-08, the user; counted as one by Claude's choice, which the ruling left open |
 | X2 | `20261210_110834_g1153-automation-r1/run001_au75` | `SECESSION` of Yogyakarta, 1925-02-19 … 1935-12-28: 567 lines, one a week | one event (H23: 1,000 → 434 civil wars and secessions, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-10, the user: *"Count Yogyakarta's secession as one event, like Gwalior"* |
 | X3 | `20261209_111350_g1153-1.2.d6-keep1/run001_d6` (the canon) | `SECESSION` of Mysore, 1926-04-22 … 1935-12-28: 506 lines, one a week. Its two single secessions of 1891-09-30 and 1913-09-08 are events of their own and stay | one event (H23's input: 593 → 88 `SECESSION` lines) | the same weekly repeat as X1 | 2026-12-11, the user: *"Yes, count Mysore's secession as one event too"* |
+| X4 (ruled; the entry is added to the JSON after `SCHEDULE DONE` of `20261211_231118_g1153-hurdle-r1`, BACKLOG G) | `20261210_110834_g1153-automation-r1/run011_au50` | `SECESSION` of Bahrain, 1849-01-14 … 1856-11-18: 410 lines, one a week | one event (H23: 782 → 373 civil wars and secessions, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-12, the user: *"Yes, count Bahrain's secession as one event too"* |
 
 ## Changing a rule
 
