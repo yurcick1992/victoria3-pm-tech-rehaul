@@ -33,6 +33,17 @@
    "treat": "one",
    "reason": "One SECESSION of Mysore logged every week for 10 years (506 lines), as X1; the single secessions of 1891 and 1913 stay.",
    "ruled": "2026-12-11, the user: \"Yes, count Mysore's secession as one event too\""
+  },
+  {
+   "id": "X4",
+   "run": "20261210_110834_g1153-automation-r1/run011_au50",
+   "event": "SECESSION",
+   "country": "Bahrain",
+   "from": "1849-01-14",
+   "to": "1856-11-18",
+   "treat": "one",
+   "reason": "One SECESSION of Bahrain logged every week for 8 years (410 lines), as X1.",
+   "ruled": "2026-12-12, the user: \"Yes, count Bahrain's secession as one event too\""
   }
  ]
 }
