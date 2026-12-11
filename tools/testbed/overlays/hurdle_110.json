@@ -1,0 +1,9 @@
+{
+  "_why": "THE METHOD AI'S SWITCH HURDLE AT 1.10 (the user's go-ahead, 2026-12-10: \"All right, do this. Don't ask for a specific go-ahead, this is it. Preferably test once for every discount.\"). PRODUCTION_METHOD_STICKINESS_DOWNGRADE 0.75 -> 0.909 and nothing else: a switch that makes no more goods (automation) then needs about 1.10 x (1,000 + the building's weekly profit) - 1,000 of new profit, not 1.33 x. A defines-probe continuation from a kept 1926.1.1 save of each automation-discount arm, read against the same save under the unchanged book (BALANCE_FRAMEWORK 10.118.1). An engine probe, never economy data. BACKLOG G.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_STICKINESS_DOWNGRADE": 0.909
+    }
+  }
+}

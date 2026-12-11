@@ -11,6 +11,28 @@
    "treat": "one",
    "reason": "One SECESSION of Gwalior logged every week for 22 years (1,170 lines); no other run of vanilla 1.15.2 or 1.15.3 repeats one country's secession more than 21 times (FINDINGS F330 addendum).",
    "ruled": "2026-12-08, the user: \"exclude this Gwalior episode (or count it as one, or anything, your choice)\"; counted as one"
+  },
+  {
+   "id": "X2",
+   "run": "20261210_110834_g1153-automation-r1/run001_au75",
+   "event": "SECESSION",
+   "country": "Yogyakarta",
+   "from": "1925-02-19",
+   "to": "1935-12-28",
+   "treat": "one",
+   "reason": "One SECESSION of Yogyakarta logged every week for 11 years (567 lines), as X1.",
+   "ruled": "2026-12-10, the user: \"Count Yogyakarta's secession as one event, like Gwalior\""
+  },
+  {
+   "id": "X3",
+   "run": "20261209_111350_g1153-1.2.d6-keep1/run001_d6",
+   "event": "SECESSION",
+   "country": "Mysore",
+   "from": "1926-04-22",
+   "to": "1935-12-28",
+   "treat": "one",
+   "reason": "One SECESSION of Mysore logged every week for 10 years (506 lines), as X1; the single secessions of 1891 and 1913 stay.",
+   "ruled": "2026-12-11, the user: \"Yes, count Mysore's secession as one event too\""
   }
  ]
 }

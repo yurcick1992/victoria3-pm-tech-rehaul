@@ -1,0 +1,168 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-hurdle-r1",
+  "_why": "THE METHOD AI'S SWITCH HURDLE AT 1.10, one test per automation discount (the user, 2026-12-10: \"All right, do this. Don't ask for a specific go-ahead, this is it. Preferably test once for every discount.\"). Six ten-year legs 1926.1.1 -> 1936.1.2: for each discount arm of 20261210_110834_g1153-automation-r1 (au75, au50, au25), the arm's book unchanged as a recipe probe (the control: a reloaded leg leaves its parent by 1-3% of world GDP but replays itself exactly, F335) and the same book with tools/testbed/overlays/hurdle_110.json (PRODUCTION_METHOD_STICKINESS_DOWNGRADE 0.75 -> 0.909, nothing else) as a defines probe, from the same save. Parent: of each arm's four centuries the one whose world GDP on 1926.1.1 is nearest the arm's median, the richer on a tie (au75: medians 3.196bn, run001 3.314 against run004 3.079; au50: 3.470bn, run005 3.518 against run008 3.423, a tie at 0.048 each, the richer; au25: 3.473bn, run012 3.337 against run003 3.608). Defines-probe and recipe-probe continuations (BALANCE_FRAMEWORK 10.118.1): engine probes, never economy data. LAUNCH WITH -KeepSaves. BACKLOG G.",
+  "_arms": {
+    "c75": "1.2.d6-au75 itself, recipe probe (control)",
+    "h75": "1.2.d6-au75 + hurdle_110.json",
+    "c50": "1.2.d6-au50 itself (control)",
+    "h50": "1.2.d6-au50 + hurdle_110.json",
+    "c25": "1.2.d6-au25 itself (control)",
+    "h25": "1.2.d6-au25 + hurdle_110.json"
+  },
+  "_predictions": {
+    "_note": "Written before the legs (BACKLOG G; directional, magnitudes not argued). Read at 1935 against each leg's own control.",
+    "paying_running": "the share of paying levels that run the newest method rises in every arm (au75 43% -> 55-65%)",
+    "losing_running": "the share of losing levels that run it falls by a third to a half",
+    "total_running": "falls a little at au75, holds at au50, rises at au25 where most levels pay",
+    "gdp": "world GDP within +-3% of its control, the size of the chaos",
+    "other": "the define reaches every switch that makes no more goods, the government's buildings too (F306): read them apart"
+  },
+  "_cost": "6 x 10-year continuations (1926 -> 1936), yearly autosaves kept (about 2.5 GB), about 21 minutes each with the build: about 2 h 15 min.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 150
+  },
+  "setups": {
+    "c75": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au75.json"
+    },
+    "h75": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au75.json",
+      "defines_overlay": "tools/testbed/overlays/hurdle_110.json"
+    },
+    "c50": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au50.json"
+    },
+    "h50": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au50.json",
+      "defines_overlay": "tools/testbed/overlays/hurdle_110.json"
+    },
+    "c25": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au25.json"
+    },
+    "h25": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au25.json",
+      "defines_overlay": "tools/testbed/overlays/hurdle_110.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "c75",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run001_au75/saves/0090_20261210_133752_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run001_au75",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "recipe_probe": true
+    },
+    {
+      "setup": "h75",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run001_au75/saves/0090_20261210_133752_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run001_au75",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    },
+    {
+      "setup": "c50",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run005_au50/saves/0091_20261211_014200_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run005_au50",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "recipe_probe": true
+    },
+    {
+      "setup": "h50",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run005_au50/saves/0091_20261211_014200_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run005_au50",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    },
+    {
+      "setup": "c25",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run012_au25/saves/0095_20261211_224108_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run012_au25",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "recipe_probe": true
+    },
+    {
+      "setup": "h25",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run012_au25/saves/0095_20261211_224108_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run012_au25",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    }
+  ]
+}
