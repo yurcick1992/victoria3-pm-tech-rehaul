@@ -483,6 +483,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F335 | the wage rework's round 3 (ten years from 1926): the control replayed reproduces round 2's exactly (the engine is deterministic from a loaded save); `MIN_RAISE_TO_HIRE` 0.05 / 0.02 inert; `ub9` (vanilla's 0.9 line) raises in 61% / 55% of understaffed buildings (scarce / plentiful), still not by place, Germany's wage +21%, Britain's and the USA's +3% / +7%; `ub9me10` replicates `ubme10` (old in market −23%, GDP −1.3%); automation's payback unmoved | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1926, game 1.15.3 |
 | F336 | the wage rework's round 4 (ten years from 1906): the 1906 economy is ~3× as sensitive as 1926's (the null: GDP +7%, old in market +14%), so `ubme10`'s old-plant push is not confirmed (−10%, `ub9me10` −5%); robust at both dates: `me10` raises the world's U* ~5 points, the raise to hire at a 3% margin raises ~2× as often, `wt30` lifts Britain's and the USA's wages ~+50% and automation's payback (Britain's manufacturing break-even ×1.56 against ×2.60); from 1906 `ub9` lifts wages (+19%, +38%) and raises 10–13 points more in scarce states than plentiful | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1906, game 1.15.3 |
 | F337 | One-ship fleet pile-ups are vanilla's, rarer on game 1.15 than on 1.13.11 but not gone, and no more frequent in the mod: a country with 30 or more fleets at some reading in 3 of 107 mod runs and 2 of 50 vanilla runs on 1.15 (20 or more: 20 and 8), against 21 of 95 and 10 of 37 on 1.13.11; at the end of the game 14.4 one-ship fleets a run in the mod and 15.4 in vanilla, tiny armies alike; nothing the mod emits names a fleet or formation. The case seen on screen: Britain, 48 one-ship fleets idle in the Home Counties in 1881, merged by the AI itself in 1887 | 2026-12-10; 289 runs' summaries, 106 end-of-game saves, game 1.13.11–1.15.3 |
+| F338 | The method AI's switch hurdle at 1.10 moves little in ten years (paying non-users switch on +0.3–0.8 points a year, losing users switch off +1.2–2.0; world GDP inside the chaos); the automation batch's yearly readings: adoption is one-way and slow (half-life 9–10 years for strong payers, 22–24 for marginal ones), and the reconstructed score predicts switching weakly (buildings clearing 1.33 switch on at 6–17% a year; many switch-ons are to methods that do not pay; understaffing triples the rate): consistent with `PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1, not established |
 
 ---
 
@@ -28700,3 +28701,65 @@ more common, so its removal does not explain them (the user also read it as bear
 **What it does NOT say.** The table over time counts fleets, not one-ship fleets, because the summaries do not carry ships per fleet. On 1.15 the counts
 are small (3 of 107 against 2 of 50), so a modest difference between the arms either way would not show. Why the AI splits single ships off
 and leaves them is not established. The 1.15.0 patch notes could not be read.
+
+## F338 — THE METHOD AI'S SWITCH HURDLE AT 1.10 MOVES LITTLE IN TEN YEARS (PAYING NON-USERS SWITCH ON 3.1 → 3.9, 2.1 → 2.4 AND 3.1 → 3.6% A YEAR; LOSING USERS SWITCH OFF 8.6 → 9.8, 2.2 → 4.2 AND 2.6 → 4.2% A YEAR; WORLD GDP +2.5%, +0.9%, +0.1%, INSIDE THE CHAOS); THE YEARLY READINGS OF THE AUTOMATION BATCH SHOW WHY: ADOPTION IS SLOW BUT ONE-WAY (A BUILDING THAT KEEPS PAYING CLOSES HALF ITS GAP IN 9–10 YEARS WHEN IT PAYS STRONGLY, 22–24 WHEN MARGINALLY), AND THE RECONSTRUCTED SCORE PREDICTS SWITCHING ONLY WEAKLY: EVEN BUILDINGS THAT CLEAR 1.33 SWITCH ON AT 6–17% A YEAR, A QUARTER TO TWO-FIFTHS OF SWITCH-ONS AT −25% AND HALVED ARE TO METHODS WHOSE INPUTS COST OVER TWICE THE WAGES THEY SAVE, AND UNDERSTAFFING TRIPLES OR QUADRUPLES THE RATE — CONSISTENT WITH `PRODUCTION_METHOD_CHANCE_TO_CHANGE` (0.1) AND A STAFFING GAIN THE RECONSTRUCTION LACKS, NOT ESTABLISHED (2026-12-12; session `20261211_231118_g1153-hurdle-r1`, six ten-year continuation legs from the 1926.1.1 saves of `20261210_110834_g1153-automation-r1` runs 1, 5 and 12, every yearly save kept, game 1.15.3; and the yearly 1900–1935 building readings of all twelve centuries of that batch)
+
+**The test** (the user's go-ahead of 2026-12-10, BACKLOG G): for each automation-discount arm of `20261210_110834_g1153-automation-r1`
+(`au75`, `au50`, `au25`: every automation and transport input × 0.75, 0.5, 0.25), the arm's book unchanged as a recipe probe (the control)
+and the same book with `tools/testbed/overlays/hurdle_110.json` (`PRODUCTION_METHOD_STICKINESS_DOWNGRADE` 0.75 → 0.909, nothing else) as a
+defines probe, from the same 1926.1.1 save to 1936.1.2. Parents: the arm's century whose world GDP on 1926.1.1 is nearest the arm's
+median (run 1, run 5 on a tie, run 12). Engine probes, never economy data (L54). The define was emitted
+(`zzz_v3tb_probe_pm_ai.txt`) and the game raised no error on it. Read from the legs' yearly saves
+(`automation_by_type.mjs --extract --years 1927…1936`); a "switch" is a building and method in one state running at one 1 January and
+not the year before (or the reverse); "pays" = inputs net of any output gain below the wages saved, at that reading's market prices
+(`automation_by_type.mjs`'s rho < 1); levels weighted; mandated methods left out.
+
+| per year, 1927–1936 | −25%: control → 1.10 | halved | at a quarter |
+|---|---|---|---|
+| paying non-users that switch on | 3.1% → 3.9% | 2.1% → 2.4% | 3.1% → 3.6% |
+| … of them clearing 1.33 by the reconstructed score | 5.9% → 10.3% | 5.9% → 6.8% | 16.5% → 19.0% |
+| … clearing 1.10 only (the group the change should release) | 4.5% → 6.8% | 4.4% → 4.2% | 4.9% → 4.9% |
+| … failing even 1.10 | 2.1% → 2.0% | 1.3% → 1.6% | 1.8% → 2.2% |
+| losing non-users that switch on | 1.3% → 1.0% | 0.8% → 1.0% | 1.1% → 1.1% |
+| paying users that switch off | 1.1% → 1.7% | 0.8% → 1.1% | 0.9% → 1.0% |
+| losing users that switch off | 8.6% → 9.8% | 2.2% → 4.2% | 2.6% → 4.2% |
+| 1935, newest method: pays / runs | 17.6 / 19.2% → 18.2 / 18.0% | 30.4 / 32.3% → 30.8 / 30.8% | 76.1 / 54.0% → 75.6 / 54.0% |
+| 1935: paying levels running it | 46.3% → 47.0% | 50.2% → 51.2% | 61.7% → 63.1% |
+| 1935: losing levels running it | 13.4% → 11.6% | 24.5% → 21.7% | 29.2% → 25.8% |
+| world GDP 1936.1.1 (£bn) | 4.045 → 4.148 (+2.5%) | 4.928 → 4.975 (+0.9%) | 4.492 → 4.496 (+0.1%) |
+
+**The predictions** (in the schedule, BACKLOG G): the losing levels running the method fall — yes, by 2–3.4 points (predicted a third to a
+half: no, about a tenth); the paying levels running it rise (`au75` 43% → 55–65%) — by 0.7–1.4 points only; the total falls a little at
+`au75` (−1.2 points), holds at `au50` (−1.5) and rises at `au25` (0.0): only `au75`'s as predicted; world GDP inside ±3%: yes. The
+1.10 hurdle shifts switching the right way at the margin and does not move adoption.
+
+**Why: the yearly readings of the automation batch** (all twelve centuries, 1900–1935, every 1 January; `yearly.mjs` in the session's
+scratch, re-derivable from `bld_summaries/`):
+
+1. **Adoption is one-way and slow.** Among buildings paying at two consecutive readings, switch-on runs at 2.9–3.9% a year and switch-off
+   at 0.7–0.8%; the share running it rises toward 77–85% with a half-life of 15–18 years. By how strongly it pays (the weaker of the two
+   readings): inputs under half the wages saved 9.0–9.6 years and 85–93%; 0.5–0.8 of them 16–19 years and 76–88%; 0.8–1 22–24 years and
+   64–74%. The ten-year readings gave the same order (12–15, 19–23, 25–29 years). So the 1935 cross-section's "about half the paying
+   levels do not run it" is mostly recent payers that have not switched yet.
+2. **The reconstructed score predicts switching weakly.** Paying non-users that clear 1.33 by the score as F316 and BACKLOG G reconstruct it
+   (switch when 0.75 × (1,000 + profit with) > 1,000 + profit without) switch on at 7–12% a year among the strong payers; those failing even
+   1.10 at about 4%. If the AI applied the rule whenever it looked, the first group would switch within a year.
+3. **Many switch-ons are to methods that do not pay.** Counting only the method switched on (not a later step): at −25% 32–33% paid the
+   year before and 42% had inputs over twice the wages saved; halved 40–44% and 25–31%; at a quarter 71–77% and 5–11%; the same the year
+   after, and for transport and automation alike.
+4. **Understaffing drives switching** (halved, non-users): where it pays, 2.0% a year fully staffed, 6.0% at 70–95%, 7.9% under 70%;
+   inputs over twice the wages saved 0.5%, 1.0%, 1.6%. In an understaffed building a labour-saving method also raises output (the same
+   workers fill more of the fewer jobs), which "pays" does not count.
+5. **Switching off is mostly not about profit:** 41–84% of switch-offs were of methods that did not pay; most of the rest came with
+   staffing falling by more than ten points, partly mechanical (switching off adds jobs).
+
+**The likeliest reading** (not established): the binding limit is how rarely the AI reconsiders a method — the define
+`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 (00_ai.txt: "Chance that the AI will consider changing a production method when evaluating
+methods"), at an evaluation cadence we do not know — together with a staffing gain and possibly the dear-input penalty
+(`PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_*`, above 1.5 × base) that the reconstructed score lacks. A defines probe of the change chance
+alone would tell them apart.
+
+**What it does NOT say.** n = 1 a leg; each pair shares its save, so the differences are the define's plus the chaos of one ten-year
+replay (F335: 1–3% of world GDP). "Pays" is priced at the market, not the state (electricity and transportation are local goods), and at
+the reading's prices; the score's reconstruction is ours, not the engine's. The yearly readings see one state a year: a switch and back
+inside a year is invisible. The batch's per-type comparison, its register and its health readings are its own finding (to follow).
