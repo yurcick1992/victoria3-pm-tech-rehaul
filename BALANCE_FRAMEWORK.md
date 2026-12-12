@@ -119,7 +119,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
 | 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior, Yogyakarta, Mysore and Bahrain weekly secessions each counted as one | in force; built (X1–X3 applied since 2026-12-11, X4 since 2026-12-12); the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
-| 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), three groups with mixed multipliers put to the user first; the book `1.2.d7` | railways in force; the multipliers pending three cases | here |
+| 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
 
 ---
 
@@ -7618,4 +7618,8 @@ demand, and the mod's railways are demand-bound.
    harvesting group (farm tools, steam threshers, steam tractors 0.75; diesel tractors 1.0), the ranch's fencing group (barbed wire 0.75;
    electric fencing 1.0), the sewing-machine textile mill's automation group (mechanized looms 0.5; automatic power looms 0.75). Every other
    group with several types (mines and factories' boilers, engines and assembly lines; the logging camp's equipment and transport; the
-   refrigeration groups; the oil rig's transport) has one multiplier. The book is `1.2.d7` once they are ruled.
+   refrigeration groups; the oil rig's transport) has one multiplier. **Ruled the same day** (the user: *"Yes, all three as suggested; save it
+   as 1.2.d7"*): the grain harvesting group and the ranch fencing all at 0.75, the sewing-machine mill's looms both at 0.5.
+4. **`1.2.d7`** = `1.2.d6` + `automation_inputs.by_type` as above, built by `make_automation_inputs_config.mjs` (record
+   `_automation_inputs_variant`); canonised 2026-12-12 before its runs, sha256 `3f60249ec643d633385f`; built and linted (50 methods, 107
+   goods lines scaled); not deployed, the user playtesting `1.2.d6`.

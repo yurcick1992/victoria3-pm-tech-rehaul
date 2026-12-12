@@ -800,7 +800,16 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 
 ## 4.1 What it is
 
-**Since 2026-12-08 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d6`
+**Since 2026-12-12 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d7`
+(`config/mod_config.1.2.d7.json` + twin)** — sha256 prefix **`3f60249ec643d633385f`** (the tree twin `c7698b333811876d2d49`, `1.2.d6`'s), canonised before its runs
+(§10.152): `1.2.d6` below with one input multiplier per automation type (`automation_inputs.by_type`, F340): every goods input of the farm
+tools, steam threshers, steam and diesel tractors, barbed wire and electric fencing × 0.75; of the automatic power looms, mechanized looms,
+automated bakery, bottle blowers, refrigerated storage and rail cars, flash freezing, log carts, rail transport and tanker cars × 0.5; of the
+assembly lines, chainsaws, steam donkey, water-tube boiler and rotary valve engine × 0.25 (`node tools/make_automation_inputs_config.mjs --base
+config/mod_config.1.2.d6.json --name 1.2.d7 --by-type …`; by field diff nothing else but records). Built and linted (2026-12-12); `mod/` and the
+deployed copy stay `1.2.d6`'s debug build for the user's playtest. Not measured.
+
+**From 2026-12-08 to 12-12 the canon was the book `1.2.d6`
 (`config/mod_config.1.2.d6.json` + twin)** — sha256 prefix **`2223aa4623747fc5eec1`** (the tree twin `c7698b333811876d2d49`), canonised before its runs
 (§10.149), generated and built on game 1.15.3: `1.2.d5.2`'s book below with the sail fleets' steam switch (§10.148: the sail fishing and whaling rungs
 switch to vanilla's steam methods on the owner's `gantry_cranes`, and the steam rungs return to vanilla's recipe, 100 fish and 40 oil + 20 meat) and
@@ -978,7 +987,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-08: `1.2.d6`** (`2223aa46`, §10.149) = `1.2.d5.2` with the sail fleets' steam switch (§10.148) and mod 1.1.3's shipyard desire 3000 and port weights, built on game 1.15.3. Not measured.
+  **The canon since 2026-12-12: `1.2.d7`** (`3f60249e`, §10.152) = `1.2.d6` with one input multiplier per automation type (F340). Not measured.
+  **From 2026-12-08 to 12-12: `1.2.d6`** (`2223aa46`, §10.149) = `1.2.d5.2` with the sail fleets' steam switch (§10.148) and mod 1.1.3's shipyard desire 3000 and port weights, built on game 1.15.3. Not measured.
   **From 2026-11-29 to 12-08: `1.2.d5.2`** (`2e0771b6`, §10.141) = `1.2.d5.1` with the shipyard's AI base desire 2000 (F315: the tiered books build a fifth to a half of vanilla's shipyards and Britain's supply ships run short). Not measured.
   **From the evening of 2026-11-28 to 11-29: `1.2.d5.1`** (`4cef9fda`, §10.139.3) = `1.2.d5` amended, built with the power lines' engines in their `building_modifiers` (L59); its n = 6 plays. Not measured. `1.2.d5`'s build has one century (F313 §4: world GDP 0.79×, not past the barrier, n = 1).
   **Earlier on 2026-11-28: `1.2.d5` amended** (`58eb825a`, §10.139.2, after F310–F312): factories `cost1` 1.5, agriculture at 400 points, the method weights on the two carriages alone (20,000 each) — the cooling for the profit-following AI, which put `1.2.d4` past the barrier in both runs at 1.36× vanilla and vanilla itself past it in all four at 1.18× (F311). Not measured.
@@ -1138,7 +1148,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 11-27 → 11-28 | `1.2.d5` | street lighting that pays the urban centre: gas 0.1 coal and −250 laborers, electric 0.5 coal, 50 engineers and −500 laborers, arcades 1,500 laborers / 2,600 clerks — canonised before its runs (F309 §8); amended 11-28 (`58eb825a`): factories `cost1` 1.5, agriculture 400 points, method weights only on the two carriages (20,000) | 10.139, 10.139.2 |
 | 11-28 → 11-29 | `1.2.d5.1` | `1.2.d5`'s book, built with the engines of 17 factory power lines in their `building_modifiers` (every 1.2 build before it charged them neither tools nor engines, L59) — canonised before its runs; measured by F314 (n = 6: world GDP 0.94×, none past the barrier) | 10.139.3 |
 | 11-29 → 12-08 | `1.2.d5.2` | the shipyard's AI base desire 1000 → 2000 (`vanilla_value_overrides`) — canonised before its runs | 10.141 |
-| 12-08 → | `1.2.d6` | the sail fleets' steam switch (the sail fishing and whaling rungs switch to vanilla's steam methods, the steam rungs on vanilla's recipe); mod 1.1.3's shipyard desire 3000 and port weights 20,000; built on game 1.15.3 — canonised before its runs | 10.148, 10.149 |
+| 12-08 → 12-12 | `1.2.d6` | the sail fleets' steam switch (the sail fishing and whaling rungs switch to vanilla's steam methods, the steam rungs on vanilla's recipe); mod 1.1.3's shipyard desire 3000 and port weights 20,000; built on game 1.15.3 — canonised before its runs | 10.148, 10.149 |
+| 12-12 → | `1.2.d7` | one input multiplier per automation type, × 0.75 / 0.5 / 0.25 (F340); railways re-referenced to the canon — canonised before its runs | 10.152 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -1151,7 +1162,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d6`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d7`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).

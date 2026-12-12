@@ -60,7 +60,9 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    discount, with a control leg each (BACKLOG §G).
    **First pass read 2026-12-12 (F340):** 12 of 12 usable, none past the barrier, no hoard; at 1936 the contemporary method pays on 19 /
    31 / 71% of eligible automation levels (canon 8%). The discount each type needs to pay usually in high-technology states ranges from
-   none to below a quarter; a per-type proposal is with the user. The hurdle (F338) and the change chance (F339) moved adoption little.
+   none to below a quarter. The hurdle (F338) and the change chance (F339) moved adoption little. **Ruled 2026-12-12 (§10.152):** one
+   multiplier per type (quarters only), built as the canon `1.2.d7` (`3f60249e`), not yet measured; railways re-referenced to the canon.
+   Next: the AI levers retest.
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
 7. The AI levers (item 4).
 8. The calibration (below, "Order").
