@@ -187,7 +187,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `pm_ai_value` {pm: number} | each named method's AI base value (`ai_value`, in place of NAI `PRODUCTION_METHOD_BASE_VALUE` 1000 in that method's score; F309), one line added at the top of the method in the owned method file (`build.ps1` transform 5); a name no file defines, or a method that already has an `ai_value`, throws. Since `1.2.d4` (`make_book12.mjs --pm-ai c`, §10.138). |
 | `automation_inputs` {mult, by_type} | every goods input of every automation and transport method × mult, or × its type's own number (the types of `lib_automation_methods.mjs`). Test arms `1.2.d6-au75` / `-au50` / `-au25` (2026-12-10). | emit_automation_inputs |
 | `pm_ai_value_groups` {group_re, value, include_off} | `ai_value` on every method of the matching groups (emit_pm_group_ai_value; a number only, F321). Probe books only. | emit_pm_group_ai_value |
-| `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies). `1.2.d6a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
+| `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule, book_defines} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies; `book_defines` lists "NS.KEY" defines the book sets in place of the mod's, whose lines are removed from its copied defines). `1.2.d6a`, `1.2.d7a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
 | `research_events` | the research journal entries — see below | emit_research_events, emit_tech_finish |
 | `ai_defines` {NAI key: value} | AI defines (the investment-pool set, the cost divisor, long-construction thresholds) | emit_techs → `01_pm_rehaul_defines.txt`; the engine rejects an out-of-range value at load and keeps vanilla's (L33) |
 | `game_defines` {namespace: {KEY: value}} | any other define namespace; canon: `NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD` 0.99 | emit_techs; a key must exist in vanilla's defines or be listed as engine-only, and dead keys are refused (F241) |
@@ -839,8 +839,9 @@ stale output except under `common/history`, which an emitter writing there must 
   splices its REPLACE admin strategies into a copy of vanilla's `01_admin_strategies.txt` in `--base-dir`, which `build.ps1` then reads in place of
   vanilla's. **Post stage** (after `emit_ai_construction`): merges its technology `ai_weight` INJECTs (its head replaces vanilla's, our multipliers
   and finish boost after `# pmr_` stay), copies its other files verbatim, carries our purely added lines onto an INJECT of a definition we own
-  (the schooling +500 onto its school laws) and THROWS on a real contradiction (a REPLACE of a definition we changed, a define set by both, a
-  tiered reference the fix would rewrite). The user's merge rule: the tiers' values win, otherwise the external mod's (memory, CLAUDE.md §2.4).
+  (the schooling +500 onto its school laws) and THROWS on a real contradiction (a REPLACE of a definition we changed, a define set by both
+  unless the book lists it in `external_ai.book_defines` — then the mod's line is removed from its copied defines file, each named key found
+  exactly once and set by the book, or the build throws (Kuromi*, `1.2.d7a`, 2026-12-12) — a tiered reference the fix would rewrite). The user's merge rule: the tiers' values win, otherwise the external mod's (memory, CLAUDE.md §2.4).
 - **`tools/lib_automation_methods.mjs`** (2026-12-10) — the one definition of an automation / transport method for the build and the per-type
   reader: outside the main group, cuts the building's workforce, takes goods, makes no more of any good (so never irrigation, the sugar presses
   or the tobacco rollers); `FAMILY` sorts the methods into automation types and an unknown one throws. The urban centre is left out (§10.139).
@@ -1112,12 +1113,13 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
   copied; the record `_wage_target_variant`. Refuses a base that already carries the key and an existing output (a named book is a record).
   `recipe_probe_diff.mjs` allows the key (BALANCE_FRAMEWORK §10.118.5). Probe books `1.2.d6-wt15` (0 / 0.15 / 0.30 / 0.45) and `1.2.d6-wt30`
   (0 / 0.30 / 0.60 / 0.90).
-- **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|kuromi --name <1.2.dNx[-p<label>]> [--overlay <json>]
+- **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|kuromi|kuromi_star --name <1.2.dNx[-p<label>]> [--overlay <json>]
   [--labour-mult <m>] [--group-ai <number|script>]` (2026-12-02): the AI-approach books of mod 1.2 — the base book with one AI approach laid
   over it, the tree twin copied, the record `_ai_variant_variant`. `t6half` = the 14 non-method NAI defines of
   `tools/testbed/overlays/vanilla_pm_profit_t6_half.json` (1.2.d6b); `t6half_pm5` = that + PRODUCED_VALUE 0.05 and EMPLOYMENT_CHANGE 0.4 (1.2.d6c);
   `kuromi` = Kuromi's AI 8.0 through `external_ai` (emit_external_ai.mjs), the three method-AI defines dropped, the pool-size term at his £500 rate
-  (1.2.d6a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`;
+  (1.2.d6a); `kuromi_star` = Kuromi* (2026-12-12): `kuromi` with our three method-AI defines kept and his employment term removed through
+  `external_ai.book_defines` (1.2.d7a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`;
   `--emp-factor <f>` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` in place of the variant's 0.4; `--undesirable <threshold,tradeable,untradeable>` =
   the three `PRODUCTION_METHOD_UNDESIRABLE_GOODS_PRICE_*` defines (the weekend probe's books `1.2.d5.1-pf1/-pf2/-pu`, 2026-12-03). An unknown flag
   throws (it once built three books without the settings their flags named).

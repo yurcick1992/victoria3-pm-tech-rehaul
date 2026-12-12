@@ -64,7 +64,9 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    multiplier per type (quarters only), built as the canon `1.2.d7` (`3f60249e`), not yet measured; railways re-referenced to the canon.
    Next: the AI levers retest.
 6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
-7. The AI levers (item 4).
+7. The AI levers (item 4). **Started 2026-12-12, round 2** (before item 6, at the user's go-ahead): four arms × n = 1 on `1.2.d7` — the
+   canon, Kuromi\* (`1.2.d7a`: Kuromi's AI with our method AI's terms), F324's `d6c` settings (`1.2.d7b`) and the same + F322's `pf2`
+   (`1.2.d7c`); session `20261212_225850_g1153-ai-r2` (BACKLOG D).
 8. The calibration (below, "Order").
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
