@@ -25,6 +25,15 @@
    "ref": "20261208_104155_g1153-1.2.d6-n1,20261208_132758_g1153-1.2.d6-n2:d6",
    "reason": "1.2.d6's synthetics plants are 0.21-0.23 of vanilla's levels from 1926, while the goods they make (dye, silk, rubber) do not trip H10. The reference is the mod's own distribution, 1.2.d6's three runs on game 1.15.3. FINDINGS F331 D6.",
    "ruled": "2026-12-08, the user: \"D6 -- re-reference\""
+  },
+  {
+   "id": "R4",
+   "metric": "H11",
+   "item": "building_railway",
+   "outcome": "rereference",
+   "ref": "20261208_104155_g1153-1.2.d6-n1,20261208_132758_g1153-1.2.d6-n2,20261208_225308_g1153-1.2.d6-n3,20261209_111350_g1153-1.2.d6-keep1",
+   "reason": "Railways stand at 0.37-0.41 of vanilla's levels in 1.2.d6 and in every automation arm: the mod's buildings buy 0.13-0.20 of vanilla's transportation, so its railways are demand-bound (a third of their levels unstaffed, transportation at 0.67-0.82 of base), and cheaper transport methods cancel their own demand. Part of the mod's poorer, less-automated world. The reference is the canon 1.2.d6's seven runs on game 1.15.3. FINDINGS F331 D5, F340 and its addendum.",
+   "ruled": "2026-12-12, the user: \"Accept fewer railways as part of the mod's poorer, less-automated world. This.\""
   }
  ]
 }

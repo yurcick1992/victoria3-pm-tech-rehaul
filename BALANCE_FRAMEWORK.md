@@ -119,6 +119,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, generated and built on game 1.15.3 (which moves nothing the book stores) | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
 | 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior, Yogyakarta, Mysore and Bahrain weekly secessions each counted as one | in force; built (X1–X3 applied since 2026-12-11, X4 since 2026-12-12); the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
+| 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), three groups with mixed multipliers put to the user first; the book `1.2.d7` | railways in force; the multipliers pending three cases | here |
 
 ---
 
@@ -7597,3 +7598,24 @@ idea (although PDS themselves might just fix the wages themselves at that point)
 4. **Not touched by this ruling:** the standing check on automation under labour shortage (§10.140, `automation_pays.mjs`) and the plan's
    later items (cheaper automation, the military-tree boost, the AI levers, the calibration). The old rungs' aim (goal 1 (c)) is left to
    the price path (§2.1) and the calibration.
+
+## 10.152 — The automation rework's discounts by type, and railways re-referenced (2026-12-12)
+
+**The occasion.** F340: the automation batch (every automation and transport input × 0.75 / 0.5 / 0.25 on `1.2.d6`, n = 4 each) read type
+by type against the canon, with Claude's proposal of one multiplier per type (the newest method paying on about 60–90% of high-technology
+levels), and its addendum: the transport methods' main input is transportation itself, so cheaper transport methods cancel their own
+demand, and the mod's railways are demand-bound.
+
+**The ruling** (the user, 2026-12-12):
+1. **Railways:** *"Accept fewer railways as part of the mod's poorer, less-automated world. This."* H11's `building_railway` is
+   re-referenced to the canon `1.2.d6`'s seven runs (HEALTH_REGISTER R4, `health_item_rulings.json`); §10.146.8's D5 is closed.
+2. **The multipliers** (`automation_inputs.by_type`): *"probably OK on everything, but 1) let's go with exact quarters: flash freezing 0.5,
+   rotary valve 0.25. 2) check that if there are several PM options for the same PM, they get the same discount."* Proposed: diesel
+   tractors and electric fencing 1.0; steam tractors, barbed wire fences, farm tools, steam threshers and automatic power looms 0.75;
+   automated bakery, automatic bottle blowers, mechanized looms, refrigerated storage, log carts, rail transport, refrigerated rail cars,
+   tanker cars and flash freezing 0.5; assembly lines, chainsaws, steam donkey, water-tube boiler and rotary valve engine 0.25.
+3. **Three groups hold methods with different multipliers, put to the user case by case before the book is built:** the grain farms'
+   harvesting group (farm tools, steam threshers, steam tractors 0.75; diesel tractors 1.0), the ranch's fencing group (barbed wire 0.75;
+   electric fencing 1.0), the sewing-machine textile mill's automation group (mechanized looms 0.5; automatic power looms 0.75). Every other
+   group with several types (mines and factories' boilers, engines and assembly lines; the logging camp's equipment and transport; the
+   refrigeration groups; the oil rig's transport) has one multiplier. The book is `1.2.d7` once they are ruled.

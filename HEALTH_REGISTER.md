@@ -130,7 +130,7 @@ ruling it applies. An item ruled **fix** or left pending stays a violation until
 | R3 | H11 — industry:synthetics | re-reference: `1.2.d6`'s three runs | 0.21–0.23× of vanilla's levels from 1926 while dye, silk and rubber output do not trip (F331 D6) | 2026-12-08, the user |
 | — | H05, H50 — tech-era-5 military equipment and technologies | fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3); trench infantry (H05, absent at n = 6) joins it (F332) | 2026-12-08, the user; trench infantry 2026-12-09 |
 | — | H50 — mass_surveillance | fix, later: its research mark recalibrated (BACKLOG C) | held by nobody at n = 6; its entry completes one or two stages for the USA, Britain and Russia in 1931–1935, on track but late (F332) | 2026-12-09, the user |
-| — | H11 — building_railway | pending: likely re-referenced after the automation rework before 1.2 | buildings buy a tenth of vanilla's transportation: the method AI leaves rail transport unadopted (F331 D5 and addendum) | 2026-12-08, the user |
+| R4 | H11 — building_railway | re-reference: the canon `1.2.d6`'s seven runs | 0.37–0.41× of vanilla's levels in the canon and every automation arm; the mod's buildings buy 0.13–0.20× of vanilla's transportation, so railways are demand-bound, and cheaper transport methods cancel their own demand (F331 D5, F340 and its addendum). Part of the mod's poorer, less-automated world | 2026-12-12, the user: "Accept fewer railways as part of the mod's poorer, less-automated world. This." |
 
 ## Exclusions (user-sanctioned)
 
