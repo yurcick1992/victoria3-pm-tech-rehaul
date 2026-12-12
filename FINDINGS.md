@@ -28935,3 +28935,27 @@ plantations, do not trip at arm level):
 arms. The type table is a 1936 cross-section at the reading's own prices; a per-type mix of discounts was not played, and its prices and
 adoption will differ (§2.8). "Pays" is priced at the market, not the state (electricity and transportation are local). Play time was not
 read (an iterative batch, §10.123).
+
+**F340 addendum — transportation demand, railways and infrastructure** (2026-12-12, the user's question: does the wider use of transport
+methods offset their smaller transportation input?). Medians of the runs, from the save summaries (`goods_in` / `goods_out` are building
+inputs and outputs in units a week, world; `states.infrastructure` and `_usage`) and from `markets.tsv` (the eight tracked markets, pops
+included). Vanilla = vanilla 1.15.3's eight.
+
+| 1936 (markets: 1935) | vanilla | canon | au75 | au50 | au25 |
+|---|---|---|---|---|---|
+| transportation bought by buildings, world | 167,473 | 20,248 | 22,390 | 33,054 | 26,983 |
+| transportation made, world | 254,928 | 88,477 | 94,445 | 110,461 | 104,798 |
+| tracked markets: buy orders · price (base 30) | 144,997 · 30.9 | 41,676 · 20.0 | 36,203 · 23.8 | 56,394 · 24.7 | 45,624 · 22.6 |
+| railway levels · staffed levels | 4,131 · 3,484 | 1,531 · 958 | 1,696 · 1,173 | 1,679 · 1,244 | 1,702 · 1,156 |
+| infrastructure usage ÷ capacity, world | 112,721 ÷ 189,556 | 82,661 ÷ 146,555 | 75,793 ÷ 144,939 | 82,277 ÷ 161,123 | 80,999 ÷ 149,089 |
+| states over their infrastructure · summed excess | 92 · 1,938 | 86 · 1,131 | 72 · 1,370 | 77 · 1,217 | 87 · 1,289 |
+
+1. **The two effects nearly cancel.** The transport methods' main input is transportation itself (rail transport on a mine: 5
+   transportation for −1,000 laborers; 3.75 / 2.5 / 1.25 in the arms), so the discount cuts each level's demand as it widens adoption
+   (world 13% → 19 / 36 / 61% of eligible levels running one at 1935; vanilla 73%). Buildings' transportation demand ends 1.1× / 1.6× /
+   1.3× the canon's, and 0.13–0.20× vanilla's.
+2. **The railways are demand-bound.** From 1910 the mod's tracked markets sell more transportation than they buy and its price sits at
+   0.67–0.82 of base (vanilla's at base, supply matching demand); a third to two-fifths of the railway levels stand unstaffed (vanilla a
+   sixth). The arms' extra demand raises staffed levels +20–30% over the canon and built levels +10%; railways stay at 0.41× vanilla's.
+3. **Infrastructure deficits are no worse than vanilla's**, in the canon and every arm: as many states over their infrastructure, a
+   smaller summed excess. The arms do not differ from the canon beyond the runs' spread.
