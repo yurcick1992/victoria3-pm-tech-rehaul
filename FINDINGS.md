@@ -485,6 +485,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F337 | One-ship fleet pile-ups are vanilla's, rarer on game 1.15 than on 1.13.11 but not gone, and no more frequent in the mod: a country with 30 or more fleets at some reading in 3 of 107 mod runs and 2 of 50 vanilla runs on 1.15 (20 or more: 20 and 8), against 21 of 95 and 10 of 37 on 1.13.11; at the end of the game 14.4 one-ship fleets a run in the mod and 15.4 in vanilla, tiny armies alike; nothing the mod emits names a fleet or formation. The case seen on screen: Britain, 48 one-ship fleets idle in the Home Counties in 1881, merged by the AI itself in 1887 | 2026-12-10; 289 runs' summaries, 106 end-of-game saves, game 1.13.11–1.15.3 |
 | F338 | The method AI's switch hurdle at 1.10 moves little in ten years (paying non-users switch on +0.3–0.8 points a year, losing users switch off +1.2–2.0; world GDP inside the chaos); the automation batch's yearly readings: adoption is one-way and slow (half-life 9–10 years for strong payers, 22–24 for marginal ones), and the reconstructed score predicts switching weakly (buildings clearing 1.33 switch on at 6–17% a year; many switch-ons are to methods that do not pay; understaffing triples the rate): consistent with `PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1, not established |
 | F339 | Raising the method AI's change chance fivefold or tenfold (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, 1.0) barely speeds adoption: paying non-users switch on 0.97–1.6× as often, losing methods gain as much, 1935 paying levels running the method +5.6–6.1 points; world GDP +8.4%, +2.2%, −0.3%, +4.4% (n = 1 each); play time not raised. The chance is not the binding limit; the AI's own evaluation is, and our reconstructed score misses most of it |
+| F340 | The automation batch (automation and transport inputs × 0.75 / 0.5 / 0.25 on `1.2.d6`, n = 4 each): none past the barrier, no hoard; world GDP 0.81× / 1.00× / 0.94× (the canon 0.90×), loss 12.32 / 13.67 / 8.04 (10.19), directional; the contemporary method pays on 19 / 31 / 71% of eligible automation levels (canon 8%) and 27 / 33 / 81% of transport ones (17%), skewed to high technology but, for automation, not to scarce labour; the discount each type needs ranges from none (diesel tractors, electric fencing) to below a quarter (rotary valve engine); adoption lags paying in every arm |
 
 ---
 
@@ -28830,3 +28831,107 @@ directional only. It does not say what the engine's evaluation cadence is, nor w
 limit. It does not test a change chance together with the 1.10 hurdle. World GDP's +8.4% at −25% is one ten-year leg and is not
 evidence that the raised chance helps the economy. "Pays" is priced at the market and at the reading's prices; the yearly readings see one
 state a year.
+
+## F340 — THE AUTOMATION BATCH (EVERY AUTOMATION AND TRANSPORT INPUT × 0.75, 0.5, 0.25 ON `1.2.d6`, n = 4 EACH): NO ARM IS PAST THE BARRIER OR HOARDS; WORLD GDP 0.81×, 1.00× AND 0.94× VANILLA 1.15.3 (THE CANON 0.90×, n = 7); LOSS 12.32, 13.67 AND 8.04 (THE CANON 10.19), DIRECTIONAL; AT 1936 THE CONTEMPORARY METHOD PAYS ON 19%, 31% AND 71% OF ELIGIBLE AUTOMATION LEVELS (THE CANON 8%) AND 27%, 33% AND 81% OF TRANSPORT ONES (17%), SKEWED TO HIGH TECHNOLOGY BUT NOT TO SCARCE LABOUR; TYPE BY TYPE THE DISCOUNT THAT MAKES THE CONTEMPORARY METHOD PAY "USUALLY, BUT NOT ALWAYS" IN HIGH-TECHNOLOGY STATES RANGES FROM NONE (DIESEL TRACTORS, ELECTRIC FENCING) TO BELOW A QUARTER (ROTARY VALVE ENGINE); ADOPTION LAGS PAYING IN EVERY ARM (2026-12-12; session `20261210_110834_g1153-automation-r1`, 12 centuries, game 1.15.3; the canon's seven centuries of `1.2.d6`)
+
+**The batch** (the user, 2026-12-10, ROADMAP "The plan for December 2026", the 1.2 work order item 5): three arms on the canon `1.2.d6`,
+`au75` / `au50` / `au25`: every goods input of every automation and transport method (iron for fences included; irrigation and every
+method that makes more of a good left out) × 0.75 / 0.5 / 0.25, n = 4 each, alternating, 1836 → 1936, every yearly save kept. 12 of 12
+usable; run 12 resumed three times (1880.3.1, 1908.9.6, 1909.3.14). Compared with the canon's seven centuries (`20261208_104155`,
+`20261208_132758`, `20261208_225308`, `20261209_111350` keep1; F331, F332). Readers: `criteria.mjs --consensus all`, `health.mjs`,
+`start_fidelity.mjs`, `misplaced_capital.mjs`, `tech_census.mjs`, `automation_pays.mjs`, `automation_by_type.mjs` at 1936.1.1 (its
+`--extract`; the canon's from its kept last saves). "Pays" = inputs net of output gain below the wages saved at the reading's market
+prices (rho < 1); "contemporary" = the newest step of the group its owner holds; levels weighted.
+
+**The register** (median of the runs; none past the barrier; no member above half its GDP in pool; the hoard above half GDP 0 in every arm):
+
+| | canon (7) | au75 | au50 | au25 |
+|---|---|---|---|---|
+| world GDP ÷ vanilla 1.15.3 (runs) | 0.90× (0.75–1.22) | 0.81× (0.78, 0.81, 0.81, 1.22) | 1.00× (0.85, 0.97, 1.02, 1.07) | 0.94× (0.88, 0.91, 0.98, 1.17) |
+| U\* world 1913 · end | 59.3 · 47.3% | 58.0 · 47.5% | 56.8 · 44.7% | 60.7 · 49.5% |
+| U\* USA 1913 · end | 30.7 · 14.7% | 15.0 · 19.4% | 22.7 · 19.9% | 22.2 · 10.2% |
+| U\* Britain 1913 · end | 19.4 · 2.8% | 12.2 · 4.5% | 28.2 · 19.4% | 7.3 · 5.9% |
+| U\* Germany 1913 · end | 38.6 · 31.6% | 44.4 · 34.6% | 40.3 · 20.2% | 49.5 · 23.2% |
+| industry prices 1935 ÷ 1900 (aim ≤ 0.75) | 0.88 | 0.90 | 0.86 | 0.84 |
+| T3 share of tiered workers | 25.0% | 27.1% | 27.7% | 24.1% |
+| old plants kept in market | 97.5%, growing | 122.6%, growing | 89.3%, shrinking | 93.3%, shrinking |
+| loss | 10.19 | 12.32 | 13.67 | 8.04 |
+
+`au50`'s loss is mostly Britain's end U\* (19.4%: three of its four Britains never went under 5%); `au75`'s is world GDP. At n = 4 no
+gap between the losses is real (§2.9).
+
+**Where the contemporary method pays and runs, 1936** (pays / runs, eligible levels):
+
+| | canon | au75 | au50 | au25 |
+|---|---|---|---|---|
+| automation, everywhere | 8 / 9% | 19 / 18% | 31 / 31% | 71 / 54% |
+| … high technology · low | 12 / 10% · 1 / 5% | 24 / 20% · 4 / 12% | 38 / 29% · 18 / 19% | 77 / 57% · 57 / 34% |
+| … scarce labour · plentiful | 8 / 10% · 8 / 7% | 16 / 20% · 19 / 16% | 31 / 36% · 32 / 28% | 75 / 60% · 67 / 45% |
+| transport, everywhere | 17 / 13% | 27 / 18% | 33 / 35% | 81 / 59% |
+| … high technology · low | 32 / 16% · 1 / 8% | 49 / 23% · 2 / 10% | 55 / 34% · 4 / 19% | 91 / 68% · 57 / 30% |
+| … scarce labour · plentiful | 26 / 18% · 7 / 8% | 42 / 22% · 15 / 16% | 44 / 42% · 24 / 29% | 90 / 71% · 74 / 47% |
+
+`automation_pays.mjs` in the tracked countries under 5% U\* (pooled years): the best method pays on 12% / 19% / 22% / 78% of eligible
+levels (with the staffing gain 24% / 34% / 57% / 95%), the median break-even wage ×1.92 / ×1.37 / ×1.26 / ×0.45 of the actual; running
+18% / 24% / 37% / 72%. The adoption shares at 1935, world (shortlist): automation 15% (16%) / 24% (26%) / 39% (39%) / 64% (72%); transport
+13% (22%) / 19% (32%) / 36% (44%) / 61% (82%).
+
+**Type by type, 1936** (pays in high technology × scarce labour / × plentiful labour, and in low technology, %; median rho over all levels):
+
+| type | canon | au75 | au50 | au25 |
+|---|---|---|---|---|
+| assembly lines (mandated with mass production) | 4 / 5, rho 3.18 | 10 / 23, 2.64 | 12 / 21, 2.07 | 68 / 72, 0.73 |
+| automated bakery | 4 / 60, 1.38 | 21 / 47, 1.03 | 68 / 86, 0.66 | 98 / 100, 0.24 |
+| automatic bottle blowers | 9 / 35, 1.43 | 29 / 69, 1.18 | 69 / 50, 0.87 | 100 / 99, 0.29 |
+| automatic power looms (mandated) | 34 / 38, 1.44 | 94 / 61, 0.53 | 99 / 95, 0.51 | 100 / 93, 0.23 |
+| barbed wire fences | 54 / 45 / lo 1, 1.50 | 71 / 65 / 8, 1.09 | 89 / 92 / 24, 0.73 | 97 / 98 / 88, 0.42 |
+| chainsaws | 0 / 0, 3.66 | 5 / 1, 2.43 | 9 / 11, 1.94 | 63 / 50, 0.88 |
+| diesel tractors | 87 / 77, 0.77 | 96 / 96, 0.41 | 96 / 100, 0.34 | 100 / 98, 0.12 |
+| electric fencing | 69 / 71 / 0, 0.95 | 90 / 84 / 35, 0.66 | 90 / 96 / 64, 0.41 | 98 / 99 / 100, 0.22 |
+| farm tools | 29 / 6 / 1, 1.91 | 77 / 46 / 11, 1.23 | 91 / 77 / 47, 0.82 | 96 / 98 / 90, 0.38 |
+| mechanized looms (mandated) | 13 / 21, 2.14 | 44 / 42, 1.56 | 55 / 49, 1.31 | 100 / 95, 0.42 |
+| refrigerated storage | 26 / 43, 1.82 | 30 / 62, 1.03 | 54 / 73, 0.74 | 86 / 88, 0.36 |
+| rotary valve engine | 1 / 1, 5.81 | 4 / 10, 4.13 | 4 / 18, 2.90 | 43 / 47, 1.17 |
+| steam donkey | 2 / 1 / 0, 3.00 | 14 / 12 / 0, 2.00 | 42 / 32 / 5, 1.43 | 89 / 75 / 45, 0.67 |
+| steam threshers | 29 / 7 / 0, 1.58 | 79 / 50 / 16, 1.08 | 92 / 81 / 65, 0.70 | 97 / 98 / 97, 0.33 |
+| steam tractors | 61 / 32, 1.08 | 94 / 82, 0.61 | 93 / 98, 0.41 | 100 / 99, 0.22 |
+| water-tube boiler | 1 / 3, 5.25 | 4 / 11, 3.97 | 5 / 20, 2.76 | 51 / 53, 1.11 |
+| flash freezing | 1 / 5, 1.99 | 23 / 29, 1.43 | 46 / 51, 0.96 | 94 / 84, 0.34 |
+| log carts | 37 / 17, 1.39 | 53 / 25, 1.19 | 57 / 50, 0.96 | 94 / 91, 0.40 |
+| rail transport | 34 / 15 / 1, 2.12 | 56 / 34 / 2, 1.74 | 63 / 47 / 4, 1.46 | 95 / 89 / 57, 0.57 |
+| refrigerated rail cars | 26 / 47, 1.56 | 42 / 58, 1.07 | 58 / 77, 0.73 | 95 / 88, 0.29 |
+| tanker cars | 39 / 42 / 0, 1.53 | 80 / 39 / 8, 0.99 | 82 / 74 / 15, 0.83 | 99 / 81 / 100, 0.37 |
+
+The median rho falls nearly in proportion to the multiplier (refrigerated storage 1.82 → 1.03 → 0.74 → 0.36): wages saved move little
+between arms, so a multiplier between two arms can be interpolated to a first order (`--mults`), never read as played (§2.8).
+
+**What it says.**
+1. Every discount pays more often where technology is high than where it is low, in every arm and for transport most clearly (au50: 55%
+   against 4%). None pays more often where labour is scarce than where it is plentiful for automation (au50 31% against 32%); transport is
+   skewed to scarce labour (44% against 24%). The skew to labour scarcity the user hoped for is not there for automation.
+2. Running lags paying everywhere, by about the same ratio in every arm (F338: adoption is slow and one-way; F339: the change chance is not
+   the limit). Where a method pays on 60–80% of the high-technology levels, 25–60% of them run it by 1936.
+3. The types differ by more than a factor of ten in how far they are from paying: diesel tractors and electric fencing already pay usually
+   in the canon; the rotary valve engine and the water-tube boiler still pay on only about half the high-technology levels at a quarter
+   of their inputs.
+4. The arms' outcomes do not order with the discount: world GDP 0.81 / 1.00 / 0.94×, Britain's end U\* 4.5 / 19.4 / 5.9%. At n = 4 and
+   with the runs' spread (0.78–1.22 in `au75` alone), no economy-wide effect of the discount is established.
+
+**Goal tiers 2 and 3** (arm level; per-run readings that tripped in one run only, such as fertilizer, lead, porcelain or rubber
+plantations, do not trip at arm level):
+- *Build health* (`health.mjs`, against vanilla 1.15.3): railways 0.41× vanilla's levels at 1936 in every arm and 0.37× in the canon (H11);
+  the military units, ship classes and technologies the canon also lacks (squad infantry, trench infantry and marines in one arm by 1906,
+  dreadnoughts, carriers, light cruisers, seaplane tenders, NCO training, battleships, stormtroopers, mass surveillance; H05, H50); one
+  run's dam slot breaches (`au75` run 1, 7, H63); vanilla countries missing in one run of four (Poland in `au75` and `au50`, Madagascar,
+  New South Wales, Belgium; H42).
+- *The 1836 start* (`start_fidelity.mjs`): the canon's porcelain and luxury-clothes shortages (§10.146.8 D1) in every arm, plus Brazil's
+  luxury clothes in `au50` and luxury clothes' 1837 output in `au25` (at stake 1.01% of world goods value against the 1% line). The
+  discounts touch no 1836 method.
+- *Misplaced capital* (VALID, pooled over the century): the canon 24.6–26.0% by session, `au75` 21.0%, `au50` 26.3%, `au25` 27.3%.
+- *Technology census*: the leaders hold 156–165 technologies in every arm (the canon 150–164); the leader's share of tech era 4 at 1905
+  46–49% (the canon 36%), of era 5 at the end 42–50%.
+
+**What it does NOT say.** n = 4 per arm; the runs' spread is as wide as the arms' differences, so no economy-wide reading separates the
+arms. The type table is a 1936 cross-section at the reading's own prices; a per-type mix of discounts was not played, and its prices and
+adoption will differ (§2.8). "Pays" is priced at the market, not the state (electricity and transportation are local). Play time was not
+read (an iterative batch, §10.123).
