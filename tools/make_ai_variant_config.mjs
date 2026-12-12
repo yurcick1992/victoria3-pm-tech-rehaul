@@ -20,6 +20,10 @@
 //                construction target (§10.135) is kept at Kuromi's own rate, £500 a point (his pool-income term: minus 5,000, over 500,
 //                where vanilla's is minus 7,500, over 750), so the term still reads the pool's stock as income at the target's own rate.
 //                The dam subsidies, the tiers' AI desire, the research-entry AI weights and every recipe stay the book's.     (1.2.d6a)
+//   kuromi_star  Kuromi*: kuromi with OUR method AI's three terms kept (profit 1, produced value 0, employment 0, the canon's §10.138) in
+//                place of his employment term 0.75 (`external_ai.book_defines`: his line is removed from the copied defines); his other
+//                method settings (base value 300, stickiness 1.0 / 0.95, output-penalty and favoured-goods factors) stay his. The fault
+//                F324 found in 1.2.d6a was his method AI automating into plentiful labour (the user, 2026-12-12: "build and launch"). (1.2.d7a)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, basename } from 'node:path';
@@ -33,7 +37,7 @@ for (let i = 0; i < argv.length; i += 2) if (!FLAGS.includes(argv[i])) die(`unkn
 const BASE = opt('--base'), VARIANT = opt('--variant'), NAME = opt('--name');
 const OVERLAY = opt('--overlay', 'tools/testbed/overlays/vanilla_pm_profit_t6_half.json');
 const KUROMI = opt('--kuromi', 'C:/claude-code/kuromi_ai_8.0'), KUROMI_SHA = opt('--kuromi-layout', '4cf0608476f1e579');
-if (!BASE || !VARIANT || !NAME) die('usage: --base <book> --variant t6half|t6half_pm5|kuromi --name <1.2.dNx>');
+if (!BASE || !VARIANT || !NAME) die('usage: --base <book> --variant t6half|t6half_pm5|kuromi|kuromi_star --name <1.2.dNx>');
 if (!/^\d+\.\d+\.d\d+[a-z]?(\.\d+)?(-p[a-z0-9]+)?$/.test(NAME)) die(`--name ${NAME}: a debug version, major.minor.dN with an optional arm letter (a probe book: -p<label>)`);
 const sha = p => createHash('sha256').update(readFileSync(p)).digest('hex');
 const rd = p => JSON.parse(readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
@@ -62,8 +66,8 @@ if (VARIANT === 't6half') {
   j.ai_defines.PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR = 0.05;
   j.ai_defines.PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR = 0.4;
   rec.why = 't6half with the method AI\'s produced-value and employment terms at a fifth of vanilla\'s (0.25 -> 0.05, 2.0 -> 0.4) instead of zero (the user, 2026-12-02)';
-} else if (VARIANT === 'kuromi') {
-  for (const k of PM) delete j.ai_defines[k];
+} else if (VARIANT === 'kuromi' || VARIANT === 'kuromi_star') {
+  if (VARIANT === 'kuromi') for (const k of PM) delete j.ai_defines[k];
   if (!j.ai_construction?.pool_size_term) die('the base has no ai_construction.pool_size_term (§10.135)');
   const T = j.ai_construction.pool_size_term;
   if (T.per_point !== 750) die(`pool_size_term.per_point ${T.per_point}, 750 expected`);
@@ -75,8 +79,14 @@ if (VARIANT === 't6half') {
     //   hardwood stances, the three textile-mill / furniture-manufactory references the audit rewrites (A2), so none is left to rewrite
     ref_counts: { 'common/ai_strategies/00_default_strategy.txt': { n: 0 } },
     merge_rule: 'the user, 2026-12-02: where Kuromi clearly contradicts our AI values or other decisions, the tiers\' values take precedence; otherwise follow Kuromi. The method AI: all Kuromi\'s.' };
-  rec.why = 'the canon with Kuromi\'s AI 8.0 merged in (tools/emit_external_ai.mjs): his defines, strategies, laws, buildings\' and technologies\' AI weights; our tier values, dam subsidies, research-entry weights and recipes kept';
-} else die(`--variant ${VARIANT}: t6half | t6half_pm5 | kuromi`);
+  if (VARIANT === 'kuromi_star') {
+    for (const [k, v] of [['PRODUCTION_METHOD_PROFIT_FACTOR', 1], ['PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR', 0], ['PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR', 0]])
+      if (+j.ai_defines[k] !== v) die(`ai_defines.${k} = ${j.ai_defines[k]}, the canon's ${v} expected`);
+    j.external_ai.book_defines = ['NAI.PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR'];
+    j.external_ai.merge_rule += ' Kuromi* (the user, 2026-12-12): our method AI\'s three terms in place of his employment term; his other method settings kept.';
+  }
+  rec.why = VARIANT === 'kuromi_star' ? 'Kuromi*: the canon with Kuromi\'s AI 8.0 merged in, but our profit-only method AI terms in place of his employment term 0.75 (F324: his method AI automated into plentiful labour)' : 'the canon with Kuromi\'s AI 8.0 merged in (tools/emit_external_ai.mjs): his defines, strategies, laws, buildings\' and technologies\' AI weights; our tier values, dam subsidies, research-entry weights and recipes kept';
+} else die(`--variant ${VARIANT}: t6half | t6half_pm5 | kuromi | kuromi_star`);
 // the labour-shortage levers (the arm 1.2.d6d and its probes, 2026-12-02), each optional, on top of the variant:
 //   --labour-mult <m>   NAI PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT (vanilla 3): the employment term x m where no working
 //                       adult is free, fading to x1 at ABUNDANT_LABOR_FRACTION (10%) free (FINDINGS F308)

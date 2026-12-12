@@ -20,7 +20,9 @@
 //   * Every other file (new names: kai_*.txt) is copied verbatim at --stage post. A copied INJECT or REPLACE whose target the BUILD
 //     defines (a file we own) is checked: if our definition differs from vanilla's in a key the external block sets (INJECT) or anywhere
 //     (REPLACE), the build throws - a contradiction to rule, not to resolve silently.
-//   * Defines: a key set both by the book and by the external defines file throws (the book must drop it, as 1.2.d6a drops the method AI's).
+//   * Defines: a key set both by the book and by the external defines file throws (the book must drop it, as 1.2.d6a drops the method AI's),
+//     unless the book lists it in `external_ai.book_defines` ("NAI.KEY"): then the external line is removed from the copied file and the
+//     book's value stands (Kuromi*, 1.2.d7a: our employment term over his, the user 2026-12-12).
 //   * Every external line that names a tiered vanilla building key or a vanilla main method in a form our reference fix rewrites throws
 //     (Kuromi: none; `has_potential_resource = building_iron_mine` is a form the fix leaves as written, DEP_KEEP_LINE).
 // The external copy is pinned by its layout fingerprint (run_schedule.ps1's Get-ModLayoutSha: every file's path and size).
@@ -166,11 +168,29 @@ const subBlock = (blockText, key) => { const m = new RegExp(`\\n\\t${key} = \\{`
   let i = m.index + m[0].length, d = 1; while (d > 0 && i < blockText.length) { if (blockText[i] === '#') { while (blockText[i] !== '\n') i++; continue; } if (blockText[i] === '{') d++; else if (blockText[i] === '}') d--; i++; }
   return { start: m.index + 1, end: i, text: blockText.slice(m.index + 1, i) }; };
 const lineKey = l => l.replace(/#.*/, '').trim();
+// `external_ai.book_defines`: "NS.KEY" names the book sets in place of the external mod's (Kuromi*: our method AI's employment term over
+//   his, the user 2026-12-12). Each is removed from the external defines file, so the book's value is the only one the game reads; each must
+//   be found exactly once over the external defines files, and the book must set it (or the build throws).
+const BOOK_DEFS = X.book_defines || [];
+const dropped = new Map(BOOK_DEFS.map(k => [k, 0]));
+function dropBookDefines(rel, t) {
+  for (const b of blocks(t).reverse()) {
+    let bt = b.text;
+    for (const k of BOOK_DEFS) {
+      const [ns, key] = k.split('.'); if (ns !== b.name) continue;
+      const re = new RegExp(`^[ \\t]*${key}[ \\t]*=[^\\n]*\\n`, 'gm'); const n = (bt.match(re) || []).length;
+      if (n) { bt = bt.replace(re, ''); dropped.set(k, dropped.get(k) + n); report.push(`${rel}: ${k} dropped, the book's value used`); }
+    }
+    t = t.slice(0, b.start) + bt + t.slice(b.end);
+  }
+  return t;
+}
 const copied = [];
 for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTechInject(f))) {
   const out = join(MOD, f.rel);
   if (existsSync(out)) die(`${f.rel}: the build already has a file of that name`);
   let t = rd(f.abs); const folder = dirname(f.rel);
+  if (/^common\/defines\//.test(f.rel)) t = dropBookDefines(f.rel, t);
   for (const b of blocks(t).filter(b => b.op).reverse()) {
     const own = ownedIn(folder).get(b.name); if (!own) continue;     // a vanilla definition we do not own: the external block applies as published
     const van = vanillaDef(folder, b.name);
@@ -206,8 +226,10 @@ for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTe
 {
   const ours = new Map(); for (const [k, v] of Object.entries(cfg.ai_defines || {})) ours.set('NAI.' + k, v);
   for (const [ns, kv] of Object.entries(cfg.game_defines || {})) for (const [k, v] of Object.entries(kv)) ours.set(ns + '.' + k, v);
+  for (const [k, n] of dropped) { if (n !== 1) die(`external_ai.book_defines ${k}: found ${n} time(s) in the external defines files, 1 expected`);
+    if (!ours.has(k)) die(`external_ai.book_defines ${k}: the book does not set it`); }
   for (const f of files.filter(f => /^common\/defines\//.test(f.rel)))
-    for (const b of blocks(rd(f.abs))) for (const k of keysOf(b.text).keys()) if (ours.has(`${b.name}.${k}`)) die(`${f.rel}: ${b.name}.${k} is set by the book too (${ours.get(`${b.name}.${k}`)}) - the book must drop it`);
+    for (const b of blocks(rd(f.abs))) for (const k of keysOf(b.text).keys()) if (ours.has(`${b.name}.${k}`) && !dropped.has(`${b.name}.${k}`)) die(`${f.rel}: ${b.name}.${k} is set by the book too (${ours.get(`${b.name}.${k}`)}) - the book must drop it`);
 }
 
 // 5. tiered references in what the external mod brought (the transformed vanilla-path files went through emit_vanilla_refs)

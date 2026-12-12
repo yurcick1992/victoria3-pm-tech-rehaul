@@ -1,0 +1,92 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-ai-r2",
+  "_why": "THE AI LEVERS RETEST ON THE CANON 1.2.d7 (ROADMAP 'The 1.2 work order' item 7; 'Kuromi's AI is retried first, then adapted'). The user, 2026-12-12: \"Starting from the latest canon (not the one I played on recently), do another round of likely good AI config setting sets. Advise what does into the test (Kuromi* definitely, canon definitely, but what else?). I'm leaning 4 n=1 runs.\" On the proposal (canon, Kuromi*, F324's d6c settings, the same + F322's pf2): \"Yes, build and launch\".",
+  "_kind": "an AI-lever test on one material book (§10.147 item 2, CLAUDE.md §5.6): judged by world GDP and how soon labour runs out, with build health beside it; never by the register's loss or the mod's own aims. At n = 1 a SCREEN: GDP and U* do not rank the arms (F324's within-arm GDP spread ~0.3x vanilla against arm medians at most 0.23 apart); the mechanism readings do.",
+  "_mode": "fixed-setup: four arms x n = 1, every run played, no stop watcher; the canon first.",
+  "_arms": {
+    "canon": "config/mod_config.1.2.d7.json = the canon 1.2.d7 (3f60249e): the profit-only method AI (§10.138); its first century",
+    "d7a": "config/mod_config.1.2.d7a.json = Kuromi*: 1.2.d7 + Kuromi's AI 8.0 merged as in 1.2.d6a (make_ai_variant_config --variant kuromi_star), but our method AI's three terms (profit 1, produced value 0, employment 0) in place of his employment term 0.75 (external_ai.book_defines); his other method settings (base value 300, stickiness 1.0 / 0.95, output-penalty and favoured-goods factors), strategies, laws, construction target (income -5000 / 500, our pool term at 500) kept",
+    "d7b": "config/mod_config.1.2.d7b.json = 1.2.d7 + F324's 1.2.d6c settings (--variant t6half_pm5): company-target factor 5, the building AI's twelve non-profit terms at half vanilla's, the pool's industrial-goods multiplier 2, the method AI's produced value 0.05 and employment 0.4",
+    "d7c": "config/mod_config.1.2.d7c.json = d7b with F322's pf2: employment 0.04 x PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT 150 (--emp-factor 0.04 --labour-mult 150)"
+  },
+  "_comparison": "each arm against the canon run beside it and against vanilla 1.15.3's eight (20261207_120618_g1153-vanilla8); the canon's d6 seven centuries and F324's arms (on 1.2.d5.2, game 1.15.2) for direction only. Readers: criteria.mjs --consensus all (quantities: world GDP, U* of the world / USA / Britain / Germany at 1913 and the end, the hoard), automation_pays.mjs, automation_by_state.mjs and automation_by_type.mjs on the kept saves (adoption in scarce vs plentiful states; jobs cut by labour-saving methods), tech_census.mjs and research-entry stages, government administration and university levels, health.mjs, start_fidelity.mjs, supply_ships.mjs.",
+  "_predictions": {
+    "basis": "F324 (the same arms on 1.2.d5.2, n = 5), F322 (pf2 as two-year probes), F340 (cheaper automation). Directions argued; magnitudes not, except where F324 gives one.",
+    "d7a_kuromi_star": "jobs cut by labour-saving methods falls from 1.2.d6a's ~10% of the world's workforce by 1935 to near the canon's (3-5%); productive workers per head and depeasantation up toward the canon's; Kuromi's other traits stay: more construction points than the canon, fewer government administrations (hundreds of levels by 1913) and early universities, laissez-faire and free trade earlier; the USA's research-entry stages recover only partly (part of the gap was fewer administrations). World GDP: at or above the canon's, not argued.",
+    "d7b": "as 1.2.d6c: the largest economy of the four on the median expectation, Britain under 5% U* by the 1920s; with automation cheaper, more automation than the canon in plentiful-labour states too (employment 0.4 rewards labour saved anywhere).",
+    "d7c": "automation in plentiful-labour states back near the canon's share, in scarce-labour states at or above d7b's (F322: pf2 6% / 5% plentiful against the 0.4 arm's higher share); GDP near d7b's, direction not argued; the leaders' U* floor a little higher than d7b's (labour freed where scarce).",
+    "canon": "world GDP about 0.90-1.0x vanilla 1.15.3 (1.2.d6 0.94x at n = 6, F340's au mix in between); none past the barrier; adoption of paying automation lags paying (F340).",
+    "barrier": "none past it in any arm expected (F324: none of 25); d7b the likeliest if any."
+  },
+  "_stop_rule": "none: a fixed n = 1 per arm, every run played.",
+  "_cost": "4 x 1836 -> 1936, about 13-14 hours; every yearly save kept (-KeepSaves, about 11 GB; 44 GB free at launch) for the per-state automation readers, the built mods kept (-KeepMods)",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "n = 1 per arm: GDP and U* differences between arms are inside one arm's seed spread; read the mechanism readings.",
+    "Kuromi's AI copy is the frozen 8.0 (C:/claude-code/kuromi_ai_8.0, layout 4cf0608476f1e579), as in 1.2.d6a."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "canon": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d7.json"
+    },
+    "d7a": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d7a.json"
+    },
+    "d7b": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d7b.json"
+    },
+    "d7c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d7c.json"
+    }
+  },
+  "runs": [
+    { "setup": "canon", "until": "1936.1.1" },
+    { "setup": "d7a", "until": "1936.1.1" },
+    { "setup": "d7b", "until": "1936.1.1" },
+    { "setup": "d7c", "until": "1936.1.1" }
+  ]
+}
