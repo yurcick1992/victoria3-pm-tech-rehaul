@@ -763,7 +763,39 @@ for (const lang of LANGS) {
   if (VAL.has('pmr_tp_fav_industry_levels_nc')) out.push(` pmr_tp_fav_industry_levels_nc:0 "Levels of the favored industry (crafts excluded)"`);
   if (VAL.has('pmr_manufacturing_levels_nc')) out.push(` pmr_manufacturing_levels_nc:0 "Manufacturing levels (crafts excluded)"`);
   out.push(` ${WORKS_GROUP}:0 "${WORKS_NAME}"`);   // a new name: English in every language, like our other new names
+  out.push(...rlitBarLoc(lang));
   W(`localization/${lang}/replace/zzz_pm_rehaul_vanilla_refs_l_${lang}.yml`, BOM + out.join('\n') + '\n');
+}
+
+// A79's text (2026-12-12): the literature bars' condition lines are hand-written vanilla loc, not trigger tooltips. Where a line names
+// the academy by [GetBuildingType('building_art_academy').GetName] it renders our t0 rung's full name ("Tier 0. Arts Academy (Traditional
+// Art). Recipe BE 45%") for a condition that covers every rung: the line keeps its vanilla wording with the building's vanilla name. The
+// modern-art line describes the share clause A79 dropped ("over 50% of academies have realist, photographic or film art"): it is reworded
+// to what the bar tests — an academy of one of those rungs — in English in every language, like our other new text, with the rungs'
+// translated short names.
+function rlitBarLoc(lang) {
+  const SAME = ['rlit_bar_censorship_traditional_patronage', 'rlit_bar_censorship_independent_artists', 'rlit_bar_prestige_independent_artists',
+    'rlit_bar_censorship_art_academies', 'rlit_bar_prestige_art_academies'];
+  const MODERN = 'rlit_bar_prestige_modern_art';
+  let van = '', bld = '';
+  try { van = unbom(rd(join(GAME, `localization/${lang}/rlit_l_${lang}.yml`))); } catch { die(`no vanilla rlit_l_${lang}.yml — the literature bars' loc moved?`); }
+  try { bld = unbom(rd(join(GAME, `localization/${lang}/buildings_l_${lang}.yml`))); } catch { die(`no vanilla buildings_l_${lang}.yml`); }
+  const line = k => { const m = new RegExp(`^\\s*${k}:\\d*\\s*"(.*)"\\s*$`, 'm').exec(van); return m ? m[1] : die(`${lang}: no vanilla ${k}`); };
+  const nm = /^\s*building_art_academy:\d*\s*"(.*)"\s*$/m.exec(bld) || die(`${lang}: no vanilla building_art_academy name`);
+  const NAME_RE = /\[GetBuildingType\('building_art_academy'\)\.GetName(\|l)?\]/g;
+  const out = [], kept = [];
+  for (const k of SAME) {
+    const v = line(k);
+    if (!NAME_RE.test(v)) { kept.push(k); continue; }   // the line names the academy in its own words (Russian): vanilla's stands
+    NAME_RE.lastIndex = 0;
+    out.push(` ${k}:0 "${v.replace(NAME_RE, (_, l) => l ? nm[1].toLowerCase() : nm[1])}"`);
+  }
+  line(MODERN);
+  const shorts = ['pm_realist_art', 'pm_photographic_art', 'pm_film_art']
+    .map(pm => `#b $${(MAIN.get(pm) || die(`${pm} is not a main method`)).rung.key}_pmr_short$#!`);
+  out.push(` ${MODERN}:0 "has at least one ${shorts[0]}, ${shorts[1]} or ${shorts[2]}"`);
+  console.log(`  rlit bar loc (${lang}): ${out.length} lines${kept.length ? `; vanilla's kept (no GetName): ${kept.join(', ')}` : ''}`);
+  return out;
 }
 
 // ------------------------------------------------------------------------------------------------ the scan (§5.1 D)

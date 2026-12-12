@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-12 | the Russian literature bars' rewritten conditions kept vanilla's hand-written tooltip lines, naming the t0 academy and a 50% share the mod dropped | build/emitters | live | emit_vanilla_refs.mjs rlitBarLoc; TIER_REFERENCE_AUDIT A79 |
 | 2026-11-28 | the engines of 17 factory power lines were written into the state pollution block, where the game drops a goods input without a word | build/emitters | live | emit_secondaries.mjs toEngines; landmine L59 |
 | 2026-11-27 | the scheduler died silently (looking hung) in the book-parent probe check when the probe writer printed to stderr | testbed | live | lib_same_book.ps1 Add-DefinesProbeFile; any `& native 2>$null` under Stop |
 | 2026-11-19 | two owned building files shipped without a BOM since the 1.15 pass, and the smoke check called the lexer line naming them vanilla noise | build/emitters | live | emit_ai_value_adds.mjs write; landmine L53 |
@@ -151,6 +152,29 @@ appended oldest first after the July ones); no entry's text changed.
    writing.** Every non-ASCII round trip through a tool is a silent corruption risk that reproduces only
    here — read with `-Encoding UTF8`, write with `[IO.File]::WriteAllText(..., UTF8Encoding($false))`,
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
+
+---
+
+## 2026-12-12 — the Russian literature bars' rewritten conditions kept vanilla's hand-written tooltip lines
+
+**Symptom.** The censorship and prestige bars of the literature journal entries (State and Revolution, game 1.15) told the player, in their
+monthly progress lines, that "more than 50% of Tier 0. Arts Academy (Traditional Art). Recipe BE 45% buildings" must run the Realist,
+Photographic or Film Art method, and that the country needs 10 levels of that t0 rung. In the mod those methods are separate buildings
+(the art academy's t1–t3 rungs), so the line read as a condition no country can meet. The user reported it as a 1.2 release bug.
+
+**Root cause.** The conditions themselves were rewritten since the 1.15 pass (TIER_REFERENCE_AUDIT A79–A80): any academy rung at 10 levels,
+"an academy of the realist / photographic / film rung" with the share dropped as F1 (c) rules, and the patronage shares over every rung.
+But a progress condition's line in the bar is its `desc`, a hand-written vanilla loc key (`rlit_bar_*` in `rlit_l_<lang>.yml`), not a
+tooltip generated from the trigger: the rewrite changed what the bar tests and left what it says. Most languages name the academy by
+`[GetBuildingType('building_art_academy').GetName]`, which renders the mod's t0 rung name.
+
+**Fix.** `rlitBarLoc` in `tools/emit_vanilla_refs.mjs` writes six lines into `zzz_pm_rehaul_vanilla_refs_l_<lang>.yml` in every language:
+the five whose test is unchanged keep vanilla's wording with the building's vanilla name in place of the `GetName` call (Russian names the
+academy in its own words and keeps vanilla's lines); the modern-art line says what the bar tests, "has at least one" of the three rungs by
+their translated short names, in English in every language like the mod's other new text. It throws if a vanilla line or name moves.
+
+**Detect next time.** A rewritten vanilla condition can sit under a hand-written `desc`, `custom_tooltip` or `*_tt` text: when a rewrite
+changes a condition's meaning, grep the condition's block for loc keys and read them in game. Released mod 1.1.3 carries the same text.
 
 ---
 
