@@ -1,0 +1,9 @@
+{
+  "_why": "THE METHOD AI'S CHANGE CHANCE AT 0.5 (the user, 2026-12-12: \"Yes, run those four legs\"). PRODUCTION_METHOD_CHANCE_TO_CHANGE 0.1 -> 0.5 and nothing else: no define sets how often the AI evaluates a building's methods (none in vanilla 1.15.3's define files or among the names compiled into the executable), so this chance acts as the period. F338: even buildings that clear the 1.33 hurdle switch on at 6-17% a year. A defines-probe continuation from a kept 1926.1.1 save of an automation-discount arm, read against the same save's control leg of 20261211_231118_g1153-hurdle-r1. An engine probe, never economy data.",
+  "probe_overlay": {
+    "kind": "pm_ai_defines",
+    "defines": {
+      "PRODUCTION_METHOD_CHANCE_TO_CHANGE": 0.5
+    }
+  }
+}

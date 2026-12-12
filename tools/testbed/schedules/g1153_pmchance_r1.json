@@ -1,0 +1,130 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-pmchance-r1",
+  "_why": "THE METHOD AI'S CHANGE CHANCE (the user, 2026-12-12: \"Yes, run those four legs\"; F338). PRODUCTION_METHOD_CHANCE_TO_CHANGE 0.1 -> 0.5 on each automation discount (au75, au50, au25) and -> 1.0 on au50, nothing else, ten years from the same 1926.1.1 saves as 20261211_231118_g1153-hurdle-r1 (runs 1, 5 and 12 of 20261210_110834_g1153-automation-r1), read against that session's control legs c75, c50, c25 (a reloaded leg replays itself exactly, F335). Defines-probe continuations (BALANCE_FRAMEWORK 10.118.1): engine probes, never economy data. Play time per leg against its control, same evening, directional: whether the chance only gates a decision or triggers rescoring. LAUNCH WITH -KeepSaves.",
+  "_arms": {
+    "x75": "1.2.d6-au75 + pmchance_05.json",
+    "x50": "1.2.d6-au50 + pmchance_05.json",
+    "x25": "1.2.d6-au25 + pmchance_05.json",
+    "y50": "1.2.d6-au50 + pmchance_10.json"
+  },
+  "_predictions": {
+    "_note": "Written before the legs (directional). Read per year 1927-1936 against the controls.",
+    "switch_on": "paying non-users switch on several times faster: at 0.5 about 10-20% a year (controls 2.1-3.1%), at 1.0 about 15-30%; buildings clearing 1.33 at 0.5 35-70% a year, at 1.0 near 100%",
+    "switch_off": "losing users switch off several times faster too",
+    "cross_section_1935": "paying levels running the method +10 to +25 points, losing levels running it down; at au25 the total running rises, at au75 it may fall",
+    "gdp": "within +-3% of the control, possibly above it at au25",
+    "play_time": "within +-5% of the control if the chance only gates a decision; clearly slower if each roll rescores",
+    "other": "every method switch in every building is faster, the government's and the military's too (F306)"
+  },
+  "_cost": "4 x 10-year continuations (1926 -> 1936), yearly autosaves kept (about 1.7 GB), about 25 minutes each with the build: about 1 h 40 min.",
+  "defaults": {
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 150
+  },
+  "setups": {
+    "x75": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au75.json",
+      "defines_overlay": "tools/testbed/overlays/pmchance_05.json"
+    },
+    "x50": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au50.json",
+      "defines_overlay": "tools/testbed/overlays/pmchance_05.json"
+    },
+    "x25": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au25.json",
+      "defines_overlay": "tools/testbed/overlays/pmchance_05.json"
+    },
+    "y50": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d6-au50.json",
+      "defines_overlay": "tools/testbed/overlays/pmchance_10.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "x75",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run001_au75/saves/0090_20261210_133752_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run001_au75",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    },
+    {
+      "setup": "x50",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run005_au50/saves/0091_20261211_014200_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run005_au50",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    },
+    {
+      "setup": "x25",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run012_au25/saves/0095_20261211_224108_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run012_au25",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    },
+    {
+      "setup": "y50",
+      "until": "1936.1.2",
+      "continue_save": "tools/testbed/sessions/20261210_110834_g1153-automation-r1/run005_au50/saves/0091_20261211_014200_autosave.v3",
+      "continue_expect_after": "1925.12.1",
+      "parent": "20261210_110834_g1153-automation-r1/run005_au50",
+      "dump_dates": [
+        "1928.1.1",
+        "1931.1.1",
+        "1935.1.1"
+      ],
+      "autosave_interval": "yearly",
+      "_save": "D1926",
+      "defines_probe": true
+    }
+  ]
+}
