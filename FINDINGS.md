@@ -484,6 +484,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F336 | the wage rework's round 4 (ten years from 1906): the 1906 economy is ~3× as sensitive as 1926's (the null: GDP +7%, old in market +14%), so `ubme10`'s old-plant push is not confirmed (−10%, `ub9me10` −5%); robust at both dates: `me10` raises the world's U* ~5 points, the raise to hire at a 3% margin raises ~2× as often, `wt30` lifts Britain's and the USA's wages ~+50% and automation's payback (Britain's manufacturing break-even ×1.56 against ×2.60); from 1906 `ub9` lifts wages (+19%, +38%) and raises 10–13 points more in scarce states than plentiful | 2026-12-10; 7 ten-year probe legs of `1.2.d6` from 1906, game 1.15.3 |
 | F337 | One-ship fleet pile-ups are vanilla's, rarer on game 1.15 than on 1.13.11 but not gone, and no more frequent in the mod: a country with 30 or more fleets at some reading in 3 of 107 mod runs and 2 of 50 vanilla runs on 1.15 (20 or more: 20 and 8), against 21 of 95 and 10 of 37 on 1.13.11; at the end of the game 14.4 one-ship fleets a run in the mod and 15.4 in vanilla, tiny armies alike; nothing the mod emits names a fleet or formation. The case seen on screen: Britain, 48 one-ship fleets idle in the Home Counties in 1881, merged by the AI itself in 1887 | 2026-12-10; 289 runs' summaries, 106 end-of-game saves, game 1.13.11–1.15.3 |
 | F338 | The method AI's switch hurdle at 1.10 moves little in ten years (paying non-users switch on +0.3–0.8 points a year, losing users switch off +1.2–2.0; world GDP inside the chaos); the automation batch's yearly readings: adoption is one-way and slow (half-life 9–10 years for strong payers, 22–24 for marginal ones), and the reconstructed score predicts switching weakly (buildings clearing 1.33 switch on at 6–17% a year; many switch-ons are to methods that do not pay; understaffing triples the rate): consistent with `PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1, not established |
+| F339 | Raising the method AI's change chance fivefold or tenfold (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, 1.0) barely speeds adoption: paying non-users switch on 0.97–1.6× as often, losing methods gain as much, 1935 paying levels running the method +5.6–6.1 points; world GDP +8.4%, +2.2%, −0.3%, +4.4% (n = 1 each); play time not raised. The chance is not the binding limit; the AI's own evaluation is, and our reconstructed score misses most of it |
 
 ---
 
@@ -28763,3 +28764,69 @@ alone would tell them apart.
 replay (F335: 1–3% of world GDP). "Pays" is priced at the market, not the state (electricity and transportation are local goods), and at
 the reading's prices; the score's reconstruction is ours, not the engine's. The yearly readings see one state a year: a switch and back
 inside a year is invisible. The batch's per-type comparison, its register and its health readings are its own finding (to follow).
+
+## F339 — RAISING THE METHOD AI'S CHANGE CHANCE FIVEFOLD OR TENFOLD (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, 1.0) DOES NOT SPEED ADOPTION MUCH: PAYING NON-USERS SWITCH ON 3.1 → 3.0, 2.1 → 2.5 AND 3.1 → 4.9% A YEAR AT 0.5, 2.1 → 3.0 AT 1.0 (PREDICTED SEVERAL TIMES FASTER); LOSING NON-USERS SWITCH ON MORE TOO, AND LOSING USERS SWITCH OFF 1.6–2.0× AS OFTEN IN THREE OF FOUR LEGS; BY 1935 THE PAYING LEVELS RUNNING THE METHOD ARE 5.6–6.1 POINTS HIGHER, THE LOSING ONES 0.7–3.9 HIGHER; WORLD GDP +8.4%, +2.2%, −0.3% AND +4.4%; PLAY TIME NOT RAISED — SO THE CHANCE IS NOT THE BINDING LIMIT: THE AI'S OWN JUDGEMENT OF A SWITCH IS, AND OUR RECONSTRUCTION OF IT MISSES MOST OF WHAT DRIVES IT (2026-12-12; session `20261212_090206_g1153-pmchance-r1`, four ten-year continuation legs from the same 1926.1.1 saves as F338, every yearly save kept, game 1.15.3)
+
+**The test** (the user, 2026-12-12: *"Yes, run those four legs"*, after F338 named the change chance the likeliest limit and no define
+for the evaluation period was found among vanilla 1.15.3's define files or the define names compiled into `victoria3.exe`): the arms'
+books unchanged, from the 1926.1.1 saves of F338's parents (`au75` run 1, `au50` run 5, `au25` run 12), with
+`tools/testbed/overlays/pmchance_05.json` (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, nothing else) on each, and
+`pmchance_10.json` (→ 1.0) on `au50`, to 1936.1.2. Controls: F338's control legs from the same saves (`c75`, `c50`, `c25`; a reloaded
+save replays itself exactly, F335). Engine probes, never economy data (L54). The define was emitted (`zzz_v3tb_probe_pm_ai.txt`) and no
+error line names it; the error classes are the continuation legs' usual ones (save-load key references, cultural movements, railway
+spline graphics), their counts (12,772–37,887 lines) inside the controls' range (12,046–54,007). No crash. Read as F338
+(`automation_by_type.mjs --extract --years 1927…1936`; mandated methods left out; levels weighted; "pays" = rho < 1).
+
+| per year, 1927–1936 | −25%: 0.1 → 0.5 | halved: 0.1 → 0.5 | at a quarter: 0.1 → 0.5 | halved: 0.1 → 1.0 |
+|---|---|---|---|---|
+| paying non-users that switch on | 3.1% → 3.0% | 2.1% → 2.5% | 3.1% → 4.9% | 2.1% → 3.0% |
+| … clearing 1.33 by the reconstructed score | 5.9% → 5.1% | 5.9% → 5.4% | 16.5% → 17.0% | 5.9% → 6.1% |
+| … clearing 1.10 only | 4.5% → 4.0% | 4.4% → 3.7% | 4.9% → 7.3% | 4.4% → 4.0% |
+| … failing even 1.10 | 2.1% → 2.4% | 1.3% → 2.0% | 1.8% → 3.7% | 1.3% → 2.5% |
+| losing non-users that switch on | 1.3% → 1.0% | 0.8% → 1.4% | 1.1% → 2.2% | 0.8% → 1.5% |
+| paying users that switch off | 1.1% → 0.9% | 0.8% → 0.8% | 0.9% → 1.4% | 0.8% → 1.0% |
+| losing users that switch off | 8.6% → 4.7% | 2.2% → 3.9% | 2.6% → 5.0% | 2.2% → 4.2% |
+| 1935, newest method: pays / runs | 17.6 / 19.2% → 15.4 / 21.9% | 30.4 / 32.3% → 33.4 / 35.6% | 76.1 / 54.0% → 77.4 / 59.0% | 30.4 / 32.3% → 32.8 / 37.4% |
+| 1935: paying levels running it | 46.3% → 51.9% | 50.2% → 56.3% | 61.7% → 67.3% | 50.2% → 55.7% |
+| 1935: losing levels running it | 13.4% → 16.5% | 24.5% → 25.2% | 29.2% → 30.8% | 24.5% → 28.4% |
+
+By how strongly the newest method pays (inputs net of output gain ÷ wages saved), the yearly switch-on of non-users, control → raised:
+under 0.5 6.7 → 6.4, 4.1 → 4.1, 6.0 → 7.5, 4.1 → 4.9%; 0.5–0.8 3.0 → 2.3, 2.4 → 2.8, 2.1 → 4.6, 2.4 → 3.1%; 0.8–1 1.6 → 2.7,
+0.9 → 1.5, 1.5 → 2.8, 0.9 → 2.0%; 1–2 1.0 → 1.4, 0.9 → 1.5, 1.1 → 2.1, 0.9 → 1.7%; over 2 1.4 → 0.8, 0.7 → 1.4, 1.1 → 2.3, 0.7 → 1.3%.
+Where it pays strongly the raised chance changes nothing in three legs of four; elsewhere it raises paying and losing switch-ons alike,
+by up to about double.
+
+**Per leg at 1936.1.1** (control → raised; the end of a ten-year leg, n = 1 each):
+
+| | world GDP (£bn) | U\* world | USA | Britain | Germany | shortlist hoard above ½ GDP | leaders' pool ÷ GDP |
+|---|---|---|---|---|---|---|---|
+| −25%, 0.5 | 4.045 → 4.386 (+8.4%) | 47.4 → 47.4% | 31.0 → 32.0% | 0.1 → 1.0% | 48.5 → 56.5% | 0 → 0.5% | Britain 0.19 → 0.16 |
+| halved, 0.5 | 4.928 → 5.035 (+2.2%) | 41.1 → 42.1% | 0.3 → 0.1% | 16.4 → 4.7% | 32.5 → 36.0% | 0 → 0 | all ≤ 0.16 |
+| at a quarter, 0.5 | 4.492 → 4.477 (−0.3%) | 47.5 → 47.2% | 30.8 → 27.9% | 0.2 → 1.0% | 0.5 → 0.4% | 0 → 0 | all ≤ 0.19 |
+| halved, 1.0 | 4.928 → 5.143 (+4.4%) | 41.1 → 42.7% | 0.3 → 0.4% | 16.4 → 16.3% | 32.5 → 47.3% | 0 → 0 | all ≤ 0.16 |
+
+Play time, raised leg against its control (wall seconds of the whole ten-year leg; two sessions on different nights, so directional):
+1,393 against 1,395; 1,541 against 1,476; 1,372 against 1,621; 1,404 (1.0) against 1,476. The controls themselves spread 1,395–1,621.
+
+**The predictions** (in the schedule's `_why`): paying non-users switch on several times faster (10–20% a year at 0.5, 15–30% at 1.0) —
+no: 0.97×, 1.2×, 1.6× and 1.4×; those clearing 1.33 at 35–70% a year at 0.5 and about 100% at 1.0 — no: 5–17%, unmoved; losing users
+switch off faster — yes in three legs (1.6–2.0×), the reverse at −25%; 1935 paying levels running it +10–25 points — no, +5.6–6.1;
+world GDP inside ±3% — two of four (+8.4% and +4.4% are outside, n = 1 each, against a reload drift of 1–3%, F335); play time inside ±5%
+if only a gate — yes, inside the controls' own spread.
+
+**What it says.** The change chance is not what holds adoption back. At five or ten times the chance a building that our score says
+should switch still switches at 4–17% a year, the same as at 0.1, and the extra switching that does appear is spread over paying and
+losing methods alike, so the raised chance mostly adds churn. Going from 0.5 to 1.0 adds almost nothing. The likeliest reading (not
+established): the engine evaluates a building's methods on a cadence or trigger of its own that this define does not reach, and when it
+evaluates it judges the switch by something our reconstruction (profit at market prices, the stickiness factor, base value 1,000) does
+not hold: F338's yearly readings show understaffing tripling the rate and a quarter to two-fifths of switch-ons going to methods whose
+inputs cost over twice the wages saved, which fits an evaluation that values the labour freed or the output kept rather than the profit
+we compute, and the dear-input penalty (above 1.5 × base) may hold back the methods that pay on paper. So far no AI define we have tried
+(the 1.10 hurdle, F338; the change chance, here; the profit weight and the favoured-goods factors, F316) moves adoption toward where
+automation pays by more than a few points in ten years.
+
+**What it does NOT say.** n = 1 per leg; the controls are F338's legs, played the night before, so the play-time comparison is
+directional only. It does not say what the engine's evaluation cadence is, nor what its score is: only that this define is not the
+limit. It does not test a change chance together with the 1.10 hurdle. World GDP's +8.4% at −25% is one ten-year leg and is not
+evidence that the raised chance helps the economy. "Pays" is priced at the market and at the reading's prices; the yearly readings see one
+state a year.
