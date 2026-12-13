@@ -29,8 +29,15 @@ const DIV = T.per_point * T.weeks;
 // the pool-income term the term sits under: vanilla's (minus 7,500, over 750) unless the book names another (`ai_construction.income_term`:
 //   an external AI's own target - 1.2.d6a, Kuromi's minus 5,000, over 500; tools/emit_external_ai.mjs writes that text into the build first)
 const CFG_ALL = JSON.parse(rd(CFGP));
-const INC = CFG_ALL.ai_construction?.income_term || { subtract: 7500, divide: 750 };
+const VAN_INC = { subtract: 7500, divide: 750 };
+const INC = CFG_ALL.ai_construction?.income_term || VAN_INC;
 const EXT = CFG_ALL.external_ai ? CFG_ALL.external_ai.path.replace(/\\/g, '/') : null;
+// a book that names its own income term WITHOUT an external AI (2026-12-13, the AI levers round 3, arm 1.2.d8c: Kuromi's construction target and
+// none of his other files): this emitter rewrites vanilla's income term to the book's numbers itself, before the pool term goes under it
+const OWN_INC = !EXT && CFG_ALL.ai_construction?.income_term ? INC : null;
+if (OWN_INC) for (const k of ['subtract', 'divide']) if (!(+OWN_INC[k] > 0)) die(`income_term.${k} must be a positive number`);
+const INC_MARK = '# PM & Tech Rehaul: the book\'s own income term (ai_construction.income_term)';
+const incRe = (s, d) => new RegExp(`\\t\\tadd = \\{[^\\n]*\\n\\t\\t\\tvalue = investment_pool_income\\n\\t\\t\\tsubtract = ${s}[^\\n]*\\n\\t\\t\\tdivide = ${d}[^\\n]*\\n\\t\\t\\tmin = 0\\n\\t\\t\\}\\n`, 'g');
 const REL = 'common/ai_strategies/00_default_strategy.txt', OWN = join(MOD, REL);
 const MARK = '# PM & Tech Rehaul (§10.135): the pool above a share of yearly GDP, as income spread over weeks';
 const term = ['\t\tadd = { ' + MARK, '\t\t\tvalue = investment_pool', '\t\t\tsubtract = {', '\t\t\t\tvalue = gdp', `\t\t\t\tmultiply = ${T.gdp_share}`, '\t\t\t}',
@@ -48,7 +55,13 @@ if (CHECK) {
   // everything else in the block is vanilla's
   const baseSrc = EXT && existsSync(join(EXT, REL)) ? join(EXT, REL) : join(GAME, REL);
   const v = rd(baseSrc).replace(/\r\n/g, '\n'), [va, vb] = blockOf(v);
-  if (body.replace(squeeze(term.join('\n')) + ' ', '') !== squeeze(v.slice(va, vb))) die(`${REL}: wanted_construction_output differs from ${EXT ? "the external AI's" : "vanilla's"} beyond the term`);
+  let want = squeeze(v.slice(va, vb));
+  if (OWN_INC) {   // the book's own income term in place of vanilla's
+    const from = `value = investment_pool_income subtract = ${VAN_INC.subtract} divide = ${VAN_INC.divide} min = 0`;
+    if (want.split(from).length !== 2) die(`${REL}: vanilla's income term not found exactly once in the reference text`);
+    want = want.replace(from, `value = investment_pool_income subtract = ${OWN_INC.subtract} divide = ${OWN_INC.divide} min = 0`);
+  }
+  if (body.replace(squeeze(term.join('\n')) + ' ', '') !== want) die(`${REL}: wanted_construction_output differs from ${EXT ? "the external AI's" : OWN_INC ? "vanilla's with the book's income term" : "vanilla's"} beyond the term`);
   console.log(`AI CONSTRUCTION OK: the pool-size term (pool above ${T.gdp_share} of GDP / ${DIV}) stands once, the rest of the target is vanilla's`); process.exit(0);
 }
 const src = existsSync(OWN) ? OWN : join(GAME, REL);
@@ -56,7 +69,12 @@ const raw = readFileSync(src, 'utf8'), bom = raw.startsWith('\uFEFF'), crlf = /\
 let t = rd(src).replace(/\r\n/g, '\n');
 const [a, b] = blockOf(t); let block = t.slice(a, b);
 if (/\binvestment_pool\b/.test(block)) die(`${REL}: wanted_construction_output already reads investment_pool - vanilla or an earlier emitter changed it; re-rule`);
-const inc = new RegExp(`\\t\\tadd = \\{\\n\\t\\t\\tvalue = investment_pool_income\\n\\t\\t\\tsubtract = ${INC.subtract}[^\\n]*\\n\\t\\t\\tdivide = ${INC.divide}[^\\n]*\\n\\t\\t\\tmin = 0\\n\\t\\t\\}\\n`, 'g');
+if (OWN_INC) {
+  const vh = block.match(incRe(VAN_INC.subtract, VAN_INC.divide));
+  if (!vh || vh.length !== 1) die(`${REL}: vanilla's income term (minus ${VAN_INC.subtract}, over ${VAN_INC.divide}) found ${vh ? vh.length : 0} times - cannot write the book's own`);
+  block = block.replace(incRe(VAN_INC.subtract, VAN_INC.divide), `\t\tadd = { ${INC_MARK}\n\t\t\tvalue = investment_pool_income\n\t\t\tsubtract = ${OWN_INC.subtract}\n\t\t\tdivide = ${OWN_INC.divide}\n\t\t\tmin = 0\n\t\t}\n`);
+}
+const inc = incRe(INC.subtract, INC.divide);
 const hits = block.match(inc); if (!hits || hits.length !== 1) die(`${REL}: the pool-income term (minus ${INC.subtract}, over ${INC.divide}, min 0) found ${hits ? hits.length : 0} times - the base text moved; re-read it and re-rule §10.135`);
 block = block.replace(inc, m => m + '\n' + term.join('\n') + '\n');
 t = t.slice(0, a) + block + t.slice(b);
