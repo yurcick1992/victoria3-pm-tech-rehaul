@@ -487,6 +487,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F339 | Raising the method AI's change chance fivefold or tenfold (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, 1.0) barely speeds adoption: paying non-users switch on 0.97–1.6× as often, losing methods gain as much, 1935 paying levels running the method +5.6–6.1 points; world GDP +8.4%, +2.2%, −0.3%, +4.4% (n = 1 each); play time not raised. The chance is not the binding limit; the AI's own evaluation is, and our reconstructed score misses most of it |
 | F340 | The automation batch (automation and transport inputs × 0.75 / 0.5 / 0.25 on `1.2.d6`, n = 4 each): none past the barrier, no hoard; world GDP 0.81× / 1.00× / 0.94× (the canon 0.90×), loss 12.32 / 13.67 / 8.04 (10.19), directional; the contemporary method pays on 19 / 31 / 71% of eligible automation levels (canon 8%) and 27 / 33 / 81% of transport ones (17%), skewed to high technology but, for automation, not to scarce labour; the discount each type needs ranges from none (diesel tractors, electric fencing) to below a quarter (rotary valve engine); adoption lags paying in every arm |
 | F341 | The AI levers retest on `1.2.d7` (n = 1 each, a screen): Kuromi\* (`1.2.d7a`, his AI with our profit-only method AI) 1.59× vanilla 1.15.3, labour out in the USA from 1897 and in Britain, France, Germany by 1927, past the barrier on the USA (pool 2.48 GDP), nothing government-funded starved; `1.2.d7b` (F324's `d6c`) 1.41×, Britain and Germany out of labour, automates 85% of eligible levels; `1.2.d7c` (+ `pf2`) runs the contemporary automation method on 95% of eligible levels in scarce states against 46% in plentiful, no tracked country out of labour, 0.88×; the canon 0.91×. The canon's small arms 6× vanilla's (Germany, one run) |
+| F342 | AI companies' Industry Rights on tiered industries always name the first building rung (108 of 110 picks are the first entry of `extension_building_types`, listed lowest rung first) and are never revisited; the one native lever, the charter type's `possible`, removes every held industry charter within a quarter when it fails (21 → 0, probe on vanilla 1.15.3), and the AI grants 18 of 21 again, 13 within the next quarter, on the same first-listed building, the company's buildings kept |
 
 ---
 
@@ -29052,3 +29053,66 @@ gaps as large as Kuromi\*'s (no canon run of any 1.2 book has reached 1.5×) and
 per state) are more than direction. Jobs cut by labour-saving methods (F324's measure) not computed. Misplaced capital, the red flags and
 the ledger not read. The play-time ratios are within one session but not against a same-days vanilla. Why Kuromi\*'s method defines other
 than the employment term (base value 300, the output penalties, stickiness) still automate 77% of eligible levels is not traced.
+
+## F342 — AI COMPANIES' INDUSTRY RIGHTS: ON OUR TIERED INDUSTRIES EVERY ONE NAMES THE FIRST BUILDING RUNG AND NONE IS EVER REVISITED; A FAILING `possible` ON THE CHARTER TYPE MAKES THE ENGINE REMOVE EVERY EXISTING INDUSTRY CHARTER WITHIN A QUARTER, AND THE AI GRANTS 18 OF 21 AGAIN, 13 WITHIN THE NEXT QUARTER, EACH ON ITS FIRST-LISTED BUILDING, WITHOUT LOSING THE COMPANY'S BUILDINGS (2026-12-13; the reading of session `20261212_225850_g1153-ai-r2`, four centuries of `1.2.d7`, `d7a`, `d7b`, `d7c`; the engine probe `20261213_135135_g1153-charter-refresh-probe`, vanilla 1.15.3 + one overlay, 1836–1856, n = 1)
+
+**Claim.** Part 1 (the reading): an AI company's Industry Rights charter (`industry_charter`, "enables the company to construct buildings of an
+additional industry", one per company) on a tiered industry always names the industry's first building rung, and the AI never changes it.
+Part 2 (the probe): the charter type's `possible` is re-checked against charters already held. Make it fail and the engine removes them;
+let it hold again and the AI re-grants, quickly and on the same first-listed building. It is the one native lever: no script effect grants
+or revokes a charter and no trigger reads the building a charter names (the 1.15.3 binary's strings: `IsIndustryCharter`,
+`HasAnyIndustryCharterActive`, `GetActiveCharters` are interface functions; revoking is the player command
+`company_toggle_granted_charter_command`; the engine side is `CheckCompanyChartersPossible` / `VCDisableNonPossibleCompanyCharters`).
+
+**Part 1 — the reading.** Every fifth year's save of the four runs (`company_charters` joined to the companies, their owners' technologies and
+the rungs of the book; reader `charters.mjs` and `agg.mjs`, not committed):
+- *At 1936* the runs hold 128 / 139 / 157 / 147 industry charters (canon, `d7a`, `d7b`, `d7c`), of them 34 / 39 / 48 / 48 on manufacturing
+  and 21 / 29 / 26 / 26 on deposits; **every one names its industry's first building rung** (tooling t1, textile t1, food t1, steel t0, motor
+  t0, artillery t0, munition t1, explosives t0, fertilizer t0; every deposit t0), and 29 / 35 / 44 / 44 of the manufacturing ones sit behind
+  the best rung their owner can build.
+- *At the grant:* of 247 manufacturing charters first seen in a save, 0 are on a higher rung, and in 187 the owner could already build a
+  higher one at that save (within five years of the grant): Italy tooling t1 in 1921 with t3 buildable, Bolivia explosives t0 in 1931 with
+  t3, the Netherlands steel t0 in 1911 with t2. Deposits: 129, 0 higher, 125 with a higher rung buildable.
+- *Never revisited:* no charter's building changed between two saves in any run; charters granted around 1840 still name the same rung in
+  1936. In the canon and `d7b`, about 6,100 charter-save carries: monopoly 25, trade 18 and investment 1 charters disappeared while their
+  company survived, industry charters 7 times, each time with the company's whole charter list emptied at once (a reset, cause not traced).
+- *The pick:* 108 of 110 distinct company-and-building picks are the first entry of the company's `extension_building_types`, which
+  `emit_companies.mjs` fills lowest rung first; one exception (`company_basic_weapons`) takes the first steel rung after the automotive
+  entries listed before it, plausibly because those could not be built; the other has no list. Vanilla never shows this: its lists name
+  different industries, not steps of one. The likeliest reading is "the first entry the owner can build"; matching, not tested.
+
+**Part 2 — the probe.** Overlay kind `charter_refresh` (`tools/testbed/overlays/probe_charter_refresh.json`): vanilla's charter types with
+`possible = { NOT = { owner ?= { has_variable = v3tb_probe_charter_block } } }` added to `industry_charter`, the variable on every country from
+1846.4.1 to 1846.7.1 (the driver logged BLOCK_ON on April 1, 1846 and BLOCK_OFF on July 1, 1846). Quarterly saves, all 80 kept.
+
+| save | companies | industry | trade | investment | monopoly |
+|---|---|---|---|---|---|
+| 1846.1.1 | 27 | 21 | 19 | 15 | 3 |
+| 1846.4.1 (window opens) | 28 | 21 | 19 | 16 | 3 |
+| 1846.7.1 (window closes) | 30 | **0** | 19 | 16 | 3 |
+| 1846.10.1 | 32 | 13 | 19 | 16 | 3 |
+| 1847.4.1 | 33 | 17 | 20 | 16 | 6 |
+| 1856.1.1 | 47 | 28 | 31 | 15 | 7 |
+
+- **Removal:** all 21 industry charters held on 1846.4.1 were gone by 1846.7.1; no other charter type moved. Quarterly saves cannot date it
+  inside the window (the 1846.4.1 save still holds all 21).
+- **Re-grant:** of the 21 companies, 13 held an industry charter again by 1846.10.1, 17 by 1847.4.1, Denmark's `basic_fabrics` in 1854.4.1,
+  and 3 not by 1856 (Austria's `basic_weapons`, France's `dmc`, the East India Company). A five-year cooldown does not hold back a re-grant
+  after a removal. 15 companies that held none on 1846.4.1 took one later, at the pre-window pace.
+- **The building:** all 18 re-grants name the building held before. 15 of those companies have a single vanilla entry, so only three show a
+  choice, and each took its first-listed entry again (Russian-American coal over fishing, CGV food over glass, Pedro Domecq rice over ranches).
+- **No loss of buildings:** company-held levels of the chartered types stay through the window and after (Prussia's iron mines 3, Belgium's 5,
+  Sweden's tooling 1, Denmark's textile 1 through its eight years without the charter, France's dye plantation 1).
+- **Errors:** no line of the run's `error.log` names the charter file, the on_action or the variable; the classes are vanilla's (interest-group
+  leaders, event targets, scripted triggers, the Treaty of London journal entry, which three of the eight vanilla 1.15.3 runs also log).
+
+**What it implies (proposal, not ruled).** Two pieces would put AI companies on newer rungs: list manufacturing rungs top-first in
+`extension_building_types` (deposits as now), and a refresh where a country gains a rung's technology — a short-lived variable on its
+companies whose extension list covers only that one industry, read by `industry_charter.possible`, so their charter is dropped and re-granted
+on the newest buildable rung. `possible` binds players too unless gated to AI owners.
+
+*What it does NOT say.* That a top-first list makes the AI pick the top buildable rung: vanilla's lists offered three real choices, all on
+the first entry, and the rule is inferred from matching; it needs a build of our own book. How often the engine re-checks `possible` (inside
+a quarter; not finer). Why three companies were not re-granted in 9.5 years (prosperity, authority or the list's first entry unbuildable,
+for Austria's `basic_weapons` with automotive listed first — not traced). Whether a refresh in later decades, with more companies and less
+authority, re-grants as fast. n = 1, one window, on vanilla.
