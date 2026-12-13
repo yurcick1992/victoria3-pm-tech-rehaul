@@ -486,6 +486,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F338 | The method AI's switch hurdle at 1.10 moves little in ten years (paying non-users switch on +0.3–0.8 points a year, losing users switch off +1.2–2.0; world GDP inside the chaos); the automation batch's yearly readings: adoption is one-way and slow (half-life 9–10 years for strong payers, 22–24 for marginal ones), and the reconstructed score predicts switching weakly (buildings clearing 1.33 switch on at 6–17% a year; many switch-ons are to methods that do not pay; understaffing triples the rate): consistent with `PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1, not established |
 | F339 | Raising the method AI's change chance fivefold or tenfold (`PRODUCTION_METHOD_CHANCE_TO_CHANGE` 0.1 → 0.5, 1.0) barely speeds adoption: paying non-users switch on 0.97–1.6× as often, losing methods gain as much, 1935 paying levels running the method +5.6–6.1 points; world GDP +8.4%, +2.2%, −0.3%, +4.4% (n = 1 each); play time not raised. The chance is not the binding limit; the AI's own evaluation is, and our reconstructed score misses most of it |
 | F340 | The automation batch (automation and transport inputs × 0.75 / 0.5 / 0.25 on `1.2.d6`, n = 4 each): none past the barrier, no hoard; world GDP 0.81× / 1.00× / 0.94× (the canon 0.90×), loss 12.32 / 13.67 / 8.04 (10.19), directional; the contemporary method pays on 19 / 31 / 71% of eligible automation levels (canon 8%) and 27 / 33 / 81% of transport ones (17%), skewed to high technology but, for automation, not to scarce labour; the discount each type needs ranges from none (diesel tractors, electric fencing) to below a quarter (rotary valve engine); adoption lags paying in every arm |
+| F341 | The AI levers retest on `1.2.d7` (n = 1 each, a screen): Kuromi\* (`1.2.d7a`, his AI with our profit-only method AI) 1.59× vanilla 1.15.3, labour out in the USA from 1897 and in Britain, France, Germany by 1927, past the barrier on the USA (pool 2.48 GDP), nothing government-funded starved; `1.2.d7b` (F324's `d6c`) 1.41×, Britain and Germany out of labour, automates 85% of eligible levels; `1.2.d7c` (+ `pf2`) runs the contemporary automation method on 95% of eligible levels in scarce states against 46% in plentiful, no tracked country out of labour, 0.88×; the canon 0.91×. The canon's small arms 6× vanilla's (Germany, one run) |
 
 ---
 
@@ -28959,3 +28960,95 @@ included). Vanilla = vanilla 1.15.3's eight.
    sixth). The arms' extra demand raises staffed levels +20–30% over the canon and built levels +10%; railways stay at 0.41× vanilla's.
 3. **Infrastructure deficits are no worse than vanilla's**, in the canon and every arm: as many states over their infrastructure, a
    smaller summed excess. The arms do not differ from the canon beyond the runs' spread.
+
+## F341 — THE AI LEVERS RETEST ON THE CANON `1.2.d7` (FOUR ARMS × n = 1): KUROMI\* (`1.2.d7a`, KUROMI'S AI WITH OUR PROFIT-ONLY METHOD AI) GROWS A WORLD OF 1.59× VANILLA 1.15.3, RUNS OUT OF LABOUR IN THE USA FROM 1897 AND IN BRITAIN, FRANCE AND GERMANY BY 1927, AND ENDS PAST THE BARRIER ON THE USA (POOL 2.48 GDP) WITHOUT STARVING ADMINISTRATION, THE ARMY OR THE SUPPLY SHIPS; F324'S `d6c` SETTINGS (`1.2.d7b`) 1.41×, BRITAIN AND GERMANY OUT OF LABOUR, NOT PAST; THE SAME + F322'S `pf2` (`1.2.d7c`) AUTOMATES 95% OF ELIGIBLE LEVELS IN LABOUR-SCARCE STATES AGAINST 46% IN PLENTIFUL ONES, AND NO TRACKED COUNTRY EVER RUNS OUT OF LABOUR (0.88×); THE CANON 0.91×. n = 1 EACH: A SCREEN (2026-12-13; session `20261212_225850_g1153-ai-r2`, 4 × 1836–1936, game 1.15.3)
+
+**Batch.** `20261212_225850_g1153-ai-r2` (schedule `g1153_ai_r2.json`), game 1.15.3, 2026-12-12 22:58 → 2026-12-13 10:46, four centuries
+in the order canon, `d7a`, `d7b`, `d7c`, every yearly save and the built mods kept; 4 of 4 usable, no crash, no resume, 101 summaries each.
+An **AI-lever test** (§10.147 item 2): every arm is the material book `1.2.d7` (`3f60249e`), the arms differ only in the AI's ranking of
+options. Read by GDP and how early and deeply labour runs out, with build health beside it; the register's loss is not applied. The arms:
+the canon `1.2.d7`; **Kuromi\*** `1.2.d7a` (`c75b4477`: Kuromi's AI 8.0 merged as in F324's `1.2.d6a`, including his construction target, one
+point per £500 of pool income above £5,000 and the pool-size term at £500 a point, but the canon's method-AI terms (profit 1, produced value
+0, employment 0) in place of his employment term 0.75, by `external_ai.book_defines`); `1.2.d7b` (`51a9d576`) = the canon + F324's `d6c`
+settings (method AI produced value 0.05, employment 0.4, and the T6/T1 building-AI defines); `1.2.d7c` (`6eeb0d1f`) = `d7b` with F322's `pf2`
+(employment 0.04 × the labour-shortage multiplier 150). Reference: vanilla 1.15.3's eight centuries (`20261207_120618_g1153-vanilla8`).
+Error logs: nothing of ours (each run's classes are vanilla 1.15.3's; `d7a`'s one new class, 72 lines of "lawgroup_governance_principles has
+no active law" in April 1840, appears in vanilla runs of August 2026 at 152–335 lines a run, and Kuromi's governance file only injects AI
+enact weights into four existing laws).
+
+| reading (world GDP ÷ vanilla 1.15.3's per-run median; the end = 1932–1936) | canon | `d7a` Kuromi\* | `d7b` | `d7c` |
+|---|---|---|---|---|
+| world GDP at the end · 1886 · 1906 | 0.91 · 0.92 · 0.85 | **1.59** · 1.09 · 1.24 | 1.41 · 0.98 · 1.11 | 0.88 · 0.94 · 0.86 |
+| the barrier: worst member's best ten-year pool ÷ GDP | 0.09 (Germany) | **2.48 (the USA, 1927–36): past** | 0.17 (Britain) | 0.28 (Germany) |
+| members above 0.5 GDP in 1935–36 · shortlist hoard above half its GDP | 0 · 0 | 2 · 0.452 | 1 · 0.007 | 0 · 0 |
+| U\* of the world, 1913 · the end | 63.8% · 48.4% | 49.7% · 31.2% | 55.5% · 38.0% | 63.8% · 55.4% |
+| U\* of the USA | 25.3% · 14.4% | 0.1% · 0.3% | 33.8% · 20.3% | 37.1% · 28.6% |
+| U\* of Britain | 34.8% · 5.2% | 6.6% · 1.4% | 10.2% · 0.0% | 31.1% · 19.0% |
+| U\* of Germany | 51.0% · 32.0% | 46.5% · 0.1% | 4.2% · 0.3% | 37.3% · 25.8% |
+| tracked countries under 5% U\* for good (year) | Britain 1934 | the USA 1897, Britain 1915, France 1920, Germany 1927, the Netherlands 1924 | Germany 1912, Britain 1918, Belgium 1919, the Netherlands 1932 | none |
+| productive workers per head (W), world ÷ vanilla | 0.80 | 1.04 | 0.95 | 0.70 |
+| industry-output prices 1935 ÷ 1900 (vanilla 0.94) | 0.84 | 0.75 | 0.75 | 0.93 |
+| tier-3 share of tiered manufacturing workers | 29.1% | 41.4% | 39.9% | 31.9% |
+| eligible levels running an automation method, 1935, world · shortlist | 54% · 60% | 77% · 84% | 85% · 89% | 66% · 76% |
+| … a transport method, world · shortlist | 39% · 62% | 61% · 78% | 73% · 95% | 57% · 77% |
+| the contemporary automation method running, scarce · plentiful states, 1913 | 39% · 25% | 70% · 44% | 90% · 73% | **97% · 36%** |
+| … 1935 | 48% · 39% | 78% · 48% | 93% · 74% | **95% · 46%** |
+| construction-sector levels, world 1936 (vanilla 2,565) | 3,366 | 8,973 | 5,327 | 3,667 |
+| government administration · university levels, world 1936 | 3,335 · 1,058 | 3,814 · 2,506 | 4,153 · 1,427 | 3,181 · 1,188 |
+| battalions, world 1936 | 12,383 | 15,575 | 13,826 | 12,232 |
+| Britain's available supply ships at the end | 13,107 | 18,645 | 1,407 | 22,212 |
+| technologies held at the end: Britain · the USA · Germany | 165 · 166 · 162 | 163 · 156 · 164 | 165 · 165 · 165 | 163 · 162 · 163 |
+| play time (cluster 1, not alternated with vanilla: directional) | 157.3 min | 199.8 min | 188.8 min | 150.2 min |
+
+Readers: `criteria.mjs --consensus all` (barrier, U\*, hoard, prices, tiers), `automation_pays.mjs` (adoption shares, `--mod mod_sched_canon`
+for every arm: the four books carry the same methods), `automation_by_type.mjs` on the kept saves of 1880 / 1900 / 1913 / 1935 (state labour
+scarce < 3%, plentiful ≥ 10%), `tech_census.mjs`, `supply_ships.mjs`, `health.mjs`, `start_fidelity.mjs`, `wall_clusters.mjs`; building levels
+summed from the summaries.
+
+1. **Kuromi\* builds by far the most, and nothing government-funded pays for it.** With his construction target and our method AI the
+   world builds 2.7× the canon's construction sectors by 1936 (3.5× vanilla's), and reaches 1.59× vanilla's GDP, rising every decade from
+   1886 (1.09×). Its administrations, universities (2.4× the canon's), battalions and Britain's supply ships all end above the canon's. Labour
+   runs out first in the USA (under 5% U\* from 1897, 0.1% in 1913), then Britain, France and Germany; the USA's pool then climbs to 2.48 of
+   its GDP over 1927–36, so the run is past the barrier: every other reading of it is unreliable (§3.2 point 4). F324's merged Kuromi
+   (`d6a`, his employment term 0.75) ended at the canon's GDP on `1.2.d5.2`, and its method AI was named the brake there; this run is
+   consistent with that, n = 1. **Against the predictions:** automation was predicted modest without his employment term; it is not: 77% of
+   eligible levels run an automation method in 1935 (the canon 54%), though skewed to scarce labour (78% against 48% of the contemporary
+   method). His fewer administrations do not recur (3,814 against the canon's 3,335). The predicted "no arm past the barrier" fails on it.
+2. **`d7b` is the second-largest economy (1.41×) and automates nearly everything** (85% of eligible levels, 74% of the contemporary method
+   even in plentiful states). Britain and Germany run out of labour (Germany from 1912), without a hoard (0.17). Its manufacturing levels
+   run their automation method where it loses as much as where it pays (Britain, the USA, Germany: 95–100% of losing levels in 1910–35).
+   Britain's supply ships end near zero (1,407; the USA 20, France 18 of the pool available). Predicted the largest economy: second.
+3. **`d7c` does what F322 designed `pf2` to do**: the contemporary automation method runs on 93–97% of eligible levels in labour-scarce
+   states from 1880 to 1935 and on 20–46% in plentiful ones, the widest gap of any arm (the canon 48% against 39% in 1935). It holds labour
+   back: no tracked country ever falls under 5% U\* for good, W is the lowest of the four (0.70×), industry prices barely fall (0.93), and the
+   world ends at 0.88×. Predicted (plentiful-state automation near the canon's, scarce-state at or above `d7b`'s): held.
+4. **The canon** ends at 0.91×, as predicted (0.90–1.0), Britain under 5% U\* only from 1934.
+5. **By the AI-lever test's own measure** (more GDP, labour used up earlier and deeper, nothing starved), Kuromi\* ranks first and `d7b`
+   second; `d7c` and the canon leave labour idle. A hoard where labour has run out is a defect of the material book, not of the AI that
+   found every use the book offers (§10.147 item 3): if Kuromi\*'s ranking is taken up, the book has to absorb its capital. What that would
+   take is not read here.
+
+**Goal tiers 2 and 3** (proposed outcomes for the user to rule):
+- *The 1836 start* (`start_fidelity.mjs`): every arm trips (b) on porcelain in the French, Austrian and American markets (and the Prussian in
+  `d7a` and `d7b`) and on luxury clothes in the Persian market, the standing D1 trips (§10.146.8, leaning to a later rework, not ruled);
+  the canon and `d7a` also trip on dye in the Austrian market (0.79% of its buy-order value, £5,039 a week at base prices; proposed: watch,
+  n = 1 each). The canon's run trips (a), world GDP +5.9% in 1837 (£445.2M against vanilla's 415.8–434.6M); no earlier canon reading of
+  `1.2.d6` tripped it, so proposed: watch at n = 1.
+- *Build health* (`health.mjs`, 6 / 11 / 5 / 5 violations): the missing late military units and ships in every arm (trench and squad
+  infantry, high-tier marines, dreadnoughts; in `d7a` also siege artillery, destroyers and protected cruisers), the military lag the planned
+  military-tree boost addresses (work order item 6, D3). **The canon's small arms**: world output 5.27× / 5.98× vanilla's in 1926 / 1936
+  (`1.2.d6`'s seven runs 1.74× in 1936): Germany makes 95% of it (205,000 a week from 375 levels of the Bolt-Action Rifles rung), selling at
+  0.30 of base with sell orders twice its buy orders; one run, so proposed: watch, and trace if it recurs. The canon's rubber plantations
+  0.13–0.23× vanilla's in 1896–1916 (proposed: watch). `d7a` and `d7b`: construction sectors 2–3.5× vanilla's and manufacturing's share of
+  value added +11 / +16 points (the top ten), what a heavier builder does (proposed: re-reference if either is taken up); `d7a`'s live pop
+  objects 1.15× vanilla's and its play time 1.27× the canon's (n = 1, not alternated): a performance cost to measure on an alternating batch
+  before it ships. `d7c`: fertilizer output 0.21–0.24× vanilla's from 1926 and luxury furniture 4–5× in 1886–96 (proposed: watch).
+- *The technology census*: the majors hold 156–166 technologies in every arm; the USA under Kuromi\* 156 (its entries supply 29% of its
+  acquisitions' base cost against the canon's 66%), consistent with F324's reading that automation cuts the industry employment the
+  entries count, not traced.
+
+*What it does NOT say.* Anything at n > 1: one run per arm, and the canon's runs of `1.2.d3` alone spread 0.62–1.13× (F305), so only
+gaps as large as Kuromi\*'s (no canon run of any 1.2 book has reached 1.5×) and `d7c`'s scarce-against-plentiful split (a mechanism, read
+per state) are more than direction. Jobs cut by labour-saving methods (F324's measure) not computed. Misplaced capital, the red flags and
+the ledger not read. The play-time ratios are within one session but not against a same-days vanilla. Why Kuromi\*'s method defines other
+than the employment term (base value 300, the output penalties, stickiness) still automate 77% of eligible levels is not traced.
