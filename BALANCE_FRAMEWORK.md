@@ -120,7 +120,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior, Yogyakarta, Mysore and Bahrain weekly secessions each counted as one | in force; built (X1–X3 applied since 2026-12-11, X4 since 2026-12-12); the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 | 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
-| 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); a refresh of granted charters asked for AI only, only when the next tier is available, and cheap — designed, not ruled | in force; nothing built | here |
+| 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry companies, manufacturing) ruled the same day | in force; built as the book `1.2.d8` (`6299b8ac`), not canonised, not measured | here |
 
 ---
 
@@ -7642,3 +7642,13 @@ conditions: (1) AI only, and only when the next tier is actually available; (2) 
 design in reply (a proposal): the hook `on_acquired_technology` (no pulse), AI countries only, firing once per technology of a non-first
 manufacturing rung; a timed country variable per industry read by `industry_charter.possible` behind one cheap guard; companies whose
 additional industries are that one industry only.
+
+**Ruled the same day** (the user: *"Yes, build it as 1.2.d8"*): the refresh as designed, in the book **`1.2.d8`** = `1.2.d7` +
+`company_extension_order: "top_first"` + `charter_refresh: { days: 90, industries: "manufacturing" }` (`node tools/make_charter_config.mjs
+--base config/mod_config.1.2.d7.json --name 1.2.d8`, record `_charter_variant`; sha256 `6299b8ac09adf02b9695`, the tree twin `1.2.d7`'s
+`c7698b333811876d2d49`; by field diff nothing else moves but `_debug_version`). Built and linted 2026-12-13 into `mod_d8` (not deployed): 136
+extension lists reordered; the refresh on 19 technologies over 10 industries (art academy, artillery, automotive, explosives, fertilizer, motor,
+munition, steel, textile, tooling) for 38 single-industry companies; 52 companies listing several industries with a manufacturing one and 48
+with deposits only left alone; 6 technologies declined, no single-industry company (bolt-action rifles, repeaters, rifling, crystal glass,
+continuous web processing, plastics). Against a build of `1.2.d7` the company files differ only in the order of list entries. The 90 days are
+the window the probe proved; a shorter one is unmeasured. Not canonised (the user's call); not measured.

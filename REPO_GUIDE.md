@@ -202,6 +202,8 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `secondary_goods_override` {pm: {line: value}} | hand values for a minted secondary (the bloc canning at 85) | emit_secondaries |
 | `vanilla_value_overrides` [{file, block, key, vanilla, value, why}] | one vanilla line changed in place; throws if vanilla moved (the four flat research adds ×1/3) | emit_value_overrides |
 | `company_target_gate` | `false`; the opt-in best-rung gate on company construction targets (F100) | emit_companies |
+| `company_extension_order` | absent = `lowest_first`; `top_first` from `1.2.d8`: tiered chains highest tier first in `extension_building_types` (§10.153) | emit_companies |
+| `charter_refresh` | absent = none; `{ days, industries: "manufacturing" }` from `1.2.d8`: the AI's charter refresh on `on_acquired_technology` (§10.153) | emit_companies |
 
 Provenance records (never emitted; several are re-derived by `lint_tier_eras.mjs`): `_comment`, `_canon` (stale, above), `_ab` (the A/B
 generator's flags and `command`; L31 recomputes output, inputs, cost and ai_value from it), `_variant`, `_trade_variant`, `_dams_variant`,
@@ -1005,6 +1007,13 @@ stale output except under `common/history`, which an emitter writing there must 
   prosperity `building_<anchor>_throughput_add` lines one per rung, `ai_construction_targets` duplicated per rung). Emits only changed files + the additive `zzz_pm_rehaul_company_modifiers.txt`
   declaring a `building_<key>_throughput_add` type per rung key (vanilla hand-enumerates them) + loc. Craft and merged keys leave every list
   (a survivor throws with file:line). `company_target_gate: true` (opt-in, off) gates targets below the best unlocked rung (no effect, F100).
+  From `1.2.d8` (§10.153, F342): `company_extension_order: "top_first"` writes each tiered chain highest tier first in `extension_building_types`
+  (deposits included; the order between industries and `building_types` untouched; a length change throws), and `charter_refresh` emits the
+  AI's charter refresh: a copy of vanilla's `00_company_charter_types.txt` with a `possible` on `industry_charter` that fails while the owner
+  (AI only) carries `pmr_chr_<industry>`, set for `days` by `zzz_pm_rehaul_charter_refresh.txt` on `on_acquired_technology` when a country first
+  gains the technology of a manufacturing rung above its industry's first, for companies whose additional industries are that one industry
+  (technologies held at game start marked without a refresh; logs `PMR_CHARTER_REFRESH|…`; prints the companies left alone and the technologies
+  declined). Absent fields = the old order and no refresh.
   Status: current (build step). Traps: where shipyards are tiered (two industries, one vanilla building), `building_shipyard` maps to both chains. Refs: F77.
 - **`tools/emit_goods.mjs`** — `goods_traded_quantity` {good: n} → whole-file `common/goods/00_goods.txt` with only those lines changed (annotated
   with vanilla's value); every other line and the goods order (save indices depend on it) stay vanilla's. Throws on an unknown, `local` or
@@ -1106,6 +1115,9 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
 
 - **`tools/make_automation_inputs_config.mjs`** `--base <book> --name <name> [--mult m] [--by-type '<json>'] [--ruling "…"]` (2026-12-10): the base
   book plus `automation_inputs`, with its tree twin; the record `_automation_inputs_variant`. Never overwrites a book.
+- **`tools/make_charter_config.mjs`** `--base <book> --name <name> [--order top_first] [--refresh-days 90] [--no-refresh] [--ruling "…"]`
+  (2026-12-13, §10.153): the base book plus `company_extension_order` and `charter_refresh: { days, industries: "manufacturing" }`, with its
+  tree twin; the record `_charter_variant`. Never overwrites a book. Made `1.2.d8` from `1.2.d7`.
 - **`tools/make_wage_target_config.mjs`** `--base <book> --name <name> --by-tier t0,t1,t2,t3` (2026-12-09, the wage rework's lever D): the
   base book plus the top-level key `pm_wage_target`: every main method of the seventeen manufacturing industries (lib_industries.mjs; merged
   rungs and crafts included) gets the value of its rung's tier (0 writes nothing), which build.ps1 emits as `unscaled = {

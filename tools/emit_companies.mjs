@@ -107,6 +107,18 @@ for (const [id, keys] of chains) {
 // to cut ROSE 0.73M→1.17M. The user's own pre-declared criterion ("if companies won't form or expand,
 // the cure is worse than the disease") applies; the mechanism is unproven either way at n=1, so the
 // gate stays available for a controlled test and ships in nothing by default.
+// ⭐ THE ORDER OF A COMPANY'S ADDITIONAL INDUSTRIES (BALANCE_FRAMEWORK §10.153, user-ruled 2026-12-13): an AI company's Industry Rights
+// charter takes the FIRST entry of its extension_building_types that its owner can build, and never revisits it (FINDINGS F342: 197 of
+// 197 datable vanilla picks). Listing a chain lowest rung first therefore put every AI charter on an industry's oldest building rung.
+// `company_extension_order: "top_first"` (from the book 1.2.d8) writes each tiered chain highest tier first inside
+// extension_building_types, deposits included; vanilla's order BETWEEN industries and the companies' own building_types are untouched.
+// Absent (every book before 1.2.d8) = the old order, lowest first.
+const EXT_ORDER = CFG.company_extension_order ?? 'lowest_first';
+if (!['lowest_first', 'top_first'].includes(EXT_ORDER)) throw new Error(`emit_companies: company_extension_order "${EXT_ORDER}" is not lowest_first or top_first`);
+const keyEra = new Map();
+for (const ind of CFG.industries) { if (ind.disabled) continue; for (const t of ind.tiers || []) keyEra.set(t.key, t.era ?? 0); }
+const extLists = new Map();           // company -> its final extension_building_types tokens (every company with a list, emitted or not)
+
 const GATE = CFG.company_target_gate === true;
 const nextTech = new Map();          // tier key -> the technology of the rung above it
 if (GATE) for (const ind of CFG.industries) {
@@ -210,7 +222,7 @@ for (const f of readdirSync(CDIR).sort()) {
       for (const t of tokens) if (!/^building_[a-z0-9_]+$/.test(t))
         throw new Error(`emit_companies: token "${t}" in a ${lb[1]} list of ${curCompany} (${f}) is not a building key - a comment or stray token leaked into the list.`);
       const seen = new Set(tokens.map(t => resolveKey(t) || t));
-      const outTokens = [];
+      let outTokens = [];
       let expanded = false;
       for (const t of tokens) {
         const k = resolveKey(t);
@@ -218,6 +230,23 @@ for (const f of readdirSync(CDIR).sort()) {
         else outTokens.push(t);
         if (k) for (const c of expand.get(k)) if (!seen.has(c)) { seen.add(c); outTokens.push(c); expanded = true; counts.listTokens++; }
       }
+      if (lb[1] === 'extension_building_types' && EXT_ORDER === 'top_first') {
+        // each tiered chain highest tier first, at the spot of its first rung in the list; untiered entries and the order between
+        // industries stay where they were (§10.153). A chain is recognised by membership of one expand() set.
+        const top = [], placed = new Set();
+        for (const t of outTokens) {
+          if (placed.has(t)) continue;
+          const k = resolveKey(t);
+          if (!k) { top.push(t); placed.add(t); continue; }
+          const chain = expand.get(k).filter(c => outTokens.includes(c));
+          const sorted = [...chain].sort((a, b) => (keyEra.get(b) ?? 0) - (keyEra.get(a) ?? 0));
+          for (const c of sorted) if (!placed.has(c)) { top.push(c); placed.add(c); }
+        }
+        if (top.length !== outTokens.length) throw new Error(`emit_companies: top_first reordering of ${curCompany}'s extension list changed its length (${outTokens.length} -> ${top.length})`);
+        if (top.join(' ') !== outTokens.join(' ')) { counts.topFirstLists = (counts.topFirstLists || 0) + 1; expanded = true; }
+        outTokens = top;
+      }
+      if (lb[1] === 'extension_building_types') extLists.set(curCompany, outTokens);
       out.push(blockLines[0]);
       for (const t of outTokens) out.push(indent + '\t' + t);
       out.push(blockLines[blockLines.length - 1]);
@@ -403,7 +432,102 @@ for (const lang of LANGS) {
   W(`localization/${lang}/replace/zzz_pm_rehaul_companies_l_${lang}.yml`, lines.join('\n') + '\n');
 }
 
+// ---------------------------------------------------------------- the AI's charter refresh (BALANCE_FRAMEWORK §10.153, book 1.2.d8)
+// A granted charter is never revisited (F342), so a top-first list reaches only NEW grants. The one native lever is the charter
+// type's `possible`, which the engine re-checks against charters already held: failing, it removes them (the probe 20261213_135135,
+// 21 -> 0 within a quarter), and the AI grants again on its first available entry (18 of 21, 13 within the next quarter), every
+// company-held level kept. No script effect grants or revokes a charter and no trigger reads the building a charter names, so:
+//   - the hook is `on_acquired_technology` (no pulse): when an AI country first acquires the technology of a manufacturing rung ABOVE
+//     its industry's first building rung, it carries pmr_chr_<industry> (and the guard pmr_chr_any) for `days`;
+//   - industry_charter.possible fails, while that lasts, for the country's companies whose additional industries are that ONE industry
+//     (their charter, if any, can only be on it, so the refresh can only move it up); a company listing several industries is left
+//     alone (its charter cannot be told apart, and a refresh could switch industry instead of upgrading);
+//   - deposits are left out; players are left out (is_player = no in both the hook and the trigger);
+//   - technologies held at game start are marked without a refresh (on_game_started_after_lobby).
+// Cost: per technology acquired, one has_variable + has_technology_researched pair per refresh technology; the possible trigger reads one
+// owner variable first and stops there outside a country's refresh window.
+const CR = CFG.charter_refresh;
+if (CR !== undefined && CR !== null) {
+  const extra = Object.keys(CR).filter(k => !['days', 'industries'].includes(k));
+  if (extra.length) throw new Error(`emit_companies: charter_refresh has unknown field(s) ${extra.join(', ')}`);
+  if (!Number.isInteger(CR.days) || CR.days < 1 || CR.days > 365) throw new Error(`emit_companies: charter_refresh.days must be an integer 1-365 (got ${CR.days})`);
+  if (CR.industries !== 'manufacturing') throw new Error(`emit_companies: charter_refresh.industries must be "manufacturing" (got ${CR.industries})`);
+  // building key -> industry id (building rungs only), and the refresh technologies per manufacturing industry
+  const keyInd = new Map(), manuf = new Set(), techInds = new Map();
+  for (const ind of CFG.industries) {
+    if (ind.disabled) continue;
+    const b = (ind.tiers || []).filter(t => !t.craft && !t.method_of);
+    for (const t of b) keyInd.set(t.key, ind.id);
+    if (ind.deposit || !b.length) continue;
+    manuf.add(ind.id);
+    const first = Math.min(...b.map(t => t.era ?? 0));
+    for (const t of b) if ((t.era ?? 0) > first) {
+      if (!t.tech) throw new Error(`emit_companies: charter_refresh: rung ${t.key} above ${ind.id}'s first has no technology`);
+      if (!techInds.has(t.tech)) techInds.set(t.tech, new Set());
+      techInds.get(t.tech).add(ind.id);
+    }
+  }
+  // the companies whose additional industries are exactly one manufacturing industry
+  const cos = new Map(); const multi = [], other = [];
+  for (const [co, toks] of extLists) {
+    const inds = new Set(toks.map(t => keyInd.get(resolveKey(t) || t) || 'untiered'));
+    if (inds.size === 1 && manuf.has([...inds][0])) { const i = [...inds][0]; if (!cos.has(i)) cos.set(i, []); cos.get(i).push(co); }
+    else if ([...inds].some(i => i !== 'untiered')) ([...inds].some(i => manuf.has(i)) ? multi : other).push(co);
+  }
+  for (const v of cos.values()) v.sort();
+  // technologies whose industries have no single-industry company refresh nothing: declined, and printed
+  const declinedTechs = [];
+  for (const [tech, inds] of [...techInds]) { for (const i of [...inds]) if (!cos.has(i)) inds.delete(i); if (!inds.size) { techInds.delete(tech); declinedTechs.push(tech); } }
+  if (!techInds.size) throw new Error('emit_companies: charter_refresh found no technology with a single-industry company to refresh - nothing to emit');
+  const T = '\t';
+  // 1) industry_charter.possible, in a copy of vanilla's charter types (owned only by a book that sets charter_refresh)
+  const crel = 'common/company_charter_types/00_company_charter_types.txt';
+  let ctext = stripBom(readFileSync(join(GAME, crel), 'utf8'));
+  const im = /^industry_charter\s*=\s*\{/m.exec(ctext);
+  if (!im) throw new Error(`emit_companies: charter_refresh: no industry_charter in vanilla ${crel}`);
+  let d = 0, e = ctext.indexOf('{', im.index);
+  for (; e < ctext.length; e++) { if (ctext[e] === '{') d++; else if (ctext[e] === '}' && --d === 0) break; }
+  const body = ctext.slice(im.index, e + 1);
+  if (/(^|\s)possible\s*=/.test(body.replace(/#[^\n]*/g, ''))) throw new Error('emit_companies: charter_refresh: vanilla industry_charter now has a possible block of its own - merge it into the refresh trigger rather than replacing it');
+  const tl = /\n(\s*)type\s*=\s*industry[^\n]*\n/.exec(body);
+  if (!tl) throw new Error('emit_companies: charter_refresh: industry_charter has no `type = industry` line');
+  const ind = tl[1];
+  const ors = [...cos.keys()].filter(i => [...techInds.values()].some(s => s.has(i))).sort().map(i =>
+    `${ind}${T}${T}${T}${T}AND = {\n${ind}${T}${T}${T}${T}${T}owner ?= { has_variable = pmr_chr_${i} }\n${ind}${T}${T}${T}${T}${T}OR = {\n` +
+    cos.get(i).map(c => `${ind}${T}${T}${T}${T}${T}${T}is_company_type = company_type:${c}`).join('\n') + `\n${ind}${T}${T}${T}${T}${T}}\n${ind}${T}${T}${T}${T}}`).join('\n');
+  const possible = `${ind}possible = { # PM & Tech Rehaul §10.153: the AI's charter refresh (tools/emit_companies.mjs)\n${ind}${T}NOT = {\n${ind}${T}${T}AND = {\n` +
+    `${ind}${T}${T}${T}owner ?= { is_player = no has_variable = pmr_chr_any }\n${ind}${T}${T}${T}OR = {\n${ors}\n${ind}${T}${T}${T}}\n${ind}${T}${T}}\n${ind}${T}}\n${ind}}\n`;
+  const nbody = body.slice(0, tl.index + tl[0].length) + '\n' + possible + body.slice(tl.index + tl[0].length);
+  ctext = ctext.slice(0, im.index) + nbody + ctext.slice(e + 1);
+  if ((ctext.match(/§10\.153: the AI's charter refresh/g) || []).length !== 1) throw new Error('emit_companies: charter_refresh: the possible block was not inserted exactly once');
+  W(crel, `# PM & Tech Rehaul: vanilla's file with one possible block added to industry_charter (§10.153, tools/emit_companies.mjs)\n` + ctext);
+  // 2) the hook
+  const techs = [...techInds.keys()].sort();
+  const marks = techs.map(t => `${T}${T}${T}if = { limit = { has_technology_researched = ${t} } set_variable = pmr_chs_${t} }`).join('\n');
+  const fires = techs.map(t => {
+    const is = [...techInds.get(t)].sort();
+    return `${T}${T}if = {\n${T}${T}${T}limit = { NOT = { has_variable = pmr_chs_${t} } has_technology_researched = ${t} }\n${T}${T}${T}set_variable = pmr_chs_${t}\n` +
+      `${T}${T}${T}if = {\n${T}${T}${T}${T}limit = { is_player = no }\n` +
+      is.map(i => `${T}${T}${T}${T}set_variable = { name = pmr_chr_${i} value = yes days = ${CR.days} }`).join('\n') + '\n' +
+      `${T}${T}${T}${T}set_variable = { name = pmr_chr_any value = yes days = ${CR.days} }\n` +
+      `${T}${T}${T}${T}debug_log = "PMR_CHARTER_REFRESH|${is.join(',')}|${t}|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n` +
+      `${T}${T}${T}}\n${T}${T}}`;
+  }).join('\n');
+  W('common/on_actions/zzz_pm_rehaul_charter_refresh.txt',
+    `# AUTO-GENERATED by tools/emit_companies.mjs - do not edit by hand. BALANCE_FRAMEWORK §10.153: the AI's charter refresh.\n` +
+    `# Named on_actions only (L22). ${techs.length} technologies, ${CR.days} days.\n` +
+    `on_acquired_technology = {\n${T}on_actions = { pmr_charter_refresh }\n}\n\non_game_started_after_lobby = {\n${T}on_actions = { pmr_charter_refresh_start }\n}\n\n` +
+    `pmr_charter_refresh_start = {\n${T}effect = {\n${T}${T}every_country = {\n${marks}\n${T}${T}}\n` +
+    `${T}${T}debug_log = "PMR_CHARTER_REFRESH|START|${techs.length} technologies marked where held|[TimeKeeper.GetCurrentDate.GetString]"\n${T}}\n}\n\n` +
+    `pmr_charter_refresh = {\n${T}effect = {\n${fires}\n${T}}\n}\n`);
+  const nCo = [...cos.entries()].filter(([i]) => [...techInds.values()].some(s => s.has(i))).reduce((a, [, v]) => a + v.length, 0);
+  console.log(`emit_companies: charter refresh (${CR.days} days, AI only): ${techs.length} technologies over ${[...new Set([...techInds.values()].flatMap(s => [...s]))].length} industries, ` +
+    `${nCo} single-industry companies; left alone: ${multi.length} companies listing several industries with a manufacturing one, ${other.length} with deposits only` +
+    (declinedTechs.length ? `; declined (no single-industry company): ${declinedTechs.sort().join(' ')}` : ''));
+}
+
 console.log(`emit_companies: ${counts.files} company files rewritten, ${counts.companies.size} companies touched; ` +
+  (EXT_ORDER === 'top_first' ? `extension lists top-first: ${counts.topFirstLists || 0} reordered; ` : '') +
   `+${counts.listTokens} list tokens, ${counts.orWraps} OR-wrapped triggers, ${counts.levelsWraps || 0} levels-in-region tests per rung, ${counts.prosperity} prosperity lines expanded, ` +
   `+${counts.aiTargets} ai_construction_targets entries (${counts.gatedTargets || 0} gated to the best unlocked rung); ${neededModTypes.size} new modifier types, ${locKeys} en loc keys x ${LANGS.length} languages.` +
   (EXCLUDE.size ? ` Craft and merged rungs kept out of every company: ${EXCLUDE.size} key(s), ${counts.craftDropped || 0} reference(s) dropped or re-pointed.` : ''));

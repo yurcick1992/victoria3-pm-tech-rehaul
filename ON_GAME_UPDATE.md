@@ -205,6 +205,14 @@ none owned by a book without the fields that ask for them:
 - *Breaks:* throws on a no-op transform, a mapped key in an unhandled context, or a missing anchor modifier type. Engine-side and unchecked: the five
   charter types and the formation rules (the technology for one listed building type, 5 levels in one state).
 - *Check:* the line `emit_companies: N company files rewritten, M companies touched` against the last build.
+- *From the book `1.2.d8` (§10.153):* `company_extension_order: "top_first"` writes each tiered chain highest tier first in
+  `extension_building_types`, resting on the premise that an AI company's Industry Rights charter takes the first entry its owner can build and
+  is never revisited (F342, vanilla 1.15.3, 197 of 197) — re-read it after a patch that touches companies or charters (the probe overlay
+  `charter_refresh` and the readers of F342). `charter_refresh` owns **`common/company_charter_types/00_company_charter_types.txt`**
+  (vanilla's file, one `possible` block added to `industry_charter`; throws if vanilla gives that charter a `possible` of its own) and appends
+  to `on_acquired_technology` and `on_game_started_after_lobby` (`zzz_pm_rehaul_charter_refresh.txt`); it rests on the engine re-checking a
+  charter type's `possible` against held charters (`CheckCompanyChartersPossible`, the probe `20261213_135135`). *Check:* the line
+  `emit_companies: charter refresh (… days, AI only): N technologies over M industries, K single-industry companies`.
 
 **`common/goods/00_goods.txt`** — `emit_goods.mjs`.
 - *What:* the `traded_quantity` of 35 goods (`goods_traded_quantity`, the five-class rule of §10.88, F159). Every other byte is vanilla's, including
