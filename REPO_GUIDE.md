@@ -834,6 +834,8 @@ stale output except under `common/history`, which an emitter writing there must 
 - **`tools/emit_ai_construction.mjs`** `<modDir> <config> [--debug | --check]` — the term on the investment pool's size in the AI's construction target
   (`ai_construction.pool_size_term`; `make_book12.mjs --pool-term 78`, §10.135). Edits the owned `ai_strategies/00_default_strategy.txt` after `emit_vanilla_refs`;
   `--debug` adds the yearly `PMR_POOL|country|date|pool|gdp|term` debug line (great powers and every country the term acts on); `--check` is the build lint.
+  A book naming `ai_construction.income_term` without an `external_ai` (2026-12-13, `1.2.d8c`) gets vanilla's pool-income term (minus 7,500, over
+  750) rewritten to its own numbers by this emitter, matched exactly once; `--check` then expects that text.
 - **`tools/emit_external_ai.mjs`** `<modDir> <config> --stage base --base-dir <dir>` | `--stage post` (2026-12-02; the book `1.2.d6a`) — merges a
   third-party AI mod into our build when the book carries `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} (Kuromi's AI 8.0 from
   the frozen copy `C:/claude-code/kuromi_ai_8.0`). Verifies the copy's layout fingerprint. **Base stage** (before the emitters): writes the mod's
@@ -1125,10 +1127,12 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
   copied; the record `_wage_target_variant`. Refuses a base that already carries the key and an existing output (a named book is a record).
   `recipe_probe_diff.mjs` allows the key (BALANCE_FRAMEWORK §10.118.5). Probe books `1.2.d6-wt15` (0 / 0.15 / 0.30 / 0.45) and `1.2.d6-wt30`
   (0 / 0.30 / 0.60 / 0.90).
-- **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|kuromi|kuromi_star --name <1.2.dNx[-p<label>]> [--overlay <json>]
+- **`tools/make_ai_variant_config.mjs`** `--base <book> --variant t6half|t6half_pm5|t6half_pm5_kbuild|kuromi|kuromi_star --name <1.2.dNx[-p<label>]> [--overlay <json>]
   [--labour-mult <m>] [--group-ai <number|script>]` (2026-12-02): the AI-approach books of mod 1.2 — the base book with one AI approach laid
   over it, the tree twin copied, the record `_ai_variant_variant`. `t6half` = the 14 non-method NAI defines of
   `tools/testbed/overlays/vanilla_pm_profit_t6_half.json` (1.2.d6b); `t6half_pm5` = that + PRODUCED_VALUE 0.05 and EMPLOYMENT_CHANGE 0.4 (1.2.d6c);
+  `t6half_pm5_kbuild` = that + Kuromi's construction target alone, `ai_construction.income_term` minus 5,000 over 500 and the pool-size term at
+  500 a point, no `external_ai` (2026-12-13, 1.2.d8c);
   `kuromi` = Kuromi's AI 8.0 through `external_ai` (emit_external_ai.mjs), the three method-AI defines dropped, the pool-size term at his £500 rate
   (1.2.d6a); `kuromi_star` = Kuromi* (2026-12-12): `kuromi` with our three method-AI defines kept and his employment term removed through
   `external_ai.book_defines` (1.2.d7a); `--labour-mult` = `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_NO_AVAILABLE_LABOR_MULT` (1.2.d6d: 15, F321); `--group-ai` = `pm_ai_value_groups`;
