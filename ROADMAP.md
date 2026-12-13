@@ -68,7 +68,9 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    canon, Kuromi\* (`1.2.d7a`: Kuromi's AI with our method AI's terms), F324's `d6c` settings (`1.2.d7b`) and the same + F322's `pf2`
    (`1.2.d7c`); session `20261212_225850_g1153-ai-r2` (BACKLOG D). **Read 2026-12-13 (F341):** world GDP 0.91 / 1.59 / 1.41 / 0.88×
    vanilla 1.15.3; Kuromi\* runs out of labour earliest and ends past the barrier on the USA's hoard, `d7c` holds labour back by automating
-   in scarce states only. Next: the user picks the AI to carry forward and whether to confirm it at higher n.
+   in scarce states only. **Next (ruled 2026-12-13):** a third round, four arms × n = 1 on the new baseline book: `d7b` again, `d7b` with
+   the employment term 0.2, `d7b` + Kuromi's construction target, Kuromi\* again (BACKLOG D); past the barrier counts in an AI arm's
+   favour (§10.147 item 3).
 8. The calibration (below, "Order").
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.

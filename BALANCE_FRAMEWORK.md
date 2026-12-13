@@ -7427,7 +7427,9 @@ points here. Nothing in this section is new: it is the record catching up.
    earlier is a reasonably reliable sign of its high quality (although there are automation caveats). We want the recipes and other
    material levers to make an AI unlikely to do so, but AI levers should absolutely try to get the maximum out of all material levers."*).
    Only profitable, staffable options the AI passed over are its fault; labour freed by money-losing automation is not quality (F319's
-   second addendum).
+   second addendum). Restated for the barrier (the user, 2026-12-13, on F341's Kuromi\* arm: *"Being past the barrier is actually a good
+   thing for an AI lever. It's a recipe problem, not AI's."*): in an AI-lever test, an arm past the barrier counts in its favour; the
+   barrier's validity rule (§3.2 point 4) governs the material iterations, not the choice between AI levers.
 4. **The method AI should automate where labour is short, not where it is plentiful** (the user, 2026-12-02: *"I want the AI to actually
    choose automation when short on labour"*): automation that loses at building level and gains the state nothing (free labour) is not
    chosen, unlike vanilla; automation that loses at building level but gains the state (labour short) is chosen, unless it leads to input
