@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-13 | the charter refresh named the Russo-Baltic Wagon Factory `baltic_wagon_factory`: the company parser stopped at a hyphen | build/emitters | live | emit_companies.mjs openerRe; fix queued until the round-3 batch ends |
 | 2026-12-12 | the Russian literature bars' rewritten conditions kept vanilla's hand-written tooltip lines, naming the t0 academy and a 50% share the mod dropped | build/emitters | live | emit_vanilla_refs.mjs rlitBarLoc; TIER_REFERENCE_AUDIT A79 |
 | 2026-11-28 | the engines of 17 factory power lines were written into the state pollution block, where the game drops a goods input without a word | build/emitters | live | emit_secondaries.mjs toEngines; landmine L59 |
 | 2026-11-27 | the scheduler died silently (looking hung) in the book-parent probe check when the probe writer printed to stderr | testbed | live | lib_same_book.ps1 Add-DefinesProbeFile; any `& native 2>$null` under Stop |
@@ -152,6 +153,30 @@ appended oldest first after the July ones); no entry's text changed.
    writing.** Every non-ASCII round trip through a tool is a silent corruption risk that reproduces only
    here — read with `-Encoding UTF8`, write with `[IO.File]::WriteAllText(..., UTF8Encoding($false))`,
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
+
+---
+
+## 2026-12-13 — the charter refresh named the Russo-Baltic Wagon Factory `baltic_wagon_factory`: the company parser stopped at a hyphen
+
+**Symptom.** The first run of the round-3 AI batch (`20261213_174925_g1153-ai-r3`, run 1, the canon `1.2.d8`) logged once at load
+`Invalid database object key 'baltic_wagon_factory' file location: common/company_charter_types/00_company_charter_types.txt:171`. The
+line is in the charter refresh's `possible` trigger (§10.153), in the motor industry's list of single-industry companies.
+
+**Root cause.** `emit_companies.mjs` names the company it is inside by the block opener regex `([A-Za-z_0-9.:]+)\s*=\s*\{`, which has no
+`-`. Vanilla's one hyphenated company key, `company_russo-baltic_wagon_factory` (`00_companies_ip5.txt`), was read as
+`baltic_wagon_factory`. The block depth stayed right, so the extension list was reordered top-first as it should be; only the name the
+refresh trigger writes was wrong. Vanilla itself writes `company_type:company_russo-baltic_wagon_factory`, so the engine accepts the hyphen.
+The dry builds and the build's linters do not resolve `company_type:` keys, so nothing failed before the game loaded the file.
+
+**Effect.** That one clause names no company, so the Russo-Baltic Wagon Factory is never refreshed: Russia's motor company keeps its first
+charter, as in `1.2.d7`. Every other company of the refresh is unaffected. All five arms of the round-3 batch are built from `1.2.d8` and
+share it, so it does not split them.
+
+**Fix (queued until the batch's SCHEDULE DONE, CLAUDE.md §5.1 rule 7).** Add `-` to the opener's character class, and check every
+`company_type:` key the refresh writes against the company keys read, throwing on a miss.
+
+**Detect next time.** A key read with a hand regex must use the engine's key alphabet (letters, digits, `_`, `.`, `:`, `-`); a script
+reference the build writes should be checked against the database it names before the game loads it.
 
 ---
 
