@@ -537,6 +537,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.149 | `1.2.d6` canonised: §10.148's sail-to-steam switch, mod 1.1.3's shipyard AI desire 3000 and port method weights 20,000 carried into the 1.2 book, built on game 1.15.3 | in force; the canon since 2026-12-08 (`2223aa46`); not measured |
 | 10.150 | build health on the vanilla 1.15.3 reference: H10/H11 ¼–4, H03 0.65, H17/H22 two consecutive readings; user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`; the Gwalior, Yogyakarta and Mysore weekly secessions each counted as one), no general once-per-episode count | in force; built; hold-out 1 in 8 (F330) |
 | 10.151 | the wage rework cancelled (F333–F336): mod 1.2 carries no wage change — no wage define, hiring floor or wage target; revisited only if a game update gives more relevant levers; §10.140's check untouched | in force |
+| 10.152 | the automation rework by type: one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the book `1.2.d7`; railways re-referenced to the canon | in force; the canon since 2026-12-12 |
+| 10.153 | companies' additional industries list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build and never revisits it); a refresh of granted charters asked for AI only, only when the next tier is available, and cheap | in force; nothing built; the refresh designed, not ruled |
 
 ---
 

@@ -120,6 +120,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.150 | the build-health rules on the vanilla 1.15.3 reference: H10 and H11 ¼–4, H03 0.65, H17 and H22 two consecutive readings; no general once-per-episode event count, but user-sanctioned exclusions in extraordinary circumstances (`health_exclusions.json`), the Gwalior, Yogyakarta, Mysore and Bahrain weekly secessions each counted as one | in force; built (X1–X3 applied since 2026-12-11, X4 since 2026-12-12); the hold-out 1 in 8 on 1.15.3, 0 on 1.15.2 (F330) |
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 | 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
+| 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); a refresh of granted charters asked for AI only, only when the next tier is available, and cheap — designed, not ruled | in force; nothing built | here |
 
 ---
 
@@ -7623,3 +7624,21 @@ demand, and the mod's railways are demand-bound.
 4. **`1.2.d7`** = `1.2.d6` + `automation_inputs.by_type` as above, built by `make_automation_inputs_config.mjs` (record
    `_automation_inputs_variant`); canonised 2026-12-12 before its runs, sha256 `3f60249ec643d633385f`; built and linted (50 methods, 107
    goods lines scaled); not deployed, the user playtesting `1.2.d6`.
+
+## 10.153 — Companies' additional industries listed highest rung first; the charter refresh asked for AI-only and cheap (2026-12-13)
+
+**The occasion.** F342 and its addendum: an AI company's Industry Rights charter takes the first entry of its `extension_building_types`
+whose technology its owner holds (197 of 197 datable vanilla 1.15.3 picks; 54 of them over a later entry the country had more of), and is
+never revisited. `emit_companies.mjs` lists a tiered industry's rungs lowest first, so every AI charter on a tiered industry names its
+first building rung. The engine probe showed that a failing `possible` on the charter type removes held industry charters within a quarter,
+and the AI re-grants 18 of 21, 13 within the next quarter, on its first available entry, with every company-held level kept.
+
+**The ruling** (the user, 2026-12-13): *"All right, it's decided then: all options for additional industries in mandates should go
+highest-level first."* Every tiered industry's rungs in every company's `extension_building_types`, highest first, deposits included;
+vanilla's order between industries kept. Nothing built yet; the book that carries it takes its debug number from the user.
+
+**Asked, not ruled:** a refresh of charters already granted, *"I'm unsold on the availability flag to refresh it though"*, on two
+conditions: (1) AI only, and only when the next tier is actually available; (2) checks and changes that do not drag performance down. Claude's
+design in reply (a proposal): the hook `on_acquired_technology` (no pulse), AI countries only, firing once per technology of a non-first
+manufacturing rung; a timed country variable per industry read by `industry_charter.possible` behind one cheap guard; companies whose
+additional industries are that one industry only.
