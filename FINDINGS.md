@@ -29116,3 +29116,19 @@ the first entry, and the rule is inferred from matching; it needs a build of our
 a quarter; not finer). Why three companies were not re-granted in 9.5 years (prosperity, authority or the list's first entry unbuildable,
 for Austria's `basic_weapons` with automotive listed first — not traced). Whether a refresh in later decades, with more companies and less
 authority, re-grants as fast. n = 1, one window, on vanilla.
+
+**Addendum (2026-12-13): vanilla's own picks follow the list order without exception.** Vanilla 1.15.3's eight centuries
+(`20261207_120618_g1153-vanilla8`; each run's 1936 save, its yearly summaries' `technologies_held` and `buildings`): 1,583 industry charters
+stand in 1936, 206 of them on a company whose vanilla `extension_building_types` has two or more entries. The grant date is the charter's
+`expiration_date` less five years (checked on the probe's quarterly saves: every first sighting falls in the quarter before it). Availability
+is the building's `unlocking_technologies` held by the owner on 1 January of the grant year.
+- **190 took the first entry**, which was available in every one; 186 of them had at least one other available entry. **7 took the second
+  entry**, and in every one the first was not available (six `company_basic_weapons` with automotive industry first, one `company_malaxa`
+  with automotive first, one `company_guthrie` with rubber plantations first). **No company passed over an available first entry** (0 of 197
+  datable; 9 more cannot be dated, their owner absent from the grant year's summary).
+- **Not the country's largest industry:** in 54 of the 190 a later available entry had more levels in the owner's country at the grant
+  (Russia's coal mines 0 against fishing wharves 7 twice; the Philippines' shipyards 0 against rice farms 11–13 three times; Ukraine's
+  ranches 26 against wheat farms 495).
+- *What it does NOT say:* that the engine's rule is "first available" in its code (it is what every observed pick does); availability is read
+  as technology only, not resources or land (no pick contradicts it, so the extra conditions did not decide any case); grants to companies
+  that no longer existed in 1936 are not seen.
