@@ -1543,7 +1543,10 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   researchable technology of named tech eras in one technology file to every country, logged `PROBE_PMAI|GRANT|…`; optional
   `pm_weights`, and since 2026-11-29 `force_subsidies: { building_types }`: a monthly country pulse sets every building of those vanilla
   types subsidised when it is not, `PROBE_SUBS|ON|…` logged once — `common/on_actions/zzz_v3tb_probe_subsidies.txt`, refused in a
-  defines-probe continuation); prints each file it writes and throws on a technology, method, state, block, define or building type it
+  defines-probe continuation), or `charter_refresh` (2026-12-13: vanilla's `00_company_charter_types.txt` with a `possible` on
+  `industry_charter` that fails while the company's owner carries `v3tb_probe_charter_block`, and a monthly driver,
+  `common/on_actions/zzz_v3tb_probe_charter.txt`, that sets it on every country from `block_from` to `block_until`, logging
+  `PROBE_CHARTER|BLOCK_ON/OFF`; config `overlays/probe_charter_refresh.json`, schedule `g1153_charter_refresh_probe.json`); prints each file it writes and throws on a technology, method, state, block, define or building type it
   cannot find exactly once. The configs are `tools/testbed/overlays/probe*.json`, `pmai_*.json` and `vanilla_pm_profit*.json`.
 - **`stitch_session.mjs`** — joins a continuation session with its parents into a new session folder (copies only, `STITCHED.md`): one
   run folder per campaign, summaries renumbered, `debug.log` joined with the continuation's token rewritten to the parent's, tables and

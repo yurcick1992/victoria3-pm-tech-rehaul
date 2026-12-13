@@ -22,6 +22,9 @@
 //                     neither throws. Optional parts beside them: `pm_weights` (per-method AI values in two vanilla method files) and
 //                     `force_subsidies: { building_types: [...] }` (2026-11-29): a monthly country pulse sets every building of those
 //                     types subsidised when it is not (logs `PROBE_SUBS|ON|...` once at game start).
+//   charter_refresh   the charter-reconsideration probe (2026-12-13): vanilla's charter types with a `possible` on industry_charter that
+//                     fails while the company's owner carries a variable, set on every country from `block_from` to `block_until`
+//                     (logs `PROBE_CHARTER|BLOCK_ON/OFF`). Does the engine remove an existing industry charter, and does the AI re-grant?
 //
 // Usage: node tools/testbed/probe_overlay.mjs --config <cfg.json> --mod <modDir> --game <gameDir>
 // Prints one line per written file (relative path). Throws on anything it cannot do exactly.
@@ -501,7 +504,58 @@ ${types.map(t => `						is_building_type = ${t}`).join('\n')}
     process.stderr.write(`pm_ai_defines: force_subsidies on ${types.join(', ')}, monthly\n`);
   }
   if (!written.length) throw new Error('pm_ai_defines: neither defines, game_defines nor grant_techs - an empty overlay is a control wearing the wrong name');
+} else if (po.kind === 'charter_refresh') {
+  // ---- the charter-reconsideration probe (2026-12-13, after the reading that AI companies' Industry Rights always name an industry's
+  //      first rung and are never revisited). The engine disables charters whose type's `possible` fails (CheckCompanyChartersPossible /
+  //      VCDisableNonPossibleCompanyCharters in the 1.15.3 binary; vanilla uses `possible` only on the colonization charter). No script
+  //      effect grants or revokes a charter and no trigger reads the building a charter names, so this is the one native lever.
+  //      The probe: vanilla's charter types copied whole, with `possible = { NOT = { owner ?= { has_variable = v3tb_probe_charter_block } } }`
+  //      added to industry_charter; a monthly driver sets that variable on every country from `block_from` and removes it at `block_until`.
+  //      Questions: does a failing `possible` remove an EXISTING industry charter (and within how long), and does the AI grant a new one
+  //      after the window, on which building. Read from the kept saves (company_charters), never from this script: nothing in script can
+  //      see a charter. Logs PROBE_CHARTER|BLOCK_ON / BLOCK_OFF with the date.
+  const DATE = /^\d{4}\.\d{1,2}\.1$/;
+  const { block_from: from, block_until: until } = po;
+  const extra = Object.keys(po).filter(k => !['kind', 'block_from', 'block_until'].includes(k));
+  if (extra.length) throw new Error(`charter_refresh: unknown field(s) ${extra.join(', ')}`);
+  if (!DATE.test(from || '') || !DATE.test(until || '')) throw new Error(`charter_refresh: block_from and block_until must be the 1st of a month (got ${from}, ${until})`);
+  const ord = (d) => d.split('.').map(Number).reduce((a, x, i) => a + x * [10000, 100, 1][i], 0);
+  if (ord(from) >= ord(until)) throw new Error(`charter_refresh: block_from ${from} is not before block_until ${until}`);
+  const rel = 'common/company_charter_types/00_company_charter_types.txt';
+  let text = readV(rel);
+  const blk = topBlock(text, 'industry_charter');
+  if (!blk) throw new Error(`charter_refresh: no industry_charter in ${rel}`);
+  const body = text.slice(blk[0], blk[1]);
+  if (/(^|[^_])\bpossible\s*=/.test(body.replace(/ai_possible/g, ''))) throw new Error('charter_refresh: vanilla industry_charter already has a possible block - the probe would replace it; rewrite the probe');
+  const tl = /\n(\s*)type\s*=\s*industry\s*\n/.exec(body);
+  if (!tl) throw new Error('charter_refresh: industry_charter has no `type = industry` line to insert after');
+  const ins = `${tl[0]}\n${tl[1]}possible = { # PROBE OVERLAY charter_refresh\n${tl[1]}\tNOT = { owner ?= { has_variable = v3tb_probe_charter_block } }\n${tl[1]}}\n`;
+  const nb = body.slice(0, tl.index) + ins + body.slice(tl.index + tl[0].length);
+  text = text.slice(0, blk[0]) + nb + text.slice(blk[1]);
+  if ((text.match(/# PROBE OVERLAY charter_refresh/g) || []).length !== 1) throw new Error('charter_refresh: the possible block was not inserted exactly once');
+  put(rel, header(`industry_charter gains possible = NOT owner has_variable v3tb_probe_charter_block; everything else vanilla's`) + text);
+  const date = '[TimeKeeper.GetCurrentDate.GetString]';
+  put('common/on_actions/zzz_v3tb_probe_charter.txt', header(`every country carries v3tb_probe_charter_block from ${from} to ${until}`) +
+`on_monthly_pulse = { on_actions = { v3tb_probe_charter_driver } }
+
+v3tb_probe_charter_driver = {
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = v3tb_probe_charter_on } game_date >= ${from} }
+			set_global_variable = v3tb_probe_charter_on
+			every_country = { set_variable = v3tb_probe_charter_block }
+			debug_log = "PROBE_CHARTER|BLOCK_ON|${date}|every country; industry_charter possible fails until ${until}"
+		}
+		else_if = {
+			limit = { has_global_variable = v3tb_probe_charter_on NOT = { has_global_variable = v3tb_probe_charter_off } game_date >= ${until} }
+			set_global_variable = v3tb_probe_charter_off
+			every_country = { limit = { has_variable = v3tb_probe_charter_block } remove_variable = v3tb_probe_charter_block }
+			debug_log = "PROBE_CHARTER|BLOCK_OFF|${date}"
+		}
+	}
+}
+`);
 } else {
-  throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks | pm_ai_defines)`);
+  throw new Error(`unknown probe_overlay.kind '${po.kind}' (tech_ai_weights | global_tech_gate | resource_hooks | pm_ai_defines | charter_refresh)`);
 }
 for (const w of written) console.log(w);

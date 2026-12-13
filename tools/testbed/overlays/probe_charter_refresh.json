@@ -1,0 +1,8 @@
+{
+  "_why": "The charter-reconsideration probe (2026-12-13, the user's go-ahead to build it). In the AI levers retest (20261212_225850_g1153-ai-r2) every AI Industry Rights charter on a tiered industry named its first building rung, and none was ever changed (0 of the industry charters carried between five-year saves in four runs). No script effect grants or revokes a charter and no trigger reads its building; the one native lever is the charter type's `possible`, which the engine re-checks (CheckCompanyChartersPossible / VCDisableNonPossibleCompanyCharters in the 1.15.3 binary). This overlay makes industry_charter's `possible` fail in every country for one quarter, 1846.4.1 to 1846.7.1, on vanilla: does the engine remove existing industry charters, how fast, and does the AI grant new ones after the window (and on which building).",
+  "probe_overlay": {
+    "kind": "charter_refresh",
+    "block_from": "1846.4.1",
+    "block_until": "1846.7.1"
+  }
+}

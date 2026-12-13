@@ -1,0 +1,28 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-charter-refresh-probe",
+  "_why": "An ENGINE probe on vanilla 1.15.3 + one declared overlay (tools/testbed/overlays/probe_charter_refresh.json): does a company charter type's `possible`, failing while the charter is held, make the engine remove the existing charter; and does the AI grant a new industry charter once `possible` holds again. The follow-up of the reading of 2026-12-13 (AI Industry Rights always on an industry's first rung, never revisited). Never a control, never economy data; launch with -KeepSaves (the charters' buildings are read from the saves, the summaries count charters only).",
+  "_arms": "charter_refresh = {kind: overlay, config: tools/testbed/overlays/probe_charter_refresh.json} - vanilla + telemetry + industry_charter.possible = NOT owner has_variable v3tb_probe_charter_block, the variable on every country 1846.4.1 -> 1846.7.1",
+  "_comparison": "the kept quarterly saves' company_charters: industry charters held per save; at 1846.7.1 (inside the window) against 1846.4.1 (its start); after the window, companies whose charter was removed and that hold an industry charter again, when, and on which building (the same as before or another of their extension_building_types). Baseline: in the AI levers retest no industry charter disappeared while its company kept its other charters. The PROBE_CHARTER|BLOCK_ON / BLOCK_OFF lines date the window; the run's own error lines are checked for the charter file and the on_action.",
+  "_predictions": {
+    "removal": "most likely (~60%): every industry charter held on 1846.4.1 is gone by the 1846.7.1 save, other charter types untouched; otherwise the check runs only on grant (nothing removed) or rarely (some removed)",
+    "regrant": "if removed: most companies take an industry charter again within one to three years after 1846.7.1 (ai_weight 10-20, prosperity >= 50, 100 authority, refunded on removal), on the same building where their list has one entry; a 5-year cooldown counted from the removal would push re-grants to 1851 or later",
+    "side_effects": "none on the companies' buildings (levels already built stay owned); no new error class",
+    "game": "about 25-35 minutes of play to 1856"
+  },
+  "_stop_rule": "none.",
+  "_cost": "1 x 1836 -> 1856.1.1, about 35 minutes with the build and the quarterly melts; ~80 kept saves, about 1.5 GB",
+  "_caveats": ["Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepSaves in -ArgumentList."],
+  "defaults": {
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "events"],
+    "autosave_interval": "quarteryear",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "charter_refresh": { "kind": "overlay", "config": "tools/testbed/overlays/probe_charter_refresh.json" }
+  },
+  "runs": [
+    { "setup": "charter_refresh", "until": "1856.1.1", "dump_dates": ["1846.1.1"] }
+  ]
+}
