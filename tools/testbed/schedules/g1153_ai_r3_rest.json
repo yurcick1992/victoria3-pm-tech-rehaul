@@ -1,0 +1,123 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-ai-r3-rest",
+  "_why": "THE REST OF g1153-ai-r3 (session 20261213_174925_g1153-ai-r3), stopped on 2026-12-14 at 22:00 local after run 10 so the user could playtest d8d (the user: \"pause the run ... we will need to proceed from where we stopped\"; losing up to a year accepted). Run 10 (d8d) continues from its own 1905.1.1 autosave (stopped at 1905.5.11); runs 11-15 are the third round as planned. Join run 10 with stitch_session.mjs before reading. Same arms, books and predictions as the parent schedule.",
+  "_kind": "an AI-lever test on one material book (§10.147 item 2, CLAUDE.md §5.6): judged by world GDP, productive workers per head and how soon labour runs out, with build health beside it; never by the register's loss or the mod's own aims. Past the barrier counts in an arm's favour (the user, 2026-12-13, §10.147 item 3: a recipe problem, not the AI's).",
+  "_mode": "fixed-setup: five arms x n = 3, alternating run by run (canon, d8a, d8b, d8c, d8d, three rounds), every run played, no stop watcher.",
+  "_arms": {
+    "canon": "config/mod_config.1.2.d8.json = the canon 1.2.d8 (6299b8ac): 1.2.d7 + companies' additional industries highest rung first + the AI's charter refresh (§10.153); its first centuries",
+    "d8a": "config/mod_config.1.2.d8a.json = 1.2.d8 + F324's d6c settings (make_ai_variant_config --variant t6half_pm5; = last round's d7b): company-target factor 5, the building AI's twelve non-profit terms at half vanilla's, the pool's industrial-goods multiplier 2, the method AI's produced value 0.05 and employment 0.4",
+    "d8b": "config/mod_config.1.2.d8b.json = d8a with the method AI's employment term 0.4 -> 0.2 (--emp-factor 0.2; no labour multiplier)",
+    "d8c": "config/mod_config.1.2.d8c.json = d8a + Kuromi's construction target and none of his other files (--variant t6half_pm5_kbuild): pool-income term minus 5,000 over 500 (vanilla 7,500 / 750), the pool-size term (§10.135) at 500 a point; written by emit_ai_construction.mjs",
+    "d8d": "config/mod_config.1.2.d8d.json = Kuromi* on 1.2.d8 (--variant kuromi_star; = last round's d7a): Kuromi's AI 8.0 merged, our method AI's three terms in place of his employment term, his construction target (minus 5,000 / 500, our pool term at 500)"
+  },
+  "_comparison": "each arm against the canon's three runs beside it and against vanilla 1.15.3's eight (20261207_120618_g1153-vanilla8); F341's four n = 1 runs on 1.2.d7 for direction. Readers: criteria.mjs --consensus all (world GDP, U* of the world / USA / Britain / Germany at 1913 and the end and the year each leader goes under 5%, the barrier, the hoard), productive workers per head, automation_pays.mjs, automation_by_type.mjs on the kept saves (automation that pays or loses, in scarce and plentiful states), tech_census.mjs, health.mjs (the supply ships first: Britain's ran down to 1,407 under d7b), start_fidelity.mjs, play time (same session, alternating). Also: PMR_CHARTER_REFRESH lines and charters by rung on the kept saves (the canon's refresh, §10.153).",
+  "_predictions": {
+    "basis": "F341 (the same arms on 1.2.d7, n = 1: canon 0.91x, d7a 1.59x past the barrier on the USA, d7b 1.41x, Britain and Germany out of labour), F324 (on 1.2.d5.2, n = 5). Directions argued; magnitudes only where F341 or F324 gives one.",
+    "canon": "world GDP about 0.9-1.0x vanilla 1.15.3, like 1.2.d7's 0.91x (the charter change is small: about 30-50 industry charters a run move up a rung); none past the barrier; AI industry charters on manufacturing mostly on their industry's newest buildable rung by 1936 where F342 found 85-92% behind it; PMR_CHARTER_REFRESH a few hundred lines a run",
+    "d8a": "near d7b's 1.41x on the median (1.2-1.5x range), Britain and Germany out of labour by the 1920s; automation run where it loses in high-technology states (F341: 95-100% of losing manufacturing levels); Britain's supply ships short again, the likeliest reading being the same cause as in F341 (not traced)",
+    "d8b": "less automation where it loses than d8a (the employment term halved), GDP between the canon and d8a; that the employment term causes the losing automation is the likeliest reading, so a large drop in losing automation with little GDP lost would support it",
+    "d8c": "more construction than d8a (Kuromi's target asks a point per £500 above £5,000), GDP at or above d8a; if near d8d, Kuromi's method settings add little",
+    "d8d": "near d7a's 1.59x, labour out in the USA by about 1900, likely past the barrier on the USA; nothing government-funded starved",
+    "barrier": "d8d the likeliest past it, then d8c and d8a; the canon not"
+  },
+  "_stop_rule": "none: a fixed n = 3 per arm, every run played (§5.5: fixed-setup, no stop watcher).",
+  "_cost": "6 runs: run 10 from 1905 (about 1-1.3 h) + 5 x 1836 -> 1936 (about 3-3.5 h each): about 17-19 hours; every save kept (-KeepSaves), the built mods kept (-KeepMods)",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepSaves and -KeepMods.",
+    "n = 3 per arm: arm medians separated by less than one arm's seed spread (~0.3x vanilla in F324) are direction only; read the mechanism readings beside them.",
+    "Kuromi's AI copy is the frozen 8.0 (C:/claude-code/kuromi_ai_8.0, layout 4cf0608476f1e579).",
+    "Disk: ~64 GB free at writing; the archiver stops under 8 GB free (TESTBED_OPERATIONS)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "canon": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8.json"
+    },
+    "d8a": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8a.json"
+    },
+    "d8b": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8b.json"
+    },
+    "d8c": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8c.json"
+    },
+    "d8d": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8d.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d8d",
+      "until": "1936.1.1",
+      "continue_save": "tools/testbed/sessions/20261213_174925_g1153-ai-r3/run010_d8d/saves/0069_20261214_215912_autosave.v3",
+      "continue_expect_after": "1904.12.1",
+      "prior_wall_seconds": 6379,
+      "parent": "20261213_174925_g1153-ai-r3/run010_d8d"
+    },
+    {
+      "setup": "canon",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d8a",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d8b",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d8c",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d8d",
+      "until": "1936.1.1"
+    }
+  ]
+}
