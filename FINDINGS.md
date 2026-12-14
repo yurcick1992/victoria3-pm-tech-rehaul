@@ -488,6 +488,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F340 | The automation batch (automation and transport inputs × 0.75 / 0.5 / 0.25 on `1.2.d6`, n = 4 each): none past the barrier, no hoard; world GDP 0.81× / 1.00× / 0.94× (the canon 0.90×), loss 12.32 / 13.67 / 8.04 (10.19), directional; the contemporary method pays on 19 / 31 / 71% of eligible automation levels (canon 8%) and 27 / 33 / 81% of transport ones (17%), skewed to high technology but, for automation, not to scarce labour; the discount each type needs ranges from none (diesel tractors, electric fencing) to below a quarter (rotary valve engine); adoption lags paying in every arm |
 | F341 | The AI levers retest on `1.2.d7` (n = 1 each, a screen): Kuromi\* (`1.2.d7a`, his AI with our profit-only method AI) 1.59× vanilla 1.15.3, labour out in the USA from 1897 and in Britain, France, Germany by 1927, past the barrier on the USA (pool 2.48 GDP), nothing government-funded starved; `1.2.d7b` (F324's `d6c`) 1.41×, Britain and Germany out of labour, automates 85% of eligible levels; `1.2.d7c` (+ `pf2`) runs the contemporary automation method on 95% of eligible levels in scarce states against 46% in plentiful, no tracked country out of labour, 0.88×; the canon 0.91×. The canon's small arms 6× vanilla's (Germany, one run) |
 | F342 | AI companies' Industry Rights on tiered industries always name the first building rung (108 of 110 picks are the first entry of `extension_building_types`, listed lowest rung first) and are never revisited; the one native lever, the charter type's `possible`, removes every held industry charter within a quarter when it fails (21 → 0, probe on vanilla 1.15.3), and the AI grants 18 of 21 again, 13 within the next quarter, on the same first-listed building, the company's buildings kept |
+| F343 | Removing the tech rework (the innovation cut and the research entries), the considerations for a decision the user has not taken: on `1.2.d6` (n = 6) the majors reach the production technologies at about vanilla 1.15.3's dates (15 against 16 of 43 on their onset; 20 earlier, 19 later; 53 against 51 of 60 held), the rungs' gates within a few years but dynamite, pumpjacks, vulcanization and compression ignition; the rework's measurable effect on the AI is the military tree's lag; for, against, and ten places where removal can bite (the six frozen AI weights, the tech-era-5 gates, the calibration, tree completion by a player) | 
 
 ---
 
@@ -29132,3 +29133,126 @@ is the building's `unlocking_technologies` held by the owner on 1 January of the
 - *What it does NOT say:* that the engine's rule is "first available" in its code (it is what every observed pick does); availability is read
   as technology only, not resources or land (no pick contradicts it, so the extra conditions did not decide any case); grants to companies
   that no longer existed in 1936 are not seen.
+
+## F343 — REMOVING THE TECH REWORK (THE INNOVATION CUT AND THE RESEARCH ENTRIES), THE CONSIDERATIONS FOR A DECISION NOT YET TAKEN: ON `1.2.d6` THE MAJORS REACH THE PRODUCTION TECHNOLOGIES AT ABOUT VANILLA 1.15.3'S DATES (15 AGAINST 16 OF 43 ON THEIR HISTORICAL ONSET; 20 EARLIER, 19 LATER; 53 AGAINST 51 OF 60 HELD), SO THE REWORK'S MEASURABLE EFFECT ON THE AI IS THE MILITARY TREE'S LAG; WHAT REMOVAL COSTS IS THE PREMISE AND SOME UNMEASURED PLAYER-SIDE BEHAVIOUR (2026-12-14; no game time: `tech_timing.mjs` on `1.2.d6` n = 6, sessions `20261208_104155`, `20261208_132758`, `20261208_225308`, against vanilla 1.15.3 n = 8, `20261207_120618_g1153-vanilla8`; F223, F226, F286–F288, F318 re-read)
+
+**Status: UNDECIDED.** The user (2026-12-14) is considering removing the tech rework from mod 1.2 and every later version, leaving tiering
+with the recipe rebalance, the electricity rework (dams included) and the AI levers, and asked for the considerations to be kept until the
+round-3 AI batch (schedule `g1153_ai_r3`, on `1.2.d8`) ends. Nothing here is ruled and nothing is built.
+
+**The definition (the user's).** "Tech rework" = the innovation cut (§10.96, §10.97 item 6, §10.101.1: the one innovation parameter x = 25,
+universities × 1/6, the flat research adds × 1/3) and the research journal entries (§10.95, §10.97, §10.98, §10.129–§10.131). Adding a few
+production technologies and reconnecting existing ones (`ERA_MOVES`, `PREREQ_ADDS`, `PREREQ_SWAPS`, the minted technologies) is part of
+tiering and would stay.
+
+### 1. The new reading: when the majors reach each production technology
+
+`node tools/testbed/ledger/tech_timing.mjs van=20261207_120618_g1153-vanilla8 d6=<the three 1.2.d6 sessions> --cat production --all-techs
+--control van`. The half-majors year = the first yearly summary in which at least half of the technology majors hold the technology, the
+median over runs; "—" = fewer than half of the runs get there by 1936. Both arms are read on the mod's tree (60 production technologies).
+
+| summary over the 43 technologies with an onset of 1826–1926 | vanilla 1.15.3 (n = 8) | `1.2.d6` (n = 6) |
+|---|---|---|
+| within ten years of the historical onset | 16 | 15 |
+| early · late | 3 · 24 | 2 · 26 |
+| median (half-majors year − onset) | 11 years | 12 years |
+| production technologies held per major at the last summary (of 60) | 51 | 53 |
+| `1.2.d6` against vanilla: earlier · later | | 20 · 19 |
+
+The rungs' gate technologies, half-majors year vanilla / `1.2.d6` (the gates from `config/mod_config.json`, the canon `1.2.d8`):
+- **t1:** improved fertilizer 1883 / 1894, nitroglycerin 1849 / 1843, bessemer 1843 / 1846, pumpjacks (motor, oil) 1887 / 1874, aniline
+  1885 / 1878; distillation, lathe, steelworking, mechanical tools 1837 in both.
+- **t2:** baking powder 1852 / 1852, mechanized workshops 1856 / 1852, crystal glass 1852 / 1860, chemical bleaching 1859 / 1867, nitrogen
+  fixation 1919 / 1925, dynamite (explosives, munition) 1884 / 1858, open hearth 1884 / 1894, electric railway 1905 / 1908, combustion engine
+  (automotive, oil) 1902 / 1900, telephone 1899 / 1899, watertube boiler (the mines) 1854 / 1847.
+- **t3:** electrical capacitors (textile, explosives) 1901 / 1903, plastics 1917 / 1924, vulcanization (tooling) 1882 / 1912 (a tech era 3
+  technology in vanilla, tech era 4 in the mod's tree), electric arc 1921 / 1923, compression ignition (motor, automotive, the five mines,
+  gold) — / 1932; spray finishing, continuous web and catalytic synthesis (the minted gates of furniture, paper and fertilizer) — in both
+  (they do not exist in vanilla's game).
+- **Not gates, the larger gaps:** pneumatic tools 1920 / 1879, rotary valve engine 1882 / 1860, reinforced concrete 1884 / 1863, vacuum
+  canning 1884 / 1866, pasteurization 1920 / 1909, rubber mastication 1863 / 1873, shift work 1881 / 1890; arc welding — / 1931, dough
+  rollers — / 1934, oil turbine 1933 / —.
+- The military and society gates (repeaters, breech-loading artillery, bolt-action rifles, automatic machine guns; realism, camera, film)
+  were not read here; on `m12b-first` vanilla held them earlier (F286: automatic machine guns world-first 1900 against 1923; camera's
+  majors' median 1882 against 1889–1895, F288).
+
+### 2. What the rework does today, from the record
+
+| reading | the mod | vanilla | source |
+|---|---|---|---|
+| technologies per major in 1935, production · military · society | 51.7 · 42.9 · 61.6 (`m12b-first`) | 50.4 · 51.0 · 60.9 (1.15.2) | F286 |
+| the leader's share of tech eras 3 · 4 · 5 at 1875 · 1905 · 1935, all trees | 43 · 38 · 54% (the 1.1.1 canon), 50 · 31 · 46% (`m12b-first`) | 55 · 51 · 65% | F287 |
+| the same, production alone | 50 · 56 · 88%, 64 · 31 · 63% | 29 · 38 · 25% | F287 |
+| the same, military alone | 23 · 0 · 0%, 31 · 15 · 0% | 69 · 46 · 80% | F287 |
+| years from the world-first holder to the 10th country, production, tech eras 2 · 3 · 4 | 4 · 6 · 10 | 3 · 6 · 7 | F286 |
+| the top 15 independents outside the majors, technologies in 1935 | 132.6 | 135.9 | F286 |
+| directed research ÷ the base cost of what the majors acquire | 0.12–0.14 | 0.41 | F288 |
+| the majors' weekly innovation on their cap | 30–44 on 41–45 | 86–171 on 143–175 | F286 |
+| production technologies on their onset, mod 1.1.1 (before the 1.2 holds and marks) | 23 of 43 | 10 (1.13.11), 16 (1.15.3) | F219, F223, §1 above |
+
+The aggregate pace is vanilla's by calibration; the rework redistributes it. In the 1.2 line the redistribution that remains measurable on
+the AI is the military tree (no tech-era-5 military technology in any run; no dreadnought, light cruiser, destroyer or carrier, F318) and
+the leader's earlier tech-era-5 production.
+
+### 3. For removal
+
+1. **The military tree's lag is the rework's own side effect** (the trees without industry entries carry the whole halving, F226). The
+   military-tree boost planned for 1.2 (ROADMAP "The plan for December 2026" item 6, not built) would not be needed.
+2. **Three public known issues go** (`KNOWN_ISSUES.md`): the journal group that cannot be collapsed, entries silently missing under the
+   literacy line, research uneven between the trees. With them BACKLOG C's items on concluded entries, the research-status entry and the
+   wider AI research weight retune.
+3. **Upkeep.** `emit_research_events.mjs` is 1,378 lines (about 650 more in its makers and linter), with ten entries in BUGS_AND_FIXES
+   and landmines L45 and L56. Every game update has raised rulings on it (§10.109.1, §10.109.3, §10.111.3). The tiered deposits broke four
+   entries' sources and led to a two-day technology pass (§10.129–§10.131); any later structural change reopens that.
+4. **Player agency over research.** Directed research is 12–14% of what a major acquires in the mod against vanilla's 41%, so the research
+   queue decides about a third as much.
+5. **Fewer owned vanilla files** (the university methods in `07_government.txt`, the value overrides of the flat research adds) and a
+   small, unmeasured play-time gain (F220 read the entries at about 3 s a year before the tick fix).
+
+### 4. Against removal
+
+1. **The premise goes**: innovation driven by industry, the user's own ruling (§10.97), and with it the link from losing an industry to
+   losing its research.
+2. **The entries beyond production go**: contagious ideas, ships by rivalry, tropical medicine, finance, cities, the state apparatus.
+   They are about three quarters of the completed stages (F286 §2: ideas 1,795 a run, condition entries 1,071, naval 1,051, industry 1,050).
+3. **The leader's frontier in production**: 63–88% of tech era 5 at 1935 against vanilla's 25%.
+4. **The onset timing mod 1.1.1 had** (23 of 43) could be won back only by retuning marks, which is more calibration of the kind item 3
+   of §3 counts as a cost.
+
+### 5. Where removal can bite unexpectedly
+
+1. **All or nothing.** Entries on vanilla innovation overheat the world (candidate A: 0 of 3 runs intact, F224–F226; F138's × 1.5
+   subsidy); keeping a few entries on vanilla innovation is a plain subsidy on those technologies.
+2. **Six AI research weights are frozen at game 1.13.11's values because the entries pull those technologies** (§10.111.3: combustion
+   engine, electrical generation, oil turbine, percussion caps, radio, telephone). Three gate rungs (automotive t2 and oil t2, electrics t2,
+   munition t1). They return to vanilla's with the entries, as do the entry weight rule (§10.119 item 3, §10.127), shift work's × 1.2
+   (§10.130) and the finish boost, which reads the entries' stage flags.
+3. **The top rungs behind tech-era-5 gates.** Compression ignition gates the t3 rungs of motor, automotive, the five mines and gold and
+   the diesel irrigation step; vanilla's world-first is 1934 (F286) and half its majors never hold it, against 1932 on `1.2.d6`. The three
+   minted gates have no vanilla AI-weight history, and an earlier build had added technologies nobody researched (BUGS_AND_FIXES
+   2026-08-30). Their AI weights would need a deliberate setting: an AI lever, and picks follow weight^3.7 (F278).
+4. **Single chains shift.** Dynamite (explosives and munition t2) from 1858 to about 1884; pumpjacks from 1874 to about 1887 (vanilla's
+   figure is on its dynamite prerequisite, the mod's tree uses rotary valve engine, itself 1882 in vanilla); vulcanization the other way;
+   the arms and artillery gates earlier.
+5. **The calibration.** Every 1.2 book since `g1152-canon12` was measured with the rework, and the round-3 AI batch plays on it. §1
+   suggests a small net move, but research feeds rungs, GDP and literacy and back (§2.8).
+6. **Tree completion by a player.** The user as Brazil held 177 of 182 on vanilla innovation with the early entries (F138; AI Brazil 66–77%
+   in vanilla). The wish for a tree to prioritise and §2.2 item 2 lose their only lever; a cost or cap change in its place is an innovation
+   cut under another name.
+7. **AI schooling** (§10.97 item 7) came in with the rework and barely moves anything (F226); whether it is tech rework or an AI lever is
+   the user's to say.
+8. **The public side.** "Research: technology follows industry" is a section of the Workshop text since mod 1.0; campaigns in progress
+   lose their entries (no legacy-save code, §10.147 item 7).
+9. **The anchor principle survives**: on all trees vanilla's leader is nearer "about half" than the mod's (55 · 51 · 65% against 43 · 38 ·
+   54%); on production alone it is behind in tech era 3 (29% at 1875).
+10. **The docs**: CLAUDE.md §1.2 "Research", §2.5's research levers, about fifteen rows of §2.13, the research model and L56.
+
+**The direct test, if wanted:** `1.2.d8` without `research_events` and `research_levers` and with vanilla's AI research weights, through the
+2+1 test after the round-3 AI batch. Both emitters emit nothing when their block is absent or disabled; the base book, the six weights, the
+finish boost and AI schooling are to be agreed first (§5.1 rule 3).
+
+**What it does NOT say.** §1's vanilla arm plays vanilla's economy and vanilla's tree: it is a first-order prediction of tiering on vanilla
+research, not a measurement of it; it reads the half of the majors, not the leader or the world-first holder; n = 6 against 8, directional.
+The technology counts and anchor shares of §2 are `m12b-first`'s and mod 1.1.1's, on games 1.15.1 and 1.15.2, before the technology pass's
+holds. No run has measured a human player's research pace, with or without the rework. Nothing here measures what earlier military
+technology would do to the navy or the shipyards, or what the six weights do alone.
