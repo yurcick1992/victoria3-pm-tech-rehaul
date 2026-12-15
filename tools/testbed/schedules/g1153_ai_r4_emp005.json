@@ -1,0 +1,42 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-ai-r4-emp005",
+  "_why": "THE AI LEVERS, ROUND 4: THE METHOD AI'S EMPLOYMENT TERM AT 0.05. The user, 2026-12-15, after round 3 (sessions 20261213_174925_g1153-ai-r3 + 20261215_003152_g1153-ai-r3-rest, rated on world GDP with a hoard bonus, army and navy power, the infrastructure shortfall and inefficient automation choice: d8d 1.32, d8a 1.14, d8b 1.11, canon 1.00, d8c 0.96): \"add the employment-term rounds to both d8d and another config, and run n=2 on both (4 total runs)\"; the value \"0.05 on both\", the other base \"whichever is best on GDP and is non-Kuromi\" = d8a (century-mean world GDP £1.78bn against d8b's 1.75bn; d8c carries Kuromi's construction target).",
+  "_kind": "an AI-lever test on one material book (§10.147 item 2, CLAUDE.md §5.6): judged by world GDP, army and navy, the infrastructure shortfall and inefficient automation choice (the user's round-3 rating), with build health beside it; never by the register's loss or the mod's own aims.",
+  "_mode": "fixed-setup: two arms x n = 2, alternating run by run (d8e, d8f, d8e, d8f), every run played, no stop watcher. Compared against round 3's d8a and d8d (n = 3 each, same game version, same canon 1.2.d8 underneath).",
+  "_arms": {
+    "d8e": "config/mod_config.1.2.d8e.json (1125397ee8bfcf902e11) = 1.2.d8a with the method AI's employment term 0.4 -> 0.05 (make_ai_variant_config --variant t6half_pm5 --emp-factor 0.05; field diff against d8a: that define and records only)",
+    "d8f": "config/mod_config.1.2.d8f.json (359fc61aae8a92abde4d) = 1.2.d8d (Kuromi*) with the method AI's employment term 0 -> 0.05 (--variant kuromi_star --emp-factor 0.05; field diff against d8d: that define and records only; still the book's value over Kuromi's 0.75 through external_ai.book_defines)"
+  },
+  "_comparison": "d8e against round 3's d8a (employment 0.4) and d8b (0.2); d8f against round 3's d8d (0). The round-3 rating reader (world GDP century mean + hoard bonus, army and navy power at 1900 + 1936, infrastructure shortfall share at 1900 + 1936, inefficient building-level automation choice in the production sectors), then criteria.mjs --consensus all (world GDP ÷ vanilla 1.15.3, U* of the world / USA / Britain / Germany, the barrier, the hoard), health.mjs, automation_pays.mjs.",
+  "_predictions": {
+    "basis": "round 3 (n = 3 a arm): employment 0.4 -> 0.2 (d8a -> d8b) cut 'automating where it loses' from 35.7% to 27.4% of eligible levels and raised 'not automating where it pays' from 7.8% to 11.8%, GDP about level (1.78 -> 1.75); the canon (0) sits at 13.6% and 29.9%. Directions argued; magnitudes interpolated, not argued.",
+    "d8e": "losing automation between d8b's and the canon's (about 15-22%), missed automation between (about 15-25%); GDP within d8a's seed spread (century mean 1.5-2.2 £bn); a lower total inefficient share than d8a's 43.5% only if the two errors trade unevenly",
+    "d8f": "missed automation below d8d's 13.7%, losing automation slightly above its 16.4%; GDP within d8d's spread (century mean 2.0-2.25 £bn); a small term on top of Kuromi's other method settings, so the likeliest outcome is a difference inside the seed spread at n = 2",
+    "barrier": "d8f likelier past it than d8e, as d8d in round 3"
+  },
+  "_stop_rule": "none: a fixed n = 2 per arm, every run played (§5.5: fixed-setup, no stop watcher).",
+  "_cost": "4 x 1836 -> 1936, about 2.5-3.25 h a run (round 3: canon 153 min, d8d 194 min), about 11-12 hours; only each run's latest save kept (§10.142 item 8; C: had 16 GB free at writing, too little for every yearly save), so automation_by_type.mjs, which reads kept saves, cannot run on this batch; the built mods kept (-KeepMods)",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "n = 2 per arm: a difference inside round 3's seed spread is direction only.",
+    "Kuromi's AI copy is the frozen 8.0 (C:/claude-code/kuromi_ai_8.0, layout 4cf0608476f1e579)."
+  ],
+  "defaults": {
+    "dump_dates": ["1836.2.1", "1840.1.1", "1850.1.1", "1860.1.1", "1870.1.1", "1880.1.1", "1890.1.1", "1900.1.1", "1910.1.1", "1920.1.1", "1930.1.1", "1935.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "tech_log", "treasury", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d8e": { "kind": "config", "config": "config/mod_config.1.2.d8e.json" },
+    "d8f": { "kind": "config", "config": "config/mod_config.1.2.d8f.json" }
+  },
+  "runs": [
+    { "setup": "d8e", "until": "1936.1.1" },
+    { "setup": "d8f", "until": "1936.1.1" },
+    { "setup": "d8e", "until": "1936.1.1" },
+    { "setup": "d8f", "until": "1936.1.1" }
+  ]
+}
