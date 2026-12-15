@@ -26797,6 +26797,10 @@ why `pmprofit_subs`'s naval-administration line is so low.
     F311's 4; the others 5) and "This batch, 5 per arm".
   - **Arm names on the page:** Vanilla 1.15.2 (`vanilla`), Profit-only methods (`pmprofit`), Profit-only methods + forced subsidies
     (`pmprofit_subs`), Profit-only methods + profit-led building (`pmprofit_t6half`), Kuromi's AI 8.0 (`kuromi`).
+  - **2026-12-15: `pmprofit_subs` removed from the page** (the user), its data and prose, since F320 showed the arm measures its subsidy
+    script's side effect. The page now shows four arms; its footer says why the batch's fifth arm is left out. The other arms' numbers are
+    unchanged (each table cell reads only its own arm and vanilla's median). The page as first published is kept in
+    `charts_by_year/v1_with_pmprofit_subs/`.
   - **Sources:** the page, its data and the builders are kept beside the second session, in
     `20261201_010207_g1152-alt-aitweaks-n25-runs10-25/charts_by_year/`. The builders carry the paths of the scratchpad they were written in.
 - **China under each approach.** GDP ÷ the vanilla arm's median, 1932–36, all full centuries:
