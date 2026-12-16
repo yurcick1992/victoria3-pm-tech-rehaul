@@ -7738,3 +7738,9 @@ misplaced. The levers stay immaterial (§10.147 item 1) and judged on full runs.
 the Mandate of Heaven strategy from the live text at build time (Claude's reading of "closest in direction": the Mandate keeps the existing
 order, as the conservative agenda does; the reactionary agenda, whose icon it shares, rolls it back); its interest groups, movements,
 institution scores, weight and `possible` stay.
+
+**Recognition parity (the same day, the user agreeing to the round-2 arm `1.2.d9c`):** where an unrecognized country gets less than a
+recognized one of the same prestige in an AI lever, it gets the recognized counterpart's treatment — but only where the difference is the
+AI's alone. Where the MECHANICS differ, a bespoke rule for unrecognized countries can be the better fit and is kept (or added): the user's
+example, *"the interest rate on their debt is way higher, so they should avoid getting into debt harder"*. Of the audit's items, navy size
+is borderline, navy quality (ship design complexity) is not; none of the arm's rules rests on a mechanical difference.
