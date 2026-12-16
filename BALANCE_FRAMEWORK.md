@@ -121,7 +121,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 | 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
 | 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry companies, manufacturing) ruled the same day | in force; the canon `1.2.d8` since 2026-12-13 (`6299b8ac`), not measured | here |
-| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force; Claude's proposed decision (the brake/goal test, the Mandate of Heaven strategy, an audit of bespoke AI brakes) not ruled | here |
+| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force as the direction; Claude's proposed implementation (a brake/goal test by form) contentious — the user unsold: a cut may protect the economy, a 'goal' may block useful laws; no lever removed on the test alone; revisit later | here |
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 
 ---
@@ -7671,7 +7671,7 @@ Chinese successors). **We keep vanilla's hard-lever nerfs, and remove every AI l
 is and whoever it targets, Qing's bespoke ones included.** The user: *"this should guide any and all decisions."* It extends to every
 country with a bespoke AI brake; the hard levers stay vanilla's (material, not ours to rule by AI work).
 
-**Proposed by Claude the same day, as the decision that stems from it (not ruled):**
+**Proposed by Claude the same day, as the decision that stems from it — CONTENTIOUS, not ruled; the user is unsold on this implementation as a whole:**
 1. **The test of a brake.** An AI lever is a BRAKE, removed, when it scales down how much a country does of what it already wants
    (construction, armed forces, ships, spending, institutions, research, the laws its own strategy pursues), or adds a hurdle only some
    countries face (by tag, by a bespoke strategy, by recognition). It is a GOAL, kept even when bespoke, when it says what the country
@@ -7686,6 +7686,16 @@ country with a bespoke AI brake; the hard levers stay vanilla's (material, not o
    brake becomes a rule of the AI rework in the next book. Known already: the navy x0.5 for an unrecognized country (`wanted_navy_size`),
    the unrecognized multipliers of the economic strategies' weights (removed in `1.2.d9a`). Not brakes, kept: the other powers' restraint
    on taking core Chinese states in full, the Taiping's refusal to surrender (goals of other countries).
+
+**The user's objection (2026-12-16), kept as a contentious point to revise later:** the test judges a lever by its FORM, and the form misleads
+both ways. *"This sounds risky, as some might actually improve things, not allow AI to throw its economy off a cliff. For example, a
+construction sector target may be worded as a break, but isn't bad."* And: *"Revolution aversion may be worded as 'a goal', but be a break
+in practice, preventing useful laws being passed for a specific country."* Whether a lever holds effectiveness back is a question of its
+EFFECT, which its wording does not settle. Until an implementation is ruled: the principle stands as the direction; no lever is removed on the
+test alone; the AI rework carries only what stands on other grounds (a Kuromi intent, a vanilla bug), and the audit's findings go to the user
+as a list. Applied to `1.2.d9a`: the Mandate of Heaven's minimum law chance 10 stays (the README's "across the board"), its change-law
+chance 3.5 is left out (the test's product alone; the rule `qing_moh_change_law_chance` exists, unused). A candidate for later, not
+proposed for now: judge a bespoke lever against the GENERIC AI's treatment of a country in the same situation, and decide by measurement.
 
 ## 10.155 — Choices made before the Kuromi work are high-likelihood hypotheses (2026-12-16)
 
