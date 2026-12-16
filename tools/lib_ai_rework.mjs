@@ -10,6 +10,7 @@
 //   replace  the text put in its place (a string, or a function of the matched text); indentation is cosmetic;
 //   n        the number of matches required in the scope (default 1). Any other count THROWS: a patch that moved the text makes the build
 //            fail instead of shipping a rule that silently stopped working (a rebuild obligation, ON_GAME_UPDATE.md).
+// (or a COPY edit { obj, key, copyFrom }: see applyEdit)
 // A RULE is { id, group, cls, why, file, edits[], requires? } (cls: bug | simple | econ; requires: rule ids that must be on and listed before it). Its edits apply in order; a later edit sees the earlier ones.
 export const die = m => { throw new Error('ai_rework: ' + m); };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -38,6 +39,16 @@ function closeOf(t, i) { let d = 1; while (i < t.length && d > 0) { const c = t[
 
 // apply one edit to text t; returns the new text; throws on a count mismatch
 export function applyEdit(t, e, label) {
+  // a COPY edit { obj, key, copyFrom }: the obj's key block becomes copyFrom's key block, as the text stands now (the live vanilla text plus
+  //   any earlier edit), so a value is never hard-coded and follows the source strategy through patches; both blocks must exist
+  if (e.copyFrom) {
+    const src = topBlock(t, e.copyFrom) || die(`${label}: source object ${e.copyFrom} not found`);
+    const sk = keyBlock(t.slice(src[0], src[1]), e.key) || die(`${label}: ${e.copyFrom} has no ${e.key}`);
+    const body = t.slice(src[0] + sk[0], src[0] + sk[1]);
+    const dst = topBlock(t, e.obj) || die(`${label}: object ${e.obj} not found`);
+    const dk = keyBlock(t.slice(dst[0], dst[1]), e.key) || die(`${label}: ${e.obj} has no ${e.key}`);
+    return t.slice(0, dst[0] + dk[0]) + body.replace('{', `{ # PM & Tech Rehaul AI rework: ${e.copyFrom}'s ${e.key}`) + t.slice(dst[0] + dk[1]);
+  }
   let a = 0, b = t.length;
   if (e.obj) { const r = topBlock(t, e.obj); if (!r) die(`${label}: object ${e.obj} not found`); [a, b] = r; }
   if (e.key) { const r = keyBlock(t.slice(a, b), e.key); if (!r) die(`${label}: key ${e.key} not found in ${e.obj || 'the file'}`); b = a + r[1]; a = a + r[0]; }

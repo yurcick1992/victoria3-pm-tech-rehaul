@@ -36,6 +36,10 @@ export default P => [
   { id: 'qing_moh_change_law_chance', group: 'qing', cls: 'simple', file: STRAT,
     why: 'the Mandate of Heaven strategy (Qing only) tries a law change at the reactionary agenda\'s base chance, 3.5, not 1: a bespoke brake on acting, removed by §10.154 (its political direction - progressiveness range, interest groups, movements - and its revolution aversion stay: goals, not brakes)',
     edits: [{ obj: 'ai_strategy_maintain_mandate_of_heaven', key: 'change_law_chance', find: 'value = 1', replace: `value = 3.5 ${TAG} (vanilla 1; the reactionary agenda\'s base, §10.154)` }] },
+  { id: 'qing_moh_generic', group: 'qing', cls: 'simple', file: STRAT, requires: ['pol_min_law_chance'],
+    why: 'the Mandate of Heaven strategy (Qing only) acts like the generic strategy closest in direction, the conservative agenda (keep the existing order; the reactionary agenda rolls it back): its revolution aversion, minimum law chance, progressiveness range and change-law chance are the conservative agenda\'s blocks as the live text stands at build time (after pol_min_law_chance), never hard-coded; its interest groups, movements, institution scores, weight and possible stay. §10.154 as redone (the generic treatment of a country in the same situation), judged by measurement',
+    edits: ['revolution_aversion', 'min_law_chance_to_pass', 'max_progressiveness', 'max_regressiveness', 'change_law_chance']
+      .map(key => ({ obj: 'ai_strategy_maintain_mandate_of_heaven', key, copyFrom: 'ai_strategy_conservative_agenda' })) },
   { id: 'no_election_rigging', group: 'politics', cls: 'simple', file: RIG,
     why: "the AI never takes an option that rigs an election in either caciquismo event (caciquismo.1 a/b/c/e, caciquismo.2 a/b/c/e/g: base 5 -> 0); the options that decline or abolish (base 20) stay as they are. Rigging costs legitimacy for a party's momentum and the AI cannot weigh the spiral",
     edits: [
