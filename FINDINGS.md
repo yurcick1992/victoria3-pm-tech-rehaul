@@ -490,6 +490,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F342 | AI companies' Industry Rights on tiered industries always name the first building rung (108 of 110 picks are the first entry of `extension_building_types`, listed lowest rung first) and are never revisited; the one native lever, the charter type's `possible`, removes every held industry charter within a quarter when it fails (21 → 0, probe on vanilla 1.15.3), and the AI grants 18 of 21 again, 13 within the next quarter, on the same first-listed building, the company's buildings kept |
 | F343 | Removing the tech rework (the innovation cut and the research entries), the considerations for a decision the user has not taken: on `1.2.d6` (n = 6) the majors reach the production technologies at about vanilla 1.15.3's dates (15 against 16 of 43 on their onset; 20 earlier, 19 later; 53 against 51 of 60 held), the rungs' gates within a few years but dynamite, pumpjacks, vulcanization and compression ignition; the rework's measurable effect on the AI is the military tree's lag; for, against, and ten places where removal can bite (the six frozen AI weights, the tech-era-5 gates, the calibration, tree completion by a player) | 
 | F344 | The AI levers, rounds 3 and 4, on `1.2.d8` (five arms × n = 3, then two × n = 2; the user's four-standard rating, `ai_rating.mjs`): Kuromi\* (`d8d`) first, 1.35× vanilla 1.15.3 (1.29–1.53), two of three past the barrier on Britain; `d8b` 1.19×, `d8a` 1.09×, the canon 0.93×; Kuromi's construction target alone (`d8c`) the weakest, 0.86×; the employment term at 0.05 trades automating at a loss for missed automation on both bases (`d8e`, `d8f`), GDP inside each base's spread; one round-4 run lost its yearly saves after 1895 (an archiver stop on low disk) |
+| F345 | Where Kuromi\*'s growth lives, round 1 (Kuromi\* minus one group of his files, six checkpoint legs to 1886, n = 1): without his AI defines it falls to the canon's level (£1.14bn against £1.36–1.58bn); without politics/laws (£1.25bn) or his default strategy (£1.30bn) between the bands; the rest carry little |
 
 ---
 
@@ -29387,3 +29388,42 @@ of `d8a` and `d8b` owes its rank to one rich run. Which part of Kuromi's merge c
 target on `d8a`'s base). The round-4 run 3 figures between 1896 and 1934 are interpolated, not read. Whether the rating's automation standard
 matches what the engine sees: it judges each level at its building's own wage and its market's prices from the yearly dumps, with a 5%
 tolerance. How many company charters the canon's refresh moved, and the tier-3 share's spread inside the canon (14–34%), are not traced.
+
+## F345 — WHERE KUROMI\*'S GROWTH LIVES, ROUND 1 (KUROMI\* MINUS ONE GROUP OF HIS FILES, SIX CHECKPOINT LEGS TO 1886, n = 1 EACH): WITHOUT HIS AI DEFINES IT FALLS TO THE CANON'S LEVEL (WORLD GDP 1886 £1.14bn; KUROMI\* £1.36–1.58bn, THE CANON £1.05–1.18bn); WITHOUT HIS POLITICAL STRATEGIES AND LAWS (£1.25bn) OR HIS DEFAULT STRATEGY (£1.30bn) IT SITS BETWEEN THE BANDS; HIS ECONOMIC STRATEGIES, DIPLOMACY AND THE REST CARRY LITTLE OR NOTHING BY 1886 (2026-12-16; session `20261216_122738_g1153-kuromi-ablation-r1`, 6 × 1836–1886, game 1.15.3)
+
+**Batch.** The Kuromi-ish recreation (AI_REWORK.md, BACKLOG D; the user, 2026-12-16: *"Probes are OK in any amount"*). Each arm is the book
+`1.2.d8d` (Kuromi\*) with one group of Kuromi's AI 8.0 left out of the merge (`external_ai.exclude`, `tools/make_external_ablation_config.mjs`;
+diagnostic books `1.2.d8d-x1`…`x6`, never shipped): x1 his defines file; x2 his default strategy, with the construction target back to the
+canon's (vanilla's income term, the pool term at £750); x3 his economic strategies; x4 his political strategies, the laws' AI and the
+election-rigging event; x5 his diplomatic strategies, knowledge sharing and treaty articles; x6 his buildings' AI, technology weights,
+mobilization options, modifier AI value and Meiji buttons. His scripted triggers and script values stay in every arm. Checkpoint legs to
+1886.1.1 (L54). Kuromi\* separates from every other arm of rounds 3–4 by 1876–1886, which is why 1886 was chosen. 6 of 6 reached 1886; run 6
+crashed once and resumed. Reference: round 3's three runs each of `d8d` and the canon (F344), the same game version.
+
+| arm (Kuromi\* minus …) | world GDP 1856 · 1866 · 1876 · 1886 (£bn) | U\* 1886 Britain · USA · world | construction sectors · administrations · universities 1886 (levels) |
+|---|---|---|---|
+| x1 his AI defines | 0.644 · 0.784 · 0.964 · **1.143** | 37.9% · 37.2% · 71.7% | 1,444 · 2,576 · 426 |
+| x4 politics and laws | 0.624 · 0.802 · 1.002 · **1.251** | 29.4% · 39.7% · 70.0% | 1,682 · 2,073 · 602 |
+| x2 his default strategy | 0.657 · 0.811 · 1.019 · **1.298** | 18.1% · 42.6% · 69.5% | 1,808 · 1,693 · 471 |
+| x3 his economic strategies | 0.684 · 0.829 · 1.004 · **1.344** | 19.0% · 21.7% · 69.1% | 1,689 · 1,933 · 536 |
+| x5 diplomacy | 0.679 · 0.871 · 1.111 · **1.420** | 12.4% · 35.8% · 65.7% | 2,149 · 2,015 · 573 |
+| x6 the rest | 0.716 · 0.914 · 1.152 · **1.497** | 13.4% · 10.3% · 64.9% | 2,040 · 2,104 · 853 |
+| Kuromi\* (`d8d`, round 3) | 0.672–0.696 · 0.863–0.874 · 1.034–1.134 · **1.362–1.578** | 14.2–35.7% · 20.7–38.8% · 65.8–68.5% | 1,841–2,033 · 1,770–2,443 · 469–558 |
+| the canon (`1.2.d8`, round 3) | 0.653–0.664 · 0.778–0.810 · 0.847–0.997 · **1.051–1.181** | 25.3–46.9% · 38.6–54.0% | 1,254–1,439 · 1,887–2,655 · 579–683 |
+| vanilla 1.15.3 (eight runs) | 0.665–0.700 · 0.761–0.874 · 0.956–1.093 · **1.112–1.412** | | |
+
+1. **His defines file carries most of Kuromi\*'s early growth.** Without it the run sits in the canon's band from 1866 on, with the canon's
+   count of construction sectors and more administrations than Kuromi\* builds. The file holds 8 method-AI lines, 4 building-evaluation lines
+   and 12 spending, innovation, institution and tax lines (counted by name prefix in round 2's builds; the values were never read), and other
+   lines not grouped. **Against the prediction:** the default strategy was predicted the largest loss (1.15–1.30); it lost less (1.30) than
+   the defines (predicted 1.25–1.40, read 1.14).
+2. **Political strategies and laws (x4) and the default strategy (x2) sit between the bands** (1.25 and 1.30): a partial share each, or a
+   seed draw; each gets a second probe in round 2. x4 was predicted to change little (1.35–1.55).
+3. **Economic strategies, diplomacy and the rest carry little** by 1886 (1.34, 1.42, 1.50; x6 above every Kuromi\* run): consistent with
+   the predictions, though x3 (predicted a partial loss) sits at the bottom of Kuromi\*'s band.
+
+*What it does NOT say.* Anything at n = 1 beyond the x1 result (the one reading outside both other bands by a margin larger than the seed
+spread at 1886); anything after 1886 (the hoard, labour exhaustion, the military, the end-state rating); whether the groups add up (the
+removals were made one at a time); which define lines carry x1's loss (round 2's y1–y4 split them by name prefix). The error logs carry the
+engine save reader's "Failed to read key reference" (5,375 lines in run 6, from its crash resume's save load; 1,906 in run 1's mirror),
+not script; nothing of ours.
