@@ -56,8 +56,15 @@ const all = walk(ROOT);
   const got = createHash('sha256').update(ent.map(e => `${e.k}:${e.n};`).join(''), 'utf8').digest('hex').slice(0, 16);
   if (got !== X.layout_sha) die(`${ROOT}: layout fingerprint ${got}, the book pins ${X.layout_sha} - not the copy the book was made for`);
 }
-const files = all.map(p => ({ abs: p, rel: relative(ROOT, p).split(sep).join('/') }))
+const files0 = all.map(p => ({ abs: p, rel: relative(ROOT, p).split(sep).join('/') }))
   .filter(f => /^(common|events|localization|gfx|gui)\//.test(f.rel) && /\.(txt|yml)$/.test(f.rel));
+// `external_ai.exclude` (2026-12-16, the Kuromi* ablation books 1.2.d8d-x*): path prefixes of the external mod's files left out of the
+//   merge, so a book can be the external AI minus one group of its files. Diagnostic books only. Each prefix must match at least one file
+//   (a prefix that matches nothing throws: a silent no-op would make the ablation arm the unablated one); the dropped files are printed.
+const EXCL = X.exclude || [];
+for (const p of EXCL) if (!files0.some(f => f.rel.startsWith(p))) die(`external_ai.exclude "${p}": matches none of the external mod's files`);
+const files = files0.filter(f => !EXCL.some(p => f.rel.startsWith(p)));
+if (EXCL.length) console.log(`external ai (${X.name}): ${files0.length - files.length} file(s) excluded by the book: ${files0.filter(f => !files.includes(f)).map(f => f.rel).join(', ')}`);
 const vanillaPath = f => existsSync(join(GAME, f.rel));
 const ADMIN = 'common/ai_strategies/01_admin_strategies.txt';
 const isAdminReplace = f => /^common\/ai_strategies\//.test(f.rel) && !vanillaPath(f) && /^REPLACE:ai_strategy_/m.test(rd(f.abs)) &&
@@ -226,7 +233,8 @@ for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTe
 {
   const ours = new Map(); for (const [k, v] of Object.entries(cfg.ai_defines || {})) ours.set('NAI.' + k, v);
   for (const [ns, kv] of Object.entries(cfg.game_defines || {})) for (const [k, v] of Object.entries(kv)) ours.set(ns + '.' + k, v);
-  for (const [k, n] of dropped) { if (n !== 1) die(`external_ai.book_defines ${k}: found ${n} time(s) in the external defines files, 1 expected`);
+  const extDefs = files.some(f => /^common\/defines\//.test(f.rel));   // none when the book excludes them (an ablation book): 0 expected
+  for (const [k, n] of dropped) { if (n !== (extDefs ? 1 : 0)) die(`external_ai.book_defines ${k}: found ${n} time(s) in the external defines files, ${extDefs ? 1 : 0} expected`);
     if (!ours.has(k)) die(`external_ai.book_defines ${k}: the book does not set it`); }
   for (const f of files.filter(f => /^common\/defines\//.test(f.rel)))
     for (const b of blocks(rd(f.abs))) for (const k of keysOf(b.text).keys()) if (ours.has(`${b.name}.${k}`) && !dropped.has(`${b.name}.${k}`)) die(`${f.rel}: ${b.name}.${k} is set by the book too (${ours.get(`${b.name}.${k}`)}) - the book must drop it`);

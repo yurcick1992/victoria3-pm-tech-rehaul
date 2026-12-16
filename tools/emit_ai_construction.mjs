@@ -31,7 +31,9 @@ const DIV = T.per_point * T.weeks;
 const CFG_ALL = JSON.parse(rd(CFGP));
 const VAN_INC = { subtract: 7500, divide: 750 };
 const INC = CFG_ALL.ai_construction?.income_term || VAN_INC;
-const EXT = CFG_ALL.external_ai ? CFG_ALL.external_ai.path.replace(/\\/g, '/') : null;
+// an external AI whose book excludes its default strategy (`external_ai.exclude`, an ablation book such as 1.2.d8d-x2) leaves vanilla's text here
+const EXT = CFG_ALL.external_ai && !(CFG_ALL.external_ai.exclude || []).some(p => 'common/ai_strategies/00_default_strategy.txt'.startsWith(p))
+  ? CFG_ALL.external_ai.path.replace(/\\/g, '/') : null;
 // a book that names its own income term WITHOUT an external AI (2026-12-13, the AI levers round 3, arm 1.2.d8c: Kuromi's construction target and
 // none of his other files): this emitter rewrites vanilla's income term to the book's numbers itself, before the pool term goes under it
 const OWN_INC = !EXT && CFG_ALL.ai_construction?.income_term ? INC : null;
