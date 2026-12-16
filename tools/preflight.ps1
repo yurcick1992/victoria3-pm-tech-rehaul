@@ -1503,6 +1503,9 @@ function Test-LmL33 {
     $BOUNDS = @(
         @{ Key = 'MONEY_SPENDING_CONSTRUCTION_TOO_LARGE_INVESTMENT_POOL_FACTOR'; Kind = 'range'; Lo = 0.0; Hi = 1.0
            Msg = 'Must be between 0 (included) and 1 (excluded) - vanilla comments it "capped at 1" and the validator excludes 1; use 0.99' }
+        # 2026-12-16 (session 20261216_205233, book 1.2.d9a): 1 rejected at load, vanilla's 0.01 kept; stopped 3 minutes in
+        @{ Key = 'PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR'; Kind = 'range'; Lo = 0.0; Hi = 1.0
+           Msg = 'Must be between 0 (included) and 1 (excluded); use 0.99 for (almost) no penalty' }
         @{ Key = 'MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD'; Kind = 'gt_sibling'
            Sibling = 'MONEY_SPENDING_SHIP_CONSTRUCTION_EXCESSIVE_THRESHOLD'; SiblingVanilla = 1.05
            Msg = 'raising it above the SHIP excessive threshold makes THAT define invalid, so ship construction silently keeps vanilla' }

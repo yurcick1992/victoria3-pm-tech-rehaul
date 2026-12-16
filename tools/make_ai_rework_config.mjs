@@ -23,7 +23,7 @@ const PARAMS = {
 };
 const DEFINES = {
   PRODUCTION_METHOD_STICKINESS_UPGRADE: { v: 1, how: 'no stickiness on an upgrade (vanilla 0.95): a small relative gain (barracks) never overcame it; 1 = none' },
-  PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR: { v: 1, how: 'vanilla 0.01 all but forbids a method that creates a shortage, which also stops the AI creating demand for a good not yet on its market; under our profit-following method AI (§10.138) the input\'s price already enters the profit, so the penalty is redundant: 1 = none' },
+  PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR: { v: 0.99, how: 'vanilla 0.01 all but forbids a method that creates a shortage, which also stops the AI creating demand for a good not yet on its market; under our profit-following method AI (§10.138) the input\'s price already enters the profit, so the penalty is redundant: 0.99, the nearest to none the engine accepts (the define must lie in [0, 1); 1 was rejected at load, L33, 2026-12-16)' },
   PRODUCTION_METHOD_REDUCE_OUTPUT_PENALTY_FACTOR: { v: 5, how: 'vanilla 10 makes administrations fall back to the paper-less method to end a paper shortage; set to the building-level sibling PRODUCTION_BUILDING_REDUCE_SHORTAGE_MULT (5)' },
   PRODUCTION_BUILDING_FAVORED_GOODS_FACTOR: { v: 0.25, how: 'vanilla 0.5 over-weights the high-throughput goods the AI "wants" (steel, engines) in construction; set to its siblings PRODUCTION_BUILDING_WANTED_INDUSTRIAL/MILITARY_GOODS_FACTOR (0.25)' },
   PRODUCTION_BUILDING_OUTPUT_HIGH_PRICE_WANTS_HIGH_SUPPLY_FACTOR: { v: 1.5, how: 'a wanted good priced 25%+ above base should pull government construction harder than vanilla\'s 0.75: doubled, an econ lever to read in the probes' },
