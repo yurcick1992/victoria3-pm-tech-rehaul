@@ -2050,6 +2050,13 @@ $aiConArgs = @($modAbs, $cfgPath); if (-not $Release) { $aiConArgs += "--debug" 
 & node (Join-Path $PSScriptRoot 'emit_ai_construction.mjs') @aiConArgs
 if ($LASTEXITCODE -ne 0) { throw "emit_ai_construction.mjs failed (exit $LASTEXITCODE) - the AI's construction target would be vanilla's." }
 
+# ⭐ THE AI REWORK (config `ai_rework`, tools/emit_ai_rework.mjs + tools/ai_rework_rules/; the Kuromi-ish recreation, first books 1.2.d9*,
+#   2026-12-16): asserted edits on vanilla AI script, each file regenerated from the live game text (or the build's own copy where an earlier
+#   emitter wrote it). AFTER emit_ai_construction (it edits the same wanted_construction_output) and every other writer of these files.
+#   Absent -> nothing.
+& node (Join-Path $PSScriptRoot 'emit_ai_rework.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_ai_rework.mjs failed (exit $LASTEXITCODE) - the AI rework would ship broken or not at all." }
+
 # an AI base value on every method of chosen method groups (config `pm_ai_value_groups`, the labour-shortage probes of 2026-12-02); after every
 #   emitter that writes production methods. Absent -> nothing.
 & node (Join-Path $PSScriptRoot 'emit_pm_group_ai_value.mjs') $modAbs $cfgPath

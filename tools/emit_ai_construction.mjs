@@ -16,6 +16,8 @@
 // Throws on drift: the income term's block must be found exactly once, with vanilla's £750 and its subtraction.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { bookRules } from './emit_ai_rework.mjs';
+import { applyRules } from './lib_ai_rework.mjs';
 const [MOD, CFGP] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const DEBUG = process.argv.includes('--debug'), CHECK = process.argv.includes('--check');
 const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/common/Victoria 3/game';
@@ -56,7 +58,9 @@ if (CHECK) {
   if (n !== 1 || reads !== 1) die(`${REL}: the term stands ${n} time(s) and investment_pool is read ${reads} time(s) in wanted_construction_output (want 1 and 1)`);
   // everything else in the block is vanilla's
   const baseSrc = EXT && existsSync(join(EXT, REL)) ? join(EXT, REL) : join(GAME, REL);
-  const v = rd(baseSrc).replace(/\r\n/g, '\n'), [va, vb] = blockOf(v);
+  // the AI rework's edits of this block (config ai_rework, emit_ai_rework.mjs, which runs after this emitter) are part of the reference
+  const rw = bookRules(CFG_ALL).filter(r => r.file === REL && r.edits.every(e => e.key === 'wanted_construction_output'));
+  const v = applyRules(REL, rd(baseSrc).replace(/\r\n/g, '\n'), rw), [va, vb] = blockOf(v);
   let want = squeeze(v.slice(va, vb));
   if (OWN_INC) {   // the book's own income term in place of vanilla's
     const from = `value = investment_pool_income subtract = ${VAN_INC.subtract} divide = ${VAN_INC.divide} min = 0`;
