@@ -180,6 +180,10 @@ const lineKey = l => l.replace(/#.*/, '').trim();
 //   be found exactly once over the external defines files, and the book must set it (or the build throws).
 const BOOK_DEFS = X.book_defines || [];
 const dropped = new Map(BOOK_DEFS.map(k => [k, 0]));
+// `external_ai.exclude_define_prefixes` (2026-12-16, the Kuromi* define-family ablation books): "NS.PREFIX" - every line of that namespace whose
+//   key starts with PREFIX is removed from the external defines files (vanilla's value, or the book's, then stands); each prefix must remove at
+//   least one line, or the build throws (the arm would be the unablated one); the count per prefix is printed, never the values
+const EXDP = X.exclude_define_prefixes || [], exdpCount = new Map(EXDP.map(p => [p, 0]));
 function dropBookDefines(rel, t) {
   for (const b of blocks(t).reverse()) {
     let bt = b.text;
@@ -188,6 +192,9 @@ function dropBookDefines(rel, t) {
       const re = new RegExp(`^[ \\t]*${key}[ \\t]*=[^\\n]*\\n`, 'gm'); const n = (bt.match(re) || []).length;
       if (n) { bt = bt.replace(re, ''); dropped.set(k, dropped.get(k) + n); report.push(`${rel}: ${k} dropped, the book's value used`); }
     }
+    for (const p of EXDP) { const [ns, pre] = p.split('.'); if (ns !== b.name) continue;   // after the book's own defines are taken out
+      const re = new RegExp(`^[ \\t]*${pre}[A-Z0-9_]*[ \\t]*=[^\\n]*\\n`, 'gm'); const n = (bt.match(re) || []).length;
+      if (n) { bt = bt.replace(re, ''); exdpCount.set(p, exdpCount.get(p) + n); } }
     t = t.slice(0, b.start) + bt + t.slice(b.end);
   }
   return t;
@@ -231,6 +238,7 @@ for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTe
 
 // 4. defines: no key set both by the book and by the external files
 {
+  for (const [p, n] of exdpCount) { if (!n) die(`external_ai.exclude_define_prefixes ${p}: removed no line`); report.push(`defines: ${n} line(s) of ${p}* removed (exclude_define_prefixes)`); }
   const ours = new Map(); for (const [k, v] of Object.entries(cfg.ai_defines || {})) ours.set('NAI.' + k, v);
   for (const [ns, kv] of Object.entries(cfg.game_defines || {})) for (const [k, v] of Object.entries(kv)) ours.set(ns + '.' + k, v);
   const extDefs = files.some(f => /^common\/defines\//.test(f.rel));   // none when the book excludes them (an ablation book): 0 expected
