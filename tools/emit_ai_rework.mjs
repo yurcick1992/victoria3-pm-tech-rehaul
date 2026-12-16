@@ -36,6 +36,8 @@ export function bookRules(cfg) {
   const marked = new Map(allRules(new Proxy({}, { get: (o, k) => typeof k === 'string' ? mark(k) : undefined })).map(r => [r.id, txt(r)]));
   const all = allRules(new Proxy(params, { get: (o, k) => typeof k === 'string' ? (k in o ? o[k] : mark(k)) : undefined })), byId = new Map(all.map(r => [r.id, r]));
   const out = (R.rules || []).map(id => byId.get(id) || die(`ai_rework.rules: no rule ${id} (known: ${[...byId.keys()].join(', ')})`));
+  // a rule's `requires`: switched on and EARLIER in the book's list (its edits find the text the required rule wrote)
+  out.forEach((r, i) => { for (const q of r.requires || []) { const k = out.findIndex(x => x.id === q); if (k < 0) die(`${r.id} requires ${q}, which the book does not switch on`); if (k > i) die(`${r.id} requires ${q}, which the book lists after it`); } });
   const reads = new Set(); for (const r of out) for (const m of marked.get(r.id).matchAll(/__P_(\w+?)__/g)) reads.add(m[1]);
   const missing = [...reads].filter(k => !(k in params)); if (missing.length) die(`a rule the book switches on reads params.${missing.join(', ')}, which the book does not set`);
   const unused = Object.keys(params).filter(k => !reads.has(k)); if (unused.length) die(`ai_rework.params ${unused.join(', ')}: set by the book, read by no rule it switches on`);
@@ -44,7 +46,7 @@ export function bookRules(cfg) {
 // the rework applied to one file's text (emit_ai_construction.mjs --check uses this on its reference text)
 export function reworkText(cfg, rel, t) { return applyRules(rel, t, bookRules(cfg)); }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/').replace(/^\//, '')}` || process.argv[1].endsWith('emit_ai_rework.mjs')) {
+if (/[\\/]emit_ai_rework\.mjs$/.test(process.argv[1] || '')) {   // run as a script (not imported by emit_ai_construction.mjs)
   const TEST = args.includes('--test');
   let rules, MOD = null;
   if (TEST) {

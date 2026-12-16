@@ -10,7 +10,7 @@
 //   replace  the text put in its place (a string, or a function of the matched text); indentation is cosmetic;
 //   n        the number of matches required in the scope (default 1). Any other count THROWS: a patch that moved the text makes the build
 //            fail instead of shipping a rule that silently stopped working (a rebuild obligation, ON_GAME_UPDATE.md).
-// A RULE is { id, group, cls, why, file, edits[] } (cls: bug | simple | econ). Its edits apply in order; a later edit sees the earlier ones.
+// A RULE is { id, group, cls, why, file, edits[], requires? } (cls: bug | simple | econ; requires: rule ids that must be on and listed before it). Its edits apply in order; a later edit sees the earlier ones.
 export const die = m => { throw new Error('ai_rework: ' + m); };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export const findRe = find => new RegExp(find.trim().split(/\s+/).map(esc).join('(?:\\s|#[^\\n]*)+'), 'g');

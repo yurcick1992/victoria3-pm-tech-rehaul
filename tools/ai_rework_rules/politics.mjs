@@ -10,7 +10,7 @@ const MEIJI = 'ai_strategy_meiji_restoration';
 
 // min_law_chance_to_pass base values above 10 in vanilla 1.15.3 (the rest already sit at 10)
 const MIN_LAW = [['ai_strategy_conservative_agenda', 20], ['ai_strategy_reactionary_agenda', 20], ['ai_strategy_egalitarian_agenda', 15],
-  ['ai_strategy_nationalist_agenda', 20], ['ai_strategy_consolidation_agenda', 20]];
+  ['ai_strategy_nationalist_agenda', 20], ['ai_strategy_consolidation_agenda', 20], ['ai_strategy_maintain_mandate_of_heaven', 50]];
 
 // a rigging option's ai_chance in both caciquismo events (base 5, minus 1 per 0.1 of electoral confidence under 0.5)
 const RIG_CHANCE = `ai_chance = { base = 5
@@ -31,8 +31,11 @@ export default P => [
     why: "the nationalist agenda's max_regressiveness base 50 -> 100, the reactionary agenda's value: a nationalist government may pass the restrictive laws its own pro movements (fascist, corporatist) ask for",
     edits: [{ obj: 'ai_strategy_nationalist_agenda', key: 'max_regressiveness', find: 'value = 50', replace: `value = 100 ${TAG} (vanilla 50; the reactionary agenda's 100)` }] },
   { id: 'pol_min_law_chance', group: 'politics', cls: 'simple', file: STRAT,
-    why: "min_law_chance_to_pass base -> 10 in every political strategy that sits above it (conservative 20, reactionary 20, egalitarian 15, nationalist 20, consolidation 20; not the Mandate of Heaven's 50 x0.2, a deliberate design for Qing's caution); 10 is vanilla's own lowest base (progressive, Tanzimat, Meiji, great reforms, confrontation). The multipliers stay. The default strategy is not in this file",
+    why: "min_law_chance_to_pass base -> 10 in every political strategy that sits above it (conservative 20, reactionary 20, egalitarian 15, nationalist 20, consolidation 20, the Mandate of Heaven 50: a bespoke brake on Qing, removed by §10.154); 10 is vanilla's own lowest base (progressive, Tanzimat, Meiji, great reforms, confrontation). The multipliers stay. The default strategy is not in this file",
     edits: MIN_LAW.map(([obj, v]) => ({ obj, key: 'min_law_chance_to_pass', find: `value = ${v}`, replace: `value = 10 ${TAG} (vanilla ${v})` })) },
+  { id: 'qing_moh_change_law_chance', group: 'qing', cls: 'simple', file: STRAT,
+    why: 'the Mandate of Heaven strategy (Qing only) tries a law change at the reactionary agenda\'s base chance, 3.5, not 1: a bespoke brake on acting, removed by §10.154 (its political direction - progressiveness range, interest groups, movements - and its revolution aversion stay: goals, not brakes)',
+    edits: [{ obj: 'ai_strategy_maintain_mandate_of_heaven', key: 'change_law_chance', find: 'value = 1', replace: `value = 3.5 ${TAG} (vanilla 1; the reactionary agenda\'s base, §10.154)` }] },
   { id: 'no_election_rigging', group: 'politics', cls: 'simple', file: RIG,
     why: "the AI never takes an option that rigs an election in either caciquismo event (caciquismo.1 a/b/c/e, caciquismo.2 a/b/c/e/g: base 5 -> 0); the options that decline or abolish (base 20) stay as they are. Rigging costs legitimacy for a party's momentum and the AI cannot weigh the spiral",
     edits: [

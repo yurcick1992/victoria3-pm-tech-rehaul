@@ -32,19 +32,23 @@ export default P => [
     edits: [ds('manowars = { stance = wants_high_supply trigger = { has_technology_researched = admiralty NAND = { has_technology_researched = ironclad_tech has_technology_researched = gantry_cranes } has_port_country = yes country_rank >= rank_value:major_power } }', ''),
       ds('ironclads = { stance = wants_high_supply trigger = { has_technology_researched = ironclad_tech has_technology_researched = gantry_cranes has_port_country = yes country_rank >= rank_value:major_power } }', '')] },
   { id: 'stance_construction_goods', group: 'market', cls: 'simple', file: DEF,
-    why: 'the construction sector\'s inputs are wanted from the technology that brings them into its methods, at wants_high_supply (the stance vanilla\'s default gives paper, engines, coal, oil, copper and electricity - goods the AI must have on hand): iron and tools with urban_planning (iron frames); steel, glass and explosives with steel_frame_buildings; electricity with arc_welding, ORed into its vanilla electrical_generation stance (arc_welding does not require electrical_generation). Iron and steel also carry stance_naval_goods\' technologies (ironclad_tech, monitor_tech): neither good has a vanilla stance and two rules cannot each create one. Fabric and wood left out',
+    why: 'the construction sector\'s inputs are wanted from the technology that brings them into its methods, at wants_high_supply (the stance vanilla\'s default gives paper, engines, coal, oil, copper and electricity - goods the AI must have on hand): iron and tools with urban_planning (iron frames); steel, glass and explosives with steel_frame_buildings; electricity with arc_welding, ORed into its vanilla electrical_generation stance (arc_welding does not require electrical_generation). Neither iron nor steel has a vanilla stance: this rule creates both, and stance_naval_goods (which requires this rule) ORs its technologies into them. Fabric and wood left out',
     edits: [ds(GRAIN, (
-      stance('iron', orTrig('urban_planning', 'ironclad_tech', 'iron frames; ironclad hulls (stance_naval_goods)'), 'construction and navy') +
+      stance('iron', 'has_technology_researched = urban_planning', 'iron frames') +
       stance('tools', 'has_technology_researched = urban_planning', 'iron frames') +
-      stance('steel', orTrig('steel_frame_buildings', 'monitor_tech', 'steel frames; monitors (stance_naval_goods)'), 'construction and navy') +
+      stance('steel', 'has_technology_researched = steel_frame_buildings', 'steel frames') +
       stance('glass', 'has_technology_researched = steel_frame_buildings', 'steel frames') +
       stance('explosives', 'has_technology_researched = steel_frame_buildings', 'steel frames') + GRAIN_TXT).replace(/^\t+/, '')),
       ds('electricity = { stance = wants_high_supply trigger = { has_technology_researched = electrical_generation } }',
         `electricity = {\n\t\t\tstance = wants_high_supply\n\t\t\ttrigger = {\n\t\t\t\t${orTrig('electrical_generation', 'arc_welding', 'arc-welded construction')}\n\t\t\t}\n\t\t}`)] },
-  { id: 'stance_naval_goods', group: 'market', cls: 'simple', file: DEF,
-    why: 'the navy\'s goods are wanted from the technology that brings them into the shipyards: engines with ironclad_tech (ORed into the vanilla railways stance; ironclad_tech does not require railways), hardwood with drydocks (ORed into the furniture-industry condition; without stance_no_population the population line still applies to both). Iron (ironclad_tech) and steel (monitor_tech) are in stance_construction_goods\' new stances',
+  { id: 'stance_naval_goods', group: 'market', cls: 'simple', file: DEF, requires: ['stance_construction_goods'],
+    why: 'the navy\'s goods are wanted from the technology that brings them into the shipyards: engines with ironclad_tech (ORed into the vanilla railways stance; ironclad_tech does not require railways), hardwood with drydocks (ORed into the furniture-industry condition; without stance_no_population the population line still applies to both). iron with ironclad_tech and steel with monitor_tech, ORed into the stances stance_construction_goods creates (vanilla has none for either; this rule requires that one)',
     edits: [ds('engines = { stance = wants_high_supply trigger = { has_technology_researched = railways } }',
       `engines = {\n\t\t\tstance = wants_high_supply\n\t\t\ttrigger = {\n\t\t\t\t${orTrig('railways', 'ironclad_tech', 'ironclad engines')}\n\t\t\t}\n\t\t}`),
+      ds('iron = { stance = wants_high_supply trigger = { has_technology_researched = urban_planning } }',
+        `iron = { ${TAG}: iron frames; ironclad hulls\n\t\t\tstance = wants_high_supply\n\t\t\ttrigger = {\n\t\t\t\t${orTrig('urban_planning', 'ironclad_tech', 'iron frames; ironclad hulls')}\n\t\t\t}\n\t\t}`),
+      ds('steel = { stance = wants_high_supply trigger = { has_technology_researched = steel_frame_buildings } }',
+        `steel = { ${TAG}: steel frames; monitors\n\t\t\tstance = wants_high_supply\n\t\t\ttrigger = {\n\t\t\t\t${orTrig('steel_frame_buildings', 'monitor_tech', 'steel frames; monitors')}\n\t\t\t}\n\t\t}`),
       ds('pmr_has_furniture_nc = yes', `OR = { ${TAG}: drydocks' hulls\n\t\t\t\t\tpmr_has_furniture_nc = yes\n\t\t\t\t\thas_technology_researched = drydocks\n\t\t\t\t}`)] },
 
   // ---------------------------------------------------------------- strategies: the administrative strategies
