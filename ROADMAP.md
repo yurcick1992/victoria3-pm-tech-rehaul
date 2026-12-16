@@ -71,7 +71,7 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    in scarce states only. **Rounds 3 and 4 read 2026-12-16 (F344):** on `1.2.d8`, five arms × n = 3 and two × n = 2, Kuromi\*
    (`1.2.d8d`) first again (1.35× vanilla, first on the user's four-standard rating); Kuromi's construction target alone is not his lever;
    the employment term at 0.05 trades one automation error for the other. **Next (the user, 2026-12-16):** a Kuromi-inspired AI of our
-   own, his ideas without his files or values (his permission to use his work is not yet given), planned first and then tested against
+   own, his ideas without his files and without taking his values as a source (number-agnostic: a value reached independently may equal his; his permission to use his work is not yet given), planned first and then tested against
    Kuromi\* (BACKLOG D); if he allows it, `1.2.d8d` is likely canonised instead.
 8. The calibration (below, "Order").
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,

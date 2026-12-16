@@ -229,8 +229,8 @@ Closed:
 - **NEXT (the user, 2026-12-16; for a new session, handed over): a Kuromi-inspired AI of our own, tested against Kuromi\*.** *"make a
   Kuromi-ish build, trying to recreate his most important ideas of d8d without using his fine tuning or exact parameters. Then it will need
   to test the main hypotheses against Kuromi*."* Kuromi has not yet confirmed that his work may be used in anything published under the
-  user's name, so it is assumed not allowed: the build takes his IDEAS (his README's stated intents) and none of his files, values or
-  fine-tuning, and measures how much worse it is than Kuromi\* (`1.2.d8d`). If he allows it, `d8d` is likely canonised instead and this item
+  user's name, so it is assumed not allowed: the build takes his IDEAS (his README's stated intents) and none of his files, and never uses
+  his values as a source (the user, 2026-12-16: number-agnostic — a value equal to his is fine if reached independently), and measures how much worse it is than Kuromi\* (`1.2.d8d`). If he allows it, `d8d` is likely canonised instead and this item
   closes. The recreation is planned before it is built (the user, 2026-12-15: an architectural pass first, including what likely needs changing
   on game updates when a parameter keeps its name but stops doing what it did). The base book, the arms, n and the debug numbers are the
   user's, asked first.
@@ -239,7 +239,7 @@ Closed:
   1.00) and on world GDP (1.35× vanilla 1.15.3, two of three past the barrier on Britain); `d8a` 1.09×, `d8b` 1.19×, the canon 0.93×; Kuromi's
   construction target alone (`d8c`) the weakest (0.86×), so his gain lies elsewhere in his merge; the employment term at 0.05 (`d8e`, `d8f`)
   trades automating at a loss for missed automation, GDP inside each base's spread. Open: Kuromi\*'s own-file errors (his political
-  strategies, 75 and 108 lines a run), its pop objects 1.12–1.15× vanilla's (a tick cost to measure), F341's yearly saves still kept (ask).
+  strategies, 75 and 108 lines a run), its pop objects 1.12–1.15× vanilla's (a tick cost to measure), the yearly saves are kept only for the canon `1.2.d8`, `d8d`, `d8e` and `d8f` (the rest deleted 2026-12-16 on the user's word).
 - **DONE 2026-12-13 (F341): the AI levers retest on `1.2.d7`, n = 1 each** — Kuromi\* (`1.2.d7a`) 1.59× vanilla 1.15.3, labour out in the
   USA from 1897, past the barrier on the USA (pool 2.48 GDP), nothing government-funded starved; `1.2.d7b` 1.41×, Britain and Germany out of
   labour; `1.2.d7c` (`pf2`) automates 95% of eligible levels in scarce states against 46% in plentiful, never out of labour, 0.88×; the canon
