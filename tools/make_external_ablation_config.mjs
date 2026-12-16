@@ -23,15 +23,21 @@ const GROUPS = {
   strategy_admin: { why: 'his economic (administrative) strategies (building weights, spending priorities, the university score, strategy weights by literacy ...)', prefixes: ['common/ai_strategies/kai_admin_strategies.txt'] },
   politics_laws: { why: 'his political strategies, the laws\' AI weights and the election-rigging event', prefixes: ['common/ai_strategies/kai_political_strategies.txt', 'common/laws/', 'events/'] },
   diplomacy: { why: 'his diplomatic strategies, knowledge sharing and the two treaty articles\' AI', prefixes: ['common/ai_strategies/kai_diplomatic_strategies.txt', 'common/diplomatic_actions/', 'common/treaty_articles/'] },
+  // families of his AI DEFINES (round 2, after x1 = Kuromi* without his defines fell to the canon's level at 1886): his define lines whose key
+  //   starts with a prefix are removed (emit_external_ai.mjs, external_ai.exclude_define_prefixes; the values are never read)
+  def_method: { why: 'his method-AI defines (NAI.PRODUCTION_METHOD_*)', definePrefixes: ['NAI.PRODUCTION_METHOD_'] },
+  def_building: { why: 'his building-evaluation defines (NAI.PRODUCTION_BUILDING_*, NAI.GOVERNMENT_BUILDING_*)', definePrefixes: ['NAI.PRODUCTION_BUILDING_', 'NAI.GOVERNMENT_BUILDING_'] },
+  def_spending: { why: 'his spending, innovation, institution and tax defines (NAI.MONEY_SPENDING_*, NAI.MAX_INSTITUTION_*, NAI.INSTITUTION_*, NAI.CONSUMPTION_TAX*)', definePrefixes: ['NAI.MONEY_SPENDING_', 'NAI.MAX_INSTITUTION_', 'NAI.INSTITUTION_', 'NAI.CONSUMPTION_TAX'] },
+  def_abc: { why: 'the three define families above together (method AI, building evaluation, spending/innovation/institutions/taxes)', definePrefixes: ['NAI.PRODUCTION_METHOD_', 'NAI.PRODUCTION_BUILDING_', 'NAI.GOVERNMENT_BUILDING_', 'NAI.MONEY_SPENDING_', 'NAI.MAX_INSTITUTION_', 'NAI.INSTITUTION_', 'NAI.CONSUMPTION_TAX'] },
   rest: { why: 'the rest: the buildings\' AI (university, construction sector, statue), the technologies\' AI weights, mobilization options, the naval-invasion modifier\'s AI value, the Meiji buttons', prefixes: ['common/buildings/', 'common/technology/', 'common/mobilization_options/', 'common/modifier_type_definitions/', 'common/scripted_buttons/'] },
 };
 if (!BASE || !NAME || !GROUPS[GROUP]) die(`usage: --base <book> --name <1.2.dNx-xK> --group ${Object.keys(GROUPS).join('|')}`);
 const raw = readFileSync(BASE, 'utf8').replace(/^﻿/, '');
 const j = JSON.parse(raw);
 if (!j.external_ai) die(`${BASE}: no external_ai - nothing to ablate`);
-if (j.external_ai.exclude?.length) die(`${BASE}: already excludes ${j.external_ai.exclude.join(', ')}`);
-const g = GROUPS[GROUP];
-j.external_ai = { ...j.external_ai, exclude: g.prefixes };
+if (j.external_ai.exclude?.length || j.external_ai.exclude_define_prefixes?.length) die(`${BASE}: already an ablation book`);
+const g = GROUPS[GROUP]; g.prefixes ||= [];
+j.external_ai = { ...j.external_ai, ...(g.prefixes.length ? { exclude: g.prefixes } : {}), ...(g.definePrefixes ? { exclude_define_prefixes: g.definePrefixes } : {}) };
 const droppedRefs = [];
 for (const rel of Object.keys(j.external_ai.ref_counts || {})) if (g.prefixes.some(p => rel.startsWith(p))) { droppedRefs.push(rel); delete j.external_ai.ref_counts[rel]; }
 if (j.external_ai.ref_counts && !Object.keys(j.external_ai.ref_counts).length) delete j.external_ai.ref_counts;
@@ -46,7 +52,7 @@ if (g.prefixes.includes('common/ai_strategies/00_default_strategy.txt') && j.ai_
 const sha = createHash('sha256').update(raw, 'utf8').digest('hex');
 j._debug_version = NAME;
 j._external_ablation_variant = { base: { file: BASE.replace(/\\/g, '/'), sha256: sha, debug_version: JSON.parse(raw)._debug_version },
-  group: GROUP, excluded: g.prefixes, ref_counts_dropped: droppedRefs, construction_reset: constructionReset, generated: new Date().toISOString(),
+  group: GROUP, excluded: g.prefixes, excluded_define_prefixes: g.definePrefixes || [], ref_counts_dropped: droppedRefs, construction_reset: constructionReset, generated: new Date().toISOString(),
   command: `node tools/make_external_ablation_config.mjs --base ${BASE.replace(/\\/g, '/')} --name ${NAME} --group ${GROUP}`,
   why: `diagnostic: the base minus ${g.why}; which group of the external AI carries its growth (never shipped)` };
 const out = `config/mod_config.${NAME}.json`;
