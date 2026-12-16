@@ -309,6 +309,8 @@ values is that it's not low naturally, not for some desire to steer it away."*
    for history's sake (Qing above all) with hard levers (modifiers, effects) and with AI levers tuned down for them alone. We keep vanilla's
    hard-lever nerfs and remove every AI lever that holds a country's effectiveness back, wherever it is and whoever it targets. It guides
    every decision. The AI choices made before the Kuromi work are high-likelihood hypotheses, not mandates and not agnostic (§10.155).
+   The generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; the early "this is not an AI
+   mod at its core" was too strong: the AI's competence is part of the mod's purpose, with levers still immaterial (§10.156).
 
 ## 2.5 The levers — what may move, what is decided, what is closed
 
@@ -545,6 +547,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.153 | companies' additional industries list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build and never revisits it); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry manufacturing companies) | in force; the canon `1.2.d8` since 2026-12-13, not measured |
 | 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs kept, every AI lever that holds a country's effectiveness back removed, Qing's bespoke ones included; it guides every decision | in force as the direction (§2.4 item 6); its implementation contentious (Claude's brake/goal test by form: the user unsold, a cut may protect the economy and a 'goal' may block useful laws); no lever removed on the test alone |
 | 10.155 | the config choices made before the Kuromi work are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default | in force |
+| 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong | in force; the Qing arm in round 2 |
 
 ---
 

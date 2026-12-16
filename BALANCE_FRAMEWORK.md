@@ -123,6 +123,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry companies, manufacturing) ruled the same day | in force; the canon `1.2.d8` since 2026-12-13 (`6299b8ac`), not measured | here |
 | 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force as the direction; Claude's proposed implementation (a brake/goal test by form) contentious — the user unsold: a cut may protect the economy, a 'goal' may block useful laws; no lever removed on the test alone; the redo proposed (narrative handicaps replaced by the generic AI's treatment, judged by measurement), not ruled | here |
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
+| 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
 
 ---
 
@@ -7719,3 +7720,21 @@ values and defines of the canon) are **high-likelihood hypotheses**: not mandate
 **How it applies to the AI rework:** where one of Kuromi's ideas contradicts an earlier choice, the recreation keeps ours by default and
 says so; the alternative is tested when a measurement points that way, never assumed either way. Where his idea and our choice agree, nothing
 is to decide.
+
+## 10.156 — Efficiency over roleplay in the generic strategies too; the AI is part of the mod's core (2026-12-16)
+
+**The ruling** (the user, 2026-12-16): *"we're generally for reworking 'generic strategies closest in direction' as well to improve efficiency
+at the cost of roleplay, not just removing bespoke handicaps."* §10.154's redo replaces a bespoke handicap by the generic AI's treatment;
+this extends the work to the generic strategies themselves: their levers may be reworked for a country's long-run effectiveness at the cost of
+roleplay, judged by measurement (§10.154 redo item 3: the distance covered over the whole run, rails that keep the car on the road kept).
+
+And: *"The early statement several months ago that 'this is not an AI mod at its core' turned to be too strong."* The nearest written form
+is §10.92 (*"the reason that we fine-tune AI values is that it's not low naturally"*; CLAUDE.md §2.4): recipes still steer production and AI
+values still follow profit there, but the AI's competence is part of what the mod is for, not only a correction where capital is
+misplaced. The levers stay immaterial (§10.147 item 1) and judged on full runs.
+
+**Applied the same day:** the round-2 probe arm "Mandate of Heaven made generic" (the user: *"OK, add the Qing arm to round 2"*): the rule
+`qing_moh_generic` copies the conservative agenda's revolution aversion, minimum law chance, progressiveness range and change-law chance into
+the Mandate of Heaven strategy from the live text at build time (Claude's reading of "closest in direction": the Mandate keeps the existing
+order, as the conservative agenda does; the reactionary agenda, whose icon it shares, rolls it back); its interest groups, movements,
+institution scores, weight and `possible` stay.
