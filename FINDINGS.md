@@ -489,6 +489,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F341 | The AI levers retest on `1.2.d7` (n = 1 each, a screen): Kuromi\* (`1.2.d7a`, his AI with our profit-only method AI) 1.59× vanilla 1.15.3, labour out in the USA from 1897 and in Britain, France, Germany by 1927, past the barrier on the USA (pool 2.48 GDP), nothing government-funded starved; `1.2.d7b` (F324's `d6c`) 1.41×, Britain and Germany out of labour, automates 85% of eligible levels; `1.2.d7c` (+ `pf2`) runs the contemporary automation method on 95% of eligible levels in scarce states against 46% in plentiful, no tracked country out of labour, 0.88×; the canon 0.91×. The canon's small arms 6× vanilla's (Germany, one run) |
 | F342 | AI companies' Industry Rights on tiered industries always name the first building rung (108 of 110 picks are the first entry of `extension_building_types`, listed lowest rung first) and are never revisited; the one native lever, the charter type's `possible`, removes every held industry charter within a quarter when it fails (21 → 0, probe on vanilla 1.15.3), and the AI grants 18 of 21 again, 13 within the next quarter, on the same first-listed building, the company's buildings kept |
 | F343 | Removing the tech rework (the innovation cut and the research entries), the considerations for a decision the user has not taken: on `1.2.d6` (n = 6) the majors reach the production technologies at about vanilla 1.15.3's dates (15 against 16 of 43 on their onset; 20 earlier, 19 later; 53 against 51 of 60 held), the rungs' gates within a few years but dynamite, pumpjacks, vulcanization and compression ignition; the rework's measurable effect on the AI is the military tree's lag; for, against, and ten places where removal can bite (the six frozen AI weights, the tech-era-5 gates, the calibration, tree completion by a player) | 
+| F344 | The AI levers, rounds 3 and 4, on `1.2.d8` (five arms × n = 3, then two × n = 2; the user's four-standard rating, `ai_rating.mjs`): Kuromi\* (`d8d`) first, 1.35× vanilla 1.15.3 (1.29–1.53), two of three past the barrier on Britain; `d8b` 1.19×, `d8a` 1.09×, the canon 0.93×; Kuromi's construction target alone (`d8c`) the weakest, 0.86×; the employment term at 0.05 trades automating at a loss for missed automation on both bases (`d8e`, `d8f`), GDP inside each base's spread; one round-4 run lost its yearly saves after 1895 (an archiver stop on low disk) |
 
 ---
 
@@ -29260,3 +29261,129 @@ research, not a measurement of it; it reads the half of the majors, not the lead
 The technology counts and anchor shares of §2 are `m12b-first`'s and mod 1.1.1's, on games 1.15.1 and 1.15.2, before the technology pass's
 holds. No run has measured a human player's research pace, with or without the rework. Nothing here measures what earlier military
 technology would do to the navy or the shipyards, or what the six weights do alone.
+
+## F344 — THE AI LEVERS, ROUNDS 3 AND 4, ON THE CANON `1.2.d8` (FIVE ARMS × n = 3, THEN TWO ARMS × n = 2): KUROMI\* (`1.2.d8d`) LEADS ON EVERY STANDARD OF THE USER'S RATING BUT INFRASTRUCTURE (WORLD GDP 1.35× VANILLA 1.15.3 ON THE MEDIAN, 1.29–1.53; TWO OF THREE RUNS PAST THE BARRIER ON BRITAIN); F324'S `d6c` SETTINGS (`d8a`) 1.09× AND THEIR HALVED EMPLOYMENT TERM (`d8b`) 1.19×; KUROMI'S CONSTRUCTION TARGET ALONE ON `d8a` (`d8c`) IS THE WEAKEST ARM (0.86×, NO TRACKED COUNTRY EVER OUT OF LABOUR); THE CANON 0.93×. THE EMPLOYMENT TERM AT 0.05 TRADES ONE AUTOMATION ERROR FOR THE OTHER: ON `d8a` (`d8e`) AUTOMATING AT A LOSS FALLS FROM 35.7% TO 17.4% OF ELIGIBLE LEVELS AND MISSED AUTOMATION RISES FROM 7.8% TO 22.0%; ON KUROMI\* (`d8f`) MISSED AUTOMATION FALLS FROM 13.7% TO 10.0% AND AUTOMATING AT A LOSS RISES FROM 16.4% TO 22.3%, GDP 1.29–1.34×, ONE OF TWO PAST THE BARRIER (2026-12-16; sessions `20261213_174925_g1153-ai-r3`, `20261215_003152_g1153-ai-r3-rest`, `20261215_184453_g1153-ai-r4-emp005`, 19 × 1836–1936, game 1.15.3; run 10 of round 3 stitched as `20261215_003152_g1153-ai-r3-run10-stitched`)
+
+**Batches.** Round 3 (schedule `g1153_ai_r3.json`, the user 2026-12-13: *"Canonize 1.2.d8, and let's go with another round of AI testing
+under it … Go with n=3 under each, alternating"*): 15 centuries alternating canon, `d8a`, `d8b`, `d8c`, `d8d`, every yearly save and the
+built mods kept. Paused after run 9 for the user's playtest of `d8d`; run 10 continued from its 1905.1.1 save and runs 11–15 played as planned
+in `20261215_003152_g1153-ai-r3-rest` (`g1153_ai_r3_rest.json`); run 10 is stitched into one campaign (1836 → 1904 and 1905 → 1936, the
+continuation's half copied without its yearly saves for disk). 15 of 15 usable. Round 4 (schedule `g1153_ai_r4_emp005.json`, the user
+2026-12-15: *"add the employment-term rounds to both d8d and another config, and run n=2 on both (4 total runs)"*, the value *"0.05 on
+both"*, the other base *"whichever is best on GDP and is non-Kuromi"* = `d8a` by round 3's rating): 4 centuries alternating `d8e`, `d8f`,
+`d8e`, `d8f`, only each run's latest save kept (C: had 16 GB free); 4 of 4 reached 1936. **Run 3 (`d8e`) is incomplete as data:** at 1895 the
+disk fell under 8 GB free for about a minute (14.4 → 7.2 GB) and the autosave archiver stopped itself, as built, while the game played on;
+it has yearly summaries 1836–1895, one 1935.1.1 summary melted afterwards from its crash-resume save (`run003_d8e/_resume1/`), and 153
+telemetry lines unmirrored. It is left out of the register, health and start readings and enters the rating only with its gaps filled
+(below). Runs 3 and 4 of round 4 crashed once each in 1935 and resumed.
+
+An **AI-lever test** (§10.147 item 2): every arm is the material book `1.2.d8` (`6299b8ac`) with a different AI ranking; read by GDP, how
+early labour runs out and the user's four-standard rating, build health beside it; the loss is printed only as a record. The arms
+(`tools/make_ai_variant_config.mjs`): the canon `1.2.d8`; `d8a` (`54d3bacf`) = F324's `d6c` (`--variant t6half_pm5`: the method AI's
+produced value 0.05 and employment 0.4, the building AI's twelve non-profit terms at half vanilla's, the pool's industrial-goods multiplier 2,
+the company-target factor 5); `d8b` (`dfb4fc0f`) = `d8a` with employment 0.2; `d8c` (`706c575c`) = `d8a` + Kuromi's construction target and
+none of his other files; `d8d` (`dc62356f`) = Kuromi\* (Kuromi's AI 8.0 merged, our method AI's three terms with employment 0 in place of
+his 0.75, his construction target, our pool term at 500 a point); `d8e` (`1125397e`) = `d8a` with employment 0.05 (`--emp-factor 0.05`);
+`d8f` (`359fc61a`) = `d8d` with employment 0.05 (by `external_ai.book_defines`, so his 0.75 stays replaced). Field diffs: each round-4 book
+differs from its base only in `ai_defines.PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` and records. Reference: vanilla 1.15.3's eight
+centuries (`20261207_120618_g1153-vanilla8`).
+
+**The user's rating** (2026-12-15; `tools/testbed/ledger/ai_rating.mjs` and `ai_rating_score.mjs`, committed with this entry): (1) world
+GDP, the mean of the yearly readings 1836–1935, plus a bonus for a hoard that holds a country's GDP per head under its own prior trend
+(zero in every run), weight 0.45; (2) army and navy power projection at 1900 plus 1936 (battalions × the unit type's mean offense and
+defense; ships × their power projection), 0.30; (3) the infrastructure deficit, Σ max(0, usage − infrastructure) over the states at 1900
+plus 1936, as a share of the world's infrastructure, 0.125; (4) the inefficient building-level automation choice, the share of eligible
+levels whose chosen method falls more than 5% of a level's wage bill short of the most profitable method its owner holds, at the
+building's own wage and its market's prices — automating where it loses plus staying manual where automation pays — mean over the market
+dumps 1880–1935, 0.125. Each standard is a ratio to the canon's mean, higher better.
+
+| arm | n | world GDP, century mean (£bn) | GDP 1935 (£bn) | army · navy power (k) | infrastructure deficit | inefficient automation: at a loss + missed | rating |
+|---|---|---|---|---|---|---|---|
+| `d8d` Kuromi\* | 3 | 2.14 | 6.62 | 623 · 486 | 1.39% | 30.1% (16.4 + 13.7) | **1.32** |
+| `d8f` Kuromi\*, employment 0.05 | 2 | 1.99 | 6.29 | 600 · 439 | 1.67% | 32.3% (22.3 + 10.0) | 1.24 |
+| `d8a` | 3 | 1.78 | 5.83 | 611 · 414 | 0.37% | 43.5% (35.7 + 7.8) | 1.14 |
+| `d8b` | 3 | 1.75 | 5.29 | 572 · 363 | 0.60% | 39.2% (27.4 + 11.8) | 1.11 |
+| `d8e` `d8a`, employment 0.05 | 2 | 1.61 | 4.89 | 559 · 403 | 0.92% | 39.5% (17.4 + 22.0) | 1.08 |
+| canon `1.2.d8` | 3 | 1.49 | 4.38 | 559 · 324 | 0.53% | 43.5% (13.6 + 29.9) | 1.00 |
+| `d8c` | 3 | 1.36 | 4.00 | 552 · 322 | 0.25% | 42.7% (33.4 + 9.3) | 0.96 |
+
+`d8e`'s run 3 enters with its 1896–1934 world GDP interpolated geometrically between 1895 (£1.52bn) and 1935 (£6.18bn), its 1900 army,
+navy and infrastructure at their 1895 values, and its automation share over 1880, 1890 and 1935 only; without it `d8e` (run 1 alone) rates
+0.98, century-mean GDP £1.35bn, the lowest of the 19 runs. Per run, century-mean world GDP (£bn): canon 1.52 · 1.53 · 1.42; `d8a` 1.58 ·
+1.53 · 2.22; `d8b` 1.92 · 1.42 · 1.93; `d8c` 1.44 · 1.23 · 1.40; `d8d` 2.25 · 1.98 · 2.19; `d8e` 1.35 · (1.88, filled); `d8f` 1.84 · 2.14.
+
+**The register** (`criteria.mjs --consensus all`; world GDP ÷ vanilla 1.15.3's per-run median at the end, 1932–1936; U\* at 1913 · the
+end; vanilla's own medians: the USA 28.4% · 2.1%, Britain 15.5% · 2.0%, Germany 50.4% · 10.5%, the world 53.2% · 36.6%, three of its eight
+runs past the barrier):
+
+| reading | canon | `d8a` | `d8b` | `d8c` | `d8d` | `d8e` (run 1) | `d8f` |
+|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla, the end: median (runs) | 0.93 (0.87–0.96) | 1.09 (1.00–1.58) | 1.19 (0.80–1.35) | 0.86 (0.73–0.95) | **1.35** (1.29–1.53) | 0.76 | 1.31 (1.29, 1.34) |
+| world GDP ÷ vanilla 1886 · 1906 | 0.89 · 0.87 | 0.88 · 0.90 | 1.07 · 1.12 | 0.86 · 0.78 | 1.24 · 1.26 | 0.86 · 0.79 | 1.04 · 1.13 |
+| barrier: past · worst member's best ten-year pool ÷ GDP | 0 of 3 · 0.29 (USA) | 0 · 0.32 (GBR) | 0 · 0.54 (GBR) | 0 · 0.06 (FRA) | **2 of 3** · 4.67, 1.36 (GBR) | 0 · 0.12 | **1 of 2** · 2.14 (GBR) |
+| shortlist hoard above half its GDP, per run | 0 · 0.01 · 0 | 0 · 0 · 0.04 | 0.07 · 0 · 0 | 0 · 0 · 0 | 0.37 · 1.23 · 0.08 | 0 | 0.05 · 0.91 |
+| U\* the USA | 39.3% · 9.9% | 48.1% · 20.8% | 17.5% · 1.7% | 42.0% · 42.5% | 8.8% · 0.5% | 35.4% · 16.9% | 23.3% · 6.0% |
+| U\* Britain | 33.3% · 18.8% | 16.4% · 2.8% | 16.9% · 0.9% | 46.2% · 23.0% | 4.5% · 1.1% | 25.1% · 4.9% | 11.4% · 0.3% |
+| U\* Germany | 48.9% · 16.4% | 28.0% · 1.2% | 42.6% · 37.4% | 58.0% · 26.4% | 41.6% · 3.5% | 31.7% · 35.9% | 39.3% · 38.6% |
+| U\* the world | 62.6% · 48.7% | 62.5% · 46.6% | 55.9% · 39.6% | 65.5% · 52.7% | 46.5% · 34.2% | 61.2% · 49.7% | 55.4% · 38.2% |
+| Britain under 5% U\* for good, per run | 1936 · – · – | 1931 · 1934 · 1911 | 1916 · – · 1928 | none | 1893 · 1897 · 1928 | 1934 | 1923 · 1920 |
+| productive workers per head, world ÷ vanilla | 0.75–0.84 | 0.73–1.08 | 0.71–0.98 | 0.64–0.75 | 0.93–1.12 | 0.79 | 0.88–0.92 |
+| industry-output prices 1935 ÷ 1900 (vanilla 0.94) | 0.88–0.95 | 0.76–0.89 | 0.79–0.85 | 0.85–0.93 | 0.74–0.83 | 0.85 | 0.74–0.84 |
+| tier-3 share of tiered manufacturing workers | 14–34% | 22–34% | 18–46% | 12–24% | 53–85% | 24% | 79–97% |
+| Britain's available supply ships, world 1936 ÷ vanilla | 0.53 | 0.95 | 0.83 | 0.66 | 1.13 | 0.74 | 1.38 |
+
+1. **Kuromi\* is the best arm again, and the gap is the one result here larger than the seed spread.** All three `d8d` runs are above
+   1.29× from 1906 on and separate from every other arm's runs by 1866 (£0.86–0.87bn against at most £0.82bn); on 1.2.d7 it was 1.59×
+   (F341, n = 1). It uses labour earliest (Britain under 5% U\* for good from 1893 and 1897 in two runs; the USA from 1902 in one), runs
+   the most tier-3 workers and the lowest industry prices, and builds 2.0–2.7× vanilla's construction sectors from 1896. Two of three runs
+   end past the barrier on Britain (pools 4.67 and 1.36 of GDP over ten years), which F341 named a defect of the material book once labour
+   is gone (§10.147 item 3), not of the AI. **Against the predictions:** near 1.59× — lower (1.35×); labour out in the USA by about 1900 —
+   in one run of three; past the barrier on the USA — past on Britain.
+2. **`d8c` refutes the reading that Kuromi's construction target is his lever.** Added alone to `d8a` it gives the weakest arm, below the
+   canon (0.86×, runs 0.73–0.95), the lowest workers per head, and no tracked country ever under 5% U\*; predicted at or above `d8a`. What
+   Kuromi\* gains comes from the rest of his merge (his building, political, law and strategy AI), not traced to a part; this is what the
+   user's proposed ablation would separate.
+3. **`d8a` and `d8b` sit between the canon and Kuromi\*,** each with one rich run (1.58×, 1.35×) and the others near 1.0×, so their medians
+   (1.09×, 1.19×) do not separate them. `d8a` was predicted near 1.41× (F341's `d7b`): lower. Halving the employment term (`d8b`) cut
+   automating at a loss from 35.7% to 27.4% of eligible levels and raised missed automation from 7.8% to 11.8%, as predicted in direction.
+   F341's short supply ships under `d7b` do not recur: `d8a` ends at 0.95× vanilla's world supply ships.
+4. **The employment term at 0.05 swaps one automation error for the other in both bases.** On `d8a` it halves automating at a loss
+   (35.7% → 17.4%) and nearly triples missed automation (7.8% → 22.0%): the total 43.5% → 39.5%, both parts inside the predicted 15–22%
+   and 15–25%. On Kuromi\* it lowers missed automation (13.7% → 10.0%, predicted below 13.7%) and raises automating at a loss more than
+   predicted (16.4% → 22.3%, predicted slightly above): the total 30.1% → 32.3%. Neither base's GDP moves outside its own spread: `d8f`
+   1.29–1.34× against `d8d`'s 1.29–1.53×; `d8e`'s complete run is the poorest of the 19 (0.76×) and its incomplete one reaches £6.18bn in
+   1935, `d8a`'s range. With n = 2 neither change is more than direction, and the rating ranks each just below its base.
+5. **The canon** ends at 0.93× (predicted 0.9–1.0×), none past the barrier. Its charter refresh (§10.153) writes 2,350–2,850
+   `PMR_CHARTER_REFRESH` lines a run in every arm, but a line is one country gaining one rung's technology (2,624 after 1836 in run 1:
+   artillery 541, the art academy 448, steel 431 …), not a company's charter dropped; how many charters moved up a rung was not read, so
+   the prediction ("mostly on the newest buildable rung by 1936") is untested.
+
+**Goal tiers 2 and 3** (proposed outcomes for the user to rule):
+- *The 1836 start* (`start_fidelity.mjs`): every arm trips (b) on porcelain (French, Prussian, Austrian, American and Qing markets) and on
+  luxury clothes (Russian, Japanese, Brazilian, Persian), the standing D1 trips (§10.146.8, not ruled). The canon also trips (c), luxury
+  clothes' 1837 output £132.5k against vanilla's £252.0k a week (1.04% of world goods value at stake, the line 1%) — the same craft-seeded
+  good as D1; proposed: fold into D1. New single-arm (b) trips, each where the AI's early choices differ: `d8c` engines in France and
+  luxury furniture in Russia; `d8d` and `d8f` tools in Japan; `d8f` clothes in Mexico (7.05% of its buy-order value, short in 0.8 and 0.2
+  of the readings) and dye in Austria (as F341's canon and `d7a`). Proposed: watch; re-read if an arm is taken up.
+- *Build health* (`health.mjs`, violations: canon 10, `d8a` 11, `d8b` 8, `d8c` 15, `d8d` 15, `d8e` 8, `d8f` 17): in every arm the missing
+  late units and ships (squad infantry, dreadnoughts, light cruisers, aircraft carriers, seaplane tenders; H05) and nobody holding NCO
+  training, battleships, carriers or stormtroopers by 1936 (H50) — the military lag the planned military-tree boost addresses (D3).
+  Kuromi\*: small arms 3.3–4.5× vanilla's world output in 1906–26 and construction sectors 2.0–2.7× (as F341's `d7a`), live pop objects
+  1.12× (`d8d`) and 1.15× (`d8f`, a violation) — a tick cost to measure on an alternating batch before it ships; **errors in Kuromi's
+  own files** — `kai_political_strategies.txt` 75 lines and `01_religious_movements.txt` 108 lines a run in `d8d`, none in vanilla's runs
+  (the second is vanilla's path, reached through his strategies; not traced). `d8f` also counts 3,076 "could not get leader of interest
+  group" lines a run against vanilla's median 289 (range 30–4,262). `d8c` and `d8e`: fertilizer output and levels below vanilla's range;
+  `d8c` Hungary missing at ≥ 0.5% of world GDP, `d8f` Madagascar. Proposed: watch all but the Kuromi file errors, which belong to the
+  recreation plan.
+- *Error logs, the classes that name a file we emit or own* (checked against vanilla 1.15.3's eight runs and F326/F327's ranges): the
+  `pm_events.txt` trigger of `pm_events.4` (our owned copy of vanilla's event, line 306 here, vanilla's 317: 68–212 lines a run, vanilla
+  1.15.2 2–358), `remove_character_role` in `00_scripted_effects.txt` (33–48, vanilla 8–49) and `trade_route_events.txt` (6–197, vanilla
+  0–444): vanilla's classes at vanilla's counts. Nothing of ours.
+- *Not read:* misplaced capital, the red flags, the technology census, the adoption shares of `automation_pays.mjs`, `automation_by_type.mjs`
+  on round 3's kept saves, play time (`wall_clusters.mjs`). The ledger not built.
+
+*What it does NOT say.* Anything finer than Kuromi\*'s lead: at n = 2–3 the medians of `d8a`, `d8b`, `d8e` and the canon overlap, and each
+of `d8a` and `d8b` owes its rank to one rich run. Which part of Kuromi's merge carries his GDP (point 2 only rules out his construction
+target on `d8a`'s base). The round-4 run 3 figures between 1896 and 1934 are interpolated, not read. Whether the rating's automation standard
+matches what the engine sees: it judges each level at its building's own wage and its market's prices from the yearly dumps, with a 5%
+tolerance. How many company charters the canon's refresh moved, and the tier-3 share's spread inside the canon (14–34%), are not traced.

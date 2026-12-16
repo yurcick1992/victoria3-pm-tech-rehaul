@@ -1907,6 +1907,13 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   KEPT saves (`--extract` writes `<run dir>/bld_summaries/<year>.json.gz`) and the arm's built mod (launch with `-KeepSaves -KeepMods`).
   `--mults` re-prices with wages and prices held: a guess, never a reading. ⚠ Its method list differs from the two older readers: iron-only
   fences in, sugar and tobacco lines out, so its shares are not theirs.
+- **`ledger/ai_rating.mjs`** `<label>=<runDir>[+<contDir>@<fromYear>] … > out.json` and **`ledger/ai_rating_score.mjs`** `out.json`
+  (2026-12-16, F344): the user's four-standard rating of AI-lever arms — world GDP (the century's yearly mean, plus a hoard bonus), army and
+  navy power projection (1900 + 1936), the infrastructure deficit's share (1900 + 1936), the inefficient building-level automation choice
+  (automating where it loses + staying manual where automation pays, at each building's wage and its market's prices) — each a ratio to the
+  `canon` arm's mean, weighted 0.45 / 0.30 / 0.125 / 0.125. Run dirs relative to `tools/testbed/sessions`; `+contDir@year` joins a
+  continuation. Reads each run's yearly summaries, `markets.tsv` and its kept build `mod_sched_<setup>` (launch with `-KeepMods`). A run
+  missing yearly summaries has its GDP interpolated and the filled years printed to stderr. The scorer needs an arm named `canon`.
 - **`ledger/automation_pays.mjs`** `--arm <label>=<group> [--arm …] [--mod <built mod dir> | --mod vanilla] [--runs] [--years …] [--json out] [--raw]` (`--raw`: each group a comma list of run folders read as they are, probe legs included — read only against the matched control leg from the same save)
   (2026-12-09): the standing check of §10.140 and the two adoption shares of CLAUDE.md §3.3, from a batch's ordinary yearly summaries and each
   run's `markets.tsv` (no kept saves). (A) per sector (farms, plantations, mining with oil, manufacturing, logging, fishing) and in total, world
