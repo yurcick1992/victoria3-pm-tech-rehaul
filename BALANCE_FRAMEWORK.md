@@ -121,7 +121,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 | 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
 | 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry companies, manufacturing) ruled the same day | in force; the canon `1.2.d8` since 2026-12-13 (`6299b8ac`), not measured | here |
-| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force as the direction; Claude's proposed implementation (a brake/goal test by form) contentious — the user unsold: a cut may protect the economy, a 'goal' may block useful laws; no lever removed on the test alone; revisit later | here |
+| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force as the direction; Claude's proposed implementation (a brake/goal test by form) contentious — the user unsold: a cut may protect the economy, a 'goal' may block useful laws; no lever removed on the test alone; the redo proposed (narrative handicaps replaced by the generic AI's treatment, judged by measurement), not ruled | here |
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 
 ---
@@ -7694,8 +7694,21 @@ in practice, preventing useful laws being passed for a specific country."* Wheth
 EFFECT, which its wording does not settle. Until an implementation is ruled: the principle stands as the direction; no lever is removed on the
 test alone; the AI rework carries only what stands on other grounds (a Kuromi intent, a vanilla bug), and the audit's findings go to the user
 as a list. Applied to `1.2.d9a`: the Mandate of Heaven's minimum law chance 10 stays (the README's "across the board"), its change-law
-chance 3.5 is left out (the test's product alone; the rule `qing_moh_change_law_chance` exists, unused). A candidate for later, not
-proposed for now: judge a bespoke lever against the GENERIC AI's treatment of a country in the same situation, and decide by measurement.
+chance 3.5 is left out (the test's product alone; the rule `qing_moh_change_law_chance` exists, unused). The user added the same day: *"A car needs brakes to get to a far away destination and not crash. Similarly, having a goal 'go into this nearby
+tree', clearly defined as a goal, won't really help us when we're maximising the distance over a long period. Maybe needs redoing."*
+
+**The redo, proposed by Claude (2026-12-16, not ruled), replacing the test by form:**
+1. **What the principle targets.** A lever that exists to hold a SPECIFIC country back for history's sake (a narrative handicap), judged
+   by whom it singles out and why, not by its direction: would it exist if the country were not meant to fail? General safety rails (the
+   construction-sector target, the debt pause, the generic strategies' revolution aversion) are outside the principle and change only by
+   measurement, like any AI lever.
+2. **What replaces a narrative handicap:** not zero, not "remove the cut", but what the GENERIC AI does for a country in the same
+   situation. For the Mandate of Heaven: every number of the generic strategy closest in direction (likely the reactionary agenda's),
+   revolution aversion and law chances included; its interest-group and movement lists kept.
+3. **The verdict is measured:** a replaced handicap is read against the long-run objective (the country's GDP and laws passed, the
+   world's), with civil wars and collapses beside it; a rail that turns out to keep the car on the road goes back.
+Default until ruled: `1.2.d9a` carries nothing from it; round 2 of the probes adds one arm, `d9a` + the Mandate of Heaven made generic, read
+on Qing at 1886.
 
 ## 10.155 — Choices made before the Kuromi work are high-likelihood hypotheses (2026-12-16)
 
