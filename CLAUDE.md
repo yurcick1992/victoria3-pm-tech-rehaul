@@ -305,6 +305,10 @@ values is that it's not low naturally, not for some desire to steer it away."*
    the art academy.
 5. The measurement may change; the principle does not. It sits beside the no-artificial-limits constraint (§1.4): that one says which levers may
    touch the AI, this one what they are for.
+6. **Bespoke nerfs: the hard ones stay, the AI ones go** (§10.154, the Qing strategic approach, 2026-12-16). Vanilla holds some countries back
+   for history's sake (Qing above all) with hard levers (modifiers, effects) and with AI levers tuned down for them alone. We keep vanilla's
+   hard-lever nerfs and remove every AI lever that holds a country's effectiveness back, wherever it is and whoever it targets. It guides
+   every decision. The AI choices made before the Kuromi work are high-likelihood hypotheses, not mandates and not agnostic (§10.155).
 
 ## 2.5 The levers — what may move, what is decided, what is closed
 
@@ -539,6 +543,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.151 | the wage rework cancelled (F333–F336): mod 1.2 carries no wage change — no wage define, hiring floor or wage target; revisited only if a game update gives more relevant levers; §10.140's check untouched | in force |
 | 10.152 | the automation rework by type: one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the book `1.2.d7`; railways re-referenced to the canon | in force; the canon since 2026-12-12 |
 | 10.153 | companies' additional industries list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build and never revisits it); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry manufacturing companies) | in force; the canon `1.2.d8` since 2026-12-13, not measured |
+| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs kept, every AI lever that holds a country's effectiveness back removed, Qing's bespoke ones included; it guides every decision | in force (§2.4 item 6); the decision proposed from it (the brake/goal test, the Mandate of Heaven strategy, an audit of bespoke AI brakes) not ruled |
+| 10.155 | the config choices made before the Kuromi work are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default | in force |
 
 ---
 

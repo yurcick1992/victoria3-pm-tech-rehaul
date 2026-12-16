@@ -121,6 +121,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.151 | the wage rework cancelled: mod 1.2 carries no wage change (no wage define, hiring floor or wage target); revisited only if a game update gives more relevant levers; F323, F333–F336 and the wage tooling kept as records; §10.140’s check untouched | in force | here |
 | 10.152 | the automation rework by type: railways re-referenced to the canon (R4, D5 closed); one input multiplier per automation type (1.0 / 0.75 / 0.5 / 0.25, F340), the three mixed groups at one multiplier each (grain harvesting and fencing 0.75, the sewing-machine looms 0.5); the book `1.2.d7` | in force; the canon since 2026-12-12 (`3f60249e`); not measured | here |
 | 10.153 | companies' additional industries (`extension_building_types`) list every tiered industry's rungs highest first, deposits included (F342: the AI charters the first entry it can build, never revisited); the AI's charter refresh (on `on_acquired_technology`, AI only, 90 days, single-industry companies, manufacturing) ruled the same day | in force; the canon `1.2.d8` since 2026-12-13 (`6299b8ac`), not measured | here |
+| 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force; Claude's proposed decision (the brake/goal test, the Mandate of Heaven strategy, an audit of bespoke AI brakes) not ruled | here |
+| 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 
 ---
 
@@ -7656,3 +7658,41 @@ continuous web processing, plastics). Against a build of `1.2.d7` the company fi
 the window the probe proved; a shorter one is unmeasured. **Canonised the same day** (the user: *"Canonize 1.2.d8, and let's go with
 another round of AI testing under it"*): copied verbatim over `config/mod_config.json` + twin, sha256 `6299b8ac09adf02b9695`, dry-built and
 linted; `mod/` and the deployed copy stay `1.2.d6`'s debug build for the user's playtest. Not measured.
+
+## 10.154 — The Qing strategic approach: vanilla's hard nerfs kept, every AI brake removed (2026-12-16)
+
+**The occasion.** The Kuromi-ish recreation (`AI_REWORK.md`, books `1.2.d9*`): one of the recreated ideas, the minimum law chance of 10
+"across the board", meets the Mandate of Heaven strategy's 50 (Qing only), which Claude had left at vanilla's as a deliberate design.
+
+**The ruling** (the user, 2026-12-16, reworded): vanilla holds Qing back uniquely, for history's sake, instead of modelling what held it
+back in reality, in two ways: HARD levers (modifiers and effects that change what Qing has or can do, such as the huge initial military
+penalty that makes fighting Russia or Britain impossible even on Chinese soil) and AI levers tuned down for Qing alone (and for possible
+Chinese successors). **We keep vanilla's hard-lever nerfs, and remove every AI lever that holds a country's effectiveness back, wherever it
+is and whoever it targets, Qing's bespoke ones included.** The user: *"this should guide any and all decisions."* It extends to every
+country with a bespoke AI brake; the hard levers stay vanilla's (material, not ours to rule by AI work).
+
+**Proposed by Claude the same day, as the decision that stems from it (not ruled):**
+1. **The test of a brake.** An AI lever is a BRAKE, removed, when it scales down how much a country does of what it already wants
+   (construction, armed forces, ships, spending, institutions, research, the laws its own strategy pursues), or adds a hurdle only some
+   countries face (by tag, by a bespoke strategy, by recognition). It is a GOAL, kept even when bespoke, when it says what the country
+   wants: its political direction (progressiveness range, favoured and opposed interest groups and movements), its war goals and region
+   interests, its institution preferences, its risk tolerance (revolution aversion).
+2. **The Mandate of Heaven strategy, by that test.** Its brakes go: the minimum law chance 50 → 10 like every other strategy
+   (`pol_min_law_chance`), its change-law chance 1 → the reactionary agenda's base 3.5 (the agenda it shares its icon and direction with),
+   the construction x0.1 and the navy x0.25 and marines' zeroing (already removed in `1.2.d9a`). Its goals stay: progressiveness range,
+   interest groups, movements, institution scores, revolution aversion 100, its weight and `possible`.
+3. **An audit of every bespoke AI brake in vanilla's AI script** (the strategies, `ai_script_values.txt`, the buildings' `ai_value`, the
+   technologies' `ai_weight`, the AI defines): every term keyed on a tag, a bespoke strategy or recognition, classified by item 1; each
+   brake becomes a rule of the AI rework in the next book. Known already: the navy x0.5 for an unrecognized country (`wanted_navy_size`),
+   the unrecognized multipliers of the economic strategies' weights (removed in `1.2.d9a`). Not brakes, kept: the other powers' restraint
+   on taking core Chinese states in full, the Taiping's refusal to surrender (goals of other countries).
+
+## 10.155 — Choices made before the Kuromi work are high-likelihood hypotheses (2026-12-16)
+
+**The ruling** (the user, 2026-12-16): the outcomes, config choices, reached before the integration of Kuromi's ideas began (our method AI
+following profit, §10.138; the pool-size term, §10.135; the dams' subsidies, §10.111.2; the research weights of §10.111.3; the other AI
+values and defines of the canon) are **high-likelihood hypotheses**: not mandates that are certain, and not something we are agnostic on.
+
+**How it applies to the AI rework:** where one of Kuromi's ideas contradicts an earlier choice, the recreation keeps ours by default and
+says so; the alternative is tested when a measurement points that way, never assumed either way. Where his idea and our choice agree, nothing
+is to decide.
