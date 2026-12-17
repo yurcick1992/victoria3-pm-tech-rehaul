@@ -493,6 +493,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F345 | Where Kuromi\*'s growth lives, round 1 (Kuromi\* minus one group of his files, six checkpoint legs to 1886, n = 1): without his AI defines it falls to the canon's level (£1.14bn against £1.36–1.58bn); without politics/laws (£1.25bn) or his default strategy (£1.30bn) between the bands; the rest carry little |
 | F346 | The Kuromi-ish recreation, round 2 (ten checkpoint legs to 1886): `1.2.d9a` recovers nothing (£1.08 / £1.06bn, the canon's band) and builds fewer construction sectors than the canon; no family of Kuromi's define lines reproduces x1's loss (all three removed: £1.40bn); x4 and x2 second probes at Kuromi\*'s lower edge; d9b 1.19, d9c 1.27 (n = 1) |
 | F347 | `1.2.d9d` (d9a without its two construction-target removals, two checkpoint legs to 1886): construction sectors back to the canon level (1,148 / 1,328), world GDP £1.14 / £0.96bn, no faster than the canon; Kuromi\*'s growth looks spread over several of his file groups (the x1 drop likeliest a low seed) |
+| F348 | Where Kuromi\*'s growth lives, round 4 (Kuromi\* with only one group of his files kept, four checkpoint legs to 1886, n = 1): no single group carries it — his default strategy alone £1.25bn, his defines £1.20bn, his economic strategies £1.16bn, politics and laws £1.08bn (Kuromi\* £1.36–1.58bn, the canon £1.05–1.18bn); the recreation goes to its final test as it stands (`1.2.d9`) |
 
 ---
 
@@ -29516,3 +29517,36 @@ ends"*). Checkpoint legs to 1886.1.1, both reached it, none crashed. Predicted 1
 
 *What it does NOT say.* Anything past 1886, or whether d9d's rules harm a run (n = 2, one run poor). Error logs: the same two classes as
 F346, neither of d9's.
+
+## F348 — WHERE KUROMI\*'S GROWTH LIVES, ROUND 4 (KUROMI\* WITH ONLY ONE GROUP OF HIS FILES KEPT, FOUR CHECKPOINT LEGS TO 1886, n = 1 EACH): NO SINGLE GROUP CARRIES IT — HIS DEFAULT STRATEGY ALONE £1.25bn, HIS AI DEFINES ALONE £1.20bn, HIS ECONOMIC STRATEGIES ALONE £1.16bn, POLITICS AND LAWS ALONE £1.08bn, AGAINST KUROMI\*'S £1.36–1.58bn AND THE CANON'S £1.05–1.18bn (2026-12-17; session `20261217_115039_g1153-kuromi-r4-inverse`, 4 × 1836–1886, game 1.15.3)
+
+**Batch.** Four books built with `make_external_ablation_config.mjs --only <group>` on the canon `1.2.d8`: Kuromi\* with every file group
+dropped but one (z1 his AI defines, z2 his default strategy, z3 his political strategies and laws, z4 his economic strategies). Where his
+default strategy is dropped (z1, z3, z4) the construction target is the canon's. Checkpoint legs to 1886.1.1, all four reached it, none
+crashed. Predicted: z2 and z1 1.15–1.35, z3 and z4 1.05–1.25, z2's construction sectors 1,500+.
+
+| run | kept | world GDP 1856 · 1866 · 1876 · 1886 (£bn) | U\* 1886 Britain · USA · world | construction sectors · administrations · universities 1886 |
+|---|---|---|---|---|
+| z1 | his AI defines | 0.669 · 0.812 · 1.005 · **1.201** | 37.5% · 43.6% · 70.2% | 1,379 · 1,715 · 687 |
+| z2 | his default strategy | 0.656 · 0.804 · 0.997 · **1.250** | 22.7% · 44.4% · 70.0% | 1,683 · 2,240 · 609 |
+| z3 | politics and laws | 0.659 · 0.785 · 0.924 · **1.084** | 71.7% · 45.8% · 71.9% | 1,713 · 2,379 · 608 |
+| z4 | economic strategies | 0.654 · 0.784 · 0.948 · **1.164** | 31.0% · 44.9% · 70.7% | 1,582 · 2,666 · 621 |
+| Kuromi\* · the canon | | 1886: 1.36–1.58 · 1.05–1.18 | | 1,841–2,033 · 1,254–1,439 |
+
+1. **No group alone takes the canon to Kuromi\*.** The best, his default strategy (z2, 1.25) and his defines (z1, 1.20), sit just above the
+   canon's band and well under Kuromi\*'s lower edge. Both are inside their predictions; n = 1 each, and one run's 1886 GDP spreads about
+   ±0.1 (the canon's three: 1.05–1.18).
+2. **Read with F345–F347:** removing any one group never clearly took Kuromi\* out of his band, and keeping any one never clearly brought
+   the canon into it. The likeliest reading is that his growth needs several groups together (each adds a little, or two or more together
+   add more than their parts); consistent with, though not established by, four single runs.
+3. **Construction sectors are not the growth.** z3 builds 1,713 construction sectors, near Kuromi\*'s level, and has the lowest GDP; z1 has
+   the fewest outside the canon and the second highest.
+
+*What it does NOT say.* Which pair of groups would be enough (untested), anything past 1886, or anything about his numbers (only file
+groups were switched; no value was read). Error logs: the classes are vanilla 1.15.3's (the navy-model law group, naval battle strings,
+`market` / `capital` links in trade-route events and treaty articles, the Corn Laws entry, `ai_triggers`), at rates of vanilla's order;
+nothing of ours.
+
+**The decision that follows (the default stated to the user before the round):** with no single group to recreate, the recreation goes to
+its final test as it stands — `1.2.d9` = `1.2.d9d` + `qing_moh_generic` + the six `rec_*` rules (59 rules), three full centuries
+(`20261217_164153_g1153-d9-final`).

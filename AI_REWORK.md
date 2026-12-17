@@ -201,7 +201,12 @@ AI defines:
   1,328), world GDP £1.14 / £0.96bn, no faster than the canon.
 - **Round 4** (`tools/testbed/schedules/g1153_kuromi_r4_inverse.json`): the inverse arms. Each is Kuromi* with only ONE group of his files
   kept (`make_external_ablation_config.mjs --only`): z1 his defines, z2 his default strategy, z3 politics and laws, z4 economic strategies.
-  This tests whether one group is enough, since removing groups one at a time never clearly was.
+  This tests whether one group is enough, since removing groups one at a time never clearly was. Read (F348): no group alone is
+  enough — z2 £1.25bn, z1 £1.20bn, z4 £1.16bn, z3 £1.08bn at 1886, against Kuromi*'s £1.36–1.58bn and the canon's £1.05–1.18bn.
+- **The final test** (`tools/testbed/schedules/g1153_d9_final.json`, session `20261217_164153_g1153-d9-final`, 3 × 1836–1936):
+  `1.2.d9` = `1.2.d9d` + `qing_moh_generic` + the six `rec_*` rules, 59 rules (`node tools/make_ai_rework_config.mjs --base
+  config/mod_config.1.2.d8.json --name 1.2.d9 --drop con_no_population,con_no_rank,qing_moh_change_law_chance`; sha256 `b913ec22`),
+  compared with Kuromi* `1.2.d8d` and the canon `1.2.d8` (F344, n = 3 each).
 
 ## Not recreated, and why
 
