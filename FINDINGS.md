@@ -492,6 +492,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F344 | The AI levers, rounds 3 and 4, on `1.2.d8` (five arms × n = 3, then two × n = 2; the user's four-standard rating, `ai_rating.mjs`): Kuromi\* (`d8d`) first, 1.35× vanilla 1.15.3 (1.29–1.53), two of three past the barrier on Britain; `d8b` 1.19×, `d8a` 1.09×, the canon 0.93×; Kuromi's construction target alone (`d8c`) the weakest, 0.86×; the employment term at 0.05 trades automating at a loss for missed automation on both bases (`d8e`, `d8f`), GDP inside each base's spread; one round-4 run lost its yearly saves after 1895 (an archiver stop on low disk) |
 | F345 | Where Kuromi\*'s growth lives, round 1 (Kuromi\* minus one group of his files, six checkpoint legs to 1886, n = 1): without his AI defines it falls to the canon's level (£1.14bn against £1.36–1.58bn); without politics/laws (£1.25bn) or his default strategy (£1.30bn) between the bands; the rest carry little |
 | F346 | The Kuromi-ish recreation, round 2 (ten checkpoint legs to 1886): `1.2.d9a` recovers nothing (£1.08 / £1.06bn, the canon's band) and builds fewer construction sectors than the canon; no family of Kuromi's define lines reproduces x1's loss (all three removed: £1.40bn); x4 and x2 second probes at Kuromi\*'s lower edge; d9b 1.19, d9c 1.27 (n = 1) |
+| F347 | `1.2.d9d` (d9a without its two construction-target removals, two checkpoint legs to 1886): construction sectors back to the canon level (1,148 / 1,328), world GDP £1.14 / £0.96bn, no faster than the canon; Kuromi\*'s growth looks spread over several of his file groups (the x1 drop likeliest a low seed) |
 
 ---
 
@@ -29490,3 +29491,28 @@ The error logs carry two classes worth naming; neither is d9's:
 - `events/india_events/british_dictates.txt:136`, "Value of wrong type … building_type" (one line in some runs) is vanilla's opium event
   giving a building type to `country_has_building_group_levels`. It appears in the canon line since `1.2.d6`, not in vanilla's eight runs
   (the event fires rarely); it was not traced further.
+
+## F347 — `1.2.d9d` (THE RECREATION WITHOUT ITS TWO CONSTRUCTION-TARGET REMOVALS), TWO CHECKPOINT LEGS TO 1886: CONSTRUCTION SECTORS BACK TO THE CANON'S LEVEL (1,148 / 1,328), WORLD GDP STILL IN OR BELOW THE CANON'S BAND (£1.14 / £0.96bn); KUROMI\*'S GROWTH LOOKS SPREAD OVER SEVERAL OF HIS FILE GROUPS (2026-12-17; session `20261217_092213_g1153-d9d-probe`, 2 × 1836–1886, game 1.15.3)
+
+**Batch.** `1.2.d9d` = `1.2.d9a` without `con_no_population` and `con_no_rank`, 52 rules (the user: *"Go ahead with d9d as soon as round 2
+ends"*). Checkpoint legs to 1886.1.1, both reached it, none crashed. Predicted 1,300–1,700 construction sectors and £1.15–1.35bn world GDP.
+
+| run | world GDP 1856 · 1866 · 1876 · 1886 (£bn) | U\* 1886 Britain · USA · world | construction sectors · administrations · universities 1886 |
+|---|---|---|---|
+| 1 | 0.654 · 0.783 · 0.883 · **1.142** | 25.9% · 44.8% · 72.8% | 1,148 · 1,842 · 638 |
+| 2 | 0.641 · 0.705 · 0.822 · **0.955** | 60.7% · 58.8% · 75.1% | 1,328 · 2,476 · 571 |
+| `1.2.d9a` (F346) · Kuromi\* · the canon | 1.06–1.08 · 1.36–1.58 · 1.05–1.18 | | 970–973 · 1,841–2,033 · 1,254–1,439 |
+
+1. **The two removals did cut the construction target.** With them back, construction sectors return to the canon's level, 1,148 and 1,328
+   against d9a's 970. That is under the predicted 1,300–1,700.
+2. **The recreation does not grow faster than the canon.** Run 1 sits in the canon's band; run 2, at 0.96, sits under it. Run 2's Britain
+   and USA are 61% and 59% U\*, so the run is a poor draw, or the rules harm some seeds.
+3. **Where Kuromi\*'s growth lives, read with F345 and F346.** His AI defines file holds only four lines outside the three families round 2
+   removed (counted by name): two on government reform, two naval. Removing all three families together (y4) left Kuromi\* at 1.40. So round
+   1's x1 (1.14, n = 1) is likeliest a low seed, not the defines' share.
+   - No single group of his files, removed alone, takes Kuromi\* clearly out of his band.
+   - The likeliest reading: his growth is spread over groups that stand in for each other.
+   - Round 4 tests that the other way round: Kuromi\* with only one group kept (`--only`).
+
+*What it does NOT say.* Anything past 1886, or whether d9d's rules harm a run (n = 2, one run poor). Error logs: the same two classes as
+F346, neither of d9's.

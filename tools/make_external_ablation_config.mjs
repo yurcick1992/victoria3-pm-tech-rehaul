@@ -14,7 +14,9 @@ import { createHash } from 'node:crypto';
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const die = m => { console.error('make_external_ablation_config: ' + m); process.exit(1); };
-const BASE = opt('--base'), NAME = opt('--name'), GROUP = opt('--group');
+const BASE = opt('--base'), NAME = opt('--name'), ONLY = opt('--only'); let GROUP = opt('--group');
+// --only <file group> (2026-12-17, round 3 of the arc): the inverse arm - every OTHER file group dropped, so the book is the base's own
+//   content plus that one group of the external mod (its scripted triggers and script values stay, as always)
 // The groups of Kuromi's AI 8.0 (his README's sections, by the file each lives in). His scripted triggers and script values are helpers
 // that other files call; they stay in every arm (inert when nothing calls them).
 const GROUPS = {
@@ -31,6 +33,13 @@ const GROUPS = {
   def_abc: { why: 'the three define families above together (method AI, building evaluation, spending/innovation/institutions/taxes)', definePrefixes: ['NAI.PRODUCTION_METHOD_', 'NAI.PRODUCTION_BUILDING_', 'NAI.GOVERNMENT_BUILDING_', 'NAI.MONEY_SPENDING_', 'NAI.MAX_INSTITUTION_', 'NAI.INSTITUTION_', 'NAI.CONSUMPTION_TAX'] },
   rest: { why: 'the rest: the buildings\' AI (university, construction sector, statue), the technologies\' AI weights, mobilization options, the naval-invasion modifier\'s AI value, the Meiji buttons', prefixes: ['common/buildings/', 'common/technology/', 'common/mobilization_options/', 'common/modifier_type_definitions/', 'common/scripted_buttons/'] },
 };
+const FILE_GROUPS = ['defines', 'strategy_default', 'strategy_admin', 'politics_laws', 'diplomacy', 'rest'];
+if (ONLY) {
+  if (GROUP) die('--group and --only exclude each other');
+  if (!FILE_GROUPS.includes(ONLY)) die(`--only takes a file group: ${FILE_GROUPS.join('|')}`);
+  GROUP = 'only_' + ONLY;
+  GROUPS[GROUP] = { why: `everything of the external mod but ${GROUPS[ONLY].why}`, prefixes: FILE_GROUPS.filter(k => k !== ONLY).flatMap(k => GROUPS[k].prefixes) };
+}
 if (!BASE || !NAME || !GROUPS[GROUP]) die(`usage: --base <book> --name <1.2.dNx-xK> --group ${Object.keys(GROUPS).join('|')}`);
 const raw = readFileSync(BASE, 'utf8').replace(/^﻿/, '');
 const j = JSON.parse(raw);
@@ -53,7 +62,7 @@ const sha = createHash('sha256').update(raw, 'utf8').digest('hex');
 j._debug_version = NAME;
 j._external_ablation_variant = { base: { file: BASE.replace(/\\/g, '/'), sha256: sha, debug_version: JSON.parse(raw)._debug_version },
   group: GROUP, excluded: g.prefixes, excluded_define_prefixes: g.definePrefixes || [], ref_counts_dropped: droppedRefs, construction_reset: constructionReset, generated: new Date().toISOString(),
-  command: `node tools/make_external_ablation_config.mjs --base ${BASE.replace(/\\/g, '/')} --name ${NAME} --group ${GROUP}`,
+  command: `node tools/make_external_ablation_config.mjs --base ${BASE.replace(/\\/g, '/')} --name ${NAME} ${ONLY ? '--only ' + ONLY : '--group ' + GROUP}`,
   why: `diagnostic: the base minus ${g.why}; which group of the external AI carries its growth (never shipped)` };
 const out = `config/mod_config.${NAME}.json`;
 if (existsSync(out)) die(`${out} exists - a named book is a record, make a new name`);

@@ -197,7 +197,11 @@ AI defines:
   - d9b reads 1.19 and d9c 1.27 (n = 1).
   - No define family reproduces x1's loss: y4, all three families removed, reads 1.40. x4 and x2 sit at Kuromi*'s lower edge (1.31, 1.37).
 - **The d9d probe** (`20261217_092213_g1153-d9d-probe`, 2 × to 1886): d9a without `con_no_population` and `con_no_rank`, which take terms
-  out of the construction target and leave nothing in their place.
+  out of the construction target and leave nothing in their place. Read (F347): construction sectors back to the canon's level (1,148 /
+  1,328), world GDP £1.14 / £0.96bn, no faster than the canon.
+- **Round 4** (`tools/testbed/schedules/g1153_kuromi_r4_inverse.json`): the inverse arms. Each is Kuromi* with only ONE group of his files
+  kept (`make_external_ablation_config.mjs --only`): z1 his defines, z2 his default strategy, z3 politics and laws, z4 economic strategies.
+  This tests whether one group is enough, since removing groups one at a time never clearly was.
 
 ## Not recreated, and why
 

@@ -1,0 +1,89 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-kuromi-r4-inverse",
+  "_why": "Round 4 of the Kuromi-ish recreation (the user 2026-12-16: probes in any amount; ordered by default after F346 and the d9d probe). Rounds 1-2 removed ONE group of Kuromi*'s files at a time and none but x1 (n = 1, likely a low seed: his define file holds only four lines outside the three families, and removing all three families left 1.40) left his band: his growth looks spread over several groups that stand in for each other. d9d (20261217_092213) read 1.14 / 0.96 at 1886 with 1,148 / 1,328 construction sectors, the canon level. The inverse arms test sufficiency: each is Kuromi* (1.2.d8d) with every file group but ONE dropped (make_external_ablation_config.mjs --only; his scripted triggers and script values stay; the construction target back to the canon's where his default strategy is dropped). Diagnostic books, never shipped; Kuromi's values never read. Checkpoint legs (L54).",
+  "_arms": "z1 = d8d only his defines; z2 = d8d only his default strategy; z3 = d8d only his political strategies, laws and election event; z4 = d8d only his economic (administrative) strategies; reference: round 3 d8d and canon, F345/F346, the same game version",
+  "_comparison": "world GDP 1866/1876/1886; construction sectors, administrations, universities 1886; U* GBR, USA, world 1886",
+  "_predictions": {
+    "world_gdp_1886": "each arm in the canon band (1.05-1.18) unless that group alone carries a share; the likeliest single carriers z2 (construction target, stances) and z1 (method and spending AI): 1.15-1.35; z3 and z4 1.05-1.25",
+    "construction_sectors": "z2 above the canon (1,500+), the rest near the canon (1,250-1,450)"
+  },
+  "_stop_rule": "none",
+  "_cost": "4 x 1836 -> 1886.1.1, about 70-80 minutes each: about 5 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "treasury",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 150
+  },
+  "setups": {
+    "z1": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8d-z1.json"
+    },
+    "z2": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8d-z2.json"
+    },
+    "z3": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8d-z3.json"
+    },
+    "z4": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d8d-z4.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "z1",
+      "until": "1886.1.1",
+      "checkpoint": true
+    },
+    {
+      "setup": "z2",
+      "until": "1886.1.1",
+      "checkpoint": true
+    },
+    {
+      "setup": "z3",
+      "until": "1886.1.1",
+      "checkpoint": true
+    },
+    {
+      "setup": "z4",
+      "until": "1886.1.1",
+      "checkpoint": true
+    }
+  ]
+}
