@@ -491,6 +491,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F343 | Removing the tech rework (the innovation cut and the research entries), the considerations for a decision the user has not taken: on `1.2.d6` (n = 6) the majors reach the production technologies at about vanilla 1.15.3's dates (15 against 16 of 43 on their onset; 20 earlier, 19 later; 53 against 51 of 60 held), the rungs' gates within a few years but dynamite, pumpjacks, vulcanization and compression ignition; the rework's measurable effect on the AI is the military tree's lag; for, against, and ten places where removal can bite (the six frozen AI weights, the tech-era-5 gates, the calibration, tree completion by a player) | 
 | F344 | The AI levers, rounds 3 and 4, on `1.2.d8` (five arms × n = 3, then two × n = 2; the user's four-standard rating, `ai_rating.mjs`): Kuromi\* (`d8d`) first, 1.35× vanilla 1.15.3 (1.29–1.53), two of three past the barrier on Britain; `d8b` 1.19×, `d8a` 1.09×, the canon 0.93×; Kuromi's construction target alone (`d8c`) the weakest, 0.86×; the employment term at 0.05 trades automating at a loss for missed automation on both bases (`d8e`, `d8f`), GDP inside each base's spread; one round-4 run lost its yearly saves after 1895 (an archiver stop on low disk) |
 | F345 | Where Kuromi\*'s growth lives, round 1 (Kuromi\* minus one group of his files, six checkpoint legs to 1886, n = 1): without his AI defines it falls to the canon's level (£1.14bn against £1.36–1.58bn); without politics/laws (£1.25bn) or his default strategy (£1.30bn) between the bands; the rest carry little |
+| F346 | The Kuromi-ish recreation, round 2 (ten checkpoint legs to 1886): `1.2.d9a` recovers nothing (£1.08 / £1.06bn, the canon's band) and builds fewer construction sectors than the canon; no family of Kuromi's define lines reproduces x1's loss (all three removed: £1.40bn); x4 and x2 second probes at Kuromi\*'s lower edge; d9b 1.19, d9c 1.27 (n = 1) |
 
 ---
 
@@ -29427,3 +29428,65 @@ spread at 1886); anything after 1886 (the hoard, labour exhaustion, the military
 removals were made one at a time); which define lines carry x1's loss (round 2's y1–y4 split them by name prefix). The error logs carry the
 engine save reader's "Failed to read key reference" (5,375 lines in run 6, from its crash resume's save load; 1,906 in run 1's mirror),
 not script; nothing of ours.
+
+## F346 — THE KUROMI-ISH RECREATION, ROUND 2 (`1.2.d9a` n = 2, d9b, d9c, KUROMI\* MINUS FAMILIES OF HIS DEFINE LINES, SECOND PROBES OF x4 AND x2; TEN CHECKPOINT LEGS TO 1886): THE RECREATION `1.2.d9a` RECOVERS NOTHING (WORLD GDP 1886 £1.08 / £1.06bn, THE CANON'S BAND) AND BUILDS FEWER CONSTRUCTION SECTORS THAN THE CANON (970 / 973 LEVELS); NO FAMILY OF KUROMI'S DEFINE LINES REPRODUCES ROUND 1'S x1 LOSS, NOT EVEN ALL THREE TOGETHER (y4 £1.40bn) (2026-12-17; session `20261216_205808_g1153-kuromi-r2`, 10 × 1836–1886, game 1.15.3)
+
+**Batch.** Round 2 of the Kuromi-ish recreation (AI_REWORK.md; the user, 2026-12-16: probes in any amount, the Qing arm asked for).
+Arms:
+- `1.2.d9a`, the recreation: 54 rules of our own, six AI defines, and the AI subsidising infrastructure (`wants_to_have`); n = 2.
+- y1–y4: Kuromi\* (`1.2.d8d`) minus families of his define lines, removed by name prefix (`external_ai.exclude_define_prefixes`; the values
+  are never read):
+  - y1 method AI (`NAI.PRODUCTION_METHOD_`);
+  - y2 building evaluation (`PRODUCTION_BUILDING_`, `GOVERNMENT_BUILDING_`);
+  - y3 spending, institutions, innovation and consumption tax;
+  - y4 all three families.
+- `1.2.d9b`: d9a plus the Mandate of Heaven run as the generic conservative agenda (§10.154 redo, §10.156).
+- `1.2.d9c`: d9a plus recognition parity (`rec_*`).
+- Second probes of x4 (no politics or laws) and x2 (no default strategy).
+
+Checkpoint legs to 1886.1.1 (L54); 10 of 10 reached it, none crashed. A first launch (`20261216_205233`) was void: the engine rejected
+d9a's `PRODUCTION_METHOD_INCREASE_OUTPUT_PENALTY_FACTOR = 1` at load (its range is [0,1)). The books were regenerated at 0.99 and L33 learned
+the bound. The reference bands are F345's.
+
+| arm | world GDP 1856 · 1866 · 1876 · 1886 (£bn) | U\* 1886 Britain · USA · world | construction sectors · administrations · universities 1886 (levels) |
+|---|---|---|---|
+| `1.2.d9a` (run 1) | 0.654 · 0.777 · 0.858 · **1.081** | 37.5% · 49.8% · 71.7% | 970 · 1,993 · 503 |
+| `1.2.d9a` (run 3) | 0.627 · 0.738 · 0.920 · **1.063** | 34.8% · 45.7% · 72.2% | 973 · 2,523 · 498 |
+| `1.2.d9b` (Qing) | 0.669 · 0.806 · 0.926 · **1.194** | 44.2% · 43.0% · 70.8% | 1,003 · 2,356 · 683 |
+| `1.2.d9c` (recognition) | 0.654 · 0.814 · 1.017 · **1.274** | 28.0% · 29.9% · 70.6% | 1,191 · 1,889 · 581 |
+| y1 no method-AI lines | 0.674 · 0.834 · 1.040 · **1.356** | 22.6% · 18.3% · 65.5% | 2,156 · 2,600 · 563 |
+| y2 no building-evaluation lines | 0.682 · 0.848 · 1.091 · **1.401** | 12.4% · 31.2% · 66.6% | 1,815 · 1,807 · 646 |
+| y3 no spending/institution lines | 0.661 · 0.765 · 0.957 · **1.225** | 28.8% · 21.2% · 68.9% | 1,654 · 2,176 · 493 |
+| y4 none of the three | 0.660 · 0.841 · 1.067 · **1.399** | 11.0% · 10.8% · 68.4% | 1,647 · 2,268 · 409 |
+| x4 second probe (no politics/laws) | 0.690 · 0.878 · 1.084 · **1.311** | 24.2% · 28.6% · 68.3% | 1,685 · 2,273 · 596 |
+| x2 second probe (no default strategy) | 0.679 · 0.822 · 1.015 · **1.370** | 23.0% · 36.7% · 68.6% | 1,725 · 2,264 · 409 |
+| F345: x1 (no defines file) · x4 · x2 | **1.143 · 1.251 · 1.298** | | 1,444 · 1,682 · 1,808 |
+| Kuromi\* (`d8d`, round 3) · the canon (`1.2.d8`) | **1.362–1.578 · 1.051–1.181** | | 1,841–2,033 · 1,254–1,439 |
+
+1. **The recreation recovers nothing by 1886.** Both d9a runs sit at the bottom of the canon's band, below its predicted 1.15–1.35.
+   - **Its construction sectors are fewer than the canon's:** 970 and 973 levels, against the canon's 1,254–1,439 and Kuromi\*'s 1,841–2,033.
+   - **The likeliest reading:** two of its construction rules, `con_no_population` and `con_no_rank`, take terms out of vanilla's
+     construction target that nothing in d9a replaces, so the target falls.
+   - Consistent with that, though not established by it: every Kuromi\* arm that keeps his default strategy builds 1,650–2,160 sectors.
+   - What would tell it apart is `1.2.d9d` (d9a without those two rules), now playing.
+2. **No family of his define lines carries round 1's x1 loss.**
+   - Without all three families together (y4, 24 lines) Kuromi\* stays in its own band at 1.40.
+   - y1 and y2 also stay in the band (1.36, 1.40); y3 sits between the bands at 1.23, at n = 1.
+   - So either x1's 1.14 was a low seed, or the loss lives in his define lines outside the three families. y4 above y3, though it removes
+     more, says the seed spread at n = 1 is at least that wide.
+3. **x4 and x2's second probes read 1.31 and 1.37.** With round 1 that is 1.25 / 1.31 and 1.30 / 1.37: the lower edge of Kuromi\*'s band,
+   no clear loss from either group.
+4. **Qing and recognition, each n = 1 on top of d9a:**
+   - d9b reads 1.19, d9c 1.27, against d9a's 1.06–1.08.
+   - Both are above d9a; neither is outside a seed draw.
+   - d9c builds 1,191 construction sectors to d9a's 970.
+
+*What it does NOT say.* Anything at n = 1 per arm except d9a's two concordant runs. Anything after 1886. Whether d9a's other rules help or
+harm once its construction target is restored.
+
+The error logs carry two classes worth naming; neither is d9's:
+- `common/buildings/11_private_infrastructure.txt:359` with "Event target link 'scope' returned an invalid object" (3–6 lines a run) is in
+  5 of 8 vanilla 1.15.3 runs.
+- `events/india_events/british_dictates.txt:136`, "Value of wrong type … building_type" (one line in some runs) is vanilla's opium event
+  giving a building type to `country_has_building_group_levels`. It appears in the canon line since `1.2.d6`, not in vanilla's eight runs
+  (the event fires rarely); it was not traced further.

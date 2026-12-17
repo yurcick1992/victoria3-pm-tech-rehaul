@@ -191,8 +191,13 @@ AI defines:
 
 - **Round 1** (`20261216_122738_g1153-kuromi-ablation-r1`, Kuromi* minus one group of his files each, checkpoint legs to 1886): x1, without
   his AI defines, fell to the canon's level (world GDP 1886 £1.14bn; Kuromi* £1.36-1.58bn, the canon £1.05-1.18bn; n = 1). The rest pending.
-- **Round 2** (`tools/testbed/schedules/g1153_kuromi_r2.json`): d9a x2, Kuromi* minus families of his define lines (y1-y4,
-  `external_ai.exclude_define_prefixes`: the values are never read), d9b, d9c.
+- **Round 2** (`20261216_205808_g1153-kuromi-r2`, F346). Arms: d9a ×2; Kuromi* minus families of his define lines (y1-y4,
+  `external_ai.exclude_define_prefixes`: the values are never read); d9b; d9c; second probes of x4 and x2.
+  - d9a recovers nothing: world GDP 1886 £1.08 / £1.06bn, with 970 construction sectors against the canon's 1,254-1,439.
+  - d9b reads 1.19 and d9c 1.27 (n = 1).
+  - No define family reproduces x1's loss: y4, all three families removed, reads 1.40. x4 and x2 sit at Kuromi*'s lower edge (1.31, 1.37).
+- **The d9d probe** (`20261217_092213_g1153-d9d-probe`, 2 × to 1886): d9a without `con_no_population` and `con_no_rank`, which take terms
+  out of the construction target and leave nothing in their place.
 
 ## Not recreated, and why
 
