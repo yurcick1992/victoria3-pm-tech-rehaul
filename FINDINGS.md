@@ -494,6 +494,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F346 | The Kuromi-ish recreation, round 2 (ten checkpoint legs to 1886): `1.2.d9a` recovers nothing (£1.08 / £1.06bn, the canon's band) and builds fewer construction sectors than the canon; no family of Kuromi's define lines reproduces x1's loss (all three removed: £1.40bn); x4 and x2 second probes at Kuromi\*'s lower edge; d9b 1.19, d9c 1.27 (n = 1) |
 | F347 | `1.2.d9d` (d9a without its two construction-target removals, two checkpoint legs to 1886): construction sectors back to the canon level (1,148 / 1,328), world GDP £1.14 / £0.96bn, no faster than the canon; Kuromi\*'s growth looks spread over several of his file groups (the x1 drop likeliest a low seed) |
 | F348 | Where Kuromi\*'s growth lives, round 4 (Kuromi\* with only one group of his files kept, four checkpoint legs to 1886, n = 1): no single group carries it — his default strategy alone £1.25bn, his defines £1.20bn, his economic strategies £1.16bn, politics and laws £1.08bn (Kuromi\* £1.36–1.58bn, the canon £1.05–1.18bn); the recreation goes to its final test as it stands (`1.2.d9`) |
+| F349 | The Kuromi-ish recreation `1.2.d9`, three centuries (the arc's closing record): it reaches the canon, not Kuromi\* — world GDP 0.98× vanilla 1.15.3 at the end (0.81–1.07; canon 0.93×, Kuromi\* 1.35×), century-mean £1.49bn = the canon's (Kuromi\* £2.14bn); none past the barrier; rating 1.03 (canon 1.00, Kuromi\* 1.32), mostly from fewer missed automations (29.9% → 13.1% of eligible levels, automating at a loss 13.6% → 22.4%); Britain and the USA at vanilla's end U\*; health and errors as the canon's |
 
 ---
 
@@ -29550,3 +29551,74 @@ nothing of ours.
 **The decision that follows (the default stated to the user before the round):** with no single group to recreate, the recreation goes to
 its final test as it stands — `1.2.d9` = `1.2.d9d` + `qing_moh_generic` + the six `rec_*` rules (59 rules), three full centuries
 (`20261217_164153_g1153-d9-final`).
+
+## F349 — THE KUROMI-ISH RECREATION `1.2.d9`, THREE CENTURIES (THE CLOSING RECORD OF THE ARC): IT REACHES THE CANON, NOT KUROMI\* — WORLD GDP 0.98× VANILLA 1.15.3 AT THE END ON THE MEDIAN (0.81–1.07; THE CANON 0.93×, KUROMI\* 1.35×), THE CENTURY-MEAN WORLD GDP THE CANON'S £1.49bn (KUROMI\* £2.14bn); NONE PAST THE BARRIER; THE USER'S RATING 1.03 (THE CANON 1.00, KUROMI\* 1.32), ALMOST ALL OF IT FROM FEWER INEFFICIENT AUTOMATION CHOICES (2026-12-18; session `20261217_164153_g1153-d9-final`, 3 × 1836–1936, game 1.15.3)
+
+**Batch.** Schedule `g1153_d9_final.json`: three centuries of `1.2.d9` (sha256 `b913ec22`; 59 rules = `1.2.d9d` + `qing_moh_generic` +
+the six `rec_*` rules, `AI_REWORK.md`), fixed n, launched 2026-12-17 16:41, `SCHEDULE DONE` 2026-12-18 01:45. 3 of 3 usable; run 1
+crashed once at 1935.3.1 and resumed from its autosave. An **AI-lever test** (§10.147 item 2): the material book is the canon `1.2.d8`,
+read by GDP, labour and the user's four-standard rating (`ai_rating.mjs`, as F344), against F344's three canon and three Kuromi\*
+(`1.2.d8d`) centuries; the loss is printed only as a record. By the user's wrap-up of 2026-12-17 (Kuromi's permission, BACKLOG D) the
+batch is the record of what the recreation reached, not an input to a decision. Predicted (the schedule): world GDP 0.90–1.10× vanilla
+1.15.3, no run past the barrier, construction sectors 1,150–1,450 at 1886.
+
+**The rating** (ratios to the canon's mean, higher better; the canon and Kuromi\* rows recomputed in the same call reproduce F344's):
+
+| arm | n | world GDP, century mean (£bn) · 1935 | army · navy power (k) | infrastructure deficit | inefficient automation: at a loss + missed | rating |
+|---|---|---|---|---|---|---|
+| `d8d` Kuromi\* | 3 | 2.14 · 6.62 | 623 · 486 | 1.39% | 30.1% (16.4 + 13.7) | 1.32 |
+| **`1.2.d9`** | 3 | **1.49 · 4.50** | 583 · 331 | 0.80% | 35.5% (22.4 + 13.1) | **1.03** |
+| canon `1.2.d8` | 3 | 1.49 · 4.38 | 559 · 324 | 0.53% | 43.5% (13.6 + 29.9) | 1.00 |
+
+Per run, century-mean world GDP £1.58 · 1.33 · 1.56bn (the canon 1.52 · 1.53 · 1.42; Kuromi\* 2.25 · 1.98 · 2.19). Of the canon-to-Kuromi\*
+gap, `1.2.d9` recovers none of the century-mean GDP, about a third of the army power (24 of 64k), a twentieth of the navy's (7 of 162k)
+and about three-fifths of the inefficient automation share (8.0 of 13.4 points); its infrastructure deficit sits between the two.
+
+**The register** (`criteria.mjs --consensus all`; vanilla 1.15.3's eight; U\* at 1913 · the end; vanilla's medians and F344's canon
+beside):
+
+| reading | `1.2.d9` | canon (F344) | Kuromi\* (F344) | vanilla 1.15.3 |
+|---|---|---|---|---|
+| world GDP ÷ vanilla, the end: median (runs) | **0.98** (1.07, 0.81, 0.98) | 0.93 (0.87–0.96) | 1.35 (1.29–1.53) | 1 |
+| world GDP ÷ vanilla 1886 · 1906 | 0.87 · 0.83 | 0.89 · 0.87 | 1.24 · 1.26 | 1 |
+| barrier: past · worst member's best ten-year pool ÷ GDP | 0 of 3 · 0.58 (USA, run 1) | 0 of 3 · 0.29 | 2 of 3 · 4.67 | 3 of 8 |
+| members above 0.5 GDP in 1935–36 · shortlist hoard above half its GDP | 1 · 0.012 | — · 0 / 0.01 / 0 | — · 0.37 / 1.23 / 0.08 | |
+| U\* the USA | 27.6% · 1.2% | 39.3% · 9.9% | 8.8% · 0.5% | 28.4% · 2.1% |
+| U\* Britain | 17.6% · 2.4% | 33.3% · 18.8% | 4.5% · 1.1% | 15.5% · 2.0% |
+| U\* Germany | 41.1% · 29.7% | 48.9% · 16.4% | 41.6% · 3.5% | 50.4% · 10.5% |
+| U\* the world | 62.5% · 46.4% | 62.6% · 48.7% | 46.5% · 34.2% | 53.2% · 36.6% |
+| under 5% U\* for good, per run: Britain · the USA | 1924, never, (1924–1935) · 1921, never, 1931 | Britain 1936, –, – | Britain 1893, 1897, 1928 | median 1922 · 1925 |
+| industry-output prices 1935 ÷ 1900 (vanilla 0.94) | 0.86 | 0.88–0.95 | 0.74–0.83 | 0.94 |
+| tier-3 share of tiered manufacturing workers | 26.8% | 14–34% | 53–85% | |
+| loss (a record only) | 10.76 | | | |
+
+World GDP by decade ÷ vanilla: 1846 0.96 · 1856 0.93 · 1866 0.89 · 1876 0.90 · 1886 0.87 · 1896 0.86 · 1906 0.83 · 1916 0.87 · 1926 0.95 ·
+1936 1.00. At 1886 (the probe reader of F345–F348): world GDP £1.080 · 1.025 · 1.184bn (the canon's band 1.05–1.18, Kuromi\*'s 1.36–1.58),
+construction sectors 1,143 · 1,045 · 1,240 (the canon 1,254–1,439, Kuromi\* 1,841–2,033), U\* Britain 41.1 · 37.9 · 35.9%.
+
+1. **The recreation reaches the canon's growth and no more.** Its century-mean world GDP equals the canon's to the second decimal, its
+   1886 point lies in the canon's band in all three runs, and its path dips to 0.83× in 1906 like the canon's; Kuromi\* separates from
+   every other arm by 1866 (F344), `1.2.d9` does not. Its end ratio (0.98×) sits above the canon's (0.93×) on a late recovery, inside the
+   seed spread (one `1.2.d9` run at 0.81×, n = 3 each).
+2. **Where it differs from the canon, it is in employment and automation, not in output.** Britain and the USA reach vanilla's end U\*
+   (2.4% and 1.2%; the canon 18.8% and 9.9%), and missed automation falls from 29.9% to 13.1% of eligible levels while automating at a
+   loss rises from 13.6% to 22.4% — the same trade F344's employment-term arms showed. The likeliest reading is that the `rec_*` and
+   construction rules move labour into the modern sector without raising the century's output; consistent with, though not established by,
+   three runs.
+3. **Against the predictions:** world GDP inside 0.90–1.10 on the median, one run under (0.81×); no run past the barrier — met (one
+   member above 0.5 GDP in 1935–36, the USA in run 1, 0.58); construction sectors at 1886 1,045–1,240 against 1,150–1,450, two of three
+   under — the recreation builds fewer than the canon, as `1.2.d9a` did (F346).
+
+**Goal tiers 2 and 3.** *The 1836 start* (`start_fidelity.mjs`): 11 trips of measure (b), porcelain (French, Austrian, American, Qing),
+luxury clothes (Japanese, Brazilian, Persian), Austrian dye, Japanese tools, Mexican clothes, Qing iron — the material book's (every arm of
+F344 trips on porcelain; F331's D1), not the AI's; no new outcome proposed. *Build health* (`health.mjs`): 13 violations in 31 metrics
+(the canon 10, Kuromi\* 15 in F344), all H05 (no squad infantry, dreadnoughts, light cruisers, carriers or seaplane tenders in service)
+and H50 (no one holds dreadnoughts, NCO training, battleships, carriers, mass surveillance or stormtroopers by 1936) — the military lag of
+every arm, which the planned military-tree boost addresses (F331's D3). *Error logs*: no line names a file we emit; by class, the
+spline strips, the naval-battle promotes and strings, the communism entry's `five_year_plan_drafting_var` (30–642 lines a run, vanilla's
+eight 221–1,203), the `country` untyped trigger (593–622, vanilla 582–1,158), `market` / `capital` links in trade-route events and treaty
+articles, the Corn Laws entry and the navy-model law group are vanilla 1.15.3's, at vanilla's rates; nothing of ours.
+
+*What it does NOT say.* Why Kuromi\* grows faster (F345–F348: no single file group carries it, pairs untested); whether any rule of
+`1.2.d9` helps or hurts on its own (59 rules read together); anything about play time (no alternating vanilla). With Kuromi's permission
+(2026-12-17) his work can be used directly, so the arc ends here: whether to canonise `1.2.d8d` is the user's ruling (BACKLOG D).

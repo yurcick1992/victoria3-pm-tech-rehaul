@@ -211,7 +211,11 @@ AI defines:
 - **The final test** (`tools/testbed/schedules/g1153_d9_final.json`, session `20261217_164153_g1153-d9-final`, 3 × 1836–1936):
   `1.2.d9` = `1.2.d9d` + `qing_moh_generic` + the six `rec_*` rules, 59 rules (`node tools/make_ai_rework_config.mjs --base
   config/mod_config.1.2.d8.json --name 1.2.d9 --drop con_no_population,con_no_rank,qing_moh_change_law_chance`; sha256 `b913ec22`),
-  compared with Kuromi* `1.2.d8d` and the canon `1.2.d8` (F344, n = 3 each).
+  compared with Kuromi* `1.2.d8d` and the canon `1.2.d8` (F344, n = 3 each). Read (F349): it reaches the canon, not Kuromi* — world
+  GDP 0.98× vanilla 1.15.3 at the end (0.81–1.07; the canon 0.93×, Kuromi* 1.35×), century-mean £1.49bn, the canon's to the second
+  decimal (Kuromi* £2.14bn); none past the barrier; the rating 1.03 (the canon 1.00, Kuromi* 1.32). Of the gap it recovers no GDP, a
+  third of the army power, little of the navy's and three-fifths of the inefficient automation share (missed automation 29.9% → 13.1%,
+  automating at a loss 13.6% → 22.4%).
 
 ## Not recreated, and why
 
