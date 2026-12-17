@@ -36,9 +36,10 @@ const GROUPS = {
 const FILE_GROUPS = ['defines', 'strategy_default', 'strategy_admin', 'politics_laws', 'diplomacy', 'rest'];
 if (ONLY) {
   if (GROUP) die('--group and --only exclude each other');
-  if (!FILE_GROUPS.includes(ONLY)) die(`--only takes a file group: ${FILE_GROUPS.join('|')}`);
-  GROUP = 'only_' + ONLY;
-  GROUPS[GROUP] = { why: `everything of the external mod but ${GROUPS[ONLY].why}`, prefixes: FILE_GROUPS.filter(k => k !== ONLY).flatMap(k => GROUPS[k].prefixes) };
+  const keep = ONLY.split(',');   // one file group, or a comma list of them (keep a pair, F348)
+  for (const k of keep) if (!FILE_GROUPS.includes(k)) die(`--only takes file groups (a comma list): ${FILE_GROUPS.join('|')}`);
+  GROUP = 'only_' + keep.join('+');
+  GROUPS[GROUP] = { why: `everything of the external mod but ${keep.map(k => GROUPS[k].why).join(' and ')}`, prefixes: FILE_GROUPS.filter(k => !keep.includes(k)).flatMap(k => GROUPS[k].prefixes) };
 }
 if (!BASE || !NAME || !GROUPS[GROUP]) die(`usage: --base <book> --name <1.2.dNx-xK> --group ${Object.keys(GROUPS).join('|')}`);
 const raw = readFileSync(BASE, 'utf8').replace(/^﻿/, '');
