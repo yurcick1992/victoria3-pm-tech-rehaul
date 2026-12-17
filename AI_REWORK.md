@@ -5,6 +5,11 @@ important ideas of d8d without using his fine tuning or exact parameters. Then i
 Kuromi has not allowed his AI 8.0 in anything published under the user's name, so Kuromi\* (`1.2.d8d`) stays a reference arm and this is
 the recreation, measured against it.
 
+> **Wrapped up 2026-12-17: Kuromi gave the user permission to use his work in full, with credit, under the mod's unchanged licence**
+> (BACKLOG D). The recreation stops here: no single group of his files carries his growth (F345–F348), and `1.2.d9`'s three centuries
+> (`20261217_164153_g1153-d9-final`) were left playing as the record of what the recreation reached. Canonising `1.2.d8d` is the user's to
+> rule. The rules below were this subarc's and no longer bind.
+
 ## The rules of the recreation (the user, 2026-12-16)
 
 - **Ideas only.** His README is read for its intents. None of his files is a source, the README included for its numbers: no value is
