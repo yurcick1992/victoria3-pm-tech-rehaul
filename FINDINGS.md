@@ -500,6 +500,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F352 | The syntax probe of `1.2.d10` (the canon without the tech rework, §10.159): it loads and plays to 1841 with no research entry and no error class of ours, every class vanilla 1.15.3's; canonised the same day (2026-12-18; session `20261218_150524_g1153-1.2.d10-probe`, n = 1) | 
 | F353 | The canon `1.2.d10`, two centuries: it overheats as Kuromi\* did (world GDP 1.34×, 1.21 and 1.47; both past the barrier, hoards in Britain and the USA; U\* under 2% in the leaders); in one country and industry tier 3 pays back sooner than tier 2 (9.5 against 13.0 years in the 1930s), but not in Britain or the USA; the overheating comes with tier 2, before tier 3 (2026-12-18; sessions `20261218_152121_g1153-1.2.d10-n5`, `20261218_222058_g1153-1.2.d10-n5-rest`, n = 2) | MEASURED; `cost1` rather than C proposed for the cooling, not ruled |
 | F354 | How large a cooling needs to be: over 29 centuries of seven 1.2 books, productive capital's growth in 1866–1906 goes with the end state (r 0.85 with the logarithm of world GDP, −0.97 with the world's U\* in 1913); 8 of 8 runs above 2.9% a year end with a leader's pool above 1 GDP, 1 of 21 below it; `1.2.d10` grows 3.4%; two cost changes slow growth with an elasticity of −0.95 and −1.39 to the programme's cost, which puts `cost1` × 1.27 at about 1.16× vanilla's world GDP and × 1.5 at about 1.00× (2026-12-18; no game time) | MEASURED correlation, the sizing an extrapolation; taken into `1.2.d11` (§10.160) |
+| F355 | Output per manufacturing worker, 1830s → 1930s: about ×4 in Britain and ×7 in the USA in reality (chained series; ×6 and ×11–12 per hour), ×2.8 in vanilla 1.15.3 (recipes and eight played centuries alike); the mod's t3 ÷ t1 is ×5.5 in goods and ×10.3 in value added at base prices (steel 26, explosives 22), its played worlds gain ×10–14 (2026-12-19; no game time) | MEASURED for the game; the real-world figures chained from web sources, the USA's soft; the bounds drawn from it are §10.161 |
 
 ---
 
@@ -29895,3 +29896,83 @@ across books.
 
 **What it does NOT say.** That growth in 1866–1906 causes the hoard: both follow the same recipes, costs and AI. How a cost change moves prices,
 or how much capital turns to farms and deposits. Anything about Germany, whose line follows when it forms.
+
+## F355 — OUTPUT PER MANUFACTURING WORKER, 1830s AGAINST 1930s: ABOUT 4× IN BRITAIN AND 7× IN THE USA IN REALITY, 2.8× IN VANILLA; THE MOD'S t3 MAKES 5.5× THE GOODS AND ~10× THE VALUE ADDED OF ITS t1, AND ITS PLAYED WORLDS GAIN 10–14× (2026-12-19; no game time; vanilla 1.15.3 n = 8, `1.2.d3` n = 2 and 8, `1.2.d5.1` n = 6, `1.2.d10` n = 1)
+
+**The question** (the user): how much more did a manufacturing worker make in the 1930s than in the 1830s, and what does vanilla give? The
+user's use of the answer, the bounds on t3 ÷ t1, is §10.161.
+
+**1. Reality.** A web search of the economic-history literature by a subagent. No series that could be opened spans the century, so the aggregates
+are CHAINED from sub-periods. R = read in the source, S = seen only in a search summary, C = computed here.
+
+| manufacturing, real output or value added | per worker | per hour | links |
+|---|---|---|---|
+| Britain, 1835 → 1937 | **×4.2** (3.6–4.6; to 1929 ×3.4) | ×5.9 | industry 1.23% a year, measured over 1801–1851 (R) and assumed to hold to 1870; manufacturing 1870–1913 / 1913–29 / 1929–37 at 1.33 / 1.49 / 2.54% a year (R); chain C |
+| USA, c. 1830 → 1937 | **about ×7** (5–10) | about ×11–12 (8–16) | 1830–60 ×1.9–2.1, the Northeast only (S); 1860–69 assumed flat; 1869–1937 ×4.2 (Kendrick's data) to ×6.7 (Gallman's to 1909) per hour (R, C) |
+| Germany, industry, 1871 → 1937 | about ×2.9 | – | Germany ÷ UK ratios on the UK chain (C); nothing found for the 1830s |
+| France, industry, 1840–45 → 1930 | ×4.0, NOMINAL £ | – | Dormois (R); not deflated |
+
+One method against another for the same good (hours for the same quantity unless said):
+
+| good | compared | gain |
+|---|---|---|
+| many goods, average | hand → machine, US survey of the 1890s | ×7 (R) |
+| musket stocks · shoes | hand → machine, 1886 report | ×40–50 · ×5 (R) |
+| bottles · light bulbs · window glass | hand → automatic or machine, 1920s | ×14–41 · ×31 · ×2.3–2.6 (R) |
+| cotton yarn, UK | early jenny → factory of 1850, per worker | ×15 (R) |
+| cotton cloth, US | handloom → 1902 | ×25–50 (S) |
+
+Craft of the 1830s to a factory of the 1930s for the same good: about ×20 per hour, very roughly ×12 per worker. An INFERENCE (the ×7 above ×
+about 3 more by 1937, and a working week about a third shorter), not a sourced figure.
+
+The game has no working hours, so its figures compare with the PER-WORKER column.
+
+**2. Vanilla 1.15.3 and the mod**, at base prices (real output, as the series above). Reader: `tools/labour_productivity.mjs`; 16 industries, no art
+academy, no shipyards. Recipes = main method only. Played = value added of all methods ÷ workers, 1837.1.1 → 1936.1.1, median of runs.
+
+| recipes, per worker | goods, median (range) | value added, median (range) |
+|---|---|---|
+| vanilla, first → last main method (14 industries) | ×2.8 (1.7–3.8) | ×2.8 (1.8–4.2) |
+| `1.2.d11`, t1 → t3 (the 11 industries with both) | **×5.5** (5.0–6.9) | **×10.3** (7.7–26.3) |
+| `1.2.d11`, t0 → t3 (the same 11) | ×10.4 (7.9–18.4) | ×23.8 (11.6–39.3) |
+
+By industry, value added t3 ÷ t1 in `1.2.d11` (A 2.35, B 1.64): steel 26.3, explosives 22.0, fertilizer 15.1, tooling 12.1, textile 11.2, paper
+10.3, motor 10.2, glass 9.8, artillery 9.5, furniture 9.1, arms 7.7. Steel and explosives stand out because their t1 value added is a thin remainder
+of a large input bill (£5.6 and £7.9 a worker a year).
+
+| played, value added per worker, 1936 ÷ 1837 | n | world | Britain | USA | France |
+|---|---|---|---|---|---|
+| vanilla 1.15.3 | 8 | ×2.8 (2.6–3.1) | ×2.5 (2.1–3.2) | ×2.7 (1.5–3.4) | ×2.8 (1.8–2.9) |
+| `1.2.d3` | 2 | ×13.6 (13.2–13.9) | ×13.3 | ×8.5 | ×12.7 |
+| `1.2.d3` | 8 | ×11.8 (10.1–13.7) | ×11.3 (9.1–14.5) | ×12.8 (8.9–15.4) | ×7.9 (4.0–11.3) |
+| `1.2.d5.1` | 6 | ×9.7 (7.8–11.5) | ×6.3 (5.8–9.7) | ×8.1 (6.9–12.3) | ×6.5 (3.6–7.5) |
+| `1.2.d10` | 1 | ×12.5 | ×11.8 | ×7.3 | ×11.9 |
+
+World, £ a worker a year: vanilla 10.1 → 28.3; `1.2.d3` (n = 8) 6.3 → 74.6. The mod starts lower because its crafts and lifted inputs do.
+Gross output per worker: vanilla ×3.7, `1.2.d3` ×8.6, `1.2.d5.1` ×6.9.
+
+**3. What A and B do to the ratio** (t3 ÷ t1; goods = A² whatever B is, staffing differences aside; value added per worker by the recipe formula,
+the 11 industries):
+
+| A | goods | value added at B 1.5 | at B 1.64 | at B 1.8 | at B 2.0 |
+|---|---|---|---|---|---|
+| 2.0 | 4.0 | 7.0 (max 16.8) | 6.2 (13.6) | 5.3 (9.6) | 4.0 (5.0) |
+| 2.2 | 4.8 | 9.2 (23.8) | 8.5 (20.6) | 7.5 (16.6) | 6.3 (11.0) |
+| **2.35** | **5.5** | 11.1 (29.5) | **10.3 (26.3)** | 9.4 (22.3) | 8.1 (16.7) |
+| 2.5 | 6.3 | 13.0 (35.6) | 12.3 (32.4) | 11.3 (28.3) | 10.1 (22.8) |
+| 2.8 | 7.8 | 17.3 (48.8) | 16.6 (45.6) | 15.6 (41.6) | 14.3 (36.0) |
+
+Goods reach ×5 at A 2.24 and ×20 at A 4.47.
+
+**Confidence.** Vanilla's and the mod's recipe ratios: exact. The played ratios: high for vanilla; workers are an estimate (active methods ×
+staffing). Britain's chain: moderate, its weak link 1835–70. The USA's: low to moderate. Industry ranges: good where marked R.
+
+**What it does NOT say.** That the mod's average should equal history's: the mod's played average gains more than Britain's or America's did. What a
+t3 plant earns in play: industry prices fall, these are base prices. Which quantity the user's bounds are on (§10.161). Anything about the best
+1930s plants as against the average one, for which no series was found.
+
+**Sources.** Broadberry 2022 (ora.ox.ac.uk, uuid 0309080f-acc1-4c4e-81d3-b74b0ef63d42); a Cambridge working paper, Table 10 (api.repository.cam.ac.uk,
+bitstream a7982f09-4f37-4751-a810-ec8fb124ece4); hours from the Bank of England's millennium data (whole economy); Sokoloff, nber.org/papers/w1685;
+David 1989, Table 2, gwern.net/doc/economics/automation/1989-david.pdf; Dormois 2005, hi-stat D05-152; Atack, Margo and Rhode 2019,
+doi.org/10.1257/jep.33.2.51; Maw et al. 2021, doi.org/10.1111/ehr.13082; Bessen via ourlongwalk.com; US Bureau of Labor Statistics bulletin 441
+(fraser.stlouisfed.org, title 4043).

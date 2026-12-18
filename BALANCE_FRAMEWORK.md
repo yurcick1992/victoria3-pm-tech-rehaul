@@ -128,6 +128,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured; succeeded the same day by `1.2.d10` (§10.159) | here |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352's syntax probe, not measured | here |
 | 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18, playing; not canon (the canon stays `1.2.d10` until the user says) | here |
+| 10.161 | history bounds the ladder: a worker's productivity at t3 ÷ t1 at most 20 (firm), probably not under 5; constrains A and B (F355) | in force; open: goods or value added per worker, and whether t0 rather than t1 is meant; no book changed | here |
 
 ---
 
@@ -7919,3 +7920,21 @@ The measurement behind it (payback in years, world, capital-weighted at £720 a 
 fishing and whaling 6.0 / 5.8 (6.1 / 6.1), oil 4.9 / 3.8 (10.5 / 3.8), the five mines 11.1 / 8.9 (7.8 / 6.9), crop farms 25.0 / 19.7
 (15.3 / 13.3). F353's "agriculture 7–9 years" is the plantations' figure blended with the crop farms'. One multiplier on everything keeps these
 ratios; it does not close them. Claude's alternative, not taken: `cost1` 2.0 with plantations 600, logging 400, fishing and whaling × 1.5.
+
+## 10.161 — History bounds the ladder: tier 3 against tier 1 (2026-12-19)
+
+The user, on F355's figures for real manufacturing productivity: *"I think that's a useful aim that dictates how A and B are constrained. Over 20
+between tier3 and tier1 is definitely wrong. Under 5 is probably wrong."*
+
+1. **In force:** a worker's productivity at t3 ÷ t1 is at most 20 (firm) and probably not under 5. It constrains A and B.
+2. **Open, the user's to settle: productivity in what.** The two readings differ by a factor of two, and only one of them sees B (F355 §3):
+   - **Goods per worker** is A² whatever B is. The bounds read A 2.24–4.47. Today's A 2.35 gives 5.5: inside, near the floor. A 2.2, the value up to
+     mod 1.1.x, gives 4.8.
+   - **Value added per worker at base prices**, what the economic-history series measure. Today's book (A 2.35, B 1.64) has a median of 10.3 over the
+     11 industries with both rungs, in the middle of the range, but steel (26.3) and explosives (22.0) are above 20. A higher B lowers both: at
+     B 1.8 only steel is over (22.3), at B 2.0 none (16.7).
+3. **Open: which rungs.** The evidence compares the 1830s with the 1930s, which on the tier anchors is t0 against t3, while the user named t1 (1875).
+   On t0 ÷ t3 today's book reads 10.4 in goods and 23.8 in value added, eight of the eleven industries over 20.
+
+**Claude's proposal, not ruled:** read it on value added per worker, since the user wants it to constrain both A and B, with the median inside 5–20 and any
+single industry above 20 named and looked at. No book changes because of this section.

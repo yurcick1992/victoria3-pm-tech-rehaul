@@ -597,6 +597,10 @@ not a prediction (§10.86.2).
   [--json]` (`--json` writes `config/vanilla_margins_1836.json`, which `build_ui2.mjs` renders). Status: current.
   Traps: needs instrumented markets, so it scores only a minority of entries and says so; classification is by vanilla
   `building_group` exactly, never a regex over it. Refs: F92, F150, F152.
+- **`tools/labour_productivity.mjs`** — output per manufacturing worker at base prices: vanilla's first against its last main method, a book's t3 ÷ t1
+  and t3 ÷ t0 (goods and value added), and played centuries 1837 → 1936 from the save summaries. `node tools/labour_productivity.mjs [--book
+  config/mod_config.<book>.json] [--session <dir> --setup <name> [--mod <the session's built mod dir>]] [--game <game dir>]`. Status: current.
+  Traps: a mod session needs `--mod` (and `--book`), or its methods count as 0 workers (printed); per worker, never per hour. Refs: F355, §10.161.
 - **`tools/vanilla_construction.mjs`** — vanilla construction data read live: `requiredConstruction()` (building → points,
   depth-aware), `constructionCostValues()` (the `construction_cost_*` script values), `constructionMethods()` (construction
   sector methods → £ per point; £720 is the iron-frame rate only, F53). Used by the payback censuses and several ledger
