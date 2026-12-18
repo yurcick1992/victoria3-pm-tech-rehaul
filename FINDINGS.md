@@ -496,6 +496,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F348 | Where Kuromi\*'s growth lives, round 4 (Kuromi\* with only one group of his files kept, four checkpoint legs to 1886, n = 1): no single group carries it — his default strategy alone £1.25bn, his defines £1.20bn, his economic strategies £1.16bn, politics and laws £1.08bn (Kuromi\* £1.36–1.58bn, the canon £1.05–1.18bn); the recreation goes to its final test as it stands (`1.2.d9`) |
 | F349 | The Kuromi-ish recreation `1.2.d9`, three centuries (the arc's closing record): it reaches the canon, not Kuromi\* — world GDP 0.98× vanilla 1.15.3 at the end (0.81–1.07; canon 0.93×, Kuromi\* 1.35×), century-mean £1.49bn = the canon's (Kuromi\* £2.14bn); none past the barrier; rating 1.03 (canon 1.00, Kuromi\* 1.32), mostly from fewer missed automations (29.9% → 13.1% of eligible levels, automating at a loss 13.6% → 22.4%); Britain and the USA at vanilla's end U\*; health and errors as the canon's |
 | F350 | The syntax probe of `1.2.d8d.1` (Kuromi's text with six build-time amendments, §10.158): it loads and plays to 1841 with no new error class; canonised the same day (2026-12-18; session `20261218_115103_g1153-1.2.d8d.1-probe`, n = 1, 1836–1841, game 1.15.3) |
+| F351 | The telemetry treasury block crashes game 1.15: 42 of 91 game deaths in the 1.15 sessions fell on its one firing day (1 March of a dump year), the kept dumps fault mostly in one allocator routine, and a vanilla run firing it monthly died 7 times in 1836–1874, six on the 1st of a month; removed in telemetry v18, about half fewer deaths expected (2026-12-18; sessions `20261218_124858`, `20261218_141505`, n = 1 per arm, game 1.15.3; landmine L60) |
 
 ---
 
@@ -29655,3 +29656,60 @@ still have shown at load, as script parsing is done then.
 **What it does NOT say.** Anything about the economy or the AI's behaviour (§10.118: a probe is never economy data). Whether the amendments
 change any outcome: they are vanilla's own 1.15.2 behaviour carried under Kuromi's text, and `1.2.d8d.1` is not measured.
 
+## F351 — THE TELEMETRY TREASURY BLOCK CRASHES GAME 1.15: HALF OF ALL GAME DEATHS FELL ON ITS FIRING DAY, AND FIRED MONTHLY IT KILLED THE GAME SEVEN TIMES IN 38 YEARS (2026-12-18; sessions `20261218_124858_g1153-treasury-crash-probe` and `20261218_141505_g1153-treasury-crash-probe-control`, vanilla 1.15.3 + telemetry, n = 1 per arm; plus the corpus of the 1.15 sessions)
+
+**The question.** BACKLOG G (found 2026-11-12): do the telemetry's treasury lines (`TCASH` / `TREV` / `TEXP` / `TRADE` over every country,
+the budget panel's data functions, phase 2 of a dump: 1 March of a dump year) crash the game? The user allowed up to four hours of game
+time for the diagnosis (2026-12-18).
+
+**The corpus (no game time).** Every game death recorded in `meta.json` `attempt_log` of the game-1.15 sessions, 2026-11-08 → 12-17
+(232 full-span centuries reach 1930): 91 crashes (and one freeze stop).
+- 42 fell on **1 March of a dump year**, the block's one firing day (12 days a century): 1840 1, 1850 1, 1860 2, 1870 2, 1880 6, 1890 4,
+  1900 3, 1910 6, 1920 2, 1930 4, 1935 11. Per firing about 1.5%, rising late (1935: 11 of ~232).
+- 10 fell on other March days, 39 in other months: about 0.21 deaths a century on all other days together.
+- The crash dumps still on disk (24, 2026-12-05 → 12-17) were read from their minidumps (the module list gives each fault's offset in
+  `victoria3.exe`; the stack is read from the faulting thread's saved registers). Of the eight that belong to 1-March-of-a-dump-year deaths,
+  six fault in one allocator routine and its neighbours: `+0x440031d` four times, `+0x440453a`, `+0x445d53d` (accesses to garbage or
+  near-null addresses, reached through a common caller `+0x67bfec`); two elsewhere (`+0x14922d6`, `+0x203b8eb`). The likeliest reading is
+  heap corruption caught later by the allocator, consistent with, though not established by, a data function that misbehaves while the
+  block evaluates; it also fits the empty-name conversion failures (`Could not find promote for ''`) logged on different functions just
+  before three of the deaths. Other deaths fault elsewhere: a load-time crash loop at `+0x67f4d4` (one `1.2.d8d` run, five times on one
+  save), `+0xd72cd8` twice, `+0x37d…` three times.
+
+**The probe (elimination by amplification).** Two vanilla + telemetry runs from 1836, identical (events, the red-flag feed, the downsizing
+poll, monthly dump dates) but for the treasury block, which arm `t_monthly` fired on the 1st of **every** month and arm `c_none` never.
+Fresh runs, not continuations of a kept 1915 save: the same-book gate refuses a continuation once emitters changed since the parent ran,
+even on a control arm. Predicted for `t_monthly`: 5–10 deaths to 1895 if the block crashes the game, each on the 1st of a month.
+
+| arm | span played | game deaths (last in-game date seen) | on the 1st of a month | wall |
+|---|---|---|---|---|
+| `t_monthly` (treasury monthly) | 1836 → 1874.7.8, stopped by the user | 7: 1840.6.5, 1851.6.1, 1856.8.1, 1858.5.1, 1862.2.1, 1866.7.1, 1869.1.1 | 6 of 7, in six different months | 73 min, 8 attempts |
+| `c_none` (no treasury) | 1836 → 1849.4.2, stopped by the user | 0 | — | 18 min |
+
+- At the corpus's background rate, `t_monthly`'s 38 years should hold about 0.08 deaths. It held 7. The 1840 death's last seen date is
+  four days after a firing (a dead game's log loses its tail); its dump faults at `+0x440031d`, the corpus cluster. The other six wrote
+  no dump.
+- Deaths on the 1st of February, May, June, July, August and January: it is the block, not March. In the normal schedule the block runs
+  only on 1 March of a dump year.
+- The control was stopped early on the user's word: its 13 years with no death say little on their own (`t_monthly` had one death by
+  1849); the corpus is the stronger control.
+- Every death resumed from the run's own autosaves; the monthly block logged 575k telemetry lines, which exposed a quadratic merge in the
+  observer (BUGS_AND_FIXES 2026-12-18; `t_monthly`'s observer was killed in it, so that run has no `meta.json`: its deaths are in its
+  `run.log`).
+
+**What was done.** The block is removed (telemetry v18; the user: *"Remove it outright"*): `New-TelemetryScript` throws on the metric, the
+name kept in `REMOVED_TELEMETRY_METRICS` so an old schedule fails at its build; `summarise.ps1` writes no `treasury.tsv` (no reader ever
+opened it; no finding cited its lines). The budget is in every save summary (TESTBED_METRICS §3.5, §7½). Landmine L60 with `Test-LmL60`.
+`treasury_probe` still calls the same functions and keeps the risk.
+
+**Expected effect.** About half fewer game deaths per century: the 42 of 91 on firing days, about 0.39 → 0.21 a century, less any of the
+"other March day" deaths (3.2, 3.12, 3.14) that were the same corruption surfacing later. Each death avoided saves a relaunch, a short
+replay and a lost log tail. The other half stays: other days, other faulting addresses, which this does not touch.
+
+**Confidence.** High that the block causes the firing-day deaths: the corpus's 42 of 91 on 12 days a century, the dumps' shared fault,
+and the amplified arm's 7 deaths, 6 on firing days in six different months, against ~0.08 expected. The mechanism inside the engine
+(which of the 38 functions, or the debug_log formatting itself) is not established: the block was removed whole, not split.
+
+**What it does NOT say.** Which function corrupts the heap; whether `treasury_probe` (tracked tags only) crashes at a comparable rate per
+call; anything about the mod's economy (vanilla + telemetry; probes, never economy data). The size of the expected drop is argued from the
+corpus, n = 1 per arm in the probe, and will be read in the next batches' `attempt_log`s.

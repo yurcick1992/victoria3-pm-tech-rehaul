@@ -72,7 +72,13 @@
 #       scope holds no variables); a level drop since the last poll prints DZ (levels and private levels before and after) +
 #       DZX (the engine's warning flag, the building id); DZM closes every poll. On by default through the scheduler's downsize
 #       feed (-NoDownsizeFeed drops it). `downsize_probe` = the same plus DZR, the memory's round trip (Get-DownsizeBlock).
-$script:TELEMETRY_VERSION = 17
+#   v18 (2026-12-18, FINDINGS F351, landmine L60): - `treasury` (TCASH / TREV / TEXP / TRADE over every country, phase 2):
+#       removed, the metric throws. It crashed game 1.15; nothing read it; the save summaries carry the budget.
+$script:TELEMETRY_VERSION = 18
+# Metric names that New-TelemetryScript REFUSES (it throws on them): kept as names so an old schedule fails loudly at its build,
+# and left out of the canonical everything-on specs the preflight detectors generate (L8, L51).
+$script:REMOVED_TELEMETRY_METRICS = @('treasury')
+function Get-RemovedTelemetryMetrics { return $script:REMOVED_TELEMETRY_METRICS }
 
 function Get-TelemetryVersion { return $script:TELEMETRY_VERSION }
 
@@ -885,6 +891,16 @@ function New-TelemetryScript {
     $tags    = @($Spec.tags)
     $metrics = @($Spec.metrics)
 
+    # ---- THE TREASURY BLOCK IS REMOVED (2026-12-18, the user: "Remove it outright"). Its TCASH / TREV / TEXP / TRADE lines over
+    # every country crashed game 1.15 (heap corruption caught in the allocator): 42 of 91 game deaths in the 1.15 sessions fell on
+    # 1 March of a dump year, its one firing day, and the probe 20261218_124858 that fired it monthly died 7 times in 38 years, six
+    # on the 1st of a month (FINDINGS F351, landmine L60). Nothing read its output, and the save summaries carry the budget. The
+    # name stays here so an old schedule that lists it fails at the build rather than silently emitting nothing (L36).
+    if ($metrics -contains "treasury") {
+        throw ("telemetry metric 'treasury' is removed (2026-12-18, FINDINGS F351, landmine L60): its budget-panel lines crashed game 1.15. " +
+               "Drop it from the schedule's metrics; the budget is in every save summary (TESTBED_METRICS 3.5).")
+    }
+
     # ---- SPARSE CHANNEL SPLIT + WIDE YEARLY SWEEP (v11) --------------------------------------------
     # Two things the ordinary dump loop cannot express, both required together by the question in
     # BALANCE_FRAMEWORK §10.35: WHO buys a debut good, and whether anyone anywhere made it first.
@@ -1340,50 +1356,9 @@ $nm2 = {
             $phaseBlocks[1] += $blocks; $blocks = ""
         }
 
-        # ---- TREASURY (production): the in-game budget panel, per country.
-        # Every function below was verified in-game 2026-07-31 (probe sessions 20260731_232310 and
-        # _232749): all 9 cash + 8 revenue + 17 expense functions returned values, zero data errors.
-        # Bundled into four lines rather than one-per-line because they are proven; the field order
-        # here IS the parsing contract, so append new fields at the END of a line, never insert.
-        # Tracked tags only - this is per-country detail, not an every_country sweep.
-        if ($metrics -contains "treasury") {
-            $cashF = @('GetGoldReserves','GetPrincipal','GetMaxCredit','GetRemainingCredit',
-                       'GetWeeklyBalance','GetInvestmentPool','GetInvestmentPoolChange',
-                       'GetUnrealizedTaxes','GetWeeklyExpenses')
-            $revF  = @('GetIncomeTaxIncome','GetPollTaxIncome','PredictConsumptionTaxes',
-                       'PredictTariffs','PredictMinting','PredictDiplomaticPactsIncome',
-                       'PredictTreatyIncome','GetInvestmentIncome')
-            $expF  = @('GetGovernmentGoodsExpenses','PredictGovernmentWagesExpenses',
-                       'GetMilitaryGoodsExpenses','PredictMilitaryWagesExpenses',
-                       'GetSupplyShipMaintenanceExpenses','GetSupplyShipConstructionGoodsExpenses',
-                       'GetMilitaryShipMaintenanceExpenses','GetPortConnectionExpenses',
-                       'GetWelfarePaymentsExpenses','GetSubsidiesExpenses','GetSubventionsExpenses',
-                       'GetInterestPayment','GetConstructionGoodsExpenses',
-                       'GetGovernmentSlavesExpenses','GetMilitarySlavesExpenses',
-                       'PredictTreatyExpenses','PredictDiplomaticPactsExpenses')
-            # EVERY country, not a tracked-tag list. Tags were always a volume workaround; with the
-            # mirror fixed there is no reason to pre-select who is interesting, and pre-selecting
-            # decides the analysis before the data exists. Country identity is the NAME (there is no
-            # tag data function - TESTBED_METRICS section 3).
-            $cashL = ($cashF | ForEach-Object { "[THIS.GetCountry.$_|2]" }) -join '|'
-            $revL  = ($revF  | ForEach-Object { "[THIS.GetCountry.$_|2]" }) -join '|'
-            $expL  = ($expF  | ForEach-Object { "[THIS.GetCountry.$_|2]" }) -join '|'
-            $blocks += @"
-
-			every_country = {
-				debug_log = "V3TB|$Token|TCASH|$date|[THIS.GetCountry.GetNameNoFormatting]|$cashL"
-				debug_log = "V3TB|$Token|TREV|$date|[THIS.GetCountry.GetNameNoFormatting]|$revL"
-				debug_log = "V3TB|$Token|TEXP|$date|[THIS.GetCountry.GetNameNoFormatting]|$expL"
-				# Trade capacity comes off the MARKET, so no state/building iteration is needed.
-				# Trade-centre levels DO need it - that is the only sub-country scope here.
-				# Game 1.15.1 removed Market.GetCountryTradeCapacity(Country): the field is now the country's whole MARKET's
-				# capacity (Market.GetTradeCapacity, as 1.15.1's market panel reads it). A country's own capacity is in the
-				# save summaries (per state, summed per owner; TESTBED_METRICS 3.6).
-				debug_log = "V3TB|$Token|TRADE|$date|[THIS.GetCountry.GetNameNoFormatting]|[THIS.GetCountry.GetMarket.GetTradeCapacity]|[THIS.GetCountry.MakeScope.ScriptValue('v3tb_bld_tradecenter')]|[THIS.GetCountry.MakeScope.ScriptValue('v3tb_lvl_tradecenter')]"
-			}
-"@
-            $phaseBlocks[2] += $blocks; $blocks = ""   # treasury -> its own month
-        }
+        # ---- TREASURY (production) was here: the budget panel (TCASH / TREV / TEXP / TRADE) over every country, phase 2. Removed
+        # 2026-12-18 (it crashed game 1.15; FINDINGS F351, landmine L60) - the metric now throws at the top of this function.
+        # ⚠ The TREASURY PROBE below calls the same functions (tracked tags only, one per line): run it only knowing that.
 
         # ---- TREASURY PROBE: one data function per line, so a failure voids only its own line
         # and we learn exactly which of ~30 budget functions work. The production version bundles

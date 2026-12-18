@@ -763,7 +763,7 @@ function Get-CanonicalTelemetry {
     #>
     . (Join-Path $PSScriptRoot 'telemetry_lib.ps1')
     $libSrc = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'telemetry_lib.ps1'))
-    $metrics = @([regex]::Matches($libSrc, '\$metrics -contains "([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique | Sort-Object)
+    $metrics = @([regex]::Matches($libSrc, '\$metrics -contains "([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique | Sort-Object | Where-Object { (Get-RemovedTelemetryMetrics) -notcontains $_ })
     $spec = [ordered]@{
         dump_dates       = @('1840.1.1')
         tags             = @('GBR', 'FRA')
@@ -1682,6 +1682,30 @@ function Test-LmL36 {
     Add-Result 'L36' 'a telemetry metric name that matches nothing' 'PASS' "every schedule's metrics resolve to a real telemetry block ($($valid.Count) valid names)"
 }
 
+function Test-LmL60 {
+    <#
+      L60 - A TELEMETRY BLOCK THAT CRASHES THE ENGINE (found 2026-11-12, proven 2026-12-18, FINDINGS F351).
+      The treasury block's budget-panel lines over every country killed game 1.15 on its firing days (heap corruption caught
+      in the allocator); the block is removed (telemetry v18). DETECTOR (repo-side): every name in the library's
+      REMOVED_TELEMETRY_METRICS must make New-TelemetryScript THROW, so no schedule can bring a removed block back silently.
+      Proven: with the refusal taken out of telemetry_lib.ps1 the check fails.
+    #>
+    $T = 'a telemetry block that crashes the engine comes back'
+    . (Join-Path $PSScriptRoot 'telemetry_lib.ps1')
+    $removed = @(Get-RemovedTelemetryMetrics)
+    if (-not $removed.Count) { Add-Result 'L60' $T 'FAIL' 'REMOVED_TELEMETRY_METRICS is empty - the treasury block is listed there (F351)'; return }
+    $bad = @()
+    foreach ($m in $removed) {
+        $spec = [ordered]@{ dump_dates = @('1840.1.1'); tags = @('GBR'); metrics = @('market_goods', $m); origin_goods = @(); breakdown_dates = @();
+                            breakdown_tags = @(); wide_dates = @(); wide_tags = @(); wage_pop_endpoints = 'both' }
+        $threw = $false
+        try { $null = New-TelemetryScript -Spec $spec -Token 'L60' -BuildStamp 'L60' } catch { $threw = $true }
+        if (-not $threw) { $bad += $m }
+    }
+    if ($bad.Count) { Add-Result 'L60' $T 'FAIL' "the generator emits removed metric(s) $($bad -join ', ') instead of refusing them - put the throw back at the top of New-TelemetryScript (FINDINGS F351)"; return }
+    Add-Result 'L60' $T 'PASS' "the generator refuses every removed metric ($($removed -join ', '))"
+}
+
 function Test-LmL52 {
     <#
       L52 - A SAVE FIELD A GAME UPDATE RE-TOKENISED, READ AS NOTHING (found 2026-11-12, F270; detector built 2026-12-18).
@@ -2173,7 +2197,7 @@ function Test-LmL51 {
     if (-not (Test-Path $exe)) { Add-Result 'L51' $T 'WARN' "no exe at $exe - set VIC3_GAME"; return }
     . (Join-Path $PSScriptRoot 'telemetry_lib.ps1')
     $libSrc = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'telemetry_lib.ps1'))
-    $metrics = @([regex]::Matches($libSrc, '\$metrics -contains "([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique | Sort-Object | Where-Object { $_ -notmatch '_probe$' })
+    $metrics = @([regex]::Matches($libSrc, '\$metrics -contains "([a-z_]+)"') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique | Sort-Object | Where-Object { $_ -notmatch '_probe$' -and (Get-RemovedTelemetryMetrics) -notcontains $_ })
     $spec = [ordered]@{
         dump_dates = @('1840.1.1'); tags = @('GBR', 'FRA'); metrics = $metrics; origin_goods = @('tools', 'steel')
         breakdown_dates = @('1840.1.1'); breakdown_tags = @('GBR'); wide_dates = @('1840.1.1'); wide_tags = @('GBR', 'FRA')
@@ -2541,7 +2565,9 @@ $CHECKS = @(
     # L58 reads the BUILT map (an artifact check).
     @{ Id = 'L58'; Artifact = $true;  Fn = { Test-LmL58 } },
     # L59 reads the BUILT production methods (an artifact check).
-    @{ Id = 'L59'; Artifact = $true;  Fn = { Test-LmL59 } }
+    @{ Id = 'L59'; Artifact = $true;  Fn = { Test-LmL59 } },
+    # L60 runs the telemetry generator on every removed metric and requires it to refuse (repo-side).
+    @{ Id = 'L60'; Artifact = $false; Fn = { Test-LmL60 } }
 )
 if ($RepoOnly) { $CHECKS = @($CHECKS | Where-Object { -not $_.Artifact }) }
 if ($Only) {

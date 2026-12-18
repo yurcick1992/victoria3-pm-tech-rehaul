@@ -123,6 +123,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L57 | a rung's main method is rebuilt from recipe fields and loses a non-goods effect of its vanilla method: the mod loads, the good sells and only the treasury is short (the tiered gold mines minted nothing, F296) | `Test-LmL57` (`tools/lint_rung_effects.mjs`) | every build | AUTO, proven; fixed in `1.2.d2`, KNOWN in earlier 1.2 books |
 | L58 | one emitter writes vanilla's copy of a file over another emitter's: the book's dam slots vanished from the map and the engine built dams without a cap in every mod 1.2 century (F298) | `Test-LmL58` (`tools/lint_map_slots.mjs`) + in `build.ps1` `lint_emit_trace.mjs` and `emit_ai_construction.mjs --check` | every build | AUTO, proven; fixed in `1.2.d2.1` |
 | L59 | a goods or employment line of a production method outside its `building_modifiers`: the engines of 17 factory power lines sat in the state pollution block, and the game charged neither them nor the tools they replaced in every mod 1.2 book to `1.2.d5` | `Test-LmL59` (`tools/lint_pm_modifier_scope.mjs`) | every build | AUTO, proven; fixed in `1.2.d5.1` |
+| L60 | a telemetry block that crashes the engine: the treasury block's budget-panel lines over every country killed game 1.15 on its firing days (heap corruption caught in the allocator), 42 of 91 game deaths in the 1.15 sessions | `Test-LmL60` (the generator must refuse every removed metric) | every build and batch gate | AUTO, proven; the block removed in telemetry v18 (2026-12-18) |
 
 ---
 
@@ -1493,3 +1494,27 @@ any such line in a block other than `building_modifiers` is an error.
 
 **Limits.** Only production methods; a line inside `building_modifiers` but in the wrong scaling block (`level_scaled` against `workforce_scaled`) is
 not judged.
+
+### L60 — a telemetry block that crashes the engine
+
+**Defect.** The `treasury` block (telemetry v5–v17: `TCASH` / `TREV` / `TEXP` / `TRADE` over every country, the in-game budget panel's
+data functions, phase 2 of a dump) crashed game 1.15. Nothing fails at build or load: the game dies at some later firing, resumes from its
+autosave, and the batch carries on, so the cost is relaunches, replays and lost log tails, and the trail is a date pattern, not an error.
+
+**How it was found.** 2026-11-12, by the dates of 18 game deaths (BACKLOG G); confirmed 2026-12-18 (FINDINGS F351): of 91 game deaths in the
+game-1.15 sessions, 42 fell on 1 March of a dump year, the block's one firing day; the dumps kept for eight of them fault mostly in one
+allocator routine (`victoria3.exe+0x440031d` four times, `+0x440453a`, `+0x445d53d`): heap corruption caught later, not a script error. A
+vanilla + telemetry run that fired the block every month (`20261218_124858`) died 7 times in 1836–1874, six on the 1st of a month, in six
+different months; its one dump faults at `+0x440031d`. Its control without the block (`20261218_141505`) played 1836–1849 without a death.
+
+**Fix.** Removed in telemetry v18 (the user, 2026-12-18: *"Remove it outright"*). `New-TelemetryScript` throws on the name, which stays in
+`REMOVED_TELEMETRY_METRICS` so an old schedule listing it fails at its build instead of emitting nothing (L36 still resolves the name);
+`summarise.ps1` no longer writes `treasury.tsv`. Nothing read its output; the budget is in every save summary. `treasury_probe` calls the
+same functions (tracked tags only, one per line) and keeps the risk: run it only knowing that.
+
+**Detector.** `Test-LmL60` (repo-side, every build and batch gate): every name in `REMOVED_TELEMETRY_METRICS` must make the generator throw.
+**Proven 2026-12-18:** PASS on the v18 library; FAIL with the refusal disabled.
+
+**Limits.** The class has no general detector: a script data function that corrupts the engine's heap shows only as game deaths. The way to
+find the next one is the death dates (`meta.json` `attempt_log`: `ended_at_ingame`, `crash_dirs`) against each block's firing days, and the
+dumps' faulting addresses (FINDINGS F351 reads them from the minidumps' module lists).

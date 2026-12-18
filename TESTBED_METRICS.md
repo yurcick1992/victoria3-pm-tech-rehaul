@@ -35,7 +35,7 @@ are TESTBED_LANDMINES.md; what the instruments have told us is FINDINGS.md.
 ## What a standard century batch records
 
 Read off the current schedules (e.g. `tools/testbed/schedules/alt_vanilla_canon_rest20.json`) and `run_schedule.ps1`:
-- telemetry metrics `country_state`, `population`, `treasury`, `events`, `tech_log`, `market_goods_scoped`, on the eleven tags of
+- telemetry metrics `country_state`, `population`, `events`, `tech_log`, `market_goods_scoped`, on the eleven tags of
   `tools/testbed/ledger/lib_markets.mjs` (`TELEMETRY_TAGS`: GBR FRA USA PRU NGF GER NET BEL UNL RUS JAP), at twelve dump dates:
   1836.2.1, 1840.1.1, then 1 January of every decade to 1930, and 1935.1.1;
 - the red-flag feed, which the scheduler adds to every run: `market_goods_wide` on 1 July of every year (§2.4½);
@@ -56,7 +56,7 @@ Every metric `telemetry_lib.ps1` knows (it tests `$metrics -contains '<name>'`; 
 | `market_goods_wide` | `GW` | its own `wide_dates` (the feed: 1 July yearly) | markets owned by `wide_tags` | buy, sell, price, production | verified; on in every run | §2.4½ |
 | `country_state` | `GDP`, `BLD`, `LVL`, `STATE`, `WORLD` | dump, p1 | every country; `WORLD` once | GDP, foreign-owned GDP, GDP abroad, market; building counts and levels by category; war / civil-war / revolt / default flags; world GDP | verified | §2.1–§2.3, §3.1, §3.4 |
 | `population` | `POP` | p1, inside the `country_state` pass (needs it) | every country | workforce, peasants, slaves, dependents, mean state unemployment rate, total population | verified | §3.7 |
-| `treasury` | `TCASH`, `TREV`, `TEXP`, `TRADE` | dump, p2 | every country | the in-game budget panel; trade capacity and trade centres | verified | §3.5, §3.6 |
+| ~~`treasury`~~ | ~~`TCASH`, `TREV`, `TEXP`, `TRADE`~~ | — | — | **REMOVED 2026-12-18 (v18, the user: "Remove it outright")**: it crashed game 1.15 (FINDINGS F351, landmine L60); the metric now throws at the build. The budget is in every save summary | — | §3.5 |
 | `origins` | `ORIG` | dump, p3 | the tags' markets as importers × the tags' markets as exporters × `origin_goods` | bilateral import volume | verified | §2.5 |
 | `events` | `EV` | on_actions + a monthly bankruptcy poll | world | DEFAULT, DIPPLAY, WARSTART, REVOLT, SECESSION, CIVILWARWON, PEACE, CAPIT, BANKRUPTCY | verified (REVOLT, SECESSION, CIVILWARWON: in use, root not probed) | §1, §3.8 |
 | `tech_log` | `TECH` | `on_acquired_technology` | world | every acquisition, to the day | verified | §6 |
@@ -109,6 +109,7 @@ scheduler (L5).
 | **v13** | `state_access` (`SMA`) and `construction_queue` (`CQ`), §9 |
 | **v14** | `state_access` moves phase 1 → 3 (it pushed phase 1 past the ~1,500-line threshold late-century, §5.7); `wages` gains the spec key `wage_pop_endpoints` (`both` \| `first` \| `last` \| `none`, default `both`) choosing which dumps carry the heavy `PW` sweep — `none` for century batches |
 | **v15** | `downsizing` (§2.4¾): the monthly poll of auto-downsized levels, `DZ` / `DZX` / `DZM`, added to every telemetry run by the scheduler's downsize feed; `downsize_probe` for its diagnostics |
+| **v18** | (2026-12-18) `treasury` removed: its every-country budget-panel lines (phase 2) crashed game 1.15 (F351, L60); the generator throws on the name, so an old schedule fails at its build. Phase 2 is empty in every standard run; the dump's completeness check reads dates, not phases |
 | **v17** | (2026-11-12, game 1.15.1) the `TRADE` line's capacity field and the treasury probe's `capacity_mkt` read the country's whole market, `Market.GetTradeCapacity`, because 1.15.1 removed `Market.GetCountryTradeCapacity(Country)` (§3.6; GAME_UPDATE_1_15_1 V18). A v16 TRADE line on 1.15.1 has the field empty and logs two errors per country |
 | **v16** | (2026-11-08) the `DZX` line ends in `tag=` (the state owner's tag), and the downsizing read step tests `level >= 1` first (§2.4¾); unverified in game until the first v16 run. A v15 session's DZX lines carry no `tag=` — the reader places them by name, as before |
 
@@ -257,7 +258,7 @@ poll could read them. No poll rate fixes that. So each block of a logical dump f
 |---|---|---|
 | 0 | `market_goods`, `market_goods_scoped`, `wages`, `pop_sol`, `consumption_breakdown`, every probe | the dump date exactly |
 | 1 | `country_state` (+ `population`), `scenario`, `construction`, `construction_queue` | **+1 month** |
-| 2 | `treasury` | **+2 months** |
+| 2 | (`treasury`, removed in v18; empty since) | **+2 months** |
 | 3 | `origins`, `active_pms`, `state_access` | **+3 months** |
 
 Outside the dump phases: `market_goods_wide` and `breakdown_sparse` fire on their own dates, `boot_dump` at game start,
@@ -272,7 +273,7 @@ levels had switched on `pm_public_trams`); the SoL and urban-centre levels in `c
 months harvests zero `ORIG` and `SMA` lines.
 
 ⚠ **The country set can differ between phases** (285 countries in p1 against 283 in p2 at one logical dump: annexations in between).
-Join on country name and tolerate the difference; never assume the treasury row count equals the GDP row count.
+Join on country name and tolerate the difference; never assume two phases hold the same row count.
 
 ⚠ **Never phase apart two quantities that must be read at the same instant** — a completeness check is always one of those (§5.5).
 
@@ -683,7 +684,10 @@ evaluates correctly inside `every_country` here — do not "fix" it without re-p
 distinct revolt tags while 12 snapshots caught 8 episodes. **Use the flags to decide whether a snapshot's economics are distorted; count
 episodes with the `REVOLT` / `CIVILWARWON` events (§1).**
 
-### 3.5 Treasury — the whole in-game budget panel, VERIFIED (v5)
+### 3.5 Treasury — the whole in-game budget panel, VERIFIED (v5), REMOVED (v18)
+
+**⚠ Removed 2026-12-18 (telemetry v18, the user: "Remove it outright").** On game 1.15 the block crashed the game: 42 of 91 game deaths in the 1.15 sessions fell on 1 March of a dump year, its one firing day, and a run that fired it every month died 7 times in 38 years, six on the 1st of a month (FINDINGS F351, landmine L60). Nothing read its output (`treasury.tsv` had no reader), and the save summaries carry the budget. The functions below are kept as a record; `treasury_probe` still calls them (tracked tags, one per line) and carries the same risk.
+
 
 Every function below is on **Country** scope and returned a value with **zero data errors** (probe sessions `20260731_232310` /
 `_232749`). They are the functions `gui/budget_panel.gui` uses, so the log reproduces the panel line for line. Emitted on every country
@@ -1463,7 +1467,7 @@ two-key alignment (§7½: aligned).
 | `tech_log` | partial | summaries hold the yearly held set; keep `tech_log` where day precision matters |
 | `country_state` | replaceable at annual cadence | kept in the standard batch for sub-annual reads and as the alignment's telemetry side |
 | `population` | replaceable | summaries carry `pop_statistics` and professions; it is the alignment's join key |
-| `treasury` | replaceable | money, credit, weekly flows and the budget by category are in every summary |
+| `treasury` | REMOVED (v18, F351) | money, credit, weekly flows and the budget by category are in every summary |
 | `wages` | the wage LEVEL is save-side; the rest is log-only | F55 found the wage in every country record (`base_wage`); the audit still ruled `wages` log-only, because the factor between `base_wage` and F26's per-pop wage basis drifted ×6.4 over a century (`20260814_123646_vanilla-wages-century-n5`). F152 then gave `base_wage` its unit (£ per employee per week = `base_wage` ÷ 10,000, matching F26 at 1840: GBR 0.0610); the wage model built on it reproduces the wage bill to ~1 % in the median from 1857 (CLAUDE.md §2.10), and the v9 ledger gives each building type's exact wage bill. Log-only: the state average annual wage (`SW`), the per-pop income split (`PW`), per-stratum SoL (`WSTR`) |
 | `building_inventory` | partial | save building records carry staffing, levels and methods but **no headcount**; exact employment stays `BINV` (employment % × cap) or the pop-table `workplace` join. ⚠ Owed: a same-date `BINV`/save pair to calibrate staffing |
 | `active_pms` | replaced | summary v8 `pms` (verified on a 1936 vanilla melt: 15,201 of 15,201 records carry the block) |

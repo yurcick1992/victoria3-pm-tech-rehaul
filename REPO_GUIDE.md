@@ -1597,7 +1597,8 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 ### Post-run: summaries, harvest, quarantine
 
 - **`summarise.ps1`** — manual, not called by the scheduler: a session's raw logs → per run `country_state.tsv`, `buildings.tsv`,
-  `pop.tsv`, `country_flags.tsv`, `treasury.tsv`, `world.tsv`, `summary.json`, reading both log copies (mirror and exit-time ring).
+  `pop.tsv`, `country_flags.tsv`, `world.tsv`, `summary.json`, reading both log copies (mirror and exit-time ring). (`treasury.tsv`
+  went with the treasury block, telemetry v18, FINDINGS F351.)
   `-Session <dir> [-Compress]` (gzips raws only after the summary verifies; it re-runs over `.gz`, so later fields back-fill).
 - **`harvest_saves.ps1`** — melt → `save_state_summary.mjs` → verify → reap.
   `-Saves <dir> [-Out] [-Workers 4] [-Watch] [-NoReap] [-KeepLast $true] [-Provenance <json>] [-NoQuarantine]`. `-Watch` polls while the

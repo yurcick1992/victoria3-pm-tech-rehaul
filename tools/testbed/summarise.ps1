@@ -17,16 +17,14 @@
     pop.tsv            run dump country workforce peasants slaves dependents unemp_rate total_pop
                        + derived peasant_pct / employed_pct / unemp_pct
     country_flags.tsv  run dump country at_war civil_war revolutionary in_default
-    treasury.tsv       run dump country gold principal maxcredit remcredit balance pool poolchange
-                       unrealized weeklyexp
     world.tsv          run dump world_gdp
     summary.json       provenance + integrity + pace + world aggregates
 
   ⚠ PHASED DUMPS: since 2026-08-01 one logical dump is emitted over three consecutive months
-  (market goods, then country/pop, then treasury). The logged date is the LOGICAL one, so grouping
+  (market goods, then country/pop; the treasury phase was removed 2026-12-18, FINDINGS F351). The logged date is the LOGICAL one, so grouping
   by dump_date is correct - but the country set can differ by a few between phases (annexations
-  between months). Join on country name and tolerate small differences; never assume the treasury
-  row count equals the GDP row count.
+  between months). Join on country name and tolerate small differences; never assume two phases
+  hold the same row count.
 
   IT READS BOTH LOG COPIES. The live mirror can miss lines when a dump writes faster than the ring
   is polled; those lines are usually still in the game's own ring, which the harness snapshots at
@@ -65,7 +63,6 @@ $cs = [System.Collections.Generic.List[string]]::new(); $cs.Add("run`tdump`tcoun
 $bl = [System.Collections.Generic.List[string]]::new(); $bl.Add("run`tdump`tcountry`tkind`ttotal`tmfg`textract`tagri`tsubsist`tgold")
 $pp = [System.Collections.Generic.List[string]]::new(); $pp.Add("run`tdump`tcountry`tworkforce`tpeasants`tslaves`tdependents`tunemp_rate`ttotal_pop`tpeasant_pct`temployed_pct`tunemp_pct")
 $fl = [System.Collections.Generic.List[string]]::new(); $fl.Add("run`tdump`tcountry`tat_war`tcivil_war`trevolutionary`tin_default")
-$tr = [System.Collections.Generic.List[string]]::new(); $tr.Add("run`tdump`tcountry`tgold`tprincipal`tmaxcredit`tremcredit`tbalance`tpool`tpoolchange`tunrealized`tweeklyexp")
 $wd = [System.Collections.Generic.List[string]]::new(); $wd.Add("run`tdump`tworld_gdp")
 $runSummaries = @()
 
@@ -137,8 +134,6 @@ foreach ($r in (Get-ChildItem $Session -Directory -Filter 'run*' | Sort-Object N
                         $emp = [Math]::Max(0, 100 - $pep - $slp - $unp)
                         $pp.Add(("{0}`t{1}`t{2}`t{3}`t{4}`t{5}`t{6}`t{7}`t{8}`t{9:N2}`t{10:N2}`t{11:N2}" -f `
                                  $idx,$f[3],$f[4],$f[5],$f[6],$f[7],$f[8],$f[9],$f[10],$pep,$emp,$unp)) } }
-            'TCASH' { if ($f.Count -ge 13 -and $f[4] -ne 'ABSENT') {
-                        $tr.Add("$idx`t$($f[3])`t$($f[4])`t$($f[5])`t$($f[6])`t$($f[7])`t$($f[8])`t$($f[9])`t$($f[10])`t$($f[11])`t$($f[12])`t$($f[13])") } }
         }
       }
       $rd.Dispose()
@@ -227,7 +222,7 @@ foreach ($r in (Get-ChildItem $Session -Directory -Filter 'run*' | Sort-Object N
 
 $enc = New-Object System.Text.UTF8Encoding($false)
 foreach ($p in @(@{n='country_state.tsv';d=$cs}, @{n='buildings.tsv';d=$bl}, @{n='pop.tsv';d=$pp},
-                 @{n='country_flags.tsv';d=$fl}, @{n='treasury.tsv';d=$tr}, @{n='world.tsv';d=$wd})) {
+                 @{n='country_flags.tsv';d=$fl}, @{n='world.tsv';d=$wd})) {
     if ($p.d.Count -gt 1) { [System.IO.File]::WriteAllLines((Join-Path $Session $p.n), $p.d, $enc) }
 }
 $summary = [ordered]@{
