@@ -99,27 +99,19 @@ Power becomes a real input with a supply that has to be built:
   traits lose their electricity bonuses, which the dams replace (Dalmatia's Krka Falls has no dam and gets nothing back: no state trait
   boosts every source of electricity, §10.110.2). (§10.89)
 
-### Research: technology follows industry
+### Research: vanilla's (the tech rework removed in mod 1.2)
 
-- **Ordinary research is cut.** Base innovation and the innovation cap fall from 50 to 25, and the cap's literacy term from 150 to 25;
-  universities produce a sixth of vanilla's innovation; six flat research bonuses (two companies, a power-bloc principle, an expedition, Cuba's
-  modernisation, a social revolution) are cut to a third. By the levers' arithmetic a country without universities researches at half vanilla's speed, and a literate
-  major on its cap at a quarter to two-fifths. Tech spread is vanilla's. (§10.97, §10.101.1, POLISH_1_0.md Q1, §10.109.1)
-- **Industry earns it back through research journal entries.** A technology's entry fills one stage every 36 months while the country employs
-  enough people in the industry that needs it (for a rung's technology, the rung below), and each stage grants half the technology's tech-era
-  base cost, until the technology is acquired — up to 20 stages, so a country far ahead pays the ahead-of-time penalty with time. The mark is
-  25,000 workers for a t1 rung's technology, 75,000 for t2 and 235,000 for t3 (whole fully staffed levels; half that for arms, artillery,
-  munition, explosives and synthetics), halved once a country outside isolationism holds the technology; the entry pauses while literacy is under 25 / 35 / 45 / 55 / 65% for tech eras 1–5. Production
-  technologies outside the ladder have entries of their own, tied to the industries that would use them. (§10.95, §10.97)
-- **Beyond factories.** A land unit's technology advances (12-month stages) while one of our generals with 50 mobilised battalions faces an
-  enemy who already holds it; a ship's technology while we, a rival or a great power has the ship; radical and advanced laws spread from
-  other countries; tropical colonies, a civilizing mission, a large state apparatus, big cities, universities, financial districts and the
-  chemical industries (Antibiotics) each advance their own technologies. (§10.98)
-- **The AI schools its people like a player would, and finishes a technology it has nearly paid for.** With the entries, the technology majors
-  still gain 0.94–0.97 of vanilla's technology by 1935 (F227, F247).
-- **The AI's research weights are vanilla's,** except on six technologies the research entries already pull (combustion engine, electrical
-  generation, oil turbine, percussion caps, radio, telephone): they keep game 1.13.11's weights, without the general pushes 1.15.1 added.
-  The pushes vanilla 1.15 tied to its own story content (Russia's Tsar-points entries, Italy) stay (§10.111.3).
+- **Research is vanilla's** since the canon `1.2.d10` (§10.159): innovation, the innovation cap, universities, tech spread, the flat research
+  bonuses and the AI's research weights, except where Kuromi's AI sets a weight (radio, telephone, steam turbine, mechanical tools, atmospheric
+  engine). The tree changes only where tiering needs it: vulcanization moves to tech era 4, conveyors becomes a prerequisite of compression
+  ignition, and pumpjacks takes rotary valve engine as a prerequisite in place of dynamite (§1.2 "Smaller changes", §2.6). Three technologies
+  are minted for top rungs (spray finishing, continuous web processing, catalytic synthesis), each with a flat AI weight of 1 as vanilla gives
+  its tech-era-5 production technologies.
+- **Removed with mod 1.2** (mods 1.0–1.1.x and every 1.2 book before `1.2.d10` carry it; the record is §10.95–§10.98, §10.101.1, §10.111.3,
+  §10.119 item 3, §10.127, §10.129–§10.131, the considerations F343):
+  - the research journal entries: industry, war, naval, contagious ideas and the country's condition, with their marks and literacy lines;
+  - the innovation cut (base innovation, cap and the cap's literacy term at 25, universities × 1/6) and the six flat research bonuses × 1/3;
+  - the 1.13.11 AI weights of the technologies with an entry, the entry-weight rule, the finish boost, AI schooling and shift work's × 1.2.
 
 ### Trade
 
@@ -325,12 +317,10 @@ runs. An AI-only comparison admits immaterial levers only; what cannot be done w
 - **in1** (the general input lift, today 1.2), the pop-good industries' anchor-and-below lift (today 1.2), and a **per-industry lift** where ruled —
   one number for the industry's whole ladder (engines 1.0; paper a candidate, range 1.0–1.3). An industry's own lift overrides the pop-good lift;
 - the two steps down to t0: the craft rule's share of vanilla's goods per worker (0.6) and the non-craft down-step (1.5);
-- research: the one innovation parameter **x** (innovation base = cap base = the cap's literacy term = x; universities × x/150; today 25), tech
-  spread (vanilla so far), the length of a non-war research-entry stage.
+- research: none since `1.2.d10` (§10.159: the innovation parameter x, the research entries and their stages removed; research is vanilla's).
 
-**Decided, not routine:** the grant per research stage (half the tech era's base cost), the per-good trade weights (×1; scaling them is closed),
-the merge-host cost rule, the dam staffing, the AI desire ladder (calibrated per book, §2.4). The research marks, the literacy gates and the power
-plant's cost are recalibrated only as separate, deliberate events.
+**Decided, not routine:** the per-good trade weights (×1; scaling them is closed), the merge-host cost rule, the dam staffing, the AI desire
+ladder (calibrated per book, §2.4). The power plant's cost is recalibrated only as a separate, deliberate event.
 
 **Closed:**
 - per-rung recipes, and a per-industry level solved to a target margin (`--in0-level`: "the solver all over again", §10.86.4). Ladders may be
@@ -549,8 +539,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.155 | the config choices made before the Kuromi work are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default | in force |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong | in force; the Qing arm in round 2 |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged (Kuromi\* of F344), on his permission; how his frozen files follow a vanilla update and his own releases asked, not ruled (his 8.0 masks vanilla 1.15.2's changes in two places) | in force; the canon since 2026-12-18 (`dc62356f`) |
-| 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon since 2026-12-18 (`24dff733`), loaded by F350, not measured |
-| 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept (the minted three at `ai_weight` 1); the book `1.2.d10` (`1.2.d9` was taken) | in force; built 2026-12-18 (`7f3ca69c`), not canon, not measured; Parts 1–4 still describe the rework until it is canonised |
+| 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350, not measured; succeeded the same day by `1.2.d10` |
+| 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept (the minted three at `ai_weight` 1); the book `1.2.d10` (`1.2.d9` was taken) | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352, not measured |
 
 ---
 
@@ -597,7 +587,7 @@ state (the 1932–1936 mean) unless a date is given.
 | construction cost of a modern plant | one building cost for every method | t2 ×1.9, t3 ×3.6 of the vanilla building's cost (§1.3) | goal 3 | design | — (design) |
 | misplaced capital | 10–19% of each decade's new capital | as low as possible | §2.4 | `misplaced_capital.mjs` | 2 |
 | the technology leader's share of a tier's technologies | — | about half at the tier's anchor year (t1 1875, t2 1905; somewhat under half of t3 at 1936) | the anchor principle (§2.2) | `tech_census.mjs` | 2 |
-| the technology majors' technology count | 77 at 1900, 107 at 1936 | near vanilla's | research cut, industry entries compensate (§1.2) | `tech_census.mjs` | 2 |
+| the technology majors' technology count | 77 at 1900, 107 at 1936 | near vanilla's | vanilla's research since `1.2.d10`; before it the research cut, with industry entries compensating (§1.2) | `tech_census.mjs` | 2 |
 | world trade | 1.0 | about 2× | traded quantities by class (§1.2, F161) | `trade_vs_gdp.mjs` | 3 (an expected divergence; no band ruled) |
 | play time for a century | 1.0 | ≤ 1.10× of the same days' vanilla | §1.4 | `wall_clusters.mjs` | 2 |
 
@@ -815,7 +805,17 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 
 ## 4.1 What it is
 
-**Since 2026-12-18 (afternoon) `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d8d.1`
+**Since 2026-12-18 (late afternoon) `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d10`
+(`config/mod_config.1.2.d10.json` + twin)**: sha256 prefix **`7f3ca69c79e5f4da7e1a`** (tree twin `c7698b333811876d2d49`). It is `1.2.d8d.1`
+below without the tech rework (§10.159, `node tools/make_no_tech_rework_config.mjs --base config/mod_config.1.2.d8d.1.json --name 1.2.d10`,
+record `_no_tech_rework_variant`): no `research_events` (the research journal entries, the finish boost, the entry-weight rule),
+`research_levers` (the innovation cut), `ai_schooling`, `tech_ai_weights` (the five 1.13.11 weights take vanilla 1.15.3's) or
+`tech_ai_weight_bespoke` (shift work × 1.2), and none of the six `vanilla_value_overrides` that cut the flat research adds to a third.
+By field diff nothing else moves but `_debug_version` and the record; the tree twin is the base's. Loaded by a five-year syntax probe
+(F352: no error class of ours), dry-built and linted; not measured. The user had named it `1.2.d9`, a name the Kuromi-ish recreation
+already held.
+
+**Earlier on 2026-12-18 (afternoon) `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d8d.1`
 (`config/mod_config.1.2.d8d.1.json` + twin)**: sha256 prefix **`24dff733472584ec6a6c`** (tree twin `c7698b333811876d2d49`). It is
 `1.2.d8d` below with six amendments of Kuromi's text applied in the build (§10.158, `external_ai.amend`, `tools/external_ai_amendments.mjs`):
 vanilla 1.15.2's subject value and Russia's ecumenical-question state value in his default strategy, and vanilla's Factory Councils term
@@ -823,7 +823,7 @@ added after his `max_regressiveness` in the conservative, progressive, nationali
 but `_debug_version`. Loaded by a five-year syntax probe (F350: no new error class), dry-built and linted; not measured. His copy is read
 from `external/kuromi_ai_8.0/` in the repository; how his text follows updates is ON_GAME_UPDATE §2.1.1.
 
-**Earlier on 2026-12-18 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d8d`
+**Earlier still on 2026-12-18 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d8d`
 (`config/mod_config.1.2.d8d.json` + twin)**: sha256 prefix **`dc62356f78139a6817c3`**, with the tree twin `c7698b333811876d2d49` (`1.2.d8`'s).
 It was canonised on Kuromi's permission (§10.157). The book is `1.2.d8` below with Kuromi's AI 8.0 merged in as F344's Kuromi\*:
 - `external_ai` takes his files from the frozen copy `C:/claude-code/kuromi_ai_8.0` (layout `4cf0608476f1e579`) through `emit_external_ai.mjs`,
@@ -1000,9 +1000,8 @@ canon, copied by the replay (`_replay`); `_method_variants_variant`, `_dam_input
 What §1.2 and §1.3 leave out:
 - **Investment AI:** the private pool's cost divisor 0.000125; the investment-pool defines — too-large-pool factor 0.95, critical 1.0, excessive
   2.0, the queue cap 0.1, long / very long construction 160 / 240 weeks (§10.75, F158).
-- **Research as stored:** the one innovation parameter x = 25 (`research_levers`: innovation base, cap base and the cap's literacy term = x,
-  universities × x/150, §10.101.1); entries non-additive (several qualifying sources tick once), war and naval entries exempt from the literacy
-  line; the finish boost (+10,000 AI weight on a technology at ≥ 99% of its cost, F160); AI schooling (`ai_schooling`).
+- **Research:** nothing stored since `1.2.d10` (§10.159: no `research_events`, `research_levers`, `ai_schooling`, `tech_ai_weights` or
+  `tech_ai_weight_bespoke`, no innovation override); the minted technologies' `ai_weight` 1 is written by `emit_techs.mjs`.
 - **Dams:** the four ruled classes and their slots (§10.89.13); staffing 10 laborers / 15 machinists / 10 engineers per 50 electricity;
   upkeep 1 tools + 0.5 engines + 0.75 copper per 50 electricity (§10.108; 1 tools + 1 engines in 1.0); the four dam types `must_have` in every
   administrative strategy.
@@ -1030,7 +1029,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-18 (afternoon): `1.2.d8d.1`** (`24dff733`, §10.158) = `1.2.d8d` with vanilla 1.15.2's masked changes carried under Kuromi's text by six build-time amendments; loaded by F350's probe, not measured.
+  **The canon since 2026-12-18 (late afternoon): `1.2.d10`** (`7f3ca69c`, §10.159) = `1.2.d8d.1` without the tech rework (no research entries, vanilla innovation, universities and research adds, vanilla 1.15.3's AI weights, no finish boost or AI schooling); loaded by F352's probe, not measured.
+  **Earlier that afternoon: `1.2.d8d.1`** (`24dff733`, §10.158) = `1.2.d8d` with vanilla 1.15.2's masked changes carried under Kuromi's text by six build-time amendments; loaded by F350's probe, not measured.
   **Earlier on 2026-12-18: `1.2.d8d`** (`dc62356f`, §10.157) = `1.2.d8` with Kuromi's AI 8.0 merged (F344's Kuromi\*: world GDP 1.35×, two of three past the barrier, n = 3).
   **From 2026-12-13 to 12-18: `1.2.d8`** (`6299b8ac`, §10.153) = `1.2.d7` with companies' additional industries highest rung first and the AI's charter refresh (F342). Not measured.
   **From 2026-12-12 to 12-13: `1.2.d7`** (`3f60249e`, §10.152) = `1.2.d6` with one input multiplier per automation type (F340). Measured by one century (F341, n = 1: world GDP 0.91×).
@@ -1198,7 +1198,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 12-12 → 12-13 | `1.2.d7` | one input multiplier per automation type, × 0.75 / 0.5 / 0.25 (F340); railways re-referenced to the canon — canonised before its runs; one century (F341) | 10.152 |
 | 12-13 → 12-18 | `1.2.d8` | companies' additional industries highest rung first; the AI's charter refresh on a new manufacturing rung (F342) — canonised before its runs; measured by F344 (the canon arm, 0.93×) | 10.153 |
 | 12-18 | `1.2.d8d` | Kuromi's AI 8.0 merged (Kuromi\*), on his permission — measured by F344 before canonisation (n = 3: world GDP 1.35×, two of three past the barrier) | 10.157 |
-| 12-18 → | `1.2.d8d.1` | vanilla 1.15.2's changes that Kuromi's frozen text masked, carried in by six build-time amendments (`external_ai.amend`): the subject value and Russia's ecumenical question taken from vanilla, the Factory Councils term added to four strategies' `max_regressiveness` — canonised after a syntax probe (F350), not measured | 10.158 |
+| 12-18 | `1.2.d8d.1` | vanilla 1.15.2's changes that Kuromi's frozen text masked, carried in by six build-time amendments (`external_ai.amend`): the subject value and Russia's ecumenical question taken from vanilla, the Factory Councils term added to four strategies' `max_regressiveness` — canonised after a syntax probe (F350), not measured | 10.158 |
+| 12-18 → | `1.2.d10` | the tech rework removed: no research journal entries, vanilla innovation, universities and flat research adds, vanilla 1.15.3's AI weights on the five frozen at 1.13.11, no finish boost, AI schooling or shift work × 1.2; the tier-gating tree kept — canonised after a syntax probe (F352), not measured | 10.159 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -1211,7 +1212,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d8d.1`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d10`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).

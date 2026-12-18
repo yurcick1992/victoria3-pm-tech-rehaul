@@ -125,8 +125,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
-| 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon since 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured | here |
-| 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; built 2026-12-18 (`7f3ca69c`), not canon, not measured | here |
+| 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured; succeeded the same day by `1.2.d10` (§10.159) | here |
+| 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352's syntax probe, not measured | here |
 
 ---
 
@@ -7869,4 +7869,7 @@ compression ignition, single chains (dynamite, pumpjacks, vulcanization) and the
 item 1 warns that entries on vanilla innovation overheated the world. That case does not arise here, because entries and the innovation
 cut go together.
 
-**State.** Built and linted 2026-12-18. **Not canon** (canonising it is the user's ruling), not probed and not measured.
+**State.** Built and linted 2026-12-18. A five-year syntax probe loaded it with no error class of ours (F352,
+`20261218_150524_g1153-1.2.d10-probe`). **Canonised the same day** (the user: *"Yes, run the load test, then canonise 1.2.d10"*):
+copied verbatim over `config/mod_config.json` + twin, sha256 `7f3ca69c79e5f4da7e1a`, dry-built and linted; `mod/` and the deployed copy
+are not rebuilt. Not measured.

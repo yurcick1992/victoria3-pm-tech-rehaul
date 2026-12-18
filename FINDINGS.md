@@ -497,6 +497,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F349 | The Kuromi-ish recreation `1.2.d9`, three centuries (the arc's closing record): it reaches the canon, not Kuromi\* — world GDP 0.98× vanilla 1.15.3 at the end (0.81–1.07; canon 0.93×, Kuromi\* 1.35×), century-mean £1.49bn = the canon's (Kuromi\* £2.14bn); none past the barrier; rating 1.03 (canon 1.00, Kuromi\* 1.32), mostly from fewer missed automations (29.9% → 13.1% of eligible levels, automating at a loss 13.6% → 22.4%); Britain and the USA at vanilla's end U\*; health and errors as the canon's |
 | F350 | The syntax probe of `1.2.d8d.1` (Kuromi's text with six build-time amendments, §10.158): it loads and plays to 1841 with no new error class; canonised the same day (2026-12-18; session `20261218_115103_g1153-1.2.d8d.1-probe`, n = 1, 1836–1841, game 1.15.3) |
 | F351 | The telemetry treasury block crashes game 1.15: 42 of 91 game deaths in the 1.15 sessions fell on its one firing day (1 March of a dump year), the kept dumps fault mostly in one allocator routine, and a vanilla run firing it monthly died 7 times in 1836–1874, six on the 1st of a month; removed in telemetry v18, about half fewer deaths expected (2026-12-18; sessions `20261218_124858`, `20261218_141505`, n = 1 per arm, game 1.15.3; landmine L60) |
+| F352 | The syntax probe of `1.2.d10` (the canon without the tech rework, §10.159): it loads and plays to 1841 with no research entry and no error class of ours, every class vanilla 1.15.3's; canonised the same day (2026-12-18; session `20261218_150524_g1153-1.2.d10-probe`, n = 1) | 
 
 ---
 
@@ -29714,3 +29715,29 @@ and the amplified arm's 7 deaths, 6 on firing days in six different months, agai
 **What it does NOT say.** Which function corrupts the heap; whether `treasury_probe` (tracked tags only) crashes at a comparable rate per
 call; anything about the mod's economy (vanilla + telemetry; probes, never economy data). The size of the expected drop is argued from the
 corpus, n = 1 per arm in the probe, and will be read in the next batches' `attempt_log`s.
+
+## F352 — THE SYNTAX PROBE OF `1.2.d10`: THE BOOK WITHOUT THE TECH REWORK LOADS AND PLAYS WITH NO NEW ERROR CLASS OF OURS (2026-12-18; session `20261218_150524_g1153-1.2.d10-probe`, n = 1, 1836 → 1841.1.1, game 1.15.3)
+
+**The batch.** One syntax probe (`"probe": "syntax"`, schedule `g1153_1.2.d10_probe.json`), on the user's go-ahead of 2026-12-18
+(*"Yes, run the load test, then canonise 1.2.d10"*). Arm: `{kind: config, config: config/mod_config.1.2.d10.json}`, sha256
+`7f3ca69c79e5f4da7e1a`. It is the canon `1.2.d8d.1` without the tech rework (§10.159): no research journal entries, vanilla innovation and
+universities, the flat research adds back to vanilla, the five 1.13.11 AI weights back to vanilla 1.15.3's, no finish boost, no AI
+schooling, no shift work × 1.2. The metrics are F350's without the treasury block, which telemetry v18 refuses (F351). Predicted: no new
+error class against F350, about 6 minutes of play.
+
+**The result.** It played to 1841 in 414 s with no crash and no resume. The init marker reads "1.2.d10", there is no `PM_TECH_REHAUL WARN`,
+the game is 1.15.3 and 18 of 18 DLC are mounted. `debug.log` holds no research-entry line. `error.log` holds 24 lines (F350: 36):
+- Classes that F350's probe also had, every one vanilla 1.15.3's: naval-battle promotes and their loc strings, HQ travel positions, the
+  Panama spline, the `1.15` statement conversion, the unused `tb_dz_p` variable, the missing-DLC loc entry, the two idler assertions.
+- Not seen here: F350's lobby and infamy script errors (vanilla's, occasional) and the charter refresh's `baltic_wagon_factory`
+  reference (BUGS_AND_FIXES 2026-12-13, fix queued). Within five years, whether that reference fires depends on the seed, and the probe
+  says nothing about the fix.
+- One class F350 lacks: `Value of wrong type in 'common/journal_entries/00_treaty_of_london.txt:322'`. It is vanilla's: it appears in 6 of
+  vanilla 1.15.3's 8 runs (`20261207_120618_g1153-vanilla8`, 1 to 33 lines a run), and the mod does not ship that file.
+
+**Confidence.** High for what a syntax probe can say. With the blocks gone the build emits less script than before, so the probe mainly
+confirms that the build is whole and that nothing still refers to the removed research entries.
+
+**What it does NOT say.** Anything about the economy, research pace or the AI's behaviour (§10.118: a probe is never economy data).
+`1.2.d10` is not measured. Its runs are the test of F343 §5's warnings: the tech-era-5 gates, single chains, the calibration and the
+military tree.
