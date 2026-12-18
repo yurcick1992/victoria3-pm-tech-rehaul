@@ -40,7 +40,7 @@ Read off the current schedules (e.g. `tools/testbed/schedules/alt_vanilla_canon_
   1836.2.1, 1840.1.1, then 1 January of every decade to 1930, and 1935.1.1;
 - the red-flag feed, which the scheduler adds to every run: `market_goods_wide` on 1 July of every year (§2.4½);
 - the downsize feed, which the scheduler adds to every telemetry run: `downsizing`, the monthly poll of auto-downsized levels (§2.4¾);
-- yearly autosaves, each melted into a summary (v22 today); each run's newest save is kept (§7½);
+- yearly autosaves, each melted into a summary (v23 today); each run's newest save is kept (§7½);
 - the observer's tick lines in `run.log`, `meta.json`, and the machine-load monitor (§7⅜).
 
 ## The metric catalogue
@@ -143,6 +143,7 @@ version cannot be back-filled: add fields between batches, never during one (the
 | v19 | `world.war_goals`, `world.treaty_port_goals`, `world.treaty_ports` |
 | v20 | `overlord` from the subject pacts read live from `common/subject_types` (+ `protectorate`): crown lands and chartered companies now count (Hungary under Austria read as independent before, F268) |
 | v22 | the army and the navy by unit type (2026-12-07, the build-health register, BALANCE_FRAMEWORK §10.145; F318 read the same from kept saves): per country `military` = { `battalions`, `manpower`, `mobilised`, `units` (combat unit type → count, prefix dropped), `ships`, `ship_hp`, `ship_classes` (ship type → count) }, absent = neither; `world.military` the same + `unowned_classes`. Battalions from `new_combat_unit_manager`; a ship's class from its `version` through `ship_templates_manager`, its owner through its fleet. ⚠ About half of a 1936 save's ship records sit in fleets with no owner, nearly all supply ships (a pool): they are kept OUT of every count and listed in `unowned_classes`, so `ships` is F318's "ships in fleets". Proven on `1.2.d5.1` run 1's 1936 save against F318 (world ships, battalions, classes) |
+| v23 | the formations' travel paths read on game 1.15 (2026-12-18, landmine L52, F270): a move is counted by structure (a bare `{` at depth 6 of `travel_progress`), its node read from `to_node=` or 1.15's `slava_token_25775=`, the path's length from `distance=` or 1.15's `__unknown_0xd04=`. ⚠ Every 1.15 summary before v23 reads 0 moving formations and 0 moves: blind, not zero, and not repairable (the saves are reaped). Still blind on 1.15: the two supply paths (`full_supply_path` / `naval_supply_path` melt as `slava_token_25776` / `25779`, which is which not established), so `fs` / `ns` / `supply_moves` read 0. Proven on vanilla 1.15.3's 1936 save of `20261207_120618` run 1 (16 moving formations, 202 moves; v22 read 0) and, unchanged, on a 1.13.11 save (`20261030_233342` run 1: the same counts but 3,147 moves against 3,143) |
 | v21 | supply ships (2026-11-29, F315, the user: "Please track this explicitly"): per country `supply_ships` (the AVAILABLE pool, its own depth-3 field; assigned ships leave it) and `supply_ship_construction_level` (null = the default); per country `formations` and `world.formations` + `supply_assigned_fleets`, `supply_assigned_armies`, `fleets_without_supply`. Proven field for field against F315's melted-save reader on a 1936 save (six countries) |
 
 ---

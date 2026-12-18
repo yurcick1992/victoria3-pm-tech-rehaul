@@ -1682,6 +1682,31 @@ function Test-LmL36 {
     Add-Result 'L36' 'a telemetry metric name that matches nothing' 'PASS' "every schedule's metrics resolve to a real telemetry block ($($valid.Count) valid names)"
 }
 
+function Test-LmL52 {
+    <#
+      L52 - A SAVE FIELD A GAME UPDATE RE-TOKENISED, READ AS NOTHING (found 2026-11-12, F270; detector built 2026-12-18).
+
+      Game 1.15 re-tokenised a travel path's move keys; rakaly's 1.13 token table melts them as slava_token_25775 / __unknown_0xd04,
+      and save_state_summary.mjs (to v22) counted moves by `to_node=`: every 1.15 summary read 0 moving formations, without a warning.
+      v23 counts a move by structure. DETECTOR, two halves, through tools\testbed\ledger\formation_paths.mjs:
+        (a) REPO-SIDE (-RepoOnly too): --selftest feeds a 1.15-shaped moving fleet through the REAL writer and requires 1 moving
+            formation, 2 moves and the path's length. Proven: the v22 writer fails it.
+        (b) POST-RUN (-Session): --check fails a run of 20+ summaries in which no sampled summary (every 5th and the newest) holds a
+            moving formation. Proven: 20261207_120618 (1.15.3, v22) and 20261109_005943 (1.15.0) fail, 20261030_233342 (1.13.11) passes.
+    #>
+    $T = 'a save field a game update re-tokenised, read as nothing'
+    $tool = Join-Path $Repo 'tools\testbed\ledger\formation_paths.mjs'
+    if (-not (Test-Path $tool)) { Add-Result 'L52' $T 'FAIL' "detector missing: $tool"; return }
+    $out = & cmd /c "node ""$tool"" --selftest 2>&1" | Out-String
+    if ($LASTEXITCODE -ne 0) { Add-Result 'L52' $T 'FAIL' ($out.Trim() + [Environment]::NewLine + 'FIX: count travel-path moves by structure (the v23 formations block of save_state_summary.mjs).'); return }
+    $self = ($out.Trim() -split "`r?`n")[-1]
+    if (-not $Session) { Add-Result 'L52' $T 'PASS' "$self (post-run half N/A: no -Session)"; return }
+    if (-not (Test-Path $Session)) { Add-Result 'L52' $T 'FAIL' "no such session: $Session"; return }
+    $out2 = & cmd /c "node ""$tool"" --check ""$Session"" 2>&1" | Out-String
+    if ($LASTEXITCODE -ne 0) { Add-Result 'L52' $T 'FAIL' $out2.Trim(); return }
+    Add-Result 'L52' $T 'PASS' ((($out2.Trim() -split "`r?`n")[-1]) + " | $self")
+}
+
 function Test-LmL38 {
     <#
       L38 - A SAVE SUMMARY THAT KEEPS ONE COUNTRY RECORD PER DEFINITION, silently dropping the others
@@ -2501,6 +2526,8 @@ $CHECKS = @(
     # L51 reads the generated telemetry and the built mod's loc against the installed exe's names (repo-side, gates a batch before a build).
     @{ Id = 'L51'; Artifact = $false; Fn = { Test-LmL51 } },
     # L53 reads the BUILT mod: every shipped script and localization file carries its UTF-8 BOM (an artifact check).
+    # L52 runs the SUMMARY WRITER on a synthetic 1.15 travel path (repo-side) and, with -Session, fails a run whose summaries see no moving formation.
+    @{ Id = 'L52'; Artifact = $false; Fn = { Test-LmL52 } },
     @{ Id = 'L53'; Artifact = $true;  Fn = { Test-LmL53 } },
     # L54 runs the same-book gate (tools\testbed\lib_same_book.ps1) on its fixture schedules and checks its callers and readers
     # (repo-side: it gates every batch before anything is built). It walks no schedule under tools\testbed\schedules.

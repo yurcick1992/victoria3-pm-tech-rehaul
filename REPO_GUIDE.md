@@ -1806,6 +1806,10 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
 - **`ledger/summary_drops.mjs`** — which pre-v12 summaries lost a country record and how much (Σ countries vs the complete
   `world.buildings`; dropped levels, value added, an estimated dropped GDP good for materiality only; shortlist members not on their main
   record). `--session <group> [--years 1932-1936] [--all] [--detail]`; `--check <session>` / `--selftest` are L38's halves. Refs: F186.
+- **`ledger/formation_paths.mjs`** — landmine L52's two halves: `--selftest` feeds a game 1.15-shaped moving fleet (re-tokenised move
+  keys) through the real summary writer and requires its moves counted; `--check <session> [--every 5] [--min 20]` fails a run of 20+
+  summaries in which no sampled summary holds a moving formation (a blind fleet-path channel: every pre-v23 summary of a 1.15 run).
+  Refs: F270.
 - **`ledger/dead_gates.mjs`** `--arm <session[,session]>[:<setup>] [--config <book>]` — every rung's gate technology, with the runs in which
   any country holds it at the campaign end and the median holders; exits 1 when a gate is held by no country in ANY run (dead content, the
   2026-08-30 bug). A t3 gate missing from single runs is expected (§2.2). The book comes from `--config`, the run's `build_state.json` or the

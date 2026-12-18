@@ -765,8 +765,9 @@ the pop-matched per-unit cost is a diagnostic beside it, never the verdict — s
   vanilla bug directly observed in the run's saves. Main reports use clusters 1 + 2 combined; cluster 3 is reported as a count and the bug's name. The
   list holds one bug: **the fleet path loop** (a fleet recalled for repairs whose travel path the engine keeps extending; ≥ 200 path moves and ≥ 125k
   distance, gone once the slowdown ends — F218). No tick pattern is accepted as proof of a listed bug. On game 1.15 the loop is absent
-  (F270: none in 81 kept or quarantined saves), and the save summaries cannot see fleet paths there (landmine L52, fix owed after the
-  10 vs 10), so `wall_clusters.mjs`'s "no listed bug observed" on a 1.15 run is not an observation.
+  (F270: none in 81 kept or quarantined saves). Save summaries before v23 cannot see fleet paths on 1.15 (landmine L52, fixed in the
+  reader 2026-12-18 with its detector `Test-LmL52`): `wall_clusters.mjs` now classes such a run's episodes as unobservable, never "no
+  listed bug observed"; summaries from v23 on see them.
 - **During the 1.2 balance iterations play time is not read** (user-ruled 2026-11-20, §10.123): an iterative run is not alternated against
   a same-days vanilla, and the cost is reasonably predictable. The budget is covered in the polishing touches, on an alternating batch.
 - `tools/testbed/ledger/wall_clusters.mjs` reads it; slowdown episodes and the save quarantine that keeps saves for debug-mode inspection, the machine

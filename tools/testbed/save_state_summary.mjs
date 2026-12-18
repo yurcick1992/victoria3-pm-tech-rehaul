@@ -99,7 +99,13 @@ import { fileURLToPath } from 'node:url';
 // Readers: a key is opaque. `c.tag ?? key.split('@')[0]` is the definition in every version; a pool member is the plain
 // TAG, i.e. the MAIN record — a rebel side, or a country a revolt left behind, is a country of its own. FINDINGS F186,
 // landmine L38. ⚠ A pre-v12 summary cannot be repaired (its save is reaped); summary_drops.mjs says which ones are hit.
-export const SAVE_SUMMARY_VERSION = 22;
+export const SAVE_SUMMARY_VERSION = 23;
+// v23 (2026-12-18): THE FORMATIONS' TRAVEL PATHS READ ON GAME 1.15 (landmine L52). A move is counted by structure (a bare `{` at depth 6 of
+//   `travel_progress`), its node read from `to_node=` or 1.15's `slava_token_25775=`, the path's length from `distance=` or 1.15's
+//   `__unknown_0xd04=`. Every 1.15 summary before v23 reads 0 moving formations and 0 moves: its fleet-path fields are blind, not zero
+//   (`wall_clusters.mjs`' "no listed bug observed" on such a run is not an observation). Still blind on 1.15: the two supply paths
+//   (`full_supply_path` / `naval_supply_path` melt as `slava_token_25776` / `25779`, which is which not established), so `fs` / `ns` and
+//   `supply_moves` read 0 there. Everything else as v22.
 // v22 (2026-12-07): + THE ARMY AND THE NAVY BY UNIT TYPE (the build-health register, BALANCE_FRAMEWORK §10.145; FINDINGS F318 read the same
 //   from kept saves). Per country `military` = { battalions, manpower, mobilised, units: { <combat unit type without its prefix>: n }, ships,
 //   ship_hp, ship_classes: { <ship type without its prefix>: n } } (absent = no battalion and no ship); `world.military` the same world-wide +
@@ -1001,10 +1007,15 @@ for await (const line of rl) {
           else if (t.startsWith('naval_mission=')) fm.mission = true;
         }
       } else if (fmBlk === 'tp') {
-        if (depth === 7) {
-          if (t.startsWith('to_node=')) { fm.moves++; const n = +t.slice(8); (fmNodes ??= new Map()).set(n, (fmNodes.get(n) || 0) + 1); }
+        // v23 (landmine L52): a move is counted by STRUCTURE — a bare `{` at depth 6, the only opener at that depth inside a travel path —
+        // because game 1.15 re-tokenised the move's keys and rakaly's 1.13 token table melts them as `slava_token_25775` (the node, 1.13's
+        // `to_node`) and `__unknown_0xd04` (the distance). Counting by `to_node=` read 0 moves in every 1.15 save, with no warning.
+        if (depth === 6 && opens && t === '{') fm.moves++;
+        else if (depth === 7) {
+          if (t.startsWith('to_node=') || t.startsWith('slava_token_25775=')) { const n = +t.slice(t.indexOf('=') + 1); (fmNodes ??= new Map()).set(n, (fmNodes.get(n) || 0) + 1); }
         } else if (depth === 5) {
           if (t.startsWith('distance=')) fm.dist = +t.slice(9);
+          else if (t.startsWith('__unknown_0xd04=')) fm.dist = +t.slice(16);
           else if (t.startsWith('cost=')) fm.cost = +t.slice(5);
         } else if (depth === 4) {
           if (t.startsWith('current_move=')) fm.cur = +t.slice(13);

@@ -39,6 +39,12 @@ function classify(runDir) {
   const E = episodes(ty, { through: complete });
   if (!E.length) return { cluster: 1, E, why: 'no episode' };
   const idx = indexRun(runDir); const ev = []; let unobs = false;
+  // landmine L52: a summary before v23 of a game 1.15 run reads 0 moving formations in every save (the travel path's keys were
+  // re-tokenised). Such a run's fleet-path channel is BLIND, not empty: it cannot observe the loop, so its episodes stay in cluster 2
+  // as unobservable, never "no listed bug observed". Blind = 20+ yearly summaries with formations and not one moving formation.
+  { let withF = 0, moving = 0;
+    for (let y = 1836; y <= 1936; y++) { const d = firstOf(idx, y); if (!d) continue; const F = readSum(idx[d]).world?.formations; if (!F || !(F.formations > 0)) continue; withF++; moving += F.moving || 0; }
+    if (withF >= 20 && moving === 0) return { cluster: 2, E, why: 'episode, fleet-path channel BLIND (pre-v23 summaries of a game 1.15 run, landmine L52) — UNOBSERVABLE (no evidence, stays in 2)' }; }
   for (const e of E) {
     const big = new Map();                       // fleet id → the largest sighting in the episode
     let any = false;
