@@ -1521,6 +1521,7 @@ tools/research_model/   the research simulation (§10.96)
 ui/          the balance editor (builder.html, econ.js, techtree.html; data.js / vanilla.js / presets.js / icons.js generated)
 ui2/         the editor pointed at a retired four-rung derivation (record)
 mod/         THE DEPLOYABLE MOD — generated; only .metadata/metadata.json is hand-maintained
+external/    byte-exact copies of third-party mods a book merges (Kuromi's AI 8.0, in the canon since 1.2.d8d); never edited (external/README.md)
 art/         the mod's own pictures: thumbnail.png (square, the mod root), thumbnail_launcher.png (16:9, .metadata/), invention_icons/ and production_method_icons/ *.png (emitted as DDS); source/ the originals
 ```
 Every file and tool is described in **`REPO_GUIDE.md`**.

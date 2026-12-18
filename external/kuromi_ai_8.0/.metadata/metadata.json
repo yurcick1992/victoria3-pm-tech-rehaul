@@ -1,0 +1,12 @@
+{
+  "name" : "Kuromi's AI",
+  "id" : "kai.kuromi",
+  "version" : "8.0",
+  "supported_game_version" : "1.15.*",
+  "short_description" : "A mod that improves AI's behavior.",
+  "tags" : [],
+  "relationships" : [],
+  "game_custom_data" : {
+    "multiplayer_synchronized" : true
+  }
+}

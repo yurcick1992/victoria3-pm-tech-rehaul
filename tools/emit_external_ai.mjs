@@ -25,10 +25,12 @@
 //     book's value stands (Kuromi*, 1.2.d7a: our employment term over his, the user 2026-12-12).
 //   * Every external line that names a tiered vanilla building key or a vanilla main method in a form our reference fix rewrites throws
 //     (Kuromi: none; `has_potential_resource = building_iron_mine` is a form the fix leaves as written, DEP_KEEP_LINE).
-// The external copy is pinned by its layout fingerprint (run_schedule.ps1's Get-ModLayoutSha: every file's path and size).
+// The external copy is read from external/<folder> in the repository where present, else from the book's `path` (lib_external_ai.mjs);
+// either way it is pinned by its layout fingerprint (run_schedule.ps1's Get-ModLayoutSha: every file's path and size).
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { externalRoot } from './lib_external_ai.mjs';
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
@@ -46,8 +48,8 @@ if (!X) { console.log('external ai: none in this book'); process.exit(0); }
 if (STAGE === 'base' && !BASE_DIR) die('--stage base needs --base-dir');
 
 // ---- the external copy, pinned ------------------------------------------------------------------------------------------------
-const ROOT = X.path.replace(/\\/g, '/').replace(/\/+$/, '');
-if (!existsSync(ROOT)) die(`${ROOT}: the external mod is not there`);
+let ROOT; try { ROOT = externalRoot(X); } catch (e) { die(e.message); }  // the repository's copy first (lib_external_ai.mjs)
+console.log(`external ai (${X.name}): read from ${ROOT}`);
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const all = walk(ROOT);
 { // Get-ModLayoutSha: "\rel\path:size;" over files sorted by full name (PowerShell's ordinal-ignore-case sort)

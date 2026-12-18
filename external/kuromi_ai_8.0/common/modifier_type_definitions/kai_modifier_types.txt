@@ -1,0 +1,79 @@
+﻿# Mobilization options are evaluated based on the AI value of their modifiers.
+# Then it is compared to the cost of its weekly goods cost
+# multiplied by MOBILIZATION_OPTION_MONEY_COST_FACTOR = 20.
+#
+# One goal is to make most mobilization options evaluate to 75-125% their cost basis.
+# The usefulness of the stats is a secondary consideration.
+
+# The +25% goods consumption under Supplies are not evaluated by this system.
+# Extra Supplies cost basis is 900/0.25 = 3600
+# Luxurious Supplies cost basis is 2400/0.25 = 9600
+
+# Machine Gunners cost basis is 2200/15=147
+INJECT:unit_offense_add={
+	game_data={
+		ai_value=200
+	}
+}
+
+INJECT:unit_defense_add={
+	game_data={
+		ai_value=200
+	}
+}
+
+# Morale recovery should be valued less than morale damage/loss
+# Chocolate cost basis is 600/0.1 = 6000
+# Tobacco cost basis is 400/0.1 = 4000
+# Liquor cost basis is 300/0.1 = 3000
+# Opium cost basis is 500/0.1 = 5000
+INJECT:unit_morale_recovery_mult={
+	game_data={
+		ai_value=3000
+	}
+}
+
+# First Aid cost basis is 1600/0.2 = 8000
+# Field Hospitals cost basis is 2800/0.4 = 7000
+INJECT:unit_kill_rate_add={
+	game_data={
+		ai_value=10000
+	}
+}
+
+INJECT:unit_recovery_rate_add={
+	game_data={
+		ai_value=10000
+	}
+}
+
+# Motorized Reconnaissance cost basis is 2400/0.5 = 4800
+# Balloon Reconnaissance cost basis is 1200/0.8 = 1500
+# Aerial Reconnaissance cost basis is 2000/1.0 = 2000
+INJECT:unit_occupation_mult={
+	game_data={
+		ai_value=2500
+	}
+}
+
+# Truck Transport cost basis is 1000/0.3 = 3333
+# Rail Transport cost basis is 600/0.2=3000
+INJECT:military_formation_army_movement_speed_mult={
+	game_data={
+		ai_value=3000
+	}
+}
+
+# Shopkeepers have a lower investment pool contribution ratio
+# Making it less desirable than a fully capitalist owned building i.e. Publicly Traded
+INJECT:building_shopkeepers_shares_add={
+	game_data={
+		ai_value=-10
+	}
+}
+
+INJECT:state_fortification_naval_invasion_add = {
+	game_data = {
+		ai_value = 3
+	}
+}

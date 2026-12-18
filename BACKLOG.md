@@ -230,11 +230,12 @@ Closed:
   his work in full, with credit (mod 1.2's wording will be written by the user, with references and thanks to him), and (2) to keep the
   mod's licence unchanged, the same very broad licence that allows copying without credit of anything that is not Paradox's property. The
   Kuromi-ish subarc below is wrapped up (F345–F348; the `1.2.d9` centuries `20261217_164153_g1153-d9-final` were playing when it closed).
-  **CANONISED 2026-12-18 (§10.157):** `1.2.d8d` is the canon (`dc62356f`). **OPEN, asked:** the procedure for updates to his merged
-  files, which the user calls "on_kuromi_updates". It needs two triggers: a vanilla update that lands under his frozen text, and a release
-  of his own. His 8.0 is written for game 1.15.0, so today's canon already masks vanilla 1.15.2's two changes to `00_default_strategy.txt`
-  and the 1.15.2 change to the `ai_strategy_meiji_restoration` he REPLACEs. Thirteen INJECT targets also changed after 1.15.1 and are not
-  yet checked key by key. Also open: whether to vendor the frozen copy (outside the repository today) into the repository.
+  **CANONISED 2026-12-18 (§10.157):** `1.2.d8d` is the canon (`dc62356f`). **Done the same day:** his copy is vendored in
+  `external/kuromi_ai_8.0/`, and the update procedure is written (ON_GAME_UPDATE §2.1.1, `tools/check_external_ai_drift.mjs`, the game-update
+  skill). The user's rule: a vanilla change never overrides his text automatically, and each case is discussed. **OPEN, the user's to
+  rule:** seven cases where his 1.15.0-era text masks a vanilla 1.15.2 change, listed in ON_GAME_UPDATE §2.1.1: the subject value and
+  Russia's ecumenical-question state value in `00_default_strategy.txt`, and the Factory Councils rollback allowance in four strategies'
+  `max_regressiveness`.
 - **(WRAPPED UP 2026-12-17, permission given above) a Kuromi-inspired AI of our own, tested against Kuromi\*.** *"make a
   Kuromi-ish build, trying to recreate his most important ideas of d8d without using his fine tuning or exact parameters. Then it will need
   to test the main hypotheses against Kuromi*."* Kuromi has not yet confirmed that his work may be used in anything published under the

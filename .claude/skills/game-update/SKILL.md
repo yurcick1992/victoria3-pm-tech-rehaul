@@ -75,6 +75,11 @@ question with options and a recommendation, even when the build carries it witho
 from the oldest kept snapshot to the new version and diff that against the earlier pass's output. Never cut a diff's output short with `head`
 while classifying it.
 
+**The external AI's frozen files are not regenerated** (Kuromi's AI 8.0, in the canon since `1.2.d8d`): run
+`tools/check_external_ai_drift.mjs` (ON_GAME_UPDATE §2.1.1) and put every MASKED and GONE line in the register as a question. A vanilla change
+never overrides his text automatically, nor does his text silently win (the user, 2026-12-18: *"Each case needs a discussion."*). A new
+Kuromi release follows the same section.
+
 ## Phase 4 — adoption: each new thing against everything we author
 
 For every N item — a good, building, method, technology, mechanic, script hook — walk ON_GAME_UPDATE §5.3 and ask of each entry two

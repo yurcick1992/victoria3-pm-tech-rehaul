@@ -326,6 +326,57 @@ vanilla names (§2.2): they hook vanilla on-actions (`on_game_started_after_lobb
 `tools/lint_vanilla_names.mjs` (2026-11-07; standalone until it is wired into the build, GAME_UPDATE_1_15.md U19), which resolves every name our
 emitted script takes from vanilla against the installed game.
 
+#### 2.1.1 The external AI's frozen files (Kuromi's AI 8.0, in the canon since `1.2.d8d`, §10.157)
+
+**Why the routine above does not cover them.** Our owned files are regenerated from the installed game on every build, so a patch reaches
+them by itself. The external AI is frozen text, written for one game version and read from `external/kuromi_ai_8.0/` (vendored 2026-12-18;
+`tools/lib_external_ai.mjs`; the book's absolute `external_ai.path` is the fallback; the layout fingerprint `layout_sha` pins either). It
+reaches vanilla in three ways:
+- **full copies of vanilla files**: `00_default_strategy.txt`, `40_subjects_knowledge_sharing.txt`, `ip4_election_rigging.txt`. The whole
+  file wins, so every vanilla change to it is masked;
+- **REPLACE blocks**: the whole vanilla block is masked;
+- **INJECT blocks**: only the keys he sets override vanilla's, and a vanilla change to any other key passes through.
+
+His 8.0 is written for game 1.15.0. We hold no 1.15.0 snapshot, so 1.15.1 stands in as the base, and changes vanilla made in 1.15.1 itself
+are unseen.
+
+**The rule** (the user, 2026-12-18): *"Vanilla changes should not automatically override Kuromi changes. Each case needs a discussion."*
+A masked change is never resolved by the pass, in either direction. It is a register line and a phase-5 question with what vanilla changed,
+what Kuromi has there, the options (keep his, take vanilla's, combine them) and a recommendation. A ruling is recorded in BALANCE_FRAMEWORK,
+and a change to his text is made in the book's build (an emitter rule on the merged text, recorded in the book), never by editing
+`external/`. That folder stays a byte-exact copy of what he published (`.gitattributes`: `external/** -text`).
+
+**On a game update** (the game-update skill, phase 1):
+1. `node tools/check_external_ai_drift.mjs --from <the snapshot of the version his text was written for, or the oldest we hold> --to <the new
+   game dir>` lists every masked change (full-copy hunks his copy lacks, changed REPLACE targets, INJECTs that set a changed key), every
+   target that is gone, and the INJECT changes that pass through.
+2. Each MASKED and GONE line becomes a register line in `GAME_UPDATE_<version>.md` and a question for phase 5. PASSES lines go in the
+   register for information. A GONE target is also checked in the build: the merge throws on an INJECT whose target we define, but not on
+   one whose target vanilla dropped.
+3. A recorded ruling of an earlier pass ("keep his `max_regressiveness` on the conservative agenda") stands until vanilla changes that key
+   again; the tool's `--from` then becomes the previous version.
+
+**On a Kuromi release** (his Workshop item 3227982912):
+1. Copy the release into `external/<new folder>` beside the old one (never over it: the old copy is the record of what was measured).
+2. Diff his old text against his new. Every change he made is a question like any AI change (§1, phase 3): the merge rule
+   (§10.147: the tiers win where he contradicts them, otherwise follow him) is the default recommendation, not an automatic outcome.
+3. Rerun the drift check against the vanilla version his new text is written for. A case ruled earlier that he now handles himself is
+   closed with a line saying so.
+4. The new copy enters a new book (a new `external_ai.path` folder name and `layout_sha`, debug number from the user), built, linted,
+   and measured before it is canonised: his AI moves the economy (F344).
+
+**The cases open on the canon** (2026-12-18, `--from` 1.15.1 `--to` 1.15.3; 7 masked, 0 gone, 10 passing, 69 unchanged):
+- `00_default_strategy.txt`:
+  - Russia's state value for the ecumenical question (Greek homeland states of non-Orthodox countries, +50), added in 1.15.2;
+  - the AI's value of a subject, from a flat 50 plus GDP ÷ 200,000 (at most +50) to the sum of the subject's state values ×
+    `ai_subject_value_state_value_fraction`, changed in 1.15.2.
+- `max_regressiveness`, where vanilla 1.15.2 added a large allowance to roll back Factory Councils (+70, or +45 for the nationalist agenda)
+  that Kuromi's values lack:
+  - the conservative agenda, his 50 ×2 under a law commitment;
+  - the progressive agenda, his 50 ×2 under revolutionary-socialist laws;
+  - the nationalist agenda, his flat 100;
+  - the Meiji restoration (a whole-block REPLACE), his flat 50.
+
 ### 2.2 Vanilla numbers, keys and defines the mod reads or overrides
 
 #### 2.2.1 The defines the canon sets

@@ -836,9 +836,17 @@ stale output except under `common/history`, which an emitter writing there must 
   `--debug` adds the yearly `PMR_POOL|country|date|pool|gdp|term` debug line (great powers and every country the term acts on); `--check` is the build lint.
   A book naming `ai_construction.income_term` without an `external_ai` (2026-12-13, `1.2.d8c`) gets vanilla's pool-income term (minus 7,500, over
   750) rewritten to its own numbers by this emitter, matched exactly once; `--check` then expects that text.
+- **`tools/lib_external_ai.mjs`** (2026-12-18, §10.157) — `externalRoot(external_ai)`: the repository's vendored copy `external/<folder of the
+  book's path>` first, else the book's absolute `path`; throws when neither exists (never a silent fall back to vanilla's text). Used by
+  `emit_external_ai.mjs`, `emit_ai_construction.mjs` and `check_external_ai_drift.mjs`. `external/` is byte-exact (`.gitattributes`: `-text`),
+  since the layout fingerprint reads file sizes.
+- **`tools/check_external_ai_drift.mjs`** `--from <vanilla game dir> --to <vanilla game dir> [--ext <dir>] [--config <book>]` (2026-12-18) —
+  what a vanilla change does under the external AI's frozen text: MASKED (a full-copy hunk his copy lacks, a changed REPLACE target, an INJECT
+  setting a changed key), GONE, PASSES (an INJECT that leaves the changed key alone), unchanged counted. Reports only; every MASKED and GONE line
+  is a question for the user (ON_GAME_UPDATE §2.1.1).
 - **`tools/emit_external_ai.mjs`** `<modDir> <config> --stage base --base-dir <dir>` | `--stage post` (2026-12-02; the book `1.2.d6a`) — merges a
-  third-party AI mod into our build when the book carries `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} (Kuromi's AI 8.0 from
-  the frozen copy `C:/claude-code/kuromi_ai_8.0`). Verifies the copy's layout fingerprint. **Base stage** (before the emitters): writes the mod's
+  third-party AI mod into our build when the book carries `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule} (Kuromi's AI 8.0, read
+  from `external/kuromi_ai_8.0/` in the repository since 2026-12-18, else the book's `path`, through `tools/lib_external_ai.mjs`). Verifies the copy's layout fingerprint. **Base stage** (before the emitters): writes the mod's
   own copies of vanilla-path files into ours (so `emit_vanilla_refs` and `emit_ai_construction` transform its default strategy, not vanilla's) and
   splices its REPLACE admin strategies into a copy of vanilla's `01_admin_strategies.txt` in `--base-dir`, which `build.ps1` then reads in place of
   vanilla's. **Post stage** (after `emit_ai_construction`): merges its technology `ai_weight` INJECTs (its head replaces vanilla's, our multipliers

@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { bookRules } from './emit_ai_rework.mjs';
 import { applyRules } from './lib_ai_rework.mjs';
+import { externalRoot } from './lib_external_ai.mjs';
 const [MOD, CFGP] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const DEBUG = process.argv.includes('--debug'), CHECK = process.argv.includes('--check');
 const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/common/Victoria 3/game';
@@ -35,7 +36,7 @@ const VAN_INC = { subtract: 7500, divide: 750 };
 const INC = CFG_ALL.ai_construction?.income_term || VAN_INC;
 // an external AI whose book excludes its default strategy (`external_ai.exclude`, an ablation book such as 1.2.d8d-x2) leaves vanilla's text here
 const EXT = CFG_ALL.external_ai && !(CFG_ALL.external_ai.exclude || []).some(p => 'common/ai_strategies/00_default_strategy.txt'.startsWith(p))
-  ? CFG_ALL.external_ai.path.replace(/\\/g, '/') : null;
+  ? externalRoot(CFG_ALL.external_ai) : null;   // the repository's copy first; throws if there is none (lib_external_ai.mjs)
 // a book that names its own income term WITHOUT an external AI (2026-12-13, the AI levers round 3, arm 1.2.d8c: Kuromi's construction target and
 // none of his other files): this emitter rewrites vanilla's income term to the book's numbers itself, before the pool term goes under it
 const OWN_INC = !EXT && CFG_ALL.ai_construction?.income_term ? INC : null;
