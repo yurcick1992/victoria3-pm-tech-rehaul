@@ -249,7 +249,7 @@ best of the 1830s, t3 the best of the 1930s**; t2 lies between, no date given.
    half of a tier's technologies at its year) are withdrawn with the tech rework (§10.159): research is vanilla's and nothing is calibrated to them.
    The config still carries them (`era_anchor_years`) as labels.
 2. **History bounds the ladder** (§10.161, F355): value added per worker at base prices, t3 ÷ t1, is at most 20, probably not under 5, and about 10 on
-   the median over the industries is reasonable. Read by `tools/labour_productivity.mjs --book` whenever A, B, the input lift or a recipe moves.
+   the median over the industries is reasonable; the bounds are on that median only, never on one industry. Read by `tools/labour_productivity.mjs --book` whenever A, B, the input lift or a recipe moves.
 3. The balance editor's tier scenarios deliberately contain every chain at every tier — a scenario is an amalgamation of several technology
    leaders with no international trade, so it must be solvable. Do not "fix" that.
 
@@ -541,7 +541,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350, not measured; succeeded the same day by `1.2.d10` |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept (the minted three at `ai_weight` 1); the book `1.2.d10` (`1.2.d9` was taken) | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352, measured by F353 |
 | 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18, playing; not canon (the canon stays `1.2.d10` until the user says); .1 (2026-12-19) no construction a no-brainer but gold, oil and rubber; the user's `cost1` is one multiplier on every economic building, for the next cost change |
-| 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, at most 20 (firm), probably not under 5, a median of about 10 reasonable (F355: today 10.3); constrains A and B | in force; open: steel (26) and explosives (22), whether the 20 binds a single industry |
+| 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); a steel input lift of 1.1 (17) proposed, not ruled |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; two scorecard lines still grade on the old years until the batch ends |
 
 ---

@@ -501,6 +501,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F353 | The canon `1.2.d10`, two centuries: it overheats as Kuromi\* did (world GDP 1.34×, 1.21 and 1.47; both past the barrier, hoards in Britain and the USA; U\* under 2% in the leaders); in one country and industry tier 3 pays back sooner than tier 2 (9.5 against 13.0 years in the 1930s), but not in Britain or the USA; the overheating comes with tier 2, before tier 3 (2026-12-18; sessions `20261218_152121_g1153-1.2.d10-n5`, `20261218_222058_g1153-1.2.d10-n5-rest`, n = 2) | MEASURED; `cost1` rather than C proposed for the cooling, not ruled |
 | F354 | How large a cooling needs to be: over 29 centuries of seven 1.2 books, productive capital's growth in 1866–1906 goes with the end state (r 0.85 with the logarithm of world GDP, −0.97 with the world's U\* in 1913); 8 of 8 runs above 2.9% a year end with a leader's pool above 1 GDP, 1 of 21 below it; `1.2.d10` grows 3.4%; two cost changes slow growth with an elasticity of −0.95 and −1.39 to the programme's cost, which puts `cost1` × 1.27 at about 1.16× vanilla's world GDP and × 1.5 at about 1.00× (2026-12-18; no game time) | MEASURED correlation, the sizing an extrapolation; taken into `1.2.d11` (§10.160) |
 | F355 | Output per manufacturing worker, 1830s → 1930s: about ×4 in Britain and ×7 in the USA in reality (chained series; ×6 and ×11–12 per hour), ×2.8 in vanilla 1.15.3 (recipes and eight played centuries alike); the mod's t3 ÷ t1 is ×5.5 in goods and ×10.3 in value added at base prices (steel 26, explosives 22), its played worlds gain ×10–14 (2026-12-19; no game time) | MEASURED for the game; the real-world figures chained from web sources, the USA's soft; the bounds drawn from it are §10.161 |
+| F356 | Are steel (26×) and explosives (22×) right to stand above 20 in value added per worker, t3 ÷ t1? Best practice 1830s → 1930s at fixed prices: explosives about 20–25× (12–35), so plausible; steel about 15× (10–25), so not as a central figure; the cause in the recipes is the 1.2 input lift on the two thinnest t1 margins (a lift of 1.1 gives 17× for both) (2026-12-19; no game time) | web research on census and contemporary figures, best practice partly assumed; recipe side exact |
 
 ---
 
@@ -29976,3 +29977,58 @@ bitstream a7982f09-4f37-4751-a810-ec8fb124ece4); hours from the Bank of England'
 David 1989, Table 2, gwern.net/doc/economics/automation/1989-david.pdf; Dormois 2005, hi-stat D05-152; Atack, Margo and Rhode 2019,
 doi.org/10.1257/jep.33.2.51; Maw et al. 2021, doi.org/10.1111/ehr.13082; Bessen via ourlongwalk.com; US Bureau of Labor Statistics bulletin 441
 (fraser.stlouisfed.org, title 4043).
+
+## F356 — STEEL AND EXPLOSIVES ABOVE 20: HISTORY SUPPORTS EXPLOSIVES (ABOUT 20–25×), NOT STEEL (ABOUT 15×); THE RECIPES' CAUSE IS THE 1.2 INPUT LIFT (2026-12-19; no game time; the played reading from `20261128_183605_g1152-1.2.d5.1-n6`, n = 6, and `20261218_152121_g1153-1.2.d10-n5`, n = 1–2)
+
+**The question** (the user, after §10.161): two industries stand above 20 in value added per worker at base prices, t3 ÷ t1. Should they?
+
+**1. Reality, state of the art against state of the art.** Web research by a subagent, from census volumes and contemporary reports. The measure that matches the
+game's is value added at FIXED prices of each good. Best practice in the 1930s is assumed at 1.3–2× the US average; no plant figures were found.
+
+| | steel | explosives |
+|---|---|---|
+| 1830s, best practice | Sheffield crucible steel, Le Play 1836–42: about 21 tons of ingot a man-year for both furnace stages; finished bar put at 8–12 tons (an estimate) | Du Pont, Brandywine, 1832: 850,000 lb by 140 men, 6,070 lb each, value added about $700 |
+| US average, 1929 | 101 long tons finished a worker, value added $3,705, 43% of output value | 90,800 lb a wage earner, value added $7,263, 56% of output value |
+| output per worker, 1830s → 1930s | about ×15 (10–25) | about ×18 (10–23) in pounds; high explosive is the dearer part, × 1.3–1.95 more |
+| **value added per worker, fixed prices** | **about ×15 (10–25)**; only ×4–9 if a ton of mild steel counts at its lower price | **about ×20–25 (12–35)** |
+| value added deflated by general prices | ×4–8 | ×5–10 |
+| above 20? | unlikely, and only against crucible steel | plausible, about even |
+
+- Against puddled bar iron, the bulk metal steel replaced, steel gains only ×6–10 (tonnage, best practice).
+- Pig iron did pass 20 (value added per worker $283 in 1849 → $6,456 in 1929, about ×14 in real terms, tonnage far more), but blast furnaces are not the
+  steel mill.
+- Nothing usable was found for alkali works, strip mills or electric furnaces.
+
+**2. The recipes** (`1.2.d11`, A 2.35, B 1.64, base prices, main method). Vanilla's t1 methods of these two spend the most of their output's value on inputs: steel 73%,
+explosives 68%; the other nine 37–64%. The lift of 1.2 leaves a t1 steel mill £540 a week of £4,500 (12%), explosives £760 of £4,000 (19%).
+
+| the industry's own input lift | steel t3 ÷ t1 | explosives t3 ÷ t1 | steel's value added a level, t1 / t2 / t3 |
+|---|---|---|---|
+| **1.2 (now)** | **26.3** | **22.0** | £540 / 4,081 / 14,200 |
+| 1.15 | 20.8 | 19.2 | 705 / 4,351 / 14,644 |
+| 1.1 | 17.3 | 17.1 | 870 / 4,622 / 15,088 |
+| 1.05 | 15.0 | 15.5 | 1,035 / 4,892 / 15,532 |
+| 1.0 | 13.3 | 14.3 | 1,200 / 5,163 / 15,976 |
+
+The median over the 11 industries stays 10.3 in every row.
+
+**3. In play the old mills linger, thinly staffed** (world, the median of the runs):
+
+| staffed share of the levels | 1900 | 1920 | 1935 |
+|---|---|---|---|
+| steel t1, `1.2.d5.1` / `1.2.d10` | 74 / 69% | 57 / 34% | 47 / 22% |
+| explosives t1, `1.2.d5.1` / `1.2.d10` | 40 / 76% | 38 / 62% | 22 / 19% |
+
+A lower lift gives t1 more room (steel £5.6 → £9.0 a worker a year at 1.1), which works against old rungs being outcompeted; it also moves t0, and with it 1836, nearer
+vanilla's recipe.
+
+**Confidence.** Recipes: exact. Explosives: moderate on the average, low on best practice. Steel: low to moderate; the finished-bar figure of the 1830s is an
+estimate.
+
+**What it does NOT say.** That either industry breaks §10.161, whose bounds are on the median only. What a lift of 1.1 does to a century: not played. Anything about the
+mod's t1 steel method as such, Bessemer's, which is a process of the 1850s and later and not of the 1830s.
+
+**Sources.** Barraclough's thesis on Sheffield steel (etheses.whiterose.ac.uk/id/eprint/14433); the McLane Report of 1833, Delaware returns (archive.org,
+documentsrelati00treagoog); US census of 1860 and the Compendium of the Tenth Census (archive.org, manufacturesuni00integoog, compendiumoftent02unitrich); Abstract of
+the Census of Manufactures 1914 (cu31924030119972); Statistical Abstract 1937 (statisticalabstr37unitrich); US Bureau of Labor Statistics on merchant blast furnaces
+(fraser.stlouisfed.org, title 4056).
