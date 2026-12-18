@@ -343,7 +343,8 @@ are unseen.
 **The rule** (the user, 2026-12-18): *"Vanilla changes should not automatically override Kuromi changes. Each case needs a discussion."*
 A masked change is never resolved by the pass, in either direction. It is a register line and a phase-5 question with what vanilla changed,
 what Kuromi has there, the options (keep his, take vanilla's, combine them) and a recommendation. A ruling is recorded in BALANCE_FRAMEWORK,
-and a change to his text is made in the book's build (an emitter rule on the merged text, recorded in the book), never by editing
+and a change to his text is made in the book's build (an amendment in `tools/external_ai_amendments.mjs` that the book lists in `external_ai.amend`, applied by
+`lib_external_ai.mjs` as the text is read; an asserted edit, so a release that moved the text fails the build), never by editing
 `external/`. That folder stays a byte-exact copy of what he published (`.gitattributes`: `external/** -text`).
 
 **On a game update** (the game-update skill, phase 1):
@@ -365,7 +366,9 @@ and a change to his text is made in the book's build (an emitter rule on the mer
 4. The new copy enters a new book (a new `external_ai.path` folder name and `layout_sha`, debug number from the user), built, linted,
    and measured before it is canonised: his AI moves the economy (F344).
 
-**The cases open on the canon** (2026-12-18, `--from` 1.15.1 `--to` 1.15.3; 7 masked, 0 gone, 10 passing, 69 unchanged):
+**The cases found on the canon, all ruled** (BALANCE_FRAMEWORK §10.158: rows 1–2 take vanilla's text, the four strategies keep his limits
+plus vanilla's term; built as `1.2.d8d.1` through `external_ai.amend`, `tools/external_ai_amendments.mjs`, so the drift check on that book
+reads 0 masked and 4 ruled) (2026-12-18, `--from` 1.15.1 `--to` 1.15.3; 7 masked, 0 gone, 10 passing, 69 unchanged):
 - `00_default_strategy.txt`:
   - Russia's state value for the ecumenical question (Greek homeland states of non-Orthodox countries, +50), added in 1.15.2;
   - the AI's value of a subject, from a flat 50 plus GDP ÷ 200,000 (at most +50) to the sum of the subject's state values ×

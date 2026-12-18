@@ -9,12 +9,14 @@
 //            automatically: the user, 2026-12-18, "Vanilla changes should not automatically override Kuromi changes. Each case needs a
 //            discussion.")
 //   PASSES   vanilla's change reaches the game: an INJECT that sets none of the changed keys (INJECT replaces only the keys it names).
+//   RULED    a masked key that one of the book's amendments (`external_ai.amend`, tools/external_ai_amendments.mjs) targets: a case
+//            the user has ruled; a full-copy hunk an amendment brought in reads as PASSES
 //   GONE     the target no longer exists in the new vanilla (the external block would fail or create a stray block): a case for the user.
 // Unchanged targets are counted, not listed. The external dir defaults to the book's (`--config`, default config/mod_config.json) through
 // lib_external_ai.mjs. Exit 0 whatever it finds: it reports, the user rules.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { externalRoot, REPO } from './lib_external_ai.mjs';
+import { externalRoot, REPO, amendText, bookAmendments } from './lib_external_ai.mjs';
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
@@ -22,12 +24,14 @@ const die = m => { console.error('check_external_ai_drift: ' + m); process.exit(
 const FROM = opt('--from'), TO = opt('--to');
 if (!FROM || !TO) die('usage: --from <vanilla game dir> --to <vanilla game dir> [--ext <dir>] [--config <book>]');
 for (const d of [FROM, TO]) if (!existsSync(join(d, 'common'))) die(`${d}: not a game dir (no common/)`);
-let EXT = opt('--ext');
+let EXT = opt('--ext'), XA = null;
 if (!EXT) {
   const cfg = JSON.parse(readFileSync(opt('--config') || join(REPO, 'config/mod_config.json'), 'utf8').replace(/^﻿/, ''));
   if (!cfg.external_ai) die('the book carries no external_ai; pass --ext');
-  EXT = externalRoot(cfg.external_ai);
+  EXT = externalRoot(cfg.external_ai); XA = cfg.external_ai;
 }
+// the book's amendments (§10.158) are read as part of the external text; a masked key an amendment targets is a ruled case
+const AM = XA ? bookAmendments(XA) : [];
 const walk = d => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const rd = p => readFileSync(p, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
 const strip = t => t.replace(/#[^\n]*/g, '');
@@ -55,10 +59,10 @@ const vblock = (root, dir, name) => {
 };
 const rel = p => p.replace(/\\/g, '/').slice(EXT.replace(/\\/g, '/').length + 1);
 const files = walk(EXT).filter(p => /\.txt$/.test(p) && /^(common|events)\//.test(rel(p)));
-const out = { MASKED: [], PASSES: [], GONE: [] }; let same = 0;
+const out = { MASKED: [], RULED: [], PASSES: [], GONE: [] }; let same = 0;
 
 for (const f of files) {
-  const r = rel(f), t = rd(f);
+  const r = rel(f), t = XA ? amendText(XA, r, rd(f)) : rd(f);
   if (existsSync(join(TO, r)) || existsSync(join(FROM, r))) { // a full copy of a vanilla file
     if (!existsSync(join(TO, r))) { out.GONE.push(`${r}: the file is gone from the new vanilla`); continue; }
     const a = rd(join(FROM, r)).split('\n'), b = rd(join(TO, r)).split('\n');
@@ -94,8 +98,9 @@ for (const f of files) {
     const changed = [...new Set([...Object.keys(ka), ...Object.keys(kb)])].filter(k => ka[k] !== kb[k]);
     const hit = kind === 'REPLACE' ? changed : changed.filter(k => k in kx);
     const lines = changed.map(k => `      ${k}${hit.includes(k) ? ' [the external text sets it]' : ''}\n        old: ${(ka[k] ?? '(absent)').slice(0, 200)}\n        new: ${(kb[k] ?? '(absent)').slice(0, 200)}${hit.includes(k) ? `\n        ext: ${(kx[k] ?? '(not set: REPLACE drops it)').slice(0, 200)}` : ''}`);
-    (hit.length ? out.MASKED : out.PASSES).push(`${m[1]}:${name} (${r}): ${kind === 'REPLACE' ? 'whole block replaced' : hit.length ? `sets ${hit.join(', ')}` : 'sets none of the changed keys'}\n${lines.join('\n')}`);
+    const ruled = hit.length && hit.every(k => AM.some(a => a.file === r && a.obj === `${m[1]}:${name}` && a.key === k));
+    (ruled ? out.RULED : hit.length ? out.MASKED : out.PASSES).push(`${m[1]}:${name} (${r}): ${kind === 'REPLACE' ? 'whole block replaced' : hit.length ? `sets ${hit.join(', ')}` : 'sets none of the changed keys'}\n${lines.join('\n')}`);
   }
 }
-console.log(`external AI drift: ${EXT}\n  vanilla ${FROM} -> ${TO}\n  ${out.MASKED.length} masked (cases for the user), ${out.GONE.length} gone, ${out.PASSES.length} passing, ${same} unchanged\n`);
-for (const k of ['MASKED', 'GONE', 'PASSES']) { if (!out[k].length) continue; console.log(`== ${k}`); for (const s of out[k]) console.log('  ' + s); console.log(); }
+console.log(`external AI drift: ${EXT}\n  vanilla ${FROM} -> ${TO}\n  ${out.MASKED.length} masked (cases for the user), ${out.GONE.length} gone, ${out.RULED.length} ruled by the book's amendments (${AM.map(a => a.id).join(', ') || 'none'}), ${out.PASSES.length} passing, ${same} unchanged\n`);
+for (const k of ['MASKED', 'GONE', 'RULED', 'PASSES']) { if (!out[k].length) continue; console.log(`== ${k}`); for (const s of out[k]) console.log('  ' + s); console.log(); }

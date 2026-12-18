@@ -187,7 +187,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `pm_ai_value` {pm: number} | each named method's AI base value (`ai_value`, in place of NAI `PRODUCTION_METHOD_BASE_VALUE` 1000 in that method's score; F309), one line added at the top of the method in the owned method file (`build.ps1` transform 5); a name no file defines, or a method that already has an `ai_value`, throws. Since `1.2.d4` (`make_book12.mjs --pm-ai c`, §10.138). |
 | `automation_inputs` {mult, by_type} | every goods input of every automation and transport method × mult, or × its type's own number (the types of `lib_automation_methods.mjs`). Test arms `1.2.d6-au75` / `-au50` / `-au25` (2026-12-10). | emit_automation_inputs |
 | `pm_ai_value_groups` {group_re, value, include_off} | `ai_value` on every method of the matching groups (emit_pm_group_ai_value; a number only, F321). Probe books only. | emit_pm_group_ai_value |
-| `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule, book_defines} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies; `book_defines` lists "NS.KEY" defines the book sets in place of the mod's, whose lines are removed from its copied defines). `1.2.d6a`, `1.2.d7a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
+| `external_ai` {name, id, path, layout_sha, ref_counts, merge_rule, book_defines} | a third-party AI mod merged into the build (emit_external_ai; `ref_counts` overrides the reference fix's expected rewrite counts on its own copies; `book_defines` lists "NS.KEY" defines the book sets in place of the mod's, whose lines are removed from its copied defines; `amend` lists ids of `external_ai_amendments.mjs` applied to its text, §10.158). `1.2.d6a`, `1.2.d7a`. | emit_external_ai, emit_vanilla_refs, emit_ai_construction |
 | `research_events` | the research journal entries — see below | emit_research_events, emit_tech_finish |
 | `ai_defines` {NAI key: value} | AI defines (the investment-pool set, the cost divisor, long-construction thresholds) | emit_techs → `01_pm_rehaul_defines.txt`; the engine rejects an out-of-range value at load and keeps vanilla's (L33) |
 | `game_defines` {namespace: {KEY: value}} | any other define namespace; canon: `NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD` 0.99 | emit_techs; a key must exist in vanilla's defines or be listed as engine-only, and dead keys are refused (F241) |
@@ -840,6 +840,10 @@ stale output except under `common/history`, which an emitter writing there must 
   book's path>` first, else the book's absolute `path`; throws when neither exists (never a silent fall back to vanilla's text). Used by
   `emit_external_ai.mjs`, `emit_ai_construction.mjs` and `check_external_ai_drift.mjs`. `external/` is byte-exact (`.gitattributes`: `-text`),
   since the layout fingerprint reads file sizes.
+- **`tools/external_ai_amendments.mjs`** (2026-12-18, §10.158) — the ruled amendments to an external AI's text, by id (asserted edits in
+  `lib_ai_rework.mjs`'s form; `obj` may carry the INJECT:/REPLACE: prefix). A book lists the ids it applies in `external_ai.amend`.
+- **`tools/make_external_amend_config.mjs`** `--base <book> --name <name> --amend id,…` (2026-12-18) — a book = the base + those amendments,
+  each checked against the external copy; record `_external_amend_variant`. First book `1.2.d8d.1`.
 - **`tools/check_external_ai_drift.mjs`** `--from <vanilla game dir> --to <vanilla game dir> [--ext <dir>] [--config <book>]` (2026-12-18) —
   what a vanilla change does under the external AI's frozen text: MASKED (a full-copy hunk his copy lacks, a changed REPLACE target, an INJECT
   setting a changed key), GONE, PASSES (an INJECT that leaves the changed key alone), unchanged counted. Reports only; every MASKED and GONE line

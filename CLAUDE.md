@@ -549,6 +549,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.155 | the config choices made before the Kuromi work are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default | in force |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong | in force; the Qing arm in round 2 |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged (Kuromi\* of F344), on his permission; how his frozen files follow a vanilla update and his own releases asked, not ruled (his 8.0 masks vanilla 1.15.2's changes in two places) | in force; the canon since 2026-12-18 (`dc62356f`) |
+| 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; built (`24dff733`), not canonised |
 
 ---
 

@@ -15,3 +15,20 @@ export function externalRoot(X) {
   if (existsSync(abs)) return abs;
   throw new Error(`external_ai ${X.name}: no copy at ${vend} (the repository's) nor at ${abs} (the book's path)`);
 }
+
+// The book's amendments to the external text (`external_ai.amend`, ids of tools/external_ai_amendments.mjs; §10.158): applied to the text
+//   of one external file as it is read. An unknown id, or an amendment whose file the external mod lacks, throws; so does an edit that does
+//   not match exactly once (applyEdit). `report` collects "id: file" for the build log.
+import { AMENDMENTS } from './external_ai_amendments.mjs';
+import { applyEdit } from './lib_ai_rework.mjs';
+export function bookAmendments(X, relFiles) {
+  const ids = X.amend || [];
+  const list = ids.map(id => AMENDMENTS.find(a => a.id === id) || (() => { throw new Error(`external_ai.amend: unknown amendment ${id}`); })());
+  if (relFiles) for (const a of list) if (!relFiles.includes(a.file)) throw new Error(`external_ai.amend ${a.id}: the external mod has no ${a.file}`);
+  return list;
+}
+export function amendText(X, rel, text, report = []) {
+  let t = text;
+  for (const a of bookAmendments(X).filter(a => a.file === rel)) { t = applyEdit(t, a, `external_ai.amend ${a.id}`); report.push(`${a.id}: ${rel}`); }
+  return t;
+}

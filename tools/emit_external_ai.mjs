@@ -30,7 +30,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
-import { externalRoot } from './lib_external_ai.mjs';
+import { externalRoot, amendText, bookAmendments } from './lib_external_ai.mjs';
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
@@ -67,10 +67,16 @@ const EXCL = X.exclude || [];
 for (const p of EXCL) if (!files0.some(f => f.rel.startsWith(p))) die(`external_ai.exclude "${p}": matches none of the external mod's files`);
 const files = files0.filter(f => !EXCL.some(p => f.rel.startsWith(p)));
 if (EXCL.length) console.log(`external ai (${X.name}): ${files0.length - files.length} file(s) excluded by the book: ${files0.filter(f => !files.includes(f)).map(f => f.rel).join(', ')}`);
+// the external text as the build uses it: the book's amendments (`external_ai.amend`, §10.158) applied, the copy in external/ untouched
+try { bookAmendments(X, files.map(f => f.rel)); } catch (e) { die(e.message); }
+const AMENDED = [], xtCache = new Map();
+const xt = f => { if (!xtCache.has(f.rel)) xtCache.set(f.rel, amendText(X, f.rel, rd(f.abs), AMENDED)); return xtCache.get(f.rel); };
+try { for (const f of files) xt(f); } catch (e) { die(e.message); }
+if (AMENDED.length) console.log(`external ai (${X.name}): ${AMENDED.length} amendment(s) applied: ${AMENDED.join(', ')}`);
 const vanillaPath = f => existsSync(join(GAME, f.rel));
 const ADMIN = 'common/ai_strategies/01_admin_strategies.txt';
-const isAdminReplace = f => /^common\/ai_strategies\//.test(f.rel) && !vanillaPath(f) && /^REPLACE:ai_strategy_/m.test(rd(f.abs)) &&
-  [...rd(f.abs).matchAll(/^REPLACE:(ai_strategy_\w+)/gm)].every(m => new RegExp(`^${m[1]}\\s*=\\s*\\{`, 'm').test(rd(join(GAME, ADMIN))));
+const isAdminReplace = f => /^common\/ai_strategies\//.test(f.rel) && !vanillaPath(f) && /^REPLACE:ai_strategy_/m.test(xt(f)) &&
+  [...xt(f).matchAll(/^REPLACE:(ai_strategy_\w+)/gm)].every(m => new RegExp(`^${m[1]}\\s*=\\s*\\{`, 'm').test(rd(join(GAME, ADMIN))));
 const isTechInject = f => /^common\/technology\/technologies\//.test(f.rel) && !vanillaPath(f);
 
 // top-level blocks of a text: [{ head, name, start, end }]
@@ -108,12 +114,12 @@ if (STAGE === 'base') {
   for (const f of files.filter(vanillaPath)) {
     const out = join(MOD, f.rel);
     if (existsSync(out)) die(`${f.rel}: the build already has this file before the external stage - re-order the build`);
-    wr(out, rd(f.abs)); wrote.push(f.rel);
+    wr(out, xt(f)); wrote.push(f.rel);
   }
   // the admin strategies: vanilla's file with the external REPLACE blocks spliced in
   let admin = rd(join(GAME, ADMIN)); const spliced = [];
   for (const f of files.filter(isAdminReplace)) {
-    const t = rd(f.abs), bl = blocks(t);
+    const t = xt(f), bl = blocks(t);
     const rest = squeeze(bl.reduceRight((s, b) => s.slice(0, b.start) + s.slice(b.end), t));
     if (rest) die(`${f.rel}: content outside its REPLACE blocks (${rest.slice(0, 80)}) - not a pure strategy replacement`);
     for (const b of bl) {
@@ -138,7 +144,7 @@ for (const f of files.filter(vanillaPath)) if (!existsSync(join(MOD, f.rel))) di
 // 2. technologies' ai_weight
 const techFiles = readdirSync(join(MOD, 'common/technology/technologies')).filter(n => n.endsWith('.txt')).map(n => join(MOD, 'common/technology/technologies', n));
 for (const f of files.filter(isTechInject)) {
-  for (const b of blocks(rd(f.abs))) {
+  for (const b of blocks(xt(f))) {
     if (b.op !== 'INJECT') die(`${f.rel}: ${b.op || 'a plain definition'} ${b.name} - only INJECTs into ai_weight are merged`);
     const k = keysOf(b.text); if (k.size !== 1 || !k.has('ai_weight')) die(`${f.rel}: INJECT:${b.name} sets ${[...k.keys()].join(', ')} - only ai_weight is merged`);
     const hit = techFiles.filter(p => new RegExp(`^${b.name} = \\{`, 'm').test(rd(p)));
@@ -205,7 +211,7 @@ const copied = [];
 for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTechInject(f))) {
   const out = join(MOD, f.rel);
   if (existsSync(out)) die(`${f.rel}: the build already has a file of that name`);
-  let t = rd(f.abs); const folder = dirname(f.rel);
+  let t = xt(f); const folder = dirname(f.rel);
   if (/^common\/defines\//.test(f.rel)) t = dropBookDefines(f.rel, t);
   for (const b of blocks(t).filter(b => b.op).reverse()) {
     const own = ownedIn(folder).get(b.name); if (!own) continue;     // a vanilla definition we do not own: the external block applies as published
@@ -247,7 +253,7 @@ for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTe
   for (const [k, n] of dropped) { if (n !== (extDefs ? 1 : 0)) die(`external_ai.book_defines ${k}: found ${n} time(s) in the external defines files, ${extDefs ? 1 : 0} expected`);
     if (!ours.has(k)) die(`external_ai.book_defines ${k}: the book does not set it`); }
   for (const f of files.filter(f => /^common\/defines\//.test(f.rel)))
-    for (const b of blocks(rd(f.abs))) for (const k of keysOf(b.text).keys()) if (ours.has(`${b.name}.${k}`) && !dropped.has(`${b.name}.${k}`)) die(`${f.rel}: ${b.name}.${k} is set by the book too (${ours.get(`${b.name}.${k}`)}) - the book must drop it`);
+    for (const b of blocks(xt(f))) for (const k of keysOf(b.text).keys()) if (ours.has(`${b.name}.${k}`) && !dropped.has(`${b.name}.${k}`)) die(`${f.rel}: ${b.name}.${k} is set by the book too (${ours.get(`${b.name}.${k}`)}) - the book must drop it`);
 }
 
 // 5. tiered references in what the external mod brought (the transformed vanilla-path files went through emit_vanilla_refs)
@@ -259,7 +265,7 @@ for (const f of files.filter(f => !vanillaPath(f) && !isAdminReplace(f) && !isTe
   const KEEP = /has_potential_resource\s*=|num_potential_resources\s*\(|force_resource_discovery\s*=|^\s*type\s*=|default_building\s*=/;
   const bad = [];
   for (const rel of [...copied, ...files.filter(isAdminReplace).map(f => f.rel), ...files.filter(isTechInject).map(f => f.rel)]) {
-    const src = files.find(f => f.rel === rel); const lines = rd(src.abs).split('\n');
+    const src = files.find(f => f.rel === rel); const lines = xt(src).split('\n');
     lines.forEach((l, i) => { const code = l.replace(/#.*/, ''); for (const m of code.matchAll(/\b(building_[a-z0-9_]+|pm_[a-z0-9_]+)\b/g))
       if ((tiered.has(m[1]) || mains.has(m[1])) && !KEEP.test(code)) bad.push(`${rel}:${i + 1} ${m[1]}`); });
   }

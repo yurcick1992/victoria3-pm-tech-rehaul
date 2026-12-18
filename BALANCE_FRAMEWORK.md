@@ -125,6 +125,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
+| 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; built (`24dff733`), not canonised, not measured | here |
 
 ---
 
@@ -7777,3 +7778,30 @@ measured the same day:
    checks. Either trigger produces a measured book, because his AI is material to the economy (F344). The external copy also lives outside the
    repository, so it is not versioned. Vendoring it into the repository, which his licence and permission allow, is a separate question for
    the user.
+
+## 10.158 — The seven masked vanilla 1.15.2 changes ruled; the book `1.2.d8d.1` (2026-12-18)
+
+**The occasion.** The first drift check of Kuromi's frozen text (§10.157, ON_GAME_UPDATE §2.1.1, `tools/check_external_ai_drift.mjs`,
+vanilla 1.15.1 → 1.15.3) found seven changes that his text masks. The check counts the subject value as two changes, so they come to six
+cases.
+
+**The ruling** (the user, 2026-12-18: *"Agree with all six, build it as 1.2.d8d.1"*, on Claude's recommendations):
+1. **The subject value** (`ai_strategy_default.subject_value`): vanilla 1.15.2's text is taken, the sum of the subject's state values ×
+   `ai_subject_value_state_value_fraction`, in place of the flat 50 + GDP ÷ 200,000 (at most +50). Kuromi's copy held 1.15.1's text, unedited.
+2. **Russia's ecumenical question** (`ai_strategy_default.state_value`): vanilla 1.15.2's block is added (+50 on Greek-homeland states of
+   non-Orthodox countries).
+3. **`max_regressiveness`** of the conservative, progressive and nationalist agendas and of the Meiji restoration: his limits are kept
+   (50 ×2 under a law commitment; 50 ×2 under revolutionary-socialist laws; a flat 100; a flat 50). Vanilla 1.15.2's Factory Councils term
+   is added after them: +70, and +45 for the nationalist agenda.
+
+**Built** as the book **`1.2.d8d.1`** = `1.2.d8d` + `external_ai.amend` with the six ids of `tools/external_ai_amendments.mjs`
+(`node tools/make_external_amend_config.mjs --base config/mod_config.1.2.d8d.json --name 1.2.d8d.1 --amend kai_subject_value_1152,
+kai_ecumenical_question_1152,kai_conservative_fc_1152,kai_progressive_fc_1152,kai_nationalist_fc_1152,kai_meiji_fc_1152`, record
+`_external_amend_variant`; sha256 `24dff733472584ec6a6c`, the tree twin `c7698b333811876d2d49`). By field diff nothing else moves but
+`_debug_version`.
+
+**The mechanism.** `tools/lib_external_ai.mjs` applies the amendments to the external text as `emit_external_ai.mjs` reads it. Each one is
+an asserted edit: it must match exactly once, or the build throws. `external/` is never edited. The drift check reads the amended text: on
+`1.2.d8d.1` it reports 0 masked, 4 ruled and 13 passing (the 1.15.2 default-strategy text now present).
+
+**State.** Built and linted 2026-12-18 into `mod_d8d1` (not deployed). Not canonised, and not loaded in the engine.
