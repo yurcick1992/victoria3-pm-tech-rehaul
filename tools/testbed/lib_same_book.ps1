@@ -32,6 +32,10 @@
     checkpoint    "checkpoint": true on the run: the first leg of a full-span run on THIS book. It stops early, its last
                   save is kept, and a later run continues it to full_until (continue_save + parent). That continuation is
                   verified to build the parent's book: Assert-SameBookContinuation and Test-SameBookLayout.
+
+  A CONTROL CONTINUATION (10.118.6, 2026-12-18): a control run's save played on as a control is checked by what the two mods are
+  (parent arm control, same game version, a control build's file count; the content layout after the build), not by the commit
+  diff over the book's build paths, which a control build never reads.
 #>
 
 function Get-SameBookDefaultFullUntil { return '1936.1.1' }
@@ -612,6 +616,27 @@ function Assert-SameBookContinuation {
         if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
         if ($problems.Count) { throw ("$head - a DEFINES-PROBE continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
         return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = (Get-SameBookFileSha $ConfigPath); TreePath = ''; TreeSha = ''; GameVersion = $gameVer; DefinesProbe = $true; BookParent = $false }
+    }
+
+    if ($SetupKind -eq 'control') {
+        # THE CONTROL CONTINUATION (2026-12-18, the user: "fix the same-book gate for control continuations"): a control run's kept save
+        # played on as a control. A control build is the game's own files + metadata + the telemetry instrument: no emitter, library,
+        # config or art of ours enters it, so the commit check over those paths refused every control continuation once any of them
+        # had changed (the treasury probe of F351 went around it with fresh 1836 runs). Checked instead by what the two mods ARE, as the
+        # defines probe is: the parent ran arm control, on the installed game version, and its built mod recorded a control's files
+        # (metadata + at most the telemetry files); after the build Test-SameBookLayout compares the content layout (every file but the
+        # zzz_v3tb_* instrument). The telemetry spec may differ from the parent's: the instrument is not the book.
+        $gameVer = Get-SameBookGameVersion -Game $Game
+        $t = Test-SameBookContinuation -ParentState $state -SetupKind 'control' -GameVersion $gameVer
+        $problems = @($t.Problems | Where-Object { $_ -notlike 'PARENT BUILD:*' })
+        $notes = @($t.Notes | Where-Object { $_ -notlike 'parent build:*' })
+        $pfp = SbProp (SbProp (SbProp $state 'deterministic') 'mod_under_test') 'fingerprint'
+        $pfc = [int](SbProp $pfp 'file_count' -1)
+        if ($pfc -lt 1 -or $pfc -gt (1 + $DEFINES_PROBE_TELEMETRY.Count)) { $problems += "CONTROL: the parent's built mod recorded $pfc file(s) - a control build holds the metadata and at most $($DEFINES_PROBE_TELEMETRY.Count) telemetry files" }
+        else { $notes += "control continuation: the parent is a control build ($pfc files: metadata + telemetry); the commit check over the book's build paths is replaced by this check and the built mod's content layout" }
+        if (-not $Quiet) { foreach ($n in $notes) { Write-Host "  same-book: run #$Index continues $parentDir - $n" } }
+        if ($problems.Count) { throw ("$head - a CONTROL continuation, $($problems.Count) check(s) FAILED against $parentDir :`n  - " + ($problems -join "`n  - ") + "`nNothing was built and nothing launched for this run.") }
+        return @{ ParentDir = $parentDir; ParentState = $state; ConfigSha = ''; TreePath = ''; TreeSha = ''; GameVersion = $gameVer; DefinesProbe = $false; BookParent = $false }
     }
 
     $hasBook  = @('config', 'release', 'overlay') -contains $SetupKind
