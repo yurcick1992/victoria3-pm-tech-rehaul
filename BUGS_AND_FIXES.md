@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-18 | a stopped run sat for 10+ minutes in the observer's final log merge: a quadratic de-duplicate over 575k telemetry lines | testbed | fixed 2026-12-18 | run_observer.ps1 V3TB harvest: List.Contains -> a HashSet beside the ordered List |
 | 2026-12-13 | the charter refresh named the Russo-Baltic Wagon Factory `baltic_wagon_factory`: the company parser stopped at a hyphen | build/emitters | fixed 2026-12-18 | emit_companies.mjs openerRe takes `-`; the refresh checks its company keys against an independent read and throws |
 | 2026-12-12 | the Russian literature bars' rewritten conditions kept vanilla's hand-written tooltip lines, naming the t0 academy and a 50% share the mod dropped | build/emitters | live | emit_vanilla_refs.mjs rlitBarLoc; TIER_REFERENCE_AUDIT A79 |
 | 2026-11-28 | the engines of 17 factory power lines were written into the state pollution block, where the game drops a goods input without a word | build/emitters | live | emit_secondaries.mjs toEngines; landmine L59 |
@@ -153,6 +154,27 @@ appended oldest first after the July ones); no entry's text changed.
    writing.** Every non-ASCII round trip through a tool is a silent corruption risk that reproduces only
    here — read with `-Encoding UTF8`, write with `[IO.File]::WriteAllText(..., UTF8Encoding($false))`,
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
+
+---
+
+## 2026-12-18 — a stopped run sat for 10+ minutes in the observer's final log merge
+
+**Symptom.** Arm t_monthly of the treasury crash probe (`20261218_124858`, vanilla + telemetry, the treasury block every month) was
+stopped with a STOP file at 1874.7.8. The game closed at once, the archiver and harvester stopped on their idle timeouts (by design, 5 and
+10 minutes), but the scheduler never moved on: the observer process sat at full CPU (1,160 s used) with no log line after `run 1 finished`.
+
+**Root cause.** The observer's V3TB harvest (`run_observer.ps1`, after the run ends) merges the live mirror, the copied log ring and the
+in-memory stream into `harness.log`, de-duplicating with `List[string].Contains`: one linear scan per line, quadratic in the line count.
+An ordinary century logs few enough lines that it never showed; the monthly treasury block logged 575k, which would have taken hours.
+
+**Fix.** Order kept in the List, membership in a `HashSet[string]` (`$finalSet.Add` is the test); the sources are read through a shared
+read/write StreamReader in place of `Get-Content`, still skipped on error. Proven on that run's own 575k-line log: the merge takes 45 s,
+and on a 20k-line sample read twice with a streamed tail it gives the old merge's output line for line, in order. The observer was killed
+(the run has no meta.json; its deaths are in run.log). Edited while the probe's control arm played, on the user's word: the running
+observer had already read the script, and that schedule holds no further run.
+
+**Detect next time.** A `.Contains` on a `List` inside a loop over log lines is the pattern; the observer's other membership tests are
+already hash sets.
 
 ---
 

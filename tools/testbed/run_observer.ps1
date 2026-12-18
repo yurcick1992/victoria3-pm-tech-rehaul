@@ -1508,22 +1508,32 @@ try {
         # The continuous mirror is authoritative (complete, single-run). The copied ring and the
         # in-memory stream are then folded in as belt and braces - they can only add a line the
         # mirror somehow missed, never reorder or duplicate one.
+        # ORDER in a List, MEMBERSHIP in a HashSet. `$final.Contains` on the List alone was quadratic: a run whose telemetry
+        # logged 575k lines (the treasury block monthly, 20261218_124858) sat in this merge for 10+ minutes of CPU after its
+        # game had closed, and would have taken hours (BUGS_AND_FIXES 2026-12-18).
         $final = New-Object System.Collections.Generic.List[string]
+        $finalSet = New-Object 'System.Collections.Generic.HashSet[string]'
         $foreign = 0
         $sources = @(Join-Path $liveDir "debug.log")
         $sources += @(Get-ChildItem (Join-Path $runDir "logs") -Filter "debug*.log" -ErrorAction SilentlyContinue |
                       Sort-Object { if ($_.Name -match "debug\.([0-9]+)\.log") { -[int]$Matches[1] } else { 0 } } |
                       ForEach-Object { $_.FullName })
         foreach ($src in $sources) {
-            foreach ($line in (Get-Content $src -ErrorAction SilentlyContinue)) {
-                $payload = Get-V3tbPayload $line
-                if ($payload) {
-                    if (-not $payload.StartsWith("V3TB|$token|")) { $foreign++ }   # an earlier run's, via the rotated log
-                    elseif (-not $final.Contains($payload)) { $null = $final.Add($payload) }
+            if (-not (Test-Path -LiteralPath $src)) { continue }
+            $rdr = $null
+            try {   # shared read/write like Get-Content (a log may still be held open), skipped on error like its -ErrorAction
+                $fs = New-Object System.IO.FileStream($src, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+                $rdr = New-Object System.IO.StreamReader($fs)
+                while ($null -ne ($line = $rdr.ReadLine())) {
+                    $payload = Get-V3tbPayload $line
+                    if ($payload) {
+                        if (-not $payload.StartsWith("V3TB|$token|")) { $foreign++ }   # an earlier run's, via the rotated log
+                        elseif ($finalSet.Add($payload)) { $null = $final.Add($payload) }
+                    }
                 }
-            }
+            } catch { } finally { if ($rdr) { $rdr.Dispose() } }
         }
-        foreach ($l in $streamed) { if (-not $final.Contains($l)) { $null = $final.Add($l) } }
+        foreach ($l in $streamed) { if ($finalSet.Add($l)) { $null = $final.Add($l) } }
         [System.IO.File]::WriteAllLines($harnessLog, [string[]]$final, $Utf8NoBom)
 
         # ---- parse -> markets.tsv ----
