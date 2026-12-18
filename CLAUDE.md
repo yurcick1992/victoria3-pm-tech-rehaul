@@ -541,6 +541,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged (Kuromi\* of F344), on his permission; how his frozen files follow a vanilla update and his own releases asked, not ruled (his 8.0 masks vanilla 1.15.2's changes in two places) | in force; the canon since 2026-12-18 (`dc62356f`) |
 | 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350, not measured; succeeded the same day by `1.2.d10` |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept (the minted three at `ai_weight` 1); the book `1.2.d10` (`1.2.d9` was taken) | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352, measured by F353 |
+| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18, playing; not canon (the canon stays `1.2.d10` until the user says) |
 
 ---
 

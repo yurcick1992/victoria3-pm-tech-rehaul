@@ -2006,6 +2006,8 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   paths changed (identical output on `20261026_032622_alt-canon-replace20`). Refs: F262.
 - **`ledger/return_per_point.mjs`** `[--year 1935] [--scope pool|world] [--filter <regex>] <label>=<group> [...]` — profit per staffed level
   ÷ construction points beside ai_value, per type (no validity rule). Refs: F211 §4.
+- **`ledger/capital_growth.mjs`** `<label>=<group>[:<setup>]@<book|vanilla>[@<mfgDiv>,<agrDiv>] …` — productive capital's growth in 1866–1906 per run beside its
+  end state (world GDP, U*, the worst leader's pool): the variable that sized `1.2.d11`'s `cost1` (F354). The divisors re-price a dearer book at a common one's costs.
 - **`ledger/tier_returns.mjs`** `[--per-point 720] [--min 3] <session/run…[,…]>[:<setup>]` — what a plant of each tier returns and where the
   construction points go, by decade: payback per staffed level by tier (crafts, t0–t3, deposits, agriculture), the tiers against each other
   inside one country, industry and year, the four leaders, and the points added by group. The reading behind "C or cost1?". Refs: F353.

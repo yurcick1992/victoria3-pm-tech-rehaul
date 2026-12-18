@@ -127,6 +127,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
 | 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured; succeeded the same day by `1.2.d10` (§10.159) | here |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352's syntax probe, not measured | here |
+| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18, playing; not canon (the canon stays `1.2.d10` until the user says) | here |
 
 ---
 
@@ -7873,3 +7874,31 @@ cut go together.
 `20261218_150524_g1153-1.2.d10-probe`). **Canonised the same day** (the user: *"Yes, run the load test, then canonise 1.2.d10"*):
 copied verbatim over `config/mod_config.json` + twin, sha256 `7f3ca69c79e5f4da7e1a`, dry-built and linted; `mod/` and the deployed copy
 are not rebuilt. Not measured.
+
+## 10.160 — The cooling after F353: `cost1` 1.5 → 2.25, the book `1.2.d11` (2026-12-18)
+
+**The ask.** `1.2.d10` ended at 1.34× vanilla's world GDP with both runs past the barrier (F353). The user, 2026-12-18: *"we'll do a
+significant cooling iteration (probably raising cost1 by a lot, like 20-30%)"*; *"The next session decides on cost1 change in numbers and
+proceeds with n=3"*; then *"Aims are massive economy cooling to get 1935 hoards back to normal (nothing over 1 GDP for majors) and U\* roughly
+on track … Discuss with me if necessary, then build as 1.2.d11 (or what's next) and run n=3"*.
+
+**The number, decided by the session (Claude's, not a ruling of the user's on the size): `cost1` 2.25**, one and a half times today's. It is
+above the 20–30% the user expected, and this is why (F354):
+- Over 29 centuries of seven 1.2 books, the growth of productive capital in 1866–1906 goes with where the century ends. All eight runs above
+  2.9% a year end with a leader's pool above 1 GDP; one of the 21 below it does. `1.2.d10` grows 3.4%.
+- Two measured cost changes say how much a dearer programme slows that growth. On them `cost1` × 1.27 reads about 1.16× vanilla's world GDP and
+  × 1.5 about 1.00× (0.94–1.06), with U\* near its aims: the USA 37% in 1913 and 15% at the end (aims 25 and 15), Britain 18% and 7% (10 and
+  5), the world 60% and 45% (60 and 50).
+- `cost1` 2.4 reads 0.95× and would serve the world's U\* better, at the price of leaders further from their 1913 aims.
+
+**What moves:** `building_cost` of the 59 manufacturing rungs, × 1.5. On an 800-point industry t0 / t1 / t2 / t3 cost 818 / 1,800 / 3,960 /
+8,712 points (545 / 1,200 / 2,640 / 5,808 before); a craft 61 (41). **What does not:** C (2.2), so every ratio between tiers and the desire
+ladder that follows C; recipes; farms (400), deposits, infrastructure, the power plant.
+
+**Expected cost of it:** industry prices fall less (F353's 0.82 of 1900 likely 0.83–0.90, the aim 0.75), and farms and deposits, which do not
+get dearer, draw more of the capital.
+
+**Built** through the whole recorded chain, `make_book12.mjs --cost1 2.25` first (sha256 `45eedc8b55562a92`, tree twin `7244bc3fe68461fd`). The
+chain was first proven at 1.5: it reproduces `1.2.d10` but for records and the derived `wage_pct` / `target_be` (bookkeeping the build never
+emits; the wage reference was re-measured on 2026-12-08). The two built mods differ in 51 `required_construction` lines and in headers and
+stamps. **State:** not canon; whether it becomes the canon is the user's. Batch: `20261218_235607_g1153-1.2.d11-n3`.

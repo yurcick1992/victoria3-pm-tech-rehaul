@@ -499,6 +499,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F351 | The telemetry treasury block crashes game 1.15: 42 of 91 game deaths in the 1.15 sessions fell on its one firing day (1 March of a dump year), the kept dumps fault mostly in one allocator routine, and a vanilla run firing it monthly died 7 times in 1836–1874, six on the 1st of a month; removed in telemetry v18, about half fewer deaths expected (2026-12-18; sessions `20261218_124858`, `20261218_141505`, n = 1 per arm, game 1.15.3; landmine L60) |
 | F352 | The syntax probe of `1.2.d10` (the canon without the tech rework, §10.159): it loads and plays to 1841 with no research entry and no error class of ours, every class vanilla 1.15.3's; canonised the same day (2026-12-18; session `20261218_150524_g1153-1.2.d10-probe`, n = 1) | 
 | F353 | The canon `1.2.d10`, two centuries: it overheats as Kuromi\* did (world GDP 1.34×, 1.21 and 1.47; both past the barrier, hoards in Britain and the USA; U\* under 2% in the leaders); in one country and industry tier 3 pays back sooner than tier 2 (9.5 against 13.0 years in the 1930s), but not in Britain or the USA; the overheating comes with tier 2, before tier 3 (2026-12-18; sessions `20261218_152121_g1153-1.2.d10-n5`, `20261218_222058_g1153-1.2.d10-n5-rest`, n = 2) | MEASURED; `cost1` rather than C proposed for the cooling, not ruled |
+| F354 | How large a cooling needs to be: over 29 centuries of seven 1.2 books, productive capital's growth in 1866–1906 goes with the end state (r 0.85 with the logarithm of world GDP, −0.97 with the world's U\* in 1913); 8 of 8 runs above 2.9% a year end with a leader's pool above 1 GDP, 1 of 21 below it; `1.2.d10` grows 3.4%; two cost changes slow growth with an elasticity of −0.95 and −1.39 to the programme's cost, which puts `cost1` × 1.27 at about 1.16× vanilla's world GDP and × 1.5 at about 1.00× (2026-12-18; no game time) | MEASURED correlation, the sizing an extrapolation; taken into `1.2.d11` (§10.160) |
 
 ---
 
@@ -29846,3 +29847,51 @@ shares, not a test.
 **What it does NOT say.** How much any cost change cools: section 5 is arithmetic on a fixed programme. ⚠ A merged building counts at its
 host's tier, so t2 in textile, furniture and steel includes plants running the t3 method, which flatters t2. £720 a point is flat, so late
 years read long; the ratios do not depend on it. Section 4 counts net levels, not construction output.
+
+## F354 — HOW LARGE THE COOLING HAS TO BE: PRODUCTIVE CAPITAL'S GROWTH IN 1866–1906 SEPARATES THE CENTURIES THAT END WITH A HOARD FROM THOSE THAT DO NOT; `cost1` × 1.5 READS NEAR VANILLA'S WORLD GDP, × 1.27 DOES NOT (2026-12-18; no game time)
+
+**The question.** `1.2.d10` ends at 1.34× vanilla (F353). How much dearer must factories be?
+
+**Data.** Every usable century of `1.2.d2.1` (n = 3), `1.2.d3` (10), `1.2.d4` (2), `1.2.d5.1` (6), `1.2.d8` (3, F344's canon arm), `1.2.d8d` (3) and
+`1.2.d10` (2): 29. Reader: `tools/testbed/ledger/capital_growth.mjs`. Capital = Σ levels × construction cost over the world's buildings,
+re-priced at a common book's costs (`1.2.d3`'s manufacturing ÷ 1.29, the mean of its step over `1.2.d2.1`; `1.2.d5.1`'s manufacturing ÷ 1.25 and
+agriculture ÷ 2). g = its mean growth in 1866–1906, % a year.
+
+**1. Growth and the end state.**
+
+| g, % a year | runs | a leader's pool above 1 GDP in 1936 | world GDP 1936 ÷ vanilla 1.15.3's median |
+|---|---|---|---|
+| under 2.2 | 7 | 0 | 0.73 |
+| 2.2–2.5 | 10 | 1 (Britain, 1.09) | 1.01 |
+| 2.5–2.9 | 4 | 0 | 1.19 |
+| above 2.9 | 8 | 8 | 1.40 |
+
+Correlation of g with ln world GDP 0.85; with U\* of the world −0.97 (1913) and −0.92 (the end); the USA −0.83 and −0.54; Britain −0.74 and
+−0.36; Germany −0.59 and −0.54. `1.2.d10`'s runs grow 3.37 and 3.40, the five runs with Kuromi's AI 3.27 on the mean.
+
+**2. What a dearer programme does to growth.**
+
+| step | what got dearer | the 1866–1906 programme | g | elasticity |
+|---|---|---|---|---|
+| `1.2.d2.1` → `1.2.d3` | factories × ~1.29 (54% of the points) | +16% | 2.73 → 2.23 | −1.39 |
+| `1.2.d4` → `1.2.d5.1` | factories × 1.25 (60%), farms × 2 (9%) | +24% | 3.14 → 2.56 | −0.95 |
+
+The second step also brought the street lighting, the method weights and the charged power lines.
+
+**3. The sizes** (from g = 3.27; factories 55.5% of the programme; the range over the two elasticities, the middle at −1.17):
+
+| `cost1` | g | world GDP ÷ vanilla | U\* the world, 1913 / end | the USA | Britain |
+|---|---|---|---|---|---|
+| 1.9 (× 1.27) | 2.78 | 1.16 (1.11–1.20) | 54 / 39% | 24 / 8% | 12 / 4% |
+| 2.1 (× 1.4) | 2.59 | 1.06 (1.01–1.12) | 58 / 43% | 32 / 12% | 16 / 6% |
+| **2.25 (× 1.5)** | 2.45 | 1.00 (0.94–1.06) | 60 / 45% | 37 / 15% | 18 / 7% |
+| 2.4 (× 1.6) | 2.34 | 0.95 (0.89–1.01) | 62 / 47% | 41 / 18% | 21 / 8% |
+| aims | | 0.90–1.00 | 60 / 50% | 25 / 15% | 10 / 5% |
+
+The world's and the leaders' aims do not meet on one line: where the world is on its 1913 aim, the USA and Britain are still above theirs.
+
+**Confidence.** The separation in §1: high as a description of these 29 runs. The sizes in §3: directional, two cost changes and a regression
+across books.
+
+**What it does NOT say.** That growth in 1866–1906 causes the hoard: both follow the same recipes, costs and AI. How a cost change moves prices,
+or how much capital turns to farms and deposits. Anything about Germany, whose line follows when it forms.
