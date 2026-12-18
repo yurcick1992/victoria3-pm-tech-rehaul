@@ -498,6 +498,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F350 | The syntax probe of `1.2.d8d.1` (Kuromi's text with six build-time amendments, §10.158): it loads and plays to 1841 with no new error class; canonised the same day (2026-12-18; session `20261218_115103_g1153-1.2.d8d.1-probe`, n = 1, 1836–1841, game 1.15.3) |
 | F351 | The telemetry treasury block crashes game 1.15: 42 of 91 game deaths in the 1.15 sessions fell on its one firing day (1 March of a dump year), the kept dumps fault mostly in one allocator routine, and a vanilla run firing it monthly died 7 times in 1836–1874, six on the 1st of a month; removed in telemetry v18, about half fewer deaths expected (2026-12-18; sessions `20261218_124858`, `20261218_141505`, n = 1 per arm, game 1.15.3; landmine L60) |
 | F352 | The syntax probe of `1.2.d10` (the canon without the tech rework, §10.159): it loads and plays to 1841 with no research entry and no error class of ours, every class vanilla 1.15.3's; canonised the same day (2026-12-18; session `20261218_150524_g1153-1.2.d10-probe`, n = 1) | 
+| F353 | The canon `1.2.d10`, two centuries: it overheats as Kuromi\* did (world GDP 1.34×, 1.21 and 1.47; both past the barrier, hoards in Britain and the USA; U\* under 2% in the leaders); in one country and industry tier 3 pays back sooner than tier 2 (9.5 against 13.0 years in the 1930s), but not in Britain or the USA; the overheating comes with tier 2, before tier 3 (2026-12-18; sessions `20261218_152121_g1153-1.2.d10-n5`, `20261218_222058_g1153-1.2.d10-n5-rest`, n = 2) | MEASURED; `cost1` rather than C proposed for the cooling, not ruled |
 
 ---
 
@@ -29741,3 +29742,107 @@ confirms that the build is whole and that nothing still refers to the removed re
 **What it does NOT say.** Anything about the economy, research pace or the AI's behaviour (§10.118: a probe is never economy data).
 `1.2.d10` is not measured. Its runs are the test of F343 §5's warnings: the tech-era-5 gates, single chains, the calibration and the
 military tree.
+
+## F353 — THE CANON `1.2.d10` OVERHEATS AS KUROMI\* DID (WORLD GDP 1.34×, BOTH RUNS PAST THE BARRIER); TIER 3 PAYS BACK SOONER THAN TIER 2 IN THE SAME COUNTRY BUT NOT IN BRITAIN OR THE USA, WHERE THE HOARD IS (2026-12-18; sessions `20261218_152121_g1153-1.2.d10-n5` and `20261218_222058_g1153-1.2.d10-n5-rest`, n = 2, 1836 → 1936.1.1, game 1.15.3)
+
+**The batch.** Arm: `{kind: config, config: config/mod_config.1.2.d10.json}` (sha256 `7f3ca69c79e5f4da7e1a`). Asked as n = 5; the user ended it
+at n = 2 (*"the overheat is terrible clearly. Wrap up, n=2 is enough"*). Usable: run 1 of the first session, and run 2, stopped on purpose at
+1913.6.20, continued from its 1913.1.1 save on the same book and stitched as `20261218_222058_g1153-1.2.d10-run2-stitched`. The second
+session's run 2 was stopped a few years in and is void. Reference: vanilla 1.15.3's eight centuries. No vanilla arm: play time is not read.
+
+**1. The register** (both runs past the barrier, read with `--consensus all`):
+
+| | run 1 | run 2 | both | aim |
+|---|---|---|---|---|
+| world GDP ÷ vanilla, the end | 1.21 | 1.47 | 1.34 | 0.90–1.00 |
+| world GDP ÷ vanilla, 1876 / 1886 / 1906 | 1.09 / 1.15 / 1.19 | 1.17 / 1.22 / 1.40 | 1.13 / 1.18 / 1.29 | 1886: 0.79–1.01 |
+| barrier: worst ten-year pool ÷ GDP | 3.78 (GBR) | 3.01 (USA) | 2 of 2 past | under 1 |
+| pool ÷ GDP at 1936.1.1, GBR / USA / FRA / GER | 4.81 / 1.93 / 0.02 / 0.03 | 3.59 / 3.90 / 0.21 / 0.02 | | |
+| shortlist's hoard above half its GDP ÷ its GDP | 1.40 | 1.37 | 1.38 | 0 |
+| U\* the USA, 1913 · end | 1.2% · 0.1% | 0.9% · 1.1% | 1.0% · 0.6% | 25% · 15% |
+| U\* Britain, 1913 · end | 0.6% · 0.2% | 2.5% · 2.6% | 1.5% · 1.4% | 10% · 5% |
+| U\* Germany, 1913 · end | 0.4% · 0.1% | 2.5% · 0.5% | 1.5% · 0.3% | 20% · 20% |
+| U\* the world, 1913 · end | 44.3% · 34.0% | 42.5% · 27.6% | 43.4% · 30.8% | 60% · 50% |
+| industry prices 1935 ÷ 1900 (vanilla 0.94) | 0.85 | 0.79 | 0.82 | ≤ 0.75 |
+| T3 share of tiered workers | 25.5% | 30.0% | 27.7% | the more the better |
+| old plants kept over a decade | 56% | 130% | 93% | < 100%, shrinking |
+| loss | 19.81 | 19.47 | 19.28 | |
+
+Kuromi\* (`1.2.d8d`, F344, n = 3) read 1.35× with two of three past the barrier: removing the tech rework broke nothing and cooled nothing.
+
+**2. Technology.** Britain ends on 179 and 181 technologies, Germany on 181 and 180 (vanilla's Britain 168.3). All ten tech-era-5 military
+technologies are held in both runs (none in any Kuromi\* run). The leader holds all of tech era 5 at the end, and 56–69% of tech era 4 at 1905
+(the anchor: about half). The user, 2026-12-18: technologies come too early, "but this is now out of scope of the mod".
+
+**3. Payback by tier** (`tools/testbed/ledger/tier_returns.mjs`, new: building cost × £720 a point ÷ yearly profit per staffed level, at the
+runs' own prices; years; the runs' mean).
+
+| decade | t0 | t1 | t2 | t3 | deposits | agriculture |
+|---|---|---|---|---|---|---|
+| 1870s | 15.8 | 12.0 | 9.2 | — | 9.4 | 8.7 |
+| 1890s | 15.9 | 11.6 | 11.9 | 9.3 | 9.7 | 8.0 |
+| 1910s | 18.3 | 11.9 | 10.2 | 9.2 | 9.7 | 8.2 |
+| 1930s | 23.9 | 12.5 | 12.1 | 11.7 | 8.0 | 6.9 |
+
+World-wide the tiers look level because the lower ones survive where nothing newer competes. **Inside one country and industry in one year**
+(≥ 3 staffed levels of each):
+
+| decade | t3 against t2: median payback ratio · t3 better in · pooled years | t2 against t1: the same |
+|---|---|---|
+| 1870s | — | 0.44 · 96% · 8.5 / 18.5 |
+| 1890s | 0.80 · 83% · 9.2 / 13.4 (12 pairs) | 0.51 · 96% · 11.0 / 20.3 |
+| 1910s | 0.64 · 93% · 8.5 / 9.9 | 0.44 · 95% · 10.2 / 21.8 |
+| 1930s | 0.53 · 97% · 9.5 / 13.0 | 0.42 · 96% · 11.8 / 27.0 |
+
+The medians weigh every pair alike; the pooled years weigh by profit and capital, and there t3's lead over t2 is 14–31%.
+
+**In the countries that hoard, t3 has no lead** (each country's whole staffed stock of a tier, t1 / t2 / t3, years): Britain 1920s
+6.6 / 7.8 / 10.1, 1930s 8.1 / 8.8 / 11.7; the USA 1920s 9.3 / 9.4 / 10.8, 1930s 9.1 / 9.4 / 10.1. Germany 14.3 / 13.3 / 10.1 and France
+13.6 / 12.2 / 11.0 in the 1930s have it. This comparison mixes industries.
+
+**4. Where the points go** (net levels added × cost; buildings with a construction cost; % of the decade):
+
+| decade | t0 | t1 | t2 | t3 | deposits | agriculture | infrastructure and power | thousand points |
+|---|---|---|---|---|---|---|---|---|
+| 1860s | 5.4 | 18.4 | 17.4 | 0 | 11.0 | 20.6 | 17.1 | 1,564 |
+| 1870s | 5.9 | 15.1 | 27.1 | 0 | 12.9 | 17.6 | 12.4 | 2,520 |
+| 1890s | 2.3 | 10.1 | 44.5 | 1.5 | 10.8 | 15.6 | 10.2 | 5,790 |
+| 1910s | 1.9 | 11.7 | 38.6 | 12.5 | 7.4 | 11.8 | 9.5 | 10,582 |
+| 1930s | 0.7 | 10.3 | 38.8 | 25.0 | 5.4 | 5.8 | 9.2 | 9,486 |
+
+The overheating comes before tier 3: world GDP leaves vanilla's in the 1870s, and the USA and Britain go under 5% U\* for the first time in
+1904–1909, when t3 takes 0–3% of the points. t2 carries it.
+
+**5. C or cost1, statically** (the same building programme at the new cost; a changed cost moves what is built and its prices, §2.8). Two moves
+of the same size on t2: `cost1` × 1.25 (t1, t2, t3 all × 1.25), or C 2.2 → 2.75 (t2 × 1.25, t3 × 1.56, t1 unmoved, t0 × 0.8).
+
+| extra cost of the decade's whole programme | 1870s | 1890s | 1910s | 1930s |
+|---|---|---|---|---|
+| `cost1` × 1.25 | +12.0% | +14.6% | +16.2% | +18.7% |
+| C 2.75 | +5.6% | +11.5% | +16.3% | +23.6% |
+
+C also takes a fifth of t3's lead over t2 and of t2's over t1 (the median ratio 0.53 → 0.66 and 0.42 → 0.53), which is what empties the old
+rungs (goal 1c), and puts t3 further behind in Britain and the USA. `cost1` leaves every ratio between tiers as it is. **Reading, a proposal:
+`cost1`, with C left at 2.2.** The user named `cost1` + 20–30% as the likely next iteration before this reading; nothing is ruled.
+
+**6. Goal tiers 2 and 3.**
+- Misplaced capital 24.5% of the century's new capital (valid options; median), 27.0% inside the tiered industries.
+- Build health, 3 violations of 31 metrics. Construction sectors 3.33× vanilla's in 1936 (2.32× in 1906): proposed, fix through the
+  cooling, re-read on the next book. Railways 2.0× from 1916, over the re-referenced 1.2.d6 band: the same proposal. The
+  `kai_political_strategies.txt` error class (77 lines a run): Kuromi's file, known from F344; proposed, accept at about 80 lines a run.
+- The 1836 start, 12 trips, all new shortages of 1836–1845: porcelain in five markets (France, Prussia, Austria, the USA, Qing), luxury
+  clothes in four (Russia, Japan, Brazil, Persia), Austria's dye (one run of two), Japan's tools, Qing's iron. Porcelain and luxury clothes
+  are §10.146's D1, not ruled, and now reach more markets than F331 listed; world GDP and the map do not trip. The three others are new:
+  proposed, re-read on the next book.
+
+**Predictions** (the schedule's). World GDP 1.15–1.45×: met on the mean, run 2 just above. Barrier 1–4 of 5 on Britain: both runs, one on the
+USA. Majors' production technologies about 51 of 60: missed (Britain 57 and 59). Military count near vanilla's: above it (58 against 53.9).
+Tech-era-5 military technologies held: met. The leader's tech-era-5 share falling toward 25%: missed, it holds all of them.
+
+**Confidence.** The overheating: high, both runs far past every aim. The tier comparison: the direction inside country and industry is strong
+(hundreds of pairs, 92–97%); the size is directional at n = 2. That the tier-2 wave drives the overheating is a reading of timing and of
+shares, not a test.
+
+**What it does NOT say.** How much any cost change cools: section 5 is arithmetic on a fixed programme. ⚠ A merged building counts at its
+host's tier, so t2 in textile, furniture and steel includes plants running the t3 method, which flatters t2. £720 a point is flat, so late
+years read long; the ratios do not depend on it. Section 4 counts net levels, not construction output.
