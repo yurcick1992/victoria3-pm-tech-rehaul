@@ -57,7 +57,7 @@ rulings and their reasons are in the § given.
 Seventeen manufacturing industries — food, textile, furniture, glass, tooling, paper, fertilizer, explosives, steel, motor, automotive, arms,
 artillery, munition, synthetics, electrics and the art academy — no longer modernise by switching a production method. Each of vanilla's main
 methods becomes its own building (a **rung**), unlocked by the technology that unlocked the method, with vanilla's name, staffing and icon: up
-to four rungs per industry, on tiers anchored at 1836, 1875, 1905 and 1940. A newer rung makes more per worker and per unit of capital and costs
+to four rungs per industry, from what remains of the XVIII century (t0) to the state of the art of the 1830s (t1) and the 1930s (t3). A newer rung makes more per worker and per unit of capital and costs
 more to build (the formula is §1.3), so modernising means constructing new plants and paying for them.
 
 Old plants are never forbidden or penalised. They lose their market when the newer rungs' output pushes their price down relative to wages,
@@ -240,19 +240,18 @@ price decline and nothing else in the ladder can do the job. This ranks immediat
   treasury, or by how much that flow is multiplied or divided). AI choices that move cash generation only indirectly are open in principle
   (§10.90.1). Cheaper frontier inputs move prices only with world GDP — a GDP lever, not a price lever (F178 §8).
 
-## 2.2 What a tier means — the anchor principle
+## 2.2 What a tier means
 
-A rung's **tier** (t0–t3) is a statement about time. The anchors are **1836 / 1875 / 1905 / 1940** (`era_anchor_years`).
+A rung's **tier** (t0–t3) says which state of the art it represents (user-ruled 2026-12-19, §10.162): **t0 the remnants of the XVIII century, t1 the
+best of the 1830s, t3 the best of the 1930s**; t2 lies between, no date given.
 
-1. **At a tier's anchor year a technology leader should hold about half of that tier's technologies** — t1, t2 and t3 sit on the game's tech
-   eras 3, 4 and 5; t0's tech era 1 is held at the start. This is the definition of a tier, not a label (user-ruled 2026-08-12, restated for
-   the four-rung book). Measured by `tools/testbed/ledger/tech_census.mjs` (section D: the leader's share of tech eras 3/4/5 at 1875/1905/1936).
-2. **t3 is anchored after the 1936 end on purpose.** Even an experienced player should finish a whole tree only when unusually lucky, playing a
-   strong nation, and probably neglecting the other trees.
-3. **The anchors are authoritative.** Technologies and industries are calibrated to them, never the reverse; re-dating technologies is an
-   acceptable cost of meeting them.
-4. The balance editor's tier scenarios deliberately contain every chain at every tier — a scenario is an amalgamation of several technology
-   leaders with no international trade, so it must be solvable. Do not "fix" that to match rule 1.
+1. **These are descriptions, not research targets.** The old anchor years 1836 / 1875 / 1905 / 1940 and the anchor principle (a leader holds about
+   half of a tier's technologies at its year) are withdrawn with the tech rework (§10.159): research is vanilla's and nothing is calibrated to them.
+   The config still carries them (`era_anchor_years`) as labels.
+2. **History bounds the ladder** (§10.161, F355): value added per worker at base prices, t3 ÷ t1, is at most 20, probably not under 5, and about 10 on
+   the median over the industries is reasonable. Read by `tools/labour_productivity.mjs --book` whenever A, B, the input lift or a recipe moves.
+3. The balance editor's tier scenarios deliberately contain every chain at every tier — a scenario is an amalgamation of several technology
+   leaders with no international trade, so it must be solvable. Do not "fix" that.
 
 ## 2.3 The tier rule — a rung's number is its tier, and the tier is its place on the ladder
 
@@ -542,7 +541,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350, not measured; succeeded the same day by `1.2.d10` |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept (the minted three at `ai_weight` 1); the book `1.2.d10` (`1.2.d9` was taken) | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352, measured by F353 |
 | 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18, playing; not canon (the canon stays `1.2.d10` until the user says); .1 (2026-12-19) no construction a no-brainer but gold, oil and rubber; the user's `cost1` is one multiplier on every economic building, for the next cost change |
-| 10.161 | history bounds the ladder: a worker's productivity at t3 ÷ t1 at most 20 (firm), probably not under 5; constrains A and B (F355: today 5.5 in goods, 10.3 in value added, steel and explosives over 20) | in force; open: goods or value added per worker, and t0 or t1 |
+| 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, at most 20 (firm), probably not under 5, a median of about 10 reasonable (F355: today 10.3); constrains A and B | in force; open: steel (26) and explosives (22), whether the 20 binds a single industry |
+| 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; two scorecard lines still grade on the old years until the batch ends |
 
 ---
 
@@ -588,7 +588,8 @@ state (the 1932–1936 mean) unless a date is given.
 | workers on t3 rungs ÷ all other tiers | — | as high as possible | the frontier takes over | register | 1 (c) |
 | construction cost of a modern plant | one building cost for every method | t2 ×1.9, t3 ×3.6 of the vanilla building's cost (§1.3) | goal 3 | design | — (design) |
 | misplaced capital | 10–19% of each decade's new capital | as low as possible | §2.4 | `misplaced_capital.mjs` | 2 |
-| the technology leader's share of a tier's technologies | — | about half at the tier's anchor year (t1 1875, t2 1905; somewhat under half of t3 at 1936) | the anchor principle (§2.2) | `tech_census.mjs` | 2 |
+| the technology leader's share of a tier's technologies | — | no aim since 2026-12-19 | the anchor years are withdrawn (§10.162); a plain reading | `tech_census.mjs` | 2 |
+| value added per manufacturing worker at base prices, t3 ÷ t1 of the recipes | 2.8 (first to last method) | about 10 on the median, within 5–20 | §10.161 | `labour_productivity.mjs --book` | — (design) |
 | the technology majors' technology count | 77 at 1900, 107 at 1936 | near vanilla's | vanilla's research since `1.2.d10`; before it the research cut, with industry entries compensating (§1.2) | `tech_census.mjs` | 2 |
 | world trade | 1.0 | about 2× | traded quantities by class (§1.2, F161) | `trade_vs_gdp.mjs` | 3 (an expected divergence; no band ruled) |
 | play time for a century | 1.0 | ≤ 1.10× of the same days' vanilla | §1.4 | `wall_clusters.mjs` | 2 |
@@ -716,7 +717,7 @@ Not loss terms; each is read in every batch report. Grouped by the goal tier the
 **Goal tier 2: the other balance goals** (play time: §3.4)
 
 - **Misplaced capital** (§2.4, F206/F207) — `tools/testbed/ledger/misplaced_capital.mjs`; the yardstick of every AI-value change.
-- **Technology** — the majors' technology gain against vanilla and the anchor principle (`tech_census.mjs`), timing against the narrative onsets
+- **Technology** — the majors' technology gain against vanilla (`tech_census.mjs`; its anchor-year shares are readings without an aim, §10.162), timing against the narrative onsets
   (`tech_timing.mjs`), reliance on the research entries.
 - **Automation under labour shortage** (§10.140, the user 2026-11-28; until the 1.2 config-tuning arc ends and on every game update): in the tracked
   countries under 5% U*, the wage the buildings pay beside U*, each labour-saving method's profit gain a level at that wage and its market's prices,

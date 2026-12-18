@@ -532,8 +532,8 @@ the AI actually weighs*). The per-tree weight is `tech_ai_weight_mult` (§10.62,
 **What.** The six-rung tree's anchors (1750 / 1830 / 1870 / 1900 / 1925 / 1940 for tiers 0–5) and the re-banded 105-rung ladder built and
 solved on 2026-08-12.
 
-**Status: DROPPED 2026-09-16** with the six-rung ladder (§10.80). The anchor principle it served stands on the four-rung anchors 1836 / 1875 /
-1905 / 1940 (CLAUDE.md §2.2). Its one lasting effect: dropping the invented ~1700 rungs put the vanilla building key back in slot 0, which
+**Status: DROPPED 2026-09-16** with the six-rung ladder (§10.80). The anchor principle it served stood on the four-rung anchors 1836 / 1875 /
+1905 / 1940 until 2026-12-19 (withdrawn, §10.162). Its one lasting effect: dropping the invented ~1700 rungs put the vanilla building key back in slot 0, which
 masked landmine L13 (see *DEFERRED FIXES*).
 
 ---

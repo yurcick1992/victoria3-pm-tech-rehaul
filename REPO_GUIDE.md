@@ -180,7 +180,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | key | what | consumer / notes |
 |---|---|---|
 | `loc_basename`, `languages` | loc file stem; the 11 languages every key is written in | build.ps1 |
-| `era_game_era` [1,3,4,5], `era_anchor_years` [1836,1875,1905,1940], `_era_rule`, `_placement_derived` | the tier ↔ tech-era map and anchors; industries placed by `--derive` | make_tier4_config, L31 |
+| `era_game_era` [1,3,4,5], `era_anchor_years` [1836,1875,1905,1940], `_era_rule`, `_placement_derived` | the tier ↔ tech-era map; the withdrawn anchor years (§10.162), kept as labels and for the reference wage; industries placed by `--derive` | make_tier4_config, L31 |
 | `start_exceptions_file` | the 1836 rule set to apply (`config/start_exceptions.vanilla.json`, empty) | build.ps1, convert_history.ps1 |
 | `industries` | above | everything |
 | `pm_goods` {pm: {in, out}}, `pm_employment` {pm: {profession: n}} | per-method overrides written into the owned method files. ⚠ Replacement semantics: the override is the method's whole goods (or employment) block. Canon: the urban-centre electric streetlights as an electricity source (§10.43.0) | build.ps1 |
@@ -2155,7 +2155,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
 - **`ledger/tech_timing.mjs`** `<label>=<group> ... [--control <label>] [--cat production|military|society|all] [--book]` — half-majors
   year per technology against the tree's onset. Refs: §10.95, F219.
 - **`ledger/tech_census.mjs`** `<label>=<group> ... [--tree <twin>] [--top-era 5] [--json <file>]` — technologies at the end: top-era
-  holders, the tech majors, other independents, the anchor-principle share (leader's share of game eras 3 / 4 / 5 at 1875 / 1905 / end),
+  holders, the tech majors, other independents, the leader's share of game eras 3 / 4 / 5 at 1875 / 1905 / end (a plain reading since §10.162 withdrew the anchors),
   reliance on research entries; the JSON carries D, B and E for the ledger's technology lines. It keeps only the years it reads (the first,
   the anchors, the last): every year of every run ran the heap out on the n=40 vanilla reference (2026-10-29).
 - **`ledger/tiered_output_prices.mjs`** `--mod <group>:<setup> [--van <group>:vanilla] --config <book> [--json <file>]` — the tiered

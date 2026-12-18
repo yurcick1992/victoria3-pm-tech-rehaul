@@ -29968,7 +29968,7 @@ Goods reach ×5 at A 2.24 and ×20 at A 4.47.
 staffing). Britain's chain: moderate, its weak link 1835–70. The USA's: low to moderate. Industry ranges: good where marked R.
 
 **What it does NOT say.** That the mod's average should equal history's: the mod's played average gains more than Britain's or America's did. What a
-t3 plant earns in play: industry prices fall, these are base prices. Which quantity the user's bounds are on (§10.161). Anything about the best
+t3 plant earns in play: industry prices fall, these are base prices. What the best plants of the 1830s made (the bounds of §10.161 compare state of the art with state of the art; these averages do not). Anything about the best
 1930s plants as against the average one, for which no series was found.
 
 **Sources.** Broadberry 2022 (ora.ox.ac.uk, uuid 0309080f-acc1-4c4e-81d3-b74b0ef63d42); a Cambridge working paper, Table 10 (api.repository.cam.ac.uk,
