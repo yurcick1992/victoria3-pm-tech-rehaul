@@ -124,6 +124,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.154 | the Qing strategic approach: vanilla's hard-lever nerfs of Qing kept; every AI lever that holds a country's effectiveness back removed, wherever it is, Qing's bespoke ones included; it guides every decision | in force as the direction; Claude's proposed implementation (a brake/goal test by form) contentious — the user unsold: a cut may protect the economy, a 'goal' may block useful laws; no lever removed on the test alone; the redo proposed (narrative handicaps replaced by the generic AI's treatment, judged by measurement), not ruled | here |
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
+| 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
 
 ---
 
@@ -7744,3 +7745,35 @@ recognized one of the same prestige in an AI lever, it gets the recognized count
 AI's alone. Where the MECHANICS differ, a bespoke rule for unrecognized countries can be the better fit and is kept (or added): the user's
 example, *"the interest rate on their debt is way higher, so they should avoid getting into debt harder"*. Of the audit's items, navy size
 is borderline, navy quality (ship design complexity) is not; none of the arm's rules rests on a mechanical difference.
+
+## 10.157 — `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (2026-12-18)
+
+**The occasion.** Kuromi gave the user permission on 2026-12-17 to use his work in full, with credit, and the mod's licence stays unchanged
+(BACKLOG §D). F344 measured Kuromi\* (`1.2.d8d`) first on the user's four-standard rating: 1.32 against the canon's 1.00, world GDP 1.35×
+vanilla 1.15.3 on the median (1.29–1.53), and two of three runs past the barrier on Britain. F345–F349 showed that no single group of his
+files carries the growth (F348), and that a recreation from his ideas (`1.2.d9`) reaches only the canon (F349).
+
+**The ruling** (the user, 2026-12-18): *"Yes. Canonize 1.2.d8d."* The book `config/mod_config.1.2.d8d.json` + twin, sha256
+**`dc62356f78139a6817c3`** (tree twin `c7698b333811876d2d49`, `1.2.d8`'s), copied verbatim over `config/mod_config.json` + twin. By field diff
+against `1.2.d8` only these move: `external_ai` (Kuromi's AI 8.0 from the frozen copy `C:/claude-code/kuromi_ai_8.0`, layout `4cf0608476f1e579`,
+merged by `emit_external_ai.mjs` under the merge rule of 2026-12-02 and Kuromi\*'s method-AI rule of 2026-12-12); `ai_construction.income_term`
+(his £500 above £5,000) with the pool-size term's `per_point` 750 → 500; and the records `_debug_version` and `_ai_variant_variant`. Dry-built
+and linted 2026-12-18; `mod/` and the deployed copy are not rebuilt by this ruling.
+
+**Asked, not ruled: updates to the merged files.** The user: *"Vanilla updates affecting his files should be already covered by
+on_game_update processes, as they become parts of our mod, no? Rather, we need a 'on_kuromi_updates' merge instructions."* What Claude
+measured the same day:
+1. The game-update pass assumes that every owned vanilla file is regenerated from the installed game each build (ON_GAME_UPDATE §2.1). That
+   holds for our files. Kuromi's files are frozen text, so they do not follow a vanilla update. Three of his files are full copies of vanilla
+   files (`00_default_strategy.txt`, `40_subjects_knowledge_sharing.txt`, `ip4_election_rigging.txt`), and 81 of his blocks INJECT into or
+   REPLACE vanilla blocks by name.
+2. His 8.0 is written for game 1.15.0. His `00_default_strategy.txt` is 417 changed lines from vanilla 1.15.1's and 448 from 1.15.2's, and
+   vanilla 1.15.2 changed that file in two places that the canon now masks: Russia's state value for the ecumenical question, and the
+   subject value computed from state values. Of the 81 override targets, 14 changed in vanilla after 1.15.1. One of these is a whole-block
+   REPLACE (`ai_strategy_meiji_restoration`, changed in 1.15.2), whose vanilla change is masked. The other 13 are INJECTs (five strategies,
+   one mobilization option, seven laws), and none of them has been checked key by key yet.
+3. Claude's proposal: one procedure with two triggers. A game update runs a three-way check on every external override: vanilla at his base,
+   vanilla now, and his text. A Kuromi release re-pins the copy, diffs his old text against his new, and re-runs the merge's contradiction
+   checks. Either trigger produces a measured book, because his AI is material to the economy (F344). The external copy also lives outside the
+   repository, so it is not versioned. Vendoring it into the repository, which his licence and permission allow, is a separate question for
+   the user.
