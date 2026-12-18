@@ -7902,3 +7902,20 @@ get dearer, draw more of the capital.
 chain was first proven at 1.5: it reproduces `1.2.d10` but for records and the derived `wage_pct` / `target_be` (bookkeeping the build never
 emits; the wage reference was re-measured on 2026-12-08). The two built mods differ in 51 `required_construction` lines and in headers and
 stamps. **State:** not canon; whether it becomes the canon is the user's. Batch: `20261218_235607_g1153-1.2.d11-n3`.
+
+### 10.160.1 — No construction a no-brainer; `cost1` was meant for every economic building (the user, 2026-12-19)
+
+The user, on factories getting dearer alone: *"I don't want any construction except gold mines to be a no-brainer"*; then *"Oil and rubber being
+money printers is acceptable. Others -- hardly so, but let's leave it as now, the measurements are still interesting. To be honest, when I
+initially said cost1, I expected it to be a universal modifier for economic buildings, not just a manufacturing one."*
+
+1. **In force as a principle:** no building type should pay back so fast that building it needs no thought. Accepted exceptions: gold, oil, rubber.
+2. **`1.2.d11` plays on as built** (manufacturing only), for the measurement.
+3. **For the next cost change:** the user's `cost1` is one multiplier on every economic building. Today's (§10.101.2) touches manufacturing rungs
+   alone. Open: which buildings count as economic (the power plant, railways, ports, trade centres, gold), and the size.
+
+The measurement behind it (payback in years, world, capital-weighted at £720 a point, realised prices, 1909–13 / 1931–35; two runs of
+`1.2.d10`, four of vanilla 1.15.3): factories 10.8 / 12.2 (vanilla 10.6 / 9.7), plantations 6.8 / 5.5 (5.2 / 4.0), logging 5.5 / 4.3 (6.7 / 6.7),
+fishing and whaling 6.0 / 5.8 (6.1 / 6.1), oil 4.9 / 3.8 (10.5 / 3.8), the five mines 11.1 / 8.9 (7.8 / 6.9), crop farms 25.0 / 19.7
+(15.3 / 13.3). F353's "agriculture 7–9 years" is the plantations' figure blended with the crop farms'. One multiplier on everything keeps these
+ratios; it does not close them. Claude's alternative, not taken: `cost1` 2.0 with plantations 600, logging 400, fishing and whaling × 1.5.
