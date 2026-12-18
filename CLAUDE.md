@@ -549,7 +549,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.155 | the config choices made before the Kuromi work are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default | in force |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong | in force; the Qing arm in round 2 |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged (Kuromi\* of F344), on his permission; how his frozen files follow a vanilla update and his own releases asked, not ruled (his 8.0 masks vanilla 1.15.2's changes in two places) | in force; the canon since 2026-12-18 (`dc62356f`) |
-| 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; built (`24dff733`), not canonised |
+| 10.158 | the seven masked vanilla 1.15.2 changes ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep Kuromi's `max_regressiveness` plus vanilla's Factory Councils term; the book `1.2.d8d.1` amends his text in the build (`external_ai.amend`) | in force; the canon since 2026-12-18 (`24dff733`), loaded by F350, not measured |
 
 ---
 
@@ -813,7 +813,15 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 
 ## 4.1 What it is
 
-**Since 2026-12-18 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d8d`
+**Since 2026-12-18 (afternoon) `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d8d.1`
+(`config/mod_config.1.2.d8d.1.json` + twin)**: sha256 prefix **`24dff733472584ec6a6c`** (tree twin `c7698b333811876d2d49`). It is
+`1.2.d8d` below with six amendments of Kuromi's text applied in the build (§10.158, `external_ai.amend`, `tools/external_ai_amendments.mjs`):
+vanilla 1.15.2's subject value and Russia's ecumenical-question state value in his default strategy, and vanilla's Factory Councils term
+added after his `max_regressiveness` in the conservative, progressive, nationalist and Meiji strategies. By field diff nothing else moves
+but `_debug_version`. Loaded by a five-year syntax probe (F350: no new error class), dry-built and linted; not measured. His copy is read
+from `external/kuromi_ai_8.0/` in the repository; how his text follows updates is ON_GAME_UPDATE §2.1.1.
+
+**Earlier on 2026-12-18 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d8d`
 (`config/mod_config.1.2.d8d.json` + twin)**: sha256 prefix **`dc62356f78139a6817c3`**, with the tree twin `c7698b333811876d2d49` (`1.2.d8`'s).
 It was canonised on Kuromi's permission (§10.157). The book is `1.2.d8` below with Kuromi's AI 8.0 merged in as F344's Kuromi\*:
 - `external_ai` takes his files from the frozen copy `C:/claude-code/kuromi_ai_8.0` (layout `4cf0608476f1e579`) through `emit_external_ai.mjs`,
@@ -822,7 +830,7 @@ It was canonised on Kuromi's permission (§10.157). The book is `1.2.d8` below w
 
 By field diff nothing else moves but records. The book is dry-built and linted (2026-12-18). F344 measured it as Kuromi\* (n = 3): world GDP
 1.35× vanilla 1.15.3, two of three runs past the barrier on Britain. ⚠ His 8.0 is written for game 1.15.0, and his full copy of
-`00_default_strategy.txt` masks vanilla 1.15.2's two changes to that file (§10.157). How his files follow updates is open.
+`00_default_strategy.txt` masks vanilla 1.15.2's two changes to that file (§10.157), carried in by `1.2.d8d.1` (§10.158).
 
 **From 2026-12-13 to 12-18 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d8`
 (`config/mod_config.1.2.d8.json` + twin)** — sha256 prefix **`6299b8ac09adf02b9695`** (the tree twin `c7698b333811876d2d49`, `1.2.d7`'s),
@@ -1020,7 +1028,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-18: `1.2.d8d`** (`dc62356f`, §10.157) = `1.2.d8` with Kuromi's AI 8.0 merged (F344's Kuromi\*: world GDP 1.35×, two of three past the barrier, n = 3).
+  **The canon since 2026-12-18 (afternoon): `1.2.d8d.1`** (`24dff733`, §10.158) = `1.2.d8d` with vanilla 1.15.2's masked changes carried under Kuromi's text by six build-time amendments; loaded by F350's probe, not measured.
+  **Earlier on 2026-12-18: `1.2.d8d`** (`dc62356f`, §10.157) = `1.2.d8` with Kuromi's AI 8.0 merged (F344's Kuromi\*: world GDP 1.35×, two of three past the barrier, n = 3).
   **From 2026-12-13 to 12-18: `1.2.d8`** (`6299b8ac`, §10.153) = `1.2.d7` with companies' additional industries highest rung first and the AI's charter refresh (F342). Not measured.
   **From 2026-12-12 to 12-13: `1.2.d7`** (`3f60249e`, §10.152) = `1.2.d6` with one input multiplier per automation type (F340). Measured by one century (F341, n = 1: world GDP 0.91×).
   **From 2026-12-08 to 12-12: `1.2.d6`** (`2223aa46`, §10.149) = `1.2.d5.2` with the sail fleets' steam switch (§10.148) and mod 1.1.3's shipyard desire 3000 and port weights, built on game 1.15.3. Not measured.
@@ -1186,7 +1195,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 12-08 → 12-12 | `1.2.d6` | the sail fleets' steam switch (the sail fishing and whaling rungs switch to vanilla's steam methods, the steam rungs on vanilla's recipe); mod 1.1.3's shipyard desire 3000 and port weights 20,000; built on game 1.15.3 — canonised before its runs | 10.148, 10.149 |
 | 12-12 → 12-13 | `1.2.d7` | one input multiplier per automation type, × 0.75 / 0.5 / 0.25 (F340); railways re-referenced to the canon — canonised before its runs; one century (F341) | 10.152 |
 | 12-13 → 12-18 | `1.2.d8` | companies' additional industries highest rung first; the AI's charter refresh on a new manufacturing rung (F342) — canonised before its runs; measured by F344 (the canon arm, 0.93×) | 10.153 |
-| 12-18 → | `1.2.d8d` | Kuromi's AI 8.0 merged (Kuromi\*), on his permission — measured by F344 before canonisation (n = 3: world GDP 1.35×, two of three past the barrier) | 10.157 |
+| 12-18 | `1.2.d8d` | Kuromi's AI 8.0 merged (Kuromi\*), on his permission — measured by F344 before canonisation (n = 3: world GDP 1.35×, two of three past the barrier) | 10.157 |
+| 12-18 → | `1.2.d8d.1` | vanilla 1.15.2's changes that Kuromi's frozen text masked, carried in by six build-time amendments (`external_ai.amend`): the subject value and Russia's ecumenical question taken from vanilla, the Factory Councils term added to four strategies' `max_regressiveness` — canonised after a syntax probe (F350), not measured | 10.158 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -1199,7 +1209,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d8d`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d8d.1`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).

@@ -495,6 +495,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F347 | `1.2.d9d` (d9a without its two construction-target removals, two checkpoint legs to 1886): construction sectors back to the canon level (1,148 / 1,328), world GDP £1.14 / £0.96bn, no faster than the canon; Kuromi\*'s growth looks spread over several of his file groups (the x1 drop likeliest a low seed) |
 | F348 | Where Kuromi\*'s growth lives, round 4 (Kuromi\* with only one group of his files kept, four checkpoint legs to 1886, n = 1): no single group carries it — his default strategy alone £1.25bn, his defines £1.20bn, his economic strategies £1.16bn, politics and laws £1.08bn (Kuromi\* £1.36–1.58bn, the canon £1.05–1.18bn); the recreation goes to its final test as it stands (`1.2.d9`) |
 | F349 | The Kuromi-ish recreation `1.2.d9`, three centuries (the arc's closing record): it reaches the canon, not Kuromi\* — world GDP 0.98× vanilla 1.15.3 at the end (0.81–1.07; canon 0.93×, Kuromi\* 1.35×), century-mean £1.49bn = the canon's (Kuromi\* £2.14bn); none past the barrier; rating 1.03 (canon 1.00, Kuromi\* 1.32), mostly from fewer missed automations (29.9% → 13.1% of eligible levels, automating at a loss 13.6% → 22.4%); Britain and the USA at vanilla's end U\*; health and errors as the canon's |
+| F350 | The syntax probe of `1.2.d8d.1` (Kuromi's text with six build-time amendments, §10.158): it loads and plays to 1841 with no new error class; canonised the same day (2026-12-18; session `20261218_115103_g1153-1.2.d8d.1-probe`, n = 1, 1836–1841, game 1.15.3) |
 
 ---
 
@@ -29622,3 +29623,35 @@ articles, the Corn Laws entry and the navy-model law group are vanilla 1.15.3's,
 *What it does NOT say.* Why Kuromi\* grows faster (F345–F348: no single file group carries it, pairs untested); whether any rule of
 `1.2.d9` helps or hurts on its own (59 rules read together); anything about play time (no alternating vanilla). With Kuromi's permission
 (2026-12-17) his work can be used directly, so the arc ends here: whether to canonise `1.2.d8d` is the user's ruling (BACKLOG D).
+
+## F350 — THE SYNTAX PROBE OF `1.2.d8d.1`: KUROMI'S TEXT WITH SIX BUILD-TIME AMENDMENTS LOADS AND PLAYS WITH NO NEW ERROR CLASS (2026-12-18; session `20261218_115103_g1153-1.2.d8d.1-probe`, n = 1, 1836 → 1841.1.1, game 1.15.3)
+
+**The batch.** One syntax probe (`"probe": "syntax"`), the user's go-ahead of 2026-12-18 (*"Yes, run the load test, then canonise
+1.2.d8d.1"*). Arm: `{kind: config, config: config/mod_config.1.2.d8d.1.json}`, sha256 `24dff733472584ec6a6c`. The book is the canon
+`1.2.d8d` plus six amendments of Kuromi's text applied in the build (§10.158):
+- vanilla 1.15.2's subject value and Russia's ecumenical-question state value in his default strategy;
+- vanilla's Factory Councils term added to four strategies' `max_regressiveness`.
+
+Predicted: no new error class, about 6 minutes of play.
+
+**The result.** It played to 1841 with no crash and no resume; the init marker was present, game 1.15.3, 18 of 18 DLC mounted. `error.log`
+holds 36 lines:
+- No line names the amended content: the subject or state value, the ecumenical question, `max_regressiveness`, Factory Councils, any
+  `kai_` file.
+- Every class is vanilla 1.15.3's, present in its eight runs at its rates:
+  - naval-battle promotes and their loc strings;
+  - HQ travel positions;
+  - the Panama spline;
+  - the `1.15` statement conversion;
+  - the lobby and infamy script errors;
+  - the two idler assertions.
+- The one exception is `Invalid database object key 'baltic_wagon_factory'`. It is the charter refresh's known reference to the hyphenated
+  Russo-Baltic Wagon Factory (BUGS_AND_FIXES 2026-12-13). It stands in every `1.2.d8` and `1.2.d8d` run, and its fix is still queued.
+
+**Confidence.** High for what a syntax probe can say: the amended text parses and the game plays on it. The ecumenical-question term needs
+Russia's variable and the Factory Councils term needs the law, so neither was exercised in five years. A malformed trigger in them would
+still have shown at load, as script parsing is done then.
+
+**What it does NOT say.** Anything about the economy or the AI's behaviour (§10.118: a probe is never economy data). Whether the amendments
+change any outcome: they are vanilla's own 1.15.2 behaviour carried under Kuromi's text, and `1.2.d8d.1` is not measured.
+

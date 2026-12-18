@@ -233,8 +233,8 @@ Closed:
   **CANONISED 2026-12-18 (§10.157):** `1.2.d8d` is the canon (`dc62356f`). **Done the same day:** his copy is vendored in
   `external/kuromi_ai_8.0/`, and the update procedure is written (ON_GAME_UPDATE §2.1.1, `tools/check_external_ai_drift.mjs`, the game-update
   skill). The user's rule: a vanilla change never overrides his text automatically, and each case is discussed. **OPEN, the user's to
-  rule:** the seven cases are ruled (§10.158) and built as `1.2.d8d.1` (not canonised). Next, the user's to decide: canonise
-  `1.2.d8d.1`, and whether a short engine load test of it comes first.
+  rule:** the seven cases are ruled (§10.158) and built as `1.2.d8d.1`, loaded by a syntax probe (F350) and
+  canonised the same day (`24dff733`). Not measured.
 - **(WRAPPED UP 2026-12-17, permission given above) a Kuromi-inspired AI of our own, tested against Kuromi\*.** *"make a
   Kuromi-ish build, trying to recreate his most important ideas of d8d without using his fine tuning or exact parameters. Then it will need
   to test the main hypotheses against Kuromi*."* Kuromi has not yet confirmed that his work may be used in anything published under the

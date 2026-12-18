@@ -125,7 +125,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.155 | the config choices reached before the Kuromi work (method AI, pool term, dam subsidies, research weights, the canon's AI values) are high-likelihood hypotheses: not mandates, not agnostic; the AI rework keeps them by default and tests an alternative only when a measurement points that way | in force | here |
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
-| 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; built (`24dff733`), not canonised, not measured | here |
+| 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon since 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured | here |
 
 ---
 
@@ -7804,4 +7804,7 @@ kai_ecumenical_question_1152,kai_conservative_fc_1152,kai_progressive_fc_1152,ka
 an asserted edit: it must match exactly once, or the build throws. `external/` is never edited. The drift check reads the amended text: on
 `1.2.d8d.1` it reports 0 masked, 4 ruled and 13 passing (the 1.15.2 default-strategy text now present).
 
-**State.** Built and linted 2026-12-18 into `mod_d8d1` (not deployed). Not canonised, and not loaded in the engine.
+**State.** Built and linted 2026-12-18 into `mod_d8d1` (not deployed). A five-year syntax probe loaded it with no new error class (F350,
+`20261218_115103_g1153-1.2.d8d.1-probe`). **Canonised the same day** (the user: *"Yes, run the load test, then canonise 1.2.d8d.1"*):
+copied verbatim over `config/mod_config.json` + twin, sha256 `24dff733472584ec6a6c`, dry-built and linted; `mod/` and the deployed copy
+are not rebuilt. Not measured.
