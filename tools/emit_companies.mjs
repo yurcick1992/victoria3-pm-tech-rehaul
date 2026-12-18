@@ -179,6 +179,22 @@ const CDIR = join(GAME, 'common/company_types');
 const counts = { listTokens: 0, orWraps: 0, prosperity: 0, aiTargets: 0, files: 0, companies: new Set() };
 const neededModTypes = new Map();     // new modifier name -> { base, suffix, tierKey }
 const LIST_BLOCKS = new Set(['building_types', 'extension_building_types']);
+// Every company key of vanilla's files, read independently of the brace walk below: the top-level `<key> = {` openers, the key being
+// anything but whitespace, `=`, braces, `#` or quotes. A company name the transform records is checked against this set before a script
+// reference is written from it (the charter refresh's company_type: keys, BUGS_AND_FIXES 2026-12-13).
+const companyKeys = new Set();
+for (const f of readdirSync(CDIR)) {
+  if (!f.endsWith('.txt')) continue;
+  const txt = stripBom(readFileSync(join(CDIR, f), 'utf8')).replace(/#[^\n]*/g, '');
+  let depth = 0;
+  for (const m of txt.matchAll(/([^\s=#{}"]+)\s*=\s*\{|\{|\}/g)) {
+    if (m[0] === '}') depth--;
+    else { if (m[1] && depth === 0) companyKeys.add(m[1]); depth++; }
+  }
+  if (depth !== 0) throw new Error(`emit_companies: unbalanced braces in vanilla company_types/${f} (depth ${depth} at end)`);
+}
+// PMR_BREAK_COMPANY_KEY=<key> drops one key from the set: the proof that the check in the charter refresh trips (CLAUDE.md §2.12)
+if (process.env.PMR_BREAK_COMPANY_KEY) companyKeys.delete(process.env.PMR_BREAK_COMPANY_KEY);
 
 for (const f of readdirSync(CDIR).sort()) {
   if (!f.endsWith('.txt')) continue;
@@ -192,7 +208,10 @@ for (const f of readdirSync(CDIR).sort()) {
 
   const pushPops = code => {          // update stack from one line's braces
     // walk the comment-stripped code, tracking `name = {` openers
-    let mm; const openerRe = /([A-Za-z_0-9.:]+)\s*=\s*\{|\{|\}/g;
+    // The name class is the engine's key alphabet, hyphen included: without `-` vanilla's company_russo-baltic_wagon_factory was read as
+    // baltic_wagon_factory and the charter refresh named a company that does not exist (BUGS_AND_FIXES 2026-12-13). companyKeys above
+    // reads the same files by another rule, and the refresh checks every company it names against it.
+    let mm; const openerRe = /([A-Za-z_0-9.:\-]+)\s*=\s*\{|\{|\}/g;
     while ((mm = openerRe.exec(code))) {
       if (mm[0] === '}') stack.pop();
       else if (mm[0] === '{') stack.push('(anon)');
@@ -475,6 +494,10 @@ if (CR !== undefined && CR !== null) {
     else if ([...inds].some(i => i !== 'untiered')) ([...inds].some(i => manuf.has(i)) ? multi : other).push(co);
   }
   for (const v of cos.values()) v.sort();
+  // every company the refresh will name must be one vanilla defines (a hand-regex key, checked against the independent read above)
+  const unknownCos = [...cos.values()].flat().filter(c => !companyKeys.has(c));
+  if (unknownCos.length) throw new Error(`emit_companies: charter_refresh would name ${unknownCos.length} company key(s) vanilla does not define: ` +
+    `${unknownCos.join(', ')} - the company parser misread a key (BUGS_AND_FIXES 2026-12-13); fix the reader, not this check`);
   // technologies whose industries have no single-industry company refresh nothing: declined, and printed
   const declinedTechs = [];
   for (const [tech, inds] of [...techInds]) { for (const i of [...inds]) if (!cos.has(i)) inds.delete(i); if (!inds.size) { techInds.delete(tech); declinedTechs.push(tech); } }
