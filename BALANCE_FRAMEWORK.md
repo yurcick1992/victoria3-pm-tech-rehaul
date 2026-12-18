@@ -126,6 +126,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.156 | the generic strategies may be reworked too, for efficiency at the cost of roleplay, judged by measurement; "not an AI mod at its core" was too strong (§10.92 amended in spirit: the AI's competence is part of the mod's purpose; levers stay immaterial) | in force; the Qing arm (Mandate of Heaven made the conservative agenda's numbers) in round 2 | here |
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
 | 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon since 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured | here |
+| 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; built 2026-12-18 (`7f3ca69c`), not canon, not measured | here |
 
 ---
 
@@ -7820,3 +7821,52 @@ an asserted edit: it must match exactly once, or the build throws. `external/` i
 `20261218_115103_g1153-1.2.d8d.1-probe`). **Canonised the same day** (the user: *"Yes, run the load test, then canonise 1.2.d8d.1"*):
 copied verbatim over `config/mod_config.json` + twin, sha256 `24dff733472584ec6a6c`, dry-built and linted; `mod/` and the deployed copy
 are not rebuilt. Not measured.
+
+## 10.159 — The tech rework removed: the book `1.2.d10` (2026-12-18)
+
+**The occasion.** F343 (2026-12-14) set out the considerations for removing the tech rework from mod 1.2 and later. The user had asked
+to come back to it after the round-3 AI batch.
+
+**The ruling** (the user, 2026-12-18: *"1.2.d9 is the canon but with tech rework removed. The techs that grant new tiers stay (and must
+have correct AI values), but JEs go and deliberate research nerf goes. On conflicts … consult me."*). The name `1.2.d9` was already the
+Kuromi-ish recreation's book (F348, F349), so the user named this one **`1.2.d10`**. On the open points Claude asked about, the user took
+every recommendation the same day:
+1. **The research journal entries go**, every kind (industry, war, naval, ideas, condition): `research_events`. With them go the research
+   marks, the literacy lines, the entry-weight rule (§10.119 item 3, §10.127) and the "Tech Advancements and Inventions" journal group.
+2. **The deliberate research nerf goes.** The innovation cut (`research_levers`, x = 25, universities × 1/6; §10.96, §10.101.1) goes back
+   to vanilla's innovation and universities. The six flat research adds × 1/3 (POLISH_1_0 Q1, §10.109.1: Philips, Russo-Baltic, Advanced
+   Research 3, the geographic expedition, Cuba's modernisation, the social revolution) go back to vanilla's values.
+3. **The five AI research weights frozen at game 1.13.11's values** (§10.111.3: combustion engine, electrical generation, oil turbine,
+   percussion caps, pumpjacks) take vanilla 1.15.3's. The freeze was there only because those technologies had an entry. Radio and
+   telephone keep Kuromi's INJECT (a flat 2) as before, as do steam turbine, mechanical tools and atmospheric engine.
+4. **The finish boost is dropped** (+10,000 AI weight at ≥ 99% of the cost, F160). It came in for the entries' grants.
+5. **AI schooling is dropped** (§10.97 item 7). It came in for the entries' literacy lines. Kuromi's education-law AI now works without it.
+6. **Shift work's × 1.2 is dropped** (§10.130). It was given in place of a research entry.
+7. **The technologies that gate tiers stay with the tree**: vanilla's technologies, `ERA_MOVES` (vulcanization to tech era 4),
+   `PREREQ_ADDS` (conveyors before compression ignition), `PREREQ_SWAPS` (pumpjacks ← rotary valve engine), and the three minted
+   technologies (spray finishing, continuous web processing, catalytic synthesis). The minted three keep a flat `ai_weight` of 1, the
+   value vanilla gives 4 of its 5 tech-era-5 production technologies. Every other gate technology has vanilla's weight, or Kuromi's where
+   he sets one.
+
+**Built** as the book **`1.2.d10`** = `1.2.d8d.1` without `research_events`, `research_levers`, `ai_schooling`, `tech_ai_weights` and
+`tech_ai_weight_bespoke`, and without the six `vanilla_value_overrides` on innovation keys
+(`node tools/make_no_tech_rework_config.mjs --base config/mod_config.1.2.d8d.1.json --name 1.2.d10`, record `_no_tech_rework_variant`;
+sha256 `7f3ca69c79e5f4da7e1a`, the tree twin `c7698b333811876d2d49`, a verbatim copy of the base's). A field diff shows those keys gone and
+only `vanilla_value_overrides` (the shipyard's line left), `_debug_version` and the new record changed. The removed blocks' provenance
+records (`_research_*_variant`, `_tech_pass`, `_tech_ai_weights_variant`) stay as history. Every emitter already emits nothing when its
+block is absent.
+
+**Checked on the build** (`mod_d10check`, not deployed; every linter and the preflight pass): no research journal entry or finish-boost
+line is emitted. The military and society technology files and the government methods (universities) are not owned. The company,
+principle and modifier files that are owned carry vanilla's innovation values. The five weights are byte-equal to vanilla 1.15.3's.
+Radio and telephone are Kuromi's 2, and the minted three are 1.
+
+**What goes with it** (F343 §3–§5): the military tree's lag, which the rework caused, should go too, so 1.2's planned military-tree boost
+(ROADMAP item 6) is moot until measured. Three public known issues go (the journal group, entries missing under the literacy line, uneven
+research between the trees), and so does the Workshop section "Research: technology follows industry". Campaigns already in progress keep
+their entries (§10.147 item 7: no legacy-save code). F343 §5 lists where the removal could bite without warning: tech-era-5 gates such as
+compression ignition, single chains (dynamite, pumpjacks, vulcanization) and the calibration of every 1.2 book since `g1152-canon12`. F343
+item 1 warns that entries on vanilla innovation overheated the world. That case does not arise here, because entries and the innovation
+cut go together.
+
+**State.** Built and linted 2026-12-18. **Not canon** (canonising it is the user's ruling), not probed and not measured.

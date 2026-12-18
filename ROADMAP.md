@@ -63,7 +63,9 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    none to below a quarter. The hurdle (F338) and the change chance (F339) moved adoption little. **Ruled 2026-12-12 (§10.152):** one
    multiplier per type (quarters only), built as the canon `1.2.d7` (`3f60249e`), not yet measured; railways re-referenced to the canon.
    Next: the AI levers retest.
-6. **The military-tree boost** (below, "For 1.2"), before the AI levers.
+6. **The military-tree boost** (below, "For 1.2"), before the AI levers. ⚠ 2026-12-18: the tech rework is removed in the book `1.2.d10`
+   (BALANCE_FRAMEWORK §10.159), and F343 reads the military tree's lag as the rework's own side effect, so the boost is moot until
+   `1.2.d10` is measured.
 7. The AI levers (item 4). **Started 2026-12-12, round 2** (before item 6, at the user's go-ahead): four arms × n = 1 on `1.2.d7` — the
    canon, Kuromi\* (`1.2.d7a`: Kuromi's AI with our method AI's terms), F324's `d6c` settings (`1.2.d7b`) and the same + F322's `pf2`
    (`1.2.d7c`); session `20261212_225850_g1153-ai-r2` (BACKLOG D). **Read 2026-12-13 (F341):** world GDP 0.91 / 1.59 / 1.41 / 0.88×
