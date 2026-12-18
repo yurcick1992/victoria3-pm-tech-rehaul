@@ -1,0 +1,82 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d11-n3",
+  "_why": "The cooling iteration: 1.2.d11 = 1.2.d10 with cost1 1.5 -> 2.25 (every manufacturing rung costs x1.5; crafts 41 -> 61 points), nothing else (BALANCE_FRAMEWORK 10.160; by field diff 59 building_cost values, by built-mod diff 51 required_construction lines). 1.2.d10 ended at 1.34x vanilla with both runs past the barrier (F353). The user, 2026-12-18: \"The next session decides on cost1 change in numbers and proceeds with n=3\", \"Aims are massive economy cooling to get 1935 hoards back to normal (nothing over 1 GDP for majors) and U* roughly on track\", \"build as 1.2.d11 (or what's next) and run n=3. Report after each run\". Fixed n = 3, every run played, no stop watcher; no vanilla arm (the reference is vanilla 1.15.3's eight), so play time is not read.",
+  "_arms": "d11 = {kind: config, config: config/mod_config.1.2.d11.json} (sha256 45eedc8b55562a92, tree twin 7244bc3fe68461fd); references: vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8), 1.2.d10 (F353, n = 2)",
+  "_comparison": "world GDP / vanilla 1.15.3 at the end and by decade (1886 line); U* of the world, USA, Britain, Germany at 1913 and the end; the hoard and the barrier; the register; capital_growth.mjs (the sizing's own variable); tier_returns.mjs against F353; build health and the 1836 start (goal tiers 2 and 3).",
+  "_predictions": {
+    "_basis": "F354: over 29 centuries of seven 1.2 books, the growth of productive capital in 1866-1906 (re-priced at common costs) goes with the end state (r 0.85 with ln GDP, -0.97 with the world U* in 1913). 1.2.d10 and 1.2.d8d grow 3.27% a year; two measured cost changes give an elasticity of growth to the programme cost of -0.95 and -1.39; x1.5 on the factories is +28% on the 1866-1906 programme, so growth about 2.45% (2.33-2.59). The direction is argued; the size is an extrapolation across books.",
+    "capital_growth": "2.3-2.6% a year on the median",
+    "world_gdp_end": "1.00 x vanilla 1.15.3 (0.94-1.06 from the elasticity; single runs 0.80-1.20)",
+    "barrier": "0 or 1 of 3 past it; no major above 1 GDP in 1935-36 in at least two runs",
+    "ustar": "1913 / the end: the world 60 / 45%, the USA 37 / 15%, Britain 18 / 7%; Germany not predicted (it follows its formation)",
+    "tiers": "the ratios between tiers unchanged, paybacks of every factory tier up by somewhat less than half; more of the points in farms and deposits than F353",
+    "prices": "industry prices 1935 / 1900 worse than 1.2.d10 (0.82): 0.83-0.90, away from the 0.75 aim",
+    "start": "1836 start trips as F353 (porcelain, luxury clothes); more early shortages of factory goods possible, since early plants cost half again as much"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "3 x 1836 -> 1936, about 3.5 h each, about 10.5 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d11": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d11.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d11",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d11",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d11",
+      "until": "1936.1.1"
+    }
+  ]
+}
