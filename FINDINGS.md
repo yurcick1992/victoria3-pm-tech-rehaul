@@ -503,6 +503,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F355 | Output per manufacturing worker, 1830s → 1930s: about ×4 in Britain and ×7 in the USA in reality (chained series; ×6 and ×11–12 per hour), ×2.8 in vanilla 1.15.3 (recipes and eight played centuries alike); the mod's t3 ÷ t1 is ×5.5 in goods and ×10.3 in value added at base prices (steel 26, explosives 22), its played worlds gain ×10–14 (2026-12-19; no game time) | MEASURED for the game; the real-world figures chained from web sources, the USA's soft; the bounds drawn from it are §10.161 |
 | F356 | Are steel (26×) and explosives (22×) right to stand above 20 in value added per worker, t3 ÷ t1? Best practice 1830s → 1930s at fixed prices: explosives about 20–25× (12–35), so plausible; steel about 15× (10–25), so not as a central figure; the cause in the recipes is the 1.2 input lift on the two thinnest t1 margins (a lift of 1.1 gives 17× for both) (2026-12-19; no game time) | web research on census and contemporary figures, best practice partly assumed; recipe side exact |
 | F357 | `1.2.d11` (every factory × 1.5 dearer), three centuries: the hoards are gone and no run is past the barrier, but the cooling overshoots (world GDP 0.81×, runs 0.81 / 0.95 / 0.78); growth answers a dearer programme with an elasticity of about −1.8, not F354's −0.95 to −1.39; most of the dearer cost ends in prices, not in payback; fertilizer collapses (2026-12-19; session `20261218_235607_g1153-1.2.d11-n3`, n = 3) | MEASURED; a size of about one fifth on every economic building proposed for the next book, not ruled |
+| F358 | Do early steel consumers suffer (1836–1860)? A little, and it does not distort the world: the mod's steel is 0.07–0.13 × base dearer than vanilla's in the producing majors; +0.10 makes engines 0.06 dearer, railways 3.4 points and engine works 6.2 points less staffed, with no effect found on railways built; the world makes about as many engines as vanilla (2026-12-19; no game time; 41 mod and 16 vanilla runs) | MEASURED, observational: the steel price is not assigned at random |
 
 ---
 
@@ -30149,3 +30150,69 @@ in the mod, 3 in vanilla) and the three minted ones. d11 n = 3, d10 n = 2, vanil
 The cooling delays technology little before about 1880 and by about eight years in tech era 4; the leaders hold in 1936 what `1.2.d10`'s held around
 1925. Against vanilla it is level or 2–3 years late. The gates of the top rungs, half the leaders: none of the three minted technologies in any d11 run (all three in one of
 d10's two), compression ignition in one of three (both of d10's), vulcanization 1931 against d10's 1913. Why it slows was not measured.
+
+## F358 — EARLY STEEL CONSUMERS ARE HURT A LITTLE AND THE WORLD IS NOT DISTORTED BY IT: +0.10 ON THE STEEL PRICE COSTS ENGINE WORKS 6 POINTS OF STAFFING AND RAILWAYS 3, NO RAILWAYS BUILT, AND ENGINES STAY NEAR VANILLA'S NUMBER (2026-12-19; no game time; 1836–1860)
+
+**The question** (the user, after F356's addendum): do early steel consumers suffer much in the mod, does it distort the overall situation (fewer engines, fewer railways in operation), and what is
+steel's own share of it, read between countries of similar technology and wealth but different steel supply.
+
+**Data.** 41 runs of the 1.2 books that share one steel and engine recipe (`1.2.d2` 5, `d2.1` 3, `d3` 10, `d4` 2, `d5` 2, `d5.1` 6, `d6` 6, `d10` 2, `d11` 3, `d12` 2), vanilla 1.15.2 n = 8 and
+1.15.3 n = 8. Prices: telemetry's yearly market lines (1 July of the year before); buildings: save summaries of 1840, 1843, 1846, 1850, 1855, 1860.
+
+**1. The world, median of runs.**
+
+| | vanilla 1.15.3 (8) | `1.2.d6` (6) | `1.2.d10`–`d12` (7) |
+|---|---|---|---|
+| engines made a week, 1840 / 1850 / 1860 | 298 / 826 / 1,439 | 287 / 670 / 1,249 | 317 / 928 / 1,594 |
+| railway levels staffed, 1840 / 1850 / 1860 | 36 / 118 / 240 | 36 / 94 / 171 | 40 / 131 / 230 |
+| engine price ÷ base, 1840 / 1850 / 1860 | 1.53 / 1.32 / 1.35 | 1.34 / 1.25 / 1.24 | 1.47 / 1.22 / 1.22 |
+| engine works staffed, % of levels, 1840 / 1850 / 1860 | 90 / 69 / 74 | 80 / 64 / 74 | 46 / 36 / 47 |
+| steel made a week, 1840 / 1850 / 1860 | 1,351 / 2,082 / 3,715 | 1,392 / 1,962 / 2,590 | 1,408 / 1,941 / 2,939 |
+| steel bought by rifle plants, 1850 / 1860 | 384 / 638 | 6 / 16 | 24 / 36 |
+
+- `1.2.d10`–`d12` carry Kuromi's AI, `1.2.d6` does not: the two books' difference in railways is not steel's, whose recipes they share. `1.2.d10`–`d12` build 71 levels of engine works by 1860 against
+  vanilla's 40, which is why their staffed share is low while they make more engines.
+- The 1860 gap in steel made is mostly demand that is missing: t1 rifle plants are hardly built (3 levels in 1860; vanilla has 48 on rifles), 600 units a week. Steel is £600 of a rifle plant's £3,000 weekly output,
+  so a price 0.1 higher costs it £60; the steel price is not a likely cause.
+
+**2. Where the mod's steel is dearer** (mean of 1840–60, mod − vanilla, ± s.e.): Belgium +0.13 ± 0.03, Britain, France and Prussia +0.10, the USA +0.07; the Netherlands, which has no steel mill in either, −0.06 ± 0.05.
+In the first years the gap is wider: France 1.67 against 1.21 and Prussia 1.62 against 1.20 in July 1836. In 1840 the mod's Steel Tools rung buys 1,580 of the 2,041 units, vanilla's workshops 1,166 of 1,574: it
+earns well and is fully staffed, so the tool makers are not among those who suffer.
+
+**3. Steel's own effect: the same country over different runs** (Britain, France, the USA, Prussia, Belgium, the Netherlands; country and book fixed; effect of +0.10 × base on the 1840–60 mean
+price; 90% interval by resampling runs).
+
+| | mod (41 runs) | vanilla (16 runs) |
+|---|---|---|
+| engine price ÷ base | **+0.06** (0.05 to 0.07) | +0.02 (−0.02 to 0.04) |
+| engine works staffed, points | **−6.2** (−8.9 to −3.5) | −6.2 (−8.6 to −4.0) |
+| railways staffed, points | **−3.4** (−5.9 to −0.5) | −2.7 (−4.6 to −0.1) |
+| railway profit, £ a level a week | −13 (−28 to 3) | −18 (−37 to 7) |
+| railway levels per million people, 1860 | −0.01 (−0.08 to 0.05) | −0.01 (−0.11 to 0.06) |
+| GDP growth 1840–60, points | −0.7 (−6.4 to 4.1) | −4.8 (−10.4 to 2.9) |
+
+With iron prices, technology count and GDP per head added, the mod's lines barely move (engine works −7.3, railways −3.9), but GDP growth becomes −5.1 (−11.1 to −1.0), so growth is unsettled. Across countries within a run (12 market
+leaders, controls for GDP per head, technology and size) the signs agree and the intervals are too wide to add anything. The engine figure is the recipe's own: 30 steel for 40 engines passes on £3.75 of £60 at +0.10.
+
+**4. The closest pair: Belgium and the Netherlands** (medians of runs, 1840–60 unless dated).
+
+| | Belgium, mod | the Netherlands, mod | Belgium, vanilla | the Netherlands, vanilla |
+|---|---|---|---|---|
+| GDP per head, £ · technologies | 1.18 · 64 | 1.00 · 59 | 1.04 · 65 | 1.02 · 58 |
+| steel price ÷ base · sell ÷ buy | 1.28 · 0.74 | 1.59 · 0.16 | 1.12 · 0.89 | 1.61 · 0.15 |
+| engine price ÷ base | 1.21 | 1.41 | 1.08 | 1.47 |
+| engine works staffed, 1860 | 79% | 32% | 81% | 57% |
+| railways staffed, 1860 | 100% | 78% | 100% | 97% |
+| railway levels per million, 1860 | 1.06 | 1.02 | 1.21 | 1.20 |
+| GDP, 1860 ÷ 1840 | 1.89 | 1.83 | 1.56 | 1.87 |
+
+Being nearly without steel costs the Netherlands engine works and some railway staffing, not railways built or growth. And its railways lose staffing against vanilla (−17 ± 10 points) although its
+steel is no dearer than in vanilla: something other than steel does that.
+
+**5. Steel's share of the mod − vanilla gap.** At about +0.10, steel accounts for about 3 points of the railways' lower staffing (Britain −4, Belgium −6, Prussia −8, the USA −13, France 0) and about 6 of the
+engine works' (−1 to −7, Prussia −18). An input lift of 1.1 on steel would take about 0.07–0.10 off a t0 mill's cost per unit, so at most about this whole effect (a bound from the recipe, not played).
+
+**Confidence.** High that engines and railways do not collapse for want of steel. Moderate on §3's staffing effects: the steel price is not assigned at random, and a boom raises it together with its buyers' activity,
+which biases the harm towards zero. Low on GDP.
+
+**What it does NOT say.** Anything after 1860 (F356's addendum: steel is dear again in 1870–1890). Why rifle plants are not built, or why railways are less staffed in the USA and the Netherlands. What a lower lift would do in play.
