@@ -30034,6 +30034,25 @@ documentsrelati00treagoog); US census of 1860 and the Compendium of the Tenth Ce
 the Census of Manufactures 1914 (cu31924030119972); Statistical Abstract 1937 (statisticalabstr37unitrich); US Bureau of Labor Statistics on merchant blast furnaces
 (fraser.stlouisfed.org, title 4056).
 
+**Addendum, 2026-12-19: steel prices, the first reading for the watch the user asked for** (run 1 of `20261219_102713_g1153-1.2.d12-n3`; runs 2 and 3 to come). Price ÷ base, the median over
+the instrumented markets that trade it, then the median of runs; vanilla 1.15.3 n = 8, `1.2.d10` n = 2, `1.2.d11` n = 3, `1.2.d12` n = 1.
+
+| | 1836 | 1840 | 1850 | 1860 | 1870 | 1880 | 1890 | 1900 | 1910 | 1920 | 1930 | 1935 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vanilla | 0.96 | 1.16 | 1.26 | 1.36 | 1.29 | 1.23 | 1.18 | 1.14 | 1.09 | 1.13 | 1.08 | 1.09 |
+| `1.2.d10` | 1.50 | 1.34 | 1.33 | 1.39 | 1.45 | 1.37 | 1.32 | 1.06 | 1.06 | 1.00 | 0.93 | 0.86 |
+| `1.2.d11` | 1.48 | 1.39 | 1.38 | 1.35 | 1.47 | 1.45 | 1.47 | 1.29 | 1.27 | 1.05 | 1.09 | 0.98 |
+| **`1.2.d12`** | 1.50 | 1.32 | 1.27 | 1.24 | 1.43 | 1.41 | 1.51 | 1.24 | 1.23 | 1.13 | 0.98 | 0.93 |
+| sell ÷ buy orders, vanilla | 1.03 | 0.85 | 0.73 | 0.70 | 0.77 | 0.83 | 1.00 | 1.01 | 0.99 | 0.98 | 0.97 | 0.92 |
+| sell ÷ buy orders, `1.2.d12` | 0.59 | 0.67 | 0.72 | 0.68 | 0.65 | 0.62 | 0.60 | 0.86 | 1.11 | 1.16 | 1.11 | 1.09 |
+
+- **Two windows are dear in all three books:** the 1836 start (about 1.5 against 0.96) and 1870–1890 (1.3–1.5 against 1.2–1.3). From about 1920–1930 the
+  mod's steel is as cheap as vanilla's or cheaper.
+- **1836:** F148, on the canon of 2026-09, found the world's steel demand and supply at vanilla's level there and named the input lift as the floor under the price: it took the
+  steel mill's break-even from 103% to 123% of base. A lower lift for steel would act on that window; by how much is not measured.
+- **1870–1890:** the likeliest reading is the gap before open hearth mills, when steel comes from t0 and t1 mills on thin margins. Not established: demand was not traced.
+- It does not say what a lift of 1.1 would do to these prices.
+
 ## F357 — `1.2.d11`: DEARER FACTORIES END THE HOARDS BUT COOL TOO FAR (WORLD GDP 0.81×, THREE RUNS AT 0.81 / 0.95 / 0.78); GROWTH ANSWERS COST MORE STRONGLY THAN F354 ASSUMED, AND MOST OF THE COST ENDS IN PRICES (2026-12-19; session `20261218_235607_g1153-1.2.d11-n3`, n = 3, 1836 → 1936.1.1, game 1.15.3)
 
 **The batch.** Arm: `{kind: config, config: config/mod_config.1.2.d11.json}` (sha256 `45eedc8b55562a92`): `1.2.d10` with `cost1` 1.5 → 2.25 on the
