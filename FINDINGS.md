@@ -30114,3 +30114,19 @@ every vanilla run. The elasticity: directional, the third such step. Section 5: 
 
 **What it does NOT say.** That × 1.2 on everything lands at 0.95: a cost on plantations and mines moves input prices, which this batch did not move
 by cost. Whether the old plants grow because of the cost (27 cases over three runs). Why run 2 ends 0.15 above the others.
+
+**Addendum (2026-12-19, the user's question): when technologies are learnt.** Yearly summaries' `technologies_held`; "the leaders" = GBR, USA, FRA,
+the German state, NET, BEL (UNL where formed); a technology counts in the first year at least half of them hold it. Left out: vulcanization (tech era 4
+in the mod, 3 in vanilla) and the three minted ones. d11 n = 3, d10 n = 2, vanilla 1.15.3 n = 8; medians of runs, ranges in brackets.
+
+| tech era | technologies | `1.2.d11` | `1.2.d10` | vanilla |
+|---|---|---|---|---|
+| 2, mean year | 38 | 1845.9 (1845.3–1845.9) | 1845.5 (1845.1–1845.9) | 1845.1 (1844.6–1845.5) |
+| 3, mean year | 40 | 1877.0 (1875.7–1878.8) | 1874.7 (1874.0–1875.3) | 1875.2 (1873.1–1876.2) |
+| 4, mean year (never = 1937) | 38 | 1911.8 (1906.2–1914.8) | 1904.0 (1902.3–1905.6) | 1909.3 (1906.4–1912.4) |
+| 5, held by half the leaders by 1936 | 23 | 11 (7–14) | 22 (21–23) | 11.5 (10–13) |
+| technologies held, the leaders' mean, 1900 / 1936 | 139 | 119 / 160 | 128 / 173 | 122 / 161 |
+
+The cooling delays technology little before about 1880 and by about eight years in tech era 4; the leaders hold in 1936 what `1.2.d10`'s held around
+1925. Against vanilla it is level or 2–3 years late. The gates of the top rungs, half the leaders: none of the three minted technologies in any d11 run (all three in one of
+d10's two), compression ignition in one of three (both of d10's), vulcanization 1931 against d10's 1913. Why it slows was not measured.
