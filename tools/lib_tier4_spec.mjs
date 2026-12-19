@@ -74,7 +74,7 @@ export function placementFaults(id, eras, gameEras) {
 //   The generator THROWS on any addition pegged to a technology that gates one of the industry's own secondary methods.
 
 export const N = 4;
-export const ERA_YEARS = [1836, 1875, 1905, 1940];   // the four anchors (BALANCE_FRAMEWORK §10.66); labels, not gates
+export const ERA_YEARS = [1836, 1875, 1905, 1940];   // the four old anchors (BALANCE_FRAMEWORK §10.66), withdrawn as targets (§10.162); labels, not gates
 
 // loc conventions the builder needs (schema, not data)
 export const LOC = { basename: 'zzz_pm_rehaul',

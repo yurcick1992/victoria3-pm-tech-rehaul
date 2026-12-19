@@ -15,6 +15,12 @@ const OBS = J('obsolescence.json');   // fill_obsolescence.mjs — the in-market
 D2raw.techsT = R.techsT; D2raw.jeT = R.jeT;   // sections report_data2.mjs does not emit yet
 const D2 = JSON.stringify(D2raw);
 let s = readFileSync('tools/testbed/ledger/ledger_template.html', 'utf8');
+// 2026-12-19: no research entries in the book (fill_research's jeT.none) → a note in place of each entry table, the table kept hidden for the script
+if (R.jeT?.none) for (const id of ['t-je-w', 't-je-s']) {
+  const t = `<table id="${id}" style="margin-top:10px"></table>`;
+  if (!s.includes(t)) { console.error('ANCHOR MISSING: ' + id); process.exit(1); }
+  s = s.replace(t, () => `<p class="dim">Not read: ${R.jeT.none}.</p><table id="${id}" hidden></table>`);
+}
 const rep = (re, val, label) => {
   if (!re.test(s)) { console.error('ANCHOR MISSING: ' + label); process.exit(1); }
   s = s.replace(re, () => val);

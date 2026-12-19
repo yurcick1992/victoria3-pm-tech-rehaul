@@ -158,6 +158,12 @@ function jeTags(dirs) {
 }
 const techsT = { totals, flat: { world: held(MOD, TT), tags: heldTags(MOD, TT) }, van: { world: held(VAN, TTV), tags: heldTags(VAN, TTV) } };
 const jeT = { world: je(MOD), tags: jeTags(MOD) };
+// 2026-12-19: a book with no `research_events` (every book since 1.2.d10, BALANCE_FRAMEWORK §10.159) has no journal entries to count. fill_assemble
+//   takes the two panels off the page and fill_verify excuses exactly them. A completion in the logs of such a book is a contradiction and stops.
+if (!JSON.parse(readFileSync(BOOK, 'utf8').replace(/^\uFEFF/, '')).research_events) {
+  if (Object.keys(jeT.world).length) throw new Error('fill_research.mjs: the book has no research_events, yet the runs completed entry stages');
+  jeT.none = 'the book has no research journal entries (§10.159)';
+}
 writeFileSync(join(DIR, 'research.json'), JSON.stringify({ techsT, jeT }));
 console.log('totals per tree|era:', Object.keys(totals).length, 'entries');
 for (const y of YEARS) if (techsT.flat.world[y]) {

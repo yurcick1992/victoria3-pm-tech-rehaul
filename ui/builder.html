@@ -638,7 +638,7 @@ const tlab = t => (t && t.era != null ? 'e' + t.era : 'T' + (t ? t.tier : '?'));
 // mod, so the sheet can never name a technology the game does not have.
 // ⚠ THE TWO ERAS ARE NOT THE SAME NUMBER and must never be conflated (THE ERA RULE, user-ruled 2026-09-13,
 // BALANCE_FRAMEWORK §10.78). A tier's `era` is its NARRATIVE era on the mod's ladder (0–3 on the four-rung
-// book, anchored 1836/1875/1905/1940 — `era_anchor_years` in the config; 0–5 on the retired six-rung one); a
+// book; its old anchor years 1836/1875/1905/1940, `era_anchor_years`, are labels since §10.162; 0–5 on the retired six-rung one); a
 // technology's era is its row in the GAME's five-era tree (mechanical: era base cost, the ahead-of-time penalty).
 // The book maps them through `era_game_era` (e0 ↔ 1, e1 ↔ 3, e2 ↔ 4, e3 ↔ 5; game era 2 rounds up to e1), so an
 // `e0` building on an `era 1` technology is correct, not a bug — which is exactly why this labels the

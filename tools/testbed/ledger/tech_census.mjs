@@ -9,8 +9,8 @@
 //   B. THE TECH MAJORS, individually: GBR USA NET BEL FRA PRU SWE and the upgraded NET and PRU (UNL, NGF, GER); a tag absent from a run is
 //      dropped for that run, never replaced (user, 2026-10-05). Mean technologies held, total and per tree, over the runs where it exists.
 //   C. THE TOP TEN INDEPENDENT COUNTRIES BY GDP that are NOT in B's list (no overlord), per run: their mean technologies held, and who they are.
-//   D. THE ANCHOR PRINCIPLE (CLAUDE.md §2.2): at 1875 / 1905 / the end, the share of game era 3 / 4 / 5 technologies held by the run's TECH LEADER
-//      (most technologies held) and by its third — "a technology leader should hold about half of that era's technologies at the anchor year".
+//   D. THE LEADER'S SHARE (a reading without an aim since 2026-12-19: the anchor years are withdrawn, BALANCE_FRAMEWORK §10.162): at 1875 / 1905 / the end, the share of game era 3 / 4 / 5 technologies held by the run's TECH LEADER
+//      (most technologies held) and by its third.
 //   E. RELIANCE ON THE RESEARCH ENTRIES, for B's countries: of the technologies acquired after the first summary, the share with at least one
 //      entry stage completed (a stage can only complete while the technology is unheld), and the entries' grants (stages × half the era base
 //      cost) as a share of the era base cost of those acquisitions. From the run's debug.log mirror (PMR_JE lines, display names; windowed
@@ -109,7 +109,7 @@ for (const a of arms) {
       const share = x => x ? x.held.filter(t => ids.includes(t)).length / ids.length : NaN; lead.push(share(rank[0])); third.push(share(rank[2])); }
     ((JOUT[a.label] ||= {}).anchors ||= []).push({ year: y === 9999 ? 'end' : y, endYear: y === 9999 ? a.R[0]?.lastYear : y, era, leader: med(lead), third: med(third) });
     return `${y === 9999 ? 'end' : y} game era ${era}: leader ${f1(100 * med(lead))}%, third ${f1(100 * med(third))}%`; });
-  console.log('D. anchor principle (median over runs; the aim is about half for the leader): ' + d.join(' · '));
+  console.log('D. the leader\'s share of a tier\'s technologies (median over runs; a reading, no aim, §10.162): ' + d.join(' · '));
   // E
   if (a.R.every(R => R.hasLog)) {
     const per = {}; let help = 0, acq = 0, grant = 0, cost = 0;

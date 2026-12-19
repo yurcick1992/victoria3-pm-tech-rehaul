@@ -230,31 +230,24 @@ row('Productive workers per head, shortlist', `<b>${x2(C.poolW)}</b>`, '—', re
 row('GDP per productive worker, world', `<b>${x2(ppwR)}</b>`, 'above 1×', fin(ppwR) && ppwR > 1 ? pill('ok', 'more per worker') : pill('warn', 'not above vanilla'));
 row('GDP of the shortlist', `<b>${x2(C.gdpP)}</b>`, '—', reading());
 
-// ================================================================ THE ANCHORS
-grp('Do the tiers arrive on time?', 'A tier is defined by its anchor year: the technology leader should then hold about half of its technologies.');
+// ================================================================ WHEN THE TIERS ARRIVE — plain readings since 2026-12-19: the tier anchor years are withdrawn (BALANCE_FRAMEWORK §10.162)
+grp('When do the tiers arrive?', 'Readings without an aim: research is vanilla’s, and no tier has a target year.');
 { const arm = TECH && TECH[Object.keys(TECH).find(k => !/vanilla/.test(k))], van = TECH?.vanilla;
   if (arm?.anchors && van?.anchors) {
     const tierOf = era => ({ 3: 1, 4: 2, 5: 3 })[era] ?? era;
     const lab = arm.anchors.map(a => `tier ${tierOf(a.era)} in ${a.year === 'end' ? (a.endYear ?? 'the end') : a.year}`).join(' · ');
-    const off = arm.anchors.filter(a => a.leader < 0.35 || a.leader > 0.65);
-    row(`Share of a tier’s technologies held by the technology leader at its anchor (${lab})`,
-      `<b>${arm.anchors.map(a => Math.round(100 * a.leader)).join(' · ')}%</b><br><span class="dim">vs ${van.anchors.map(a => Math.round(100 * a.leader)).join(' · ')}%</span>`, 'about half',
-      off.length ? pill('warn', off.map(a => 'tier ' + tierOf(a.era) + (a.leader < 0.35 ? ' late' : ' early')).join(', ')) : pill('ok', 'on the anchors'));
+    row(`Share of a tier’s technologies held by the technology leader (${lab})`,
+      `<b>${arm.anchors.map(a => Math.round(100 * a.leader)).join(' · ')}%</b><br><span class="dim">vs ${van.anchors.map(a => Math.round(100 * a.leader)).join(' · ')}%</span>`, '—', reading());
     const g = arm.majors?.GBR, gv = van.majors?.GBR;
     if (g && gv) { const q = g.held / gv.held;
       row('Technologies held by Britain at the end', `<b>${g.held.toFixed(0)} vs ${gv.held.toFixed(0)}</b>`, 'near vanilla’s',
         (Math.abs(q - 1) <= 0.1 ? pill('ok', 'near') : pill('warn', q < 1 ? 'behind' : 'ahead')) + note('military ' + g.military.toFixed(0) + ' vs ' + gv.military.toFixed(0))); }
-  } else notRead('Share of a tier’s technologies held by the technology leader at its anchor', 'about half', 'no tech.json'); }
-{ const ANCH = (CFG?.era_anchor_years && CFG.era_anchor_years.length >= NERA) ? CFG.era_anchor_years : [1836, 1875, 1905, 1940].slice(0, NERA);
-  const allowed = y => { let cur = 0; ANCH.forEach((a, e) => { if (a <= y) cur = e; }); const s = [cur]; if (cur + 1 < ANCH.length && ANCH[cur + 1] <= y + 5) s.push(cur + 1); return s; };
-  const majority = y => { const e = byEra(y), t = e.reduce((a, b) => a + b, 0); const ord = e.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]); const out = []; let acc = 0;
+  } else notRead('Share of a tier’s technologies held by the technology leader', '—', 'no tech.json'); }
+{ const majority = y => { const e = byEra(y), t = e.reduce((a, b) => a + b, 0); const ord = e.map((v, i) => [i, v]).sort((a, b) => b[1] - a[1]); const out = []; let acc = 0;
     for (const [i, v] of ord) { out.push(i); acc += v; if (acc > 0.5 * t) break; } return out; };
   const YS = [1900, 1920, Y].filter(y => EMP[y]);
-  const g7 = YS.map(y => { const f = majority(y), a = allowed(y), bad = f.filter(e => !a.includes(e)); return { f, a, ok: !bad.length, late: bad.length && bad.every(e => e < Math.min(...a)) }; });
-  const miss = g7.filter(r => !r.ok), cls = !miss.length ? 'ok' : miss.length === 1 ? 'warn' : 'bad';
   const tl = l => [...l].sort((a, b) => a - b).map(e => 't' + e).join('–');
-  row('Tiers holding half the tiered workers, ' + YS.join(' · '), `<b>${g7.map(r => tl(r.f)).join(' · ')}</b>`, g7.map(r => tl(r.a)).join(' · '),
-    pill(cls, !miss.length ? 'on the anchors' : miss.every(r => r.late) ? 'old tiers linger' : miss.every(r => !r.late) ? 'tiers arrive early' : 'off the anchors')); }
+  row('Tiers holding half the tiered workers, ' + YS.join(' · '), `<b>${YS.map(y => tl(majority(y))).join(' · ')}</b>`, '—', reading()); }
 
 // ================================================================ THE 1836 START (goal tier 2) AND BUILD HEALTH (goal tier 3), BALANCE_FRAMEWORK §10.145–146
 // Both silent when clean: one line each; what trips is listed under it. start.json from start_fidelity.mjs, health.json from health.mjs.
@@ -262,13 +255,13 @@ grp('Do the tiers arrive on time?', 'A tier is defined by its anchor year: the t
   const ST = JO('start.json'), HE = JO('health.json');
   grp('Does the 1836 start stay vanilla? Is the build healthy?', 'Goal tier 2’s 1836 start (its four measures by importance) and goal tier 3’s build-health register: each silent unless something trips, which then demands a fix, a new reference or a recorded acceptance (§10.146).');
   if (ST) { const trips = Object.values(ST).flat();
-    row('The 1836 start: world GDP 1837–1846, new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map',
-      `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>` + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
+    row('The 1836 start: world GDP 1837–1846, new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map' + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
+      `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>`,
       'no trip', trips.length ? pill('bad', 'tripped') : pill('ok', 'clean'));
   } else notRead('The 1836 start', 'no trip', 'no start.json');
   if (HE) { const v = Object.entries(HE).filter(([k]) => !['holdout', 'exclusions', 'rulings'].includes(k)).flatMap(([, x]) => x);
-    row('Build health: the army and the navy, every good, every building type, population, money, the map, technology, the error log, the dams (HEALTH_REGISTER.md)',
-      `<b>${v.length ? v.length + ' violation' + (v.length > 1 ? 's' : '') : 'no violation'}</b>` + (v.length ? dim(v.slice(0, 12).map(x => esc(x.id + ' ' + x.name + (x.item ? ' — ' + String(x.item).slice(0, 80) : ''))).join('<br>') + (v.length > 12 ? '<br>… ' + (v.length - 12) + ' more' : '')) : ''),
+    row('Build health: the army and the navy, every good, every building type, population, money, the map, technology, the error log, the dams (HEALTH_REGISTER.md)' + (v.length ? dim(v.slice(0, 12).map(x => esc(x.id + ' ' + x.name + (x.item ? ' — ' + String(x.item).slice(0, 80) : ''))).join('<br>') + (v.length > 12 ? '<br>… ' + (v.length - 12) + ' more' : '')) : ''),
+      `<b>${v.length ? v.length + ' violation' + (v.length > 1 ? 's' : '') : 'no violation'}</b>`,
       'no violation', v.length ? pill('bad', 'violated') : pill('ok', 'clean'));
   } else notRead('Build health', 'no violation', 'no health.json'); }
 

@@ -32,6 +32,9 @@ const html = readFileSync(REPORT, 'utf8');
 const NOBOOK = existsSync(join(DIR, 'no_book.json')) ? JSON.parse(readFileSync(join(DIR, 'no_book.json'), 'utf8')) : null;
 if (NOBOOK && !NOBOOK.reason) { console.error('no_book.json must give a reason'); process.exit(1); }
 const EXCUSED = new Set(NOBOOK ? M.tables.filter(t => t.bookOnly).map(t => t.id) : []);
+// 2026-12-19: a book with no research entries (§10.159) is excused from the two entry tables alone, on the same terms (fill_research's jeT.none)
+const NOENTRIES = existsSync(join(DIR, 'research.json')) ? JSON.parse(readFileSync(join(DIR, 'research.json'), 'utf8')).jeT?.none : null;
+if (NOENTRIES) for (const id of ['t-je-w', 't-je-s']) EXCUSED.add(id);
 const excusedMiss = [...EXCUSED].filter(id => { const at = html.indexOf(`<table id="${id}" hidden></table>`); return at < 0 || !/<p class="dim">Not read:/.test(html.slice(Math.max(0, at - 700), at)); });
 // HTML comments are MAINTAINER notes, not reader-facing prose: the template's own warning about
 // stale text names the batch it was written against, and flagging that would train everyone to
@@ -41,8 +44,9 @@ const visible = html.replace(/<!--[\s\S]*?-->/g, '');
 const fails = [], warns = [];
 const fail = (what, fix) => fails.push({ what, fix });
 const warn = (what) => warns.push(what);
-if (NOBOOK) { console.log(`  no book (no_book.json: ${NOBOOK.reason}) — excused, the panels of the mod's own tiers and research entries: ${[...EXCUSED].join(" ")}`);
-  for (const id of excusedMiss) fail(`table #${id} is excused only as a hidden table under a "Not read:" card`, "replace its card with the note (see no_book.json)"); }
+if (NOENTRIES) console.log(`  excused, the research-entry tables: ${NOENTRIES}`);
+if (NOBOOK) console.log(`  no book (no_book.json: ${NOBOOK.reason}) — excused, the panels of the mod's own tiers and research entries: ${[...EXCUSED].join(" ")}`);
+for (const id of excusedMiss) fail(`table #${id} is excused only as a hidden table under a "Not read:" card`, "replace its card with the note (see no_book.json)");
 
 // ---------------------------------------------------------------- 1. tokens ----
 for (const t of M.tokens) {
@@ -166,6 +170,8 @@ const CHECK = `(() => {
     const W = document.documentElement.clientWidth, wrap = document.querySelector('.wrap'); if (!wrap) return;
     const wr = wrap.getBoundingClientRect(), edge = Math.min(W, wr.right - parseFloat(getComputedStyle(wrap).paddingRight || 0));
     if (document.documentElement.scrollWidth > W + 1) out.push(label + ': the page scrolls sideways (' + document.documentElement.scrollWidth + ' px wide in a ' + W + ' px window)');
+    // 2026-12-19: the scorecard sits in a scrolling box, so the test below skips it; on a desktop width its verdict column must show without scrolling
+    const sc = document.querySelector('table.score'); if (sc && W >= 900) { const box = sc.parentElement; if (sc.getBoundingClientRect().width > box.clientWidth + 1) out.push(label + ': the scorecard is ' + Math.round(sc.getBoundingClientRect().width) + ' px wide in a ' + box.clientWidth + ' px box, its verdicts are cut off'); }
     const clipped = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { if (a.tagName.toLowerCase() === 'svg') return true; const cs = getComputedStyle(a); if (cs.overflowX !== 'visible' || cs.display === 'none') return true; } return false; };
     const crosses = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > edge + 1; };
     for (const e of wrap.querySelectorAll('*')) { if (!crosses(e) || clipped(e)) continue; if (e.parentElement && e.parentElement !== wrap && crosses(e.parentElement) && !clipped(e.parentElement)) continue;

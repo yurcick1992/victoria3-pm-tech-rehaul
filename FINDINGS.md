@@ -502,6 +502,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F354 | How large a cooling needs to be: over 29 centuries of seven 1.2 books, productive capital's growth in 1866–1906 goes with the end state (r 0.85 with the logarithm of world GDP, −0.97 with the world's U\* in 1913); 8 of 8 runs above 2.9% a year end with a leader's pool above 1 GDP, 1 of 21 below it; `1.2.d10` grows 3.4%; two cost changes slow growth with an elasticity of −0.95 and −1.39 to the programme's cost, which puts `cost1` × 1.27 at about 1.16× vanilla's world GDP and × 1.5 at about 1.00× (2026-12-18; no game time) | MEASURED correlation, the sizing an extrapolation; taken into `1.2.d11` (§10.160) |
 | F355 | Output per manufacturing worker, 1830s → 1930s: about ×4 in Britain and ×7 in the USA in reality (chained series; ×6 and ×11–12 per hour), ×2.8 in vanilla 1.15.3 (recipes and eight played centuries alike); the mod's t3 ÷ t1 is ×5.5 in goods and ×10.3 in value added at base prices (steel 26, explosives 22), its played worlds gain ×10–14 (2026-12-19; no game time) | MEASURED for the game; the real-world figures chained from web sources, the USA's soft; the bounds drawn from it are §10.161 |
 | F356 | Are steel (26×) and explosives (22×) right to stand above 20 in value added per worker, t3 ÷ t1? Best practice 1830s → 1930s at fixed prices: explosives about 20–25× (12–35), so plausible; steel about 15× (10–25), so not as a central figure; the cause in the recipes is the 1.2 input lift on the two thinnest t1 margins (a lift of 1.1 gives 17× for both) (2026-12-19; no game time) | web research on census and contemporary figures, best practice partly assumed; recipe side exact |
+| F357 | `1.2.d11` (every factory × 1.5 dearer), three centuries: the hoards are gone and no run is past the barrier, but the cooling overshoots (world GDP 0.81×, runs 0.81 / 0.95 / 0.78); growth answers a dearer programme with an elasticity of about −1.8, not F354's −0.95 to −1.39; most of the dearer cost ends in prices, not in payback; fertilizer collapses (2026-12-19; session `20261218_235607_g1153-1.2.d11-n3`, n = 3) | MEASURED; a size of about one fifth on every economic building proposed for the next book, not ruled |
 
 ---
 
@@ -30032,3 +30033,84 @@ mod's t1 steel method as such, Bessemer's, which is a process of the 1850s and l
 documentsrelati00treagoog); US census of 1860 and the Compendium of the Tenth Census (archive.org, manufacturesuni00integoog, compendiumoftent02unitrich); Abstract of
 the Census of Manufactures 1914 (cu31924030119972); Statistical Abstract 1937 (statisticalabstr37unitrich); US Bureau of Labor Statistics on merchant blast furnaces
 (fraser.stlouisfed.org, title 4056).
+
+## F357 — `1.2.d11`: DEARER FACTORIES END THE HOARDS BUT COOL TOO FAR (WORLD GDP 0.81×, THREE RUNS AT 0.81 / 0.95 / 0.78); GROWTH ANSWERS COST MORE STRONGLY THAN F354 ASSUMED, AND MOST OF THE COST ENDS IN PRICES (2026-12-19; session `20261218_235607_g1153-1.2.d11-n3`, n = 3, 1836 → 1936.1.1, game 1.15.3)
+
+**The batch.** Arm: `{kind: config, config: config/mod_config.1.2.d11.json}` (sha256 `45eedc8b55562a92`): `1.2.d10` with `cost1` 1.5 → 2.25 on the
+manufacturing rungs (§10.160). Three usable centuries, no crash, no resume. Reference: vanilla 1.15.3's eight. No vanilla arm beside it. The
+ledger: claude.ai/artifact/NZjtQSQooAM444VjbirxHT (and `REPORT.html` in the session).
+
+**1. The register** (`--consensus all`; no run past the barrier, so it equals the ruled form).
+
+| | run 1 | run 2 | run 3 | median | `1.2.d10` (n = 2) | vanilla | aim |
+|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla, the end | 0.81 | 0.95 | 0.78 | **0.81** | 1.34 | 1 | 0.90–1.00 |
+| the same in 1886 / 1916 | 0.86 / 0.73 | 0.95 / 0.87 | 0.86 / 0.77 | 0.86 / 0.77 | 1.18 / – | 1 | 1886: 0.79–1.01 |
+| worst ten-year pool ÷ GDP | 0.20 GBR | 0.10 USA | 0.31 NET | none past | 3.78, 3.01 | 3 of 8 past | under 1 |
+| U\* the world, 1913 · end | 64.2 · 52.2% | 61.1 · 48.6% | 63.1 · 51.7% | 63.1 · 51.7% | 43.4 · 30.8% | 53.2 · 36.6% | 60 · 50% |
+| U\* the USA | 42.5 · 14.8% | 20.4 · 23.4% | 43.0 · 37.5% | 42.5 · 23.4% | 1.0 · 0.6% | 28.4 · 2.1% | 25 · 15% |
+| U\* Britain | 39.2 · 5.7% | 19.4 · 1.6% | 24.7 · 3.4% | 24.7 · 3.4% | 1.5 · 1.4% | 15.5 · 2.0% | 10 · 5% |
+| U\* Germany | 72.7 · 69.3% (Prussia) | 53.4 · 31.2% | 58.3 · 31.9% | 58.3 · 31.9% | 1.5 · 0.3% | 50.4 · 10.5% | 20 · 20% |
+| industry prices 1935 ÷ 1900 | 0.91 | 0.89 | 0.83 | 0.89 | 0.82 | 0.94 | ≤ 0.75 |
+| T3 share of tiered workers | 23.5% | 22.8% | 16.2% | 22.8% | 27.7% | – | the more the better |
+| old plants kept over a decade | 120% | 177% | 102% | 120% | 93% | 126% | < 100%, shrinking |
+| loss | 14.98 | 12.89 | 11.83 | 13.44 | 19.28 | 13.74 | |
+
+The largest pool of a leader in 1936 is 0.09–0.11 of its GDP. Britain goes under 5% U\* only in 1935, 1930 and 1933 (vanilla's median 1922). Run 2
+is the one with a whole Germany and a surviving Company's India; run 3 has a whole Germany too and ends lowest, so the map does not explain
+the spread by itself.
+
+**2. Growth and cost.** Productive capital grew 2.08, 2.38 and 2.08% a year in 1866–1906 at `1.2.d10`'s costs, against 3.37 and 3.40
+(`capital_growth.mjs`). `cost1` × 1.5 on 55.3% of `1.2.d10`'s 1866–1906 programme makes that programme 27.7% dearer, so the elasticity is −1.8 on
+the runs' mean (−2.0 on the median), where F354 had −0.95 and −1.39 from two earlier steps. The points actually added in 1866–1906 halve
+(17.3 → 9.0 million, each book at its own costs).
+
+**3. Where the dearer cost went: into prices.** Payback in years, capital-weighted, realised prices, world, 1910s / 1930s:
+
+| | `1.2.d10` | `1.2.d11` | vanilla (4 runs) |
+|---|---|---|---|
+| factories | 10.8 / 12.2 | 13.3 / 12.5 | 10.6 / 9.7 |
+| crop farms, ranches, vineyards | 17.5 / 14.6 | 22.2 / 18.1 | 13.4 / 10.9 |
+| plantations | 6.8 / 5.5 | 7.7 / 6.6 | 5.2 / 4.0 |
+| logging and rubber | 5.5 / 4.0 | 6.8 / 5.4 | 6.1 / 5.4 |
+| mines, fishing, whaling, oil | 10.0 / 8.0 | 10.6 / 8.9 | 7.7 / 6.3 |
+
+A factory costs 50% more and takes 23% longer to repay in the 1910s and 2% longer in the 1930s. At base prices its payback rises 67% and 53%. So scarcer factories sell
+dearer, which is why the price aim moves away (0.82 → 0.89) when factories are made dear. Buildings whose cost did not move also repay
+more slowly: the poorer world pays less for their goods. Fastest types in the 1930s: rubber 2.9, oil 3.9, coffee 4.2, fishing 4.5, dye 5.2,
+opium and sugar 5.7, logging 5.8, whaling 6.0, tea 6.3 years.
+
+**4. Goal tiers 2 and 3, each trip with a proposed outcome.**
+- **The 1836 start, 12 trips, all new shortages 1836–45.** Porcelain in five markets (France, Prussia, Austria, the USA, Qing) and luxury clothes in
+  four (Russia, Japan, Brazil, Persia): §10.146's D1, the same markets as F353; proposed: fix with the luxury lines, not by cost. Austrian
+  dye (two runs of three), Russian luxury furniture (two of three, half the readings) and Qing iron (at the line): re-read on the next book.
+- **Build health, 3 violations of 31.** Fertilizer output 0.23× and levels 0.19× of vanilla's in 1936, below the line since 1906 and 1886: new with
+  this cost step (`1.2.d10` had none). In 1900 a plant took 26–37 years to repay in runs 1 and 2 against 12–16 in `1.2.d10`. Proposed: fix, through the smaller step;
+  its own lever if the next book still trips. Manufacturing is 46% of the ten largest economies' value added in 1936 (vanilla's runs
+  30–39%): proposed: re-read, its likeliest cause being the dearer factory goods. `1.2.d10`'s trips (construction sectors, railways) are gone.
+- **Input prices:** 242 problem market-years (242–246) against vanilla's 159.5 (133–213), every run above every vanilla run. Paper in Russia (46 a
+  run; vanilla 1.5) and Japan (43; 12.4), bought by the government administration, and explosives in the same two (28 and 20).
+- **Misplaced capital** 29.0% of the century's new capital (`1.2.d10` 24.5%), 33% inside the tiered industries. New plants below the best tier their
+  owner runs: 36.9%.
+- **Automation under shortage** (§10.140): Britain in 1930 / 1935 (U\* 9% and 1% on the median): the best method pays on 89% / 85% of eligible levels and
+  81% run one; vanilla's Britain 5% / 8%, with 90% / 88% running one. The check passes there (on `1.2.d6`, six runs: the best method paid on 10% of eligible levels
+  in the countries under 5% U\*).
+- **Technology** at vanilla's level: Britain 172 (168), the USA 163 (162). ⚠ Run 2's reading that a cooler world never reaches the last production
+  technologies was that run's alone: run 3 holds six of the eight, some of them in 3–7 countries.
+- **Supply ships:** Britain 12,469–23,680 available at the end (vanilla's median 18,377). Dams: no slot breach. Play time 0.94× of vanilla's, directional.
+
+**5. The size that would land (arithmetic, a proposal).** Interpolating world GDP in the logarithm of cost between `1.2.d10` (1.34×) and these runs
+(0.81× median, 0.85× mean), 0.95× falls at a factory `cost1` of about 2.0. The same 18–19% dearer programme spread over every economic building
+(85% of the programme: factories 55, plantations 13, deposits 11, crop farms 3, logging and rubber 2, gold 1) is a multiplier of about **1.2**
+over `1.2.d10`: factories `cost1` 1.8, farms and plantations 480, logging and rubber 240, every deposit rung × 1.2. U\* on that line would read
+about: the world 58% and 46%, the USA 27% and 19%, Britain 21% and 3%.
+
+**Predictions** (the schedule's). World GDP 1.00× (0.94–1.06): missed, below (one run of three inside). Growth 2.3–2.6%: missed, below (one of three inside). Barrier 0–1 of 3: met.
+No major above 1 GDP: met. U\* of the world: missed by 3 and 7 pp (predicted 60% and 45%); the USA and Britain less employed in 1913 than predicted. Paybacks up by somewhat less than
+half: missed, 23% and 2%. Industry prices 0.83–0.90: met. More capital in farms and deposits: farms and plantations 16.4 → 19.6% of the points, deposits 11.3 → 9.6%.
+
+**Confidence.** That the hoards are gone and that the book ends below the GDP aim on the median: high for these three runs; two of three lie under
+every vanilla run. The elasticity: directional, the third such step. Section 5: arithmetic between two books whose runs spread 0.17 and 0.26.
+
+**What it does NOT say.** That × 1.2 on everything lands at 0.95: a cost on plantations and mines moves input prices, which this batch did not move
+by cost. Whether the old plants grow because of the cost (27 cases over three runs). Why run 2 ends 0.15 above the others.

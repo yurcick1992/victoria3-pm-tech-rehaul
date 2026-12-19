@@ -230,6 +230,12 @@ zeroes, not nonsense.
 The gate was proven by deliberate breakage in each class (a stale string, an emptied const, an unfilled token, a renderer made to throw).
 Re-prove it the same way after changing the checker.
 
+**A book with no research entries** (every book since `1.2.d10`, §10.159; 2026-12-19): `fill_research.mjs` writes `jeT.none`, `fill_assemble.mjs`
+puts a "Not read" note in place of `t-je-w` and `t-je-s`, and the gate excuses exactly those two. Without the `none` the two empty tables fail it.
+
+**The scorecard's width** (2026-12-19): the scorecard sits in a scrolling box, which the right-edge test skips, so the gate also fails when the
+table is wider than its box at 1000 px. A list of trips belongs in the line's own cell, never in the number cell, which does not wrap.
+
 **An arm with no book of ours** (2026-11-28: vanilla + an overlay, first the profit-only method AI, FINDINGS F311). The mod's own tier and
 research-entry panels have nothing to read there; the manifest marks those eight tables `bookOnly` (`t-je-w`, `t-je-s`, `t-empb2`,
 `t-wempb2`, `t-obs`, `t-wobs`, `t-oldp`, `t-woldp`). After `fill_assemble`, run `node tools/testbed/ledger/fill_nobook.mjs <outDir>

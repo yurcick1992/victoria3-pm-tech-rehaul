@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-19 | the ledger's scorecard hid its verdict column behind a sideways scroll: the list of trips sat in the number cell, which never wraps | testbed | fixed 2026-12-19 | fill_scorecard.mjs (the list moved to the line's cell); fill_verify.mjs fails on a scorecard wider than its box at 1000 px, proven on the broken page |
 | 2026-12-18 | a stopped run sat for 10+ minutes in the observer's final log merge: a quadratic de-duplicate over 575k telemetry lines | testbed | fixed 2026-12-18 | run_observer.ps1 V3TB harvest: List.Contains -> a HashSet beside the ordered List |
 | 2026-12-13 | the charter refresh named the Russo-Baltic Wagon Factory `baltic_wagon_factory`: the company parser stopped at a hyphen | build/emitters | fixed 2026-12-18 | emit_companies.mjs openerRe takes `-`; the refresh checks its company keys against an independent read and throws |
 | 2026-12-12 | the Russian literature bars' rewritten conditions kept vanilla's hand-written tooltip lines, naming the t0 academy and a 50% share the mod dropped | build/emitters | live | emit_vanilla_refs.mjs rlitBarLoc; TIER_REFERENCE_AUDIT A79 |
@@ -156,6 +157,13 @@ appended oldest first after the July ones); no entry's text changed.
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
 
 ---
+
+## 2026-12-19 — the ledger's scorecard hid its verdict column behind a sideways scroll
+
+**Symptom.** `1.2.d11`'s report passed the gate, yet its scorecard was 1070 px wide in a 926 px box: the verdicts were cut off until one scrolled.
+**Cause.** The 1836-start and build-health rows listed what tripped inside the number cell, whose CSS is `white-space: nowrap`; the gate's right-edge
+test skips anything inside a scrolling box. Reports since 2026-12-08 with trips are likely affected (`1.2.d6`'s was not re-checked).
+**Fix.** The lists moved into the line's own cell; the gate measures the scorecard against its box at 1000 px (it failed on the broken page, passes now).
 
 ## 2026-12-18 — a stopped run sat for 10+ minutes in the observer's final log merge
 
