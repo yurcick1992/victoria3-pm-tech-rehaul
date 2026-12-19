@@ -7987,7 +7987,8 @@ On F360's arithmetic 0.91–1.01× world GDP.
 The programme is about 12.5% dearer than `1.2.d12`'s, as §10.160.4's was: 0.91–1.01× world GDP on F360's arithmetic.
 **Built:** `make_book12.mjs --cost1 2.1 --agri-cost 480 --plantation-cost 550 --logging-cost 275 --oil-cost 275` (the deposit cost level at its default 1), then the recorded chain; sha256
 `67eeeda0c4eb8d4b`, tree twin `f70d2d19dba7707c`. With the new flags absent the generator reproduces `1.2.d12` with no difference outside the records; against `1.2.d12` the field diff is 93 `building_cost` and 11
-`building_required_construction` values and nothing else. Every check of the build passes. Deployed on 2026-12-19 from the alternate build `mod_d13` (no telemetry). Not canon, no batch asked for.
+`building_required_construction` values and nothing else. Every check of the build passes. Deployed on 2026-12-19 from the alternate build `mod_d13` (no telemetry). Not canon.
+**Measured next** (the user, 2026-12-19: *"Proceed with n=4 on the 1.2.d13"*): a fixed n = 4, `tools/testbed/schedules/g1153_d13_n4.json`.
 
 ## 10.161 — History bounds the ladder: tier 3 against tier 1 (2026-12-19)
 
