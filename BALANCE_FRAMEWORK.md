@@ -127,7 +127,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
 | 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured; succeeded the same day by `1.2.d10` (§10.159) | here |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352's syntax probe, not measured | here |
-| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18; measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says); .3 (2026-12-19, the user) the universal × 1.2 over `1.2.d10` on every economic building built as `1.2.d12` (`05109ed2`), measured by F360 (n = 3: world GDP 1.16×, none past the barrier, hoards above 1 GDP in the last years: too little); .4 about × 1.15 more proposed, crop farms left at 480, not ruled | here |
+| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18; measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says); .3 (2026-12-19, the user) the universal × 1.2 over `1.2.d10` on every economic building built as `1.2.d12` (`05109ed2`), measured by F360 (n = 3: world GDP 1.16×, none past the barrier, hoards above 1 GDP in the last years: too little); .4 about × 1.15 more proposed, crop farms left at 480; .5 (2026-12-19, the user) the same in rounder numbers built as `1.2.d13` (`67eeeda0`) and deployed for the user's playtest, not measured | here |
 | 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); both stay as they are, unlikely to be revisited in the current config family (the user, 2026-12-19, after F358: dear early steel costs little) | here |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 | here |
 | 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open | here |
@@ -7967,6 +7967,27 @@ January 1936 in every run; the world's U\* 58% in 1913 and 41% at the end, the U
 **Proposed for the next book, not ruled (Claude's):** about **× 1.15 on top of `1.2.d12`** (× 1.38 over `1.2.d10`): factories `cost1` 2.07, plantations 552, logging and rubber 276, every
 deposit rung × 1.15, with crop farms, ranches and vineyards left at 480: they repay in 19–25 years already, and dear farms are the likeliest reason small economies have no companies (F360 §5).
 On F360's arithmetic 0.91–1.01× world GDP.
+
+### 10.160.5 — `1.2.d13`: the same step in rounder numbers, for a playtest (the user, 2026-12-19)
+
+*"Make numbers a bit more round (discuss if necessary) and build it as 1.2.d13 and deploy, I'll playtest."* The rounding is Claude's:
+
+| buildings | `1.2.d12` | §10.160.4's × 1.15 | `1.2.d13` |
+|---|---|---|---|
+| factories, the art academy (`cost1`) | 1.8 | 2.07 | **2.1** |
+| of an 800-point industry, t0 / t1 / t2 / t3 | 655 / 1,440 / 3,168 / 6,970 | | 764 / 1,680 / 3,696 / 8,131 |
+| crafts | 49 | 56 | 57 |
+| the nine plantations | 480 | 552 | **550** |
+| crop farms, ranches, vineyards | 480 | 480 | 480 |
+| logging, rubber | 240 | 276 | **275** |
+| the five mines and gold, by rung | 360 / 360 / 468 / 608 | 414 / 414 / 538 / 699 | **400 / 400 / 520 / 676** (vanilla's 400, and the 1.3 step) |
+| fishing, whaling | 180 / 180 / 234 | 207 / 207 / 269 | **200 / 200 / 260** (vanilla's 200, and the 1.3 step) |
+| oil | 240 / 240 | 276 / 276 | **275 / 275** |
+
+The programme is about 12.5% dearer than `1.2.d12`'s, as §10.160.4's was: 0.91–1.01× world GDP on F360's arithmetic.
+**Built:** `make_book12.mjs --cost1 2.1 --agri-cost 480 --plantation-cost 550 --logging-cost 275 --oil-cost 275` (the deposit cost level at its default 1), then the recorded chain; sha256
+`67eeeda0c4eb8d4b`, tree twin `f70d2d19dba7707c`. With the new flags absent the generator reproduces `1.2.d12` with no difference outside the records; against `1.2.d12` the field diff is 93 `building_cost` and 11
+`building_required_construction` values and nothing else. Every check of the build passes. Deployed on 2026-12-19 from the alternate build `mod_d13` (no telemetry). Not canon, no batch asked for.
 
 ## 10.161 — History bounds the ladder: tier 3 against tier 1 (2026-12-19)
 
