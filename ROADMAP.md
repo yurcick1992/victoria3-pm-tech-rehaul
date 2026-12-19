@@ -241,13 +241,59 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
   inventory.
 - **Much later:** play time.
 - **The pre-release phase:**
+  - the localization pass over everything in 1.2 (the user, 2026-12-19; "The localization pass: the plan", below), before the public texts;
   - the five public texts;
   - `KNOWN_ISSUES.md` rewritten;
-  - each small item tagged FOR 1.2 ruled in or out: the research labels' languages, the tropical entries' text, the tooltip check,
+  - each small item tagged FOR 1.2 ruled in or out: the research labels' languages (gone with the research entries, §10.159), the tropical entries' text, the tooltip check,
     Pumping Engines' text and icon, concluded entries out of the journal list, the script performance audit,
     the mandated looms, the university entries;
   - the misplaced-capital AI-value pass (§10.121.2), if it fits.
 - **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
+
+### The localization pass: the plan (2026-12-19) — pre-release, not started
+
+The user, asked whether the deposit rungs' new names should be translated: *"not yet. Plan a localization pass on everything in 1.2 pre-release,
+record this plan."* That the pass covers everything in mod 1.2 and runs before the release is the user's; the steps and defaults below are Claude's
+proposal. It supersedes, for 1.2, the 1.0 stance of leaving translations to pull requests (POLISH_1_0 playtest row 6).
+
+**What is English today** (counted on the build of `1.2.d13`, 2026-12-19: our texts whose German line equals the English one; every other
+language reads the same). 1,988 of the mod's 2,623 text keys, about 35,200 words a language, but the sentences repeat per dam site:
+
+| text | keys | to translate once |
+|---|---|---|
+| hydro dams (`emit_dams.mjs`): surveys, decisions, journal entries, tooltips, traits, building names | 1,862 | 49 sentence patterns, about 1,250 words, fewer once the optional clauses are separate; and 122 site names |
+| tiered deposits (`build.ps1`, `$groundNames`) | 98 | 34 rung names (mines share four words) |
+| minted technologies and methods, Pumping Engines, Compound Engines, the diesel irrigation step, the crafts group, "Great Works", the "crafts excluded" counters, one literature bar | 28 | about 150 words |
+
+So roughly 1,500 words and the site names, in ten languages. Not in the count, because the rest of the line is translated: "Tier N." and
+"craft", which head every tiered building's name in every language. "Recipe BE" is a debug build's only.
+
+**When.** After the last change to player text (State Assets merged, the Pumping Engines description, each small FOR 1.2 text item ruled) and with no batch
+playing, since it edits emitters; before the release build and the five public texts. Translating earlier means translating twice.
+
+**Steps.**
+1. **An audit tool**, `tools/loc_audit.mjs`: lists every text of a build still English in each language, by emitter, distinct texts beside keys. The
+   table above came from a throwaway script with this logic. It opens the pass and closes it: what stays English is a list the user has seen.
+2. **English first.** One read of all our English texts on a release build, so that a wrong sentence is not translated ten times.
+3. **Tables, not code.** The translations live in `config/localization/<language>.json`, each entry with the English it was made from. The emitters
+   (`build.ps1`, `emit_dams`, `emit_techs`, `emit_agri_steps`, `emit_building_groups`, `emit_vanilla_refs`, and any that has joined since)
+   look a text up there and fall back to English. Patterns carry named slots (site, state, building, number), so the 122 sites need no 122 translations.
+4. **Vanilla's words where vanilla has them:** bureaucracy, construction points, arable land, "survey", "level", and each building's name come from the
+   game's own files in that language, by reference (`$key$`) or by reading how vanilla words it. A glossary per language is written first.
+5. **Translate**, language by language, drafted by Claude. Site names stand alone in their slot ("Dam site: X"), never inside a phrase that would
+   need a case ending or an article (Russian, Polish, Turkish, German); real river names take the language's own form, generic words (Dams, Schemes,
+   Gorges) are translated.
+6. **Guards in the build:** each translation has the same slots, `$keys$`, `[functions]` and `#formatting#!` as its English; no ASCII apostrophe (French
+   above all); a translation whose English has changed since is reported stale, falls back to English, and stops a release build. Each guard is
+   proven by breaking it on purpose.
+7. **Look at it in the game** in three languages that fail differently (proposed: Russian, German, Simplified Chinese): the building list, a
+   dam survey from decision to finish, the technology tree, a company's tooltip; `error.log` read for text errors; overlong names shortened.
+8. **Say what it is in public:** the change note and KNOWN_ISSUES name the translations as machine-drafted and ask for corrections by pull request.
+
+**Not in the pass:** the Workshop page, the change notes, the launcher description and the README stay English; logging and the balance editor too.
+
+**The user's to decide when it starts** (default in brackets): all ten languages or fewer (all ten); whether "Tier N." and "craft" are translated
+(yes, in the same tables); whether site names are translated or stay in English (as in step 5); which languages the user can read and check.
 
 ---
 
