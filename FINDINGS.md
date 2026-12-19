@@ -504,6 +504,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F356 | Are steel (26×) and explosives (22×) right to stand above 20 in value added per worker, t3 ÷ t1? Best practice 1830s → 1930s at fixed prices: explosives about 20–25× (12–35), so plausible; steel about 15× (10–25), so not as a central figure; the cause in the recipes is the 1.2 input lift on the two thinnest t1 margins (a lift of 1.1 gives 17× for both) (2026-12-19; no game time) | web research on census and contemporary figures, best practice partly assumed; recipe side exact |
 | F357 | `1.2.d11` (every factory × 1.5 dearer), three centuries: the hoards are gone and no run is past the barrier, but the cooling overshoots (world GDP 0.81×, runs 0.81 / 0.95 / 0.78); growth answers a dearer programme with an elasticity of about −1.8, not F354's −0.95 to −1.39; most of the dearer cost ends in prices, not in payback; fertilizer collapses (2026-12-19; session `20261218_235607_g1153-1.2.d11-n3`, n = 3) | MEASURED; a size of about one fifth on every economic building proposed for the next book, not ruled |
 | F358 | Do early steel consumers suffer (1836–1860)? A little, and it does not distort the world: the mod's steel is 0.07–0.13 × base dearer than vanilla's in the producing majors; +0.10 makes engines 0.06 dearer, railways 3.4 points and engine works 6.2 points less staffed, with no effect found on railways built; the world makes about as many engines as vanilla (2026-12-19; no game time; 41 mod and 16 vanilla runs) | MEASURED, observational: the steel price is not assigned at random |
+| F359 | The majors lack neither small arms nor army strength: in `1.2.d10`–`d12` the five majors but Austria never see small arms under half of orders in 1837–1935, the price near base to 1870 and under it after; the six majors' army strength is 0.97–1.04× vanilla's in 1850–80 and 1.08–1.26× in 1920–35; Austria is far weaker from 1890 because it loses its lands, Russia 0.65× from 1920 (2026-12-19; no game time; n = 6–7 against 8) | MEASURED; strength is a proxy, the game's power projection is not in the saves |
 
 ---
 
@@ -30216,3 +30217,43 @@ engine works' (−1 to −7, Prussia −18). An input lift of 1.1 on steel would
 which biases the harm towards zero. Low on GDP.
 
 **What it does NOT say.** Anything after 1860 (F356's addendum: steel is dear again in 1870–1890). Why rifle plants are not built, or why railways are less staffed in the USA and the Netherlands. What a lower lift would do in play.
+
+## F359 — THE MAJORS LACK NEITHER SMALL ARMS NOR ARMY STRENGTH, SO THE FEW RIFLE PLANTS DO NO VISIBLE HARM (2026-12-19; no game time; 1837–1935; `1.2.d10`–`d12` n = 7, 6 from 1920; `1.2.d6` n = 6; vanilla 1.15.3 n = 8)
+
+**The question** (the user, §10.164): do the majors run short of small arms, or project much less army power, now that the AI builds almost no rifle plants before 1860 (F358)?
+
+**1. Small arms: no deficit.** Telemetry's yearly market lines, medians of runs, `1.2.d10`–`d12` / vanilla.
+
+| sell ÷ buy orders | 1850 | 1860 | 1870 | 1880 | 1900 | 1935 |
+|---|---|---|---|---|---|---|
+| Britain | 0.96 / 1.12 | 0.95 / 1.20 | 0.93 / 1.25 | 1.16 / 1.30 | 1.17 / 1.38 | 1.80 / 1.47 |
+| France | 0.89 / 1.28 | 0.89 / 1.12 | 1.02 / 1.04 | 1.04 / 1.33 | 1.28 / 1.25 | 1.60 / 1.47 |
+| USA | 0.89 / 1.39 | 0.94 / 1.27 | 0.97 / 1.23 | 0.99 / 1.32 | 1.02 / 1.43 | 1.56 / 1.53 |
+| Prussia, Germany | 1.11 / 1.32 | 1.01 / 1.39 | 1.11 / 1.41 | 1.30 / 1.42 | 1.21 / 1.26 | 1.70 / 1.38 |
+| Russia | 0.93 / 0.86 | 0.82 / 0.85 | 1.00 / 1.29 | 1.13 / 1.40 | 1.15 / 1.43 | 1.49 / 1.46 |
+
+- Market-years with under half of orders supplied: none in these five (vanilla 0 to 3.8%). Under three quarters: 0.9–7.3% (vanilla 0.4–6.2%).
+- The market is tighter than vanilla's to about 1880: the price stands near base (0.92–1.16 in 1850–70) where vanilla's is mostly 0.7–0.9. From 1930 it is cheaper than vanilla's in most.
+- Austria's market does read short after 1900 (21.5% of its market-years under half; `1.2.d6` 20.1%, vanilla 7.0%), on orders of 5 to 46 a week: a remnant, below.
+
+**2. Army strength.** Proxy: Σ battalions × (offence + defence) ÷ 2 of the unit type, from the save summaries. Ratio to vanilla's median, `1.2.d10`–`d12` (range over runs).
+
+| | vanilla's own runs, all years | 1850 | 1860 | 1870 | 1880 | 1900 | 1920 | 1935 |
+|---|---|---|---|---|---|---|---|---|
+| the six together | 0.73–1.37 | 0.97 | 1.04 | 1.01 | 1.04 | 1.12 | 1.08 | 1.26 |
+| Britain | 0.60–1.60 | 1.49 | 1.37 | 1.13 | 1.38 | 1.51 | 1.41 | 2.23 |
+| France | 0.61–1.79 | 0.94 | 0.90 | 0.90 | 0.91 | 0.97 | 0.98 | 1.39 |
+| USA | 0.06–1.84 | 1.13 | 1.35 | 1.04 | 1.15 | 1.14 | 1.61 | 1.27 |
+| Prussia, Germany | 0.20–2.88 | 0.87 | 0.72 | 0.76 | 1.03 | 1.13 | 1.56 | 1.00 |
+| Russia | 0.61–1.74 | 1.05 | 1.21 | 1.05 | 1.05 | 0.93 | 0.65 | 0.65 |
+| Austria | 0.14–1.93 | 0.70 | 0.65 | 0.77 | 0.60 | 0.27 | 0.19 | 0.22 |
+
+- Strength per battalion is vanilla's in every major but the Austrian remnant (28–35 a battalion in Britain, the USA and Germany), so the armies are not held back to older unit types.
+- **Austria** loses its lands: in 1901 its population runs 0–78 million over the runs, median 13, against vanilla's 12–49, median 37. `1.2.d6`, without Kuromi's AI, falls the same way. Its small arms were
+  supplied until then (0.97–1.12 in 1850–60), so rifles are not the cause.
+- **Russia** is behind from 1920 in an economy far smaller than vanilla's (GDP £30–174m against £67–405m in 1935).
+- Beyond the majors the world's armies are smaller: world battalions 0.84× in 1850 and 0.81× in 1935 (`1.2.d6` 0.96 and 0.90). Not followed here.
+
+**Confidence.** High on small arms. Moderate on strength: a proxy without technology bonuses, generals, experience or manpower; the save summaries do not carry the game's own power projection.
+
+**What it does NOT say.** Why rifle plants are not built. Why Austria breaks up more often. Anything about minors.

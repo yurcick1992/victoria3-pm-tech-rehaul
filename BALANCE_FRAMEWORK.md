@@ -131,6 +131,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); both stay as they are, unlikely to be revisited in the current config family (the user, 2026-12-19, after F358: dear early steel costs little) | here |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 | here |
 | 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open | here |
+| 10.164 | the AI's choices since Kuromi's merge are expected to work: the a priori assumption is that they are better than vanilla's or than ours would be under tighter control; an odd choice is looked into when it does harm (exceptions: his mistakes, a poor fit with the tiers). First use: the few rifle plants are ignored, since the majors lack neither small arms nor army strength (F359) | in force | here |
 
 ---
 
@@ -8038,3 +8039,14 @@ the names as ruled"*; on the brackets: *"Drop the method in brackets, that's OK.
    which are vanilla's: diesel pumps are not what took mines to 8,000 ft, nor combustion engines what made wells deep.
 4. **Open:** translations. Today's names reuse vanilla's words in all 11 languages; these are new words, so English everywhere or translated by us.
 5. **Not built.** The names are written by `build.ps1`, so after the running batch (CLAUDE.md §5.1 rule 7).
+
+## 10.164 — The AI's choices are expected to work (2026-12-19)
+
+The user, on F358's few rifle plants: *"If we don't observe small arms deficits or much lower army power projection in minors (pls check both), we can ignore what's going on with rifles. Since Kuromi
+integration, we have a bit looser control over AI choices, but we generally expect that the choices themselves are better than vanilla or than what we would do ourselves having better control.
+Exceptions are possible (Kuromi mistakes, poor fit with our tiering in some details), but the a priori approach is to expect that shit works."* And at once: *"in majors, of course, not in minors"*.
+
+1. **In force:** a choice of the merged AI that merely differs from vanilla's is not a defect and not a task. It is looked into when an outcome is harmed: a shortage, an army or a navy much weaker, an
+   economy stalling.
+2. **The exceptions to look for:** a mistake of Kuromi's, and a detail of his AI that does not fit the tiers.
+3. **Rifles: ignored.** F359 checked both conditions on the majors: no small arms deficit, and the six majors' armies together are as strong as vanilla's.
