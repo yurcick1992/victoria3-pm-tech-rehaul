@@ -543,6 +543,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says); .1 (2026-12-19) no construction a no-brainer but gold, oil and rubber; the user's `cost1` is one multiplier on every economic building, for the next cost change; .2 about 1.2 over `1.2.d10` on every economic building proposed; .3 (2026-12-19, the user) the universal × 1.2 over `1.2.d10` on every economic building built as `1.2.d12` (`05109ed2`), a fixed n = 3, playing |
 | 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); a steel input lift of 1.1 (17) proposed, not ruled |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 |
+| 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open |
 
 ---
 
@@ -1405,6 +1406,7 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
   building is named by its tier span and building alone with one break-even per main method (`Tier 1-2. Paper Mills. Recipe BE 63%/47%`). Every main
   production-method group is titled "Base" (vanilla's own `$pm_base$`). Without the break-even: a rung's short name `<key>_pmr_short` names its
   method (research entries); a building's `<key>_pmr_bname` names the building, a merged host by its span (company and throughput modifiers, GAME_UPDATE_1_15 U76).
+  The tiered deposits are to be named by the ground they reach, without the method ("Tier 2. Deep Coal Mines"; §10.163, ruled, not built).
 - **The 1836 start** is converted by `tools/convert_history.ps1`; a book's manual overrides live in the file its `start_exceptions_file` names
   (`force_tier`, `force_industry_tier`, `remove`, optional `owner`, naming rungs by `era`). The canon names `config/start_exceptions.vanilla.json`, an
   EMPTY rule set — its start is vanilla's, converted; the 22-rule `config/start_exceptions.json` is the six-rung book's; `config/start_baseline.json`'s `unmapped` list is the patch-drift alarm.

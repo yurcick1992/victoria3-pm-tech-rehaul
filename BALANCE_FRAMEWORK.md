@@ -130,6 +130,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18; measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says); .3 (2026-12-19, the user) the universal × 1.2 over `1.2.d10` on every economic building built as `1.2.d12` (`05109ed2`), a fixed n = 3, playing | here |
 | 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); a steel input lift of 1.1 (17) proposed, not ruled | here |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 | here |
+| 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open | here |
 
 ---
 
@@ -8002,3 +8003,34 @@ The user: *"The old anchors are simply wrong once we've declared tech rework obs
      `wage_pct` / `target_be`, which the build never emits as balance; left as they are, so every recorded book still regenerates;
    - **two lines of the ledger's scorecard grade on them** (the leader's share of a tier's technologies; the tiers holding half the tiered workers):
      plain readings without a verdict since 2026-12-19, after the `1.2.d11` batch and before its report was filled.
+
+## 10.163 — The deposit rungs are named by the ground they reach (2026-12-19)
+
+The user: *"I want to add renaming the mine and other tiered extraction tiers to something that explains the narration behind it (basically it's not
+steam trawling fishing wharves now, it's "deep water fishing", or whatever. Same for mining)."* Asked whether each word was used for what our tiers
+are, given the technologies that gate them, Claude's first set was checked and half of it replaced. On the second set: *"Use Pumped and Modern, record
+the names as ruled"*; on the brackets: *"Drop the method in brackets, that's OK."*
+
+| | t0 | t1 | t2 | t3 |
+|---|---|---|---|---|
+| the five mines, gold | Shallow | Pumped | Deep | Deep-Level |
+| fishing | Inshore | Deep-Sea | Distant-Water | – |
+| whaling | Shore | Deep-Sea | Modern | – |
+| oil wells | – | Shallow | Deep | – |
+
+1. **The method's name in brackets goes** from these buildings' names ("Tier 2. Deep Coal Mines"). The methods' own names, the keys and "Tier N." stay.
+   Factory rungs keep their brackets.
+2. **Why these words** (web-read 2026-12-19, mostly search summaries; the Durham page was read itself):
+   - **Shallow, Pumped:** a history of British coal mining has early supplies from "shallow mines above the level of free-drainage"; the atmospheric
+     engine drained the ground below it. Not "Surface": the t0 mines are gated by Shaft Mining. "Pumped" is a description, not a period term.
+   - **Deep, Deep-Level:** Monkwearmouth was about 1,580 ft deep in 1834 and 1,720 ft in 1846; "deep-level" was the Rand's word by 1902 for ground beyond
+     the older mines' reach. Not "Ultra-Deep": no period use was found.
+   - **Deep-Sea is the sailing fleets' word** (the North Sea smacks, the Mission to Deep Sea Fishermen of 1881, Nantucket's whalers), so it is t1's and not
+     the steam fleets'. Steam trawlers reached the Faroes and Iceland in the 1890s: Distant-Water (the term itself confirmed only for later decades).
+   - **Modern:** whaling historians' name for the steam catcher and harpoon cannon. The catchers worked from shore stations; their new ground was new prey,
+     the rorquals sail could not take.
+   - **Oil:** Drake's well of 1859 was 69.5 ft; typical Oklahoma, Kansas and north Texas wells of 1906–10 about 2,500 ft.
+3. **Known misfits, accepted with the names:** sulfur (the one figure found puts Sicilian shafts at 50–150 ft, so "Deep" is relative there); and the gates,
+   which are vanilla's: diesel pumps are not what took mines to 8,000 ft, nor combustion engines what made wells deep.
+4. **Open:** translations. Today's names reuse vanilla's words in all 11 languages; these are new words, so English everywhere or translated by us.
+5. **Not built.** The names are written by `build.ps1`, so after the running batch (CLAUDE.md §5.1 rule 7).
