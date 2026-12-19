@@ -132,6 +132,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 | here |
 | 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open | here |
 | 10.164 | the AI's choices since Kuromi's merge are expected to work: the a priori assumption is that they are better than vanilla's or than ours would be under tighter control; an odd choice is looked into when it does harm (exceptions: his mistakes, a poor fit with the tiers). First use: the few rifle plants are ignored, since the majors lack neither small arms nor army strength (F359) | in force | here |
+| 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force | here |
 
 ---
 
@@ -8050,3 +8051,12 @@ Exceptions are possible (Kuromi mistakes, poor fit with our tiering in some deta
    economy stalling.
 2. **The exceptions to look for:** a mistake of Kuromi's, and a detail of his AI that does not fit the tiers.
 3. **Rifles: ignored.** F359 checked both conditions on the majors: no small arms deficit, and the six majors' armies together are as strong as vanilla's.
+
+## 10.165 — Austria's weirdness is not investigated (2026-12-19)
+
+The user, on F359's reading of Austria: *"Austria is extremely variable in both vanilla and any mod configs, as it can lose or gain territory (and if it gets too much it can become germany and possibly get lost in
+tracking on tag change), it can absorb subjects or have a ton, it's just very geographic. We won't dive into anything if "Austria looks weird" is the point to investigate: it will keep being weird."*
+
+1. **In force:** an odd Austrian reading (army, GDP, market, population) is neither a defect nor a task, and is not offered as a follow-up.
+2. **In a reading over the majors** Austria may stand in the table, but no conclusion rests on it.
+3. **Tracking:** a reader that follows Austria's own tags (AUS, HBG) loses it when it forms Germany, so a missing or tiny Austria may be an Austria that grew.

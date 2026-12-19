@@ -545,6 +545,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 |
 | 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force, for mod 1.2; not built; translations open |
 | 10.164 | the AI's choices since Kuromi's merge are expected to work: the a priori assumption is that they are better than vanilla's or than ours would be under tighter control; an odd choice is looked into when it does harm (exceptions: his mistakes, a poor fit with the tiers). First use: the few rifle plants are ignored, since the majors lack neither small arms nor army strength (F359) | in force |
+| 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force |
 
 ---
 

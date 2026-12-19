@@ -30249,7 +30249,8 @@ which biases the harm towards zero. Low on GDP.
 | Austria | 0.14–1.93 | 0.70 | 0.65 | 0.77 | 0.60 | 0.27 | 0.19 | 0.22 |
 
 - Strength per battalion is vanilla's in every major but the Austrian remnant (28–35 a battalion in Britain, the USA and Germany), so the armies are not held back to older unit types.
-- **Austria** loses its lands: in 1901 its population runs 0–78 million over the runs, median 13, against vanilla's 12–49, median 37. `1.2.d6`, without Kuromi's AI, falls the same way. Its small arms were
+- **Austria** is read as it stands and nothing rests on it (§10.165: its size is geographic and extremely variable in vanilla and the mod alike; this reading follows the tags AUS and HBG, so an Austria
+  that became Germany is lost here). In most runs it loses lands: in 1901 its population runs 0–78 million over the runs, median 13, against vanilla's 12–49, median 37. `1.2.d6`, without Kuromi's AI, falls the same way. Its small arms were
   supplied until then (0.97–1.12 in 1850–60), so rifles are not the cause.
 - **Russia** is behind from 1920 in an economy far smaller than vanilla's (GDP £30–174m against £67–405m in 1935).
 - Beyond the majors the world's armies are smaller: world battalions 0.84× in 1850 and 0.81× in 1935 (`1.2.d6` 0.96 and 0.90). Not followed here.
