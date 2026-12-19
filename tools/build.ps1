@@ -630,6 +630,34 @@ $vanEn = Read-VanillaLoc 'english'
 foreach ($k in $vanKeys.Keys) { if (-not $vanEn.ContainsKey($k)) { throw "vanilla English loc has no '$k' - the translated building names cannot be built (game patch?)" } }
 # "<vanilla building> (<vanilla method>)": the building as a per-language token, the method as a reference to its own vanilla key (we never
 # override a vanilla method's loc key). The config's English `name` must be exactly that, or the rung is not what the translation says.
+# ⭐ A TIERED DEPOSIT RUNG IS NAMED BY THE GROUND (OR THE PREY) IT REACHES, never by its machine, and without the method in brackets
+#   (BALANCE_FRAMEWORK §10.163, user-ruled 2026-12-19): "Tier 2. Deep Coal Mines", not "Tier 2. Coal Mines (Condensing Engine Pump)". Keyed by
+#   industry id, then by the rung's TIER (never its position). `noun` replaces vanilla's building name where the word would not fit it (a well is
+#   deep, a rig is not). The words are new, so the whole name is English in every language (the rule for genuinely new names, CLAUDE.md §5.4).
+#   The names live here and not in the book: they are text, every book with deposits takes them, and a book's `name` stays vanilla's, which the
+#   check below still holds it to. Keys and the methods' own names do not move.
+$mineGround = @{ 0 = 'Shallow'; 1 = 'Pumped'; 2 = 'Deep'; 3 = 'Deep-Level' }
+$groundNames = @{
+    coal_mine = $mineGround; iron_mine = $mineGround; lead_mine = $mineGround; sulfur_mine = $mineGround; copper_mine = $mineGround; gold_mine = $mineGround
+    fishing_wharf   = @{ 0 = 'Inshore'; 1 = 'Deep-Sea'; 2 = 'Distant-Water' }
+    whaling_station = @{ 0 = 'Shore'; 1 = 'Deep-Sea'; 2 = 'Modern' }
+    oil_rig         = @{ 1 = 'Shallow'; 2 = 'Deep'; noun = 'Oil Wells' }
+}
+$groundNameOf = @{}   # rung key -> its name; a deposit rung without one stops the build
+foreach ($ind in $cfg.industries) {
+    if ($ind.disabled -or -not $ind.deposit) { continue }
+    $g = $groundNames[[string]$ind.id]
+    if (-not $g) { throw "deposit industry '$($ind.id)' has no ground names (BALANCE_FRAMEWORK 10.163)" }
+    $a = ($ind.tiers | Where-Object { $null -ne $_.vanilla_pm -and -not $_.method_of } | Sort-Object { [int]$_.era } | Select-Object -First 1)
+    $noun = if ($g.ContainsKey('noun')) { $g['noun'] } else { $vanEn[$a.key] }
+    foreach ($t in $ind.tiers) {
+        if ($null -eq $t.era -or -not $g.ContainsKey([int]$t.era)) { throw "deposit rung $($t.key) (tier $($t.era)) has no ground name (BALANCE_FRAMEWORK 10.163)" }
+        $groundNameOf[$t.key] = "$($g[[int]$t.era]) $noun"
+    }
+    # two BUILDINGS of one industry must not read the same (a method of another rung takes its building's name on purpose)
+    $seen = @($ind.tiers | Where-Object { -not $_.method_of } | ForEach-Object { $groundNameOf[$_.key] })
+    if (@($seen | Select-Object -Unique).Count -ne $seen.Count) { throw "deposit industry '$($ind.id)': two rungs share one ground name" }
+}
 function RungNameLoc($t, [string]$vb) {
     if (-not $t.vanilla_pm) {
         $m = [regex]::Match([string]$t.name, '^(.*) \(([^()]*)\)$')
@@ -638,6 +666,7 @@ function RungNameLoc($t, [string]$vb) {
     }
     $want = "$($vanEn[$vb]) ($($vanEn2[$t.vanilla_pm]))"
     if ($t.name -ne $want) { throw "rung $($t.key): config name '$($t.name)' is not vanilla's '$want' - its translated name would say something else" }
+    if ($groundNameOf.ContainsKey($t.key)) { return $groundNameOf[$t.key] }   # a tiered deposit (above): after the check, so the book's name is still held to vanilla's
     return "@@VB:$vb@@ ($D$($t.vanilla_pm)$D)"
 }
 # a main method's name: the vanilla method's own key where the rung IS a vanilla method (translated by the game), else the English name

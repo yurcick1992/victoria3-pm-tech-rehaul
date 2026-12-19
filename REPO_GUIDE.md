@@ -160,7 +160,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
   producer), `name` and `pm_name` (on a rung with a `vanilla_pm` they must equal vanilla's English "<building> (<method>)" and method name,
   or `build.ps1` throws — the in-game name and the short name `<key>_pmr_short` are built from vanilla's own translations; minted rungs stay
   English; `<key>_pmr_bname`, the BUILDING's short name, is the same but for a merged host, which reads its tier span ("Tier 2-3. Textile
-  Mills") — the company and throughput modifiers name a building with it, the research entries name a method with `_pmr_short`), `pm_key`, `pmg_key`, `vanilla_pm` (the vanilla main method the rung is; absent on the three minted additions), `texture`.
+  Mills") — the company and throughput modifiers name a building with it, the research entries name a method with `_pmr_short`; a tiered deposit rung takes its in-game and short names from `build.ps1`'s `$groundNames` instead, "Deep Coal Mines", English in every language, §10.163, while its `name` here stays vanilla's), `pm_key`, `pmg_key`, `vanilla_pm` (the vanilla main method the rung is; absent on the three minted additions), `texture`.
 - placement: `tech` (the gating technology), `era` (the rung's TIER 0–3; derived from the technology's game era through `era_game_era`,
   checked by `lint_tier_eras.mjs`), `tech_year` (the slot's real onset, shown in the UI), `natural_year` (config-only).
 - economics: `output_good`, `output_qty`, `inputs` {good: qty}, `employment` {profession: count}, `pollution`, `building_cost` (construction
