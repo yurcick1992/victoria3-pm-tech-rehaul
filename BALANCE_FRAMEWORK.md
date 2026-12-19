@@ -127,7 +127,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.157 | `1.2.d8d` canonised: Kuromi's AI 8.0 merged into the canon (Kuromi\* of F344), on Kuromi's permission; updates to his merged files (a vanilla update under his frozen text, his own releases) asked, not ruled | in force; the canon since 2026-12-18 (`dc62356f`); the update procedure open | here |
 | 10.158 | the seven vanilla 1.15.2 changes Kuromi's frozen text masked, ruled: the subject value and Russia's ecumenical question take vanilla's text; four strategies keep his `max_regressiveness` plus vanilla's Factory Councils term; built as `1.2.d8d.1` through build-time amendments of his text (`external_ai.amend`) | in force; the canon on 2026-12-18 (`24dff733`), loaded by F350's syntax probe, not measured; succeeded the same day by `1.2.d10` (§10.159) | here |
 | 10.159 | the tech rework removed: the research journal entries, the innovation cut and the flat research adds × 1/3 go; the five 1.13.11 AI weights take vanilla 1.15.3's; the finish boost, AI schooling and shift work's × 1.2 dropped; the tier-gating tree kept, the minted three at `ai_weight` 1; the book `1.2.d10` | in force; the canon since 2026-12-18 (`7f3ca69c`), loaded by F352's syntax probe, not measured | here |
-| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18; measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says) | here |
+| 10.160 | the cooling after F353: `cost1` 1.5 → 2.25 on every manufacturing rung, nothing else moved (C 2.2, the desire ladder, farms, deposits); the number was left to the session by the user and sized by F354; the book `1.2.d11`, a fixed n = 3 | decided 2026-12-18; measured by F357 (n = 3: world GDP 0.81×, no hoard, none past the barrier: it overshoots); not canon (the canon stays `1.2.d10` until the user says); .3 (2026-12-19, the user) the universal × 1.2 over `1.2.d10` on every economic building built as `1.2.d12` (`05109ed2`), a fixed n = 3, playing | here |
 | 10.161 | history bounds the ladder: value added per worker at base prices, t3 ÷ t1, read on the MEDIAN over the industries only: at most 20 (firm), probably not under 5, about 10 reasonable (F355: today 10.3); constrains A and B | in force; explosives (22) is within what history allows, steel (26) is above it (F356); a steel input lift of 1.1 (17) proposed, not ruled | here |
 | 10.162 | the tier anchor years 1836 / 1875 / 1905 / 1940 are withdrawn with the tech rework: t0 is what remains of the XVIII century, t1 the state of the art of the 1830s, t3 of the 1930s | in force; t2's date not given; the two scorecard lines are plain readings since 2026-12-19 | here |
 
@@ -7931,6 +7931,30 @@ Three centuries: the hoards are gone (largest leader's pool 0.11 of GDP in 1936)
 economic building: factories 1.8 (from 1.5), farms and plantations 480 (400), logging and rubber 240 (200), every deposit rung × 1.2;
 infrastructure, power and the government's buildings unmoved. On F357's arithmetic about 0.95× world GDP. It keeps the ratios between paybacks: plantations, logging
 and fishing stay about twice as fast as factories, which is a lever of its own.
+
+### 10.160.3 — The universal multiplier: `1.2.d12`, × 1.2 over `1.2.d10` (the user, 2026-12-19)
+
+*"build 1.2.d12 with the universal 1.2 multiplier, run n=3"*, on §10.160.2's proposal. One multiplier, `make_book12.mjs --economic-cost 1.2`, on
+top of `1.2.d10`'s own levels:
+
+| buildings | `1.2.d10` | `1.2.d12` |
+|---|---|---|
+| factories, the art academy (`cost1`) | 1.5 | 1.8 |
+| of an 800-point industry, t0 / t1 / t2 / t3 | 545 / 1,200 / 2,640 / 5,808 | 655 / 1,440 / 3,168 / 6,970 |
+| crafts | 41 | 49 |
+| the sixteen farms, ranches, vineyards and plantations | 400 | 480 |
+| logging, rubber | 200 (vanilla) | 240 |
+| the five mines and gold, by rung | 300 / 300 / 390 / 507 | 360 / 360 / 468 / 608 |
+| fishing, whaling | 150 / 150 / 195 | 180 / 180 / 234 |
+| oil | 200 / 200 | 240 / 240 |
+
+**Not moved** (as §10.160.2 proposed; Claude's reading of "economic", answering §10.160.1's open point until the user says otherwise): §10.92.1's exempt
+buildings but gold — railways, ports, the power plant, the dams, trade centres, shipyards — and everything the government builds. They are set to get built, and
+shipyards were under-built when last raised (F315).
+
+**Built:** sha256 `05109ed2513fe05e`, tree twin `8a13572b9b4cabde`. With the flag at 1 the generator reproduces `1.2.d11` with no difference outside the records. Against
+`1.2.d10` the field diff is 94 `building_cost` values and 18 `building_required_construction` entries (beside the derived `wage_pct` / `target_be`,
+never emitted); the two built mods differ in 101 `required_construction` lines, headers and stamps. Not canon. Predictions: the schedule `g1153_d12_n3.json`.
 
 ## 10.161 — History bounds the ladder: tier 3 against tier 1 (2026-12-19)
 

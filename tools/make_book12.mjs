@@ -4,7 +4,13 @@
 //   node tools/make_book12.mjs [--prefix m12] [--name m12-first] [--naval-lowered 0.8] [--tech-pass 1]
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
 //        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5] [--agri-cost 400]
-//        [--shipyard-ai 2000] [--port-weight 20000] [--sail-steam 1]
+//        [--shipyard-ai 2000] [--port-weight 20000] [--sail-steam 1] [--economic-cost 1.2]
+//
+// --economic-cost <m> (BALANCE_FRAMEWORK §10.160.1 item 3 and §10.160.3, ruled 2026-12-19; off by default, so every earlier book regenerates):
+//   ONE multiplier on every economic building's construction cost, on top of the levels the other flags set: the manufacturing rungs and the
+//   crafts (cost1 × m), the sixteen farms, ranches, vineyards and plantations (agri-cost × m), every deposit rung (deposit-cost-level × m, and
+//   oil's own list × m), logging and rubber (vanilla's 200 × m, building_required_construction). NOT moved: §10.92.1's exempt buildings
+//   (railways, ports, the power plant, dams, trade centres, shipyards, the government's); gold moves with the other deposits. Record `_economic_cost`.
 //
 // --sail-steam 1 (BALANCE_FRAMEWORK §10.148, user-ruled 2026-12-08; off by default, so every earlier book regenerates): passed to
 //   make_deposit_config.mjs — the sail rungs of the fishing wharf and the whaling station gain vanilla's steam method as a switch (the
@@ -103,8 +109,10 @@ const NAME = opt('--name', `${P}-first`);
 const NAVAL_LOWERED = +opt('--naval-lowered', '0.8');
 const TECH_PASS_LEVEL = +opt('--tech-pass', '0'); if (![0, 1, 2].includes(TECH_PASS_LEVEL)) throw new Error('--tech-pass 0 | 1 | 2');
 const TECH_PASS = TECH_PASS_LEVEL >= 1;
-const A_STEP = opt('--A', '2.2'), CRAFT_DIV = opt('--craft-cost-div', '50'), DEP_LEVEL = opt('--deposit-cost-level', '1'), EFFECTS = opt('--country-effects', '0');
-const C_STEP = opt('--cost-ratio', '2.0'), COST1 = opt('--cost1', '1'), AI_LADDER = opt('--ai-ladder', '455,1000,2200,4840');
+const A_STEP = opt('--A', '2.2'), CRAFT_DIV = opt('--craft-cost-div', '50'), EFFECTS = opt('--country-effects', '0');
+const ECON = +opt('--economic-cost', '1'); if (!(ECON > 0)) throw new Error('--economic-cost <m > 0>');
+const scaled = v => String(+(+v * ECON).toFixed(6));
+const C_STEP = opt('--cost-ratio', '2.0'), COST1 = scaled(opt('--cost1', '1')), AI_LADDER = opt('--ai-ladder', '455,1000,2200,4840');
 if (!(+C_STEP > 1)) throw new Error('--cost-ratio <the cost step per tier, > 1>');
 if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
 if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
@@ -112,7 +120,8 @@ const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '4
 const LIGHTING = opt('--lighting', ''); if (!['', 'd5'].includes(LIGHTING)) throw new Error('--lighting d5 (or absent)');
 const PM_AI = opt('--pm-ai', ''); if (!['', 'c', 'c20'].includes(PM_AI)) throw new Error('--pm-ai c | c20 (or absent)');
 const POOL_WEEKS = +opt('--pool-term', '0'); if (!(POOL_WEEKS >= 0)) throw new Error('--pool-term <weeks>');
-const AGRI_COST = +opt('--agri-cost', '0'); if (!(Number.isInteger(AGRI_COST) && AGRI_COST >= 0)) throw new Error('--agri-cost <points, an integer; 0 = vanilla>');
+const DEP_LEVEL = scaled(opt('--deposit-cost-level', '1'));
+const AGRI_COST = +scaled(opt('--agri-cost', '0')); if (!(Number.isInteger(AGRI_COST) && AGRI_COST >= 0)) throw new Error('--agri-cost <points, an integer; 0 = vanilla>');
 const AGRI_FILES = ['common/buildings/02_agro.txt', 'common/buildings/04_plantations.txt'];
 const SHIPYARD_AI = +opt('--shipyard-ai', '0'); if (!(Number.isInteger(SHIPYARD_AI) && SHIPYARD_AI >= 0)) throw new Error('--shipyard-ai <an integer; 0 = vanilla>');
 const PORT_WEIGHT = +opt('--port-weight', '0'); if (!(Number.isInteger(PORT_WEIGHT) && PORT_WEIGHT >= 0)) throw new Error('--port-weight <an integer; 0 = none>');
@@ -185,7 +194,7 @@ run(['tools/make_dam_inputs_config.mjs', '--base', b('bz'), '--suffix', `${P}-dc
 run(['tools/make_value_overrides_config.mjs', '--base', b('dcu'), '--suffix', `${P}-ra`, '--set', 'g115-research-adds']);
 run(['tools/make_research_conditions_config.mjs', '--base', b('ra'), '--suffix', `${P}-il`, '--set', 'g115-idea-laws']);
 // ---- the 1.2 additions --------------------------------------------------------------------------------------------------------------
-run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`, '--cost-step', '1.3', '--start-1836', 'pair', ...(DEP_SET ? ['--cost-level', DEP_LEVEL] : []), ...(EFFECTS === '1' ? ['--country-effects', '1'] : []), ...(SAIL_STEAM === '1' ? ['--sail-steam', '1'] : [])]);
+run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`, '--cost-step', '1.3', '--start-1836', 'pair', ...(DEP_SET ? ['--cost-level', DEP_LEVEL] : []), ...(ECON !== 1 ? ['--cost-list-level', String(ECON)] : []), ...(EFFECTS === '1' ? ['--country-effects', '1'] : []), ...(SAIL_STEAM === '1' ? ['--sail-steam', '1'] : [])]);
 {
   const j = JSON.parse(readFileSync(b('dep'), 'utf8'));
   // the same-acre steps on the world's technology: every vanilla method of the four named steps (§10.124 item 1), read from the game
@@ -326,6 +335,19 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
     j._agri_cost = { points: AGRI_COST, buildings: keys, ruled: '2026-11-27, BALANCE_FRAMEWORK §10.139.2 (after FINDINGS F311)',
       why: 'farms, ranches, vineyards and plantations at twice vanilla\'s construction_cost_low (200): under the profit-following method AI a farm point earned about three times a factory point (1.2.d4 1935: 191 against 56 a year), and farm jobs carried the early overheating and the depeasantation' };
   }
+  if (ECON !== 1) {
+    // §10.160.3: logging and rubber, vanilla's one building each, which no other flag prices (09_misc_resource.txt is owned through the deposits)
+    const txt = strip(readFileSync(join(GAME, 'common/buildings/09_misc_resource.txt'), 'utf8')), brc = { ...(j.building_required_construction || {}) };
+    for (const k of ['building_logging_camp', 'building_rubber_plantation']) {
+      const m = new RegExp(`^${k}\\s*=\\s*\\{[\\s\\S]*?required_construction\\s*=\\s*(\\S+)`, 'm').exec(txt);
+      if (!m || m[1] !== 'construction_cost_low') throw new Error(`--economic-cost: ${k} is not at construction_cost_low in vanilla (${m && m[1]}) - the game moved, re-rule`);
+      if (k in brc) throw new Error(`--economic-cost: building_required_construction.${k} is already set`);
+      brc[k] = Math.round(200 * ECON);
+    }
+    j.building_required_construction = brc;
+    j._economic_cost = { multiplier: ECON, ruled: 'the user, 2026-12-19, BALANCE_FRAMEWORK §10.160.1 item 3, §10.160.3',
+      moves: 'cost1, the crafts, agri-cost, the deposit cost level, oil\'s cost list, logging and rubber', not: 'railways, ports, the power plant, dams, trade centres, shipyards, the government\'s buildings' };
+  }
   if (SHIPYARD_AI) {
     // §10.141 (ruled 2026-11-29 after FINDINGS F315 and its addendum): the shipyard's AI base desire, through the ruled-vanilla-value list
     const e = { file: 'common/buildings/01_industry.txt', block: 'building_shipyard', key: 'value', vanilla: 1000, value: SHIPYARD_AI,
@@ -353,6 +375,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(PM_AI === 'c' ? { 'the production-method AI, candidate C (ai_defines PRODUCTION_METHOD_*, pm_ai_value)': '§10.138 (ruled 2026-11-27)' } : {}),
       ...(PM_AI === 'c20' ? { 'the production-method AI, candidate C\'s defines; pm_ai_value only on the two passenger carriages, 20,000 each': '§10.138, §10.139.2 (ruled 2026-11-28)' } : {}),
       ...(A_SET ? { [`A ${A_STEP}`]: '§10.132 item 8 (ruled 2026-11-23)' } : {}),
+      ...(ECON !== 1 ? { [`one multiplier ${ECON} on every economic building's cost (cost1, crafts, agriculture, deposits, oil, logging, rubber; the values named here include it)`]: '§10.160.3 (ruled 2026-12-19)' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : +COST1 === 2.25 ? '§10.160 (decided 2026-12-18), §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
       ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: SHIPYARD_AI === 2000 ? '§10.141 (ruled 2026-11-29)' : '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08); §10.141' } : {}),
       ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: SAIL_STEAM === '1' ? '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08)' : 'a test arm, the user 2026-12-06 (not ruled)' } : {}),

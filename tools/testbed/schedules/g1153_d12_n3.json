@@ -1,0 +1,83 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d12-n3",
+  "_why": "One cost multiplier of 1.2 over 1.2.d10 on every economic building (BALANCE_FRAMEWORK 10.160.3): factories (cost1 1.5 -> 1.8) and crafts, farms, ranches, vineyards and plantations (400 -> 480), logging and rubber (200 -> 240), the five mines, gold, fishing, whaling and oil (x1.2); railways, ports, the power plant, dams, trade centres, shipyards and the government's buildings unmoved. By field diff 94 building_cost values and 18 building_required_construction entries, by built-mod diff 101 required_construction lines, nothing else. 1.2.d10 overheats (1.34x, F353), 1.2.d11 overshoots (0.81x, F357). The user, 2026-12-19: \"build 1.2.d12 with the universal 1.2 multiplier, run n=3\". Fixed n = 3, every run played, no stop watcher, no vanilla arm, so play time is not read.",
+  "_arms": "d12 = {kind: config, config: config/mod_config.1.2.d12.json} (sha256 05109ed2513fe05e, tree twin 8a13572b9b4cabde); references: vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8), 1.2.d10 (F353, n = 2), 1.2.d11 (F357, n = 3)",
+  "_comparison": "world GDP / vanilla 1.15.3 at the end and by decade (1886 line); U* of the world, USA, Britain, Germany at 1913 and the end; the hoard and the barrier; the register; capital_growth.mjs; paybacks by building class against F357; the dates of technologies (F357 addendum); build health and the 1836 start (goal tiers 2 and 3).",
+  "_predictions": {
+    "_basis": "Interpolation between 1.2.d10 (growth of productive capital 3.4% a year, world GDP 1.34x) and 1.2.d11 (2.1%, 0.81x): x1.2 on every economic building is about +17% on the whole programme (infrastructure and government do not move) against d11's +28%. Direction argued, size interpolated between books of 2 and 3 runs.",
+    "capital_growth": "2.4-2.7% a year on the median",
+    "world_gdp_end": "0.95-1.00 x vanilla 1.15.3 on the median; single runs 0.80-1.20",
+    "barrier": "0 of 3 past it on the median reading, 1 of 3 possible; no major above 1 GDP in 1935-36 in at least two runs",
+    "ustar": "1913 / the end: the world 58 / 46%, the USA 27 / 19%, Britain 21 / 3%; Germany not predicted",
+    "paybacks": "all classes slower than 1.2.d10 by less than 20%, the ratios between classes as in 1.2.d10 (plantations, logging, fishing about twice as fast as factories)",
+    "prices": "industry prices 1935 / 1900 between d10's 0.82 and d11's 0.89; raw materials dearer than in either",
+    "technology": "dates between 1.2.d10 and 1.2.d11; 13-20 of 23 tech-era-5 technologies held by half the leaders by 1936",
+    "start": "1836 trips as before (porcelain, luxury clothes); fertilizer output above d11's 0.23x"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "3 x 1836 -> 1936, about 2.5 h each, about 7.5-8 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d12": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d12.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d12",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d12",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d12",
+      "until": "1936.1.1"
+    }
+  ]
+}

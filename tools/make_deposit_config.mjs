@@ -2,7 +2,7 @@
 // ruled 2026-11-17 and 2026-11-21; the cost step and the names, references and research of the deposit rungs ruled 2026-11-21, §10.125).
 //
 //   node tools/make_deposit_config.mjs --base config/mod_config.<book>.json --suffix <name> --cost-step 1.3 [--start-1836 map|pair]
-//        [--cost-level 0.75] [--country-effects 1] [--sail-steam 1]
+//        [--cost-level 0.75] [--cost-list-level 1.2] [--country-effects 1] [--sail-steam 1]
 //
 // Each main method of a resource-capped building (lib_tier4_spec DEPOSITS: the five mines, gold, fishing, whaling, oil; logging left the
 // list on 2026-11-21, §10.126) becomes a
@@ -51,7 +51,7 @@ import { wageUnits, eraReferenceWage } from './lib_wage_model.mjs';
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/common/Victoria 3/game';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
-const BASE = arg('--base'), SFX = arg('--suffix'), STEP = +arg('--cost-step', 'NaN'), START = arg('--start-1836', 'map'), LEVEL = +arg('--cost-level', '1'), EFFECTS = arg('--country-effects', '0') === '1';
+const BASE = arg('--base'), SFX = arg('--suffix'), STEP = +arg('--cost-step', 'NaN'), START = arg('--start-1836', 'map'), LEVEL = +arg('--cost-level', '1'), LIST_LEVEL = +arg('--cost-list-level', '1') /* × an entry's own cost list (oil), §10.160.3 */, EFFECTS = arg('--country-effects', '0') === '1';
 // --sail-steam 1 (BALANCE_FRAMEWORK §10.148, user-ruled 2026-12-08; off by default, so every earlier book regenerates): the sail rung of the
 //   fishing wharf and the whaling station gains vanilla's steam method as a switchable second main method (a variant, method_of its host,
 //   gated by the steam method's own technology on the owner's technology, as vanilla), and the steam rung above it returns to the same
@@ -60,6 +60,7 @@ const BASE = arg('--base'), SFX = arg('--suffix'), STEP = +arg('--cost-step', 'N
 //   industry `switch`.
 const SAIL_STEAM = arg('--sail-steam', '0') === '1';
 const SAIL_STEAM_IDS = ['fishing_wharf', 'whaling_station'];
+if (!(LIST_LEVEL > 0 && LIST_LEVEL <= 5)) throw new Error('--cost-list-level <L in (0, 5]> multiplies a DEPOSITS entry\'s own cost list');
 if (!(LEVEL > 0 && LEVEL <= 2)) throw new Error('--cost-level <L in (0, 2]> multiplies the derived deposit costs');
 if (!BASE || !SFX || !(STEP >= 1)) throw new Error('usage: node tools/make_deposit_config.mjs --base config/mod_config.<book>.json --suffix <name> --cost-step <s ≥ 1> [--start-1836 map|pair]');
 if (!['map', 'pair'].includes(START)) throw new Error(`--start-1836 ${START}: map or pair`);
@@ -103,7 +104,7 @@ const cfg = JSON.parse(rd(join(REPO, BASE)));
 if (cfg.industries.some(i => i.deposit)) throw new Error(`${BASE} already carries deposit industries — run on a book without them`);
 eraWage = eraReferenceWage(cfg.era_anchor_years);
 const report = [], record = { rule: 'BALANCE_FRAMEWORK §10.115 (slots, flat output, equal value added, cost), §10.116 ruling 5 (engines on the pump rungs), §10.124 (5,000 workers, oil 200/200, vanilla AI desire), §10.125 (cost step, names, references, research), §10.126 (logging not a deposit; the 1836 pair under start_1836 = pair)',
-  cost_step: STEP, ...(LEVEL !== 1 ? { cost_level: LEVEL, cost_level_rule: 'BALANCE_FRAMEWORK §10.132 (every derived cost × the level; a DEPOSITS cost list untouched)' } : {}), workers_per_level: WORKERS, start_1836: START, slot_rule: { two: 1.5, three_or_four: 2, round: 'up to a multiple of the rung count, at least one a rung', floor_1836: 'gold' },
+  cost_step: STEP, ...(LEVEL !== 1 ? { cost_level: LEVEL, cost_level_rule: 'BALANCE_FRAMEWORK §10.132 (every derived cost × the level; a DEPOSITS cost list untouched)' } : {}), ...(LIST_LEVEL !== 1 ? { cost_list_level: LIST_LEVEL, cost_list_level_rule: 'BALANCE_FRAMEWORK §10.160.3 (an entry\'s own cost list × it)' } : {}), workers_per_level: WORKERS, start_1836: START, slot_rule: { two: 1.5, three_or_four: 2, round: 'up to a multiple of the rung count, at least one a rung', floor_1836: 'gold' },
   secondary_rule: 'output-adding lines × vanilla slots ÷ tiered slots on every rung; labour-saving lines unchanged', industries: {} };
 const pmGoods = cfg.pm_goods || {}, pmEmp = cfg.pm_employment || {}, pmCountry = cfg.pm_country || {}; const effectNotes = [];
 const lineNotes = [];
@@ -145,7 +146,7 @@ for (const D of DEPOSITS) {
     for (const g of Object.keys(out)) if (!outGoods.includes(g)) throw new Error(`${D.id}: ${r.pm} makes ${g}, which rung 0 does not`);
     const emp = Object.values(r.emp).reduce((s, x) => s + x, 0);
     if (emp !== WORKERS) throw new Error(`${D.id}: ${r.pm} employs ${emp}, not ${WORKERS} — the staffing rule needs a ruling here`);
-    const cost = D.cost ? D.cost[k] : Math.round(anchorCost * LEVEL * (k < D.map_rungs ? 1 : Math.pow(STEP, k - D.map_rungs + 1)));
+    const cost = D.cost ? Math.round(D.cost[k] * LIST_LEVEL) : Math.round(anchorCost * LEVEL * (k < D.map_rungs ? 1 : Math.pow(STEP, k - D.map_rungs + 1)));
     if (!(cost > 0)) throw new Error(`${D.id}: no cost for rung ${k}`);
     const s = slug(r.pm);
     const t = { key: k === 0 ? D.building : `${D.building}_${s}`, name: bldName(vb, name(r.pm)),
