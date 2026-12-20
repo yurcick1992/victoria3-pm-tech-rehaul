@@ -508,6 +508,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F360 | `1.2.d12` (every economic building × 1.2 dearer than `1.2.d10`), three centuries: no run past the barrier, but still too rich (world GDP 1.16×, runs 1.16 / 1.07 / 1.19), right to 1916 and over after it; hoards above 1 GDP return in each run's last five years; growth answers the cost with F357's elasticity (−1.8); the few companies are small economies without any; about × 1.15 more proposed, crop farms left (2026-12-19; session `20261219_102713_g1153-1.2.d12-n3`, n = 3) | MEASURED; the next size proposed, not ruled |
 | F361 | `1.2.d13` (a programme 12.5% dearer than `1.2.d12`'s), four centuries: no hoard and no run past the barrier, but slightly too poor (world GDP 0.86× on the median, 0.88× on the mean; runs 1.02 / 0.91 / 0.79 / 0.80), lowest in 1916 (0.76×); the two poor runs are the two where the Company's India collapses; industry prices 1935 ÷ 1900 read 0.82–0.90 at every cost level tried; about 4% cheaper proposed, with no batch for it alone (2026-12-20; session `20261219_211329_g1153-1.2.d13-n4`, n = 4) | MEASURED; the next size proposed, not ruled |
 | F362 | Two 1836-start trips traced. Austria's dye: its only buyers are our porcelain lines (3–9 units a week), one unit of trade capacity carries 24, so nobody imports it, and the engine's missing-input penalty cuts those glassworks to a quarter of their output: part of the luxury-line defect. Qing's iron: Kuromi's default strategy takes China from 6 construction sectors to about 90 in 1836, half of them iron-framed; supply quadruples by 1846 and still trails; no harm found. Porcelain's world output is 0.10–0.24× vanilla's to 1866 and falls in absolute terms to 1856 (2026-12-20; `1.2.d13` n = 4 against vanilla n = 8, with 50-odd earlier runs) | MEASURED |
+| F363 | `1.2.d14` (the luxury rework), two ten-year legs: Austria's dye shortage is cured (its need now exceeds one unit of trade capacity), seven of `1.2.d13`'s ten 1836-start trips are gone and an eighth no longer trips; left are Russia's dye (4 a week, never served), a new Brazilian luxury-clothes trip, Qing's iron and world GDP +4.9% in 1837 |
 
 ---
 
@@ -30505,3 +30506,47 @@ market, vanilla's eight runs. They do not move here, and a large switch would lo
 - **Dye at those shares:** Austria's 49 craft glassworks would want about 22 a week at half and 44 at all, against 24 carried by one unit of trade capacity.
 - **Goods-transfer treaties:** the article takes any quantity (vanilla's 1836 history has Portugal's 20 wine to Britain and France's 10 small arms and 5 artillery to Egypt). It freezes while the good is out of the exporter's reach or above its export cap, and is gated on international trade, which Britain and
   Austria hold in 1836. Britain has about 1,650 dye a week to spare in 1837–45, at about a quarter of base price.
+
+## F363 — `1.2.d14`, THE LUXURY REWORK'S FIRST TEN YEARS: AUSTRIA'S DYE SHORTAGE IS CURED AND THE 1836 LUXURY SHORTAGES ARE GONE; RUSSIA KEEPS THE SAME FAULT AT 4 DYE A WEEK (2026-12-20; n = 2 checkpoint legs 1836 → 1846.2.1, session `20261220_110634_g1153-1.2.d14-early`, against vanilla 1.15.3 n = 8 and `1.2.d13` n = 4; game 1.15.3)
+
+**Asked by the user** (2026-12-20): *"Run two 10-year runs to check early-game imbalances (similar to Austrian dye shortages, and including it if present)."* The book is §10.167's, sha256 `f31ba8fa`. Read from the 1 July market lines of the wide feed (19 markets) and the January summaries.
+
+**1. Austria's dye: cured in both runs.** Its porcelain lines want 23–29 dye a week, more than the 24 one unit of trade capacity carries, and the unit comes from 1836 on (24 sold against 14–29 ordered; `1.2.d13`: 0 against 1–9). Its glassworks hold: glass and porcelain 134–167 and 54–65 a week in run 1 (vanilla's
+medians 157–161 and 56–62; `1.2.d13` 15–43 and 1–4). In run 2 they hold until Austria itself breaks up in 1841–45, which is not read (§10.165).
+
+**2. The 1836 start** (`start_fidelity.mjs`): three trips against `1.2.d13`'s ten.
+
+| trip | `1.2.d13` | `1.2.d14` |
+|---|---|---|
+| porcelain in France, Prussia, Austria, the USA and Qing | all five | none |
+| Austrian dye; luxury clothes in Japan and Persia; Japanese tools | all four | none (Japanese tools short in 45% of the readings, just under the line) |
+| Qing iron | yes | yes, unchanged (F362 §2, the user's ruling pending) |
+| Brazilian luxury clothes | no (short in 45% of the readings) | **yes** (60 and 70%; vanilla 10–40%) |
+| world GDP, January 1837 (±3%) | +2.3% | **+4.9%** (5.9 and 4.0); +3.0% in 1841 and −3.5% in 1846, inside their bands |
+
+**3. World output ÷ vanilla's median** (run 1 / run 2; `1.2.d13`'s median in brackets).
+
+| | 1837 | 1841 | 1846 |
+|---|---|---|---|
+| luxury clothes | 0.89 / 0.88 (0.60) | 0.85 / 0.78 (0.62) | 0.71 / 0.70 (0.56) |
+| luxury furniture | 1.00 / 0.84 (0.76) | 1.39 / 1.18 (1.14) | 1.47 / 1.45 (1.17) |
+| porcelain | 0.92 / 0.91 (0.24) | 0.82 / 0.78 (0.16) | 0.75 / 0.67 (0.12) |
+| glass | 0.90 / 0.90 (0.98) | 0.80 / 0.77 (0.66) | 0.72 / 0.66 (0.47) |
+| clothes | 0.97 / 0.95 (1.01) | 0.93 / 0.92 (1.01) | 0.92 / 0.91 (1.00) |
+| furniture | 0.96 / 0.97 (1.01) | 0.94 / 0.98 (1.00) | 0.94 / 0.94 (1.00) |
+| silk | 0.99 / 0.94 (0.97) | 0.83 / 0.84 (0.84) | 0.72 / 0.75 (0.70) |
+
+The craft glassworks stay (about 1,524 levels in 1837 and 1,250 in 1846, against 1,480 and 690), so glass ends higher than before although a third of it becomes porcelain. No craft runs an all-luxury step before 1846, as designed.
+
+**4. What is left of the Austrian kind: a need smaller than one unit of trade, which nobody serves.**
+- **Russia, dye** (a tiered book's fault since `1.2.d6`, F362): orders of 1–10 a week, nothing sold in 17 of 18 readings (vanilla 10–96 sold). Russia's and Poland's lines make a quarter to a third of their porcelain in 1837; Russia's glassworks fall from 28–33 levels to 7–12, its glass is 10 a week against vanilla's 41–53.
+- **Brazil, silk:** 9–12 craft levels of about 60 run their line and want about 6–7 silk, seldom served, so they make a quarter of their luxury clothes; hence the Brazilian trip. Vanilla's Brazil makes none of its own and imports.
+- **Small countries:** Sicily and Morocco (porcelain); Mexico, Sweden, Lucca, Morocco, Central America and Colombia (luxury clothes); single readings elsewhere. Most were the same in `1.2.d13`.
+- **Small orders, one run each or both arms alike:** Mexican hardwood (£800 a week at base prices), American opium (£420), Belgian silk (£380).
+
+**5. Predictions.** Right: the luxury trips gone, no all step early, Qing iron unchanged. Wrong: Austria's dye was expected to stay short, on F362's estimate of about 20 a week; it wants a little more than a unit, and the unit came even in July 1836 at 14 ordered. Too low: porcelain (0.81 expected) and glass (0.7). Too high: luxury clothes (0.96).
+
+**Confidence.** Austria's cure and the luxury trips: high for the mechanism (recipe arithmetic meets the recorded purchases), n = 2. It sits close to the edge: Austria's need is barely over one unit, so a smaller Austria would lose it again. World GDP in 1837: 37% of the excess is Qing's (+£7.8m of £20.8m), whose crafts now sell luxuries
+at high prices; n = 2.
+
+**What it does NOT say.** Anything after 1846: the mid-game switch and the late game are untested. Build health was not read (`health.mjs` needs a century). Countries outside the 19 markets are read from their own output only.
