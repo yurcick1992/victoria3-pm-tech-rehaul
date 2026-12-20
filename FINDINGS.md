@@ -507,6 +507,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F359 | The majors lack neither small arms nor army strength: in `1.2.d10`–`d12` the five majors but Austria never see small arms under half of orders in 1837–1935, the price near base to 1870 and under it after; the six majors' army strength is 0.97–1.04× vanilla's in 1850–80 and 1.08–1.26× in 1920–35; Austria is far weaker from 1890 because it loses its lands, Russia 0.65× from 1920 (2026-12-19; no game time; n = 6–7 against 8) | MEASURED; strength is a proxy, the game's power projection is not in the saves |
 | F360 | `1.2.d12` (every economic building × 1.2 dearer than `1.2.d10`), three centuries: no run past the barrier, but still too rich (world GDP 1.16×, runs 1.16 / 1.07 / 1.19), right to 1916 and over after it; hoards above 1 GDP return in each run's last five years; growth answers the cost with F357's elasticity (−1.8); the few companies are small economies without any; about × 1.15 more proposed, crop farms left (2026-12-19; session `20261219_102713_g1153-1.2.d12-n3`, n = 3) | MEASURED; the next size proposed, not ruled |
 | F361 | `1.2.d13` (a programme 12.5% dearer than `1.2.d12`'s), four centuries: no hoard and no run past the barrier, but slightly too poor (world GDP 0.86× on the median, 0.88× on the mean; runs 1.02 / 0.91 / 0.79 / 0.80), lowest in 1916 (0.76×); the two poor runs are the two where the Company's India collapses; industry prices 1935 ÷ 1900 read 0.82–0.90 at every cost level tried; about 4% cheaper proposed, with no batch for it alone (2026-12-20; session `20261219_211329_g1153-1.2.d13-n4`, n = 4) | MEASURED; the next size proposed, not ruled |
+| F362 | Two 1836-start trips traced. Austria's dye: its only buyers are our porcelain lines (3–9 units a week), one unit of trade capacity carries 24, so nobody imports it, and the engine's missing-input penalty cuts those glassworks to a quarter of their output: part of the luxury-line defect. Qing's iron: Kuromi's default strategy takes China from 6 construction sectors to about 90 in 1836, half of them iron-framed; supply quadruples by 1846 and still trails; no harm found. Porcelain's world output is 0.10–0.24× vanilla's to 1866 and falls in absolute terms to 1856 (2026-12-20; `1.2.d13` n = 4 against vanilla n = 8, with 50-odd earlier runs) | MEASURED |
 
 ---
 
@@ -30432,3 +30433,53 @@ crop farms unchanged: met in the 1930s, +10% in the 1910s. Industry prices 0.85�
 **Confidence.** That no hoard forms at this cost: high for these four runs. That the level ends a little under the aim: moderate, the mean 0.02 below the floor with a standard error of 0.05. That India separates the runs: the arithmetic is sound, the cause an association on two runs against two. §5's "cost does not move prices": good as a direction, four books.
 
 **What it does NOT say.** Why the Company falls in two runs of four, or whether the cost of buildings has a part in it. What the century looks like at a 4% lower cost. Why fertilizer is so little built.
+---
+
+## F362 — AUSTRIA'S MISSING DYE IS OUR PORCELAIN LINE (A NEED TOO SMALL FOR TRADE TO SERVE, WHICH CUTS ITS GLASSWORKS TO A QUARTER); QING'S MISSING IRON IS KUROMI'S AI BUILDING CONSTRUCTION SECTORS IN 1836; THE LUXURY GOODS TO 1936 (2026-12-20; `1.2.d13` n = 4, session `20261219_211329_g1153-1.2.d13-n4`, against vanilla 1.15.3 n = 8; the earlier 1.2 sessions of December for the comparison; game 1.15.3)
+
+**Asked by the user** (2026-12-20), on F361's trips: *"Investigate austrian dye and Qing iron. Remind me the luxury situation."* Read from the runs' 1 July market lines and the January save summaries; nothing was launched.
+
+**1. Austrian dye.** Vanilla's Austria buys 25–59 dye a week in 1836 and 109–153 by 1841–42, imported, for its textile mills on Dye Workshops and its ceramics. Ours buys 3–9 and is sold none, in every year of every run.
+- **The buyers are the porcelain lines alone.** Our Austria has no Dye Workshops mill (its textile is 267 craft levels, which use no dye). In January 1837 of run 1, 44.3 staffed craft glassworks × 0.08 + 1.83 staffed Leaded Glass levels × 1.68 = 6.6 dye; the country's recorded
+  purchase is 6.67.
+- **Trade cannot serve it.** One unit of trade capacity carries 24 dye (vanilla 5; §10.88's class table). The one 1.2 run of December that did import it (an AI arm, 1837) had 24 for sale against orders of 3 and the price at the floor; the next year the import was gone. Britain sells dye at a quarter
+  of its base price all through these years, with Austria at the ceiling.
+- **It does harm, out of all proportion to its size.** The engine takes 75% off the output of a building with an input wholly missing (`GOODS_SHORTAGE_PENALTY_MISSING_INPUTS` 0.75), and that includes its glass. Austria's porcelain is about a quarter of what its staffed lines should make in nearly every
+  reading (1837: 3.9 of 15.3, 3.2 of 12.5, 3.9 of 15.2, 1.5 of 5.9; vanilla 31–66). Its glass is 34–39 of 121–143 in January 1837 in three runs, and 130 of 171 in the fourth. Its craft glassworks fall from 41–50 levels in 1837 to 13–22 in 1846 and turn the line off; glass output in 1846 is 4–36 against
+  vanilla's 154–185.
+- **It is as old as the craft lines:** the same 2–4 units and no supply in every 1.2 run read from `1.2.d6` on. It trips on and off because the reader counts only years with orders of 5 or more (`start_fidelity.mjs`, `buyMin`), here usually one year. Russia has the same fault at half a unit a week.
+- **So it is the luxury-line defect (§10.146.8, D1), not a case of its own.** Restoring the line to vanilla's share would raise Austria's need to about 17–23 units, still under one unit of trade, so it would probably not be enough. Taking dye out of the craft porcelain line (wood in its place, at the same value) ends it for the crafts.
+
+**2. Qing iron.** Supply is not short of vanilla's, it is above it; demand is far above both.
+
+| Qing, January, median | vanilla (8) | `1.2.d8` (2) | `1.2.d13` (4) |
+|---|---|---|---|
+| construction sectors 1837 / 1846 / 1851 | 6 / 6 / 84 | 6 / 83 / 177 | 91 / 174 / 187 |
+| of them iron-framed (50 iron a level) | 3 / 1 / 3 | 3 / 10 / 17 | 43 / 78 / 66 |
+| iron mines | 7 / 7 / 8 | 7 / 7 / 12 | 7 / 27 / 29 |
+| iron made, a week | 160 / 163 / 196 | 151 / 136 / 261 | 146 / 611 / 607 |
+| iron bought, a week | 245 / 201 / 276 | 247 / 528 / 348 | 1,469 / 1,117 / 1,279 |
+
+- **The cause is Kuromi's default strategy** (with his construction target). Kuromi's AI without that file keeps 6 sectors in 1837 and 1841 (two runs); our AI with only that file builds 64 in 1836 and 147 by 1841 (one run); each of his other groups alone leaves 6 (three runs). Every arm with the file has the iron shortage from 1836;
+  `1.2.d6`, `1.2.d7` and `1.2.d8` mostly do not. Not our recipes: an iron-frame sector takes vanilla's 50 iron.
+- **Vanilla's Qing does the same a generation later:** by 1851 it has 84 sectors, and in January 1866 it buys 2,047 iron against 906 made.
+- **No harm found.** Qing's GDP is £102m against £97m in 1841, £109m against £106m in 1846, level in 1856, £155m against £163m in 1886; the average standard of living is inside 0.6 of vanilla's. The money comes out of the treasury, which vanilla's Qing lets pile up to £34m by 1846 (here £4.5m). Its few tool
+  workshops shrink, as they do in `1.2.d8` without the shortage.
+
+**3. The luxury goods, world output a week, `1.2.d13` ÷ vanilla, medians.**
+
+| | 1837 | 1846 | 1856 | 1866 | 1886 | 1906 | 1936 |
+|---|---|---|---|---|---|---|---|
+| porcelain | 0.24 (277 ÷ 1,138) | 0.12 | 0.10 (142 ÷ 1,369) | 0.20 | 0.38 | 0.39 | 0.67 |
+| luxury clothes | 0.60 (2,510 ÷ 4,200) | 0.56 | 0.45 | 0.39 | 0.78 | 1.04 | 1.59 |
+| luxury furniture | 0.76 (2,763 ÷ 3,632) | 1.17 | 1.17 | 1.67 | 2.76 | 1.54 | 0.95 |
+| silk | 0.97 | 0.70 | 0.54 | 0.49 | 0.63 | 0.84 | 1.00 |
+
+- **The cause** is F331's: §10.119 item 2 sizes every line on the t2 rung's share of output, while vanilla's first methods give up far more of their main good. Porcelain: a tenth of the glass on our crafts, a third in vanilla; luxury clothes: 21% against two thirds; luxury furniture: 23% against 56%.
+- **What giving the crafts vanilla's own share would do in January 1837,** on the levels running a line now, before any market answer: porcelain 787–856 (vanilla 1,138), luxury clothes 4,425–5,003 (4,200). With the t1 mills too: 865–959 and 5,844–6,846, the clothes well over, because t1's own line would rise from 12.9 to 30 a level.
+- **Why the crafts alone (a proposal, not ruled):** an old t1 textile or furniture mill lives on its luxury line (F249 §4d: 28.3 luxury clothes a level then, 12.9 now), so raising t1's would work against old plants being pushed out. It also fits the user's own lean on D1: crafts stronger at luxuries, factories weaker.
+
+**Confidence.** Austria's buyers and the 75% cut: high, since the recipe arithmetic meets the recorded purchase and the loss is the same quarter in all four runs. Why nobody imports: good (one observed import, the carried quantity, the price gap), the AI's reasons not read. Qing's cause: good, six arms in both directions, one or two runs each. No harm
+to Qing: on GDP, standard of living and treasury only.
+
+**What it does NOT say.** That the proposed line fixes every shortage: it is arithmetic at fixed levels. How much construction Qing loses to its short iron. Whether crafts with stronger luxury lines linger longer against the tier-0 aim.
