@@ -2180,6 +2180,27 @@ function Test-LmL59 {
     Invoke-ModLint 'L59' 'a goods or employment line of a method outside its building_modifiers' 'lint_pm_modifier_scope.mjs' 'write the line into the method''s building_modifiers (emit_secondaries toEngines edits only that block since 2026-11-28)'
 }
 
+function Test-LmL61 {
+    <#
+      L61 - A VANILLA METHOD OUR NUMBERS REMOVED FROM THE GAME (found by the user 2026-12-20, BUGS_AND_FIXES 2026-12-20).
+      emit_secondaries leaves a line off a main method under which it would take a good below zero; where that happens beside every main
+      method the line has, the method is gone and only a build-log line says so. Elastics: every 1.2 book from m12-first to 1.2.d13.
+      DETECTOR: tools/lint_lost_methods.mjs on the BUILT mod against the installed game. Not through Invoke-ModLint, whose PASS shows only the
+      last line: an open defect or a method missing beside one main method must be SEEN, so it is a WARN here.
+      Proven 2026-12-20: FAIL on the 1.2.d7 build (Elastics, a book not on the known list), WARN on 1.2.d13 (listed), 0 lost on 1.1.3.d1.
+    #>
+    $T = 'a vanilla production method our numbers removed from the game'
+    $skip = Get-InstrumentArmSkip
+    if ($skip) { Add-Result 'L61' $T 'N/A' $skip; return }
+    if (-not (Test-Path (Join-Path $Mod 'common'))) { Add-Result 'L61' $T 'N/A' "no common/ in $Mod"; return }
+    $script = Join-Path $PSScriptRoot 'lint_lost_methods.mjs'
+    $cfgFile = if ($Config) { $Config } else { Join-Path $Repo 'config\mod_config.json' }
+    if (-not [System.IO.Path]::IsPathRooted($cfgFile)) { $cfgFile = Join-Path $Repo $cfgFile }
+    $out = (& cmd /c "node ""$script"" ""$Mod"" ""$cfgFile"" 2>&1" | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { Add-Result 'L61' $T 'FAIL' ($out + [Environment]::NewLine + 'FIX: change the recipe so the method can run, or bring it to the user; never drop it silently'); return }
+    if ($out -match '(?m)^WARN') { Add-Result 'L61' $T 'WARN' $out } else { Add-Result 'L61' $T 'PASS' (($out -split "`r?`n")[-1]) }
+}
+
 function Test-LmL51 {
     <#
       L51 - A DATA-SYSTEM FUNCTION THE INSTALLED ENGINE NO LONGER REGISTERS (found 2026-11-12, GAME_UPDATE_1_15_1 V18).
@@ -2567,7 +2588,9 @@ $CHECKS = @(
     # L59 reads the BUILT production methods (an artifact check).
     @{ Id = 'L59'; Artifact = $true;  Fn = { Test-LmL59 } },
     # L60 runs the telemetry generator on every removed metric and requires it to refuse (repo-side).
-    @{ Id = 'L60'; Artifact = $false; Fn = { Test-LmL60 } }
+    @{ Id = 'L60'; Artifact = $false; Fn = { Test-LmL60 } },
+    # L61 reads the BUILT mod against the installed game: no vanilla method is offered nowhere (an artifact check).
+    @{ Id = 'L61'; Artifact = $true;  Fn = { Test-LmL61 } }
 )
 if ($RepoOnly) { $CHECKS = @($CHECKS | Where-Object { -not $_.Artifact }) }
 if ($Only) {

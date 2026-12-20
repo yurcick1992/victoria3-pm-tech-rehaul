@@ -878,6 +878,8 @@ stale output except under `common/history`, which an emitter writing there must 
   `1.2.d5.1-pmb`; no arm of the batch carries it.
 - **`tools/lint_pm_modifier_scope.mjs`** `<modRoot> [config]` — landmine L59: no `goods_input_*`, `goods_output_*` or `building_employment_*` line of a built
   production method sits outside its `building_modifiers` (the game drops such a line without a word). Runs in every build and preflight. Refs: BUGS_AND_FIXES 2026-11-28.
+- **`tools/lint_lost_methods.mjs`** `[modDir] [config]` — landmine L61: every production method a vanilla building offers is offered somewhere in the built mod; fails on a lost one
+  unless the book's `lost_methods_ruled` explains it, warns for the measured books of `config/lost_methods_known.json` and for a line missing beside one main method. Refs: BUGS_AND_FIXES 2026-12-20.
 - **`tools/lint_map_slots.mjs`** `<modRoot> [config]` — landmine L58: every dam and deposit slot of the book is on the built map, every other line vanilla's.
   **`tools/emit_trace.mjs`** (a node preload) and **`tools/lint_emit_trace.mjs`** `<trace> <modDir>`: no emitter writes over another's file without reading it. All run in `build.ps1`. Refs: F298.
 - **`tools/lint_rung_effects.mjs`** `<modRoot> [configPath] [--strict]` — landmine L57: every rung's method carries its vanilla method's

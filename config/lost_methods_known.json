@@ -1,0 +1,13 @@
+{
+  "_comment": "Vanilla methods missing from books ALREADY MEASURED, read by tools/lint_lost_methods.mjs (landmine L61): printed as an open defect, not failed, so these books still build. Never add a new book.",
+  "pm_elastics": {
+    "found": "2026-12-20",
+    "books": [
+      "1.2.d10",
+      "1.2.d11",
+      "1.2.d12",
+      "1.2.d13"
+    ],
+    "why": "on the t2-3 textile mill the line would save 89.9 fabric of Electric Sewing Machines' 71.7 (emit_secondaries: 'would take in fabric -18.22'); ruled to run there by BALANCE_FRAMEWORK 10.119 item 2, never built in mod 1.2. Fix: the luxury rework's book (10.166)."
+  }
+}

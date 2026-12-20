@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-20 | Elastics is in no mod 1.2 book: the build drops a line that takes a good below zero, and said so in one log line | build/emitters | live | landmine L61 (lint_lost_methods.mjs); the recipe itself is fixed with the luxury rework's book |
 | 2026-12-19 | the ledger's scorecard hid its verdict column behind a sideways scroll: the list of trips sat in the number cell, which never wraps | testbed | fixed 2026-12-19 | fill_scorecard.mjs (the list moved to the line's cell); fill_verify.mjs fails on a scorecard wider than its box at 1000 px, proven on the broken page |
 | 2026-12-18 | a stopped run sat for 10+ minutes in the observer's final log merge: a quadratic de-duplicate over 575k telemetry lines | testbed | fixed 2026-12-18 | run_observer.ps1 V3TB harvest: List.Contains -> a HashSet beside the ordered List |
 | 2026-12-13 | the charter refresh named the Russo-Baltic Wagon Factory `baltic_wagon_factory`: the company parser stopped at a hyphen | build/emitters | fixed 2026-12-18 | emit_companies.mjs openerRe takes `-`; the refresh checks its company keys against an independent read and throws |
@@ -157,6 +158,16 @@ appended oldest first after the July ones); no entry's text changed.
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
 
 ---
+
+## 2026-12-20 — Elastics is in no mod 1.2 book, and the build only mentioned it in its log
+
+**Symptom.** No textile mill of mod 1.2 offers Elastics (luxury clothes from rubber); mods 1.0 to 1.1.3 do. Found while designing the luxury rework.
+**Cause.** §10.119 item 2 sizes a merged building's line on its upper method. On the t2-3 textile mill that takes 165.7 clothes, more than Sewing
+Machines make (141), and saves 89.9 fabric, more than Electric Sewing Machines use (71.7). `emit_secondaries.mjs` leaves a line off wherever a good
+goes below zero, which here was everywhere. Precision Tools lost the t2 furniture rung the same way and kept the others.
+**Fix.** The silence: landmine L61 fails a build in which a vanilla method is offered nowhere, and warns where one main method lost it. The recipe is
+open, for the luxury rework's book (§10.166).
+**Detect / prevent.** A rule that removes content must fail or warn where it is read, not log.
 
 ## 2026-12-19 — the ledger's scorecard hid its verdict column behind a sideways scroll
 

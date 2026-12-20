@@ -124,6 +124,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L58 | one emitter writes vanilla's copy of a file over another emitter's: the book's dam slots vanished from the map and the engine built dams without a cap in every mod 1.2 century (F298) | `Test-LmL58` (`tools/lint_map_slots.mjs`) + in `build.ps1` `lint_emit_trace.mjs` and `emit_ai_construction.mjs --check` | every build | AUTO, proven; fixed in `1.2.d2.1` |
 | L59 | a goods or employment line of a production method outside its `building_modifiers`: the engines of 17 factory power lines sat in the state pollution block, and the game charged neither them nor the tools they replaced in every mod 1.2 book to `1.2.d5` | `Test-LmL59` (`tools/lint_pm_modifier_scope.mjs`) | every build | AUTO, proven; fixed in `1.2.d5.1` |
 | L60 | a telemetry block that crashes the engine: the treasury block's budget-panel lines over every country killed game 1.15 on its firing days (heap corruption caught in the allocator), 42 of 91 game deaths in the 1.15 sessions | `Test-LmL60` (the generator must refuse every removed metric) | every build and batch gate | AUTO, proven; the block removed in telemetry v18 (2026-12-18) |
+| L61 | a vanilla production method our numbers removed from the game: Elastics, dropped in every 1.2 book for a negative fabric input, said in one build-log line | `Test-LmL61` → `lint_lost_methods.mjs` on the built mod | every build and preflight | AUTO, proven; Elastics itself still open in `1.2.d10`–`1.2.d13` (WARN) |
 
 ---
 
@@ -1518,3 +1519,24 @@ same functions (tracked tags only, one per line) and keeps the risk: run it only
 **Limits.** The class has no general detector: a script data function that corrupts the engine's heap shows only as game deaths. The way to
 find the next one is the death dates (`meta.json` `attempt_log`: `ended_at_ingame`, `crash_dirs`) against each block's firing days, and the
 dumps' faulting addresses (FINDINGS F351 reads them from the minidumps' module lists).
+
+### L61 — a vanilla production method our numbers removed from the game
+
+**Defect.** `emit_secondaries.mjs` leaves a line off a main method under which it would take a good or a job below zero (§10.93). Where that happens
+beside every main method the line has, the method is in no building of the game. Nothing fails: the build log says it in one line of about thirty.
+
+**How it was found.** The user, 2026-12-20, on reading that Elastics was dropped because its fabric goes negative: *"this is completely unacceptable.
+Such trips should highlight to the user that something need changing, not completely remove a valid vanilla PM because we tuned the numbers so that
+it's never valid."* Elastics was in mods 1.0 to 1.1.3 and in no 1.2 book from `m12-first` (2026-11-21) on, though §10.119 item 2 rules it beside
+Electric Sewing Machines: there the line saves 89.9 fabric and the main method uses 71.7.
+
+**Detector.** `Test-LmL61` → `tools/lint_lost_methods.mjs <modRoot> <config>` on the BUILT mod against the installed game, in every build and preflight.
+- **FAIL:** a method some vanilla building offers is offered by none here, as itself, as a rung's main method or as a minted copy.
+- **Passed over:** a method whose absence the book explains in `lost_methods_ruled` (the § and the reason).
+- **WARN, with its text:** the books measured with the loss (`config/lost_methods_known.json`, never extended to a new book), and a line missing
+  beside one main method where vanilla offers it and the compatibility review allows it. Today that is Precision Tools beside Mechanized Workshops.
+
+**Proven 2026-12-20:** FAIL on the `1.2.d7` build (not on the list), WARN on `1.2.d13`, none lost on `1.1.3.d1`.
+
+**Limits.** It sees a method that is absent, not one that is present and never worth running. The per-main-method check covers the tiered industries
+of `lib_secondary_compat.mjs` only; crafts are left out.
