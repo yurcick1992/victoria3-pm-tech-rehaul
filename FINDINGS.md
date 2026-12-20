@@ -30483,3 +30483,25 @@ crop farms unchanged: met in the 1930s, +10% in the 1910s. Industry prices 0.85�
 to Qing: on GDP, standard of living and treasury only.
 
 **What it does NOT say.** That the proposed line fixes every shortage: it is arithmetic at fixed levels. How much construction Qing loses to its short iron. Whether crafts with stronger luxury lines linger longer against the tier-0 aim.
+
+**Addendum (2026-12-20, the same day): design data for the luxury rework** (§10.166; arithmetic and one reading, nothing built).
+
+*Value added per 500 workers a week, £ before wages, at plain / half / all of the output turned luxury,* each line at vanilla's own exchange (one unit of the main good for one of the luxury; per unit, half a silk for half a fabric; 0.6 hardwood for 0.6 wood; half a dye added). Prices: the 1837–1845 median in each
+market, vanilla's eight runs. They do not move here, and a large switch would lower the luxury price, so read the direction.
+
+| | textile craft | furniture craft | glass craft | t1 textile mill, plain |
+|---|---|---|---|---|
+| at base prices | 28 / 55 / 82 | 28 / 52 / 77 | 27 / 36 / 45 | 60 |
+| British | 29 / 47 / 66 | 30 / 46 / 62 | 11 / 85 / 160 | 76 |
+| French | 16 / 24 / 33 | 19 / 28 / 37 | 13 / 51 / 88 | 37 |
+| Prussian | 24 / 84 / 144 | 24 / 41 / 59 | 1 / 41 / 81 | 52 |
+| Austrian | 27 / 38 / 49 | 28 / 54 / 79 | 6 / 40 / 73 | 56 |
+| American | 71 / 95 / 119 | 54 / 78 / 103 | 10 / 41 / 72 | 146 |
+| Qing | 76 / 143 / 211 | 17 / 84 / 150 | -20 / 64 / 147 | 169 |
+
+- **At vanilla's exchange an all-luxury craft makes 1.7–2.9 times a plain one's value added at base prices, and in textile more than a plain t1 mill's worker,** at 57 construction points per 500 workers against the t1 mill's 126.
+- **Half the output meets vanilla's 1836 on all three goods.** Crafts on their line in January 1837 (staffed): glass about 1,280 levels, textile 1,965, furniture 1,240, making 1.8 / 2.7 / 2.7 units. All luxury, that is about 2,300 porcelain (vanilla's world 1,138), 5,300 luxury clothes and 3,350 luxury
+  furniture. With what the t1 rungs and other producers make now (about 60, 1,400 and 2,000), vanilla's totals need 47%, 53% and 49% of the crafts' output.
+- **Dye at those shares:** Austria's 49 craft glassworks would want about 22 a week at half and 44 at all, against 24 carried by one unit of trade capacity.
+- **Goods-transfer treaties:** the article takes any quantity (vanilla's 1836 history has Portugal's 20 wine to Britain and France's 10 small arms and 5 artillery to Egypt). It freezes while the good is out of the exporter's reach or above its export cap, and is gated on international trade, which Britain and
+  Austria hold in 1836. Britain has about 1,650 dye a week to spare in 1837–45, at about a quarter of base price.

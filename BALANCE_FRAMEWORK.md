@@ -133,6 +133,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.163 | a tiered deposit rung is named by the ground (or the prey) it reaches, never by its machine, and without the method in brackets: mines and gold Shallow / Pumped / Deep / Deep-Level; fishing Inshore / Deep-Sea / Distant-Water; whaling Shore / Deep-Sea / Modern; oil wells Shallow / Deep | in force; built 2026-12-19 in `build.ps1`, first in `1.2.d13`, every later build of a book with deposits carries it; English in every language until the pre-release localization pass (ROADMAP) | here |
 | 10.164 | the AI's choices since Kuromi's merge are expected to work: the a priori assumption is that they are better than vanilla's or than ours would be under tighter control; an odd choice is looked into when it does harm (exceptions: his mistakes, a poor fit with the tiers). First use: the few rifle plants are ignored, since the majors lack neither small arms nor army strength (F359) | in force | here |
 | 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force | here |
+| 10.166 | the luxury rework is done now, in mod 1.2: the crafts' luxury group gets methods up to turning 100% of the output into the luxury good; dye stays in the craft porcelain line (no wood in its place); if Austria's dye shortage outlasts the rework, 1836 goods-transfer treaties are a possible surgical cure; the crafts-at-vanilla's-share fix of F362 declined | in force; nothing built; the shares, the factories' lines and the start's methods open | here |
 
 ---
 
@@ -7399,7 +7400,7 @@ importance-based trips for the 1836 goal; the user: *"Yep, go on."*
      effective luxury goods ladder, and instead, crafts will have a more diverse secondary output options, including switching all
      production to luxury, which should be effective to some extent. The historical case is clear: it's the staple stuff that gets automated,
      and for luxury goods human touch was more important for longer."* Not yet ruled (no mod 1.3 is planned, §10.142); the trips stand. F362 (2026-12-20) adds
-     Austria's dye to this defect and proposes, for 1.2, vanilla's own share on the crafts' lines alone, the factories' lines as they are: not ruled.
+     Austria's dye to this defect. **Ruled 2026-12-20: the rework is done now, in mod 1.2 (§10.166).**
    - **D2, Persian clippers:** item 7.
    - **D3, the tech-era-5 military equipment and technologies** (H05, H50): *"a correct highlight, already planned"*: the military-tree
      boost of §10.142. The trips stand until it lands.
@@ -8107,3 +8108,18 @@ tracking on tag change), it can absorb subjects or have a ton, it's just very ge
 1. **In force:** an odd Austrian reading (army, GDP, market, population) is neither a defect nor a task, and is not offered as a follow-up.
 2. **In a reading over the majors** Austria may stand in the table, but no conclusion rests on it.
 3. **Tracking:** a reader that follows Austria's own tags (AUS, HBG) loses it when it forms Germany, so a missing or tiny Austria may be an Austria that grew.
+
+## 10.166 — The luxury rework, now (2026-12-20)
+
+The user, on F362's proposal (the crafts' luxury lines at vanilla's share, dye out of the craft porcelain line): *"No. Make the handover for the next session. Changing dye for wood is not an option. We'll do the luxury rework now (with secondary PMs for crafts
+allowing for replacing 100% of output with luxury type), and of the dye problem persists, maybe we'll tackle it surgically by adding 1836 goods transfer treaties."*
+
+1. **In force:** the rework the user leaned to on 2026-12-08 (§10.146.8, D1) is mod 1.2 work and the next session's task. It is no longer deferred to a later mod.
+2. **The crafts** get secondary methods that go as far as turning all of their output into the luxury good. How many steps lie below 100%, and at what input and efficiency, is open.
+3. **Dye stays an input of the craft porcelain line.** Wood or any other good in its place is not an option.
+4. **Dye afterwards, only if the shortage persists:** goods-transfer treaties in the 1836 history (*"maybe"*), read on the reworked book first.
+5. **Declined:** F362's small fix alone.
+6. **The direction for the factories** is the one of 2026-12-08, not yet a number: *"regular factories will have a bit less effective luxury goods ladder, and instead, crafts will have a more diverse secondary output options, including switching all production to luxury, which should be
+   effective to some extent. The historical case is clear: it's the staple stuff that gets automated, and for luxury goods human touch was more important for longer."*
+
+Amends §10.119 item 2(d) (a craft's line at the t2 rung's share) and closes D1's "not yet ruled". The design data are in F362 and its addendum.

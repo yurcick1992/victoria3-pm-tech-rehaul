@@ -75,7 +75,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    the employment term at 0.05 trades one automation error for the other. **Next (the user, 2026-12-16):** a Kuromi-inspired AI of our
    own, his ideas without his files and without taking his values as a source (number-agnostic: a value reached independently may equal his; his permission to use his work is not yet given), planned first and then tested against
    Kuromi\* (BACKLOG D); if he allows it, `1.2.d8d` is likely canonised instead.
-8. The calibration (below, "Order").
+8. The calibration (below, "Order"). **In it, next (the user, 2026-12-20, §10.166): the luxury rework** — the crafts' luxury methods up to 100% of their output,
+   the factories' luxury ladder a bit weaker, Austria's dye by 1836 treaties only if it persists. Nothing built.
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
 
