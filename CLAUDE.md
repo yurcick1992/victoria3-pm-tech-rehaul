@@ -314,7 +314,7 @@ runs. An AI-only comparison admits immaterial levers only; what cannot be done w
 - the ladder: **A** (output step per tier), **B** (input-value step), **C** (cost step: `building_cost` = anchor × C^tier), **cost1** (one multiplier
   on every manufacturing rung's cost, §10.101.2 — cost LEVEL beside C's SLOPE; the user means it for every economic building, §10.160.1);
 - **in1** (the general input lift, today 1.2), the pop-good industries' anchor-and-below lift (today 1.2), and a **per-industry lift** where ruled —
-  one number for the industry's whole ladder (engines 1.0; paper a candidate, range 1.0–1.3). An industry's own lift overrides the pop-good lift;
+  one number for the industry's whole ladder (engines 1.0; paper 1.1 from the next book, §10.168). An industry's own lift overrides the pop-good lift;
 - the two steps down to t0: the craft rule's share of vanilla's goods per worker (0.6) and the non-craft down-step (1.5);
 - research: none since `1.2.d10` (§10.159: the innovation parameter x, the research entries and their stages removed; research is vanilla's).
 
@@ -548,6 +548,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force |
 | 10.166 | the luxury rework now, in mod 1.2: the crafts' luxury methods go up to 100% of the output; dye stays in the craft porcelain line; if Austria's dye shortage outlasts it, maybe 1836 goods-transfer treaties; F362's small fix declined | in force; designed and built by §10.167 |
 | 10.167 | the luxury rework's first design, `1.2.d14` (`f31ba8fa`, on `1.2.d13`): crafts none / half (porcelain ⅓) / all, the all step behind Mechanized Workshops with its second part at 0.9; the merged t2-3 textile and furniture lines sized on t2 (Elastics and Precision Tools back); t1 Ceramics 10 porcelain; a vanilla method may never vanish through our numbers (L61) | in force; built, not canon; its first ten years read by F363 (Austria's dye shortage cured; the trips left ruled, Russia's dye deferred); deployed for a playtest 2026-12-20 |
+| 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer open (its history asked); Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; paper not built yet |
 
 ---
 

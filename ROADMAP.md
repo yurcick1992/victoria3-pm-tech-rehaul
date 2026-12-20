@@ -63,7 +63,7 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    none to below a quarter. The hurdle (F338) and the change chance (F339) moved adoption little. **Ruled 2026-12-12 (§10.152):** one
    multiplier per type (quarters only), built as the canon `1.2.d7` (`3f60249e`), not yet measured; railways re-referenced to the canon.
    Next: the AI levers retest.
-6. **The military-tree boost** (below, "For 1.2"), before the AI levers. ⚠ 2026-12-18: the tech rework is removed in the book `1.2.d10`
+6. **The military-tree boost** — **DROPPED 2026-12-20 (§10.168):** the lag went with the tech rework. Was: (below, "For 1.2"), before the AI levers. ⚠ 2026-12-18: the tech rework is removed in the book `1.2.d10`
    (BALANCE_FRAMEWORK §10.159), and F343 reads the military tree's lag as the rework's own side effect, so the boost is moot until
    `1.2.d10` is measured.
 7. The AI levers (item 4). **Started 2026-12-12, round 2** (before item 6, at the user's go-ahead): four arms × n = 1 on `1.2.d7` — the
@@ -227,7 +227,7 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
 - **Game version:** 1.2 is built on 1.15.3. The 1.2 measurements made on 1.15.2 are kept, not re-made: given the scope of the changes,
   any one of them very likely carries.
 - **Shipyards and the navy:** the 1.1.3 fix carries into the 1.2 book.
-- **Action point: a military-tree boost** (ruled for 1.2). F318: the 1.2 world fields 0.65× vanilla's ships with no dreadnought; the
+- **Action point: a military-tree boost** (ruled for 1.2; dropped 2026-12-20, §10.168). F318: the 1.2 world fields 0.65× vanilla's ships with no dreadnought; the
   technology pass left the military tree behind its anchors.
 - **Wages (item 2):** raised where labour is short, not through the low standard-of-living route. F323 addendum 3: the raise line at
   0.7 / 0.5 stops full buildings' immediate raises and keeps the hiring raises.

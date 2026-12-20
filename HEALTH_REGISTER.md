@@ -91,7 +91,9 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H32** | building subsidies | Σ subsidies ÷ Σ government expense, world, pp | 1886, 1906, 1936 | diff ±10 pp, sep | built |
 | **H40** | countries | main records, not decentralized | 1886, 1936 | ratio 0.8–1.25, sep | built |
 | **H41** | colonisation pace | states owned by decentralized nations | 1876, 1896 | ratio 0.5–2, sep | built |
-| **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median | 1886, 1936 | absent | built |
+| **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median; not the countries unrecognized in 1836 (since 2026-12-20, §10.168: which one of them survives is chance) | 1886, 1936 | absent | built |
+| **H45** | unrecognized countries that survive | countries unrecognized in the run's first summary (subjects included) that exist in 1936 as independent main records, recognized since or not; Chinese ones (a Han or Manchu primary culture) left out | 1936 | ratio 0.5–2, sep | built 2026-12-20 (§10.168; the band a proposal); n/a for a run without a summary of 1836–38 |
+| **H46** | their combined GDP | the displayed GDP of H45's countries | 1936 | ratio ⅓–3, sep (vanilla's eight runs spread fourfold, £102–399m) | built 2026-12-20 (§10.168; the band a proposal) |
 | **H44** | unifications | Germany and Italy exist as main records | 1886, 1936 | absent (judged where every vanilla run has the country) | built |
 | **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
 | **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built; mass propaganda and antibiotics ignored (R1, R2) |
@@ -110,11 +112,11 @@ register's form of "beyond about 3σ"), so it demands one of three recorded outc
 indifferent: the mod's value is as acceptable as vanilla's, whatever moved it; the mod's own distribution becomes the metric's reference,
 said in its row above); or **accept it at a recorded size** (the deviation is undesirable but too minor to act on, or cannot be
 re-referenced). An accepted item keeps vanilla as its reference, is listed below with its size, reason and date, and trips again if it
-grows past that size. Re-reference and accept differ by the user's attitude, not by the deviation's cause (§10.146 item 6).
+grows past that size (`health.mjs` applies it since 2026-12-20: outcome `accept` with its `ratio`, in the same file as the rulings on items). Re-reference and accept differ by the user's attitude, not by the deviation's cause (§10.146 item 6).
 
 | metric — item | accepted size | reason | ruled |
 |---|---|---|---|
-| (none yet) | | | |
+| A1: H15 — companies, world, 1886 | 0.40× of vanilla's | 77.5 against 176 on `1.2.d13` (0.44×), 0.42× on `1.2.d12`. The leaders have vanilla's number; the missing ones are generic companies of small economies (F360 §5) | 2026-12-20, the user: "accept" (§10.168) |
 
 ## Rulings on items (user-ruled)
 
@@ -128,9 +130,10 @@ ruling it applies. An item ruled **fix** or left pending stays a violation until
 | R1 | H50 — mass_propaganda | ignore | tech era 5, held by nobody by 1936 in `1.2.d6`; tech era 5 arrives around and after 1936 by design (F331 D4) | 2026-12-08, the user |
 | R2 | H50 — antibiotics | ignore | as R1 (F331 D4) | 2026-12-08, the user |
 | R3 | H11 — industry:synthetics | re-reference: `1.2.d6`'s three runs | 0.21–0.23× of vanilla's levels from 1926 while dye, silk and rubber output do not trip (F331 D6) | 2026-12-08, the user |
-| — | H05, H50 — tech-era-5 military equipment and technologies | fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3); trench infantry (H05, absent at n = 6) joins it (F332) | 2026-12-08, the user; trench infantry 2026-12-09 |
+| — | H05, H50 — tech-era-5 military equipment and technologies | **closed 2026-12-20 (§10.168):** the boost is dropped, the lag went with the tech rework; neither metric trips on `1.2.d11`–`1.2.d13`. Was: fix, planned: the military-tree boost (§10.142) | the armies and navies of 1936 a generation behind vanilla's (F331 D3); trench infantry (H05, absent at n = 6) joins it (F332) | 2026-12-08, the user; trench infantry 2026-12-09 |
 | — | H50 — mass_surveillance | fix, later: its research mark recalibrated (BACKLOG C) | held by nobody at n = 6; its entry completes one or two stages for the USA, Britain and Russia in 1931–1935, on track but late (F332) | 2026-12-09, the user |
 | R4 | H11 — building_railway | re-reference: the canon `1.2.d6`'s seven runs | 0.37–0.41× of vanilla's levels in the canon and every automation arm; the mod's buildings buy 0.13–0.20× of vanilla's transportation, so railways are demand-bound, and cheaper transport methods cancel their own demand (F331 D5, F340 and its addendum). Part of the mod's poorer, less-automated world | 2026-12-12, the user: "Accept fewer railways as part of the mod's poorer, less-automated world. This." |
+| R5 | H13 — manufacturing | re-reference: `1.2.d13`'s four runs | 46.4% of the ten largest economies' value added in 1936 against vanilla's 33.9%: richer, more industrial leaders are what the tiers are for (F361 §6) | 2026-12-20, the user: "re-reference" (§10.168) |
 
 ## Exclusions (user-sanctioned)
 
@@ -148,6 +151,6 @@ event (`one`) or dropped (`none`).
 
 ## Changing a rule
 
-A rule changes with a reason in data. Re-run `--holdout` (the bar today, 31 metrics: one false alarm in eight one-run arms over every metric) and the
+A rule changes with a reason in data. Re-run `--holdout` (the bar today, 33 metrics since H45 and H46, 2026-12-20: one false alarm in eight one-run arms over every metric) and the
 back-test arms of F328, and record the change here and in the finding that motivated it. A metric the user rules to a mod reference, or to an
 expected divergence from vanilla, says so in its row.

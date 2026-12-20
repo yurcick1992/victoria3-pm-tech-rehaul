@@ -20,12 +20,13 @@ import { usableRuns, reportDropped, VANILLA_REF } from './lib_runs.mjs';
 import { indexRun, readSum, firstOf, med } from './lib_sumidx.mjs';
 import { goodsTable } from './lib_goods.mjs';
 import { MANUFACTURING } from './lib_industries.mjs';
+import { GAME } from '../../vanilla_construction.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
 const SES = path.join(REPO, 'tools/testbed/sessions');
 const CACHE = path.join(HERE, 'out_health/cache');
-const PROFILE_VERSION = 8;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
+const PROFILE_VERSION = 9;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
 const args = process.argv.slice(2);
 const all = n => args.flatMap((a, i) => a === n && args[i + 1] ? [args[i + 1]] : []);
 const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -71,6 +72,24 @@ const sectorOf = k => {
   return 'other';
 };
 
+// H45/H46 (the user, 2026-12-20, §10.168): the countries UNRECOGNIZED IN 1836 (the run's first summary, subjects included) are read together, never
+// tag by tag: which of them survives is chance. Chinese = the tag's defined primary cultures hold one of heritage_han or heritage_manchu
+// (game files), so Qing is left out. H42 leaves the whole cohort out.
+const CHINESE = (() => {
+  const C = path.join(GAME, 'common'); const strip = x => x.replace(/^\uFEFF/, '').replace(/#.*/g, '');
+  const her = {}; let cur = null;
+  for (const f of fs.readdirSync(path.join(C, 'cultures')).filter(f => f.endsWith('.txt'))) for (const l of strip(fs.readFileSync(path.join(C, 'cultures', f), 'utf8')).split(/\r?\n/)) {
+    let m = /^([a-z_]+)\s*=\s*\{/.exec(l); if (m) cur = m[1];
+    m = /^\s+heritage\s*=\s*(\w+)/.exec(l); if (m && cur) her[cur] = m[1];
+  }
+  const set = new Set();
+  for (const f of fs.readdirSync(path.join(C, 'country_definitions')).filter(f => f.endsWith('.txt'))) {
+    const x = strip(fs.readFileSync(path.join(C, 'country_definitions', f), 'utf8'));
+    for (const m of x.matchAll(/^(\w{3})\s*=\s*\{([\s\S]*?)^\}/gm)) if ([...m[2].matchAll(/cultures\s*=\s*\{([^}]*)\}/g)].some(c => c[1].trim().split(/\s+/).some(k => ['heritage_han', 'heritage_manchu'].includes(her[k])))) set.add(m[1]);
+  }
+  if (!set.has('CHI')) throw new Error('CHINESE: Qing (CHI) not found by its cultures - the game files changed shape');
+  return set;
+})();
 // ---------------------------------------------------------------- one run's profile: everything every check reads, cached
 const G = goodsTable();
 const isMain = (key, c) => !key.includes('@') && !c.civil_war;
@@ -106,6 +125,7 @@ function yearProfile(s, withTechs) {
   const typeOf = new Map(C.map(([k, c]) => [k, c.country_type]));
   y.dec_states = Object.values(s.states || {}).filter(st => typeOf.get(st.country) === 'decentralized').length;
   y.tags = Object.fromEntries(C.filter(([, c]) => c.country_type !== 'decentralized').map(([k, c]) => [k, wgdp ? (c.gdp || 0) / wgdp : 0]));
+  y.indep = Object.fromEntries(C.filter(([, c]) => c.country_type !== 'decentralized' && !c.overlord).map(([k, c]) => [k, c.gdp || 0]));
   if (withTechs) { const t = new Set(); for (const [, c] of C) for (const x of c.technologies_held || []) t.add(x); y.techs = [...t]; }
   if (s.world.military) y.mil = worldMil(s, top(5));
   y.elec_top5 = top(5).reduce((a, [, c]) => a + (c.goods_out?.electricity || 0), 0);
@@ -141,7 +161,9 @@ const RULINGS = (() => {
   const x = JSON.parse(fs.readFileSync(f, 'utf8')).rulings || [];
   for (const r of x) {
     if (!r.ruled) throw new Error(`health_item_rulings.json ${r.id}: no 'ruled' line - a ruling is applied only when the user made it`);
-    if (!['ignore', 'rereference'].includes(r.outcome)) throw new Error(`health_item_rulings.json ${r.id}: outcome must be 'ignore' or 'rereference', got ${r.outcome}`);
+    if (!['ignore', 'rereference', 'accept'].includes(r.outcome)) throw new Error(`health_item_rulings.json ${r.id}: outcome must be 'ignore', 'rereference' or 'accept', got ${r.outcome}`);
+    // 'accept' (2026-12-20): vanilla stays the reference, and the item trips again only beyond the recorded ratio (ratio metrics only)
+    if (r.outcome === 'accept' && !(r.ratio > 0)) throw new Error(`health_item_rulings.json ${r.id}: an accepted item names its recorded size (ratio)`);
     if (r.outcome === 'rereference' && !r.ref) throw new Error(`health_item_rulings.json ${r.id}: a re-reference names its runs (ref)`);
   }
   return x;
@@ -228,6 +250,13 @@ function profile(rel) {
       }
     }
   }
+  const first = Object.keys(idx).sort((a, b) => a.split('.').reduce((x, v) => x * 100 + +v, 0) - b.split('.').reduce((x, v) => x * 100 + +v, 0))[0];
+  // the cohort needs a summary of the start: a leg that begins later has none, and H42, H45 and H46 then read n/a
+  p.unrec1836 = first && +first.split('.')[0] <= 1838 ? Object.entries(readSum(idx[first]).countries).filter(([k, c]) => isMain(k, c) && c.country_type === 'unrecognized').map(([k]) => k) : null;
+  if (p.unrec1836) for (const y of Object.values(p.years)) {
+    const alive = p.unrec1836.filter(k => k in y.indep && !CHINESE.has(k)); y.unrec = { n: alive.length, gdp: alive.reduce((a, k) => a + y.indep[k], 0) };
+    y.tags_h42 = Object.fromEntries(Object.entries(y.tags).filter(([k]) => !p.unrec1836.includes(k)));
+  }
   p.events = events(runDir);
   p.errors = errorClasses(runDir);
   try { p.resumes = +JSON.parse(fs.readFileSync(path.join(runDir, 'meta.json'), 'utf8')).resumes || 0; } catch { p.resumes = null; }
@@ -281,7 +310,9 @@ const METRICS = [
   // ---- the map
   M('H40', 'countries (not decentralized)', { years: [1886, 1936], get: y => y.countries, rule: 'ratio', lo: 0.8, hi: 1.25, sep: true, need: 1 }),
   M('H41', 'states of decentralized nations (colonisation pace)', { years: [1876, 1896], get: y => y.dec_states, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
-  M('H42', 'countries that exist in vanilla (≥ 0.5% of world GDP)', { years: [1886, 1936], each: y => Object.fromEntries(Object.entries(y.tags).map(([k, v]) => [k, v])), rule: 'absent', min: 1e-9, floorMed: 0.005 }),
+  M('H42', 'countries that exist in vanilla (≥ 0.5% of world GDP; not those unrecognized in 1836: H45, H46)', { years: [1886, 1936], each: y => y.tags_h42, rule: 'absent', min: 1e-9, floorMed: 0.005 }),
+  M('H45', 'countries unrecognized in 1836 still independent (not Chinese)', { years: [1936], get: y => y.unrec?.n, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
+  M('H46', 'their combined GDP, £ (not Chinese)', { years: [1936], get: y => y.unrec?.gdp, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 1 }),   // vanilla's own runs spread fourfold
   M('H44', 'unifications: Germany and Italy formed', { years: [1886, 1936], each: y => y.formed, rule: 'absent', min: 1, floorMed: 1, n1min: 1 }),
   M('H43', 'wars started per century', { run: p => p.events?.wars, rule: 'ratio1', lo: 0.5, hi: 2, sep: true }),
   // ---- technology
@@ -354,6 +385,10 @@ function evaluate(arm, ref, applyRulings = false) {
         const get = p => { const y = p.years[Y]; if (!y) return null; if (!m.each) return m.get(y); const o = m.each(y); return o == null ? null : (o[it] ?? 0); };
         let j = judge(m, arm.map(get), R0.map(get), it);
         if (m.share && !j.na) { const tot = med(R0.map(p => Object.values(p.years[Y]?.goods ?? {}).reduce((a, x) => a + x, 0))); if (j.rm < m.share * tot) j = { ...j, immaterial: true, bad: false }; }
+        const acc = ruled(m, it); if (acc?.outcome === 'accept') {
+          if (m.rule !== 'ratio') throw new Error(`health_item_rulings.json ${acc.id}: 'accept' reads ratio metrics only, ${m.id} is ${m.rule}`);
+          if (j.bad && (j.q < 1 ? j.q >= acc.ratio : j.q <= acc.ratio)) { j = { ...j, bad: false }; RULED_USED.set(acc.id, `${m.id}${it ? ' ' + it : ''}: accepted to ${acc.ratio}× of vanilla (${Y}: ${j.q.toFixed(2)}×)`); }
+        }
         years[Y] = j; run = j.bad ? run + 1 : 0; worst = Math.max(worst, run);
       }
       // a pre-v22 run has its army and navy at 1936 only: the need is capped at the readings that exist

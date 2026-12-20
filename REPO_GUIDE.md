@@ -2188,7 +2188,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   F160 §6). `finish_probe.mjs` (record) reads the retired first form (`20260923_203339` only).
 - **`ledger/tech_finish_gap.mjs`** `--arm <s>:<setup>[:<label>] [--list]` — acquisition at the second stage once the penalty is zero. Refs: F162.
 - **`ledger/health.mjs`** `--arm <label>=<group>[:<setup>] [--arm …] [--ref <group>] [--all] [--holdout] [--only H03,H10] [--json out] [--no-melt]` —
-  goal tier 3, the build-health register (BALANCE_FRAMEWORK §10.145, `HEALTH_REGISTER.md`, CLAUDE.md §3.6): about thirty checks of the army and
+  goal tier 3, the build-health register (BALANCE_FRAMEWORK §10.145, `HEALTH_REGISTER.md`, CLAUDE.md §3.6): 33 checks of the army and
   the navy, every good, every building type, sector shares, population, money, the map, technology and the run itself, each with its own measure,
   reading years and rule (its table `METRICS` is the register's code side), against `VANILLA_REF` by default. Silent unless violated; `--all`
   prints every check, `--holdout` plays each reference run against the others (the false-alarm test). User-sanctioned exclusions (an event

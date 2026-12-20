@@ -30434,6 +30434,30 @@ crop farms unchanged: met in the 1930s, +10% in the 1910s. Industry prices 0.85�
 **Confidence.** That no hoard forms at this cost: high for these four runs. That the level ends a little under the aim: moderate, the mean 0.02 below the floor with a standard error of 0.05. That India separates the runs: the arithmetic is sound, the cause an association on two runs against two. §5's "cost does not move prices": good as a direction, four books.
 
 **What it does NOT say.** Why the Company falls in two runs of four, or whether the cost of buildings has a part in it. What the century looks like at a 4% lower cost. Why fertilizer is so little built.
+
+**Addendum (2026-12-20, the same day): fertilizer, its cause and its history** (the user: *"what's the history on this?"*). World output in January 1936 and 1906 ÷ the same game version's vanilla, medians; price ÷ base is the median of the tracked markets in 1890–1915.
+
+| book | game | first plant / Nitrogen Fixation, points | 1906 | 1936 | price, 1890–1915 (vanilla) | runs to 1936 |
+|---|---|---|---|---|---|---|
+| mod 1.0 | 1.13 | 580 / 1,520 | 0.68 | 0.77 | 1.16 (1.07) | 48 |
+| mod 1.1.1 | 1.15.1 | 580 / 1,520 | 0.78 | 0.97 | 1.19 (1.05) | 10 |
+| `m12b-first` | 1.15.2 | 566 / 1,600 | 0.51 | 0.46 | 1.33 (1.10) | 4 |
+| `g1152-canon12b` | 1.15.2 | 566 / 1,600 | 0.96 | 0.72 | 1.29 | 4 |
+| `1.2.d3` | 1.15.2 | 647 / 2,112 | 0.64 | 0.53 | 1.31 | 8 |
+| `1.2.d5.1` | 1.15.2 | 809 / 2,640 | 0.39 | 0.47 | 1.31 | 6 |
+| `1.2.d6` | 1.15.3 | 809 / 2,640 | 0.48 | 0.35 | 1.25 (1.09) | 3 |
+| `1.2.d12` | 1.15.3 | 971 / 3,168 | 0.33 | 0.47 | 1.32 | 3 |
+| `1.2.d13` | 1.15.3 | 1,133 / 3,696 | 0.22 | 0.27 | 1.33 | 4 |
+| `1.2.d11` | 1.15.3 | 1,213 / 3,960 | 0.23 | 0.23 | 1.29 | 3 |
+
+- **The recipe has not moved:** the first plant's 34.1 sulfur and 11.4 iron for 93.3 fertilizer, with the 1.2 input lift, are the same in every book of the table. What moved is the building's cost, twofold on the first plant and 2.4-fold on Nitrogen Fixation, and, from mod 1.2 on, the first plant's AI desire
+  (1,000 → 413–455 until the owner holds Improved Fertilizers).
+- **Why cost bites here:** the early plant earns little. In 1896–1915 on `1.2.d13` it repays in 20.6 years and in 1916–36 in 19.0, against all factories' 14.9 and 12.0; Nitrogen Fixation in 7.5 and 11.6. The inputs are 77% of its output's value at base prices on either of its methods.
+- **It is supply, not demand:** sell orders are 69–80% of buy orders from 1876 on, at 1.26–1.34 × base. In 1936 about 41% of the staffed crop farms run a fertilizer method (963 of 2,360), vanilla 65% (2,666 of 4,133).
+- **What a lift of 1.0 would give** (arithmetic at base prices, before wages): value added per construction point +56% on the t1 method (0.57 → 0.89) and +20% on t2 (1.23 → 1.47). It would not undo the cost; it offsets it.
+- **Earlier decisions that touched it:** placed at t0 although its first technology is of tech era 2 (§10.78); Improved Fertilizers made a method of the first plant, at a midpoint cost (§10.91.2); the t1 anchor (§10.91.5). No exception for its inputs was ever proposed or ruled. Build health first named it on `1.2.d6`'s first run, then on `1.2.d11` (F357).
+- *What it does NOT say:* which share belongs to the cost, the AI desire or the other changes of mod 1.2. `m12b-first` already fell to 0.46 at almost mod 1.1's cost, in a world poorer by a fifth, and `g1152-canon12b` recovered to 0.72. Three or four runs for most books.
+
 ---
 
 ## F362 — AUSTRIA'S MISSING DYE IS OUR PORCELAIN LINE (A NEED TOO SMALL FOR TRADE TO SERVE, WHICH CUTS ITS GLASSWORKS TO A QUARTER); QING'S MISSING IRON IS KUROMI'S AI BUILDING CONSTRUCTION SECTORS IN 1836; THE LUXURY GOODS TO 1936 (2026-12-20; `1.2.d13` n = 4, session `20261219_211329_g1153-1.2.d13-n4`, against vanilla 1.15.3 n = 8; the earlier 1.2 sessions of December for the comparison; game 1.15.3)

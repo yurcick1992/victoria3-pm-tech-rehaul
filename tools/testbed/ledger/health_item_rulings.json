@@ -1,5 +1,5 @@
 {
- "_comment": "USER RULINGS ON TRIPPED ITEMS of the build-health register (HEALTH_REGISTER.md 'Rulings on items'; BALANCE_FRAMEWORK §10.146). 'ignore': the item is not read at all. 'rereference': the item is judged against the runs named in 'ref' (the mod's own distribution) instead of the vanilla reference. Applied only to --arm readings, never to the hold-out. health.mjs throws on an entry without a 'ruled' line or one that matches no item, and prints every ruling it applies. An accepted item (accept at a recorded size) is not listed here: it keeps vanilla as its reference and sits in the register's 'accepted' table.",
+ "_comment": "USER RULINGS ON TRIPPED ITEMS of the build-health register (HEALTH_REGISTER.md 'Rulings on items'; BALANCE_FRAMEWORK §10.146). 'ignore': the item is not read at all. 'rereference': the item is judged against the runs named in 'ref' (the mod's own distribution) instead of the vanilla reference. Applied only to --arm readings, never to the hold-out. health.mjs throws on an entry without a 'ruled' line or one that matches no item, and prints every ruling it applies. 'accept' (since 2026-12-20): vanilla stays the reference and the item trips again only beyond the recorded 'ratio' to vanilla; it also sits in the register's 'accepted' table.",
  "rulings": [
   {
    "id": "R1",
@@ -34,6 +34,24 @@
    "ref": "20261208_104155_g1153-1.2.d6-n1,20261208_132758_g1153-1.2.d6-n2,20261208_225308_g1153-1.2.d6-n3,20261209_111350_g1153-1.2.d6-keep1",
    "reason": "Railways stand at 0.37-0.41 of vanilla's levels in 1.2.d6 and in every automation arm: the mod's buildings buy 0.13-0.20 of vanilla's transportation, so its railways are demand-bound (a third of their levels unstaffed, transportation at 0.67-0.82 of base), and cheaper transport methods cancel their own demand. Part of the mod's poorer, less-automated world. The reference is the canon 1.2.d6's seven runs on game 1.15.3. FINDINGS F331 D5, F340 and its addendum.",
    "ruled": "2026-12-12, the user: \"Accept fewer railways as part of the mod's poorer, less-automated world. This.\""
+  },
+  {
+   "id": "R5",
+   "metric": "H13",
+   "item": "manufacturing",
+   "outcome": "rereference",
+   "ref": "20261219_211329_g1153-1.2.d13-n4:d13",
+   "reason": "Manufacturing makes 46.4% of the ten largest economies' value added in 1936 against vanilla's 33.9%: richer, more industrial leaders are what the tiers are for. The reference is 1.2.d13's four runs on game 1.15.3. FINDINGS F361 section 6.",
+   "ruled": "2026-12-20, the user: \"re-reference\" (BALANCE_FRAMEWORK 10.168)"
+  },
+  {
+   "id": "A1",
+   "metric": "H15",
+   "item": null,
+   "outcome": "accept",
+   "ratio": 0.4,
+   "reason": "77.5 companies in 1886 on 1.2.d13 against vanilla's 176 (0.44x; 1.2.d12 0.42x). The leaders have vanilla's number; the missing ones are generic companies of small economies. FINDINGS F360 section 5, F361 section 6.",
+   "ruled": "2026-12-20, the user: \"accept\" (BALANCE_FRAMEWORK 10.168)"
   }
  ]
 }

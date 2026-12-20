@@ -135,6 +135,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force | here |
 | 10.166 | the luxury rework is done now, in mod 1.2: the crafts' luxury group gets methods up to turning 100% of the output into the luxury good; dye stays in the craft porcelain line (no wood in its place); if Austria's dye shortage outlasts the rework, 1836 goods-transfer treaties are a possible surgical cure; the crafts-at-vanilla's-share fix of F362 declined | in force; nothing built; the shares, the factories' lines and the start's methods open | here |
 | 10.167 | the luxury rework's first design, the book `1.2.d14`: crafts none / half (porcelain ⅓) / all, the all step behind Mechanized Workshops with its second part at 0.9; the merged t2-3 textile and furniture lines sized on t2; t1 Ceramics 10 porcelain; no vanilla method may vanish through our numbers (L61) | in force; built 2026-12-20, two ten-year legs first |
+| 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer open (its history asked); Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; paper not built yet |
 
 ---
 
@@ -8152,3 +8153,18 @@ Built by `tools/make_luxury_config.mjs` on `1.2.d13`; by field diff `craft_luxur
      border, about 2,050 dye for sale against 370 wanted, the Kyakhta trade as its history, and vanilla's own precedent of a goods transfer to Qing (20 Japanese copper). The shortage costs Russia at most 0.2–0.35% of its GDP.
    - Held in `tools/testbed/ledger/start_rulings.json`, which `start_fidelity.mjs` reads: a trip over its recorded size shows again.
 8. **Deployed for the user's playtest** on 2026-12-20 from the alternate build `mod_d14` (no telemetry). Not canon; no full run is approved yet.
+
+## 10.168 — The small balance decisions after `1.2.d13` (user-ruled 2026-12-20)
+
+Claude put six items to the user, each with its numbers (F361 §6) and a suggestion. The answers: *"1. what's the history on this? 2. change to 10% 3. leave 4. re-reference 5. accept 6. drop"*, and on Madagascar: *"Madagascar or any other individual unrec surviving makes for a
+poor metric. Rather, measuring number of surviving and independent non-Chinese unrecs in 1936 and their combined GDP can make sense."*
+
+1. **Fertilizer: open.** The user asked for the history first (F361, addendum). Claude had suggested an input lift of 1.0 for the industry; not ruled.
+2. **Paper's input lift goes from 1.2 to 1.1**, on the industry's whole ladder (§10.101 item 1: one number per industry), in the next book. It closes §10.119 item 1's condition, that paper's red flags decide: 105 problem market-years a run on `1.2.d13` against vanilla's 20. Not built.
+3. **Qing's remaining AI handicaps stay for mod 1.2** (law-change chance 1, minimum law chance 50, revolution aversion 100, no marines). The cuts to its construction and navy are gone with Kuromi's files. §10.154's direction stands; its redo is not ruled.
+4. **Manufacturing's share of the top ten economies' value added** (46.4% in 1936 against vanilla's 33.9%) is re-referenced to `1.2.d13`'s four runs (HEALTH_REGISTER R5).
+5. **Few companies in 1886** (0.44× of vanilla's) are accepted at 0.40× (HEALTH_REGISTER A1); fewer trips again.
+6. **The military-tree boost (§10.142) is dropped.** Its cause, the tech rework's lag, went with the rework (§10.159): on `1.2.d10` the military technology count was 58 against vanilla's 53.9 (F353).
+7. **No single unrecognized country is a metric.** H42 leaves out every country that was unrecognized in 1836. In their place H45 counts those still independent in 1936 and H46 adds up their GDP, Chinese countries left out of both.
+   Claude's reading of "surviving": a country unrecognized in 1836 counts whether or not it has been recognized since, so that Japan's recognition is not a loss; countries that appeared later (Bengal, the Chinese warlords) do not count. Bands proposed by Claude: the count 0.5–2×, the GDP ⅓–3×, since vanilla's own runs spread fourfold.
+   `1.2.d13`: 34.5 countries against vanilla's 42 (26–53), £129m against £256m (102–399). Inside both.
