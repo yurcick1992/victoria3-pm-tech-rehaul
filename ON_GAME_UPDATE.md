@@ -454,6 +454,8 @@ Tables and rules in our code that name vanilla keys or lean on vanilla's order; 
   carried" list and each mandated automation's `keeps its own gate` / `dropped` line; lint check 7 fails a kept gate the main method's prerequisite
   closure does not cover. `lint_pm_combos` checks vanilla's own buildings too: if a vanilla building's combination goes negative, confirm it is
   vanilla's before touching ours.
+- **`make_luxury_config.mjs`** (§10.167) — the crafts' luxury steps follow vanilla's own exchange in `pm_craftsman_sewing`, `pm_luxury_furniture` and `pm_ceramics`, stored in the book as numbers: if a patch changes one, regenerate
+  the book. `lint_lost_methods.mjs` (L61) reports any new vanilla method the mod offers nowhere.
 - **`emit_secondaries.mjs`** — a copied `replacement_if_valid` must name its own copy (the Food Standardization 3 canning switch, 85 groceries,
   POLISH_1_0.md Q3); a new vanilla `replacement_if_valid` on a tiered building's secondary throws until it has a copy.
 - **Copper** (1.15): `tools/lib_dams.mjs` `BASE_PRICE` (copper 40, for the dams' profitability assertion; a good without a price throws as NaN),

@@ -1,0 +1,70 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d14-early",
+  "_why": "1.2.d14 (BALANCE_FRAMEWORK 10.167), the luxury rework on 1.2.d13: do its first ten years hold a new shortage or imbalance of the Austrian-dye kind (F362 section 1)? The user, 2026-12-20: \"Run two 10-year runs to check early-game imbalances (similar to Austrian dye shortages, and including it if present)\". Two checkpoint legs on the exact book of its full runs (L54); they may be continued to 1936.",
+  "_arms": "d14 = {kind: config, config: config/mod_config.1.2.d14.json} (sha256 f31ba8fa4990badc, tree twin as 1.2.d13's); references: vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8), 1.2.d13 (20261219_211329_g1153-1.2.d13-n4, n = 4)",
+  "_comparison": "start_fidelity.mjs (goal tier 2); every good short in a market of the wide feed, 1836-1845, against vanilla and 1.2.d13, small orders included; Austria's and Russia's dye, glass and porcelain read directly; world output of the luxury goods and their staples in January 1837 and 1846; silk, hardwood and dye; which craft method each country runs",
+  "_predictions": {
+    "_basis": "fixed-level arithmetic on 1.2.d13's January 1837 levels; directions, sizes rough",
+    "world_output_1837": "against vanilla: luxury clothes 0.96, luxury furniture 1.01, porcelain 0.81 (1.2.d13: 0.60 / 0.76 / 0.24); glass about 0.7, the weak spot",
+    "start_trips": "porcelain and luxury clothes trips of 1.2.d13 gone or fewer; a glass trip possible",
+    "austrian_dye": "orders of about 20 a week, still under the 24 one unit of trade capacity carries: the shortage likely persists, in every run alike",
+    "other": "silk and hardwood dearer than in 1.2.d13, no new shortage in Europe; Qing iron as in 1.2.d13 (Kuromi's construction sectors)",
+    "methods": "no craft on an all step before 1846 (the leaders learn Mechanized Workshops in 1851-71)"
+  },
+  "_stop_rule": "none (two legs)",
+  "_cost": "2 x 1836 -> 1846.2.1, about 15-25 minutes each with build and harvest",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1837.1.1",
+      "1840.1.1",
+      "1845.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "d14": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d14.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d14",
+      "until": "1846.2.1",
+      "checkpoint": true
+    },
+    {
+      "setup": "d14",
+      "until": "1846.2.1",
+      "checkpoint": true
+    }
+  ]
+}

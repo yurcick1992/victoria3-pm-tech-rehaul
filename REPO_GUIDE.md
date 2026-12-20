@@ -878,6 +878,8 @@ stale output except under `common/history`, which an emitter writing there must 
   `1.2.d5.1-pmb`; no arm of the batch carries it.
 - **`tools/lint_pm_modifier_scope.mjs`** `<modRoot> [config]` — landmine L59: no `goods_input_*`, `goods_output_*` or `building_employment_*` line of a built
   production method sits outside its `building_modifiers` (the game drops such a line without a word). Runs in every build and preflight. Refs: BUGS_AND_FIXES 2026-11-28.
+- **`tools/make_luxury_config.mjs`** `--base <book> --name <1.2.dN>` — the luxury rework (§10.167; first use `1.2.d14`): writes `craft_luxury` (from vanilla's own exchange), `merged_line_sizing` and the t1 Ceramics override, all read by
+  `emit_secondaries.mjs`; it throws if vanilla no longer exchanges one for one.
 - **`tools/lint_lost_methods.mjs`** `[modDir] [config]` — landmine L61: every production method a vanilla building offers is offered somewhere in the built mod; fails on a lost one
   unless the book's `lost_methods_ruled` explains it, warns for the measured books of `config/lost_methods_known.json` and for a line missing beside one main method. Refs: BUGS_AND_FIXES 2026-12-20.
 - **`tools/lint_map_slots.mjs`** `<modRoot> [config]` — landmine L58: every dam and deposit slot of the book is on the built map, every other line vanilla's.

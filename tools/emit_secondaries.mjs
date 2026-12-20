@@ -112,6 +112,25 @@ const TOP = RULE === 'top';
 const TIER = TOP && cfg.secondary_sizing === 'tier';
 if (cfg.secondary_sizing != null && !TIER) throw new Error(`emit_secondaries: secondary_sizing "${cfg.secondary_sizing}" needs the top rule and must be "tier"`);
 const tierName = new Map();   // a tier-scaled line's key -> its tier label ("Tier 1", "Tier 2-3")
+// ⭐⭐ THE LUXURY REWORK (BALANCE_FRAMEWORK §10.166, §10.167, ruled 2026-12-20; both absent = every earlier book builds as before), on top of `tier`:
+//   `merged_line_sizing: { <industry>: 'lower' }` — a merged building's lines are sized on its LOWER main method, not the upper: the t2-3 textile
+//   and furniture lines sized on t3 went below zero, which removed Elastics from the game and Precision Tools from t2 (landmine L61).
+//   `craft_luxury: { gate, lines: { <craft building>: { line, part: {goods}, all: {goods, name} } } }` — a craft's luxury line has two steps: the
+//   line itself turns PART of the output (its key and name as before, so the 1836 history finds it), and a second method, behind `gate`, turns
+//   ALL of it. The goods are explicit, written by tools/make_luxury_config.mjs from vanilla's own exchange.
+const LOWER = cfg.merged_line_sizing || {}, CRAFT_LUX = cfg.craft_luxury || null;
+if ((cfg.merged_line_sizing || CRAFT_LUX) && !TIER) throw new Error('emit_secondaries: merged_line_sizing and craft_luxury need secondary_sizing "tier"');
+for (const [k, v] of Object.entries(LOWER)) if (v !== 'lower') throw new Error(`emit_secondaries: merged_line_sizing.${k} "${v}" is not "lower"`);
+const luxUsed = new Set(), lowerUsed = new Set(), luxName = new Map();
+// write a line's goods outright: every goods line of the method must be given a value and every value must find its line
+const setGoods = (nb, goods, who) => {
+  const left = new Set(Object.keys(goods));
+  nb = nb.replace(/(goods_(?:input|output)_[a-z_]+_add)(\s*=\s*)-?[0-9.]+[^\n]*/g, (_, k, eq) => {
+    if (!(k in goods)) throw new Error(`emit_secondaries: craft_luxury gives ${who} no ${k}`);
+    left.delete(k); return k + eq + goods[k]; });
+  if (left.size) throw new Error(`emit_secondaries: ${who} has no line ${[...left].join(', ')}`);
+  return nb;
+};
 // ⭐⭐ THE FACTORY POWER LINES BUY ENGINES (the mod 1.2 book, BALANCE_FRAMEWORK §10.116 ruling 8; `power_lines_engines: true`): on every
 //   water-tube boiler, rotary valve engine and assembly line method of the tiered industries the tools become engines, value for value (the
 //   machine is an engine; the coal or electricity it burns stays where it is).
@@ -489,7 +508,9 @@ for (const bfile of ['01_industry.txt', '06_urban_center.txt', '11_private_infra
           //   every good of the line by that one factor; a craft's employment × its workforce_mult; the key and the name carry the tier
           let tierKeyInd = industry.id;
           if (TIER) {
-            const f = (indTop.output_qty > 0) ? (topV.output_qty || 0) / indTop.output_qty : 1;
+            const sizeV = LOWER[industry.id] && variants.length > 1 ? variants.reduce((a, b) => ((b.era ?? 0) < (a.era ?? 0) ? b : a)) : topV;
+            if (sizeV !== topV) lowerUsed.add(industry.id);
+            const f = (indTop.output_qty > 0) ? (sizeV.output_qty || 0) / indTop.output_qty : 1;
             nb = nb.replace(/goods_(input|output)_([a-z_]+)_add\s*=\s*(-?[0-9.]+)/g, (_, io, g2, q) => `goods_${io}_${g2}_add = ${r2(+q * f)}`);
             if (wmT < 1) nb = nb.replace(/building_employment_([a-z_]+)_add\s*=\s*(-?[0-9.]+)/g, (_, pr, q) => {
               const e = +q * wmT;
@@ -500,6 +521,9 @@ for (const bfile of ['01_industry.txt', '06_urban_center.txt', '11_private_infra
             tierKeyInd = `${industry.id}_t${lo}${hi !== lo ? '_' + hi : ''}`;
             tierName.set(`${p}_${tierKeyInd}`, `Tier ${lo}${hi !== lo ? '-' + hi : ''}`);
           }
+          const lux = CRAFT_LUX && CRAFT_LUX.lines[bkey] && CRAFT_LUX.lines[bkey].line === p ? CRAFT_LUX.lines[bkey] : null;
+          if (lux && !(wmT < 1)) throw new Error(`emit_secondaries: craft_luxury names ${bkey}, which is not a craft rung`);
+          if (lux) nb = setGoods(nb, lux.part, `${bkey} ${p}`);
           const allowed = variants.filter(v => {
             if (!vanGateOk(v, gatedOn)) return false;
             if (!compatOk(industry, p, v)) { DROPPED.push([bkey, g, p, `beside ${v.pm_key}: ${notBeside(vanillaMainOf(industry, v), p)}`]); return false; }
@@ -520,6 +544,14 @@ for (const bfile of ['01_industry.txt', '06_urban_center.txt', '11_private_infra
           for (const v of allowed) (RESOLVED[v.key] ||= {})[nk] = { from: p, ref: ref ? ref.pm : null, ...rg };
           if (allowed.includes(t)) (RENAME[bkey] ||= {})[p] = nk; else (STRIP[bkey] ||= new Set()).add(p);
           newMembers.push(nk);
+          if (lux) {
+            const ak = `${p}_all_${tierKeyInd}`, ab = setGoods(nb, lux.all, `${bkey} ${ak}`);
+            for (const v of variants) { const w = negUnder(v, ab); if (w) throw new Error(`emit_secondaries: ${ak} would take ${w} beside ${v.pm_key}`); }
+            if (/unlocking_technologies/.test(ab)) throw new Error(`emit_secondaries: ${p} has a technology gate of its own - the all-luxury step's gate is not designed for it`);
+            if (!TECH[CRAFT_LUX.gate]) throw new Error(`emit_secondaries: craft_luxury.gate ${CRAFT_LUX.gate} is not a technology`);
+            outPMs.push(`${ak} = {\n\tunlocking_technologies = { ${CRAFT_LUX.gate} }${ab}}`); minted++;
+            locPairs.push([ak, p]); luxName.set(ak, `${lux.name} (Tier ${variants[0].era ?? 0})`); newMembers.push(ak); luxUsed.add(bkey);
+          }
           report.push({ bkey, pm: p, Rout: +Rout.toFixed(2), Rin: +Rin.toFixed(2), ref: ref ? ref.pm : '(none)' });
           continue;
         }
@@ -833,7 +865,7 @@ if (minted) {
   const LANGS = cfg.languages || ['english'];
   const seenLoc = new Set(); const locLines = [];
   // a tier-scaled line (secondary_sizing 'tier') is named "<vanilla line> (Tier N)": vanilla's translation of the line, the tier in the mod's words
-  for (const [nk, src] of locPairs) { if (seenLoc.has(nk)) continue; seenLoc.add(nk); locLines.push(copyName.has(nk) ? ` ${nk}:0 "$${src}$ ($${copyName.get(nk)}$)"` : tierName.has(nk) ? ` ${nk}:0 "$${src}$ (${tierName.get(nk)})"` : ` ${nk}:0 "$${src}$"`); }
+  for (const [nk, src] of locPairs) { if (seenLoc.has(nk)) continue; seenLoc.add(nk); locLines.push(luxName.has(nk) ? ` ${nk}:0 "${luxName.get(nk)}"` : copyName.has(nk) ? ` ${nk}:0 "$${src}$ ($${copyName.get(nk)}$)"` : tierName.has(nk) ? ` ${nk}:0 "$${src}$ (${tierName.get(nk)})"` : ` ${nk}:0 "$${src}$"`); }
   for (const lang of LANGS) {
     const dir = join(MOD, 'localization', lang, 'replace'); if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, `zzz_pm_rehaul_secondaries_l_${lang}.yml`), BOM + `l_${lang}:\n# GENERATED by tools/emit_secondaries.mjs - names of the per-tier secondary copies (each references its vanilla source).\n` + locLines.join('\n') + '\n');
@@ -847,6 +879,9 @@ console.log('secondaries: ' + minted + ' per-tier method(s) in ' + groupsMinted 
 for (const r of repointed) console.log('  replacement_if_valid re-pointed: ' + r);
 for (const o of overridden) console.log('  secondary_goods_override: ' + o);
 if (TIER) console.log(`  tier-scaled lines (secondary_sizing tier, §10.119 item 2): ${tierName.size} method(s) — ${[...tierName].map(([k, n]) => k + ' (' + n + ')').join(', ')}`);
+for (const k of Object.keys(LOWER)) if (!lowerUsed.has(k)) throw new Error(`emit_secondaries: merged_line_sizing names ${k}, which has no merged building carrying a line`);
+if (CRAFT_LUX) { for (const k of Object.keys(CRAFT_LUX.lines)) if (!luxUsed.has(k)) throw new Error(`emit_secondaries: craft_luxury names ${k}, whose line was not minted`);
+  console.log(`  craft luxury steps (§10.167), gate ${CRAFT_LUX.gate}: ${[...luxName].map(([k, n]) => k + ' "' + n + '"').join(', ')}`); }
 if (ENGINES) console.log(`  power lines buy engines (power_lines_engines, §10.116 ruling 8): ${[...new Set(enginesConverted)].join('; ') || 'NONE converted — check the rule'}`);
 if (ENGINES && !enginesConverted.length) throw new Error('emit_secondaries: power_lines_engines is set and no power line was converted');
 // what a building no longer carries (or carries beside one of its main methods only): the vanilla gate, or the compatibility table

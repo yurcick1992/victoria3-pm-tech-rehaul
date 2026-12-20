@@ -134,6 +134,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.164 | the AI's choices since Kuromi's merge are expected to work: the a priori assumption is that they are better than vanilla's or than ours would be under tighter control; an odd choice is looked into when it does harm (exceptions: his mistakes, a poor fit with the tiers). First use: the few rifle plants are ignored, since the majors lack neither small arms nor army strength (F359) | in force | here |
 | 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force | here |
 | 10.166 | the luxury rework is done now, in mod 1.2: the crafts' luxury group gets methods up to turning 100% of the output into the luxury good; dye stays in the craft porcelain line (no wood in its place); if Austria's dye shortage outlasts the rework, 1836 goods-transfer treaties are a possible surgical cure; the crafts-at-vanilla's-share fix of F362 declined | in force; nothing built; the shares, the factories' lines and the start's methods open | here |
+| 10.167 | the luxury rework's first design, the book `1.2.d14`: crafts none / half (porcelain ⅓) / all, the all step behind Mechanized Workshops with its second part at 0.9; the merged t2-3 textile and furniture lines sized on t2; t1 Ceramics 10 porcelain; no vanilla method may vanish through our numbers (L61) | in force; built 2026-12-20, two ten-year legs first |
 
 ---
 
@@ -8123,3 +8124,24 @@ allowing for replacing 100% of output with luxury type), and of the dye problem 
    effective to some extent. The historical case is clear: it's the staple stuff that gets automated, and for luxury goods human touch was more important for longer."*
 
 Amends §10.119 item 2(d) (a craft's line at the t2 rung's share) and closes D1's "not yet ruled". The design data are in F362 and its addendum.
+
+## 10.167 — The luxury rework's first design: `1.2.d14` (2026-12-20)
+
+The user's aims, the same day: *"1830s supply and demand close to vanilla under some PMs (better if there are options to set craft industry PMs universally on country-industry level to achieve that). By mid-game, all craft in high-tech countries is expected
+to switch to luxury-only. By late-game, even this shouldn't help them thrive."* And the model they prefer: *"In 1836 in non-high-tech markets, a PM that's half luxury half regular is usually best. With time going and regular factories bringing
+non-luxury supply up, for crafts both outputs get less profitable, but luxury output -- slower in that, so that in mid-game it makes sense to switch to luxury-only output for crafts."* On the proposal below: *"Yes, build it as 1.2.d14 with the gate on all three."*
+
+1. **The crafts** of clothes, furniture and glass choose between none, half (porcelain a third, since glass is short in 1836) and all of the output as the luxury good. Up to the middle step the exchange is vanilla's one for one; what lies beyond it yields 0.9.
+   Inputs follow vanilla's line per unit given up. Jobs are today's line's on both steps.
+2. **The all step stands behind Mechanized Workshops** in all three crafts. Prices decide from there on.
+3. **The merged t2-3 textile and furniture lines are sized on their t2 method,** no longer on t3 (amends §10.119 item 2(c) for these two): the basic luxury clothes line falls from 71 to 30 a level and the luxury furniture line from 82 to 35; Elastics (70.5) is back,
+   beside both main methods; Precision Tools (76.4, from 179.5) is back on t2. The food industry's merged lines are unchanged.
+4. **The t1 glassworks' Ceramics** makes vanilla's 10 porcelain a level (from 4). Bone China is unchanged.
+5. **No vanilla method may vanish through our numbers.** The user: *"this is completely unacceptable. Such trips should highlight to the user that something need changing, not completely remove a valid vanilla PM because we tuned the numbers so that it's never valid."*
+   Landmine L61 fails such a build.
+6. **Measured first by two ten-year legs** (the user: *"Run two 10-year runs to check early-game imbalances (similar to Austrian dye shortages, and including it if present)"*), checkpoint legs on the exact book (§10.118).
+
+Why these numbers (a partial-equilibrium reading of `1.2.d13`'s order books, n = 4, trade left out; directions only): with the second part at 0.9, low-tech markets of 1838–45 settle at half or less in 14 of 18 readings for clothes, 8 of 18 for
+furniture and 2 of 12 for porcelain, while the leaders of 1865–85 go to (nearly) all in 8 of 12, 11 of 12 and 8 of 11. No single exchange gives both halves of the timeline for furniture and porcelain, whose luxuries are scarce in 1836 in vanilla too, hence the gate.
+
+Built by `tools/make_luxury_config.mjs` on `1.2.d13`; by field diff `craft_luxury`, `merged_line_sizing`, one `secondary_goods_override`, `_debug_version` and its record. Not canon.
