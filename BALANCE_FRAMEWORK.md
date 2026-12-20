@@ -135,7 +135,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.165 | Austria looking weird is never by itself a point to investigate: its size is geographic and extremely variable in vanilla and in every mod config (it loses or gains land, absorbs subjects or holds many, and can become Germany and drop out of a reading on the tag change) | in force | here |
 | 10.166 | the luxury rework is done now, in mod 1.2: the crafts' luxury group gets methods up to turning 100% of the output into the luxury good; dye stays in the craft porcelain line (no wood in its place); if Austria's dye shortage outlasts the rework, 1836 goods-transfer treaties are a possible surgical cure; the crafts-at-vanilla's-share fix of F362 declined | in force; nothing built; the shares, the factories' lines and the start's methods open | here |
 | 10.167 | the luxury rework's first design, the book `1.2.d14`: crafts none / half (porcelain ⅓) / all, the all step behind Mechanized Workshops with its second part at 0.9; the merged t2-3 textile and furniture lines sized on t2; t1 Ceramics 10 porcelain; no vanilla method may vanish through our numbers (L61) | in force; built 2026-12-20, two ten-year legs first |
-| 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer's 1.2 → 1.0; Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; the two lifts not built yet |
+| 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer's 1.2 → 1.0; Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; the two lifts built into `1.2.d15` |
+| 10.169 | the AI-value pass against misplaced capital, and the book `1.2.d15` (`8c962a26`, on `1.2.d14` with §10.168's two lifts): factories t0 200, t1 500; the textile, furniture and steel t2 hosts keep 2,420 throughout; plantations, logging, rubber, fishing and oil 2,500; first-rung mines 500; private investors weigh predicted profit double (1.5 → 3) and industrial goods half (4 → 2) | in force; not canon; a fixed n = 10 launched 2026-12-20 |
 
 ---
 
@@ -8169,3 +8170,28 @@ poor metric. Rather, measuring number of surviving and independent non-Chinese u
 7. **No single unrecognized country is a metric.** H42 leaves out every country that was unrecognized in 1836. In their place H45 counts those still independent in 1936 and H46 adds up their GDP, Chinese countries left out of both.
    Claude's reading of "surviving": a country unrecognized in 1836 counts whether or not it has been recognized since, so that Japan's recognition is not a loss; countries that appeared later (Bengal, the Chinese warlords) do not count. Bands proposed by Claude: the count 0.5–2×, the GDP ⅓–3×, since vanilla's own runs spread fourfold.
    `1.2.d13`: 34.5 countries against vanilla's 42 (26–53), £129m against £256m (102–399). Inside both.
+
+## 10.169 — The AI-value pass and the book `1.2.d15` (user-ruled 2026-12-20)
+
+The user: *"And advise on ai_values. We'll do them now and run n=10 on the new config"*, and on the table below: *"Yes, build 1.2.d15 and launch the ten runs"*. §10.121.2 had placed this pass after the main iterations, "if it fits"; it is done now, before the last calibration.
+
+**Why.** Misplaced capital is 29.9% of the century's new capital on `1.2.d13` (24.5% on `1.2.d10`), and the ladder had been set by a formula (desire ÷ cost × 1.1 a rung, §10.124 item 9), before Kuromi's AI and the dearer buildings. The private investor's score of a building is its AI value + 7,500 × the predicted weekly profit per
+worker + 0.31 × its output at base prices + up to 2 × that output for an industrial good in demand, divided by 1 + cost × 0.000125; no payback is computed. So a large factory outscores a fast-paying plantation even where it repays three to six times slower.
+Readings on `1.2.d13` (n = 4, capital-weighted; misplaced share of each group's own new capital): t0 factories 55%, t1 49%, t2 29%, t3 6%, mines with logging, fishing and oil 39%, farms and plantations 6%.
+
+| | before | now | payback there, 1896–1936 |
+|---|---|---|---|
+| factories t0 | 413 | 200 | 19–29 years |
+| factories t1 | 1,000 | 500 | mostly 17–40 (food and paper 7–8 and 8, which keep their rise to 2,420) |
+| the t2 hosts of textile, furniture and steel with the merged method's technology | 5,856 | 2,420 | 11–14, like the other t2 rungs |
+| the nine plantations, logging, rubber, fishing, oil | 1,000 | 2,500 | mostly 4–13 |
+| the first rung of the coal, iron, lead, sulfur and copper mines | 1,000 | 500 | 17–21 |
+| `…AUTONOMOUS_INVESTMENT_PROFIT_FACTOR_MULT` | 1.5 | 3 | private investors only |
+| `…AUTONOMOUS_INVESTMENT_INDUSTRIAL_GOODS_FACTOR_MULT` | 4 | 2 | private investors only; F316's T1b tested 1 |
+
+**Left alone:** t2 and t3 otherwise, crop farms, ranches, vineyards, whaling, the later mine rungs, the crafts (800: the luxury rework has just changed what they earn) and the cost divisor (a stronger one lowered t3 in the estimate without lowering the misplaced share; the next setting to test). The values follow profit (§10.92); none steers an industry.
+
+**Expected** (a static estimate, direction more than size): 26–27% with the two weights, about 28% from the AI values alone. **The risk:** more plantations and logging raise world GDP and use up labour sooner; `1.2.d13`'s 0.86× leaves some room.
+
+**The book:** `config/mod_config.1.2.d15.json`, sha256 `8c962a26cc64905ec271`, tree twin `7cc0e3f137915155d439`: `1.2.d14`'s chain with `make_book12 --ai-ladder 200,500,2420,5856 --lift-for fertilizer:1,paper:1.1 --merge-ai-own textile,furniture,steel`, then `make_ai_invest_config.mjs`. The same chain at `1.2.d14`'s settings
+reproduces `1.2.d14` but for records. Field diff against `1.2.d14`: the fertilizer and paper inputs with their derived figures, the AI values, the two defines. Not canon.

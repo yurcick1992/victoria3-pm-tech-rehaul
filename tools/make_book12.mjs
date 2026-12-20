@@ -121,6 +121,11 @@ const C_STEP = opt('--cost-ratio', '2.0'), COST1 = scaled(opt('--cost1', '1')), 
 if (!(+C_STEP > 1)) throw new Error('--cost-ratio <the cost step per tier, > 1>');
 if (!(+COST1 > 0)) throw new Error('--cost1 <k > 0>');
 if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1,t2,t3>');
+// --lift-for <ind>:<mult>[,…] (BALANCE_FRAMEWORK §10.168, ruled 2026-12-20): industries with an input lift of their own beside motor:1 (§10.101)
+// --merge-ai-own <ind>[,…] (§10.169, ruled 2026-12-20): merge hosts that keep their own rung's AI desire once the merged method's technology is held
+const LIFT_FOR = opt('--lift-for', ''), MERGE_AI_OWN = opt('--merge-ai-own', '');
+if (LIFT_FOR && !/^[a-z_]+:[0-9.]+(,[a-z_]+:[0-9.]+)*$/.test(LIFT_FOR)) throw new Error('--lift-for <industry>:<mult>[,…]');
+if (/(^|,)motor:/.test(LIFT_FOR)) throw new Error('--lift-for: motor:1 is always set (§10.124 item 5)');
 const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
 const LIGHTING = opt('--lighting', ''); if (!['', 'd5'].includes(LIGHTING)) throw new Error('--lighting d5 (or absent)');
 const PM_AI = opt('--pm-ai', ''); if (!['', 'c', 'c20'].includes(PM_AI)) throw new Error('--pm-ai c | c20 (or absent)');
@@ -160,7 +165,7 @@ const T4 = `${P}-tier4`;
 run(['tools/make_tier4_config.mjs', '--insert', 'motor'], { TIER4_SUFFIX: T4 });
 run(['tools/make_tier4_techs.mjs', ...(TECH_PASS ? ['--prereq-swap', 'pumping-engines'] : [])], { TIER4_SUFFIX: T4 });
 run(['tools/make_ab_config.mjs', '--base', `config/mod_config.${T4}.json`, '--A', A_STEP, '--B', '1.64', '--in0', '1.2', '--cost-ratio', C_STEP, ...(COST1_SET ? ['--cost1', COST1] : []),
-  '--in0-for', 'motor:1', '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', AI_LADDER, '--ai-defines',
+  '--in0-for', 'motor:1' + (LIFT_FOR ? ',' + LIFT_FOR : ''), '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', AI_LADDER, '--ai-defines',
   'MONEY_SPENDING_CONSTRUCTION_TOO_LARGE_INVESTMENT_POOL_FACTOR=0.95,MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD=1.0,MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD=2.0,CONSTRUCTION_MAX_NUM_PRODUCTION_BUILDING_CONSTRUCTIONS_SCALED=0.1,PRODUCTION_BUILDING_LONG_CONSTRUCTION_TIME_THRESHOLD=160,PRODUCTION_BUILDING_VERY_LONG_CONSTRUCTION_TIME_THRESHOLD=240',
   '--bar-months', '24', '--anchor-for', 'food:1,textile:1,furniture:1,glass:1,tooling:1,paper:1,fertilizer:1,explosives:1,steel:1,motor:1,automotive:1,arms:1,artillery:1,munition:1,synthetics:1,electrics:1,art_academy:1',
   '--down-step', '1.5', '--in1-pop', '1.2', '--mix-scale', 'pm_electric_engines:electricity:0.25,pm_diesel_engines:oil:0.25', '--suffix', `${P}-ab`,
@@ -172,7 +177,7 @@ run(['tools/make_dam_config.mjs', '--base', b('trade'), '--suffix', `${P}-dams`]
   j._dams_family = 'dams.rules = family, as the canon (canon-dams-family-nolog: BALANCE_FRAMEWORK 10.89.12); no monthly dam log (the canon dropped it 2026-09-29)';
   writeFileSync(f, JSON.stringify(j)); console.log(`\n(hand) ${f}: dams.rules = family, log_levels dropped`); }
 run(['tools/make_artisan_config.mjs', '--base', b('dams'), '--suffix', `${P}-art`, '--staffing', 'pb', '--hire-floor', '2', '--craft-rule', '0.6,0.89', '--seed', '5', '--craft-ai', '800', ...(CRAFT_SET ? ['--cost-div', CRAFT_DIV] : [])]);
-run(['tools/make_merge_config.mjs', '--base', b('art'), '--suffix', `${P}-merge`, '--host-cost', 'textile:own', '--ai-rule', 'cond']);
+run(['tools/make_merge_config.mjs', '--base', b('art'), '--suffix', `${P}-merge`, '--host-cost', 'textile:own', '--ai-rule', 'cond', ...(MERGE_AI_OWN ? ['--ai-own', MERGE_AI_OWN] : [])]);
 run(['tools/make_research_extra_config.mjs', '--base', b('merge'), '--suffix', `${P}-jex`]);
 run(['tools/make_dam4_config.mjs', '--base', `${P}-jex`, '--suffix', `${P}-dam4`, '--script-placement']);
 run(['tools/make_research_levers_config.mjs', '--base', b('dam4'), '--suffix', `${P}-rl`, '--innov-x', '25']);
@@ -391,6 +396,8 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(PLANT_COST ? { [`the nine plantations at ${PLANT_COST} points`]: '§10.160.5' } : {}), ...(ECON === 1 && LOG_COST ? { [`logging and rubber at ${LOG_COST} points`]: '§10.160.5' } : {}), ...(OIL_COST ? { [`oil at ${OIL_COST} points`]: '§10.160.5' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : +COST1 === 2.25 ? '§10.160 (decided 2026-12-18), §10.101.2' : +COST1 === 2.1 ? '§10.160.5, §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
       ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: SHIPYARD_AI === 2000 ? '§10.141 (ruled 2026-11-29)' : '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08); §10.141' } : {}),
+      ...(LIFT_FOR ? { [`input lifts of their own: ${LIFT_FOR}`]: '§10.168 (ruled 2026-12-20)' } : {}),
+      ...(MERGE_AI_OWN ? { [`merge hosts on their own rung's AI desire throughout: ${MERGE_AI_OWN}`]: '§10.169 (ruled 2026-12-20)' } : {}),
       ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: SAIL_STEAM === '1' ? '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08)' : 'a test arm, the user 2026-12-06 (not ruled)' } : {}),
       ...(SAIL_STEAM === '1' ? { 'the sail fleets: a steam switch on the sail fishing and whaling rungs, the steam rungs on vanilla\'s recipe (_deposits.sail_steam)': '§10.148 (ruled 2026-12-08)' } : {}),
       ...(AGRI_COST ? { [`agriculture at ${AGRI_COST} points (building_required_construction, owned_building_files 02_agro + 04_plantations)`]: '§10.139.2 (ruled 2026-11-27)' } : {}),
@@ -402,9 +409,11 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
 }
 // ---- the AI research weights LAST, on a build of the book before it -------------------------------------------------------------------
 {
+  // -NoPreflight (2026-12-20): an intermediate nobody plays, read once for its research entries. It lacks the luxury step, so landmine L61
+  //   (no vanilla method lost) fails on it by construction; the finished book's own build walks every landmine.
   const modName = `${P}pre`;
   console.log(`\n$ build.ps1 -SaveTo ${modName} -Config ${b('pre')} -NoDeploy`);
-  execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', 'tools\\build.ps1', '-SaveTo', modName, '-Config', b('pre'), '-NoDeploy'], { stdio: 'inherit' });
+  execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', 'tools\\build.ps1', '-SaveTo', modName, '-Config', b('pre'), '-NoDeploy', '-NoPreflight'], { stdio: 'inherit' });
   run(['tools/make_tech_ai_weights_config.mjs', '--base', b('pre'), '--suffix', NAME, '--old-game', SNAP_OLD, '--game', SNAP_NOW,
     '--keep', 'central_archives,egalitarianism,general_staff,nationalism,rifling', '--mod', `mod_${modName}`]);
 }

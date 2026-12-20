@@ -67,6 +67,12 @@ for (const s of argOf('--host-cost', '').split(',').filter(Boolean)) {
 //   = hi in place of the era values — extreme values to see the condition bite in a short run. Recorded as `ai_probe` per pair.
 const AI_RULE = argOf('--ai-rule', null);
 if (AI_RULE != null && AI_RULE !== 'cond') die(`--ai-rule ${AI_RULE}: the only rule besides the default midpoint is 'cond'`);
+// ⭐ --ai-own <industry>[,<industry>] (user-ruled 2026-12-20, BALANCE_FRAMEWORK §10.169): the named industries' host keeps its OWN rung's value
+//   with or without the merged method's technology (no `ai_value_cond`), where the others follow --ai-rule cond. Recorded per pair as
+//   `ai_rule: 'own'`, which L31 reads; written only when set, so every earlier book regenerates byte for byte.
+const AI_OWN = new Set(argOf('--ai-own', '').split(',').filter(Boolean));
+for (const id of AI_OWN) if (!PAIRS[id]) die(`--ai-own names ${id}, which is not a merged industry (${Object.keys(PAIRS).join(', ')})`);
+if (AI_OWN.size && AI_RULE !== 'cond') die('--ai-own is an exception to --ai-rule cond');
 const AI_PROBE = argOf('--ai-cond-values', null) ? argOf('--ai-cond-values', '').split(',').map(Number) : null;
 if (AI_PROBE) {
   if (AI_RULE !== 'cond') die('--ai-cond-values needs --ai-rule cond');
@@ -94,11 +100,13 @@ for (const [id, [he, ae]] of Object.entries(PAIRS)) {
   const cost = HOST_COST[id] === 'own' ? host.building_cost : Math.round(Math.sqrt(host.building_cost * add.building_cost));
   const a0 = host.ai_value ?? 1000, a1 = add.ai_value ?? 1000;
   const aiv = AI_RULE === 'cond' ? (AI_PROBE ? AI_PROBE[0] : a0) : Math.round(Math.sqrt(a0 * a1));
-  const aiCond = AI_RULE === 'cond' ? (AI_PROBE ? AI_PROBE[1] : a1) : null;
+  const own = AI_OWN.has(id);
+  if (own && AI_PROBE) die('--ai-own and --ai-cond-values do not go together');
+  const aiCond = AI_RULE === 'cond' && !own ? (AI_PROBE ? AI_PROBE[1] : a1) : null;
   pairs[id] = { host: host.key, added: add.key, host_era: he, added_era: ae, tech: add.tech,
     host_cost_before: host.building_cost, added_cost: add.building_cost, cost, ...(HOST_COST[id] ? { cost_rule: HOST_COST[id] } : {}),
     host_ai_before: host.ai_value ?? null, added_ai: add.ai_value ?? null, ai_value: aiv,
-    ...(AI_RULE === 'cond' ? { ai_rule: 'cond', ai_value_cond: aiCond } : {}), ...(AI_PROBE ? { ai_probe: AI_PROBE } : {}) };
+    ...(own ? { ai_rule: 'own' } : AI_RULE === 'cond' ? { ai_rule: 'cond', ai_value_cond: aiCond } : {}), ...(AI_PROBE ? { ai_probe: AI_PROBE } : {}) };
   rows.push({ id, host: host.key, add: add.key, tech: add.tech, c0: host.building_cost, c1: add.building_cost, cost, a0: host.ai_value, a1: add.ai_value, aiv: aiCond != null ? `${aiv} (${aiCond} with ${add.tech})` : aiv });
   add.method_of = host.key;
   host.building_cost = cost;
@@ -143,7 +151,8 @@ const ownCost = Object.keys(HOST_COST);
 cfg._merge = {
   rule: 'geometric midpoint of the two rungs\' cost and ai_value (user: "midpoint first", 2026-09-30); recipes and staffing verbatim'
     + (ownCost.length ? `; EXCEPT the host's building_cost is its own rung's for ${ownCost.join(', ')} (user: "Go with the host cost", 2026-10-03; FINDINGS F211 §4)` : '')
-    + (AI_RULE === 'cond' ? `; the host's ai_value CONDITIONAL — its own rung's without the merged method's technology, the merged rung's with it (user, 2026-10-16)${AI_PROBE ? ` — PROBE values ${AI_PROBE.join(' / ')}` : ''}` : ''),
+    + (AI_RULE === 'cond' ? `; the host's ai_value CONDITIONAL — its own rung's without the merged method's technology, the merged rung's with it (user, 2026-10-16)${AI_PROBE ? ` — PROBE values ${AI_PROBE.join(' / ')}` : ''}` : '')
+    + (AI_OWN.size ? `; EXCEPT ${[...AI_OWN].join(', ')}, whose host keeps its own rung's ai_value throughout (user, 2026-12-20, §10.169)` : ''),
   pairs,
   ...(probeGrant ? { probe_grant: probeGrant } : {}),
   base: basename(BASE),

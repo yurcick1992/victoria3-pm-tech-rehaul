@@ -248,7 +248,7 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
   - each small item tagged FOR 1.2 ruled in or out: the research labels' languages (gone with the research entries, §10.159), the tropical entries' text, the tooltip check,
     Pumping Engines' text and icon, concluded entries out of the journal list, the script performance audit,
     the mandated looms, the university entries;
-  - the misplaced-capital AI-value pass (§10.121.2), if it fits.
+  - the misplaced-capital AI-value pass (§10.121.2): done before the last calibration instead, in `1.2.d15` (§10.169, 2026-12-20).
 - **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
 
 ### The localization pass: the plan (2026-12-19) — pre-release, not started

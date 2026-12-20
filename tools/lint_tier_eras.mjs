@@ -270,9 +270,10 @@ for (const ind of cfg.industries || []) {
     const aivAt = e2 => (AB.ai_ladder && !steep) ? Math.round(AB.ai_ladder[Math.min(e2, AB.ai_ladder.length - 1)]) : Math.round((AB.ai_base ?? 1000) * Math.pow(steep || A, e2));
     // `_merge.pairs[ind].ai_rule === 'cond'` (make_merge_config --ai-rule cond, 2026-10-16): the host carries its OWN era's ai_value and
     // `ai_value_cond { tech: the merged rung's technology, value: the merged rung's era value }`; a probe book's `ai_probe` [lo, hi] replaces both
-    const condAi = mergedIn && MP.ai_rule === 'cond';
-    const wantAiv = condAi ? (MP.ai_probe ? MP.ai_probe[0] : aivAt(e)) : mergedIn ? Math.round(Math.sqrt(aivAt(e) * aivAt(mergedIn.era))) : aivAt(e);
-    if (t.ai_value !== wantAiv) faults.push(`${ind.id} e${e}: ai_value ${t.ai_value}, the era rule says ${wantAiv}${condAi ? ' (conditional rule: the host\'s own era value)' : mergedIn ? ` (the midpoint with e${mergedIn.era})` : ''}`);
+    // `ai_rule === 'own'` (make_merge_config --ai-own, 2026-12-20, §10.169): the host keeps its own era's value throughout, no condition
+    const condAi = mergedIn && MP.ai_rule === 'cond', ownAi = mergedIn && MP.ai_rule === 'own';
+    const wantAiv = ownAi ? aivAt(e) : condAi ? (MP.ai_probe ? MP.ai_probe[0] : aivAt(e)) : mergedIn ? Math.round(Math.sqrt(aivAt(e) * aivAt(mergedIn.era))) : aivAt(e);
+    if (t.ai_value !== wantAiv) faults.push(`${ind.id} e${e}: ai_value ${t.ai_value}, the era rule says ${wantAiv}${condAi ? ' (conditional rule: the host\'s own era value)' : ownAi ? ' (ai_rule own: the host\'s own era value)' : mergedIn ? ` (the midpoint with e${mergedIn.era})` : ''}`);
     if (condAi) { const wantCond = MP.ai_probe ? MP.ai_probe[1] : aivAt(mergedIn.era);
       if (wantCond === wantAiv) { if (t.ai_value_cond) faults.push(`${ind.id} e${e}: ai_value_cond present where the two rungs' values are equal (${wantAiv})`); }
       else if (!t.ai_value_cond || t.ai_value_cond.value !== wantCond || t.ai_value_cond.tech !== mergedIn.tech)

@@ -2102,6 +2102,11 @@ if ($extBaseDir) {
     if ($LASTEXITCODE -ne 0) { throw "emit_external_ai.mjs --stage post failed (exit $LASTEXITCODE) - the external AI is not merged." }
 }
 
+# ⭐ THE AI BASE VALUE OF UNTIERED AND DEPOSIT BUILDINGS (config `raw_ai_values`, tools/emit_raw_ai_values.mjs; BALANCE_FRAMEWORK §10.169,
+#   first book 1.2.d15). Edits the building files this script wrote, after every other writer of them. Absent -> nothing.
+& node (Join-Path $PSScriptRoot 'emit_raw_ai_values.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_raw_ai_values.mjs failed (exit $LASTEXITCODE) - the ruled AI values would ship at vanilla's." }
+
 # ⚠ THE ELECTRICITY BUILD CONDITION IS DEFERRED TO MOD 1.1 OR LATER (the user, 2026-10-26, BALANCE_FRAMEWORK §10.106): built and seen working in
 #   the probe, but a `possible` that scans the state's buildings "can have unexpected performance consequences". For 1.0 it is a known issue
 #   that a building running only on electricity can be built without a grid (its methods still carry vanilla's gate, check 9). To bring it

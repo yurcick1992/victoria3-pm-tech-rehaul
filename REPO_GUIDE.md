@@ -201,6 +201,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `ai_schooling` | `institution_score`, `law_enact_add` (§10.97 item 7) | emit_ai_schooling |
 | `secondary_goods_override` {pm: {line: value}} | hand values for a minted secondary (the bloc canning at 85) | emit_secondaries |
 | `vanilla_value_overrides` [{file, block, key, vanilla, value, why}] | one vanilla line changed in place; throws if vanilla moved (the four flat research adds ×1/3) | emit_value_overrides |
+| `raw_ai_values` {building: {value, vanilla}} | the AI base value of untiered and deposit buildings (§10.169; not the older scalar map `building_ai_value`) | emit_raw_ai_values |
 | `company_target_gate` | `false`; the opt-in best-rung gate on company construction targets (F100) | emit_companies |
 | `company_extension_order` | absent = `lowest_first`; `top_first` from `1.2.d8`: tiered chains highest tier first in `extension_building_types` (§10.153) | emit_companies |
 | `charter_refresh` | absent = none; `{ days, industries: "manufacturing" }` from `1.2.d8`: the AI's charter refresh on `on_acquired_technology` (§10.153) | emit_companies |
@@ -878,6 +879,9 @@ stale output except under `common/history`, which an emitter writing there must 
   `1.2.d5.1-pmb`; no arm of the batch carries it.
 - **`tools/lint_pm_modifier_scope.mjs`** `<modRoot> [config]` — landmine L59: no `goods_input_*`, `goods_output_*` or `building_employment_*` line of a built
   production method sits outside its `building_modifiers` (the game drops such a line without a word). Runs in every build and preflight. Refs: BUGS_AND_FIXES 2026-11-28.
+- **`tools/make_ai_invest_config.mjs`** `--base <book> --name <1.2.dN> [--raw 2500] [--mine0 500] [--profit 3] [--industrial 2]` — the AI-value pass (§10.169; first use `1.2.d15`), the LAST step of the chain: writes `raw_ai_values` and the two private-investor
+  defines; throws on a game that moved the defines or the list of plantations. The factories' part is in make_book12: `--ai-ladder`, `--lift-for <ind>:<mult>` (§10.168), `--merge-ai-own <ind>` (make_merge_config `--ai-own`: a merge host on its own rung's AI value throughout, `ai_rule: 'own'`, read by L31).
+  make_book12's intermediate build runs with `-NoPreflight` since 2026-12-20 (it lacks the luxury step, so L61 fails on it by construction).
 - **`tools/make_luxury_config.mjs`** `--base <book> --name <1.2.dN>` — the luxury rework (§10.167; first use `1.2.d14`): writes `craft_luxury` (from vanilla's own exchange), `merged_line_sizing` and the t1 Ceramics override, all read by
   `emit_secondaries.mjs`; it throws if vanilla no longer exchanges one for one.
 - **`tools/lint_lost_methods.mjs`** `[modDir] [config]` — landmine L61: every production method a vanilla building offers is offered somewhere in the built mod; fails on a lost one
@@ -1119,6 +1123,7 @@ stale output except under `common/history`, which an emitter writing there must 
   inside them becomes an OR over the industry's non-craft rungs; any other form of reference, any other top-level child, or a second run over
   its own output throws. `--check` verifies a built mod (landmine L47). Runs after emit_vanilla_refs, before emit_value_overrides; no config
   key (vanilla's behaviour carried for every book). Status: current (the 1.15 pass). Refs: BALANCE_FRAMEWORK §10.109.2, TESTBED_LANDMINES L47.
+- **`tools/emit_raw_ai_values.mjs`** — `raw_ai_values` {building: {value, vanilla}}: the AI base value of untiered and deposit buildings (no ai_value, a number, or a block whose adds are kept), in the build's own files, after the external AI's stage post; throws if the value found is not the one ruled against.
 - **`tools/emit_value_overrides.mjs`** — `vanilla_value_overrides` [{file, block, key, vanilla, value, why}]: one line of a named top-level block
   set to `value`; the key must sit exactly once in its block at the stated `vanilla` value (a patch that moves it throws — re-rule, never
   re-point); edits the build's copy if one exists, else copies vanilla whole; DLC gates counted before and after. Canon: the four flat research
