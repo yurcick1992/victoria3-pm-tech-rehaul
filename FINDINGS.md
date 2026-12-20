@@ -506,6 +506,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F358 | Do early steel consumers suffer (1836–1860)? A little, and it does not distort the world: the mod's steel is 0.07–0.13 × base dearer than vanilla's in the producing majors; +0.10 makes engines 0.06 dearer, railways 3.4 points and engine works 6.2 points less staffed, with no effect found on railways built; the world makes about as many engines as vanilla (2026-12-19; no game time; 41 mod and 16 vanilla runs) | MEASURED, observational: the steel price is not assigned at random |
 | F359 | The majors lack neither small arms nor army strength: in `1.2.d10`–`d12` the five majors but Austria never see small arms under half of orders in 1837–1935, the price near base to 1870 and under it after; the six majors' army strength is 0.97–1.04× vanilla's in 1850–80 and 1.08–1.26× in 1920–35; Austria is far weaker from 1890 because it loses its lands, Russia 0.65× from 1920 (2026-12-19; no game time; n = 6–7 against 8) | MEASURED; strength is a proxy, the game's power projection is not in the saves |
 | F360 | `1.2.d12` (every economic building × 1.2 dearer than `1.2.d10`), three centuries: no run past the barrier, but still too rich (world GDP 1.16×, runs 1.16 / 1.07 / 1.19), right to 1916 and over after it; hoards above 1 GDP return in each run's last five years; growth answers the cost with F357's elasticity (−1.8); the few companies are small economies without any; about × 1.15 more proposed, crop farms left (2026-12-19; session `20261219_102713_g1153-1.2.d12-n3`, n = 3) | MEASURED; the next size proposed, not ruled |
+| F361 | `1.2.d13` (a programme 12.5% dearer than `1.2.d12`'s), four centuries: no hoard and no run past the barrier, but slightly too poor (world GDP 0.86× on the median, 0.88× on the mean; runs 1.02 / 0.91 / 0.79 / 0.80), lowest in 1916 (0.76×); the two poor runs are the two where the Company's India collapses; industry prices 1935 ÷ 1900 read 0.82–0.90 at every cost level tried; about 4% cheaper proposed, with no batch for it alone (2026-12-20; session `20261219_211329_g1153-1.2.d13-n4`, n = 4) | MEASURED; the next size proposed, not ruled |
 
 ---
 
@@ -30338,3 +30339,96 @@ farms (+31%) and factories (no slower). Industry prices 0.82–0.89: met. Techno
 **Confidence.** That × 1.2 ends above the aim: high for these three runs. The growth elasticity: good as a direction, two batches agree. Section 7: arithmetic on three books whose runs spread 0.12–0.26. Section 5's cause: an association, moderate.
 
 **What it does NOT say.** Why the late century overshoots when the first eighty years do not. Whether the hoards would pass the barrier if the game ran on. What dearer farms alone do.
+
+
+## F361 — `1.2.d13`: THE STEP TO DEARER BUILDINGS LANDS SLIGHTLY TOO LOW (WORLD GDP 0.86× ON THE MEDIAN, 0.88× ON THE MEAN; RUNS 1.02 / 0.91 / 0.79 / 0.80); NO HOARD IN ANY RUN; THE TWO POOR RUNS ARE THE TWO WHERE THE COMPANY'S INDIA COLLAPSES; INDUSTRY PRICES DO NOT ANSWER THE COST OF CONSTRUCTION (2026-12-20; session `20261219_211329_g1153-1.2.d13-n4`, n = 4, 1836 → 1936.1.1, game 1.15.3)
+
+**The batch.** Arm: `{kind: config, config: config/mod_config.1.2.d13.json}` (sha256 `67eeeda0c4eb8d4b`): `1.2.d12` with a programme about 12.5% dearer (§10.160.5:
+factories `cost1` 2.1, plantations 550, logging, rubber and oil 275, mines from 400, crop farms left at 480). Four usable centuries, no crash, no resume. Reference: vanilla 1.15.3's eight.
+No vanilla arm beside it. The ledger: claude.ai/artifact/PN9bTZV8rwb8yMm4SHcpLV (and `REPORT.html` in the session).
+
+**1. The register** (`--consensus all`; no run is past the barrier).
+
+| | run 1 | run 2 | run 3 | run 4 | median | `1.2.d12` (n = 3) | `1.2.d11` (n = 3) | vanilla | aim |
+|---|---|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla, the end | 1.02 | 0.91 | 0.79 | 0.80 | **0.86** (mean 0.88) | 1.16 | 0.81 | 1 | 0.90–1.00 |
+| worst ten-year pool ÷ GDP, all Britain | 0.08 | 0.06 | 0.09 | 0.09 | none past | 0.59 | none past | 3 of 8 past | under 1 |
+| loss | 9.53 | 14.80 | 21.80 | 16.06 | 14.19 | 15.95 | 13.44 | 13.74 | |
+
+| U\*, 1913 · the end | `1.2.d13`, median | `1.2.d12` | `1.2.d11` | vanilla | aim |
+|---|---|---|---|---|---|
+| the world | 64.5 · 50.0% | 57.9 · 40.5% | 63.1 · 51.7% | 53.2 · 36.6% | 60 · 50% |
+| the USA | 38.8 · 18.4% | 1.8 · 0.7% | 42.5 · 23.4% | 28.4 · 2.1% | 25 · 15% |
+| Britain | 32.3 · 10.1% | 25.4 · 3.7% | 24.7 · 3.4% | 15.5 · 2.0% | 10 · 5% |
+| Germany (Prussia in runs 2 and 3) | 48.0 · 36.7% | 39.5 · 0.8% | 58.3 · 31.9% | 50.4 · 10.5% | 20 · 20% |
+
+The hoard above half the shortlist's GDP is 0; the largest leader's pool in January 1936 is France's 0.34 of its GDP (run 3). The shortlist's pool is 0.06 of its GDP (vanilla 0.64).
+**The path:** 0.96 · 0.89 · 0.86 · 0.86 · 0.85 · 0.82 · 0.78 · 0.76 · 0.79 · 0.87 of vanilla's at 1846 … 1936. The low point is 1916, deeper and later than the expected dip; 1886 is inside its line.
+**In 1935, ÷ vanilla:** GDP 0.86 (£4,039m against 4,681m) = population 0.95 × productive workers per head 0.78 × GDP per productive worker 1.16. The shortlist: 1.03 (£1,683m against 1,631m) = 0.93 × 0.80 × 1.39 (each column its own median).
+
+**2. The rich and the poor runs differ by India.** GDP of the states the Company owned in 1840, whoever holds them (`region_gdp.mjs --seed BIC --anchor 1840`; apportioned by infrastructure, so approximate), £m:
+
+| | 1900 | 1920 | 1936 | a head, 1936 | the Company |
+|---|---|---|---|---|---|
+| run 1 | 113 | 208 | 403 | £2.2 | survives |
+| run 2 | 171 | 298 | 552 | £3.0 | survives |
+| run 3 | 67 | 74 | 74 | £0.6 | gone in 1891 |
+| run 4 | 82 | 85 | 95 | £0.8 | gone in 1907 |
+| `1.2.d12`, three runs | 96–120 | 152–237 | 250–387 | £1.1–3.6 | gone in 1901, survives, annexed by Britain in 1864 |
+| vanilla, eight runs | 71–251 | 90–388 | 147–484 | £1.5–3.4 | gone before 1936 in six of eight |
+
+World GDP in January 1936 is £4,709m on the mean of runs 1 and 2 and £4,006m on runs 3 and 4: £703m apart, of which India's lands are £393m. Where the Company falls in this book, its successors do not develop at all; in vanilla
+they do, later (£147–484m in its six). F305 read the same split on `1.2.d3`. The rest of the gap is the leaders' (1916: £1,071m and £852m against £778m and £672m). The likeliest reading: small, poor successor states cannot pay
+for buildings this dear, as with the companies of small economies (F360 §5). Two runs against two; not tested.
+
+**3. Growth and cost.** Productive capital grew 2.48, 2.51, 2.05 and 2.15% a year in 1866–1906 (median 2.31; `1.2.d12` 2.59, `1.2.d11` 2.18, vanilla 2.40). On means, 2.57 → 2.30 for a programme 12.5% dearer: an elasticity of about −0.9, half of
+F357's and F360's −1.8. World GDP at the end answered harder than in any step before: 1.14 → 0.88 on means, about −2.2 (−1.0 in F360, −1.9 in F357). With runs spread over 0.79–1.02 the standard error of this mean is about 0.05, so neither number is firm.
+
+**4. Payback in years, capital-weighted, realised prices, world, 1910s / 1930s** (£720 a point).
+
+| | `1.2.d12` | `1.2.d13` | `1.2.d11` | vanilla (4 runs) |
+|---|---|---|---|---|
+| factories | 11.1 / 11.2 | 14.2 / 11.4 | 13.3 / 12.5 | 10.6 / 9.7 |
+| of them tier 3 | 8.0 / 9.9 | 11.1 / 9.4 | 10.7 / 11.2 | – |
+| crop farms, ranches, vineyards | 24.7 / 19.1 | 27.2 / 19.5 | 22.2 / 18.1 | 13.4 / 10.9 |
+| plantations | 8.2 / 6.9 | 9.5 / 7.7 | 7.7 / 6.6 | 5.2 / 4.0 |
+| logging and rubber | 6.2 / 5.2 | 7.0 / 6.8 | 6.8 / 5.4 | 6.1 / 5.4 |
+| mines, fishing, whaling, oil | 11.8 / 9.5 | 12.7 / 12.5 | 10.6 / 8.9 | 7.7 / 6.3 |
+| gold | 16.8 / 13.1 | 19.9 / 16.8 | 14.9 / 13.0 | 6.0 / 6.1 |
+
+Fastest in the 1930s: rubber 5.5, coffee 5.8, opium 6.2, fishing 6.5, tea 6.5, dye 6.7, oil and logging 6.9. None repays in under five years on the world's average. Crop farms alone: wheat 28.5, rye 36.6, maize 38.3 years.
+
+**5. The cost of construction does not move industry prices.** 1935 ÷ 1900 reads 0.90 (vanilla 0.94, aim 0.75). The four books with factories at `cost1` 1.5 / 1.8 / 2.1 / 2.25 read 0.82 / 0.89 / 0.90 / 0.89. The line is 7.08 of the loss of 14.19, and tier 3's share
+(23.1% of the leaders' tiered workers; 27.7 / 21.7 / 22.8% in the other three) another 2.67. No cost level tried brings either near its aim.
+**Steel** (§10.161 item 3), price ÷ base, the median of the eight markets, 1870 / 1900 / 1935: 1.35 / 1.24 / 1.00, against `1.2.d12`'s 1.43 / 1.25 / 0.92 and vanilla's 1.33 / 1.12 / 1.10. About as dear as in `1.2.d12`, cheaper than vanilla's from 1920.
+**Old plants** beside a far better producer keep 129% of their workers over a decade (vanilla 126%, `1.2.d12` 90%): grown, not pushed out. 48 cases a run, so noisy.
+
+**6. Goal tiers 2 and 3, each trip with a proposed outcome** (proposals, not ruled).
+- **The 1836 start, 10 trips, all new shortages 1836–45.** Porcelain in five markets (France, Prussia, Austria, the USA, Qing) and luxury clothes in Japan and Persia: §10.146's D1; proposed: **fix** with the luxury lines. Austrian dye (three of four runs) and Qing
+  iron (0.6–0.8 of the readings), both in the third book in a row: proposed: **fix**, beginning with finding the cause. Japanese tools (0.4–0.8 of the readings; vanilla 0.1–0.4), also in `1.2.d12`: proposed: **accept** at 0.7, since vanilla's Japan is short of them too.
+- **Build health, 5 violations of 31.**
+  - Fertilizer plants 0.17–0.24× vanilla's levels from 1886 on, output 0.18–0.27× (two lines): proposed: **fix**. It tripped in `1.2.d11`, not in `1.2.d12`, and comes back with dear factories. Cause not traced.
+  - Manufacturing's share of the ten largest economies' value added in 1936, 46.4% against 33.9% (+12.5 pp; `1.2.d12` +10.9 inside its rule): proposed: **re-reference**, since richer, more industrial leaders are what the tiers are for.
+  - Companies 0.44× in 1886 (77.5 against 176): proposed: **accept** at 0.40×, as in F360. The leaders have theirs (11 against 13); of countries with a GDP of £1–3m, 12.5 of 36 have one (vanilla 30 of 42.5).
+  - Madagascar, over 0.5% of world GDP in 1936 in every vanilla run, exists at the end of one run of four here: new. Proposed: **re-read** in the next batch before ruling.
+- **Input prices:** 211 problem market-years (177–235) against vanilla's 159.5 (133–213) and `1.2.d12`'s 191. Paper is half of it: 105 a run against vanilla's 20, for government administration in Japan (51.5), Russia (37.5) and the Netherlands (14.3), with the mills
+  staffed but too few. Automobiles 46 a run (vanilla 29).
+- **Misplaced capital** 29.9% of the century's new capital (`1.2.d12` 28.6%). New plants below the best tier their owner runs: 33.8%.
+- **Automation under shortage** (§10.140): in 1935 the best method pays on 76% of eligible factory levels in Britain (U\* 8%), 88% in the United Netherlands (7%), 80% in the Netherlands (2%), but 32% in Belgium (0%; 86% with the staffing gain) and 30% in the USA (18%); 62–100% of those levels run one.
+  Over all sectors, under 5% U\*, it pays on 84%.
+- **Technology:** vanilla's pace. Tech era 4 in 1909 for half the leaders (vanilla 1909), 12 of 23 tech-era-5 technologies by 1936 (17 / 12 / 12 / 8; vanilla 11.5); 163 held in 1936 on the leaders' mean (161).
+- **Supply ships:** Britain's free pool in January 1936 is 60, 28,597, 22 and 25, where `1.2.d12` had 22,364–45,103. It is a fall within the last year or two (10,500 to 12,800 in each of those runs in 1934 or 1935), and such drops to zero come and go in vanilla too (runs 3 and 4). The
+  French and American pools are above vanilla's, and the world's is inside its rule. Britain holds 43 shipyard levels against vanilla's 77. To watch, not a trip.
+- **Dams:** no slot breach. **Play time** 0.89× of vanilla's, directional. **`error.log`:** nothing that names what we changed. New against the last two books, all a handful to 200 lines: an invalid target country in the default strategy's recklessness block (the same block is in
+  vanilla, and vanilla's runs log the file too), and missing interest-group leaders of revolts. The Danubian Federation line of F360 again, in run 4 only.
+
+**7. The next size (arithmetic, a proposal, not ruled).** Between `1.2.d12`'s mean of 1.14× and this one's 0.88×, 0.95× lies at about × 1.10 over `1.2.d12`, so about 4% cheaper than `1.2.d13`: factories `cost1` 2.0, plantations 525, logging, rubber and oil 265, mines from 385. That is worth about
+0.07–0.09 of world GDP, not much more than this batch's standard error. **Proposed: no batch for it alone.** The step goes into the next book that changes something else, and the work turns to the two lines no cost level reached, industry prices and tier 3.
+
+**Predictions** (the schedule's). World GDP 0.91–1.01× on the median: missed, below (0.86); single runs inside 0.78–1.15: met. 1886–1916 at 0.85–0.92: missed, below (0.85 → 0.76). Growth 2.2–2.5%: met on the median. Barrier 0 of 4 and a leader above 1 GDP in at most two runs: met, none.
+U\* of the world 60 / 46%: higher (64.5 / 50); the USA 20 / 10%: higher (39 / 18); Britain 25 / 3%: higher (32 / 10). Plantations, logging and mines slower by under 15%: met in the 1910s, missed for logging and mines in the 1930s (+31%, +32%); factories hardly slower: met in the 1930s, missed in the 1910s (+28%);
+crop farms unchanged: met in the 1930s, +10% in the 1910s. Industry prices 0.85–0.90: met. Steel dearer than in `1.2.d12`: missed, about the same. Technology 11–16 of 23: met. Companies 70–95: met. The 1836 trips as in F360: met.
+
+**Confidence.** That no hoard forms at this cost: high for these four runs. That the level ends a little under the aim: moderate, the mean 0.02 below the floor with a standard error of 0.05. That India separates the runs: the arithmetic is sound, the cause an association on two runs against two. §5's "cost does not move prices": good as a direction, four books.
+
+**What it does NOT say.** Why the Company falls in two runs of four, or whether the cost of buildings has a part in it. What the century looks like at a 4% lower cost. Why fertilizer is so little built.
