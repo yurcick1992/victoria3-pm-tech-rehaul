@@ -8145,3 +8145,10 @@ Why these numbers (a partial-equilibrium reading of `1.2.d13`'s order books, n =
 furniture and 2 of 12 for porcelain, while the leaders of 1865–85 go to (nearly) all in 8 of 12, 11 of 12 and 8 of 11. No single exchange gives both halves of the timeline for furniture and porcelain, whose luxuries are scarce in 1836 in vanilla too, hence the gate.
 
 Built by `tools/make_luxury_config.mjs` on `1.2.d13`; by field diff `craft_luxury`, `merged_line_sizing`, one `secondary_goods_override`, `_debug_version` and its record. Not canon.
+7. **The trips left after the first ten years (F363), ruled by the user on 2026-12-20** (*"Defer the question of accepting russian dye shortage. OK on brazilian luxury, world GDP, Qing iron."*):
+   - **Accepted at a recorded size** (§10.146): Brazilian luxury clothes, short in up to 70% of the readings of 1836–45; world GDP in January 1837, up to +5%.
+   - **Re-referenced:** Qing's iron shortage of 1836–45, to the mod's own runs (60–80% of the readings short).
+   - **Deferred, neither accepted nor fixed:** Russia's dye. If it is ever fixed by a treaty, the partner has to make sense (the user: *"a friendly country with dye overproduction"*): not Britain, whose rivalry with Russia is mutual in 1836. Qing fits best: relations +20, a shared
+     border, about 2,050 dye for sale against 370 wanted, the Kyakhta trade as its history, and vanilla's own precedent of a goods transfer to Qing (20 Japanese copper). The shortage costs Russia at most 0.2–0.35% of its GDP.
+   - Held in `tools/testbed/ledger/start_rulings.json`, which `start_fidelity.mjs` reads: a trip over its recorded size shows again.
+8. **Deployed for the user's playtest** on 2026-12-20 from the alternate build `mod_d14` (no telemetry). Not canon; no full run is approved yet.

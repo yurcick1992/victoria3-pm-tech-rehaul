@@ -2205,6 +2205,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   (telemetry, by the run's token), (c) each good's 1837–38 world output by value at stake, (d) the 1836 map and world population — each tripping on
   importance beside "every arm run outside vanilla's range". Silent unless it trips. Traps: read it against vanilla on the SAME game version (it
   warns on a different `gNNNN` session prefix; F329 shows four false shortages across versions); a run without GW lines is listed, not counted.
+  The user's rulings on its trips are in `ledger/start_rulings.json` (accepted or re-referenced at a recorded size): at or under the size a trip is printed as ruled, over it it trips again.
 - **`ledger/supply_ships.mjs`** `<label>=<group>[:<setup>] [...] [--tags GBR,USA,FRA,GER,RUS,JAP] [--threshold 1000] [--no-melt] [--json out]` —
   is a country's supply-ship pool adequate (§10.141, CLAUDE.md §3.3; F315): per arm and tracked country the AVAILABLE pool at the end (median, the
   total with the assigned ships, runs under the line), the run-years under the line from save summaries v21 on, and the shipyard and naval-logistics

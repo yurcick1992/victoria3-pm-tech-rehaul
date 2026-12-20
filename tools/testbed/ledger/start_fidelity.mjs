@@ -82,6 +82,7 @@ const fmt = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >
 
 const refSpec = argOf('--ref', VANILLA_REF), refRuns = group(refSpec), ref = await Promise.all(refRuns.map(profile));
 console.log(`reference: ${refRuns.length} run(s) of ${refSpec}`);
+const RULINGS = JSON.parse(fs.readFileSync(new URL('./start_rulings.json', import.meta.url), 'utf8')).rulings;
 const json = {};
 for (const spec of all('--arm')) {
   const [label, g] = spec.includes('=') ? spec.split(/=(.*)/s) : [spec, spec];
@@ -93,7 +94,7 @@ for (const spec of all('--arm')) {
   for (const y of [1837, 1841, 1846]) {
     const a = arm.map(p => p.gdp[y]).filter(Number.isFinite), r = ref.map(p => p.gdp[y]).filter(Number.isFinite); if (!a.length || !r.length) continue;
     const q = med(a) / med(r) - 1, bad = (q < -T.gdp[y] && sepLo(a, r)) || (q > T.gdp[y] && sepHi(a, r));
-    rows.push({ m: '(a) world GDP', item: String(y), bad, txt: `£${fmt(med(a))} against £${fmt(med(r))} (${q >= 0 ? '+' : ''}${(100 * q).toFixed(1)}%, band ±${100 * T.gdp[y]}%; vanilla £${fmt(Math.min(...r))}–${fmt(Math.max(...r))})` });
+    rows.push({ m: '(a) world GDP', item: String(y), key: String(y), v: q, bad, txt: `£${fmt(med(a))} against £${fmt(med(r))} (${q >= 0 ? '+' : ''}${(100 * q).toFixed(1)}%, band ±${100 * T.gdp[y]}%; vanilla £${fmt(Math.min(...r))}–${fmt(Math.max(...r))})` });
   }
   // (b)
   const aS = arm.filter(p => p.short), rS = ref.filter(p => p.short);
@@ -107,7 +108,7 @@ for (const spec of all('--arm')) {
       const bad = inRef && w >= T.marketWeight && bv >= T.buyValueMin && (aS.length >= 2
         ? am >= T.armShare && med(r) <= T.refShare && Math.max(...r) < am
         : am >= T.one.armShare && Math.max(...r) <= T.one.refMax);           // a one-run arm: vanilla (nearly) never short, the run (nearly) always
-      if (bad || (SHOW_ALL && am >= T.armShare)) rows.push({ m: '(b) new shortage, 1836–1845', item: k.replace('|', ' — '), bad,
+      if (bad || (SHOW_ALL && am >= T.armShare)) rows.push({ m: '(b) new shortage, 1836–1845', item: k.replace('|', ' — '), key: k, v: am, bad,
         txt: inRef ? `short in ${a.map(x => x.toFixed(1)).join(' ')} of the readings, against vanilla ${r.map(x => x.toFixed(1)).join(' ')}; ${(100 * med(rS.map(p => p.weight?.[k] ?? 0))).toFixed(2)}% of the market's buy-order value in vanilla; buy orders £${Math.round(bv)} a week at base prices` : 'a market the reference\'s feed does not carry (not judged)' });
     }
   }
@@ -127,9 +128,15 @@ for (const spec of all('--arm')) {
   rows.push({ m: '(d) the 1836 map', item: 'states owned otherwise in every run', bad: moved.length >= (arm.length >= 2 ? T.mapStates.more : T.mapStates.one), txt: moved.length ? moved.slice(0, 20).join(', ') + (moved.length > 20 ? ` … (${moved.length})` : '') : 'none' });
   { const a = arm.map(p => p.pop).filter(Number.isFinite), r = ref.map(p => p.pop).filter(Number.isFinite);
     if (a.length && r.length) { const q = med(a) / med(r) - 1; rows.push({ m: '(d) world population, 1837', item: '', bad: (q < -T.pop && sepLo(a, r)) || (q > T.pop && sepHi(a, r)), txt: `${fmt(med(a))} against ${fmt(med(r))} (${(100 * q).toFixed(1)}%)` }); } }
+  // the user's rulings (start_rulings.json, §10.146): a trip at or under its recorded size is printed as ruled, not counted; over it, it trips again
+  const ruled = [];
+  for (const r of rows) { const R = r.bad && RULINGS.find(q => r.m.startsWith(q.measure) && q.item === r.key); if (!R) continue;
+    if (r.v <= R.limit + 1e-9) { r.bad = false; ruled.push(`${R.kind} (${R.id}): ${r.m} — ${r.item} at ${r.v.toFixed(3)}, recorded size ${R.limit}`); }
+    else r.txt += ` — OVER ITS RULED SIZE (${R.id}, ${R.kind} at ${R.limit})`; }
   const bad = rows.filter(r => r.bad);
   console.log(`\n=== ${label} (n = ${runs.length}): the 1836 start — ${bad.length ? bad.length + ' TRIP(S)' : 'no trip'}${noGw.length ? ` · (b) not read for ${noGw.length} run(s) without GW lines: ${noGw.join(' ')}` : ''}`);
   for (const r of SHOW_ALL ? rows : bad) console.log(`${r.bad ? '✖' : ' '} ${r.m}${r.item ? ' — ' + r.item : ''}: ${r.txt}`);
+  for (const x of ruled) console.log('  ' + x);
   json[label] = bad;
 }
 if (argOf('--json', null)) fs.writeFileSync(argOf('--json'), JSON.stringify(json, null, 1));
