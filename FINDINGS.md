@@ -30453,10 +30453,26 @@ crop farms unchanged: met in the 1930s, +10% in the 1910s. Industry prices 0.85�
 - **The recipe has not moved:** the first plant's 34.1 sulfur and 11.4 iron for 93.3 fertilizer, with the 1.2 input lift, are the same in every book of the table. What moved is the building's cost, twofold on the first plant and 2.4-fold on Nitrogen Fixation, and, from mod 1.2 on, the first plant's AI desire
   (1,000 → 413–455 until the owner holds Improved Fertilizers).
 - **Why cost bites here:** the early plant earns little. In 1896–1915 on `1.2.d13` it repays in 20.6 years and in 1916–36 in 19.0, against all factories' 14.9 and 12.0; Nitrogen Fixation in 7.5 and 11.6. The inputs are 77% of its output's value at base prices on either of its methods.
-- **It is supply, not demand:** sell orders are 69–80% of buy orders from 1876 on, at 1.26–1.34 × base. In 1936 about 41% of the staffed crop farms run a fertilizer method (963 of 2,360), vanilla 65% (2,666 of 4,133).
+- **It is supply, not demand:** sell orders are 69–80% of buy orders from 1876 on, at 1.26–1.34 × base. In 1936 about 41% of the staffed crop farms run Fertilization or Chemical Fertilizer (963 of 2,360), vanilla 65% (2,666 of 4,133); with Soil-Enriching Farming, which also buys fertilizer (5 a level against 10 and 15), 45% against 74%.
 - **What a lift of 1.0 would give** (arithmetic at base prices, before wages): value added per construction point +56% on the t1 method (0.57 → 0.89) and +20% on t2 (1.23 → 1.47). It would not undo the cost; it offsets it.
 - **Earlier decisions that touched it:** placed at t0 although its first technology is of tech era 2 (§10.78); Improved Fertilizers made a method of the first plant, at a midpoint cost (§10.91.2); the t1 anchor (§10.91.5). No exception for its inputs was ever proposed or ruled. Build health first named it on `1.2.d6`'s first run, then on `1.2.d11` (F357).
 - *What it does NOT say:* which share belongs to the cost, the AI desire or the other changes of mod 1.2. `m12b-first` already fell to 0.46 at almost mod 1.1's cost, in a world poorer by a fifth, and `g1152-canon12b` recovered to 0.72. Three or four runs for most books.
+
+**Second addendum (2026-12-20): against history** (the user: *"when did using fertilizer become prevalent in developed economies, and how reasonable is it that it's a niche thing on t0-t1"*). Share of staffed crop farms on any of the three fertilizer methods, January, medians (`1.2.d13` n = 4 / vanilla 1.15.3 n = 8), %.
+
+| | 1846 | 1866 | 1886 | 1906 | 1916 | 1936 |
+|---|---|---|---|---|---|---|
+| Britain | 41 / 100 | 22 / 100 | 21 / 100 | 67 / 100 | 84 / 100 | 97 / 98 |
+| Germany (Prussia, NGF) | 77 / 84 | 29 / 94 | 20 / 96 | 31 / 100 | 55 / 100 | 80 / 100 |
+| France | 16 / 19 | 11 / 28 | 10 / 66 | 41 / 100 | 30 / 100 | 89 / 100 |
+| Belgium and the Netherlands | 46 / 83 | 32 / 100 | 20 / 98 | 20 / 100 | 35 / 100 | 100 / 100 |
+| the USA | 55 / 100 | 52 / 97 | 24 / 99 | 50 / 100 | 66 / 100 | 96 / 100 |
+| world | 18 / 27 | 15 / 38 | 10 / 42 | 15 / 52 | 20 / 59 | 45 / 74 |
+
+- History, kg of nutrient per hectare of arable land (Federico 2008, in Our World in Data's long-run series): Germany 3.1 in 1880 and 42 in 1913; the USA 1.4 in 1880, 1.9 in 1890, 5.8 in 1913; in 1913 the Netherlands 164, Belgium 36, Britain 28, France 20, Denmark 18, Italy 13, Spain 4, Japan 3. It gives quantities, not the
+  share of farms. US tonnage: 0.05m short tons in 1850, 0.75m in 1880, 2.7m in 1900, 5.5m in 1910 (Historical Statistics of the United States, Da643–646).
+- So a minority use on t0 and early t1 fits history better than vanilla's near-universal use from 1846. What does not fit: the share FALLS from 1846 to 1886 in all five, where history rises; and north-west Europe outside Britain is still a minority user in 1906–16, when fertilizer had become ordinary there.
+- The fall is consistent with the price climbing to 1.3 × base, not established by it.
 
 ---
 
