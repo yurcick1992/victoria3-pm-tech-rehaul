@@ -510,6 +510,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F362 | Two 1836-start trips traced. Austria's dye: its only buyers are our porcelain lines (3–9 units a week), one unit of trade capacity carries 24, so nobody imports it, and the engine's missing-input penalty cuts those glassworks to a quarter of their output: part of the luxury-line defect. Qing's iron: Kuromi's default strategy takes China from 6 construction sectors to about 90 in 1836, half of them iron-framed; supply quadruples by 1846 and still trails; no harm found. Porcelain's world output is 0.10–0.24× vanilla's to 1866 and falls in absolute terms to 1856 (2026-12-20; `1.2.d13` n = 4 against vanilla n = 8, with 50-odd earlier runs) | MEASURED |
 | F363 | `1.2.d14` (the luxury rework), two ten-year legs: Austria's dye shortage is cured (its need now exceeds one unit of trade capacity), nine of `1.2.d13`'s ten 1836-start trips are gone; left are Russia's dye (4 a week, never served), a new Brazilian luxury-clothes trip, Qing's iron and world GDP +4.9% in 1837 |
 | F364 | `1.2.d15` (the AI-value pass on `1.2.d14` with the paper and fertilizer lifts), four centuries of a fixed ten stopped by the user: misplaced capital 25.0% against `1.2.d13`'s 26.8% (VALID; 27.5% against 31.5% on ALL), world GDP 0.87× (0.75–1.04), no hoard, none past the barrier; tier 3 gets 47–74% of the new points of countries holding its technology against 65–82%, though it pays back fastest; fertilizer plants still few (57–123 levels in 1936) and farm use still falls to 1886, not for the AI values; the crafts and old t1 textile mills of Britain and France grow late (2026-12-21; session `20261220_221317_g1153-1.2.d15-n10`, n = 4) | MEASURED; the control `1.2.d14.1` playing |
+| F365 | `1.2.d14.1` (`1.2.d14` with the paper and fertilizer lifts, without the AI-value pass: the control for `1.2.d15`), six centuries: misplaced capital 33.1% against `1.2.d15`'s 25.0% and `1.2.d13`'s 26.8% (VALID): the pass cuts about 8 points against its own control; world GDP 0.73× (0.61–1.01), the gap opening in 1896–1916; tier 3 chosen as often as under the pass; the late crafts and old t1 textile mills of Britain and France are the pass's (without it the old mills shrink to 56 staffed levels by 1936); fertilizer plants earlier and more without the pass; 8 build-health violations (2026-12-22; session `20261221_095625_g1153-1.2.d14.1-n6`, n = 6) | MEASURED |
 
 ---
 
@@ -30658,3 +30659,77 @@ Tier 1 and tier 0 take 1–5% there. Where tier 2 is the best rung held (1866–
 **Confidence.** The register and misplaced capital: directional at n = 4 (§2.9); the VALID gain of 1.8 points sits inside one run's spread. The tier-choice table: realised average paybacks, not a new level's, so the gap is smaller than shown; good on direction, every industry moving the same way. Fertilizer's cause: good on the supply side (levels, prices, the profit-AI vanilla's recovery), the demand side argued. The late crafts and mills: measured in Britain and France alone, whose territory hardly changes; the cause argued only.
 
 **What it does NOT say.** Which of the three changes against `1.2.d13` caused which difference (the control does). That the pass's AI values are the right ones for any single industry. Play time: no vanilla ran beside it. Anything about runs 5–10, which were never played.
+
+## F365 — `1.2.d14.1`, THE CONTROL WITHOUT THE AI-VALUE PASS, SIX CENTURIES: MISPLACED CAPITAL 33.1% AGAINST `1.2.d15`'S 25.0% (THE PASS CUTS ABOUT 8 POINTS AGAINST ITS OWN CONTROL, NOT THE 2 POINTS F364 READ AGAINST `1.2.d13`); WORLD GDP 0.73× (0.61–1.01), THE GAP OPENING IN 1896–1916; TIER 3 CHOSEN AS OFTEN AS UNDER THE PASS; THE LATE CRAFTS AND OLD T1 TEXTILE MILLS OF BRITAIN AND FRANCE ARE THE PASS'S, NOT THE LUXURY REWORK'S; FERTILIZER PLANTS EARLIER AND MORE WITHOUT THE PASS (2026-12-22; session `20261221_095625_g1153-1.2.d14.1-n6`, a fixed n = 6, 1836 → 1936.1.1, against `1.2.d15` n = 4, `1.2.d13` n = 4 and vanilla 1.15.3 n = 8; game 1.15.3)
+
+**The arm.** `1.2.d14.1` (sha256 `c82acd94fc2eec48`, §10.169.1): `1.2.d14` (the luxury rework) + fertilizer's input lift 1.0 and paper's 1.1 (§10.168), without §10.169's AI-value pass. By field diff it differs from `1.2.d15` in the pass alone (31 differences: AI values, their conditions, the two investor defines and the `raw_ai_values` record) and from `1.2.d14` in the two lifts alone. So against `1.2.d15` it reads the pass; against `1.2.d13` the luxury rework and the two lifts together (the lifts touch paper and fertilizer only). All six runs reached 1936; runs 4 and 5 crashed once each and resumed from their own autosaves.
+
+**1. The register** (consensus over all runs; `criteria.mjs --consensus all`).
+
+| | `1.2.d14.1` (no pass) | `1.2.d15` (the pass) | `1.2.d13` | vanilla 1.15.3 |
+|---|---|---|---|---|
+| world GDP, the end | 0.73× (0.73 / 1.01 / 0.90 / 0.61 / 0.73 / 0.64) | 0.87× (0.75–1.04) | 0.86× (0.79–1.02) | 1.00× |
+| past the barrier | 0 of 6 | 0 of 4 | 0 of 4 | 3 of 8 |
+| worst ten-year pool ÷ GDP of a member | 0.05–0.23 | 0.08–0.26 | 0.06–0.09 | — |
+| U\* the USA, 1913 · end | 45.6% · 32.7% | 24.5% · 11.1% | 38.8% · 18.4% | 28.4% · 2.1% |
+| U\* Britain, 1913 · end | 30.1% · 20.6% | 24.5% · 8.9% | 32.3% · 10.1% | 15.5% · 2.0% |
+| U\* Germany, 1913 · end | 55.4% · 39.8% | 55.6% · 45.4% | 48.0% · 36.7% | 50.4% · 10.5% |
+| U\* the world, 1913 · end | 68.3% · 58.5% | 62.8% · 47.4% | 64.5% · 50.0% | 53.2% · 36.6% |
+| industry prices 1935 ÷ 1900 | 0.91 | 0.88 | 0.90 | 0.94 |
+| T3 of the tiered manufacturing workers | 19.0% | 19.1% | 23.1% | — |
+| old plants kept over a decade | 98.4% | 99.5% | 129.2% | — |
+| loss | 21.61 | 12.61 | 14.19 | — |
+
+The shortlist's hoard above half its GDP is 0 in every run. Britain went under 5% U\* in two runs (1925–28 and 1929–35), the Netherlands in two. **The world-GDP path** (median ÷ vanilla's median): 0.98 in 1846, 0.88 in 1866, 0.86 in 1886, 0.82 in 1896, **0.74 in 1906, 0.63 in 1916**, 0.66 in 1926, 0.74 in 1936; `1.2.d15` 0.85 / 0.81 / 0.81 / 0.85 / 0.89 over 1896–1936, `1.2.d13` 0.82 / 0.78 / 0.76 / 0.79 / 0.87. To 1891 the three books run together; four of the six control runs then fall to 0.62–0.64 in 1916 (in `1.2.d13` two of four fall to 0.66–0.67, in `1.2.d15` one of four to 0.70). The United States carries the largest single gap in 1916 (0.59× vanilla's on the control's median, against 0.79× under the pass); by 1936 the American gap closes (0.82× against 0.78×) and the rest of the world (outside the eleven largest) sits at 0.69× against 0.79×. A lower mode of runs is known in this family (F305); the control falls into it more often. Rank test on the end-state world GDP: 18 of the 24 pairs favour `1.2.d15`, and 19 of 24 favour `1.2.d13` (directional, §2.9).
+
+**2. Misplaced capital** (`misplaced_capital.mjs`, the century, the defined VALID reading first):
+- **VALID:** runs 34 / 26 / 34 / 39 / 32 / 25%, median **33.1%**; `1.2.d15` 26 / 24 / 24 / 26%, **25.0%**; `1.2.d13` 27 / 30 / 27 / 26%, **26.8%**. 21 of the 24 pairs favour the pass (one tie); every decade of the control reads higher than the pass's, from 1836–46 (33% against 24%) on.
+- **ALL:** 36 / 28 / 36 / 40 / 34 / 28%, median 35% (`1.2.d15` 27.5%, `1.2.d13` 31.5%).
+- 1926–36 alone: 30.6% (VALID, median; `1.2.d15` 22.6%, `1.2.d13` 26.2%).
+- **By group** (Claude's patched copy of the tool, the capital with a valid benchmark pooled over all runs: 31.3% / 25.4% / 30.2% overall; each group's own gross-misplaced share, `1.2.d15` and `1.2.d13` in brackets): t2 30% (22%, 29%), t1 44% (39%, 49%), t0 50% (46%, 55%), deposits 44% (39%, 42%), crafts 68% (65%, 74%), agriculture 13% (17%, 13%), t3 5% (6%, 6%). The capital's split over the groups is the same in the three books (t2 25%, t1 15–18%, deposits 15%, t3 9–12%). The likeliest reading: the pass works by choosing better buildings and places within each group (its doubled profit weight), not by moving capital between groups.
+- Against F364: the pass's gain is about 8 points against its own control, not the 1.8 points read against `1.2.d13`. So the luxury rework and the two lifts together raised misplaced capital by about 6 points (26.8% → 33.1%), and the pass took it below `1.2.d13`'s. Which of the rework or the lifts did so is not separated; the lifts touch two small industries.
+
+**3. Where tier 3 is held, the rung chosen** (1896–1935; countries holding the technology at the start of each year; tier 3's share of their new construction points; payback t2 → t3 at £720 a point from their existing levels).
+
+| | `1.2.d14.1` | `1.2.d15` | `1.2.d13` | payback t2 → t3 (control) |
+|---|---|---|---|---|
+| glass | 62% | 66% | 76% | 11 → 8 |
+| tooling | 63% | 47% | 65% | 11 → 8 |
+| explosives | 72% | 72% | 76% | 13 → 9 |
+| arms | 72% | 74% | 82% | 16 → 11 |
+| artillery | 70% | 69% | 74% | 25 → 15 |
+| art academy | 76% | 71% | 81% | 13 → 10 |
+
+The control chooses tier 3 about as often as the pass (tooling's 47% under the pass is the one gap); both sit below `1.2.d13`. So the pass did not lower tier 3's share; the luxury rework and the lifts go with it, or the seeds do. Research is slower in both against `1.2.d13`: the leader held 48.7% of the tech-era-4 technologies by 1905 (`1.2.d15` 46.2%, `1.2.d13` 56.4%) and 50.0% of the tech-era-5 ones at the end (65.4%, 73.1%). Tier 1 took 16% of the new capital of 1896–1935 (`1.2.d15` 15%, `1.2.d13` 13%).
+
+**4. The luxury rework, read without the pass** (§10.167). World output ÷ vanilla's median:
+
+| | 1837 | 1866 | 1886 | 1906 | 1936 |
+|---|---|---|---|---|---|
+| luxury clothes | 0.89 (`1.2.d15` 0.95, `1.2.d13` 0.60) | 0.54 (0.62, 0.39) | 0.71 (0.89, 0.78) | 0.68 (0.96, 1.04) | 0.82 (1.15, 1.59) |
+| luxury furniture | 0.95 (0.92, 0.76) | 1.47 (1.31, 1.67) | 1.37 (1.35, 2.76) | 0.71 (0.77, 1.55) | 0.51 (0.66, 0.95) |
+| porcelain | 0.92 (0.90, 0.24) | 0.60 (0.62, 0.20) | 0.80 (0.65, 0.38) | 0.38 (0.33, 0.39) | 0.51 (0.46, 0.67) |
+
+- **Britain and France's crafts** (staffed levels, the median): textile 14 in 1886 → 27–28 from 1916 to 1936 (`1.2.d15` 21 → 65, `1.2.d13` 11 → 19); furniture 2 → 15 (21, 6); glass 9 → 20 (25, 9). Their share on the all-luxury step in 1936: textile 76%, furniture 93% (`1.2.d15` 94%, 75%).
+- **Their old t1 textile mills:** 79 staffed levels in 1837, 93 in 1906, 83 in 1916, 72 in 1926, **56 in 1936** (`1.2.d15` 142–183 over 1906–36; `1.2.d13` about 100), all on the luxury line; t1 furniture mills 48 → 70 (75, 42).
+- So the late growth of the crafts and the old t1 mills that F364 laid at the rework's door is mostly the pass's. Without the pass the rework keeps a few more craft levels than `1.2.d13` (textile 28 against 19) and the old t1 textile mills shrink after 1906, where `1.2.d13`'s hold at about 100. The likeliest reading of the pass's effect: the doubled profit weight builds whatever earns, and old mills on the luxury line and crafts on the dear staples earn; not established.
+
+**5. Fertilizer.** World levels of fertilizer plants: 9–14 in 1846, **13–21 in 1886** (`1.2.d15` 6–11, `1.2.d13` 9–12), 33–60 in 1906, 99–204 in 1936, median 134 (`1.2.d15` 57–186, `1.2.d13` 118–208; vanilla's run 1: 634). Without the pass fertilizer grows earlier; the pass's first-rung value 200 is the likeliest cause. Build health still trips on it (output 0.22–0.27 of vanilla's in 1906–36, levels 0.21–0.25).
+
+**6. Paper.** About 90 problem market-years a run (Japan 43, Russia 27, the Netherlands 12, Germany 7, Belgium and the USA 1 each), against `1.2.d15`'s about 77 (runs 1–2), `1.2.d13`'s 105 and vanilla's about 20; the buyers are government administration's filing methods, universities and art academies. All red flags: 240.5 problem market-years a run (156–270; chronic markets 4) against vanilla's 159.5.
+
+**7. Goal tiers 2 and 3.**
+- **Build health: 8 violations of 33** (`health.mjs`). Proposed outcomes, for the user:
+  - fertilizer's output (H10) and levels (H11), as in both neighbours: fix, the material question of F364 §4;
+  - sulfur's output (H10), 0.23–0.24 of vanilla's in 1916–36: new; it goes with fewer fertilizer and explosives plants and a poorer world; read on the next book before an outcome;
+  - ports (H11), 0.43–0.45 of vanilla's in 1926–36; automobiles (H11) 0.20–0.22 in 1916–36; rubber plantations (H11) 0.19–0.24 in 1916–26: new; all three scale with the poorer world of this arm (world GDP 0.63–0.66× in 1916–26); read on the next book;
+  - synthetics (H11) 0.19 of vanilla's in 1936, against the `1.2.d6` reference it was re-referenced to (R3): the reference is three runs; proposed: re-reference on the next book's runs if it trips there too;
+  - Belgium (H42): it exists in no run, the United Netherlands formed or absorbed it, as in `1.2.d15`: proposed: accept, Belgium being inside the United Netherlands.
+  - Explosives' levels (H11), which tripped under the pass, do not trip here: the pass's (it lowered explosives' t0 and t1 values and the industrial-goods weight).
+- **The 1836 start: 3 trips** (`start_fidelity.mjs`). World GDP in 1841 +4.1% against a ±4% band (`1.2.d15` +4.0%), with 1837 at +4.8% inside its accepted 5% (`1.2.d15` +5.1%; `1.2.d13` +2.3% and +2.4%): the rise comes with the rework, which brings 1837's luxury output from 0.60–0.76× to about 0.9× vanilla's; proposed: re-reference 1837 at 5.5% and 1841 at 4.5%. Tools short in the Japanese market in 40–80% of the 1836–45 readings against vanilla's 10–40% (£3,200 a week of buy orders, 1.4% of the market's), as under the pass: proposed: accept at that size. Clothes short in the Mexican market in 3 of 6 runs (in 50–70% of the readings; vanilla never; 7% of the market's buy orders): new, not in either neighbour; Mexico's textile crafts run the half-luxury method on 6–58% of their levels in 1840 in every book alike; proposed: accept at that size and watch.
+
+**8. The predictions, graded.** Misplaced capital 27–30%: missed above (33.1%), and the direction of the reading was wrong (the gain is not mostly the profit weight's against `1.2.d13`: the rework raised it and the pass lowered it). Tier 3's share back to 65–80%: missed (62–76%, as under the pass). Tier 1 13–15% of 1896–1935: missed by one point (16%). World GDP 0.84–0.90×: missed (0.73×). Barrier 0–1 of 6: met. Britain and France's textile crafts ≥ 40 in 1936: missed (28). Their t1 textile mills 100–130 in 1906–36: missed below (56–93). Luxury 0.85–1.0× in 1837: met. Fertilizer plants 100–160 in 1936: met (median 134). Paper 60–90: met (about 90). The 1836 trips as in F363, none new: missed (Mexican clothes).
+
+**Confidence.** The pass against its control on misplaced capital: good on direction (21 of 24 pairs, every decade), directional on size (n = 4 against 6, §2.9). World GDP: directional; the gap rests on how many runs fall into the family's lower mode in 1896–1916, and the mechanism linking it to the pass is not shown. The tier-3 table: realised average paybacks; the control and the pass agree, so "the pass did not lower it" is good. The craft and mill readings: measured in Britain and France alone; the attribution to the pass rests on the control and is good on direction, the mechanism argued only.
+
+**What it does NOT say.** Whether the luxury rework or the two lifts raised misplaced capital (no book separates them). Why the control's world falls further in 1896–1916. That the pass's values are right for any single industry. Play time: no vanilla ran beside it, and the iterations do not read it (§10.123).
