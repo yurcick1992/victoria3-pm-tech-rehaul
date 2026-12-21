@@ -509,6 +509,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F361 | `1.2.d13` (a programme 12.5% dearer than `1.2.d12`'s), four centuries: no hoard and no run past the barrier, but slightly too poor (world GDP 0.86× on the median, 0.88× on the mean; runs 1.02 / 0.91 / 0.79 / 0.80), lowest in 1916 (0.76×); the two poor runs are the two where the Company's India collapses; industry prices 1935 ÷ 1900 read 0.82–0.90 at every cost level tried; about 4% cheaper proposed, with no batch for it alone (2026-12-20; session `20261219_211329_g1153-1.2.d13-n4`, n = 4) | MEASURED; the next size proposed, not ruled |
 | F362 | Two 1836-start trips traced. Austria's dye: its only buyers are our porcelain lines (3–9 units a week), one unit of trade capacity carries 24, so nobody imports it, and the engine's missing-input penalty cuts those glassworks to a quarter of their output: part of the luxury-line defect. Qing's iron: Kuromi's default strategy takes China from 6 construction sectors to about 90 in 1836, half of them iron-framed; supply quadruples by 1846 and still trails; no harm found. Porcelain's world output is 0.10–0.24× vanilla's to 1866 and falls in absolute terms to 1856 (2026-12-20; `1.2.d13` n = 4 against vanilla n = 8, with 50-odd earlier runs) | MEASURED |
 | F363 | `1.2.d14` (the luxury rework), two ten-year legs: Austria's dye shortage is cured (its need now exceeds one unit of trade capacity), nine of `1.2.d13`'s ten 1836-start trips are gone; left are Russia's dye (4 a week, never served), a new Brazilian luxury-clothes trip, Qing's iron and world GDP +4.9% in 1837 |
+| F364 | `1.2.d15` (the AI-value pass on `1.2.d14` with the paper and fertilizer lifts), four centuries of a fixed ten stopped by the user: misplaced capital 25.0% against `1.2.d13`'s 26.8% (VALID; 27.5% against 31.5% on ALL), world GDP 0.87× (0.75–1.04), no hoard, none past the barrier; tier 3 gets 47–74% of the new points of countries holding its technology against 65–82%, though it pays back fastest; fertilizer plants still few (57–123 levels in 1936) and farm use still falls to 1886, not for the AI values; the crafts and old t1 textile mills of Britain and France grow late (2026-12-21; session `20261220_221317_g1153-1.2.d15-n10`, n = 4) | MEASURED; the control `1.2.d14.1` playing |
 
 ---
 
@@ -30590,3 +30591,70 @@ The craft glassworks stay (about 1,524 levels in 1837 and 1,250 in 1846, against
 at high prices; n = 2.
 
 **What it does NOT say.** Anything after 1846: the mid-game switch and the late game are untested. Build health was not read (`health.mjs` needs a century). Countries outside the 19 markets are read from their own output only.
+
+## F364 — `1.2.d15`, THE AI-VALUE PASS, FOUR CENTURIES: MISPLACED CAPITAL 25.0% AGAINST `1.2.d13`'S 26.8% (THE DEFINED, VALID READING; 27.5% AGAINST 31.5% ON THE ALL BENCHMARK), WORLD GDP 0.87× AS BEFORE, NO HOARD; TIER 3 CHOSEN LESS OFTEN WHERE ITS TECHNOLOGY IS HELD; FERTILIZER STILL SHORT, AND NOT FOR ITS AI VALUES; CRAFTS AND OLD T1 MILLS GROW LATE IN BRITAIN AND FRANCE (2026-12-21; session `20261220_221317_g1153-1.2.d15-n10`, n = 4 of a fixed 10 stopped by the user, 1836 → 1936.1.1, against `1.2.d13` n = 4 and vanilla 1.15.3 n = 8; game 1.15.3)
+
+**The arm.** `1.2.d15` (sha256 `8c962a26cc64905e`, §10.169): `1.2.d14` (the luxury rework) + fertilizer's input lift 1.0 and paper's 1.1 (§10.168) + the AI-value pass (factories t0 200, t1 500; the textile, furniture and steel t2 hosts at 2,420 throughout; plantations, logging, rubber, fishing and oil 2,500; first-rung mines 500; private investors' profit weight 3 and industrial-goods weight 2). Runs 1–4 played to 1936 with no crash or resume; run 5 was stopped in 1869 by the user (§10.169.1) and is not read. Against `1.2.d13` every difference carries three changes at once (the rework, the lifts, the pass); the control `1.2.d14.1` (§10.169.1) separates them.
+
+**1. The register** (consensus over the four runs; `criteria.mjs --consensus all`).
+
+| | `1.2.d15` | `1.2.d13` | vanilla 1.15.3 |
+|---|---|---|---|
+| world GDP, the end | 0.87× (0.75 / 0.87 / 0.87 / 1.04) | 0.86× | 1.00× |
+| past the barrier | 0 of 4 | 0 of 4 | 3 of 8 |
+| worst ten-year pool ÷ GDP of a member | 0.21 / 0.08 / 0.15 / 0.26 | — | — |
+| U\* the USA, 1913 · end | 24.5% · 11.1% | 38.8% · 18.4% | 28.4% · 2.1% |
+| U\* Britain, 1913 · end | 24.5% · 8.9% | 32.3% · 10.1% | 15.5% · 2.0% |
+| U\* Germany, 1913 · end | 55.6% · 45.4% | 48.0% · 36.7% | 50.4% · 10.5% |
+| U\* the world, 1913 · end | 62.8% · 47.4% | 64.5% · 50.0% | 53.2% · 36.6% |
+| industry prices 1935 ÷ 1900 | 0.88 | 0.90 | 0.94 |
+| T3 of the tiered manufacturing workers | 19.1% | 23.1% | — |
+| loss | 12.61 | 14.19 | — |
+
+The world-GDP path: 0.99 in 1846, 0.88 in 1866, 0.87 in 1886, 0.81 in 1906–1916, 0.89 in 1936 (`1.2.d13`'s median 0.96, 0.86, 0.85, 0.78–0.76, 0.87). Britain went under 5% U\* for good in two runs (1930, 1936). The shortlist's hoard above half its GDP is 0 in every run.
+
+**2. Misplaced capital.** `misplaced_capital.mjs`, the century, the share of new capital in mines, agriculture and manufacturing paying back over 3× the best alternative or losing money:
+- **VALID benchmark (the defined reading, GLOSSARY §6):** runs 26 / 24 / 24 / 26%, median **25.0%**; `1.2.d13` 27 / 30 / 27 / 26%, median **26.8%**. The two ranges touch at 26%.
+- **ALL benchmark:** 29 / 26 / 26 / 30% against 29 / 32 / 32 / 31%: medians 27.5% against 31.5%.
+- 1926–36 alone: 22.6% (VALID, median).
+- **A second reader** (Claude's patched copy of the tool, the capital with a valid benchmark pooled over runs 1–3) reads 25.7% against 30.2%, and gives the split by tier. §10.169's "29.9% on `1.2.d13`" was this reader's, not the defined reading's. By its split, the own misplaced share of each group, `1.2.d13` in brackets: t0 46% (55%), t1 38% (49%), t2 24% (29%), t3 5% (6%), mines 33% (39%), agriculture 8% (6%); the share of new capital: t1 17.1% (14.7%), t3 7.1% (12.0%), mines 17.0% (16.6%), agriculture 12.0% (9.0%). 1896–1935 alone: 24.4% against 29.7%.
+
+**3. Where the technology is held, the rung chosen** (countries holding the technology at the start of each year; new construction points by rung; payback at £720 a point from the profit of their existing levels; runs 1–3 and run 4 to about 1900).
+
+| tier 3 held, 1896–1935 | tier 3's share of their new points | payback t2 → t3, years |
+|---|---|---|
+| glass | 66% (`1.2.d13` 76%) | 10 → 7 |
+| tooling | 47% (65%) | 9 → 7 |
+| explosives | 72% (76%) | 11 → 8 |
+| arms | 74% (82%) | 14 → 10 |
+| artillery | 69% (74%) | 21 → 11 |
+| art academy | 71% (81%) | 11 → 11 |
+
+Tier 1 and tier 0 take 1–5% there. Where tier 2 is the best rung held (1866–1935), tier 2 takes 66–85% and tier 1 12–25%, with the same tier-1 shares in both books (textile 21% against 19%, glass 23% against 25%, tooling 16% against 17%, steel 12% against 12%); tier 2 pays back 1.1–2.7× faster. The merged t3 methods: steel's on 80% of its hosts' levels (74%), textile's on 48% (57%); nobody held spray finishing. The fall of tier 3's share of all new capital (12.0% to 7.1%) goes with slower research: the leader held 46% of the tech-era-4 technologies by 1905 (`1.2.d13` 56%) and 65% of the tech-era-5 ones at the end (73%); Britain 167 technologies against 171. World GDP is the same, so the slower research is not explained.
+
+**4. Fertilizer.** The prediction failed. World levels of fertilizer plants in 1936: 57 / 123 / 112 (`1.2.d13` 118–208; vanilla's median 622); they stay at 6–10 levels until 1890 in both books, where vanilla's grow from 1866. Price 140–160% of base from 1890 in the British, German, French and American markets (vanilla near 100%). Farm use still falls from 1846 to 1886 in four of the five leaders; in 1916 Germany's crop farms are 8% on fertilizer and Belgium + the Netherlands' 5% (aim: over half). Vanilla 1.15.2 with the profit-only method AI (F311's four runs) also drops it early (Germany 82% → 38% by 1866) but builds plants (61 levels by 1886) and is back at 90% by 1896. A first-rung plant here paid back in 12–15 years in 1886–1906, about the median of that period's new capital (half of it under 14.2 years); vanilla's plants are built at 17–40-year paybacks. The first rung costs 1,133 points (vanilla's chemical plant 800) and makes two thirds of the t1 rung's output. The likeliest reading: the first rung's cost and output with the method AI's early drop leave no demand and no supply to grow from; the AI values are not the cause (`1.2.d13` with the old values is as short).
+
+**5. Paper.** About 77 problem market-years a run (Russia 36, Japan 32, Germany 8, the USA 2; runs 1–2), against `1.2.d13`'s 105 and vanilla's 20: the prediction (50–80) met. Paper output in the instrumented markets 0.79× vanilla's in 1930 (`1.2.d13` 0.56×). All red flags: 282 problem market-years a run against vanilla's 159.5.
+
+**6. The luxury rework, against its aims (§10.167).** World output ÷ vanilla's:
+
+| | 1837 | 1856 | 1886 | 1906 | 1936 |
+|---|---|---|---|---|---|
+| luxury clothes | 0.95 (0.60) | 0.68 (0.45) | 0.89 (0.78) | 0.96 (1.04) | 1.15 (1.59) |
+| luxury furniture | 0.92 (0.76) | 1.44 (1.17) | 1.35 (2.76) | 0.77 (1.55) | 0.66 (0.95) |
+| porcelain | 0.90 (0.24) | 0.64 (0.10) | 0.65 (0.38) | 0.33 (0.39) | 0.46 (0.67) |
+
+- **The 1830s close to vanilla:** met.
+- **Crafts in the high-tech countries all-luxury by mid-game** (Britain, the USA, France, the German line, Belgium, the Netherlands; share of staffed craft levels on the all step): furniture 73% in 1866 and 75–95% after; textile 30% in 1866, 56% in 1886, 67–97% from 1916; glass 0% in 1866, at most 46%, 15–22% late. Met for furniture, late for textile, not for glass.
+- **Late, even luxury-only should not let them thrive:** not met. Britain and France's staffed craft levels grow from 1866 to 1936: textile 17 → 65 (`1.2.d13` 19 in 1936), furniture 1 → 21 (6), glass 8 → 25 (9); crafts take about 1% of the new capital of 1896–1935, 63% of it misplaced. Their old t1 textile mills grow from 79 staffed levels to 142–183, nearly all on the luxury line (`1.2.d13` about 100); their t1 furniture mills from 48 to 75 (42).
+- **Prices:** luxury clothes 89–96% of base and luxury furniture 80–88% from 1890 (vanilla's about the same); the staples are dear: furniture 133–147% (vanilla 95–107%), glass 146–160% (107–132%), as in `1.2.d13`. Likeliest readings, neither established: crafts and old mills earn on the dear staples; the t1 textile growth goes with the pass's larger tier-1 share.
+
+**7. Goal tiers 2 and 3.**
+- **Build health:** 4 violations of 33. Fertilizer's output (H10) and levels (H11), as in `1.2.d13`: proposed fix, a material decision of its own (§4). Explosives' levels (H11) at 0.23–0.24 of vanilla's in 1926–36: new against `1.2.d13`; proposed: read the control before an outcome (the pass lowered explosives' t0 and t1 values and the industrial-goods weight). Belgium (H42) exists in 1 of 4 runs: the United Netherlands formed in the others (run 1 reads UNL); proposed: accept, Belgium being inside UNL, to be confirmed on the control.
+- **The 1836 start:** world GDP in 1837 +5.1% (accepted at 5%, S2: over by 0.1 point; proposed: re-record at 5.5% if the control agrees); a new shortage of tools in the Japanese market, short in 30–90% of the 1836–45 readings against vanilla's 10–40% (proposed: read the control first).
+
+**8. The predictions, graded.** Misplaced capital 26–28%: met on the defined reading (25.0% is below the band), the predicted shift by tier not (t0 + t1 up, not down; t3 7.1%, not 13–14%). World GDP 0.90–1.08×: missed (0.87×). Barrier 0–2 of 10: met. U\* of the world 60–64% / 45–50%: met. Fertilizer: missed on every line. Paper: met. Industry prices 0.85–0.90: met (0.88). Luxury 0.6–1.6× after 1866: missed for porcelain and late luxury furniture. The 1836 start: two trips, one of them new.
+
+**Confidence.** The register and misplaced capital: directional at n = 4 (§2.9); the VALID gain of 1.8 points sits inside one run's spread. The tier-choice table: realised average paybacks, not a new level's, so the gap is smaller than shown; good on direction, every industry moving the same way. Fertilizer's cause: good on the supply side (levels, prices, the profit-AI vanilla's recovery), the demand side argued. The late crafts and mills: measured in Britain and France alone, whose territory hardly changes; the cause argued only.
+
+**What it does NOT say.** Which of the three changes against `1.2.d13` caused which difference (the control does). That the pass's AI values are the right ones for any single industry. Play time: no vanilla ran beside it. Anything about runs 5–10, which were never played.
