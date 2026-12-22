@@ -1,0 +1,93 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d16-plus3",
+  "_why": "THREE MORE CENTURIES OF THE CANON 1.2.d16 (BALANCE_FRAMEWORK 10.171, 10.172), on top of the n = 3 of 20261222_135006_g1153-1.2.d16-n3 (F369: world GDP 1.11x vanilla 1.15.3, runs 1.11 / 1.00 / 1.14; the leaders' old factory workers 2.9M in 1936 against 1.2.d15's 4.4M; one country a run builds old plants again after 1930). The user, 2026-12-22: \"When the current (next session's) probe(s) end, go with n=3 more on the 1.2.d16.\" The probe meant is 1.2.d17's, the engine-works fix of F370. The book stays 1.2.d16, not 1.2.d17. Fixed n = 3, every run played, no stop watcher, no vanilla arm, so play time is directional only.",
+  "_arms": "d16 = {kind: config, config: config/mod_config.1.2.d16.json} (sha256 265b1cb3014108d2, tree twin 097027ed1900e7c6), the same arm as the first three; references: 1.2.d15 (20261220_221317_g1153-1.2.d15-n10, n = 4), vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8)",
+  "_comparison": "The six runs pooled (the wall clock apart) against vanilla 1.15.3 and 1.2.d15, the three new ones also printed alone. F369's readings again at n = 6: the register; the leaders' t0 and t1 factory workers and levels by decade, levels added and cut after 1900 and by whom; the return of old plants after 1930 and the country that carries it; the engine works' forecast error (F370) as the baseline for 1.2.d17; the small-arms glut; misplaced capital with --mod-map; red flags; the 1836 start (Qing's iron, Persia's wood) and build health.",
+  "_predictions": {
+    "_basis": "F369's three runs and F370; the directions rest on three runs, the sizes are weak.",
+    "world_gdp_end": "the six-run median 1.03-1.14 x vanilla 1.15.3, above the 0.90-1.00 aim; single new runs 0.92-1.28",
+    "barrier": "0-1 of the 3 past it; the six-run median has no leader above 0.5 GDP in 1935-36",
+    "old_plants": "the leaders' t0 + t1 factory workers in 1936 2.6-3.6M on the six-run median (1.2.d15 4.4M); they rise over 1930-36 in at least two of the three, one country carrying most of it",
+    "engine_forecast": "the forecast error on self-consuming engine works is in all three runs",
+    "new_plants": "t3 21-29% of the tiered manufacturing workers on the median (1.2.d15 19.1%)",
+    "prices": "industry prices 1935 / 1900 0.84-0.89, the 0.75 aim missed again",
+    "ustar": "the world 60-63% in 1913 and 42-47% at the end",
+    "small_arms": "the world's small arms above 3 x vanilla's in 1936 in at least one of the three",
+    "misplaced_capital": "25-29% on the book's own map",
+    "start": "Qing's iron short in 0.7-1.0 of the readings, Persia's wood in 0.2-0.6"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "3 x 1836 -> 1936, about 2.6-3 h each with build and harvest, about 8-9 h",
+  "_launch_checklist": [
+    "The user's go-ahead: 2026-12-22, quoted in _why. It covers these three runs only.",
+    "1.2.d17's probe has ended (SCHEDULE DONE); no game running, the user's playtest included; STOP and NO_NEW_RUNS absent.",
+    "config/mod_config.1.2.d16.json still 265b1cb3 and its tree twin 097027ed.",
+    "SAME BUILD AS THE FIRST THREE: 1.2.d17's work edits tools/emit_secondaries.mjs after their build. Before launching, build 1.2.d16 into a throwaway folder and diff it against the build of the first three (or the committed mod/, 1.2.d16's debug build of 2026-12-22 22:09): nothing may differ but build stamps, run tokens and telemetry. If anything else does, do not launch; the six runs could not be pooled.",
+    "preflight.ps1 passes; then nothing a build reads or under tools/testbed/ is edited in that checkout until SCHEDULE DONE (L10).",
+    "Launch, confirm the session folder within a minute, start the background waiter, smoke-check at about five minutes."
+  ],
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d16": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d16.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    }
+  ]
+}
