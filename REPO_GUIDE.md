@@ -1150,6 +1150,9 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
 - **`tools/make_charter_config.mjs`** `--base <book> --name <name> [--order top_first] [--refresh-days 90] [--no-refresh] [--ruling "…"]`
   (2026-12-13, §10.153): the base book plus `company_extension_order` and `charter_refresh: { days, industries: "manufacturing" }`, with its
   tree twin; the record `_charter_variant`. Never overwrites a book. Made `1.2.d8` from `1.2.d7`.
+- **`tools/make_own_engine_lines_config.mjs`** `--base <book> --name <name> [--ruling "…"]` (2026-12-23, F370): the engine works' own power
+  lines keep vanilla's tools; writes `power_lines_tools_in` (read by `emit_secondaries.mjs`; absent = every line buys engines, §10.116
+  ruling 8) and copies the tree twin. First book: `1.2.d17`.
 - **`tools/make_wage_target_config.mjs`** `--base <book> --name <name> --by-tier t0,t1,t2,t3` (2026-12-09, the wage rework's lever D): the
   base book plus the top-level key `pm_wage_target`: every main method of the seventeen manufacturing industries (lib_industries.mjs; merged
   rungs and crafts included) gets the value of its rung's tier (0 writes nothing), which build.ps1 emits as `unscaled = {

@@ -1,0 +1,37 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d17-ownengines-probe",
+  "_why": "Does the AI's over-forecast of engine works (FINDINGS F370) vanish once an engine works no longer consumes its own engines? 1.2.d17 = the canon 1.2.d16 with the three power lines of the engine works on vanilla's tools at the same base value (power_lines_tools_in: motor); every other industry's lines still buy engines. The user, 2026-12-23: \"Yes, build it as 1.2.d17 and run the probe\". The error exists only where automation is on, so a few years from 1836 would show nothing: this plays 1.2.d16 run 1's 1936.1.1 save on for three years, past the game's end date. The only late save of 1.2.d16 there is (only each run's latest is kept). A recipe-probe continuation (BALANCE_FRAMEWORK 10.118.2, 10.118.7): an engine probe, never economy data. LAUNCH WITH -KeepSaves: the investment log is read from the saves, not the summaries.",
+  "_arms": { "d17": "{kind: config} config/mod_config.1.2.d17.json (sha256 5ec1dc9ce74bebc4d802) on the save of 20261222_135006_g1153-1.2.d16-n3/run001_d16" },
+  "_comparison": "reading/ferr.mjs on the three yearly saves, private orders placed after 1936.4.1 only: (forecast - actual weekly profit a level) / sales a level, engine works with a power line on. Before: the parent's own 1936.1.1 save (engines n = 7, median 1.18, 71% over +0.5; other factories n = 52, 0.07, 15%) and the pooled 51 self-consuming works of d15 + d16 (median 1.11, 76%). No matched control leg: the user approved one probe.",
+  "_predictions": {
+    "if_self_consumption_is_the_trigger": "automated engine works' median error 0.0-0.3 and under 20% over +0.5, like the other factories",
+    "if_not": "the median stays near 1 and most orders over +0.5: the cause is something else about these works, and the fix is withdrawn",
+    "other_factories": "unchanged, 0.05-0.15",
+    "n": "8-20 automated engine orders over three years; under 6 is no answer"
+  },
+  "_stop_rule": "none (one run)",
+  "_cost": "1 x 1936.1.1 -> 1939.1.2, about 15-20 min with the builds",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Past END_DATE 1936.1.1 is unproven beyond one day (g1153-hurdle-r1 ran to 1936.1.2): if the clock stops at 1936.1.1 the probe is void, not a result."
+  ],
+  "defaults": {
+    "dump_dates": ["1937.1.1", "1938.1.1", "1939.1.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "population", "events", "market_goods_scoped"],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": { "d17": { "kind": "config", "config": "config/mod_config.1.2.d17.json" } },
+  "runs": [
+    {
+      "setup": "d17",
+      "until": "1939.1.2",
+      "continue_save": "tools/testbed/sessions/20261222_135006_g1153-1.2.d16-n3/run001_d16/saves/0100_20261222_163428_autosave.v3",
+      "continue_expect_after": "1935.12.1",
+      "parent": "20261222_135006_g1153-1.2.d16-n3/run001_d16",
+      "recipe_probe": true
+    }
+  ]
+}

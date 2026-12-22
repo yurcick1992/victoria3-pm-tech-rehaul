@@ -5855,6 +5855,12 @@ rule unchanged. Proven 2026-12-18 (`Assert-SameBookContinuation`, `lib_same_book
 (`20261207_120618`) passes at plan time and its rebuilt control mod's content layout equals the parent's; a control setup continuing a
 `1.2.d9` run's save is refused on the arm and on the parent's 355 built files; L54's fixtures pass.
 
+**§10.118.7 — the recipe probe widened to one more recipe key (2026-12-23).** For the probe of `1.2.d17` (F370), which the user approved
+(*"Yes, build it as 1.2.d17 and run the probe"*), `recipe_probe_diff.mjs` also lets `power_lines_tools_in` differ: the industries whose
+three power lines cost vanilla's tools instead of engines, an input good of existing methods and nothing else. The gate had to be widened
+because the error shows only where automation is on, so the probe continues a late save. Everything else in §10.118.2 holds; a book that
+also changed `power_lines_engines` was refused in the test. Still an engine probe, never economy data.
+
 ## §10.119 — WHERE THE OLDER 1.2 AND 1.3 ITEMS GO, ONE BY ONE (user-ruled from 2026-11-17)
 
 §10.110.1 planned mod 1.2 as a retune plus minor changes and mod 1.3 as the major ones; §10.115 then made mod 1.2 the extraction

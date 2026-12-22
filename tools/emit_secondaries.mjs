@@ -137,12 +137,19 @@ const setGoods = (nb, goods, who) => {
 const ENGINES = !!cfg.power_lines_engines;
 const POWER_LINE = /^(pm_assembly_lines_|pm_rotary_valve_engine_|pm_watertube_boiler_)/;
 const enginesConverted = [];
+// `power_lines_tools_in: ["motor"]` (FINDINGS F370, 2026-12-23; absent = every power line converted, as before): the industries whose power
+//   lines keep vanilla's tools. An engine works that buys engines consumes its own product, and the AI then forecasts about double revenue
+//   for it; no vanilla building can do that. Written by tools/make_own_engine_lines_config.mjs.
+const TOOLS_IN = new Set(cfg.power_lines_tools_in || []), toolsKept = new Set();
+if (TOOLS_IN.size && !ENGINES) throw new Error('emit_secondaries: power_lines_tools_in needs power_lines_engines');
+for (const k of TOOLS_IN) if (!(cfg.industries || []).some(i => i.id === k)) throw new Error(`emit_secondaries: power_lines_tools_in names ${k}, which is no industry of the book`);
 // ⚠ Only the method's `building_modifiers` is touched (BUGS_AND_FIXES 2026-11-28, landmine L59): vanilla's power lines carry a
 //   `state_modifiers = { workforce_scaled = { state_pollution_generation_add … } }` block BEFORE `building_modifiers`, and until
 //   2026-11-28 the engines went into the first `workforce_scaled` of the method — the state's — where the engine drops a goods input
 //   without a word (18 methods in every 1.2 book from m12-first to 1.2.d5 `58eb825a` charged neither tools nor engines).
-const toEngines = (nb, src) => {
+const toEngines = (nb, src, ind) => {
   if (!ENGINES || !POWER_LINE.test(src)) return nb;
+  if (TOOLS_IN.has(ind)) { toolsKept.add(`${ind}: ${src}`); return nb; }
   const at = nb.search(/building_modifiers\s*=\s*\{/);
   if (at < 0) return nb;
   const head = nb.slice(0, at); let bm = nb.slice(at);
@@ -299,7 +306,7 @@ for (const bfile of ['01_industry.txt', '06_urban_center.txt', '11_private_infra
       const at = tiers.filter(x => (x.era ?? 0) <= anchorEra).sort((a, b) => (b.era ?? 0) - (a.era ?? 0))[0];
       return at || tiers.reduce((a, b) => ((b.era ?? 0) < (a.era ?? 0) ? b : a), t);
     })();
-    const lsScale = (body, a) => toEngines(scaleGoods(body, vanTop(a), indTop, indTop.output_good || industry.output_good || industry.good).nb, a);
+    const lsScale = (body, a) => toEngines(scaleGoods(body, vanTop(a), indTop, indTop.output_good || industry.output_good || industry.good).nb, a, ind);
     // vanilla's main group for this industry, in its listed order (the last member is vanilla's most advanced main method)
     const vanMainGroup = (() => { const vp = (industry.tiers || []).map(x => x.vanilla_pm).find(Boolean); return vp ? GROUP_OF[vp] : null; })();
     const vanMains = vanMainGroup ? listOf(PMG[vanMainGroup], 'production_methods').filter(x => PM[x]) : [];
@@ -883,6 +890,8 @@ for (const k of Object.keys(LOWER)) if (!lowerUsed.has(k)) throw new Error(`emit
 if (CRAFT_LUX) { for (const k of Object.keys(CRAFT_LUX.lines)) if (!luxUsed.has(k)) throw new Error(`emit_secondaries: craft_luxury names ${k}, whose line was not minted`);
   console.log(`  craft luxury steps (§10.167), gate ${CRAFT_LUX.gate}: ${[...luxName].map(([k, n]) => k + ' "' + n + '"').join(', ')}`); }
 if (ENGINES) console.log(`  power lines buy engines (power_lines_engines, §10.116 ruling 8): ${[...new Set(enginesConverted)].join('; ') || 'NONE converted — check the rule'}`);
+for (const k of TOOLS_IN) if (![...toolsKept].some(x => x.startsWith(k + ': '))) throw new Error(`emit_secondaries: power_lines_tools_in names ${k}, which has no power line`);
+if (TOOLS_IN.size) console.log(`  power lines keeping vanilla's tools (power_lines_tools_in, F370): ${[...toolsKept].join('; ')}`);
 if (ENGINES && !enginesConverted.length) throw new Error('emit_secondaries: power_lines_engines is set and no power line was converted');
 // what a building no longer carries (or carries beside one of its main methods only): the vanilla gate, or the compatibility table
 if (DROPPED.length) {
