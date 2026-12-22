@@ -1,0 +1,85 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d17-ownengines-probe2",
+  "_why": "The matched control of g1153-1.2.d17-ownengines-probe and a second save. The first probe played 1.2.d16 run 1 on under 1.2.d17 (engine works' own power lines on tools, FINDINGS F370) with no control leg. Here: the same save under 1.2.d16 itself (a recipe probe with no recipe change), and run 2's 1936.1.1 save under both books. The user, 2026-12-23: \"You may run additional probes if you find that useful.\" Engine probes, never economy data (BALANCE_FRAMEWORK 10.118.2, 10.118.7). LAUNCH WITH -KeepSaves.",
+  "_arms": {
+    "d16": "config/mod_config.1.2.d16.json (the canon): the control",
+    "d17": "config/mod_config.1.2.d17.json (5ec1dc9ce74bebc4d802)"
+  },
+  "_comparison": "As the first probe: private orders after 1936.4.1, the three yearly saves; d17 against d16 on the same save.",
+  "_predictions": {
+    "d16": "automated engine works stay at a median near 1, 60-85% over +0.5",
+    "d17": "0.0-0.3, under 20% over +0.5 if self-consumption is the trigger",
+    "other_factories": "0.05-0.15 in every leg"
+  },
+  "_stop_rule": "none (one run)",
+  "_cost": "3 x 1936.1.1 -> 1939.1.2, about 10 min each",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "Past END_DATE 1936.1.1 is unproven beyond one day (g1153-hurdle-r1 ran to 1936.1.2): if the clock stops at 1936.1.1 the probe is void, not a result."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1937.1.1",
+      "1938.1.1",
+      "1939.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 90
+  },
+  "setups": {
+    "d16": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d16.json"
+    },
+    "d17": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d17.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d16",
+      "until": "1939.1.2",
+      "continue_save": "tools/testbed/sessions/20261222_135006_g1153-1.2.d16-n3/run001_d16/saves/0100_20261222_163428_autosave.v3",
+      "continue_expect_after": "1935.12.1",
+      "parent": "20261222_135006_g1153-1.2.d16-n3/run001_d16",
+      "recipe_probe": true
+    },
+    {
+      "setup": "d17",
+      "until": "1939.1.2",
+      "continue_save": "tools/testbed/sessions/20261222_135006_g1153-1.2.d16-n3/run002_d16/saves/0100_20261222_185502_autosave.v3",
+      "continue_expect_after": "1935.12.1",
+      "parent": "20261222_135006_g1153-1.2.d16-n3/run002_d16",
+      "recipe_probe": true
+    },
+    {
+      "setup": "d16",
+      "until": "1939.1.2",
+      "continue_save": "tools/testbed/sessions/20261222_135006_g1153-1.2.d16-n3/run002_d16/saves/0100_20261222_185502_autosave.v3",
+      "continue_expect_after": "1935.12.1",
+      "parent": "20261222_135006_g1153-1.2.d16-n3/run002_d16",
+      "recipe_probe": true
+    }
+  ]
+}
