@@ -30660,6 +30660,25 @@ Tier 1 and tier 0 take 1–5% there. Where tier 2 is the best rung held (1866–
 
 **What it does NOT say.** Which of the three changes against `1.2.d13` caused which difference (the control does). That the pass's AI values are the right ones for any single industry. Play time: no vanilla ran beside it. Anything about runs 5–10, which were never played.
 
+**Addendum (2026-12-22): the ledger, the low tiers beside two other books, and misplaced capital on the book's own map.**
+- **The ledger** over the four runs: claude.ai/artifact/JPgszHaULDuz2w6WFac41b (`REPORT.html` in the session). Over all four runs the red flags are 272.5 problem market-years a run (207–294) against vanilla's 159.5; the 282 of §5 was runs 1–2. Paper is 86.5 of them, explosives 77, glass 49.
+- **Misplaced capital re-read.** §2 here and F365 ran `misplaced_capital.mjs` without `--mod-map`, so a deposit's free slots came from vanilla's map. With each book's own build the century's VALID medians are **26.2%** (`1.2.d15`, was 25.0%), **33.4%** (`1.2.d14.1`, was 33.1%) and **29.9%** (`1.2.d13`, was 26.8%). The pass still cuts about 7 points against its control, and its gain on `1.2.d13` is 3.7 points, not 1.8.
+- **The low tiers, `1.2.d15` beside `1.2.d14.1` and `1.2.d13`:** claude.ai/artifact/9Di9uV8FnGH5u7Khnw8XSt (script and data in the session's `lowtier/`). Manufacturing without the art academy, medians; low = crafts + t0 + t1; the leaders = the shortlist.
+
+| | `1.2.d15` | `1.2.d14.1` | `1.2.d13` |
+|---|---|---|---|
+| the leaders' low-tier workers, 1900 → 1936 | 3.8M → 5.1M | 3.4M → 3.8M | 3.8M → 3.7M |
+| their t2 + t3 workers, 1900 → 1936 | 3.7M → 14.4M | 3.0M → 11.7M | 3.4M → 14.7M |
+| low tiers' share of the leaders' tiered workers, 1936 (runs) | 24% (22–28) | 23% (19–28) | 18% (17–31) |
+| low tiers' share of their value added at base prices, 1936 | 5% | 5% | 3% |
+| the same share of workers, Britain, 1936 (runs) | 22% (15–26) | 16% (10–24) | 10% (8–19) |
+| world low-tier workers, 1900 → 1936 | 10.2M → 14.2M | 10.1M → 11.9M | 10.4M → 12.9M |
+
+- Of the leaders' low-tier workers in 1936 on `1.2.d15`, engines, textile and furniture hold about two thirds (1.15M, 1.04M, 0.89M). Engines are as many in the control (1.12M); textile (0.45M) and furniture (0.56M) are not.
+- The t1 textile mills of Britain and France peak at about 190 staffed levels around 1890 and fall to 143 in 1936: they are not a late growth. The late growth there is the crafts (textile 25 levels in 1900, 65 in 1936; a craft level is a tenth of a mill's workers).
+- The world's workers on a plant two or more tiers behind the best in its own market stand at their century peak in 1935 in 11 of 13 industries (the ledger's old-plant table), while the share of tiered workers they are holds at 18–19% from 1920 to 1935.
+- *Confidence:* direction only between books (n = 4, 6, 4, overlapping runs; Britain's gap is the widest). *It does not say* that the low tiers cost world GDP, or how much.
+
 ## F365 — `1.2.d14.1`, THE CONTROL WITHOUT THE AI-VALUE PASS, SIX CENTURIES: MISPLACED CAPITAL 33.1% AGAINST `1.2.d15`'S 25.0% (THE PASS CUTS ABOUT 8 POINTS AGAINST ITS OWN CONTROL, NOT THE 2 POINTS F364 READ AGAINST `1.2.d13`); WORLD GDP 0.73× (0.61–1.01), THE GAP OPENING IN 1896–1916; TIER 3 CHOSEN AS OFTEN AS UNDER THE PASS; THE LATE CRAFTS AND OLD T1 TEXTILE MILLS OF BRITAIN AND FRANCE ARE THE PASS'S, NOT THE LUXURY REWORK'S; FERTILIZER PLANTS EARLIER AND MORE WITHOUT THE PASS (2026-12-22; session `20261221_095625_g1153-1.2.d14.1-n6`, a fixed n = 6, 1836 → 1936.1.1, against `1.2.d15` n = 4, `1.2.d13` n = 4 and vanilla 1.15.3 n = 8; game 1.15.3)
 
 **The arm.** `1.2.d14.1` (sha256 `c82acd94fc2eec48`, §10.169.1): `1.2.d14` (the luxury rework) + fertilizer's input lift 1.0 and paper's 1.1 (§10.168), without §10.169's AI-value pass. By field diff it differs from `1.2.d15` in the pass alone (31 differences: AI values, their conditions, the two investor defines and the `raw_ai_values` record) and from `1.2.d14` in the two lifts alone. So against `1.2.d15` it reads the pass; against `1.2.d13` the luxury rework and the two lifts together (the lifts touch paper and fertilizer only). All six runs reached 1936; runs 4 and 5 crashed once each and resumed from their own autosaves.
@@ -30687,6 +30706,7 @@ The shortlist's hoard above half its GDP is 0 in every run. Britain went under 5
 - **ALL:** 36 / 28 / 36 / 40 / 34 / 28%, median 35% (`1.2.d15` 27.5%, `1.2.d13` 31.5%).
 - 1926–36 alone: 30.6% (VALID, median; `1.2.d15` 22.6%, `1.2.d13` 26.2%).
 - **By group** (Claude's patched copy of the tool, the capital with a valid benchmark pooled over all runs: 31.3% / 25.4% / 30.2% overall; each group's own gross-misplaced share, `1.2.d15` and `1.2.d13` in brackets): t2 30% (22%, 29%), t1 44% (39%, 49%), t0 50% (46%, 55%), deposits 44% (39%, 42%), crafts 68% (65%, 74%), agriculture 13% (17%, 13%), t3 5% (6%, 6%). The capital's split over the groups is the same in the three books (t2 25%, t1 15–18%, deposits 15%, t3 9–12%). The likeliest reading: the pass works by choosing better buildings and places within each group (its doubled profit weight), not by moving capital between groups.
+- *(2026-12-22: on each book's own deposit map the medians are 33.4% here, 26.2% on `1.2.d15`, 29.9% on `1.2.d13`; F364, addendum.)*
 - Against F364: the pass's gain is about 8 points against its own control, not the 1.8 points read against `1.2.d13`. So the luxury rework and the two lifts together raised misplaced capital by about 6 points (26.8% → 33.1%), and the pass took it below `1.2.d13`'s. Which of the rework or the lifts did so is not separated; the lifts touch two small industries.
 
 **3. Where tier 3 is held, the rung chosen** (1896–1935; countries holding the technology at the start of each year; tier 3's share of their new construction points; payback t2 → t3 at £720 a point from their existing levels).
