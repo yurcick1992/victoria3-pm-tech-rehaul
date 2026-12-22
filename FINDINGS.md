@@ -515,7 +515,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
 | F368 | why competition does not push the old factories out on `1.2.d15`: in most industries a new t2 plant needs a higher price to repay than the price at which a t1 plant stops earning, about half of it being the building's cost; over eleven 1.2 books dearer construction goes with dearer industry goods and more old plants (1.0M low-rung workers at `cost1` 1, 3.5–4.9M at 1.8–2.25); electricity does not explain the late t1 engine works (2026-12-22; read on existing sessions) | MEASURED (static); the cause likely, not proven; led to §10.171 |
 | F369 | `1.2.d16` (cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries), three centuries: the leaders' old factory workers in 1936 2.9M (14% of the tiered) against `1.2.d15`'s 4.4M (23%); world GDP 1.11× (1.11 / 1.00 / 1.14), the gain after 1916; none past the barrier, no hoard; in every run one country builds old engine, glass or textile plants again after 1930 beside t2 plants that earn 3–5 times as much per point; t3 small-arms works flood the world (4.9× vanilla's) because their inputs cost less than the 25% price floor (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3) | MEASURED |
-| F370 | why France and Britain build old plants: the AI forecasts about double revenue for an engine works that consumes its own engines, which our power lines created (§10.116; absent in vanilla, mod 1.1.3 and mostly `1.2.d6`, present from `1.2.d7`); engines are 45% of the old levels the leaders add after 1925; the rest (British glass, French textiles) is the investment AI's random roll (× 0.1–20) repeated over many levels, in every leader | in force; the fix (tools on the engine works' own lines) proposed, not ruled |
+| F370 | why France and Britain build old plants: the AI forecasts about double revenue for an engine works that consumes its own engines, which our power lines created (§10.116; absent in vanilla, mod 1.1.3 and mostly `1.2.d6`, present from `1.2.d7`); engines are 45% of the old levels the leaders add after 1925; the rest (British glass, French textiles) is the investment AI's random roll (× 0.1–20) repeated over many levels, in every leader | in force; the fix (tools on the engine works' own lines) built as `1.2.d17` and confirmed by F371; not canon |
+| F371 | `1.2.d17` (the engine works' own power lines on tools, as vanilla) against `1.2.d16` on two 1936 saves played on for three years: the AI's forecast error for automated engine works falls from a median of 1.03 of a level's sales (37 of 43 orders over +0.5) to 0.08 (1 of 17), the other factories unchanged at 0.10; self-consumption is the trigger of F370's error | in force; engine probes, no economy read; `1.2.d17` not canon |
 
 ---
 
@@ -31037,3 +31038,31 @@ The user: *"Try finding out why France and Britain build old plants. Although I'
 **What it does NOT say.** Why the engine misjudges such a building. Why some automated works are forecast well (about a quarter). Why `1.2.d16` adds nearly twice `1.2.d15`'s old levels after 1925: the defect is in both. What the fix would do to engine supply, whose t2 is over-forecast too.
 
 **Proposed, not ruled:** charge tools instead of engines on the three automation lines of the engine works only (vanilla's good, the same value), and a build check that no building consumes a good it makes. The first is testable in a few minutes of game time, by the forecast error itself.
+
+## F371 — `1.2.d17`: WITH THE ENGINE WORKS' OWN POWER LINES ON TOOLS, THE AI FORECASTS ENGINE WORKS AS WELL AS ANY OTHER FACTORY (2026-12-23; four recipe probes, 1936.1.1 → 1939.1.2, sessions `20261223_003017_g1153-1.2.d17-ownengines-probe` and `20261223_004054_g1153-1.2.d17-ownengines-probe2`)
+
+The user: *"Yes, build it as 1.2.d17 and run the probe"*, then *"You may run additional probes if you find that useful."* It tests F370's proposal.
+
+**The book.** `1.2.d17` (sha256 `5ec1dc9ce74bebc4d802`, `tools/make_own_engine_lines_config.mjs` on `1.2.d16`): the engine works' water-tube boiler, rotary valve engine and assembly lines cost tools at the same base value (1.025 / 1.025 / 0.82 tools a level for 0.682 / 0.682 / 0.547 engines). Every other industry's lines still buy engines. The built mod differs from `1.2.d16`'s in those three lines and in the version names only.
+
+**The test.** `1.2.d16`'s runs 1 and 2, their 1936.1.1 saves played on for three years under each book. Read from the yearly saves: private orders placed after 1936.4.1, each counted once, in works at least 80% staffed; error = (the predicted − the actual weekly profit a level) ÷ sales a level.
+
+| | `1.2.d16` | `1.2.d17` |
+|---|---|---|
+| automated engine works, run 1's save | n 31 · median 1.07 · 27 over +0.5 | n 8 · 0.11 · 1 |
+| automated engine works, run 2's save | n 12 · 1.03 · 10 | n 9 · 0.03 · 0 |
+| **both saves** | **n 43 · 1.03 · 37 (86%)** | **n 17 · 0.08 · 1 (6%)** |
+| engine works with the line off | n 4 · 0.00 · 0 | n 4 · 0.14 · 0 |
+| other factories | n 278 · 0.10 · 35 (13%) | n 378 · 0.10 · 33 (9%) |
+
+- **Self-consumption is the trigger.** Nothing else about these works changed, and the error goes on both saves. F370 had it from a contrast between works; this changes the recipe.
+- **Predicted against actual, a level a week, both saves.** `1.2.d16`: t0 £3,000 against 300, t1 5,399 against 392, t2 12,683 against 2,407. `1.2.d17`: t1 £1,509 against 564 (n = 6), t2 2,426 against 2,936 (n = 13); t0 has two orders only.
+- **The AI orders fewer engine works.** Engine works are 77 of the 1,441 private orders logged on run 1's save under `1.2.d16` and 31 of 1,385 under `1.2.d17`; the t0 and t1 rungs 49 against 16. Run 2's save points the same way (35 of 1,014 against 33 of 1,530; t0 and t1 15 each), but its `1.2.d16` leg lacks the last yearly save, so its counts do not compare. The log holds each country's last 20 orders at three dates, a sample.
+
+**The game plays past 1936.1.1.** A continued save ran headless to 1939.1.2 four times without a crash, so a book's final save can serve a late-game probe.
+
+**The predictions** (schedules): automated engine works 0.0–0.3 and under 20% over +0.5 met; `1.2.d16` near 1 and 60–85% over met (86%); other factories 0.05–0.15 met.
+
+**Confidence.** The trigger: high (a recipe change, two saves, a control on each). Fewer orders of old engine works: likely in direction, one clean pair.
+
+**What it does NOT say.** Anything about the economy: these are engine probes, three years after the century. How many old engine levels `1.2.d17` would lack in 1936, or what it does to engine supply and price, world GDP and the industries that buy engines: that takes full runs. It leaves the other half of F370, the repeated random roll, as it was.
