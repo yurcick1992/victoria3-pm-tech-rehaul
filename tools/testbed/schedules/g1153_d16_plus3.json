@@ -1,0 +1,83 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d16-plus3",
+  "_why": "Three more centuries of the canon 1.2.d16 (BALANCE_FRAMEWORK 10.171, 10.172), the same book as 20261222_135006_g1153-1.2.d16-n3 (F369, n = 3), to be pooled with it to n = 6. The user, 2026-12-23: \"When the current (next session's) probe(s) end, go with n=3 more on the 1.2.d16.\" What n = 3 left open: whether world GDP really sits above the 0.90-1.00 band (runs 1.11 / 1.00 / 1.14), and whether the return of old plants after 1930 in one country a run and the small-arms glut (F369 3, 4) are regular. Not 1.2.d17 (the engine-lines test book). Fixed n = 3, every run played, no stop watcher. No vanilla arm, so play time is directional only.",
+  "_arms": "d16 = {kind: config, config: config/mod_config.1.2.d16.json} (sha256 265b1cb3014108d2, tree twin 097027ed1900e7c6), the canon; pooled with 20261222_135006_g1153-1.2.d16-n3 only if the built content layout is the same (3956b5524cf2bb1e: emit_secondaries.mjs was edited between the two sessions, for 1.2.d17 only); references: 1.2.d15 (20261220_221317_g1153-1.2.d15-n10, n = 4), vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8)",
+  "_comparison": "The readings of F369 at n = 6: the register (world GDP, U*, the hoard and the barrier), the leaders' t0 and t1 factory workers and levels by decade, the growth of old plants after 1930 by country, the small-arms glut, misplaced capital with --mod-map, red flags, the 1836 start and build health.",
+  "_predictions": {
+    "_basis": "F369: the same book, so the three new runs are draws from the distribution its three runs came from; ranges widened for n = 3.",
+    "world_gdp_end": "median of the three 1.00-1.18 x vanilla 1.15.3, single runs 0.85-1.30; the pooled median of six above 1.00",
+    "barrier": "0-1 of 3 past it",
+    "old_plants": "the leaders' t0 + t1 factory workers in 1936 2.3-3.8M on the median (F369: 2.9M); a rise over 1930-36 in at least two of three, most of it in one country",
+    "new_plants": "t3 22-29% of the tiered manufacturing workers",
+    "prices": "industry prices 1935 / 1900 0.84-0.88, the 0.75 aim missed again",
+    "ustar": "the world 60-63% in 1913 and 42-48% at the end",
+    "small_arms": "world small arms above 3 x vanilla's in 1936 in at least one run",
+    "misplaced_capital": "26-29%"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "3 x 1836 -> 1936, about 2.6-3 h each with build and harvest, about 8-9 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d16": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d16.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    }
+  ]
+}
