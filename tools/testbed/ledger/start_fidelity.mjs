@@ -1,11 +1,12 @@
-// THE 1836 START STAYS VANILLA — the goal-tier-2 goal of BALANCE_FRAMEWORK §10.146 (CLAUDE.md §1.4, §3.3). Its four measures, in the order of
+// THE 1836 START STAYS VANILLA — the goal-tier-2 goal of BALANCE_FRAMEWORK §10.146 (CLAUDE.md §1.4, §3.3). Its measures, in the order of
 // what the rule protects (§10.132), each tripping on IMPORTANCE, never on sigma alone (vanilla barely varies at the start: porcelain's world
 // output spreads 3% across vanilla runs, so any conversion offset is dozens of sigma). A trip also needs every arm run outside the reference's
 // whole range (the "beyond about 3σ" half of "material", §10.146 item 2). SILENT unless something trips; --all prints every check.
 //
 //   node tools/testbed/ledger/start_fidelity.mjs --arm <label>=<group>[:<setup>] [--arm …] [--ref <group>[:<setup>]] [--all] [--json out.json]
 //
-//   (a) WORLD GDP at 1837, 1841, 1846: the arm's median outside ±3% / ±4% / ±5% of the reference median (the seeds spread with time).
+//   (a) WORLD GDP at 1837, 1841, 1846: A READING, NEVER A TRIP (the user, 2026-12-22, §10.170: world GDP is the main optimisation goal, outside the
+//       trips' scope; the register's first line, criteria.mjs). Printed for every arm, and marked where it leaves ±3% / ±4% / ±5% of the reference.
 //   (b) NO NEW SHORTAGE IN A MAJOR MARKET, 1836–1845: per market and good, a yearly reading is in shortage when buy orders ≥ 5 units and
 //       sell ÷ buy < 0.5 (the engine's GOODS_SHORTAGE_PENALTY_THRESHOLD: the price pinned at 175% and every consumer penalised). NEW = the arm's
 //       runs spend a median ≥ half their readings short, the reference's median ≤ a fifth, and the reference's maximum below the arm's median;
@@ -93,8 +94,8 @@ for (const spec of all('--arm')) {
   // (a)
   for (const y of [1837, 1841, 1846]) {
     const a = arm.map(p => p.gdp[y]).filter(Number.isFinite), r = ref.map(p => p.gdp[y]).filter(Number.isFinite); if (!a.length || !r.length) continue;
-    const q = med(a) / med(r) - 1, bad = (q < -T.gdp[y] && sepLo(a, r)) || (q > T.gdp[y] && sepHi(a, r));
-    rows.push({ m: '(a) world GDP', item: String(y), key: String(y), v: q, bad, txt: `£${fmt(med(a))} against £${fmt(med(r))} (${q >= 0 ? '+' : ''}${(100 * q).toFixed(1)}%, band ±${100 * T.gdp[y]}%; vanilla £${fmt(Math.min(...r))}–${fmt(Math.max(...r))})` });
+    const q = med(a) / med(r) - 1, out = (q < -T.gdp[y] && sepLo(a, r)) || (q > T.gdp[y] && sepHi(a, r));
+    rows.push({ m: '(a) world GDP', item: String(y), key: String(y), v: q, bad: false, reading: true, txt: `£${fmt(med(a))} against £${fmt(med(r))} (${q >= 0 ? '+' : ''}${(100 * q).toFixed(1)}%, band ±${100 * T.gdp[y]}%; vanilla £${fmt(Math.min(...r))}–${fmt(Math.max(...r))})${out ? ' — outside it' : ''}` });
   }
   // (b)
   const aS = arm.filter(p => p.short), rS = ref.filter(p => p.short);
@@ -135,7 +136,7 @@ for (const spec of all('--arm')) {
     else r.txt += ` — OVER ITS RULED SIZE (${R.id}, ${R.kind} at ${R.limit})`; }
   const bad = rows.filter(r => r.bad);
   console.log(`\n=== ${label} (n = ${runs.length}): the 1836 start — ${bad.length ? bad.length + ' TRIP(S)' : 'no trip'}${noGw.length ? ` · (b) not read for ${noGw.length} run(s) without GW lines: ${noGw.join(' ')}` : ''}`);
-  for (const r of SHOW_ALL ? rows : bad) console.log(`${r.bad ? '✖' : ' '} ${r.m}${r.item ? ' — ' + r.item : ''}: ${r.txt}`);
+  for (const r of SHOW_ALL ? rows : rows.filter(r => r.bad || r.reading)) console.log(`${r.bad ? '✖' : ' '} ${r.m}${r.item ? ' — ' + r.item : ''}: ${r.txt}`);
   for (const x of ruled) console.log('  ' + x);
   json[label] = bad;
 }

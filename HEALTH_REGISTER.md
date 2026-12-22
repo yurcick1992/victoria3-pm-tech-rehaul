@@ -89,12 +89,14 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H30** | bankruptcies | telemetry BANKRUPTCY events per run, a chain under 13 months one episode (TESTBED_METRICS §1) | the century | excess × 2, floor 10 | built |
 | **H31** | countries at their credit limit | share of world GDP in countries whose debt is ≥ 90% of their credit | 1856–1936 decades | diff above +10 pp, sep, 2 consecutive | built |
 | **H32** | building subsidies | Σ subsidies ÷ Σ government expense, world, pp | 1886, 1906, 1936 | diff ±10 pp, sep | built |
-| **H40** | countries | main records, not decentralized | 1886, 1936 | ratio 0.8–1.25, sep | built |
+| **H40** | countries, total | main records, not decentralized. The map is read by aggregates, never by whether one country exists (the user, 2026-12-22, §10.170) | 1886, 1936 | ratio 0.8–1.25, sep | built |
+| **H47** | independent countries, total | main records without an overlord, not decentralized | 1886, 1936 | ratio 0.6–1.6, sep | built 2026-12-22 (§10.170; the band a proposal) |
+| **H48** | subjects' share of world GDP | 100 − the independent countries' share of the displayed GDP, pp | 1886, 1936 | diff ±15 pp, sep, both years | built 2026-12-22 (§10.170; the band a proposal: vanilla's eight runs spread 14–41% in 1886 and 10–34% in 1936) |
 | **H41** | colonisation pace | states owned by decentralized nations | 1876, 1896 | ratio 0.5–2, sep | built |
-| **H42** | countries that exist in vanilla | per tag, holding ≥ 0.5% of world GDP in vanilla's median; not the countries unrecognized in 1836 (since 2026-12-20, §10.168: which one of them survives is chance) | 1886, 1936 | absent | built |
+| **H42** | the great powers of 1836 | Great Britain, France, Russia, Austria, and Prussia or its successor (NGF, Germany) exist as main records. Until 2026-12-22: every country of ≥ 0.5% of world GDP in vanilla (§10.170: no single country is likely to exist in 1936) | 1886, 1936 | absent (judged where every vanilla run has it: Austria is not in 1936) | built |
 | **H45** | unrecognized countries that survive | countries unrecognized in the run's first summary (subjects included) that exist in 1936 as independent main records, recognized since or not; Chinese ones (a Han or Manchu primary culture) left out | 1936 | ratio 0.5–2, sep | built 2026-12-20 (§10.168; the band a proposal); n/a for a run without a summary of 1836–38 |
-| **H46** | their combined GDP | the displayed GDP of H45's countries | 1936 | ratio ⅓–3, sep (vanilla's eight runs spread fourfold, £102–399m) | built 2026-12-20 (§10.168; the band a proposal) |
-| **H44** | unifications | Germany and Italy exist as main records | 1886, 1936 | absent (judged where every vanilla run has the country) | built |
+| **H46** | their combined share of world GDP | the displayed GDP of H45's countries ÷ the world's, % (in £ until 2026-12-22) | 1886, 1936 | ratio ⅓–3, sep, both years (vanilla's eight runs spread 5–19% and 2–8%) | built 2026-12-20, a share since §10.170; the band a proposal |
+| **H44** | unifications | Germany and Italy exist as main records | – | – | retired 2026-12-22 (§10.170: a single country's existence is no metric) |
 | **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
 | **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built; mass propaganda and antibiotics ignored (R1, R2) |
 | **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | a class in every arm run (≥ 20 lines each) and in no vanilla run, or ≥ 10 × vanilla's median at ≥ 1,000 lines; arms of two runs or more only (a single seed carries classes of its own — the first-run smoke check reads one run by hand); never across game versions | built (`errorClasses()`, error_classes.mjs's class rule) |
@@ -117,6 +119,9 @@ grows past that size (`health.mjs` applies it since 2026-12-20: outcome `accept`
 | metric — item | accepted size | reason | ruled |
 |---|---|---|---|
 | A1: H15 — companies, world, 1886 | 0.40× of vanilla's | 77.5 against 176 on `1.2.d13` (0.44×), 0.42× on `1.2.d12`. The leaders have vanilla's number; the missing ones are generic companies of small economies (F360 §5) | 2026-12-20, the user: "accept" (§10.168) |
+| A2: H10 — fertilizer, world output | 0.12× of vanilla's | 0.13–0.23× from 1886 on `1.2.d15`. No significant harm to the farms: at most 0.2% of world GDP, grain at vanilla's price (F366) | 2026-12-22, the user: "if no significant impact on agriculture or mining, we'll just accept without fixing now" (§10.170) |
+| A3: H11 — fertilizer plants, world levels | 0.10× of vanilla's | 0.10–0.19× from 1886 on `1.2.d15`: the plants behind A2 (F366) | as A2 |
+| A4: H11 — explosives plants, world levels | 0.20× of vanilla's | 0.23–0.24× in 1926–1936 on `1.2.d15`; the mines run the explosives methods as often as vanilla's (F366) | as A2 |
 
 ## Rulings on items (user-ruled)
 
@@ -151,6 +156,6 @@ event (`one`) or dropped (`none`).
 
 ## Changing a rule
 
-A rule changes with a reason in data. Re-run `--holdout` (the bar today, 33 metrics since H45 and H46, 2026-12-20: one false alarm in eight one-run arms over every metric) and the
+A rule changes with a reason in data. Re-run `--holdout` (the bar today, 34 metrics since 2026-12-22, §10.170: one false alarm in eight one-run arms over every metric, H11's rubber plantations. H46 and H48 raised one each at one reading year and need both) and the
 back-test arms of F328, and record the change here and in the finding that motivated it. A metric the user rules to a mod reference, or to an
 expected divergence from vanilla, says so in its row.

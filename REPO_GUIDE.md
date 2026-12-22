@@ -2088,6 +2088,10 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   10 points/week per country come from a static modifier and buy no goods, so £ understates poor countries. Refs: F187.
 - **`ledger/good_market.mjs`** `--good engines --arm <s>:<setup> [--arm …] [--dates a,b,c]` — one good's buy, sell, production and the
   producing industry's size across arms. Traps: buy orders include unmet demand; at the band edge only quantities inform. Refs: F147 §1a.
+- **`ledger/input_shortfall.mjs`** `--arm <label>=<session>:<setup>=<pm dir or "vanilla"> [--arm …] [--pool] [--years 1886,1936]` — does a short input
+  good hurt the farms (fertilizer) or the mines (explosives)? Per arm and decade: staffed levels, the share on a method that takes the good, and the
+  output lost against the best method the owner could run and against the FIRST arm's method mix, gross and net of the good. Traps: the first arm is the
+  reference mix; `<pm dir>` must be that arm's own build (`mod_<name>/common/production_methods`); static, at base prices. Refs: F366.
 - **`ledger/early_probe.mjs`** `--session <stamp> [--also <sessions>] [--control vanilla] [--years 1836,1837] [--goods …]` — the 1836→1838
   reader: world product ÷ control, margins by tier, negative-margin types, the survival table, British prices. Traps: the control borrows a
   mod arm's key map (output column suppressed). Refs: F142–F145, §10.86.5.
@@ -2206,7 +2210,7 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   only in runs built from a config (`provenance.built_from_config`), never by key alone; sector shares are at market prices over goods producers
   (at base prices the mod reads ~20 pp too much manufacturing; administration and barracks read as a large negative "other").
 - **`ledger/start_fidelity.mjs`** `--arm <label>=<group>[:<setup>] [--arm …] [--ref <group>] [--all] [--json out]` — goal tier 2's 1836 start
-  (BALANCE_FRAMEWORK §10.146, CLAUDE.md §3.3): (a) world GDP 1837/1841/1846, (b) new shortages in the markets of the yearly GW feed 1836–1845
+  (BALANCE_FRAMEWORK §10.146, CLAUDE.md §3.3): (a) world GDP 1837/1841/1846 (a reading, never a trip since 2026-12-22, §10.170), (b) new shortages in the markets of the yearly GW feed 1836–1845
   (telemetry, by the run's token), (c) each good's 1837–38 world output by value at stake, (d) the 1836 map and world population — each tripping on
   importance beside "every arm run outside vanilla's range". Silent unless it trips. Traps: read it against vanilla on the SAME game version (it
   warns on a different `gNNNN` session prefix; F329 shows four false shortages across versions); a run without GW lines is listed, not counted.

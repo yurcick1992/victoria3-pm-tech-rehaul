@@ -511,6 +511,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F363 | `1.2.d14` (the luxury rework), two ten-year legs: Austria's dye shortage is cured (its need now exceeds one unit of trade capacity), nine of `1.2.d13`'s ten 1836-start trips are gone; left are Russia's dye (4 a week, never served), a new Brazilian luxury-clothes trip, Qing's iron and world GDP +4.9% in 1837 |
 | F364 | `1.2.d15` (the AI-value pass on `1.2.d14` with the paper and fertilizer lifts), four centuries of a fixed ten stopped by the user: misplaced capital 25.0% against `1.2.d13`'s 26.8% (VALID; 27.5% against 31.5% on ALL), world GDP 0.87× (0.75–1.04), no hoard, none past the barrier; tier 3 gets 47–74% of the new points of countries holding its technology against 65–82%, though it pays back fastest; fertilizer plants still few (57–123 levels in 1936) and farm use still falls to 1886, not for the AI values; the crafts and old t1 textile mills of Britain and France grow late (2026-12-21; session `20261220_221317_g1153-1.2.d15-n10`, n = 4) | MEASURED; the control `1.2.d14.1` playing |
 | F365 | `1.2.d14.1` (`1.2.d14` with the paper and fertilizer lifts, without the AI-value pass: the control for `1.2.d15`), six centuries: misplaced capital 33.1% against `1.2.d15`'s 25.0% and `1.2.d13`'s 26.8% (VALID): the pass cuts about 8 points against its own control; world GDP 0.73× (0.61–1.01), the gap opening in 1896–1916; tier 3 chosen as often as under the pass; the late crafts and old t1 textile mills of Britain and France are the pass's (without it the old mills shrink to 56 staffed levels by 1936); fertilizer plants earlier and more without the pass; 8 build-health violations (2026-12-22; session `20261221_095625_g1153-1.2.d14.1-n6`, n = 6) | MEASURED |
+| F366 | does the shortage of fertilizer and explosives hurt the farms and the mines? On `1.2.d15` and `1.2.d13` against vanilla 1.15.3: no. The mines run the explosives methods as often as vanilla's; the crop farms lose 2–7% of their output net of the fertilizer saved, 0.1–0.2% of world GDP, grain stays at 0.94–1.03 of base and a farm level earns what vanilla's does; the leaders' farms lose most, about 18% net in 1906 (2026-12-22; read on existing sessions) | MEASURED; accepted without a fix (§10.170) |
+| F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
 
 ---
 
@@ -30753,3 +30755,81 @@ The control chooses tier 3 about as often as the pass (tooling's 47% under the p
 **Confidence.** The pass against its control on misplaced capital: good on direction (21 of 24 pairs, every decade), directional on size (n = 4 against 6, §2.9). World GDP: directional; the gap rests on how many runs fall into the family's lower mode in 1896–1916, and the mechanism linking it to the pass is not shown. The tier-3 table: realised average paybacks; the control and the pass agree, so "the pass did not lower it" is good. The craft and mill readings: measured in Britain and France alone; the attribution to the pass rests on the control and is good on direction, the mechanism argued only.
 
 **What it does NOT say.** Whether the luxury rework or the two lifts raised misplaced capital (no book separates them). Why the control's world falls further in 1896–1916. That the pass's values are right for any single industry. Play time: no vanilla ran beside it, and the iterations do not read it (§10.123).
+
+---
+
+## F366 — THE SHORTAGE OF FERTILIZER AND EXPLOSIVES DOES NOT HURT THE FARMS OR THE MINES SIGNIFICANTLY (2026-12-22; read on `20261220_221317_g1153-1.2.d15-n10` n = 4, `20261219_211329_g1153-1.2.d13-n4` n = 4, vanilla 1.15.3 `20261207_120618_g1153-vanilla8` n = 8; no new run)
+
+**The question** (the user, 2026-12-22): *"Fertilizer and explosives: if no significant impact on agriculture or mining, we'll just accept without fixing now, please measure on existing data."* On `1.2.d15` fertilizer's world output is 0.13–0.23× of vanilla's from 1886 (H10), its plants 0.10–0.19× (H11), and the explosives plants 0.23–0.24× in 1926–1936 (H11).
+
+**The method** (`tools/testbed/ledger/input_shortfall.mjs`). A sector's output below vanilla's has two parts: fewer levels, and less made per level because the methods that take the good are not run. Only the second is the shortage's doing. It is priced by giving each arm's own levels vanilla's shares of each method in the same year, at base prices, net of the good and with no throughput bonus.
+
+| world, medians | 1886 | 1906 | 1916 | 1926 | 1936 |
+|---|---|---|---|---|---|
+| crop-farm levels on a fertilizer method, vanilla / `1.2.d13` / `1.2.d15`, % | 42 / 10 / 12 | 52 / 15 / 13 | 59 / 20 / 22 | 68 / 32 / 32 | 75 / 45 / 41 |
+| lost against vanilla's mix, `1.2.d15`: gross, % of the farms' output | 9.5 | 18.6 | 19.6 | 13.9 | 12.0 |
+| the same, net of the fertilizer, % | 2.2 | 6.1 | 6.7 | 4.6 | 3.9 |
+| the same, net, % of world GDP | 0.10 | 0.21 | 0.18 | 0.15 | 0.10 |
+| mine levels on an explosives line, vanilla / `1.2.d13` / `1.2.d15`, % | 40 / 51 / 45 | 53 / 72 / 55 | 58 / 77 / 59 | 63 / 81 / 69 | 65 / 83 / 77 |
+| lost against vanilla's mix, `1.2.d15`: net, % of the mines' output | −0.3 | 0.1 | 0.2 | 0.0 | −0.4 |
+
+- **Mining: no impact.** The mines run the explosives lines at least as often as vanilla's. Coal at 0.39× and iron at 0.53× of vanilla's output in 1936 are fewer mines and flatter recipes, not missing explosives.
+- **Agriculture: small in the world, visible in the leaders.** The leaders' crop farms (GBR, USA, FRA, the Low Countries, Germany) lose 17.9% of their output net in 1906, 16.6% in 1916, 5.2% in 1936 (gross 48%, 42%, 13%): 0.15%, 0.12% and 0.04% of world GDP.
+- **It does not reach prices or farm incomes.** Grain sells at 0.94–1.03 of base over 1860–1935 on `1.2.d15` (vanilla 0.96–1.00). A staffed crop-farm level earns £219 / £208 / £218 a week in 1886 / 1906 / 1936 (vanilla £168 / £175 / £232).
+- **Grain at 0.50× of vanilla's output in 1936** goes with 1,791 crop-farm levels against 4,114. Farms cost 480 points here and 200 in vanilla, so most of the gap is fewer farms.
+- **The two goods stay dear in the eight instrumented markets:** fertilizer 1.42 of base in 1900–1910 (vanilla 1.03–1.08), explosives 1.49 in 1900 (1.12).
+
+**Verdict against the user's condition:** no significant impact on either sector, so the three items are accepted (HEALTH_REGISTER A2–A4) at 0.12×, 0.10× and 0.20× of vanilla's.
+
+**Confidence.** The mines: good (the shares are counted). The farms' loss: good on size as a static figure; it prices the methods at base and lets no price answer.
+
+**What it does NOT say.** Whether dear fertilizer is a reason that fewer farms are built. Anything about the other buyers of explosives: munition plants and steel-frame construction, which F364 found starved in Russia and Japan, are outside the condition.
+
+---
+
+## F367 — WHAT KEEPS TIER 1 ALIVE ON `1.2.d15`: THE PLANTS ARE PROFITABLE, AND MOST OF THE LATE ONES ARE NEW (2026-12-22; read on `20261220_221317_g1153-1.2.d15-n10` n = 4, `20261221_095625_g1153-1.2.d14.1-n6` n = 6; no new run)
+
+**Why.** The user is unhappy with t1 staying late (2026-12-22) and wants one more balance pass. This reads what a pass has to move. Scripts: the session's `t1pass/`.
+
+**1. The standing plants are not under pressure.** The leaders' t1 plants (pure t1 method; £ a week per staffed level at realised prices):
+
+| | 1846 | 1866 | 1886 | 1906 | 1926 | 1936 |
+|---|---|---|---|---|---|---|
+| workers, M (per run) | 1.50 | 1.52 | 1.95 | 2.55 | 3.60 | 3.39 |
+| main line: sales − inputs | 922 | 859 | 939 | 1,043 | 1,290 | 1,212 |
+| luxury and other side goods | 277 | 405 | 334 | 266 | 268 | 253 |
+| wages | 548 | 566 | 628 | 654 | 849 | 941 |
+| profit | 726 | 743 | 717 | 773 | 921 | 753 |
+| share of the workers in plants that lose money, % | 0 | 0 | 0 | 0 | 0 | 1 |
+
+Industry prices fell to 0.88 of 1900 (aim 0.75), and wages rose by less than half over 1906–1936.
+
+**2. Most late t1 is new building.** Summed yearly increases per country, 1900–1936, medians:
+
+| | t1 levels 1900 | added | of them by owners holding a t2 technology | holding a t3 one | cut | 1936 |
+|---|---|---|---|---|---|---|
+| leaders, `1.2.d15` | 522 | 695 | 589 (85%) | 105 | 335 | 884 |
+| world, `1.2.d15` | 846 | 1,664 | 1,370 (82%) | 129 | 705 | 1,792 |
+| leaders, `1.2.d14.1` | 456 | 618 | 485 (78%) | 62 | 325 | 746 |
+
+In the leaders the added levels are engines 223, furniture 108, fertilizer 69, steel 56, glass 47, tools 46, textile 27.
+
+**3. So there are two different cases.** Textile (0.88M workers in 1936) is OLD mills: almost none added, and their luxury line (£390 a level) is more than their whole profit (£349). Engines (0.64M) and furniture (0.83M) are mostly NEW plants, profitable on the main line.
+
+**4. What a recipe lever would do**, static, every price held: the share of the leaders' t1 workers in plants that would lose money, %.
+
+| | 1846 | 1866 | 1886 | 1906 | 1926 | 1936 | t3 ÷ t1 value added per worker, median (§10.161: about 10, at most 20) |
+|---|---|---|---|---|---|---|---|
+| t1 inputs +10% | 1 | 1 | 1 | 1 | 2 | 3 | 12.6 |
+| t1 inputs +20% | 7 | 15 | 27 | 26 | 22 | 35 | 16.0; steel's t1 below zero at base prices |
+| luxury line halved | 0 | 0 | 0 | 0 | 0 | 1 | 10.4 |
+| inputs +10% and luxury halved | 3 | 10 | 19 | 23 | 7 | 19 | 12.6 |
+| … textile alone | 1 | 14 | 30 | 52 | – | 61 | |
+| every t1 selling price −10% | 2 | 4 | 7 | 8 | 7 | 7 | 10.4 |
+| prices −10% and inputs +10% | 17 | 23 | 37 | 41 | 28 | 46 | 12.6 |
+
+No recipe lever is selective in time: what empties t1 in 1936 empties nearly as much in 1896–1906. Steel's t1 has almost no margin at base prices, so it cannot take an input rise.
+
+**Confidence.** The accounts and the counts: good. The added levels are net yearly increases per country, so a province that changes hands counts as added and cut, and building and closing inside one year does not show. The lever table is static: no price, wage or building decision answers.
+
+**What it does NOT say.** Why the AI builds a t1 engine works where it could build t2 (the electricity the t2 works needs is one candidate, unchecked). What any lever does to world GDP.

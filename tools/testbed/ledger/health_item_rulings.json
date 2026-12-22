@@ -52,6 +52,33 @@
    "ratio": 0.4,
    "reason": "77.5 companies in 1886 on 1.2.d13 against vanilla's 176 (0.44x; 1.2.d12 0.42x). The leaders have vanilla's number; the missing ones are generic companies of small economies. FINDINGS F360 section 5, F361 section 6.",
    "ruled": "2026-12-20, the user: \"accept\" (BALANCE_FRAMEWORK 10.168)"
+  },
+  {
+   "id": "A2",
+   "metric": "H10",
+   "item": "fertilizer",
+   "outcome": "accept",
+   "ratio": 0.12,
+   "reason": "0.13-0.23x of vanilla's output from 1886 on 1.2.d15. The crop farms lose at most 0.2% of world GDP by it, grain stays at 0.94-1.03 of base as in vanilla and a farm level earns what vanilla's does. FINDINGS F366.",
+   "ruled": "2026-12-22, the user: \"if no significant impact on agriculture or mining, we'll just accept without fixing now\" (BALANCE_FRAMEWORK 10.170)"
+  },
+  {
+   "id": "A3",
+   "metric": "H11",
+   "item": "industry:fertilizer",
+   "outcome": "accept",
+   "ratio": 0.1,
+   "reason": "0.10-0.19x of vanilla's levels from 1886 on 1.2.d15, the plants behind A2. FINDINGS F366.",
+   "ruled": "2026-12-22, the user: \"if no significant impact on agriculture or mining, we'll just accept without fixing now\" (BALANCE_FRAMEWORK 10.170)"
+  },
+  {
+   "id": "A4",
+   "metric": "H11",
+   "item": "industry:explosives",
+   "outcome": "accept",
+   "ratio": 0.2,
+   "reason": "0.23-0.24x of vanilla's levels in 1926-1936 on 1.2.d15. The mines run the explosives methods as much as vanilla's. FINDINGS F366.",
+   "ruled": "2026-12-22, the user: \"if no significant impact on agriculture or mining, we'll just accept without fixing now\" (BALANCE_FRAMEWORK 10.170)"
   }
  ]
 }

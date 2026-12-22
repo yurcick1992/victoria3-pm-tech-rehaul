@@ -26,7 +26,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
 const SES = path.join(REPO, 'tools/testbed/sessions');
 const CACHE = path.join(HERE, 'out_health/cache');
-const PROFILE_VERSION = 9;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
+const PROFILE_VERSION = 10;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
 const args = process.argv.slice(2);
 const all = n => args.flatMap((a, i) => a === n && args[i + 1] ? [args[i + 1]] : []);
 const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -74,7 +74,10 @@ const sectorOf = k => {
 
 // H45/H46 (the user, 2026-12-20, §10.168): the countries UNRECOGNIZED IN 1836 (the run's first summary, subjects included) are read together, never
 // tag by tag: which of them survives is chance. Chinese = the tag's defined primary cultures hold one of heritage_han or heritage_manchu
-// (game files), so Qing is left out. H42 leaves the whole cohort out.
+// (game files), so Qing is left out.
+// The map is read by AGGREGATES (the user, 2026-12-22, §10.170): no single country is likely to exist in 1936, so none trips by its absence but, at
+// most, one of the five great powers of 1836 (H42; Prussia lives on as the North German Federation or Germany). H44 (Germany and Italy) is retired.
+const POWERS_1836 = { 'Great Britain': ['GBR'], France: ['FRA'], Russia: ['RUS'], Austria: ['AUS'], 'Prussia or its successor': ['PRU', 'NGF', 'GER'] };
 const CHINESE = (() => {
   const C = path.join(GAME, 'common'); const strip = x => x.replace(/^\uFEFF/, '').replace(/#.*/g, '');
   const her = {}; let cur = null;
@@ -131,7 +134,6 @@ function yearProfile(s, withTechs) {
   y.elec_top5 = top(5).reduce((a, [, c]) => a + (c.goods_out?.electricity || 0), 0);
   let qg = 0, qp = 0; for (const [, c] of C) { qg += c.queues?.government?.speed || 0; qp += c.queues?.private?.speed || 0; }
   y.private_construction = qg + qp ? 100 * qp / (qg + qp) : null;      // the private queues' share of the world's construction speed, pp
-  y.formed = Object.fromEntries(['GER', 'ITA'].map(t => [t, C.some(([k]) => k === t) ? 1 : 0]));
   const sup = C.map(([, c]) => c.supply_ships).filter(v => v != null); y.supply = sup.length ? sup.reduce((a, x) => a + x, 0) : null;
   return y;
 }
@@ -251,11 +253,10 @@ function profile(rel) {
     }
   }
   const first = Object.keys(idx).sort((a, b) => a.split('.').reduce((x, v) => x * 100 + +v, 0) - b.split('.').reduce((x, v) => x * 100 + +v, 0))[0];
-  // the cohort needs a summary of the start: a leg that begins later has none, and H42, H45 and H46 then read n/a
+  // the cohort needs a summary of the start: a leg that begins later has none, and H45 and H46 then read n/a
   p.unrec1836 = first && +first.split('.')[0] <= 1838 ? Object.entries(readSum(idx[first]).countries).filter(([k, c]) => isMain(k, c) && c.country_type === 'unrecognized').map(([k]) => k) : null;
   if (p.unrec1836) for (const y of Object.values(p.years)) {
     const alive = p.unrec1836.filter(k => k in y.indep && !CHINESE.has(k)); y.unrec = { n: alive.length, gdp: alive.reduce((a, k) => a + y.indep[k], 0) };
-    y.tags_h42 = Object.fromEntries(Object.entries(y.tags).filter(([k]) => !p.unrec1836.includes(k)));
   }
   p.events = events(runDir);
   p.errors = errorClasses(runDir);
@@ -308,12 +309,14 @@ const METRICS = [
   M('H31', 'share of world GDP in countries at ≥ 90% of their credit limit (pp)', { years: DECADES.filter(y => y >= 1856), get: y => y.debt_share, rule: 'diff', lo: -100, hi: 10, sep: true, need: 2 }),
   M('H32', 'building subsidies, share of government expense (pp)', { years: [1886, 1906, 1936], get: y => y.subs_share, rule: 'diff', lo: -10, hi: 10, sep: true, need: 1 }),
   // ---- the map
-  M('H40', 'countries (not decentralized)', { years: [1886, 1936], get: y => y.countries, rule: 'ratio', lo: 0.8, hi: 1.25, sep: true, need: 1 }),
+  // aggregates only (§10.170): how many countries there are and how the world's GDP is split, never whether one of them exists
+  M('H40', 'countries, total (not decentralized)', { years: [1886, 1936], get: y => y.countries, rule: 'ratio', lo: 0.8, hi: 1.25, sep: true, need: 1 }),
   M('H41', 'states of decentralized nations (colonisation pace)', { years: [1876, 1896], get: y => y.dec_states, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
-  M('H42', 'countries that exist in vanilla (≥ 0.5% of world GDP; not those unrecognized in 1836: H45, H46)', { years: [1886, 1936], each: y => y.tags_h42, rule: 'absent', min: 1e-9, floorMed: 0.005 }),
+  M('H47', 'independent countries, total', { years: [1886, 1936], get: y => Object.keys(y.indep).length, rule: 'ratio', lo: 0.6, hi: 1.6, sep: true, need: 1 }),
+  M('H48', 'subjects\' share of world GDP (pp)', { years: [1886, 1936], get: y => { const t = Object.values(y.tags).reduce((a, x) => a + x, 0) * y.gdp; return t ? 100 * (1 - Object.values(y.indep).reduce((a, x) => a + x, 0) / t) : null; }, rule: 'diff', lo: -15, hi: 15, sep: true, need: 2 }),
+  M('H42', 'the five great powers of 1836 still exist', { years: [1886, 1936], each: y => Object.fromEntries(Object.entries(POWERS_1836).map(([n, t]) => [n, t.some(k => k in y.tags) ? 1 : 0])), rule: 'absent', min: 1, floorMed: 1 }),
   M('H45', 'countries unrecognized in 1836 still independent (not Chinese)', { years: [1936], get: y => y.unrec?.n, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
-  M('H46', 'their combined GDP, £ (not Chinese)', { years: [1936], get: y => y.unrec?.gdp, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 1 }),   // vanilla's own runs spread fourfold
-  M('H44', 'unifications: Germany and Italy formed', { years: [1886, 1936], each: y => y.formed, rule: 'absent', min: 1, floorMed: 1, n1min: 1 }),
+  M('H46', 'their combined share of world GDP (%; not Chinese)', { years: [1886, 1936], get: y => y.unrec ? 100 * y.unrec.gdp / y.gdp : null, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2 }),   // £ → share of the world (2026-12-22); vanilla's own runs spread widely
   M('H43', 'wars started per century', { run: p => p.events?.wars, rule: 'ratio1', lo: 0.5, hi: 2, sep: true }),
   // ---- technology
   M('H50', 'technologies anyone holds by 1936', { years: [1936], each: y => y.techs ? Object.fromEntries(y.techs.map(t => [t, 1])) : null, rule: 'absent', min: 1, floorMed: 1, missingIsZero: true }),
