@@ -107,10 +107,10 @@ company_iranian_state_railway = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	potential = {
@@ -184,10 +184,10 @@ company_tashkent_railroad = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	potential = {
@@ -361,8 +361,8 @@ company_sherkat_shemali = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	potential = {
@@ -756,10 +756,10 @@ company_kirgizian_mining_company= {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	potential = {
@@ -869,8 +869,8 @@ company_persshelk = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	potential = {
@@ -953,8 +953,8 @@ company_perskhlopok = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	potential = {

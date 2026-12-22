@@ -1,0 +1,55 @@
+﻿INJECT:ai_strategy_maintain_power_balance = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_territorial_expansion = {
+	undesirable_infamy_level = {
+		value = 50
+	}
+
+	unacceptable_infamy_level = {
+		value = 100
+	}
+}
+
+INJECT:ai_strategy_colonial_expansion = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_armed_isolationism = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_economic_imperialism = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_socialism_in_one_country = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_anti_imperialism = {
+	unacceptable_infamy_level = {
+		value = 50
+	}
+}
+
+INJECT:ai_strategy_restore_natural_borders = {
+	undesirable_infamy_level = {
+		value = 50
+	}
+
+	unacceptable_infamy_level = {
+		value = 100
+	}
+}

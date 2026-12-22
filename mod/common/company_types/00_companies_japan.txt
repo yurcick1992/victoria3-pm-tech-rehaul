@@ -17,13 +17,13 @@ company_mitsui = {
 	extension_building_types = {
 		building_tea_plantation
 		building_food_industry_sweeteners
-		building_glassworks_leaded_glass
-		building_glassworks_crystal_glass
 		building_glassworks_houseware_plastics
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
+		building_glassworks_crystal_glass
+		building_glassworks_leaded_glass
 		building_coal_mine_diesel_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 	}
 
 	possible_prestige_goods = {
@@ -123,21 +123,21 @@ company_mitsubishi = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
-		building_steel_mill
-		building_steel_mill_bessemer_process
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 		building_steel_mill_open_hearth_process
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_motor_industry_diesel_engines
-		building_artillery_foundry
-		building_artillery_foundry_smoothbores
-		building_artillery_foundry_breech_loaders
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 		building_artillery_foundry_recoiled_barrels
+		building_artillery_foundry_breech_loaders
+		building_artillery_foundry_smoothbores
+		building_artillery_foundry
 	}
 
 	possible_prestige_goods = {
@@ -222,9 +222,9 @@ company_mantetsu = {
 
 	extension_building_types = {
 		building_food_industry_sweeteners
-		building_chemical_plant
-		building_chemical_plant_nitrogen_fixation
 		building_chemical_plant_catalytic_synthesis
+		building_chemical_plant_nitrogen_fixation
+		building_chemical_plant
 	}
 
 	potential = {

@@ -144,8 +144,8 @@ company_basic_fabrics = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	possible_prestige_goods = {
@@ -324,8 +324,8 @@ company_basic_silk_and_dye = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	possible = {
@@ -497,9 +497,9 @@ company_basic_forestry = {
 	}
 
 	extension_building_types = {
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	possible = {
@@ -547,10 +547,10 @@ company_basic_oil = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 	}
 
 	possible = {
@@ -599,10 +599,10 @@ company_basic_gold_mining = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	possible = {
@@ -663,10 +663,10 @@ company_basic_metal_mining = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 	}
 
 	possible = {
@@ -739,10 +739,10 @@ company_basic_mineral_mining = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	possible = {
@@ -922,10 +922,10 @@ company_basic_home_goods = {
 
 	extension_building_types = {
 		building_logging_camp
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	possible_prestige_goods = {
@@ -1063,14 +1063,14 @@ company_basic_steel = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_coal_mine_diesel_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 	}
 
 	possible = {
@@ -1120,9 +1120,9 @@ company_basic_metalworks = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible_prestige_goods = {
@@ -1230,10 +1230,10 @@ company_basic_chemicals = {
 	}
 
 	extension_building_types = {
-		building_sulfur_mine
-		building_sulfur_mine_atmospheric_engine_pump
-		building_sulfur_mine_condensing_engine_pump
 		building_sulfur_mine_diesel_pump
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine
 	}
 
 	possible_prestige_goods = {
@@ -1303,9 +1303,9 @@ company_basic_motors = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible = {
@@ -1366,13 +1366,13 @@ company_basic_munitions = {
 	}
 
 	extension_building_types = {
-		building_sulfur_mine
-		building_sulfur_mine_atmospheric_engine_pump
-		building_sulfur_mine_condensing_engine_pump
 		building_sulfur_mine_diesel_pump
-		building_steel_mill
-		building_steel_mill_bessemer_process
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible_prestige_goods = {
@@ -1438,14 +1438,14 @@ company_basic_electrics = {
 	}
 
 	extension_building_types = {
-		building_copper_mine
-		building_copper_mine_atmospheric_engine_pump
-		building_copper_mine_condensing_engine_pump
 		building_copper_mine_diesel_pump
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_rubber_plantation
 	}
 
@@ -1496,11 +1496,11 @@ company_basic_weapons = {
 	}
 
 	extension_building_types = {
-		building_automotive_industry
 		building_automotive_industry_mass_automobile_production
-		building_steel_mill
-		building_steel_mill_bessemer_process
+		building_automotive_industry
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible_prestige_goods = {
@@ -1566,10 +1566,10 @@ company_construction_power_bloc = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	potential = {

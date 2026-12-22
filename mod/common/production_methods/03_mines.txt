@@ -200,8 +200,8 @@ pm_steam_donkey_building_coal_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-				goods_input_engines_add = 1
-				goods_output_coal_add = -3
+				goods_input_engines_add = 0.25	# pm_tech_rehaul: 1 x 0.25 (automation_inputs)
+				goods_output_coal_add = -0.75	# pm_tech_rehaul: -3 x 0.25 (automation_inputs)
 			}
 
 		level_scaled = {
@@ -407,8 +407,8 @@ pm_steam_donkey_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_engines_add = 1
-			goods_input_coal_add = 4
+			goods_input_engines_add = 0.25	# pm_tech_rehaul: 1 x 0.25 (automation_inputs)
+			goods_input_coal_add = 1	# pm_tech_rehaul: 4 x 0.25 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -432,7 +432,7 @@ pm_rail_transport_mine = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_transportation_add = 5
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {

@@ -177,10 +177,10 @@ company_russo-baltic_wagon_factory = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	possible_prestige_goods = {
@@ -223,7 +223,7 @@ company_russo-baltic_wagon_factory = {
 
 	prosperity_modifier = {
 		country_military_tech_spread_mult = 0.05
-		country_weekly_innovation_max_add = 5   # pm_tech_rehaul: vanilla 15 — x1/3, GAME_UPDATE_1_15.md Q6 (user-ruled 2026-11-08): flat research adds sized for vanilla research, scaled to the mod's
+		country_weekly_innovation_max_add = 15
 	}
 
 	ai_will_do = {
@@ -442,10 +442,10 @@ company_kharitonenko_and_son = {
 
 	extension_building_types = {
 		building_logging_camp
-		building_art_academy
-		building_art_academy_realist_art
-		building_art_academy_photographic_art
 		building_art_academy_film_art
+		building_art_academy_photographic_art
+		building_art_academy_realist_art
+		building_art_academy
 	}
 
 	possible_prestige_goods = {
@@ -539,9 +539,9 @@ company_fiskars = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_livestock_ranch
 	}
 
@@ -743,10 +743,10 @@ company_resita_works = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 		building_electrics_industry
 	}
 
@@ -862,13 +862,13 @@ company_malaxa = {
 	}
 
 	extension_building_types = {
-		building_automotive_industry
 		building_automotive_industry_mass_automobile_production
+		building_automotive_industry
 		building_railway
-		building_arms_industry
-		building_arms_industry_rifles
-		building_arms_industry_repeaters
 		building_arms_industry_bolt_action_rifles
+		building_arms_industry_repeaters
+		building_arms_industry_rifles
+		building_arms_industry
 	}
 
 	possible_prestige_goods = {

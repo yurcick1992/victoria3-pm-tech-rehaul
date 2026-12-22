@@ -1,0 +1,12 @@
+﻿INJECT:law_bakufu = {
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				has_journal_entry = je_meiji_restoration
+			}
+			add = -1000
+		}
+	}
+}

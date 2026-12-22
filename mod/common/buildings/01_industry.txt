@@ -12,7 +12,7 @@ building_food_industry = {
 		pmg_main_food_bakery
 		pmg_distillery_food_industry
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -31,12 +31,12 @@ building_food_industry_sweeteners = {
 		pmg_distillery_food_industry_sweeteners
 		pmg_automation_building_food_industry_food_industry_sweeteners
 	}
-	required_construction = 1335
+	required_construction = 1737
 	ai_value = {
-		value = 1000
+		value = 500
 		if = {
 			limit = { owner ?= { has_technology_researched = baking_powder } }
-			add = 1420
+			add = 1920
 		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_food_industry (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
@@ -69,7 +69,7 @@ building_textile_mill = {
 		pmg_main_textile_handsewn_clothes
 		pmg_luxury_building_textile_mill_textile_mill
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -86,9 +86,9 @@ building_textile_mill_dye_workshops = {
 		pmg_main_textile_dye_workshops
 		pmg_luxury_building_textile_mill_textile_mill_dye_workshops
 	}
-	required_construction = 900
+	required_construction = 1260
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_textile_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -119,13 +119,9 @@ building_textile_mill_sewing_machines = {
 		pmg_luxury_building_textile_mill_textile_mill_sewing_machines
 		pmg_automation_building_textile_mill_textile_mill_sewing_machines
 	}
-	required_construction = 1980
+	required_construction = 2394
 	ai_value = {
 		value = 2420
-		if = {
-			limit = { owner ?= { has_technology_researched = electrical_capacitors } }
-			add = 3436
-		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_textile_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -157,7 +153,7 @@ building_furniture_manufactory = {
 		pmg_main_furniture_handcrafted_furniture
 		pmg_luxury_building_furniture_manufactory_furniture_manufactory
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -175,9 +171,9 @@ building_furniture_manufactory_lathe = {
 		pmg_luxury_building_furniture_manufactory_furniture_manufactory_lathe
 		pmg_automation_building_furniture_manufactory_furniture_manufactory_lathe
 	}
-	required_construction = 900
+	required_construction = 1260
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_furniture_manufactory (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -208,13 +204,9 @@ building_furniture_manufactory_mechanized_workshops = {
 		pmg_luxury_building_furniture_manufactory_furniture_manufactory_mechanized_workshops
 		pmg_automation_building_furniture_manufactory_furniture_manufactory_mechanized_workshops
 	}
-	required_construction = 2937
+	required_construction = 3300
 	ai_value = {
 		value = 2420
-		if = {
-			limit = { owner ?= { has_technology_researched = spray_finishing } }
-			add = 3436
-		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_furniture_manufactory (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -244,7 +236,7 @@ building_glassworks = {
 		pmg_main_glass_forest_glass
 		pmg_luxury_building_glassworks_glassworks
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -261,9 +253,9 @@ building_glassworks_leaded_glass = {
 		pmg_luxury_building_glassworks_glassworks_leaded_glass
 		pmg_glassblowing_glassworks_leaded_glass
 	}
-	required_construction = 900
+	required_construction = 1260
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_glassworks (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -293,7 +285,7 @@ building_glassworks_crystal_glass = {
 		pmg_luxury_building_glassworks_glassworks_crystal_glass
 		pmg_glassblowing_glassworks_crystal_glass
 	}
-	required_construction = 1980
+	required_construction = 2394
 	ai_value = {
 		value = 2420
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_glassworks (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -325,7 +317,7 @@ building_glassworks_houseware_plastics = {
 		pmg_luxury_building_glassworks_glassworks_houseware_plastics
 		pmg_glassblowing_glassworks_houseware_plastics
 	}
-	required_construction = 4356
+	required_construction = 4549
 	ai_value = {
 		value = 5856
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_glassworks (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -358,7 +350,7 @@ building_tooling_workshop = {
 	production_method_groups = {
 		pmg_main_tooling_crude_tools
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -375,9 +367,9 @@ building_tooling_workshop_pig_iron = {
 		pmg_main_tooling_pig_iron
 		pmg_automation_building_tooling_workshop_tooling_workshop_pig_iron
 	}
-	required_construction = 900
+	required_construction = 1260
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_tooling_workshop (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -407,7 +399,7 @@ building_tooling_workshop_steel = {
 		pmg_main_tooling_steel
 		pmg_automation_building_tooling_workshop_tooling_workshop_steel
 	}
-	required_construction = 1980
+	required_construction = 2394
 	ai_value = {
 		value = 2420
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_tooling_workshop (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -439,7 +431,7 @@ building_tooling_workshop_rubber_grips = {
 		pmg_main_tooling_rubber_grips
 		pmg_automation_building_tooling_workshop_tooling_workshop_rubber_grips
 	}
-	required_construction = 4356
+	required_construction = 4549
 	ai_value = {
 		value = 5856
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_tooling_workshop (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -472,7 +464,7 @@ building_paper_mill = {
 	production_method_groups = {
 		pmg_main_paper_pulp_pressing
 	}
-	required_construction = 41
+	required_construction = 66
 	ai_value = 800
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_light_industry.dds"
@@ -489,12 +481,12 @@ building_paper_mill_sulfite_pulping = {
 		pmg_main_paper_sulfite_pulping
 		pmg_automation_building_paper_mill_paper_mill_sulfite_pulping
 	}
-	required_construction = 1335
+	required_construction = 1737
 	ai_value = {
-		value = 1000
+		value = 500
 		if = {
 			limit = { owner ?= { has_technology_researched = chemical_bleaching } }
-			add = 1420
+			add = 1920
 		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_paper_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
@@ -538,7 +530,7 @@ building_paper_mill_continuous_web = {
 		pmg_main_paper_continuous_web_processing
 		pmg_automation_building_paper_mill_paper_mill_continuous_web
 	}
-	required_construction = 4356
+	required_construction = 4549
 	ai_value = {
 		value = 5856
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_paper_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
@@ -583,7 +575,7 @@ building_chemical_plant = {
 	production_method_groups = {
 		pmg_main_fertilizer_artificial_fertilizers
 	}
-	required_construction = 809
+	required_construction = 1219
 	possible = {
 		owner = {
 			NOT = {
@@ -595,10 +587,10 @@ building_chemical_plant = {
 		}
 	}
 	ai_value = {
-		value = 413
+		value = 200
 		if = {
 			limit = { owner ?= { has_technology_researched = improved_fertilizer } }
-			add = 587
+			add = 300
 		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_chemical_plant (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
@@ -627,7 +619,7 @@ building_chemical_plant_nitrogen_fixation = {
 	production_method_groups = {
 		pmg_main_fertilizer_nitrogen_fixation
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {
@@ -667,7 +659,7 @@ building_chemical_plant_catalytic_synthesis = {
 	production_method_groups = {
 		pmg_main_fertilizer_catalytic_synthesis
 	}
-	required_construction = 5808
+	required_construction = 6065
 	possible = {
 		owner = {
 			NOT = {
@@ -708,7 +700,7 @@ building_explosives_factory = {
 	production_method_groups = {
 		pmg_main_explosives_leblanc_process
 	}
-	required_construction = 545
+	required_construction = 884
 	possible = {
 		owner = {
 			NOT = {
@@ -720,7 +712,7 @@ building_explosives_factory = {
 		}
 	}
 	ai_value = {
-		value = 413
+		value = 200
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_explosives_factory (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -748,7 +740,7 @@ building_explosives_factory_ammonia_soda_process = {
 	production_method_groups = {
 		pmg_main_explosives_ammonia_soda_process
 	}
-	required_construction = 1200
+	required_construction = 1680
 	possible = {
 		owner = {
 			NOT = {
@@ -760,7 +752,7 @@ building_explosives_factory_ammonia_soda_process = {
 		}
 	}
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_explosives_factory (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -788,7 +780,7 @@ building_explosives_factory_vacuum_evaporation = {
 	production_method_groups = {
 		pmg_main_explosives_vacuum_evaporation
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {
@@ -828,7 +820,7 @@ building_explosives_factory_brine_electrolysis = {
 	production_method_groups = {
 		pmg_main_explosives_brine_electrolysis
 	}
-	required_construction = 5808
+	required_construction = 6065
 	possible = {
 		owner = {
 			NOT = {
@@ -871,7 +863,7 @@ building_synthetics_plant = {
 		pmg_main_synthetics_dye_production
 		pmg_synthetic_silk_synthetics_plant
 	}
-	required_construction = 1200
+	required_construction = 1680
 	possible = {
 		owner = {
 			NOT = {
@@ -883,7 +875,7 @@ building_synthetics_plant = {
 		}
 	}
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_synthetics_plant (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -915,7 +907,7 @@ building_steel_mill = {
 		pmg_main_steel_blister_steel_process
 		pmg_automation_building_steel_mill_steel_mill
 	}
-	required_construction = 545
+	required_construction = 884
 	possible = {
 		owner = {
 			NOT = {
@@ -927,7 +919,7 @@ building_steel_mill = {
 		}
 	}
 	ai_value = {
-		value = 413
+		value = 200
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_steel_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -957,7 +949,7 @@ building_steel_mill_bessemer_process = {
 		pmg_main_steel_bessemer_process
 		pmg_automation_building_steel_mill_steel_mill_bessemer_process
 	}
-	required_construction = 1200
+	required_construction = 1680
 	possible = {
 		owner = {
 			NOT = {
@@ -969,7 +961,7 @@ building_steel_mill_bessemer_process = {
 		}
 	}
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_steel_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -999,7 +991,7 @@ building_steel_mill_open_hearth_process = {
 		pmg_main_steel_open_hearth_process
 		pmg_automation_building_steel_mill_steel_mill_open_hearth_process
 	}
-	required_construction = 3916
+	required_construction = 4400
 	possible = {
 		owner = {
 			NOT = {
@@ -1012,10 +1004,6 @@ building_steel_mill_open_hearth_process = {
 	}
 	ai_value = {
 		value = 2420
-		if = {
-			limit = { owner ?= { has_technology_researched = electric_arc_process } }
-			add = 3436
-		}
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_steel_mill (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -1045,7 +1033,7 @@ building_motor_industry = {
 		pmg_main_motor_steam_engines
 		pmg_automation_building_motor_industry_motor_industry
 	}
-	required_construction = 545
+	required_construction = 884
 	possible = {
 		owner = {
 			NOT = {
@@ -1057,7 +1045,7 @@ building_motor_industry = {
 		}
 	}
 	ai_value = {
-		value = 413
+		value = 200
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_motor_industry (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -1086,7 +1074,7 @@ building_motor_industry_compound_engines = {
 		pmg_main_motor_compound_engines
 		pmg_automation_building_motor_industry_motor_industry_compound_engines
 	}
-	required_construction = 1200
+	required_construction = 1680
 	possible = {
 		owner = {
 			NOT = {
@@ -1098,7 +1086,7 @@ building_motor_industry_compound_engines = {
 		}
 	}
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_motor_industry (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = {
 			limit = {
@@ -1127,7 +1115,7 @@ building_motor_industry_electric_engines = {
 		pmg_main_motor_electric_engines
 		pmg_automation_building_motor_industry_motor_industry_electric_engines
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {
@@ -1168,7 +1156,7 @@ building_motor_industry_diesel_engines = {
 		pmg_main_motor_diesel_engines
 		pmg_automation_building_motor_industry_motor_industry_diesel_engines
 	}
-	required_construction = 5808
+	required_construction = 6065
 	possible = {
 		owner = {
 			NOT = {
@@ -1255,7 +1243,7 @@ building_automotive_industry = {
 		pmg_aeroplanes_automotive_industry
 		pmg_tanks_automotive_industry
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {
@@ -1298,7 +1286,7 @@ building_automotive_industry_mass_automobile_production = {
 		pmg_tanks_automotive_industry_mass_automobile_production
 		pmg_automation_building_automotive_industry_automotive_industry_mass_automobile_production
 	}
-	required_construction = 5808
+	required_construction = 6065
 	possible = {
 		owner = {
 			NOT = {
@@ -1340,7 +1328,7 @@ building_electrics_industry = {
 		pmg_main_electrics_telephones
 		pmg_radios_category_electrics_industry
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {
@@ -1384,8 +1372,8 @@ building_arms_industry = {
 		pmg_main_arms_muskets
 		pmg_automation_building_arms_industry_arms_industry
 	}
-	required_construction = 409
-	ai_value = 413
+	required_construction = 663
+	ai_value = 200
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
 }
@@ -1401,8 +1389,8 @@ building_arms_industry_rifles = {
 		pmg_main_arms_rifles
 		pmg_automation_building_arms_industry_arms_industry_rifles
 	}
-	required_construction = 900
-	ai_value = 1000
+	required_construction = 1260
+	ai_value = 500
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
 }
@@ -1418,7 +1406,7 @@ building_arms_industry_repeaters = {
 		pmg_main_arms_repeaters
 		pmg_automation_building_arms_industry_arms_industry_repeaters
 	}
-	required_construction = 1980
+	required_construction = 2394
 	ai_value = 2420
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
@@ -1435,7 +1423,7 @@ building_arms_industry_bolt_action_rifles = {
 		pmg_main_arms_bolt_action_rifles
 		pmg_automation_building_arms_industry_arms_industry_bolt_action_rifles
 	}
-	required_construction = 4356
+	required_construction = 4549
 	ai_value = 5856
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
@@ -1453,8 +1441,8 @@ building_artillery_foundry = {
 		pmg_main_artillery_cannons
 		pmg_automation_building_arms_industry_artillery_foundry
 	}
-	required_construction = 409
-	ai_value = 413
+	required_construction = 663
+	ai_value = 200
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
 }
@@ -1470,8 +1458,8 @@ building_artillery_foundry_smoothbores = {
 		pmg_main_artillery_smoothbores
 		pmg_automation_building_arms_industry_artillery_foundry_smoothbores
 	}
-	required_construction = 900
-	ai_value = 1000
+	required_construction = 1260
+	ai_value = 500
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
 }
@@ -1487,7 +1475,7 @@ building_artillery_foundry_breech_loaders = {
 		pmg_main_artillery_breech_loaders
 		pmg_automation_building_arms_industry_artillery_foundry_breech_loaders
 	}
-	required_construction = 1980
+	required_construction = 2394
 	ai_value = 2420
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
@@ -1504,7 +1492,7 @@ building_artillery_foundry_recoiled_barrels = {
 		pmg_main_artillery_recoiled_barrels
 		pmg_automation_building_arms_industry_artillery_foundry_recoiled_barrels
 	}
-	required_construction = 4356
+	required_construction = 4549
 	ai_value = 5856
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_heavy_industry.dds"
@@ -1523,7 +1511,7 @@ building_munition_plant = {
 		pmg_main_munition_percussion_caps
 		pmg_automation_building_munition_plant_munition_plant
 	}
-	required_construction = 1200
+	required_construction = 1680
 	possible = {
 		owner = {
 			NOT = {
@@ -1535,7 +1523,7 @@ building_munition_plant = {
 		}
 	}
 	ai_value = {
-		value = 1000
+		value = 500
 		# pm_tech_rehaul: vanilla's journal-entry-conditional adds of building_munition_plant (common/buildings/01_industry.txt; BALANCE_FRAMEWORK §10.109.2)
 		if = { # The Great Reforms - military modernization
 			limit = {
@@ -1578,7 +1566,7 @@ building_munition_plant_explosive_shells = {
 		pmg_main_munition_explosive_shells
 		pmg_automation_building_munition_plant_munition_plant_explosive_shells
 	}
-	required_construction = 2640
+	required_construction = 3192
 	possible = {
 		owner = {
 			NOT = {

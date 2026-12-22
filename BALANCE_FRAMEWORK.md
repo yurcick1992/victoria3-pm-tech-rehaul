@@ -138,7 +138,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer's 1.2 → 1.0; Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; the two lifts built into `1.2.d15` |
 | 10.169 | the AI-value pass against misplaced capital, and the book `1.2.d15` (`8c962a26`, on `1.2.d14` with §10.168's two lifts): factories t0 200, t1 500; the textile, furniture and steel t2 hosts keep 2,420 throughout; plantations, logging, rubber, fishing and oil 2,500; first-rung mines 500; private investors weigh predicted profit double (1.5 → 3) and industrial goods half (4 → 2) | in force; the canon since 2026-12-22 (§10.170); its n = 10 stopped at 4 (2026-12-21); .1 the control `1.2.d14.1` (`c82acd94`, the lifts without the pass), measured by F365 (n = 6: misplaced capital 33.1% against the pass's 25.0%, world GDP 0.73×) |
 | 10.170 | `1.2.d15` canonised; no single country's existence is a trip (H42 the five great powers of 1836 only, aggregates H40, H45–H48; H44: Germany and Italy formed in at least half of the runs, Scandinavia in one of ten); the 1836 start's world GDP check stays, its trips ignored for now; Japan's tools and the shortage of fertilizer and explosives accepted; one more pass, to push t1 out late | in force; the canon since 2026-12-22, measured by F364; the pass planned in a session of its own (item 6), nothing approved |
-| 10.171 | the cooling of §10.170 item 6 withdrawn; the old factories are to be pushed out by cheaper new ones and a slight heating (world GDP up 10–15 points): the book `1.2.d16` on `1.2.d15`, cost slope C 2.2 → 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; a fixed n = 3 | in force; not canon; measured by F369 (n = 3: the leaders' old factory workers down a third, world GDP 1.11×, over the band) |
+| 10.171 | the cooling of §10.170 item 6 withdrawn; the old factories are to be pushed out by cheaper new ones and a slight heating (world GDP up 10–15 points): the book `1.2.d16` on `1.2.d15`, cost slope C 2.2 → 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; a fixed n = 3 | in force; the canon since 2026-12-22 (§10.172); measured by F369 (n = 3: the leaders' old factory workers down a third, world GDP 1.11×, over the band) |
+| 10.172 | `1.2.d16` canonised as it was measured and deployed for the user's playtest; the trims and the check outcomes proposed after F369 not ruled | in force; the canon since 2026-12-22 |
 
 ---
 
@@ -8247,3 +8248,13 @@ The user, taking up §10.170 item 6: *"advise on changing recipes so that early-
 - **Arms' input lift 1.2 → about 1.6** for its whole ladder, so the t3 works' inputs rise from 21% to about 29% of the output's value at base prices, over the 25% price floor. One number per industry, as §10.101 allows.
 - **The new old plants after 1930:** the cause first (company charters, or the AI's own weights), no lever yet.
 - **The tripped checks:** small arms, fix; Qing's iron, re-reference from 0.8 to 0.9 of the readings; Persia's wood, accept at 0.6.
+
+---
+
+## 10.172 — `1.2.d16` canonised (user-ruled 2026-12-22)
+
+The user, after F369's report and its addendum on the late return of old plants: *"Canonize this build and deploy it to the launcher."*
+
+1. **`1.2.d16` is the canon** (sha256 `265b1cb3014108d2ab08`, tree twin `097027ed1900e7c68a24`), as measured by F369 (n = 3: world GDP 1.11×, runs 1.11 / 1.00 / 1.14; none past the barrier; no hoard; the leaders' old factory workers 2.9M in 1936 against `1.2.d15`'s 4.4M). Field diff against `1.2.d15`: 45 building costs, the inputs of 13 recipes, their derived figures, records.
+2. **Its debug build is deployed** (2026-12-22 22:09, "Version 1.2.d16"), in place of `1.2.d14`'s.
+3. **Not ruled by this:** §10.171's proposals (every economic building about 5% dearer, arms' input lift, the outcomes of the tripped checks). World GDP stands above the 0.90–1.00 aim in the canon.

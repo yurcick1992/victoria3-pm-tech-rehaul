@@ -129,13 +129,6 @@ pmr_has_furniture = {
 	}
 }
 
-pmr_has_furniture_nc = {
-	OR = {
-		has_building = building_furniture_manufactory_lathe
-		has_building = building_furniture_manufactory_mechanized_workshops
-	}
-}
-
 pmr_has_glass = {
 	OR = {
 		has_building = building_glassworks

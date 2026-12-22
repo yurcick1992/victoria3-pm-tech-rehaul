@@ -17,14 +17,14 @@ company_kaiping_mining = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	potential = {
@@ -152,10 +152,10 @@ company_hanyang_arsenal = {
 	}
 
 	extension_building_types = {
-		building_explosives_factory
-		building_explosives_factory_ammonia_soda_process
-		building_explosives_factory_vacuum_evaporation
 		building_explosives_factory_brine_electrolysis
+		building_explosives_factory_vacuum_evaporation
+		building_explosives_factory_ammonia_soda_process
+		building_explosives_factory
 	}
 
 	possible_prestige_goods = {
@@ -280,12 +280,12 @@ company_foochow_arsenal = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	potential = {
@@ -359,10 +359,10 @@ company_jingdezhen = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	potential = {

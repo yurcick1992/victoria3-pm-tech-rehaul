@@ -66,8 +66,8 @@ pm_main_textile_dye_workshops = {
 	texture = "gfx/interface/icons/production_method_icons/dye_workshops.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_fabric_add = 48
-			goods_input_dye_add = 6
+			goods_input_fabric_add = 52.8
+			goods_input_dye_add = 6.6
 			goods_output_clothes_add = 60
 		}
 		level_scaled = {
@@ -137,9 +137,9 @@ pm_main_furniture_lathe = {
 	texture = "gfx/interface/icons/production_method_icons/lathes.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 36
-			goods_input_fabric_add = 12
-			goods_input_tools_add = 6
+			goods_input_wood_add = 39.6
+			goods_input_fabric_add = 13.2
+			goods_input_tools_add = 6.6
 			goods_output_furniture_add = 65
 		}
 		level_scaled = {
@@ -221,8 +221,8 @@ pm_main_glass_leaded_glass = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 24
-			goods_input_lead_add = 12
+			goods_input_wood_add = 26.4
+			goods_input_lead_add = 13.2
 			goods_output_glass_add = 40
 		}
 		level_scaled = {
@@ -294,8 +294,8 @@ pm_main_tooling_pig_iron = {
 	texture = "gfx/interface/icons/production_method_icons/pig_iron_tools.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 36
-			goods_input_iron_add = 24
+			goods_input_wood_add = 39.6
+			goods_input_iron_add = 26.4
 			goods_output_tools_add = 60
 		}
 		level_scaled = {
@@ -363,8 +363,8 @@ pm_main_paper_sulfite_pulping = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 36
-			goods_input_sulfur_add = 12
+			goods_input_wood_add = 33
+			goods_input_sulfur_add = 11
 			goods_output_paper_add = 70
 		}
 		level_scaled = {
@@ -385,9 +385,9 @@ pm_main_paper_bleached_paper = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 43.3
-			goods_input_sulfur_add = 14.4
-			goods_input_dye_add = 14.4
+			goods_input_wood_add = 39.7
+			goods_input_sulfur_add = 13.2
+			goods_input_dye_add = 13.2
 			goods_output_paper_add = 164.5
 		}
 		level_scaled = {
@@ -408,9 +408,9 @@ pm_main_paper_continuous_web_processing = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_wood_add = 71
-			goods_input_sulfur_add = 23.7
-			goods_input_dye_add = 23.7
+			goods_input_wood_add = 65.1
+			goods_input_sulfur_add = 21.7
+			goods_input_dye_add = 21.7
 			goods_output_paper_add = 386.6
 		}
 		level_scaled = {
@@ -431,8 +431,8 @@ pm_main_fertilizer_artificial_fertilizers = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_sulfur_add = 34.1
-			goods_input_iron_add = 11.4
+			goods_input_sulfur_add = 28.4
+			goods_input_iron_add = 9.5
 			goods_output_fertilizer_add = 93.3
 		}
 		level_scaled = {
@@ -454,8 +454,8 @@ pm_main_fertilizer_improved_fertilizer = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_sulfur_add = 36
-			goods_input_iron_add = 36
+			goods_input_sulfur_add = 30
+			goods_input_iron_add = 30
 			goods_output_fertilizer_add = 140
 		}
 		level_scaled = {
@@ -476,9 +476,9 @@ pm_main_fertilizer_nitrogen_fixation = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_sulfur_add = 53.1
-			goods_input_oil_add = 26.6
-			goods_input_iron_add = 39.9
+			goods_input_sulfur_add = 44.3
+			goods_input_oil_add = 22.1
+			goods_input_iron_add = 33.2
 			goods_output_fertilizer_add = 329
 		}
 		level_scaled = {
@@ -499,9 +499,9 @@ pm_main_fertilizer_catalytic_synthesis = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_sulfur_add = 87.1
-			goods_input_oil_add = 43.6
-			goods_input_iron_add = 65.4
+			goods_input_sulfur_add = 72.6
+			goods_input_oil_add = 36.3
+			goods_input_iron_add = 54.5
 			goods_output_fertilizer_add = 773.2
 		}
 		level_scaled = {
@@ -706,7 +706,7 @@ pm_main_motor_steam_engines = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_steel_add = 30
+			goods_input_steel_add = 33
 			goods_output_engines_add = 40
 		}
 		level_scaled = {
@@ -727,7 +727,7 @@ pm_main_motor_compound_engines = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_steel_add = 45
+			goods_input_steel_add = 49.5
 			goods_output_engines_add = 60
 		}
 		level_scaled = {
@@ -835,8 +835,8 @@ pm_main_arms_muskets = {
 	texture = "gfx/interface/icons/production_method_icons/muskets.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_iron_add = 11
-			goods_input_hardwood_add = 11
+			goods_input_iron_add = 12.1
+			goods_input_hardwood_add = 12.1
 			goods_output_small_arms_add = 33.3
 		}
 		level_scaled = {
@@ -851,9 +851,9 @@ pm_main_arms_rifles = {
 	texture = "gfx/interface/icons/production_method_icons/rifles.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_steel_add = 12
-			goods_input_hardwood_add = 12
-			goods_input_tools_add = 6
+			goods_input_steel_add = 13.2
+			goods_input_hardwood_add = 13.2
+			goods_input_tools_add = 6.6
 			goods_output_small_arms_add = 50
 		}
 		level_scaled = {
@@ -905,8 +905,8 @@ pm_main_artillery_cannons = {
 	texture = "gfx/interface/icons/production_method_icons/artillery_production.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_iron_add = 19.2
-			goods_input_hardwood_add = 12.8
+			goods_input_iron_add = 21.1
+			goods_input_hardwood_add = 14.1
 			goods_output_artillery_add = 30
 		}
 		level_scaled = {
@@ -922,8 +922,8 @@ pm_main_artillery_bronze_cannons = {
 	unlocking_technologies = { artillery }
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_copper_add = 12.8
-			goods_input_hardwood_add = 19.2
+			goods_input_copper_add = 14.1
+			goods_input_hardwood_add = 21.1
 			goods_output_artillery_add = 30
 		}
 		level_scaled = {
@@ -938,8 +938,8 @@ pm_main_artillery_smoothbores = {
 	texture = "gfx/interface/icons/production_method_icons/smoothbores.dds"
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_iron_add = 30
-			goods_input_hardwood_add = 18
+			goods_input_iron_add = 33
+			goods_input_hardwood_add = 19.8
 			goods_output_artillery_add = 45
 		}
 		level_scaled = {
@@ -956,8 +956,8 @@ pm_main_artillery_bronze_smoothbores = {
 	unlocking_technologies = { shell_gun }
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_copper_add = 24
-			goods_input_hardwood_add = 24
+			goods_input_copper_add = 26.4
+			goods_input_hardwood_add = 26.4
 			goods_output_artillery_add = 45
 		}
 		level_scaled = {
@@ -1014,9 +1014,9 @@ pm_main_munition_percussion_caps = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_explosives_add = 24
-			goods_input_lead_add = 18
-			goods_input_copper_add = 6
+			goods_input_explosives_add = 26.4
+			goods_input_lead_add = 19.8
+			goods_input_copper_add = 6.6
 			goods_output_ammunition_add = 50
 		}
 		level_scaled = {

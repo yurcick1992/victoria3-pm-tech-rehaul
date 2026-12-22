@@ -91,12 +91,12 @@ company_putilov_company = {
 	}
 
 	extension_building_types = {
-		building_munition_plant
 		building_munition_plant_explosive_shells
-		building_explosives_factory
-		building_explosives_factory_ammonia_soda_process
-		building_explosives_factory_vacuum_evaporation
+		building_munition_plant
 		building_explosives_factory_brine_electrolysis
+		building_explosives_factory_vacuum_evaporation
+		building_explosives_factory_ammonia_soda_process
+		building_explosives_factory
 	}
 
 	possible_prestige_goods = {
@@ -326,13 +326,13 @@ company_izhevsk_arms_plant = {
 	}
 
 	extension_building_types = {
-		building_artillery_foundry
-		building_artillery_foundry_smoothbores
-		building_artillery_foundry_breech_loaders
 		building_artillery_foundry_recoiled_barrels
-		building_steel_mill
-		building_steel_mill_bessemer_process
+		building_artillery_foundry_breech_loaders
+		building_artillery_foundry_smoothbores
+		building_artillery_foundry
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible_prestige_goods = {

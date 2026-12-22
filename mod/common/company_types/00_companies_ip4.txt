@@ -14,9 +14,9 @@ company_douro_wine_company = {
 
 	extension_building_types = {
 		building_food_industry_sweeteners
-		building_glassworks_leaded_glass
-		building_glassworks_crystal_glass
 		building_glassworks_houseware_plastics
+		building_glassworks_crystal_glass
+		building_glassworks_leaded_glass
 	}
 
 	possible_prestige_goods = {
@@ -91,14 +91,14 @@ company_secn = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
-		building_artillery_foundry
-		building_artillery_foundry_smoothbores
-		building_artillery_foundry_breech_loaders
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 		building_artillery_foundry_recoiled_barrels
+		building_artillery_foundry_breech_loaders
+		building_artillery_foundry_smoothbores
+		building_artillery_foundry
 	}
 
 	potential = {
@@ -488,10 +488,10 @@ company_office_cherifien_des_phosphates = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	possible_prestige_goods = {
@@ -605,8 +605,8 @@ company_uniao_fabril = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 		building_port
 		building_shipyard
 		building_food_industry_sweeteners
@@ -885,9 +885,9 @@ company_hispano_suiza = {
 	}
 
 	extension_building_types = {
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	potential = {

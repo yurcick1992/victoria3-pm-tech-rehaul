@@ -490,7 +490,7 @@ modifier_central_africa_expedition_complete = {
 
 modifier_expedition_geographic_study = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
-	country_weekly_innovation_add = 3   # pm_tech_rehaul: vanilla 10 — x1/3, POLISH_1_0.md Q1 (user-ruled 2026-10-21): flat research adds sized for vanilla research, scaled to the mod's
+	country_weekly_innovation_add = 10
 }
 
 modifier_expedition_rhino_hunt = {

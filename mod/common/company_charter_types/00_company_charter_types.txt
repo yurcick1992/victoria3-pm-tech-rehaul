@@ -1,0 +1,485 @@
+﻿# PM & Tech Rehaul: vanilla's file with one possible block added to industry_charter (§10.153, tools/emit_companies.mjs)
+investment_charter = {
+	type = investment
+
+	icon = "gfx/interface/icons/company_charter_icons/investment_charter.dds"
+
+	cooldown = { years = 5 }
+
+	ai_possible = {
+		company_prosperity >= 50
+		owner = {
+			NOT = {
+				has_law_or_variant = law_type:law_isolationism
+			}
+
+			OR = {
+				any_scope_treaty = {
+					any_scope_article = {
+						has_type = foreign_investment_rights
+						target_country = root.owner
+					}
+				}
+				num_subjects >= 1
+			}
+		}
+	}
+
+	ai_weight = {
+        value = 10
+
+		if = {
+			limit = {
+				owner = {
+					has_strategy = ai_strategy_economic_imperialism
+				}
+			}
+			multiply = 1.25
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = -20
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = 10
+		}
+    }
+}
+
+monopoly_charter = {
+	type = monopoly
+
+	icon = "gfx/interface/icons/company_charter_icons/monopoly_charter.dds"
+
+	additional_input = yes
+
+	ai_possible = {
+		company_prosperity >= 50
+		is_producing_prestige_goods = yes
+	}
+
+	ai_weight = {
+        value = 50
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = -1000
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = 25
+		}
+    }
+}
+
+industry_charter = {
+	type = industry
+
+	possible = { # PM & Tech Rehaul §10.153: the AI's charter refresh (tools/emit_companies.mjs)
+		NOT = {
+			AND = {
+				owner ?= { is_player = no has_variable = pmr_chr_any }
+				OR = {
+					AND = {
+						owner ?= { has_variable = pmr_chr_art_academy }
+						OR = {
+							is_company_type = company_type:company_us_steel
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_artillery }
+						OR = {
+							is_company_type = company_type:company_william_cramp
+							is_company_type = company_type:company_zastava
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_automotive }
+						OR = {
+							is_company_type = company_type:company_armstrong_whitworth
+							is_company_type = company_type:company_kouppas
+							is_company_type = company_type:company_mav
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_explosives }
+						OR = {
+							is_company_type = company_type:company_famae
+							is_company_type = company_type:company_hanyang_arsenal
+							is_company_type = company_type:company_rossi
+							is_company_type = company_type:company_saint_etienne
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_fertilizer }
+						OR = {
+							is_company_type = company_type:company_b_grimm
+							is_company_type = company_type:company_bunge_born
+							is_company_type = company_type:company_jakub_klein
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_motor }
+						OR = {
+							is_company_type = company_type:company_cfr
+							is_company_type = company_type:company_egyptian_rail
+							is_company_type = company_type:company_imperial_ethiopian_railways
+							is_company_type = company_type:company_iranian_state_railway
+							is_company_type = company_type:company_lilpop
+							is_company_type = company_type:company_orient_express
+							is_company_type = company_type:company_prussian_state_railways
+							is_company_type = company_type:company_russo-baltic_wagon_factory
+							is_company_type = company_type:company_tashkent_railroad
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_munition }
+						OR = {
+							is_company_type = company_type:company_colt_firearms
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_steel }
+						OR = {
+							is_company_type = company_type:company_basic_metalworks
+							is_company_type = company_type:company_basic_motors
+							is_company_type = company_type:company_fiat
+							is_company_type = company_type:company_franco_belge
+							is_company_type = company_type:company_lkab
+							is_company_type = company_type:company_stabilimento_tecnico_di_fiume
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_textile }
+						OR = {
+							is_company_type = company_type:company_basic_fabrics
+							is_company_type = company_type:company_basic_silk_and_dye
+							is_company_type = company_type:company_perskhlopok
+							is_company_type = company_type:company_persshelk
+							is_company_type = company_type:company_sherkat_shemali
+						}
+					}
+					AND = {
+						owner ?= { has_variable = pmr_chr_tooling }
+						OR = {
+							is_company_type = company_type:company_aker_mek
+							is_company_type = company_type:company_basic_forestry
+							is_company_type = company_type:company_basileiades
+							is_company_type = company_type:company_hispano_suiza
+						}
+					}
+				}
+			}
+		}
+	}
+
+	cooldown = { years = 5 }
+
+	icon = "gfx/interface/icons/company_charter_icons/industry_charter.dds"
+
+	additional_input = yes
+
+	ai_possible = {
+		company_prosperity >= 50
+	}
+
+	ai_weight = {
+        value = 10
+
+        if = {
+			limit = {
+				owner = {
+					has_strategy = ai_strategy_industrial_expansion
+				}
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = -20
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = 20
+		}
+    }
+}
+
+trade_charter = {
+	type = trade
+
+	cooldown = { years = 5 }
+
+	icon = "gfx/interface/icons/company_charter_icons/trade_charter.dds"
+
+	ai_possible = {
+		company_prosperity >= 50
+		NOT = {
+			owner = {
+				has_law_or_variant = law_type:law_isolationism
+			}
+		}
+	}
+
+	ai_weight = {
+        value = 10
+
+        if = {
+			limit = {
+				owner = {
+					has_strategy = ai_strategy_armed_isolationism
+				}
+			}
+			add = -5
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_curtail
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = -5
+		}
+
+		if = {
+			limit = {
+				owner ?= {
+					has_journal_entry = je_zaibatsu
+					has_variable = ai_zaibatsu_cement
+				}
+				OR = {
+					is_company_type = company_type:company_mitsui
+					is_company_type = company_type:company_mitsubishi
+					is_company_type = company_type:company_sumitomo
+					is_company_type = company_type:company_yasuda
+				}
+			}
+			add = 10
+		}
+    }
+}
+
+colonization_charter = {
+	type = colonization
+
+	icon = "gfx/interface/icons/company_charter_icons/colonization_charter.dds"
+
+	additional_input = yes
+
+	possible = {
+		owner ?= {
+			NOT = { is_country_type = unrecognized }
+		}
+	}
+
+	ai_possible = {
+		company_prosperity >= 50
+		OR = {
+			is_company_type = company_ford_motor
+			is_company_type = company_lee_wilson
+			is_company_type = company_de_beers
+			is_company_type = company_john_holt
+			is_company_type = company_paradox
+			is_company_type = company_peruvian_amazon
+			is_company_type = company_ccci
+			is_company_type = company_bombay_burmah_trading_corporation
+			is_company_type = company_assam_company
+			is_company_type = company_nederlandse_petroleum
+			is_company_type = company_mozambique_company
+			is_company_type = company_moscow_irrigation_company
+			is_company_type = company_anglo_persian_oil
+		}
+		scope:target = {
+			NOT = {
+				any_scope_state = {
+					OR = {
+						is_homeland_of_country_cultures = root.owner
+						any_neighbouring_state = {
+							OR = {
+								is_homeland_of_country_cultures = root.owner
+								AND = {
+									owner = root.owner
+									is_incorporated = yes
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_weight = {
+        value = 0
+
+        if = {
+			limit = {
+				owner = {
+					OR = {
+						has_strategy = ai_strategy_colonial_expansion
+						has_strategy = ai_strategy_plantation_economy
+					}
+				}
+			}
+			add = 10
+		}
+
+		if = {
+			limit = {
+				is_company_type = company_ford_motor
+			}
+			add = 30
+		}
+		if = {
+			limit = {
+				is_company_type = company_lee_wilson
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				is_company_type = company_de_beers
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				is_company_type = company_john_holt
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				is_company_type = company_paradox
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				is_company_type = company_peruvian_amazon
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				is_company_type = company_ccci
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				is_company_type = company_bombay_burmah_trading_corporation
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				is_company_type = company_assam_company
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				is_company_type = company_nederlandse_petroleum
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				is_company_type = company_mozambique_company
+			}
+			add = 50
+		}
+		if = {
+			limit = {
+				is_company_type = company_moscow_irrigation_company
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				is_company_type = company_anglo_persian_oil
+			}
+			add = 10
+		}
+    }
+}

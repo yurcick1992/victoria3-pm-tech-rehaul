@@ -663,7 +663,7 @@ modifier_social_revolution = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_dependent_political_participation_add = 0.10
 	state_working_adult_ratio_add = 0.05
-	country_weekly_innovation_max_add = 8.33   # pm_tech_rehaul: vanilla 25 — x1/3, GAME_UPDATE_1_15.md Q6 (user-ruled 2026-11-08): flat research adds sized for vanilla research, scaled to the mod's
+	country_weekly_innovation_max_add = 25
 }
 
 path_to_vanguardism = {

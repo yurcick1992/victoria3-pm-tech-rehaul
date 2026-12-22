@@ -19,7 +19,7 @@ building_rye_farm = {
 		pmg_harvesting_process_building_rye_farm
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000
@@ -62,7 +62,7 @@ building_wheat_farm = {
 		pmg_harvesting_process_building_wheat_farm
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000
@@ -105,7 +105,7 @@ building_rice_farm = {
 		pmg_harvesting_process_building_rice_farm
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000
@@ -148,7 +148,7 @@ building_maize_farm = {
 		pmg_harvesting_process_building_maize_farm
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000
@@ -191,7 +191,7 @@ building_millet_farm = {
 		pmg_harvesting_process_building_millet_farm
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000
@@ -235,7 +235,7 @@ building_livestock_ranch = {
 		pmg_refrigeration_building_livestock_ranch
 	}
 
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	terrain_manipulator = pasture
 	ownership_type = self
@@ -248,7 +248,7 @@ building_vineyard = {
 	aliases = { building_vineyard_plantations }
 	building_group = bg_agriculture
 	icon = "gfx/interface/icons/building_icons/vineyards.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 480 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	ai_value = {
 		value = 1000

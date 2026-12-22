@@ -21,17 +21,17 @@ company_sumitomo = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 		building_iron_mine_diesel_pump
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	possible_prestige_goods = {
@@ -188,15 +188,15 @@ company_yasuda = {
 	}
 
 	extension_building_types = {
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 		building_coal_mine_diesel_pump
-		building_textile_mill_dye_workshops
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	possible_prestige_goods = {
@@ -405,9 +405,9 @@ company_guthrie = {
 	extension_building_types = {
 		building_rubber_plantation
 		building_logging_camp
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	possible_prestige_goods = {
@@ -606,15 +606,15 @@ company_broken_hill_proprietary_company = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
-		building_automotive_industry
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_automotive_industry_mass_automobile_production
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
+		building_automotive_industry
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	possible_prestige_goods = {
@@ -751,9 +751,9 @@ company_ramirez = {
 	}
 
 	extension_building_types = {
-		building_whaling_station
-		building_whaling_station_wooden_whaling_ships
 		building_whaling_station_steam_whaling_ships
+		building_whaling_station_wooden_whaling_ships
+		building_whaling_station
 		building_port
 	}
 
@@ -865,14 +865,14 @@ company_oriental_consolidated_mining = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	possible_prestige_goods = {
@@ -1047,13 +1047,13 @@ company_ferranti_ltd = {
 	}
 
 	extension_building_types = {
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	possible_prestige_goods = {
@@ -1135,15 +1135,15 @@ company_van_vlissingen_en_dudok_van_heel = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_iron_mine_diesel_pump
-		building_automotive_industry
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 		building_automotive_industry_mass_automobile_production
+		building_automotive_industry
 	}
 
 	possible_prestige_goods = {
@@ -1249,16 +1249,16 @@ company_maschinenfabrik_oerlikon = {
 	}
 
 	extension_building_types = {
-		building_arms_industry
-		building_arms_industry_rifles
-		building_arms_industry_repeaters
 		building_arms_industry_bolt_action_rifles
-		building_artillery_foundry
-		building_artillery_foundry_smoothbores
-		building_artillery_foundry_breech_loaders
+		building_arms_industry_repeaters
+		building_arms_industry_rifles
+		building_arms_industry
 		building_artillery_foundry_recoiled_barrels
-		building_automotive_industry
+		building_artillery_foundry_breech_loaders
+		building_artillery_foundry_smoothbores
+		building_artillery_foundry
 		building_automotive_industry_mass_automobile_production
+		building_automotive_industry
 	}
 
 	possible_prestige_goods = {
@@ -1356,9 +1356,9 @@ company_a_markwald_and_company = {
 	}
 
 	extension_building_types = {
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 		building_logging_camp
 	}
 

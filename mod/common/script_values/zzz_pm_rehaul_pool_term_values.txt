@@ -9,6 +9,6 @@ pmr_pool_term = {
 		value = gdp
 		multiply = 0.1
 	}
-	divide = 58500
+	divide = 39000
 	min = 0
 }

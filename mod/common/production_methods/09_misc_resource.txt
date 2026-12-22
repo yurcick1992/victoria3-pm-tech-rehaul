@@ -116,8 +116,8 @@ pm_steam_donkey_building_logging_camp = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_engines_add = 1
-			goods_input_coal_add = 4
+			goods_input_engines_add = 0.25	# pm_tech_rehaul: 1 x 0.25 (automation_inputs)
+			goods_input_coal_add = 1	# pm_tech_rehaul: 4 x 0.25 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -138,8 +138,8 @@ pm_chainsaws = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_engines_add = 1
-			goods_input_oil_add = 4
+			goods_input_engines_add = 0.25	# pm_tech_rehaul: 1 x 0.25 (automation_inputs)
+			goods_input_oil_add = 1	# pm_tech_rehaul: 4 x 0.25 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -164,7 +164,7 @@ pm_rail_transport_building_logging_camp = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_transportation_add = 5
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -187,7 +187,7 @@ pm_log_carts = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_transportation_add = 8
+			goods_input_transportation_add = 4	# pm_tech_rehaul: 8 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -319,8 +319,8 @@ pm_refrigerated_storage_building_fishing_wharf = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 4
-			goods_input_copper_add = 1
+			goods_input_electricity_add = 2	# pm_tech_rehaul: 4 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -348,9 +348,9 @@ pm_refrigerated_rail_cars_building_fishing_wharf = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 4
-			goods_input_copper_add = 1
-			goods_input_transportation_add = 5
+			goods_input_electricity_add = 2	# pm_tech_rehaul: 4 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -372,9 +372,9 @@ pm_flash_freezing_building_fishing_wharf = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 6
-			goods_input_copper_add = 1
-			goods_input_transportation_add = 7
+			goods_input_electricity_add = 3	# pm_tech_rehaul: 6 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
+			goods_input_transportation_add = 3.5	# pm_tech_rehaul: 7 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -470,8 +470,8 @@ pm_refrigerated_storage_building_whaling_station = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 4
-			goods_input_copper_add = 1
+			goods_input_electricity_add = 2	# pm_tech_rehaul: 4 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -499,9 +499,9 @@ pm_refrigerated_rail_cars_building_whaling_station = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 4
-			goods_input_copper_add = 1
-			goods_input_transportation_add = 5
+			goods_input_electricity_add = 2	# pm_tech_rehaul: 4 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -523,9 +523,9 @@ pm_flash_freezing_building_whaling_station = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input
-			goods_input_electricity_add = 6
-			goods_input_copper_add = 1
-			goods_input_transportation_add = 7
+			goods_input_electricity_add = 3	# pm_tech_rehaul: 6 x 0.5 (automation_inputs)
+			goods_input_copper_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
+			goods_input_transportation_add = 3.5	# pm_tech_rehaul: 7 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -611,7 +611,7 @@ pm_rail_transport_building_oil_rig = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_transportation_add = 5
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -635,7 +635,7 @@ pm_tanker_cars = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_transportation_add = 10
+			goods_input_transportation_add = 5	# pm_tech_rehaul: 10 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {

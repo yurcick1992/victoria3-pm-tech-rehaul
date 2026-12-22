@@ -12,13 +12,13 @@ company_ingolstadt_electrical_company = {
 	}
 
 	extension_building_types = {
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 		building_livestock_ranch
-		building_copper_mine
-		building_copper_mine_atmospheric_engine_pump
-		building_copper_mine_condensing_engine_pump
 		building_copper_mine_diesel_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine
 	}
 
 	possible_prestige_goods = {

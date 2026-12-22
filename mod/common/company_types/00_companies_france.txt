@@ -19,10 +19,10 @@ company_societe_mokta_el_hadid = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	potential = {
@@ -132,9 +132,9 @@ company_schneider_creusot = {
 
 	extension_building_types = {
 		building_electrics_industry
-		building_tooling_workshop_pig_iron
-		building_tooling_workshop_steel
 		building_tooling_workshop_rubber_grips
+		building_tooling_workshop_steel
+		building_tooling_workshop_pig_iron
 	}
 
 	possible_prestige_goods = {
@@ -348,9 +348,9 @@ company_cgv = {
 
 	extension_building_types = {
 		building_food_industry_sweeteners
-		building_glassworks_leaded_glass
-		building_glassworks_crystal_glass
 		building_glassworks_houseware_plastics
+		building_glassworks_crystal_glass
+		building_glassworks_leaded_glass
 	}
 
 	possible_prestige_goods = {
@@ -430,10 +430,10 @@ company_saint_etienne = {
 	}
 
 	extension_building_types = {
-		building_explosives_factory
-		building_explosives_factory_ammonia_soda_process
-		building_explosives_factory_vacuum_evaporation
 		building_explosives_factory_brine_electrolysis
+		building_explosives_factory_vacuum_evaporation
+		building_explosives_factory_ammonia_soda_process
+		building_explosives_factory
 	}
 
 	possible_prestige_goods = {
@@ -553,9 +553,9 @@ company_fcm = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 		building_port
 	}
 
@@ -635,10 +635,10 @@ company_mines_anzin = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	potential = {

@@ -14,10 +14,10 @@ company_ludwig_moser_and_sons = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	potential = {
@@ -216,10 +216,10 @@ company_konigliche_porzellan_manufaktur_meissen = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 	}
 
 	possible_prestige_goods = {
@@ -448,13 +448,13 @@ company_russian_american_company = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
-		building_fishing_wharf
-		building_fishing_wharf_fishing_trawlers
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 		building_fishing_wharf_steam_trawlers
+		building_fishing_wharf_fishing_trawlers
+		building_fishing_wharf
 	}
 
 	possible_prestige_goods = {
@@ -598,10 +598,10 @@ company_maison_worth = {
 
 	extension_building_types = {
 		building_cotton_plantation
-		building_art_academy
-		building_art_academy_realist_art
-		building_art_academy_photographic_art
 		building_art_academy_film_art
+		building_art_academy_photographic_art
+		building_art_academy_realist_art
+		building_art_academy
 	}
 
 	possible_prestige_goods = {
@@ -786,8 +786,8 @@ company_colt_firearms = {
 	}
 
 	extension_building_types = {
-		building_munition_plant
 		building_munition_plant_explosive_shells
+		building_munition_plant
 	}
 
 	possible_prestige_goods = {
@@ -1484,14 +1484,14 @@ company_norsk_hydro = {
 	}
 
 	extension_building_types = {
-		building_sulfur_mine
-		building_sulfur_mine_atmospheric_engine_pump
-		building_sulfur_mine_condensing_engine_pump
 		building_sulfur_mine_diesel_pump
-		building_copper_mine
-		building_copper_mine_atmospheric_engine_pump
-		building_copper_mine_condensing_engine_pump
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine
 		building_copper_mine_diesel_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine
 	}
 
 	potential = {
@@ -1592,10 +1592,10 @@ company_massey_harris = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	possible_prestige_goods = {
@@ -1718,10 +1718,10 @@ company_de_beers = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	potential = {
@@ -1866,10 +1866,10 @@ company_imperial_ethiopian_railways = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	potential = {
@@ -1974,10 +1974,10 @@ company_lanfang_kongsi = {
 
 	extension_building_types = {
 		building_rice_farm
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	potential = {
@@ -2107,12 +2107,12 @@ company_paradox = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
-		building_paper_mill_sulfite_pulping
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 		building_paper_mill_continuous_web
+		building_paper_mill_sulfite_pulping
 	}
 
 	possible_prestige_goods = {

@@ -1,0 +1,37 @@
+﻿INJECT:law_regulatory_bodies = {
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				NOT = { has_institution = institution_workplace_safety }
+				kai_can_afford_institution = no
+			}
+			add = -1000
+		}
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+INJECT:law_worker_protections = {
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = {
+				NOT = { has_institution = institution_workplace_safety }
+				kai_can_afford_institution = no
+			}
+			add = -1000
+		}
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}

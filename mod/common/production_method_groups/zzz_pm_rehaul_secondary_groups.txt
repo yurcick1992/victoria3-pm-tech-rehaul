@@ -36,6 +36,7 @@ pmg_luxury_building_textile_mill_textile_mill = {
 	production_methods = {
 		pm_no_luxury_clothes
 		pm_craftsman_sewing_textile_t0
+		pm_craftsman_sewing_all_textile_t0
 	}
 }
 pmg_luxury_building_textile_mill_textile_mill_dye_workshops = {
@@ -50,6 +51,7 @@ pmg_luxury_building_textile_mill_textile_mill_sewing_machines = {
 	production_methods = {
 		pm_no_luxury_clothes
 		pm_craftsman_sewing_textile_t2_3
+		pm_elastics_textile_t2_3
 	}
 }
 pmg_automation_building_textile_mill_textile_mill_sewing_machines = {
@@ -64,6 +66,7 @@ pmg_luxury_building_furniture_manufactory_furniture_manufactory = {
 	production_methods = {
 		pm_no_luxuries
 		pm_luxury_furniture_furniture_t0
+		pm_luxury_furniture_all_furniture_t0
 	}
 }
 pmg_luxury_building_furniture_manufactory_furniture_manufactory_lathe = {
@@ -105,6 +108,7 @@ pmg_luxury_building_glassworks_glassworks = {
 	production_methods = {
 		pm_disabled_ceramics
 		pm_ceramics_glass_t0
+		pm_ceramics_all_glass_t0
 	}
 }
 pmg_luxury_building_glassworks_glassworks_leaded_glass = {

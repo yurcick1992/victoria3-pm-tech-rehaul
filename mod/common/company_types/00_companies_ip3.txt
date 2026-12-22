@@ -165,9 +165,9 @@ company_stabilimento_tecnico_di_fiume = {
 	}
 
 	extension_building_types = {
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	potential = {
@@ -343,9 +343,9 @@ company_jakub_klein = {
 	}
 
 	extension_building_types = {
-		building_chemical_plant
-		building_chemical_plant_nitrogen_fixation
 		building_chemical_plant_catalytic_synthesis
+		building_chemical_plant_nitrogen_fixation
+		building_chemical_plant
 	}
 
 	possible_prestige_goods = {
@@ -535,18 +535,18 @@ company_witkowitzer_bergbau_und_huttengewerkschaft = {
 	}
 
 	extension_building_types = {
-		building_lead_mine
-		building_lead_mine_atmospheric_engine_pump
-		building_lead_mine_condensing_engine_pump
 		building_lead_mine_diesel_pump
-		building_sulfur_mine
-		building_sulfur_mine_atmospheric_engine_pump
-		building_sulfur_mine_condensing_engine_pump
+		building_lead_mine_condensing_engine_pump
+		building_lead_mine_atmospheric_engine_pump
+		building_lead_mine
 		building_sulfur_mine_diesel_pump
-		building_copper_mine
-		building_copper_mine_atmospheric_engine_pump
-		building_copper_mine_condensing_engine_pump
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine
 		building_copper_mine_diesel_pump
+		building_copper_mine_condensing_engine_pump
+		building_copper_mine_atmospheric_engine_pump
+		building_copper_mine
 	}
 
 	potential = {

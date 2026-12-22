@@ -15,10 +15,10 @@ company_bengal_coal_company = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	potential = {
@@ -322,8 +322,8 @@ company_bombay_burmah_trading_corporation = {
 	extension_building_types = {
 		building_tea_plantation
 		building_cotton_plantation
-		building_oil_rig
 		building_oil_rig_combustion_derricks
+		building_oil_rig
 	}
 
 	possible_prestige_goods = {
@@ -652,14 +652,14 @@ company_wadia_shipbuilders = {
 	}
 
 	extension_building_types = {
-		building_explosives_factory
-		building_explosives_factory_ammonia_soda_process
-		building_explosives_factory_vacuum_evaporation
 		building_explosives_factory_brine_electrolysis
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
+		building_explosives_factory_vacuum_evaporation
+		building_explosives_factory_ammonia_soda_process
+		building_explosives_factory
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	potential = {
@@ -839,8 +839,8 @@ company_ralli_brothers = {
 	extension_building_types = {
 		building_port
 		building_cotton_plantation
-		building_textile_mill_dye_workshops
 		building_textile_mill_sewing_machines
+		building_textile_mill_dye_workshops
 	}
 
 	possible_prestige_goods = {
@@ -960,10 +960,10 @@ company_calcutta_electric = {
 	}
 
 	extension_building_types = {
-		building_coal_mine
-		building_coal_mine_atmospheric_engine_pump
-		building_coal_mine_condensing_engine_pump
 		building_coal_mine_diesel_pump
+		building_coal_mine_condensing_engine_pump
+		building_coal_mine_atmospheric_engine_pump
+		building_coal_mine
 	}
 
 	potential = {

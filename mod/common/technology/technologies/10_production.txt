@@ -24,11 +24,6 @@ enclosure = {
 
 	ai_weight = {
 		value = 3 # Very important tech in general
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = enclosure  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -41,11 +36,6 @@ manufacturies = {
 
 	ai_weight = {
 		value = 3 # Very important tech in general
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = manufacturies  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -62,11 +52,6 @@ shaft_mining = {
 
 	ai_weight = {
 		value = 2 # Important tech in general
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = shaft_mining  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -85,20 +70,6 @@ cotton_gin = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.25)
-		if = {
-			limit = { has_variable = pmr_adv_cotton_gin }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.25 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = cotton_gin  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -124,20 +95,6 @@ lathe = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.25)
-		if = {
-			limit = { has_variable = pmr_adv_lathe }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.25 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = lathe  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -155,20 +112,6 @@ distillation = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.25)
-		if = {
-			limit = { has_variable = pmr_adv_distillation }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.25 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = distillation  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -194,20 +137,6 @@ steelworking = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.25)
-		if = {
-			limit = { has_variable = pmr_adv_steelworking }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.25 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = steelworking  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -223,11 +152,6 @@ prospecting = {
 
 	ai_weight = {
 		value = 1
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = prospecting  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -245,20 +169,6 @@ crystal_glass = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_crystal_glass }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = crystal_glass  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -286,20 +196,6 @@ intensive_agriculture = {
 			}
 			add = 2
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_intensive_agriculture }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = intensive_agriculture  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -316,20 +212,6 @@ fractional_distillation = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_fractional_distillation }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = fractional_distillation  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -345,20 +227,6 @@ canneries = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_canneries }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = canneries  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -375,20 +243,6 @@ watertube_boiler = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_watertube_boiler }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = watertube_boiler  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -404,14 +258,7 @@ atmospheric_engine = {
 	}
 
 	ai_weight = {
-		value = 1
-
-		if = {
-			limit = {
-				country_rank >= rank_value:unrecognized_major_power
-			}
-			add = 2
-		}
+		value = 3 # KAI: Prioritize pre-requisite tech for railways
 
 		if = {
 			limit = {
@@ -421,20 +268,6 @@ atmospheric_engine = {
 				}
 			}
 			add = 2
-		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_atmospheric_engine }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = atmospheric_engine  progress >= 0.99 } }
-			add = 10000
 		}
 	}
 }
@@ -475,20 +308,6 @@ railways = {
 			}
 			add = 2
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_railways }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = railways  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -505,20 +324,6 @@ chemical_bleaching = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_chemical_bleaching }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = chemical_bleaching  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -542,20 +347,6 @@ nitroglycerin = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_nitroglycerin }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = nitroglycerin  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -579,20 +370,6 @@ bessemer_process = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_bessemer_process }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = bessemer_process  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -608,20 +385,6 @@ baking_powder = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_baking_powder }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = baking_powder  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -650,20 +413,6 @@ mechanized_workshops = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_mechanized_workshops }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = mechanized_workshops  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -679,21 +428,7 @@ mechanical_tools = {
 	}
 
 	ai_weight = {
-		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.35)
-		if = {
-			limit = { has_variable = pmr_adv_mechanical_tools }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.35 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = mechanical_tools  progress >= 0.99 } }
-			add = 10000
-		}
+		value = 2 # KAI: Prioritize pre-requisite tech for railways
 	}
 }
 
@@ -712,20 +447,6 @@ improved_fertilizer = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_improved_fertilizer }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = improved_fertilizer  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -751,20 +472,6 @@ steam_donkey = {
 				}
 			}
 			add = 2
-		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_steam_donkey }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = steam_donkey  progress >= 0.99 } }
-			add = 10000
 		}
 	}
 }
@@ -792,20 +499,6 @@ dynamite = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_dynamite }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = dynamite  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -832,20 +525,6 @@ rubber_mastication = {
 			}
 			add = 3
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_rubber_mastication }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = rubber_mastication  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -861,20 +540,6 @@ rotary_valve_engine = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_rotary_valve_engine }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = rotary_valve_engine  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -894,20 +559,6 @@ reinforced_concrete = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_reinforced_concrete }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = reinforced_concrete  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -932,20 +583,6 @@ threshing_machine = {
 				}
 			}
 			add = 1
-		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_threshing_machine }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = threshing_machine  progress >= 0.99 } }
-			add = 10000
 		}
 	}
 }
@@ -974,19 +611,47 @@ pumpjacks = {
 			}
 			add = 2
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
+
 		if = {
-			limit = { has_variable = pmr_adv_pumpjacks }
-			multiply = 0.5
+			limit = {
+				country_rank >= rank_value:unrecognized_major_power
+			}
+			add = 2
 		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
+
 		if = {
-			limit = { has_technology_progress = { technology = pumpjacks  progress >= 0.99 } }
-			add = 10000
+			limit = {
+				has_technology_researched = battleship_tech
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = carrier_tech
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = destroyer
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = mobile_armor
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = submarine
+			}
+			add = 4
 		}
 	}
 }
@@ -1003,20 +668,6 @@ aniline = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_aniline }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = aniline  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1032,20 +683,6 @@ open_hearth_process = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_open_hearth_process }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = open_hearth_process  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1061,20 +698,6 @@ vulcanization = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_vulcanization }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = vulcanization  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1090,20 +713,6 @@ vacuum_canning = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_vacuum_canning }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = vacuum_canning  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1122,13 +731,6 @@ shift_work = {
 
 	ai_weight = {
 		value = 1
-		# PM & Tech Rehaul: a bespoke research weight (BALANCE_FRAMEWORK §10.130)
-		multiply = 1.2
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = shift_work  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1146,20 +748,6 @@ steel_railway_cars = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
-		if = {
-			limit = { has_variable = pmr_adv_steel_railway_cars }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = steel_railway_cars  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1180,7 +768,7 @@ electrical_generation = {
 	}
 
 	ai_weight = {
-		value = 1
+		value = 2
 
 		if = {
 			limit = {
@@ -1191,19 +779,12 @@ electrical_generation = {
 			}
 			add = 2
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.45)
+
 		if = {
-			limit = { has_variable = pmr_adv_electrical_generation }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.45 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = electrical_generation  progress >= 0.99 } }
-			add = 10000
+			limit = {
+				country_rank >= rank_value:unrecognized_major_power
+			}
+			add = 2
 		}
 	}
 }
@@ -1232,20 +813,6 @@ mechanized_farming = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_mechanized_farming }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = mechanized_farming  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1262,20 +829,6 @@ art_silk = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_art_silk }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = art_silk  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1291,20 +844,6 @@ automatic_bottle_blowers = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_automatic_bottle_blowers }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = automatic_bottle_blowers  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1322,20 +861,6 @@ conveyors = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_conveyors }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = conveyors  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1351,20 +876,6 @@ pasteurization = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_pasteurization }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = pasteurization  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1393,20 +904,6 @@ electric_railway = {
 				}
 			}
 			add = 1
-		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_electric_railway }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = electric_railway  progress >= 0.99 } }
-			add = 10000
 		}
 	}
 }
@@ -1437,19 +934,19 @@ combustion_engine = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
+
 		if = {
-			limit = { has_variable = pmr_adv_combustion_engine }
-			multiply = 0.5
+			limit = {
+				has_technology_researched = mobile_armor
+			}
+			add = 4
 		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
+
 		if = {
-			limit = { has_technology_progress = { technology = combustion_engine  progress >= 0.99 } }
-			add = 10000
+			limit = {
+				has_technology_researched = carrier_tech
+			}
+			add = 4
 		}
 	}
 }
@@ -1474,20 +971,6 @@ pneumatic_tools = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_pneumatic_tools }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = pneumatic_tools  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1504,20 +987,6 @@ nitrogen_fixation = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_nitrogen_fixation }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = nitrogen_fixation  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1533,20 +1002,6 @@ electric_arc_process = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_electric_arc_process }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = electric_arc_process  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1561,21 +1016,7 @@ steam_turbine = {
 	}
 
 	ai_weight = {
-		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_steam_turbine }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = steam_turbine  progress >= 0.99 } }
-			add = 10000
-		}
+		value = 2 # KAI: Important for the adoption of electricity
 	}
 }
 
@@ -1591,20 +1032,6 @@ plastics = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_plastics }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = plastics  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1632,20 +1059,6 @@ electrical_capacitors = {
 			}
 			add = 1
 		}
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_electrical_capacitors }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = electrical_capacitors  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1660,21 +1073,7 @@ radio = {
 	}
 
 	ai_weight = {
-		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_radio }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = radio  progress >= 0.99 } }
-			add = 10000
-		}
+		value = 2 # KAI: Required by most late game military units
 	}
 }
 
@@ -1690,21 +1089,7 @@ telephone = {
 	}
 
 	ai_weight = {
-		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.55)
-		if = {
-			limit = { has_variable = pmr_adv_telephone }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.55 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = telephone  progress >= 0.99 } }
-			add = 10000
-		}
+		value = 2 # KAI: Should be researched before central planning
 	}
 }
 
@@ -1722,20 +1107,6 @@ dough_rollers = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.65)
-		if = {
-			limit = { has_variable = pmr_adv_dough_rollers }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.65 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = dough_rollers  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1752,20 +1123,6 @@ flash_freezing = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.65)
-		if = {
-			limit = { has_variable = pmr_adv_flash_freezing }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.65 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = flash_freezing  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1781,19 +1138,12 @@ oil_turbine = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.65)
+
 		if = {
-			limit = { has_variable = pmr_adv_oil_turbine }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.65 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = oil_turbine  progress >= 0.99 } }
-			add = 10000
+			limit = {
+				country_rank >= rank_value:unrecognized_major_power
+			}
+			add = 2
 		}
 	}
 }
@@ -1816,20 +1166,6 @@ arc_welding = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.65)
-		if = {
-			limit = { has_variable = pmr_adv_arc_welding }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.65 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = arc_welding  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }
 
@@ -1847,19 +1183,5 @@ compression_ignition = {
 
 	ai_weight = {
 		value = 1
-		# pmr_entry_weight - a research entry can deliver this technology (literacy, literacy 0.65)
-		if = {
-			limit = { has_variable = pmr_adv_compression_ignition }
-			multiply = 0.5
-		}
-		else_if = {
-			limit = { literacy_rate >= 0.65 }
-			multiply = 0.8
-		}
-		# pmr_finish_boost — its banked progress covers 99% of its cost: one tick of research completes it
-		if = {
-			limit = { has_technology_progress = { technology = compression_ignition  progress >= 0.99 } }
-			add = 10000
-		}
 	}
 }

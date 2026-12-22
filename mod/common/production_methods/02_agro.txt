@@ -174,7 +174,7 @@ pm_tools = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 2
+			goods_input_tools_add = 1.5	# pm_tech_rehaul: 2 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -198,8 +198,8 @@ pm_steam_threshers = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 2
-			goods_input_coal_add = 1
+			goods_input_tools_add = 1.5	# pm_tech_rehaul: 2 x 0.75 (automation_inputs)
+			goods_input_coal_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -223,8 +223,8 @@ pm_tractors = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_coal_add = 2
-			goods_input_engines_add = 1
+			goods_input_coal_add = 1.5	# pm_tech_rehaul: 2 x 0.75 (automation_inputs)
+			goods_input_engines_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -248,8 +248,8 @@ pm_compression_ignition_tractors = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_oil_add = 2
-			goods_input_engines_add = 1
+			goods_input_oil_add = 1.5	# pm_tech_rehaul: 2 x 0.75 (automation_inputs)
+			goods_input_engines_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -408,7 +408,7 @@ pm_tools_building_rice_farm = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 4
+			goods_input_tools_add = 3	# pm_tech_rehaul: 4 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -432,8 +432,8 @@ pm_steam_threshers_building_rice_farm = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_tools_add = 4
-			goods_input_coal_add = 2
+			goods_input_tools_add = 3	# pm_tech_rehaul: 4 x 0.75 (automation_inputs)
+			goods_input_coal_add = 1.5	# pm_tech_rehaul: 2 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -595,7 +595,7 @@ pm_barbed_wire_fences = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_iron_add = 1
+			goods_input_iron_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -611,8 +611,8 @@ pm_electric_fencing = {
 	}
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_iron_add = 1
-			goods_input_electricity_add = 1
+			goods_input_iron_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
+			goods_input_electricity_add = 0.75	# pm_tech_rehaul: 1 x 0.75 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -636,7 +636,7 @@ pm_refrigerated_storage_building_livestock_ranch = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
+			goods_input_electricity_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {
@@ -656,8 +656,8 @@ pm_refrigerated_rail_cars_building_livestock_ranch = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_electricity_add = 1
-			goods_input_transportation_add = 1
+			goods_input_electricity_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
+			goods_input_transportation_add = 0.5	# pm_tech_rehaul: 1 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {

@@ -150,7 +150,7 @@ pm_steam_rail_transport = {
 	building_modifiers = {
 		workforce_scaled = {
 			# input goods
-			goods_input_transportation_add = 5
+			goods_input_transportation_add = 2.5	# pm_tech_rehaul: 5 x 0.5 (automation_inputs)
 		}
 
 		level_scaled = {

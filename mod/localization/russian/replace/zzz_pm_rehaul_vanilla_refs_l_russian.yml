@@ -20,3 +20,4 @@
  pmr_tp_fav_industry_levels_nc:0 "Levels of the favored industry (crafts excluded)"
  pmr_manufacturing_levels_nc:0 "Manufacturing levels (crafts excluded)"
  je_group_pmr_great_works:0 "Great Works"
+ rlit_bar_prestige_modern_art:0 "has at least one #b $building_art_academy_realist_art_pmr_short$#!, #b $building_art_academy_photographic_art_pmr_short$#! or #b $building_art_academy_film_art_pmr_short$#!"

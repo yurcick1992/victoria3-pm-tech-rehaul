@@ -2,9 +2,10 @@
 ############# PLANTATIONS
 
 building_coffee_plantation = {
+	ai_value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/coffee_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -27,7 +28,7 @@ building_coffee_plantation = {
 building_cotton_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/cotton_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -46,7 +47,7 @@ building_cotton_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # British dictates
 			limit = {
@@ -74,7 +75,7 @@ building_cotton_plantation = {
 building_dye_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/dye_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -93,7 +94,7 @@ building_dye_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # British dictates
 			limit = {
@@ -110,7 +111,7 @@ building_dye_plantation = {
 building_opium_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/opium_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -135,7 +136,7 @@ building_opium_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # British dictates
 			limit = {
@@ -163,7 +164,7 @@ building_opium_plantation = {
 building_tea_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/tea_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -182,7 +183,7 @@ building_tea_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # British dictates
 			limit = {
@@ -210,7 +211,7 @@ building_tea_plantation = {
 building_tobacco_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/tobacco_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -230,7 +231,7 @@ building_tobacco_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # British dictates
 			limit = {
@@ -256,9 +257,10 @@ building_tobacco_plantation = {
 }
 
 building_sugar_plantation = {
+	ai_value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/sugar_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -279,9 +281,10 @@ building_sugar_plantation = {
 }
 
 building_banana_plantation = {
+	ai_value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/banana_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -303,7 +306,7 @@ building_banana_plantation = {
 building_silk_plantation = {
 	building_group = bg_plantations
 	icon = "gfx/interface/icons/building_icons/silk_plantation.dds"
-	required_construction = 400 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
+	required_construction = 550 # pm_tech_rehaul: vanilla construction_cost_low (BALANCE_FRAMEWORK §10.139.2)
 
 	unlocking_technologies = {
 		enclosure
@@ -321,7 +324,7 @@ building_silk_plantation = {
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_plantations.dds"
 	
 	ai_value = {
-		value = 1000
+		value = 2500	# pm_tech_rehaul: vanilla 1000 (BALANCE_FRAMEWORK 10.169)
 
 		if = { # Colonisation of Korea
 			limit = {

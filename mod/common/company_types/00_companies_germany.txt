@@ -20,10 +20,10 @@ company_krupp = {
 	}
 
 	extension_building_types = {
-		building_iron_mine
-		building_iron_mine_atmospheric_engine_pump
-		building_iron_mine_condensing_engine_pump
 		building_iron_mine_diesel_pump
+		building_iron_mine_condensing_engine_pump
+		building_iron_mine_atmospheric_engine_pump
+		building_iron_mine
 	}
 
 	possible_prestige_goods = {
@@ -168,13 +168,13 @@ company_rheinmetall = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
-		building_steel_mill
-		building_steel_mill_bessemer_process
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	possible_prestige_goods = {
@@ -386,9 +386,9 @@ company_schichau = {
 
 	extension_building_types = {
 		building_railway
-		building_steel_mill
-		building_steel_mill_bessemer_process
 		building_steel_mill_open_hearth_process
+		building_steel_mill_bessemer_process
+		building_steel_mill
 	}
 
 	potential = {
@@ -488,10 +488,10 @@ company_siemens_and_halske = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 		building_railway
 	}
 
@@ -561,10 +561,10 @@ company_prussian_state_railways = {
 	}
 
 	extension_building_types = {
-		building_motor_industry
-		building_motor_industry_compound_engines
-		building_motor_industry_electric_engines
 		building_motor_industry_diesel_engines
+		building_motor_industry_electric_engines
+		building_motor_industry_compound_engines
+		building_motor_industry
 	}
 
 	potential = {
@@ -633,10 +633,10 @@ company_basf = {
 
 	extension_building_types = {
 		building_dye_plantation
-		building_sulfur_mine
-		building_sulfur_mine_atmospheric_engine_pump
-		building_sulfur_mine_condensing_engine_pump
 		building_sulfur_mine_diesel_pump
+		building_sulfur_mine_condensing_engine_pump
+		building_sulfur_mine_atmospheric_engine_pump
+		building_sulfur_mine
 	}
 
 	possible_prestige_goods = {
