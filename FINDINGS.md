@@ -515,6 +515,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
 | F368 | why competition does not push the old factories out on `1.2.d15`: in most industries a new t2 plant needs a higher price to repay than the price at which a t1 plant stops earning, about half of it being the building's cost; over eleven 1.2 books dearer construction goes with dearer industry goods and more old plants (1.0M low-rung workers at `cost1` 1, 3.5–4.9M at 1.8–2.25); electricity does not explain the late t1 engine works (2026-12-22; read on existing sessions) | MEASURED (static); the cause likely, not proven; led to §10.171 |
 | F369 | `1.2.d16` (cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries), three centuries: the leaders' old factory workers in 1936 2.9M (14% of the tiered) against `1.2.d15`'s 4.4M (23%); world GDP 1.11× (1.11 / 1.00 / 1.14), the gain after 1916; none past the barrier, no hoard; in every run one country builds old engine, glass or textile plants again after 1930 beside t2 plants that earn 3–5 times as much per point; t3 small-arms works flood the world (4.9× vanilla's) because their inputs cost less than the 25% price floor (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3) | MEASURED |
+| F370 | why France and Britain build old plants: the AI forecasts about double revenue for an engine works that consumes its own engines, which our power lines created (§10.116; absent in vanilla, mod 1.1.3 and mostly `1.2.d6`, present from `1.2.d7`); engines are 45% of the old levels the leaders add after 1925; the rest (British glass, French textiles) is the investment AI's random roll (× 0.1–20) repeated over many levels, in every leader | in force; the fix (tools on the engine works' own lines) proposed, not ruled |
 
 ---
 
@@ -30971,7 +30972,7 @@ The book closes more old plants (t1 +41%) and does not stop new ones being built
 | run 2, Britain | engines t0 | 56 → 126 | 21 | 262 | 12 | 884 against 3,192 |
 | run 3, France | textile t1 | 81 → 233 (all company-owned) | 18 | 180 | 9.8 | 1,260 against 2,394 |
 
-Per construction point t2 earns 3.2 to 5.2 times the old t1 plant, and 3.4 to 3.6 times the old t0. So the choice follows neither profit nor a missing technology, and F368 §4 had left electricity unlikely. **Why the AI and its companies build them is not established.**
+Per construction point t2 earns 3.2 to 5.2 times the old t1 plant, and 3.4 to 3.6 times the old t0. So the choice follows neither profit nor a missing technology, and F368 §4 had left electricity unlikely. **Why the AI and its companies build them is not established** (answered in part by F370: a wrong forecast for engines, a repeated random roll for the rest).
 
 **4. The small-arms glut.** Build health's one violation (H10): the world's small arms at 4.29× vanilla's in 1926 and 4.85× in 1936.
 - **Where:** run 1, France, 1.57M workers in 1936, 341 levels of t3 bolt-action works (311 company-owned); run 3, the USA, 1.53M, 363 levels (362 company-owned); run 2 only 0.38M in the USA. `1.2.d15`'s run 3 had it too (the USA, 0.88M).
@@ -30997,3 +30998,42 @@ Per construction point t2 earns 3.2 to 5.2 times the old t1 plant, and 3.4 to 3.
 - **It is not conquest.** The plants of §3 grow inside states the country already held: French engines in the same 4 and 3 states throughout, French t1 textile in the same 7, British t1 glass in 5 then 6. They stand in Normandy, Provence, the Rhône, Alsace-Lorraine, Maine-Anjou and French Algeria; the British in the Midlands and Leinster. Annexed plants are a small part: Lower Egypt's textile mills, 91k workers, taken by France in 1931 in run 1.
 - **The fall is not lost land either.** Over 1910–1930 Britain loses 0.72M and 0.60M old workers in runs 1 and 3 with its states at 41 → 52 and 38 → 38; Prussia loses 0.25M in run 1 and Germany 0.54M in run 3.
 - **The fall is mostly emptying, the return is new building.** The leaders' old levels go 731 → 692 → 1,009 in run 1 and 776 → 748 → 876 in run 3 (1910, 1930, 1936), while the workers go 3.04 → 2.10 → 2.89M and 3.34 → 1.96 → 2.60M.
+
+## F370 — WHY FRANCE AND BRITAIN BUILD OLD PLANTS: FOR ENGINES, THE AI FORECASTS ABOUT DOUBLE REVENUE IN A WORKS THAT CONSUMES ITS OWN ENGINES, WHICH OUR POWER LINES CREATED (§10.116); FOR GLASS AND TEXTILES, A RANDOM ROLL LARGER THAN THE TIERS' ADVANTAGE, REPEATED OVER MANY LEVELS (2026-12-22; no new run; the investment logs of the 1936 saves of the table's 22 runs, four of vanilla 1.15.3 and a few arms between, `1.2.d16`'s and `1.2.d15`'s yearly summaries)
+
+The user: *"Try finding out why France and Britain build old plants. Although I'm not optimistic."* It answers F369 §3's open question in part. Scripts in `20261222_135006_g1153-1.2.d16-n3/reading/`: `aio`, `bld`, `own3`, `ferr`, `self`, `when`, `burst`, `size`, `lot`, `states`, `eng3` (`.mjs`; they read melted saves from a scratch folder).
+
+**The instrument, new here.** A save keeps each country's last private investments (at most 20) under `ai` → `previous_private_investments`: building, state, date, the score, the score before the random roll, and the profit the AI predicted for a level. The forecast error below is (predicted − the building's actual weekly profit per staffed level) ÷ its sales per level, on buildings at least 80% staffed.
+
+**1. Engines: the forecast is wrong, and the defect is ours.**
+
+| 1936 saves | engine works: n, median error, share over +0.5 | other factories: median error |
+|---|---|---|
+| vanilla 1.15.2; vanilla + Kuromi's AI (2 runs) | 67 · 0.05, −0.06, 0.01 · 0% | 0.06–0.08 |
+| mod 1.1.3 (2 runs) | 20 · 0.12, 0.14 · 0% | 0.08–0.10 |
+| `1.2.d6` (3 runs) | 9 · −0.07, 0.18, 1.07 · 0–50% | 0.08–0.11 |
+| `1.2.d7`, `1.2.d8` (2 runs) | 29 · 1.00, 1.53, 0.72 · 54–100% | 0.03–0.07 |
+| `1.2.d10`, `1.2.d13`, `1.2.d14.1` (2 runs) | 45 · 0.94–1.09 · 75–88% | 0.04–0.14 |
+| `1.2.d15` (4 runs), `1.2.d16` (3 runs) | 54 · 0.90–1.18 · 67–82% | 0.07–0.15 |
+
+- **It follows self-consumption.** Pooled over `1.2.d15` and `1.2.d16`, the works whose automation line is on read a median of 1.11, 76% over +0.5 (n = 51); with the line off five of six read 0.02–0.26, the sixth 1.07 (n = 6). Vanilla's automated engine works, whose lines cost tools, are forecast well, as are other industries' factories.
+- **Only our engine works do it.** The factory power lines charge engines since §10.116, and the engine works carry them too. Checked over every method of every building: no vanilla building can consume a good it makes; in the mod exactly four can, the engine rungs.
+- **It became common with `1.2.d7`**, whose automation inputs × 0.25 (§10.152) made the lines cheap enough to run. Kuromi's AI is not the cause.
+- **What it does to the choice.** Median predicted against actual weekly profit a level: t0 £3,030 against 267, t1 5,585 against 448, t2 10,802 against 2,493. The AI sees t2 at about twice t1; it earns nearly six times as much. An old engine works also looks as good to it as a new t2 textile mill (£4,369).
+- **The timing fits.** French engines in run 1 stand at 24–27 (t1) and 13–16 (t0) levels from January 1918 to 1927 with every line off. The lines go on during 1927, 25 t1 levels are on order in January 1929, and the works reach 181 and 76. The British t0 of run 2 (58 → 126, 14 levels on order in January 1927) fits less sharply: most of its lines had been on since 1922. Over all leaders and seven runs, 1905–36, old engine rungs mostly automated add 6.1 levels a year per 100 standing, the others 3.2; automation also comes with wealth and short labour, so that gap is not all the error's.
+
+**2. The rest: a lottery that repeats.** The AI compares no rung with its successor; each rung is one more building type.
+- **The roll outweighs the tier.** The score is multiplied by a random number, 0.1 to 20 in the winning orders (median 3.5 in `1.2.d16`). Before the roll the leaders' winning t1 orders outside engines score 3,489 on the median (n = 38), t2 6,721 (n = 86).
+- **One roll buys many levels.** The same building and roll recur in one day's orders, up to ten times in a log of twenty.
+- **The result is bursts, everywhere.** Old rungs gaining 15 or more levels in a year: 33 in `1.2.d16`'s three runs (France 15, Britain 9, Germany 5, the USA 2, Prussia 1, Belgium 1; 18 of them after 1930) and 17 in `1.2.d15`'s four (Britain 9, Germany 6, the USA 2). France and Britain are where the money and the old works are, not a special case.
+- **A state keeps one rung.** The French states with t1 engines or textiles have mostly no t2 beside it, and the reverse, so an order for the old type goes to its own state and never meets the newer plant.
+
+**3. How much each explains.** Engines are 45% of the old-rung levels the leaders add in 1925–36 on `1.2.d16` (204 of 450 a run) and 42% on `1.2.d15` (100 of 235): the upper bound of what the forecast error can account for. British glass and French textiles (F369 §3) are the lottery's.
+
+**Ruled out:** Kuromi's AI (row 1); company founding targets (5 levels in one named state); the intended owner (the error is alike for companies and districts); the AI scoring a whole building's profit (predicted follows profit a level, log-correlation 0.84 against 0.70).
+
+**Confidence.** That the engine forecast is wrong, and that it came with our automation lines: high (the error's size, its absence in every arm without them). That self-consumption is the trigger rather than something else about these works: likely, from the on/off contrast and the static check, not from a changed recipe. That it caused the French surge: likely, one case with clean timing.
+
+**What it does NOT say.** Why the engine misjudges such a building. Why some automated works are forecast well (about a quarter). Why `1.2.d16` adds nearly twice `1.2.d15`'s old levels after 1925: the defect is in both. What the fix would do to engine supply, whose t2 is over-forecast too.
+
+**Proposed, not ruled:** charge tools instead of engines on the three automation lines of the engine works only (vanilla's good, the same value), and a build check that no building consumes a good it makes. The first is testable in a few minutes of game time, by the forecast error itself.
