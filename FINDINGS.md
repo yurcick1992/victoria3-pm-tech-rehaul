@@ -30833,3 +30833,25 @@ No recipe lever is selective in time: what empties t1 in 1936 empties nearly as 
 **Confidence.** The accounts and the counts: good. The added levels are net yearly increases per country, so a province that changes hands counts as added and cut, and building and closing inside one year does not show. The lever table is static: no price, wage or building decision answers.
 
 **What it does NOT say.** Why the AI builds a t1 engine works where it could build t2 (the electricity the t2 works needs is one candidate, unchecked). What any lever does to world GDP.
+
+**Addendum (2026-12-22): tier 0, for the cooling session.** The same readings on the t0 factory rungs (crafts left out), `1.2.d15`, n = 4.
+
+| leaders | 1846 | 1866 | 1886 | 1906 | 1926 | 1936 |
+|---|---|---|---|---|---|---|
+| workers, M (per run) | 0.38 | 0.60 | 1.06 | 1.32 | 1.59 | 0.95 |
+| main line: sales − inputs, £ a level a week | 793 | 973 | 1,026 | 1,073 | 892 | 1,017 |
+| wages | 512 | 565 | 583 | 629 | 695 | 850 |
+| profit | 380 | 539 | 526 | 560 | 417 | 440 |
+| in plants that would lose money with every selling price −10%, % | 34 | 26 | 29 | 12 | 24 | 20 |
+| … with inputs +15% | 50 | 35 | 33 | 27 | 40 | 23 |
+
+| t0 levels, 1900–1936 | 1900 | added | by owners holding a t2 technology | a t3 one | cut | 1936 |
+|---|---|---|---|---|---|---|
+| leaders, `1.2.d15` | 300 | 296 | 225 (76%) | 42 | 316 | 331 |
+| world, `1.2.d15` | 718 | 792 | 419 (53%) | 75 | 545 | 1,065 |
+| leaders, `1.2.d14.1` | 358 | 294 | 204 (69%) | 45 | 319 | 350 |
+
+- **Engine works are the core of both tiers:** 194 of the 296 t0 levels the leaders add, and 223 of the 695 t1 levels.
+- **T0 shrinks in the leaders after 1926; in the world it falls from 3.49M to 2.93M workers,** while t1 still grows (6.06M → 6.79M).
+- **The AI-value pass did not cut the building of either.** The leaders add 296 t0 and 695 t1 levels with it, 294 and 618 without it (`1.2.d14.1`), although it halved both tiers' AI values. Directional (n = 4 against 6).
+- **T0 is nearer the edge than t1:** a 10% price fall puts 12–34% of its workers in losing plants, against 2–8% of t1's.

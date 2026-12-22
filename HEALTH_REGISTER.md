@@ -96,7 +96,7 @@ Readings: "decades" = 1846, 1856 … 1936 (the first summary of each year). Top 
 | **H42** | the great powers of 1836 | Great Britain, France, Russia, Austria, and Prussia or its successor (NGF, Germany) exist as main records. Until 2026-12-22: every country of ≥ 0.5% of world GDP in vanilla (§10.170: no single country is likely to exist in 1936) | 1886, 1936 | absent (judged where every vanilla run has it: Austria is not in 1936) | built |
 | **H45** | unrecognized countries that survive | countries unrecognized in the run's first summary (subjects included) that exist in 1936 as independent main records, recognized since or not; Chinese ones (a Han or Manchu primary culture) left out | 1936 | ratio 0.5–2, sep | built 2026-12-20 (§10.168; the band a proposal); n/a for a run without a summary of 1836–38 |
 | **H46** | their combined share of world GDP | the displayed GDP of H45's countries ÷ the world's, % (in £ until 2026-12-22) | 1886, 1936 | ratio ⅓–3, sep, both years (vanilla's eight runs spread 5–19% and 2–8%) | built 2026-12-20, a share since §10.170; the band a proposal |
-| **H44** | unifications | Germany and Italy exist as main records | – | – | retired 2026-12-22 (§10.170: a single country's existence is no metric) |
+| **H44** | unifications formed | the share of the arm's runs in which Germany, Italy and Scandinavia each exist at any decade reading | the century | under half of the runs for Germany and Italy, under one in ten for Scandinavia; arms of four runs or more | rebuilt 2026-12-22 (§10.170: "not mandating them, but if they form in less than half of runs, that's weird"; Scandinavia's line and the four runs are Claude's). Not read against vanilla, which forms them in 5, 3 and 4 of its 8 runs |
 | **H43** | wars | telemetry WARSTART events per run | the century | ratio 0.5–2, sep | built |
 | **H50** | technologies reached | per technology, held by anyone in 1936 | 1936 | absent | built; mass propaganda and antibiotics ignored (R1, R2) |
 | **H60** | error-log classes | a class present in every arm run and in no vanilla run of the same game version (CLAUDE.md §2.12) | the run | a class in every arm run (≥ 20 lines each) and in no vanilla run, or ≥ 10 × vanilla's median at ≥ 1,000 lines; arms of two runs or more only (a single seed carries classes of its own — the first-run smoke check reads one run by hand); never across game versions | built (`errorClasses()`, error_classes.mjs's class rule) |
@@ -156,6 +156,6 @@ event (`one`) or dropped (`none`).
 
 ## Changing a rule
 
-A rule changes with a reason in data. Re-run `--holdout` (the bar today, 34 metrics since 2026-12-22, §10.170: one false alarm in eight one-run arms over every metric, H11's rubber plantations. H46 and H48 raised one each at one reading year and need both) and the
+A rule changes with a reason in data. Re-run `--holdout` (the bar today, 35 metrics since 2026-12-22, §10.170: one false alarm in eight one-run arms over every metric, H11's rubber plantations. H46 and H48 raised one each at one reading year and need both) and the
 back-test arms of F328, and record the change here and in the finding that motivated it. A metric the user rules to a mod reference, or to an
 expected divergence from vanilla, says so in its row.

@@ -253,9 +253,9 @@ grp('When do the tiers arrive?', 'Readings without an aim: research is vanilla�
 // Both silent when clean: one line each; what trips is listed under it. start.json from start_fidelity.mjs, health.json from health.mjs.
 { const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const ST = JO('start.json'), HE = JO('health.json');
-  grp('Does the 1836 start stay vanilla? Is the build healthy?', 'Goal tier 2’s 1836 start (by importance; world GDP is read with the main goals, not here) and goal tier 3’s build-health register: each silent unless something trips, which then demands a fix, a new reference or a recorded acceptance (§10.146).');
+  grp('Does the 1836 start stay vanilla? Is the build healthy?', 'Goal tier 2’s 1836 start (its four measures by importance) and goal tier 3’s build-health register: each silent unless something trips, which then demands a fix, a new reference or a recorded acceptance (§10.146).');
   if (ST) { const trips = Object.values(ST).flat();
-    row('The 1836 start: new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map' + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
+    row('The 1836 start: world GDP 1837–1846 (its trips ignored for now), new shortages in the major markets 1836–1845, each good’s 1837–38 output by value at stake, the 1836 map' + (trips.length ? dim(trips.slice(0, 8).map(t => esc(t.m + (t.item ? ' — ' + t.item : ''))).join('<br>') + (trips.length > 8 ? '<br>… ' + (trips.length - 8) + ' more' : '')) : ''),
       `<b>${trips.length ? trips.length + ' trip' + (trips.length > 1 ? 's' : '') : 'no trip'}</b>`,
       'no trip', trips.length ? pill('bad', 'tripped') : pill('ok', 'clean'));
   } else notRead('The 1836 start', 'no trip', 'no start.json');

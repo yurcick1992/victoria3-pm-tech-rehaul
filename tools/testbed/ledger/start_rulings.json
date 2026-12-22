@@ -1,5 +1,5 @@
 {
- "_comment": "Rulings on the 1836 start's trips (BALANCE_FRAMEWORK 10.146), read by start_fidelity.mjs. `limit` is the recorded size in the measure's own unit: (b) the arm's median share of short readings. At or under it the row is printed as ruled; over it, it trips again. S2 (world GDP in 1837) was retired 2026-12-22: world GDP is a reading, never a trip (10.170).",
+ "_comment": "Rulings on the 1836 start's trips (BALANCE_FRAMEWORK 10.146), read by start_fidelity.mjs. `limit` is the recorded size in the measure's own unit: (a) the arm's median over vanilla's, as a fraction; (b) the arm's median share of short readings. At or under it the row is printed as ruled; over it, it trips again. Kind 'ignored' has no limit: the measure's trips (item null = all of them) are printed and not counted until the user lifts the entry.",
  "rulings": [
   {
    "id": "S1",
@@ -9,6 +9,15 @@
    "limit": 0.7,
    "why": "Brazil's crafts want 6-7 silk a week, less than one unit of trade; vanilla is short in 10-40% of the readings itself",
    "ruled": "the user, 2026-12-20, BALANCE_FRAMEWORK 10.167 item 7 (F363)"
+  },
+  {
+   "id": "S2",
+   "measure": "(a)",
+   "item": "1837",
+   "kind": "accepted",
+   "limit": 0.05,
+   "why": "+4.9% on 1.2.d14, inside the band again in 1841 and 1846; over a third of it is Qing's",
+   "ruled": "the user, 2026-12-20, BALANCE_FRAMEWORK 10.167 item 7 (F363). Applies again when S5 is lifted"
   },
   {
    "id": "S3",
@@ -27,6 +36,14 @@
    "limit": 0.8,
    "why": "Japan's tools, 1836-45: about 3,200 pounds a week at base prices, 1.4% of its market's buy orders; short in a median 0.55 of the readings on 1.2.d15 and up to 0.8 in a run",
    "ruled": "the user, 2026-12-22: \"Tools accepted.\" (BALANCE_FRAMEWORK 10.170)"
+  },
+  {
+   "id": "S5",
+   "measure": "(a)",
+   "item": null,
+   "kind": "ignored",
+   "why": "the check stays, its trips do not count for now: +5.1% in 1837 on 1.2.d15",
+   "ruled": "the user, 2026-12-22: \"Restore the 1836 check, but ignore it tripping for now.\" (BALANCE_FRAMEWORK 10.170 item 3)"
   }
  ]
 }

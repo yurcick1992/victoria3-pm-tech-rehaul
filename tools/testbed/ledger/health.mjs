@@ -76,7 +76,8 @@ const sectorOf = k => {
 // tag by tag: which of them survives is chance. Chinese = the tag's defined primary cultures hold one of heritage_han or heritage_manchu
 // (game files), so Qing is left out.
 // The map is read by AGGREGATES (the user, 2026-12-22, §10.170): no single country is likely to exist in 1936, so none trips by its absence but, at
-// most, one of the five great powers of 1836 (H42; Prussia lives on as the North German Federation or Germany). H44 (Germany and Italy) is retired.
+// most, one of the five great powers of 1836 (H42; Prussia lives on as the North German Federation or Germany). The unifications (H44) are the
+// other exception (the user, the same day): not mandated, but one that forms in too few of an arm's RUNS is weird.
 const POWERS_1836 = { 'Great Britain': ['GBR'], France: ['FRA'], Russia: ['RUS'], Austria: ['AUS'], 'Prussia or its successor': ['PRU', 'NGF', 'GER'] };
 const CHINESE = (() => {
   const C = path.join(GAME, 'common'); const strip = x => x.replace(/^\uFEFF/, '').replace(/#.*/g, '');
@@ -317,6 +318,9 @@ const METRICS = [
   M('H42', 'the five great powers of 1836 still exist', { years: [1886, 1936], each: y => Object.fromEntries(Object.entries(POWERS_1836).map(([n, t]) => [n, t.some(k => k in y.tags) ? 1 : 0])), rule: 'absent', min: 1, floorMed: 1 }),
   M('H45', 'countries unrecognized in 1836 still independent (not Chinese)', { years: [1936], get: y => y.unrec?.n, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 1 }),
   M('H46', 'their combined share of world GDP (%; not Chinese)', { years: [1886, 1936], get: y => y.unrec ? 100 * y.unrec.gdp / y.gdp : null, rule: 'ratio', lo: 1 / 3, hi: 3, sep: true, need: 2 }),   // £ → share of the world (2026-12-22); vanilla's own runs spread widely
+  // the share of the arm's runs in which the country exists at any decade reading. Germany and Italy: under half is weird (the user, 2026-12-22, whatever
+  // vanilla does: its eight 1.15.3 runs form them in 5 and 3); Scandinavia: much lower expectations, only never (Claude's reading). Judged from 4 runs up
+  M('H44', 'unifications formed, share of the runs', { special: 'formed', minRuns: 4, items: { Germany: ['GER', 0.5], Italy: ['ITA', 0.5], Scandinavia: ['SCA', 0.1] } }),
   M('H43', 'wars started per century', { run: p => p.events?.wars, rule: 'ratio1', lo: 0.5, hi: 2, sep: true }),
   // ---- technology
   M('H50', 'technologies anyone holds by 1936', { years: [1936], each: y => y.techs ? Object.fromEntries(y.techs.map(t => [t, 1])) : null, rule: 'absent', min: 1, floorMed: 1, missingIsZero: true }),
@@ -361,6 +365,7 @@ function evaluate(arm, ref, applyRulings = false) {
     if (ONLY && !ONLY.includes(m.id)) continue;
     if (m.special === 'errors') { out.push(...errorRows(m, arm, ref)); continue; }
     if (m.special === 'dams') { out.push(...damRows(m, arm)); continue; }
+    if (m.special === 'formed') { out.push(...formedRows(m, arm, ref)); continue; }
     if (m.run) { const j = judge(m.rule === 'ratio1' ? { ...m, rule: 'ratio' } : m, arm.map(m.run), ref.map(m.run)); out.push({ m, item: null, years: { all: j }, bad: !!j.bad }); continue; }
     if (m.rule === 'absent') {
       for (const Y of m.years) {
@@ -431,6 +436,12 @@ function damRows(m, arm) {
   const tot = runs.reduce((a, [, n]) => a + n, 0);
   return tot || SHOW_ALL ? [{ m, item: runs.map(([r, n]) => r.split('/')[1] + ' ' + n).join(', '), years: { run: { am: tot, rm: 0, rmin: 0, rmax: 0, bad: tot > 0 } }, bad: tot > 0 }] : [];
 }
+// H44: in how many runs each unification formed; tripped when the share is UNDER its line. An arm under `minRuns` is printed, never judged
+function formedRows(m, arm, ref) {
+  const n = (ps, tag) => ps.filter(p => Object.values(p.years).some(y => tag in y.tags)).length;
+  return Object.entries(m.items).map(([item, [tag, lo]]) => { const a = n(arm, tag), bad = arm.length >= m.minRuns && a / arm.length < lo;
+    return { m, item, years: { century: { formed: a, of: arm.length, refFormed: n(ref, tag), refOf: ref.length, lo, judged: arm.length >= m.minRuns, bad } }, bad }; }).filter(r => r.bad || SHOW_ALL);
+}
 function show(rows, label) {
   const bad = rows.filter(r => r.bad);
   console.log(`\n=== ${label}: ${bad.length ? bad.length + ' VIOLATION(S)' : 'no violation'} in ${METRICS.filter(m => !ONLY || ONLY.includes(m.id)).length} metrics${SHOW_ALL ? ' (every check printed)' : ''}`);
@@ -438,6 +449,7 @@ function show(rows, label) {
     const ys = Object.entries(r.years).map(([Y, j]) => {
       if (j.na) return `${Y} n/a`;
       const tag = j.bad ? '✖' : j.immaterial ? '·' : ' ';
+      if ('formed' in j) return `${Y}${tag} formed in ${j.formed} of ${j.of} runs (line: ${j.lo * 100}% of them; vanilla ${j.refFormed} of ${j.refOf})${j.judged ? '' : ' — too few runs to judge'}`;
       if ('rp' in j) return `${Y}${tag} vanilla in ${(100 * j.rp).toFixed(0)}% of runs (median ${fmt(j.rm)}), this arm in ${(100 * j.ap).toFixed(0)}% (median ${fmt(j.am)})`;
       if ('q' in j) return `${Y}${tag} ${fmt(j.am)} / ${fmt(j.rm)} = ${j.q.toFixed(2)} [vanilla ${fmt(j.rmin)}–${fmt(j.rmax)}]`;
       if ('d' in j) return `${Y}${tag} ${fmt(j.am)} − ${fmt(j.rm)} = ${j.d >= 0 ? '+' : ''}${j.d.toFixed(1)} [vanilla ${fmt(j.rmin)}–${fmt(j.rmax)}]`;
