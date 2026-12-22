@@ -1,0 +1,83 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d16-n3",
+  "_why": "1.2.d16 (BALANCE_FRAMEWORK 10.171): the canon 1.2.d15 with two changes meant to push the old factories (t0, t1) out by making the new ones cheaper rather than by cooling. (1) Cost slope C 2.2 -> 1.9 with cost1 2.1 kept: t1 unchanged, t2 -14%, t3 -25%, t0 and the crafts +16% (crafts 57 -> 66), merge hosts by their midpoints. (2) Inputs x 1.1 on the t0 and t1 rungs of textile, furniture, glass, tooling, motor, arms, artillery and munition (make_ab_config --in-low; the crafts are not on the ladder and do not move). By field diff against 1.2.d15 nothing else but derived figures and records. The user, 2026-12-22, withdrew the cooling of 10.170 item 6 (\"a slight heating up is preferable (around 10-15 points compared to vanilla)\") and on the advice: \"Go both, n=3\". Fixed n = 3, every run played, no stop watcher. No vanilla arm, so play time is directional only.",
+  "_arms": "d16 = {kind: config, config: config/mod_config.1.2.d16.json} (sha256 265b1cb3014108d2, tree twin 097027ed1900e7c6); references: the canon 1.2.d15 (20261220_221317_g1153-1.2.d15-n10, n = 4), vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8)",
+  "_comparison": "First the aim: the leaders' t0 and t1 factory workers and levels by decade, crafts and art academy apart, levels added and cut after 1900 and by whom (t1pass/), old plants' profit, the backward-industry test, T3; industry price LEVELS beside the 1935 / 1900 ratio (F368). Then the whole: world GDP, U*, the hoard and the barrier, the register, misplaced capital with --mod-map, red flags, the 1836 start and build health.",
+  "_predictions": {
+    "_basis": "Static undercutting model on 1.2.d15's four runs (F368: wages, input prices and AI choices held) and the corpus elasticities of cost and inputs; direction argued, size weak.",
+    "world_gdp_end": "0.93-1.08 x vanilla 1.15.3 on the median (1.2.d15 0.87), single runs 0.80-1.25; the gain after 1880, none before 1866",
+    "barrier": "0-1 of 3 past it; a leader above 0.5 GDP in 1935-36 in at least one run",
+    "old_plants": "the leaders' t0 + t1 factory workers in 1936 2.0-3.5M (1.2.d15 4.4M), falling from about 1910 instead of growing; textile and tools shrink most, furniture and glass least; t0 below t1 in the relative fall",
+    "new_plants": "t3 24-32% of the tiered manufacturing workers (1.2.d15 19.1%)",
+    "prices": "industry price level in 1935 1.03-1.12 of base (1.2.d15 1.16); 1935 / 1900 0.85-0.90, the 0.75 aim missed again",
+    "ustar": "the world 59-63% in 1913 and 40-46% at the end",
+    "misplaced_capital": "24-28% on the book's own map (1.2.d15 26.2%)",
+    "start": "1836 trips as on 1.2.d15; at most one new shortage from the +10%"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "3 x 1836 -> 1936, about 2.6-3 h each with build and harvest, about 8-9 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d16": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d16.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d16",
+      "until": "1936.1.1"
+    }
+  ]
+}

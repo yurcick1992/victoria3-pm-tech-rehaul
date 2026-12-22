@@ -514,6 +514,7 @@ merges, research levers — each records its command in the book). Every book ca
   | `--in0 m` | input-value lift on the anchor rung, ladder anchored on it (canon 1.2) | |
   | `--in0-only` | lift the t0 rung alone; higher rungs keep the vanilla-anchored ladder | |
   | `--in0-for ind:m[,…]` | one industry's lift for its whole ladder; overrides `--in1-pop` | the allowed per-industry form, one number per industry (§10.101); recorded only when set |
+  | `--in-low ind,ind,…:m` | × m on the input value of the named industries' anchor and the rungs below it, on top of their lift; crafts do not move | §10.171 (`1.2.d16`: eight industries at 1.1); `make_book12 --in-low` passes it on; recorded as `_ab.in_low` only when set; L31 recomputes it |
   | `--in1-pop m` | anchor-and-below lift for industries whose output sits in a pop need (read from `common/pop_needs`) | canon 1.2; exclusive with the other lift rules |
   | `--in0-anchored m` | a separate lift for the anchored (slid) industries | needs `--anchor-for` |
   | `--in0-level m` | per-industry lift so every t0 lands on the same base margin | closed axis by ruling (§10.86.4); kept only to regenerate F139's book |

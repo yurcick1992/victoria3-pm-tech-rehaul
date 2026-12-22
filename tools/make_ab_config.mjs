@@ -247,6 +247,12 @@ const IN1_POP = (() => { const v = arg('--in1-pop', ''); if (v === '') return nu
 //   overkill … as few specific rulings as possible, and better to have a reduced in1 for an industry line than a very bespoke recipe for one rung").
 //   First use: motor:1 — the engine ladder unlifted (FINDINGS F232: the engine red flags). Recorded as `_ab.in0_for` ONLY WHEN SET, so every
 //   earlier book regenerates byte for byte; tools/lint_tier_eras.mjs (L31) reads it.
+// --in-low <ind,ind,…>:<mult> (user-ruled 2026-12-22, BALANCE_FRAMEWORK §10.171): the named industries' OLD rungs — the anchor and every rung below
+//   it (k <= 0) — take `mult` times the input value on top of whatever lift they carry; the rungs above are untouched. One multiplier for all of
+//   them, so it is a step in the ladder's shape and never a per-rung recipe. A craft rung is not on the A/B ladder (make_artisan_config replaces its
+//   recipe), so it does not move. Recorded as `_ab.in_low` ONLY WHEN SET, so every earlier book regenerates byte-identical; L31 recomputes it.
+const IN_LOW = (() => { const v = arg('--in-low', ''); if (v === '') return null; const m = /^([a-z_]+(?:,[a-z_]+)*):([0-9.]+)$/.exec(v);
+  if (!m || !(+m[2] > 0)) throw new Error('--in-low <ind,ind,…>:<mult > 0>'); return { mult: +m[2], industries: m[1].split(',') }; })();
 const IN0_FOR = (() => { const v = arg('--in0-for', ''); if (v === '') return null; const o = {};
   for (const p of v.split(',')) { const [id, m] = p.split(':'); if (!id || !(+m > 0)) throw new Error('--in0-for <industry>:<mult>[,…], mult > 0'); o[id] = +m; }
   return o; })();
@@ -430,7 +436,9 @@ for (const ind of cfg.industries) {
     if (IN_LADDER && k >= IN_LADDER.length) throw new Error(`--in-ladder: ${ind.id} reaches ladder index ${k} (e${e}), the ladder has ${IN_LADDER.length - 1} multipliers above era 0`);
     // --down-step: below the anchor, output and input value both ÷ s per step (the anchor's margin kept)
     const down = (DOWN_STEP != null && k < 0) ? Math.pow(DOWN_STEP, k) : null;
-    const Ve = I0 * lift * (TF ? TF.in[e] : down != null ? down : inMul(k));
+    const low = IN_LOW && k <= 0 && IN_LOW.industries.includes(ind.id) ? IN_LOW.mult : 1;   // --in-low: the old rungs' dearer inputs (§10.171)
+    if (low !== 1 && TF) throw new Error(`--in-low ${ind.id}: --tiers-for already decides this industry's inputs; give one`);
+    const Ve = I0 * lift * low * (TF ? TF.in[e] : down != null ? down : inMul(k));
     const inputs = {};
     for (const [g, q] of Object.entries(mixRec.in)) { const share = q * (PRICE[g] || 0) / mixVal; const qty = r1(share * Ve / PRICE[g]); if (qty > 0) inputs[g] = qty; }
     const Ai = A_FOR[ind.id] || A;   // this industry's own output ratio (--A-for), else the book's A
@@ -504,6 +512,9 @@ cfg._ab.in1_pop_industries = IN1_POP != null ? IN1_POP_INDUSTRIES : null;
 cfg._ab.anchor_cost = ANCHOR_COST || null;
 if (COST1 != null) cfg._ab.cost1 = COST1;
 cfg._ab.anchor_for = Object.keys(ANCHOR_FOR).length ? ANCHOR_FOR : null;
+if (IN_LOW) { for (const id of IN_LOW.industries) { const i = cfg.industries.find(x => x.id === id && !x.disabled); if (!i) throw new Error(`--in-low: unknown or disabled industry ${id}`);
+  const o = ANCHOR_FOR && ANCHOR_FOR[id] != null ? +ANCHOR_FOR[id] : 0; if (!i.tiers.some(t => t.era <= o)) throw new Error(`--in-low ${id}: no rung at or below its anchor, so it would do nothing`); }
+  cfg._ab.in_low = IN_LOW; }
 if (IN0_FOR) { for (const id of Object.keys(IN0_FOR)) if (!cfg.industries.some(i => i.id === id && !i.disabled)) throw new Error(`--in0-for: unknown or disabled industry ${id}`); cfg._ab.in0_for = IN0_FOR; }
 if (MIX_SCALE) {
   const used = new Set(cfg.industries.flatMap(i => (i.tiers || []).map(t => t.vanilla_pm)).filter(Boolean));

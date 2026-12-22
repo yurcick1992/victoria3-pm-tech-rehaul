@@ -5,6 +5,7 @@
 //        [--A 2.2] [--craft-cost-div 50] [--deposit-cost-level 1] [--country-effects 1] [--pool-term 78]
 //        [--cost-ratio 2.0] [--cost1 1] [--ai-ladder 455,1000,2200,4840] [--pm-ai c] [--lighting d5] [--agri-cost 400]
 //        [--shipyard-ai 2000] [--port-weight 20000] [--sail-steam 1] [--economic-cost 1.2]
+//        [--in-low textile,furniture:1.1]
 //        [--plantation-cost 550] [--logging-cost 275] [--oil-cost 275]
 //
 // --plantation-cost, --logging-cost, --oil-cost <points> (BALANCE_FRAMEWORK §10.160.5, 2026-12-19; off by default, so every earlier book
@@ -124,6 +125,8 @@ if (!/^[0-9]+(,[0-9]+){3}$/.test(AI_LADDER)) throw new Error('--ai-ladder <t0,t1
 // --lift-for <ind>:<mult>[,…] (BALANCE_FRAMEWORK §10.168, ruled 2026-12-20): industries with an input lift of their own beside motor:1 (§10.101)
 // --merge-ai-own <ind>[,…] (§10.169, ruled 2026-12-20): merge hosts that keep their own rung's AI desire once the merged method's technology is held
 const LIFT_FOR = opt('--lift-for', ''), MERGE_AI_OWN = opt('--merge-ai-own', '');
+// --in-low <ind,ind,…>:<mult> (§10.171, ruled 2026-12-22): one more multiplier on the input value of the named industries' t0 and t1 rungs
+const IN_LOW = opt('--in-low', '');
 if (LIFT_FOR && !/^[a-z_]+:[0-9.]+(,[a-z_]+:[0-9.]+)*$/.test(LIFT_FOR)) throw new Error('--lift-for <industry>:<mult>[,…]');
 if (/(^|,)motor:/.test(LIFT_FOR)) throw new Error('--lift-for: motor:1 is always set (§10.124 item 5)');
 const C_SET = +C_STEP !== 2, COST1_SET = +COST1 !== 1, AI_SET = AI_LADDER !== '455,1000,2200,4840';
@@ -165,7 +168,7 @@ const T4 = `${P}-tier4`;
 run(['tools/make_tier4_config.mjs', '--insert', 'motor'], { TIER4_SUFFIX: T4 });
 run(['tools/make_tier4_techs.mjs', ...(TECH_PASS ? ['--prereq-swap', 'pumping-engines'] : [])], { TIER4_SUFFIX: T4 });
 run(['tools/make_ab_config.mjs', '--base', `config/mod_config.${T4}.json`, '--A', A_STEP, '--B', '1.64', '--in0', '1.2', '--cost-ratio', C_STEP, ...(COST1_SET ? ['--cost1', COST1] : []),
-  '--in0-for', 'motor:1' + (LIFT_FOR ? ',' + LIFT_FOR : ''), '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', AI_LADDER, '--ai-defines',
+  '--in0-for', 'motor:1' + (LIFT_FOR ? ',' + LIFT_FOR : ''), ...(IN_LOW ? ['--in-low', IN_LOW] : []), '--divisor', '0.000125', '--anchor-cost', '--ai-ladder', AI_LADDER, '--ai-defines',
   'MONEY_SPENDING_CONSTRUCTION_TOO_LARGE_INVESTMENT_POOL_FACTOR=0.95,MONEY_SPENDING_CONSTRUCTION_CRITICAL_THRESHOLD=1.0,MONEY_SPENDING_CONSTRUCTION_EXCESSIVE_THRESHOLD=2.0,CONSTRUCTION_MAX_NUM_PRODUCTION_BUILDING_CONSTRUCTIONS_SCALED=0.1,PRODUCTION_BUILDING_LONG_CONSTRUCTION_TIME_THRESHOLD=160,PRODUCTION_BUILDING_VERY_LONG_CONSTRUCTION_TIME_THRESHOLD=240',
   '--bar-months', '24', '--anchor-for', 'food:1,textile:1,furniture:1,glass:1,tooling:1,paper:1,fertilizer:1,explosives:1,steel:1,motor:1,automotive:1,arms:1,artillery:1,munition:1,synthetics:1,electrics:1,art_academy:1',
   '--down-step', '1.5', '--in1-pop', '1.2', '--mix-scale', 'pm_electric_engines:electricity:0.25,pm_diesel_engines:oil:0.25', '--suffix', `${P}-ab`,
@@ -396,6 +399,7 @@ run(['tools/make_deposit_config.mjs', '--base', b('il'), '--suffix', `${P}-dep`,
       ...(PLANT_COST ? { [`the nine plantations at ${PLANT_COST} points`]: '§10.160.5' } : {}), ...(ECON === 1 && LOG_COST ? { [`logging and rubber at ${LOG_COST} points`]: '§10.160.5' } : {}), ...(OIL_COST ? { [`oil at ${OIL_COST} points`]: '§10.160.5' } : {}),
       ...(COST1_SET ? { [`cost1 ${COST1} (every manufacturing rung; crafts through their divisor)`]: +COST1 === 1.2 ? '§10.137 (ruled 2026-11-25), §10.101.2' : +COST1 === 2.25 ? '§10.160 (decided 2026-12-18), §10.101.2' : +COST1 === 2.1 ? '§10.160.5, §10.101.2' : '§10.139.2 (ruled 2026-11-27), §10.137, §10.101.2' } : {}),
       ...(SHIPYARD_AI ? { [`the shipyard's AI base desire ${SHIPYARD_AI} (vanilla_value_overrides)`]: SHIPYARD_AI === 2000 ? '§10.141 (ruled 2026-11-29)' : '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08); §10.141' } : {}),
+      ...(IN_LOW ? { [`old rungs' inputs: ${IN_LOW}`]: '§10.171 (ruled 2026-12-22)' } : {}),
       ...(LIFT_FOR ? { [`input lifts of their own: ${LIFT_FOR}`]: '§10.168 (ruled 2026-12-20)' } : {}),
       ...(MERGE_AI_OWN ? { [`merge hosts on their own rung's AI desire throughout: ${MERGE_AI_OWN}`]: '§10.169 (ruled 2026-12-20)' } : {}),
       ...(PORT_WEIGHT ? { [`pm_ai_value ${PORT_WEIGHT} on the industrial and modern ports`]: SAIL_STEAM === '1' ? '§10.144 (mod 1.1.3), carried into the 1.2 book (the user, 2026-12-08)' : 'a test arm, the user 2026-12-06 (not ruled)' } : {}),

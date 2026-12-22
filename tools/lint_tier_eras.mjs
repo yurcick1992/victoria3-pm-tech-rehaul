@@ -243,8 +243,10 @@ for (const ind of cfg.industries || []) {
     // ⭐ --in0-for (2026-10-13, §10.101): the named industry's whole ladder carries its own lift (motor:1 — the engines unlifted)
     const forI = AB.in0_for && AB.in0_for[ind.id] != null ? +AB.in0_for[ind.id] : null;
     const liftI = forI != null ? forI : popLow ? +AB.in1_pop : perInd && perInd[ind.id] != null ? +perInd[ind.id] : ((AB.in0_anchored != null && aEra != null) ? +AB.in0_anchored : lift);
-    const wantIn = I0 * (in0only ? (k === 0 ? liftI : 1) : liftI) * (down != null ? down : inMul(k)); const gotIn = val(t.inputs);
-    if (Math.abs(gotIn - wantIn) > 0.03 * wantIn + 1) faults.push(`${ind.id} e${e}: input value £${gotIn.toFixed(0)}, the era rule says £${wantIn.toFixed(0)} (vanilla £${I0.toFixed(0)} × ${liftI}${forI != null ? ' (--in0-for)' : popLow ? ' (--in1-pop)' : ''} × ${down != null ? AB.down_step + '^' + k + ' (--down-step)' : inL ? inMul(k).toFixed(3) + ' at ladder index ' + k : B + '^' + k})`);
+    // ⭐ --in-low (2026-12-22, §10.171): the named industries' anchor and the rungs below it take one more multiplier on their input value
+    const low = AB.in_low && k <= 0 && AB.in_low.industries.includes(ind.id) ? +AB.in_low.mult : 1;
+    const wantIn = low * I0 * (in0only ? (k === 0 ? liftI : 1) : liftI) * (down != null ? down : inMul(k)); const gotIn = val(t.inputs);
+    if (Math.abs(gotIn - wantIn) > 0.03 * wantIn + 1) faults.push(`${ind.id} e${e}: input value £${gotIn.toFixed(0)}, the era rule says £${wantIn.toFixed(0)} (vanilla £${I0.toFixed(0)} × ${liftI}${forI != null ? ' (--in0-for)' : popLow ? ' (--in1-pop)' : ''}${low !== 1 ? ' × ' + low + ' (--in-low)' : ''} × ${down != null ? AB.down_step + '^' + k + ' (--down-step)' : inL ? inMul(k).toFixed(3) + ' at ladder index ' + k : B + '^' + k})`);
     // ⭐ --mix-scale (the quarter, §10.116 ruling 3): a scaled good's share of the rung's input value is the scaled mix's share, not vanilla's
     if (AB.mix_scale && t.vanilla_pm && AB.mix_scale[t.vanilla_pm]) {
       const q = vanillaRec(t.vanilla_pm), sc = AB.mix_scale[t.vanilla_pm];
