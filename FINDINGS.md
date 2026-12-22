@@ -514,6 +514,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F366 | does the shortage of fertilizer and explosives hurt the farms and the mines? On `1.2.d15` and `1.2.d13` against vanilla 1.15.3: no. The mines run the explosives methods as often as vanilla's; the crop farms lose 2–7% of their output net of the fertilizer saved, 0.1–0.2% of world GDP, grain stays at 0.94–1.03 of base and a farm level earns what vanilla's does; the leaders' farms lose most, about 18% net in 1906 (2026-12-22; read on existing sessions) | MEASURED; accepted without a fix (§10.170) |
 | F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
 | F368 | why competition does not push the old factories out on `1.2.d15`: in most industries a new t2 plant needs a higher price to repay than the price at which a t1 plant stops earning, about half of it being the building's cost; over eleven 1.2 books dearer construction goes with dearer industry goods and more old plants (1.0M low-rung workers at `cost1` 1, 3.5–4.9M at 1.8–2.25); electricity does not explain the late t1 engine works (2026-12-22; read on existing sessions) | MEASURED (static); the cause likely, not proven; led to §10.171 |
+| F369 | `1.2.d16` (cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries), three centuries: the leaders' old factory workers in 1936 2.9M (14% of the tiered) against `1.2.d15`'s 4.4M (23%); world GDP 1.11× (1.11 / 1.00 / 1.14), the gain after 1916; none past the barrier, no hoard; in every run one country builds old engine, glass or textile plants again after 1930 beside t2 plants that earn 3–5 times as much per point; t3 small-arms works flood the world (4.9× vanilla's) because their inputs cost less than the 25% price floor (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3) | MEASURED |
 
 ---
 
@@ -30912,3 +30913,80 @@ The × 1.1 alone puts at most 5% of either tier at a loss up to 1930; in 1935 12
 **Confidence.** §1 and §3: directional; static, average plants, realised prices held. §2: the association is clear, the cause is not: from `1.2.d4` the method AI differs, from `1.2.d8d` Kuromi's AI, from `1.2.d10` the research, and the AI values in the last two. §4: read in 1936, not when the works were built.
 
 **What it does NOT say.** That cheaper new plants will empty the old ones: `1.2.d16`'s runs test it. Anything about crafts.
+---
+
+## F369 — `1.2.d16`, THREE CENTURIES: THE LEADERS' OLD FACTORIES FALL BY A THIRD, WORLD GDP OVERSHOOTS TO 1.11×, AND ONE COUNTRY A RUN BUILDS OLD PLANTS AGAIN AFTER 1930 (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3)
+
+**Setup.** `1.2.d16` (`265b1cb3`, §10.171): the canon `1.2.d15` with cost slope C 2.2 → 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries. Game 1.15.3, 1836 → 1936.1.1, a fixed n = 3, all usable, no crash, no resume. Against vanilla 1.15.3 (`20261207_120618_g1153-vanilla8`, n = 8) and `1.2.d15` (F364, n = 4). Ledger: claude.ai/artifact/A56DpeKjX9nEhcoodCP5RG; scripts in the session's `reading/`.
+
+**1. The register.** "Consensus" is the ruled reading (the two runs closest on world GDP, 1 and 3); "all" the median of the three.
+
+| | run 1 | run 2 | run 3 | consensus | all | `1.2.d15` | vanilla | aim |
+|---|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla | 1.11 | 1.00 | 1.14 | 1.12 | 1.11 | 0.87 | 1 | 0.90–1.00 |
+| U\* world, 1913 · end | 61.1 · 43.4 | 62.9 · 46.6 | 61.5 · 46.1 | 61.3 · 44.7 | 61.5 · 46.1 | 62.8 · 47.4 | 53.2 · 36.6 | 60 · 50 |
+| U\* the USA | 34.8 · 11.4 | 23.3 · 4.8 | 32.3 · 6.5 | 33.6 · 8.9 | 32.3 · 6.5 | 24.5 · 11.1 | 28.4 · 2.1 | 25 · 15 |
+| U\* Britain | 13.7 · 13.2 | 31.1 · 12.2 | 27.5 · 2.2 | 20.6 · 7.7 | 27.5 · 12.2 | 24.5 · 8.9 | 15.5 · 2.0 | 10 · 5 |
+| U\* Germany (Prussia in runs 1, 2) | 57.2 · 46.5 | 42.6 · 19.3 | 34.0 · 1.4 | 45.6 · 24.0 | 42.6 · 19.3 | 55.6 · 45.4 | 50.4 · 10.5 | 20 · 20 |
+| industry prices 1935 ÷ 1900 | 0.85 | 0.87 | 0.86 | 0.86 | 0.86 | 0.88 | 0.94 | ≤ 0.75 |
+| t3's share of the tiered workers, % | 29.0 | 22.4 | 23.1 | 26.0 | 23.1 | 19.1 | – | more |
+| old plants kept over a decade, % | 114.3 | 85.4 | 112.7 | 113.5 | 112.7 | 99.5 | 126 | < 100 |
+| loss | 12.54 | 13.01 | 12.64 | 11.41 | 13.46 | 12.61 | – | – |
+
+- **No run is past the barrier** (the worst ten-year pool ÷ GDP 0.10), no member above half its GDP, the shortlist's hoard above half its GDP 0.
+- **World GDP by decade** (consensus, beside `1.2.d15`): 1846 0.97 / 0.99, 1886 0.88 / 0.87, 1906 0.84 / 0.81, 1916 0.85 / 0.81, 1926 0.92 / 0.85, 1936 1.16 / 0.89. The heat arrives after 1916, most of it after 1926. GDP at base prices ends at 1.01–1.02×.
+- **Misplaced capital** over the century 27.4% (VALID; runs 27, 28, 27), `1.2.d15` 26.2%. New plants below the best tier their owner runs: 28.7% against 37.2%.
+- **Red flags** 289 problem market-years against vanilla's 159.5 and `1.2.d15`'s 272.5; paper in Japan and Russia, explosives in Russia.
+
+**2. The old factories.** The leaders' t0 and t1 factory workers, millions and share of their tiered workers (crafts and art academies left out).
+
+| | 1880 | 1900 | 1910 | 1920 | 1930 | 1936 |
+|---|---|---|---|---|---|---|
+| run 1 | 2.46 (62%) | 2.72 (40%) | 3.04 (33%) | 2.15 (17%) | 2.10 (12%) | 2.89 (14%) |
+| run 2 | 2.87 (65%) | 3.01 (43%) | 2.93 (31%) | 3.10 (23%) | 3.34 (16%) | 3.81 (15%) |
+| run 3 | 2.30 (53%) | 3.00 (39%) | 3.34 (31%) | 2.78 (18%) | 1.96 (9%) | 2.60 (10%) |
+| median | 2.46 | 3.00 (40%) | 3.04 (31%) | 2.78 (18%) | 2.10 (12%) | 2.89 (14%) |
+| `1.2.d15`, median of 4 | 2.74 | 3.60 (49%) | 3.97 (43%) | 4.31 (36%) | 4.52 (28%) | 4.40 (23%) |
+
+`1.2.d15`'s runs end at 3.2, 4.4, 4.4 and 5.6M, so run 2 lies inside their range. World: 7.85, 8.07 and 6.16M (15–21%) against 8.59–11.32M (27–32%).
+
+**Levels built and cut, 1900–1936, the leaders (medians):**
+
+| | 1900 | added | of them by owners holding a t2 technology | cut | 1936 |
+|---|---|---|---|---|---|
+| t1, `1.2.d16` | 419 | 837 | 707 (84%) | 471 | 782 |
+| t1, `1.2.d15` | 522 | 695 | 85% | 335 | 884 |
+| t0, `1.2.d16` | 278 | 308 | 264 | 345 | 274 |
+| t0, `1.2.d15` | 300 | 296 | – | 316 | 331 |
+
+The book closes more old plants (t1 +41%) and does not stop new ones being built (t1 +20%).
+
+**3. The growth after 1930** is, for the most part, new building of one or two old plant types in one country that already runs the newer ones. Levels 1926 → 1936, and the profit of a staffed level in 1936 (£ thousand a year):
+
+| | old plant | levels | a level earns | the t2 plant beside it | t2 ÷ old | cost, points |
+|---|---|---|---|---|---|---|
+| run 1, France | engines t1 | 25 → 181 (172 company-owned, 87 staffed) | 29 | 219 | 7.6 | 1,680 against 3,192 |
+| run 1, France | engines t0 | 15 → 76 | 17 | 219 | 13 | 884 |
+| run 2, Britain | glass t1 | 26 → 97 (none company-owned) | 40 | 248 (t3 654) | 6.2 | 1,260 against 2,394 |
+| run 2, Britain | engines t0 | 56 → 126 | 21 | 262 | 12 | 884 against 3,192 |
+| run 3, France | textile t1 | 81 → 233 (all company-owned) | 18 | 180 | 9.8 | 1,260 against 2,394 |
+
+Per construction point t2 earns 3.2 to 5.2 times the old t1 plant, and 3.4 to 3.6 times the old t0. So the choice follows neither profit nor a missing technology, and F368 §4 had left electricity unlikely. **Why the AI and its companies build them is not established.**
+
+**4. The small-arms glut.** Build health's one violation (H10): the world's small arms at 4.29× vanilla's in 1926 and 4.85× in 1936.
+- **Where:** run 1, France, 1.57M workers in 1936, 341 levels of t3 bolt-action works (311 company-owned); run 3, the USA, 1.53M, 363 levels (362 company-owned); run 2 only 0.38M in the USA. `1.2.d15`'s run 3 had it too (the USA, 0.88M).
+- **The price is at or near the floor:** £15.00 in the American market in 1930–35, 25% of base, with 184.6k a week on sale against 69.9k bought; £17–20 in the French.
+- **The works still pay there:** £43–130 thousand a level a year in run 1 and £64–291 thousand in run 3, 1926–36.
+- **The mechanism:** the rung's inputs are worth 21.4% of its output at base prices, and the engine never lets a price fall under 25%. No glut can push the output's value under the inputs' as long as those cost no more than base. The ratio is the same in `1.2.d15`; C 1.9 cut the works' cost from 6,098 to 4,549 points, which likely makes the glut more frequent (3 runs against 4 do not show it).
+- **It does not explain the world GDP:** its value added is about £50M in run 1 and £92M in run 3, 1–2% of the world's.
+- Other rungs under the floor: automotive t3 (0.195, but cars sell at 1.36–1.49 of base), the art academy's t3 (0.219), the t0 sulfur mine (0.20).
+
+**5. The 1836 start: two trips.** Iron short in the Qing market in 9, 9 and 8 of ten yearly readings, over the accepted 0.8 (`1.2.d15` 8, 8, 10, 6). Wood short in the Persian market in 5, 3 and 6 of ten (`1.2.d15` 2, 3, 1, 1; vanilla 0.1–0.3), £8,817 a week, 11% of that market's buy orders.
+
+**6. The map.** Germany forms only in run 3 (1855, with Austria's lands). The Company's India survives run 3 and is gone by 1903–04 in the others. China breaks up in run 2. The largest economies in 1936, £M: run 1 France 851, Britain 801, the USA 653; run 2 Britain 1,343, the USA 613, Prussia 318; run 3 the USA 801, Britain 755, France 567. France's median on `1.2.d15` is 198, so its boom came in two runs of three.
+
+**The predictions** (schedule): world GDP 0.93–1.08× MISSED, high; old workers 2.0–3.5M in 1936 met (2.9M), the steady fall from 1910 not; t3 24–32% met on the consensus, missed on all three (23.1); the 1935 price level 1.03–1.12 met (1.12); U\* of the world 40–46% met; no run past the barrier met; a leader above half its GDP missed (none); misplaced capital 24–28% met.
+
+**Confidence.** The direction of §1's world GDP and §2's shares: likely (all three runs at or above 1.00 against `1.2.d15`'s 0.75–1.04); the sizes directional at n = 3 against 4. §3 and §4: counted; §4's price-floor mechanism is arithmetic, its part in the AI's choice an inference. Play time ran without a vanilla beside it (×0.98), directional only.
+
+**What it does NOT say.** Which of the two changes did what: they came in together. That competition pushes old plants out in one market: the in-market reading (112.7–113.5% kept) is no better than `1.2.d15`'s (99.5%). That the heat would hold at a lower C or a dearer building.
