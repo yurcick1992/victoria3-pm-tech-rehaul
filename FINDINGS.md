@@ -513,6 +513,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F365 | `1.2.d14.1` (`1.2.d14` with the paper and fertilizer lifts, without the AI-value pass: the control for `1.2.d15`), six centuries: misplaced capital 33.1% against `1.2.d15`'s 25.0% and `1.2.d13`'s 26.8% (VALID): the pass cuts about 8 points against its own control; world GDP 0.73× (0.61–1.01), the gap opening in 1896–1916; tier 3 chosen as often as under the pass; the late crafts and old t1 textile mills of Britain and France are the pass's (without it the old mills shrink to 56 staffed levels by 1936); fertilizer plants earlier and more without the pass; 8 build-health violations (2026-12-22; session `20261221_095625_g1153-1.2.d14.1-n6`, n = 6) | MEASURED |
 | F366 | does the shortage of fertilizer and explosives hurt the farms and the mines? On `1.2.d15` and `1.2.d13` against vanilla 1.15.3: no. The mines run the explosives methods as often as vanilla's; the crop farms lose 2–7% of their output net of the fertilizer saved, 0.1–0.2% of world GDP, grain stays at 0.94–1.03 of base and a farm level earns what vanilla's does; the leaders' farms lose most, about 18% net in 1906 (2026-12-22; read on existing sessions) | MEASURED; accepted without a fix (§10.170) |
 | F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
+| F368 | why competition does not push the old factories out on `1.2.d15`: in most industries a new t2 plant needs a higher price to repay than the price at which a t1 plant stops earning, about half of it being the building's cost; over eleven 1.2 books dearer construction goes with dearer industry goods and more old plants (1.0M low-rung workers at `cost1` 1, 3.5–4.9M at 1.8–2.25); electricity does not explain the late t1 engine works (2026-12-22; read on existing sessions) | MEASURED (static); the cause likely, not proven; led to §10.171 |
 
 ---
 
@@ -30855,3 +30856,59 @@ No recipe lever is selective in time: what empties t1 in 1936 empties nearly as 
 - **T0 shrinks in the leaders after 1926; in the world it falls from 3.49M to 2.93M workers,** while t1 still grows (6.06M → 6.79M).
 - **The AI-value pass did not cut the building of either.** The leaders add 296 t0 and 695 t1 levels with it, 294 and 618 without it (`1.2.d14.1`), although it halved both tiers' AI values. Directional (n = 4 against 6).
 - **T0 is nearer the edge than t1:** a 10% price fall puts 12–34% of its workers in losing plants, against 2–8% of t1's.
+
+## F368 — WHY COMPETITION DOES NOT PUSH THE OLD FACTORIES OUT ON `1.2.d15`: A NEW T2 PLANT NEEDS A HIGHER PRICE THAN THE ONE THAT STOPS A T1 PLANT; DEARER CONSTRUCTION GOES WITH MORE OLD PLANTS ACROSS THE 1.2 BOOKS (2026-12-22; read on `20261220_221317_g1153-1.2.d15-n10` n = 4 and on eleven 1.2 books' sessions; no new run)
+
+**Why.** The user wants the early factories to die out under pressure (§10.171). F367 showed that they are profitable; this asks why the newer rungs do not take that profit away. Scripts and data: the session's `t1pass/f368/` (their paths point at a scratch folder).
+
+**1. Two prices.** The *stop price* is the output price at which a rung's profit is 0; the *entry price* is the one at which a new plant repays in 12 years at £720 a point. Leaders, 1935, price ÷ base, wages and input prices as they are:
+
+| | market | t0 stops | t1 stops | t2 entry | t3 entry |
+|---|---|---|---|---|---|
+| textile | 0.80 | – | 0.64 | 0.75 | 0.87 |
+| furniture | 1.22 | – | 0.75 | 1.10 | – |
+| glass | 1.51 | – | 1.02 | 1.34 | 1.11 |
+| tools | 0.97 | – | 0.87 | 1.00 | 0.81 |
+| engines | 0.78 | 0.68 | 0.68 | 0.90 | – |
+| steel | 0.94 | 0.99 | 1.00 | 1.20 | 0.88 |
+| explosives | 1.16 | 1.05 | 1.03 | 1.18 | 0.96 |
+| arms | 0.72 | 0.63 | 0.57 | 0.74 | 0.58 |
+
+T2 undercuts a standing t1 plant almost nowhere, t3 in tools, steel and explosives and about in arms. The building is 46% of the entry price at t2 and 50% at t3.
+
+**2. Across the books.** Medians; low = the leaders' t0 and t1 factory workers in 1936, crafts and the art academy left out.
+
+| book | `cost1` | n | industry prices 1900 | 1935 | low, 1936 | of the tiered | world GDP 1936, £bn |
+|---|---|---|---|---|---|---|---|
+| `g1152-canon12` | 1 | 3 | 1.21 | 1.06 | 2.5M | 14% | 3.17 |
+| `g1152-canon12b` | 1 | 6 | 1.16 | 1.00 | 1.0M | 6% | 4.81 |
+| `1.2.d2.1` | 1 | 3 | 1.10 | 0.88 | 0.8M | 3% | 6.69 |
+| `1.2.d3` | 1.2 | 10 | 1.20 | 1.00 | 1.3M | 7% | 4.45 |
+| `1.2.d5.1` | 1.5 | 6 | 1.25 | 1.07 | 2.9M | 13% | 4.73 |
+| `1.2.d10` | 1.5 | 2 | 1.20 | 0.98 | 2.7M | 11% | 6.43 |
+| `1.2.d12` | 1.8 | 3 | 1.28 | 1.11 | 4.9M | 21% | 5.72 |
+| `1.2.d13` | 2.1 | 4 | 1.28 | 1.15 | 3.5M | 17% | 4.17 |
+| `1.2.d14.1` | 2.1 | 6 | 1.27 | 1.15 | 3.6M | 21% | 3.55 |
+| `1.2.d15` | 2.1 | 4 | 1.31 | 1.16 | 4.4M | 23% | 4.23 |
+| `1.2.d11` | 2.25 | 3 | 1.30 | 1.14 | 4.7M | 24% | 4.00 |
+
+C is 2.0 in the first three books and 2.2 after; A is 2.2 in the first and 2.35 after. World GDP does not explain the old plants (4.45–4.81bn with 1.0–1.3M, 5.72bn with 4.9M). F361's "cost does not move industry prices" holds for the 1935 ÷ 1900 ratio, not for the level.
+
+**3. Levers, by the share of the leaders' old levels whose stop price lies above the new plants' entry price** (15-year payback; 12-year in brackets; %):
+
+| | t0 1920 | t0 1935 | t1 1920 | t1 1935 |
+|---|---|---|---|---|
+| `1.2.d15` | 18 (12) | 34 (26) | 18 (5) | 25 (13) |
+| C 2.0 | 25 (14) | 37 (33) | 26 (9) | 36 (19) |
+| C 1.9 | 37 (18) | 37 (35) | 30 (10) | 49 (24) |
+| A 2.45 | 25 (15) | 37 (31) | 22 (9) | 29 (18) |
+| t0 and t1 inputs × 1.1, eight industries | 40 (18) | 44 (32) | 28 (10) | 40 (20) |
+| **C 1.9 and those inputs (`1.2.d16`)** | 51 (34) | 67 (35) | 40 (25) | 58 (36) |
+
+The × 1.1 alone puts at most 5% of either tier at a loss up to 1930; in 1935 12% of t0 and 3% of t1. Halving the t1 textile luxury line as well puts 12% of those mills at a loss in 1840 and 45% in 1900; engine works at × 1.2 lose money on 47–97% of their t0 levels in 1840–70.
+
+**4. Engine works and electricity** (the four 1936 saves). The leaders' t1 works stand almost entirely in states that make electricity (0–13% of the new t1 levels lack a power plant or a dam), about as much of it as the states with t2 works. A new t2 works earns £2,000–4,200 a week a level against a new t1's £560–1,100. The leaders' late t0 levels are nearly all expansions of works founded before 1900 (median 1846–1854); the t1 ones are new works founded about 1909–1925, mostly in states without a t2 works. Why the AI builds t1 there is not explained.
+
+**Confidence.** §1 and §3: directional; static, average plants, realised prices held. §2: the association is clear, the cause is not: from `1.2.d4` the method AI differs, from `1.2.d8d` Kuromi's AI, from `1.2.d10` the research, and the AI values in the last two. §4: read in 1936, not when the works were built.
+
+**What it does NOT say.** That cheaper new plants will empty the old ones: `1.2.d16`'s runs test it. Anything about crafts.

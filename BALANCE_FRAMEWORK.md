@@ -138,6 +138,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.168 | the small balance decisions after `1.2.d13`: paper's input lift 1.2 → 1.1 in the next book; fertilizer's 1.2 → 1.0; Qing's remaining AI handicaps left for 1.2; manufacturing's share of the top ten re-referenced, few companies accepted at 0.40×; the military-tree boost dropped; no single unrecognized country is a metric, they are read together (H45, H46) | in force; the two lifts built into `1.2.d15` |
 | 10.169 | the AI-value pass against misplaced capital, and the book `1.2.d15` (`8c962a26`, on `1.2.d14` with §10.168's two lifts): factories t0 200, t1 500; the textile, furniture and steel t2 hosts keep 2,420 throughout; plantations, logging, rubber, fishing and oil 2,500; first-rung mines 500; private investors weigh predicted profit double (1.5 → 3) and industrial goods half (4 → 2) | in force; the canon since 2026-12-22 (§10.170); its n = 10 stopped at 4 (2026-12-21); .1 the control `1.2.d14.1` (`c82acd94`, the lifts without the pass), measured by F365 (n = 6: misplaced capital 33.1% against the pass's 25.0%, world GDP 0.73×) |
 | 10.170 | `1.2.d15` canonised; no single country's existence is a trip (H42 the five great powers of 1836 only, aggregates H40, H45–H48; H44: Germany and Italy formed in at least half of the runs, Scandinavia in one of ten); the 1836 start's world GDP check stays, its trips ignored for now; Japan's tools and the shortage of fertilizer and explosives accepted; one more pass, to push t1 out late | in force; the canon since 2026-12-22, measured by F364; the pass planned in a session of its own (item 6), nothing approved |
+| 10.171 | the cooling of §10.170 item 6 withdrawn; the old factories are to be pushed out by cheaper new ones and a slight heating (world GDP up 10–15 points): the book `1.2.d16` on `1.2.d15`, cost slope C 2.2 → 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; a fixed n = 3 | in force; not canon; its n = 3 launched 2026-12-22 |
 
 ---
 
@@ -8222,3 +8223,19 @@ The user, on `1.2.d15`'s ledger and the low-tier charts: *"Remove 'Belgium exist
    - **The luxury line of the t1 textile mill halved.** The old mills live on it.
    - **Predictions:** t1 levels of the leaders in 1936 about a quarter fewer; the old textile mills shrinking from about 1890; world GDP a few points down from 0.87×, so under the 0.90 floor by more than today. The last is the pass's price, and only its direction is argued.
    - **Left out:** a t1 input rise of 20% (it empties t1 in 1886–1906 as much as in 1936 and puts steel under water) and a lower AI value alone (§10.169 already halved it, and t1 grew).
+
+---
+
+## 10.171 — The old factories pushed out by cheaper new ones: `1.2.d16` (user-ruled 2026-12-22)
+
+The user, taking up §10.170 item 6: *"advise on changing recipes so that early-game factories die out under pressure. I was mistaken, and no cooling is necessary. Rather, a slight heating up is preferable (around 10-15 points compared to vanilla)."* On Claude's advice (F368): *"Go both, n=3."*
+
+1. **The cooling is withdrawn,** and with it §10.170 item 6's proposal (t1 cost × 1.5, the t1 textile luxury line halved). Claude reads the 10–15 points as world GDP from 0.87× vanilla to about 0.97–1.02×; the user was told so and did not object.
+2. **Cost slope C 2.2 → 1.9,** `cost1` 2.1 kept: t1 unchanged, t2 −14%, t3 −25%, t0 +16%. On an 800-point industry 884 / 1,680 / 3,192 / 6,065 (were 764 / 1,680 / 3,696 / 8,131). By the same rule the crafts go from 57 to 66 points, and the merge hosts follow their midpoints (food and paper t1–2 1,869 → 1,737, fertilizer t0–1 1,133 → 1,219, furniture 4,111 → 3,300, steel 5,482 → 4,400).
+3. **Inputs × 1.1 on the t0 and t1 rungs** of textile, furniture, glass, tooling, motor, arms, artillery and munition. The crafts are not on the ladder and do not move, so t0 means motor, arms and artillery. Left out: steel and explosives (no margin to give), fertilizer (short already), food and paper (their t1 is a method of the t1–2 building).
+   **This departs from §10.101's one lift per industry for its whole ladder,** by this ruling: one multiplier, uniform over the industries named, for the anchor and the rungs below it. It is not a per-rung recipe.
+4. **Left as they are:** A 2.35, B 1.64, the AI desire ladder 200 / 500 / 2,420 / 5,856 (set at C 2.2, so t2 and t3 now carry a little more desire per point of cost), agriculture, the deposits.
+5. **§10.161's ratio** goes from 10.2 to 11.5 on the median by `labour_productivity.mjs --book` (the advice had said about 12.6); steel 26.3 and explosives 22.0 do not move.
+6. **The book:** `config/mod_config.1.2.d16.json`, sha256 `265b1cb3014108d2ab08`, tree twin `097027ed1900e7c68a24`; `1.2.d15`'s chain with `make_book12 --cost-ratio 1.9 --in-low textile,furniture,glass,tooling,motor,arms,artillery,munition:1.1`. The chain at `1.2.d15`'s settings reproduces `1.2.d15` but for records. Field diff against it: 45 building costs, the inputs of 13 recipes, their derived figures, records. Not canon.
+
+**Predictions** (in the schedule `g1153_d16_n3.json`): world GDP 0.93–1.08× on the median; the leaders' t0 and t1 factory workers in 1936 2.0–3.5M against 4.4M; t3 24–32% of the tiered workers; U\* of the world 40–46% at the end; industry prices in 1935 1.03–1.12 of base, the 1935 ÷ 1900 aim missed again.
