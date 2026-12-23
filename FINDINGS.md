@@ -514,9 +514,10 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F366 | does the shortage of fertilizer and explosives hurt the farms and the mines? On `1.2.d15` and `1.2.d13` against vanilla 1.15.3: no. The mines run the explosives methods as often as vanilla's; the crop farms lose 2–7% of their output net of the fertilizer saved, 0.1–0.2% of world GDP, grain stays at 0.94–1.03 of base and a farm level earns what vanilla's does; the leaders' farms lose most, about 18% net in 1906 (2026-12-22; read on existing sessions) | MEASURED; accepted without a fix (§10.170) |
 | F367 | what keeps tier 1 alive on `1.2.d15`: in 1936 only 1% of the leaders' t1 workers are in plants that lose money, and the main line alone pays the wages; 695 t1 levels were added in the leaders in 1900–1936 against 335 cut, 85% of them by countries already holding the t2 technology; textile's t1 are old mills living on their luxury line, engines' and furniture's mostly new building (2026-12-22; read on existing sessions) | MEASURED; the t1 pass proposed, not ruled |
 | F368 | why competition does not push the old factories out on `1.2.d15`: in most industries a new t2 plant needs a higher price to repay than the price at which a t1 plant stops earning, about half of it being the building's cost; over eleven 1.2 books dearer construction goes with dearer industry goods and more old plants (1.0M low-rung workers at `cost1` 1, 3.5–4.9M at 1.8–2.25); electricity does not explain the late t1 engine works (2026-12-22; read on existing sessions) | MEASURED (static); the cause likely, not proven; led to §10.171 |
-| F369 | `1.2.d16` (cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries), three centuries: the leaders' old factory workers in 1936 2.9M (14% of the tiered) against `1.2.d15`'s 4.4M (23%); world GDP 1.11× (1.11 / 1.00 / 1.14), the gain after 1916; none past the barrier, no hoard; in every run one country builds old engine, glass or textile plants again after 1930 beside t2 plants that earn 3–5 times as much per point; t3 small-arms works flood the world (4.9× vanilla's) because their inputs cost less than the 25% price floor (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3) | MEASURED |
+| F369 | `1.2.d16` (cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries), three centuries: the leaders' old factory workers in 1936 2.9M (14% of the tiered) against `1.2.d15`'s 4.4M (23%); world GDP 1.11× (1.11 / 1.00 / 1.14), the gain after 1916; none past the barrier, no hoard; in every run one country builds old engine, glass or textile plants again after 1930 beside t2 plants that earn 3–5 times as much per point; t3 small-arms works flood the world (4.9× vanilla's) because their inputs cost less than the 25% price floor (2026-12-22; session `20261222_135006_g1153-1.2.d16-n3`, n = 3) | MEASURED **World GDP corrected by F372 (n = 6: 0.94×)** |
 | F370 | why France and Britain build old plants: the AI forecasts about double revenue for an engine works that consumes its own engines, which our power lines created (§10.116; absent in vanilla, mod 1.1.3 and mostly `1.2.d6`, present from `1.2.d7`); engines are 45% of the old levels the leaders add after 1925; the rest (British glass, French textiles) is the investment AI's random roll (× 0.1–20) repeated over many levels, in every leader | in force; the fix (tools on the engine works' own lines) built as `1.2.d17` and confirmed by F371; not canon |
 | F371 | `1.2.d17` (the engine works' own power lines on tools, as vanilla) against `1.2.d16` on two 1936 saves played on for three years: the AI's forecast error for automated engine works falls from a median of 1.03 of a level's sales (37 of 43 orders over +0.5) to 0.08 (1 of 17), the other factories unchanged at 0.10; self-consumption is the trigger of F370's error | in force; engine probes, no economy read; `1.2.d17` not canon |
+| F372 | `1.2.d16` at six centuries (F369's three and three more, one build): world GDP 0.94× vanilla on the median (1.11 / 1.00 / 1.14 / 0.89 / 0.80 / 0.68), on the aim and not distinguishable from `1.2.d15`'s 0.87×, so F369's overshoot does not stand; the leaders' old factory workers in 1936 2.9M (14%) against 4.4M (23%) holds; none past the barrier, no hoard; the small-arms glut in two runs of six, the two richest; Germany forms in 2 of 6 | in force; corrects F369's world GDP reading; the trips' outcomes proposed, not ruled |
 
 ---
 
@@ -31075,3 +31076,77 @@ The user: *"Yes, build it as 1.2.d17 and run the probe"*, then *"You may run add
 - **Buying engines is harmless; making them too is the trigger.** Median error ÷ sales in 1936: engine works using their own engines 1.10 (n = 49); other factories that buy engines 0.09 (n = 93).
 - **A different, general optimism remains.** Mines, farms, plantations, fishing and crafts read 0.32–0.39 of sales (vanilla's 0.13–0.24; its first-method factories 0.08). In £ it is about one wage bill of the level: excess ÷ wages 0.91–1.04 there, 0.73–0.88 in vanilla's rural types, 0.64 against 0.45 in other factories, and 5.5 in the self-consuming engine works. It is in vanilla and follows staff, not a good, so no recipe line would remove it. Its cause is not established.
 - **For the proposed build check:** as worded ("no building consumes a good it makes") it also stops `1.2.d17`, on the urban centre. *Ruled the same day (§10.173): no exemption; the arcades lose their electricity instead, because a local shortage there feeds itself.*
+
+## F372 — `1.2.d16` AT SIX CENTURIES: WORLD GDP 0.94×, ON THE AIM, AND NOT DISTINGUISHABLE FROM `1.2.d15`'S; THE LEADERS' OLD FACTORIES STAY A THIRD SMALLER; THE SMALL-ARMS GLUT COMES IN TWO RUNS OF SIX (2026-12-23; session `20261223_010618_g1153-1.2.d16-plus3`, n = 3, pooled with F369's three)
+
+The user: *"go with n=3 more on the 1.2.d16."* It corrects F369's reading of the book as over the GDP aim.
+
+**Setup.** The canon `1.2.d16` (`265b1cb3`), game 1.15.3, 1836 → 1936.1.1, a fixed n = 3. The built content is identical in all six runs (`content_layout_sha256` `3956b5524cf2bb1e`), so they pool; runs 4–6 below are the new session's runs 1–3. Run 6 crashed once (1879.4.1, an access violation) and resumed from its own autosave. Against vanilla 1.15.3 (`20261207_120618_g1153-vanilla8`, n = 8) and `1.2.d15` (F364, n = 4). Ledger: claude.ai/artifact/2LeG4wcFBrjUqo4hTLf33y; scripts in the session's `reading/`.
+
+**1. The register.** No run is past the barrier, so the ruled reading is the median of all six.
+
+| | run 1 | run 2 | run 3 | run 4 | run 5 | run 6 | median of 6 | F369's 3 | `1.2.d15` | vanilla | aim |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| world GDP ÷ vanilla | 1.11 | 1.00 | 1.14 | 0.89 | 0.80 | 0.68 | **0.94** | 1.11 | 0.87 | 1 | 0.90–1.00 |
+| U\* world, 1913 · end | 61.1 · 43.4 | 62.9 · 46.6 | 61.5 · 46.1 | 64.0 · 51.1 | 65.5 · 51.8 | 65.5 · 55.0 | 63.5 · 48.8 | 61.5 · 46.1 | 62.8 · 47.4 | 53.2 · 36.6 | 60 · 50 |
+| U\* the USA | 34.8 · 11.4 | 23.3 · 4.8 | 32.3 · 6.5 | 19.8 · 10.0 | 39.5 · 30.3 | 19.3 · 4.3 | 27.8 · 8.2 | 32.3 · 6.5 | 24.5 · 11.1 | 28.4 · 2.1 | 25 · 15 |
+| U\* Britain | 13.7 · 13.2 | 31.1 · 12.2 | 27.5 · 2.2 | 18.9 · 49.2 | 24.0 · 4.9 | 27.9 · 32.1 | 25.8 · 12.7 | 27.5 · 12.2 | 24.5 · 8.9 | 15.5 · 2.0 | 10 · 5 |
+| U\* Germany (Prussia in runs 1, 2, 4, 6) | 57.2 · 46.5 | 42.6 · 19.3 | 34.0 · 1.4 | 59.3 · 47.5 | 47.5 · 6.5 | 82.5 · 81.6 | 52.4 · 32.9 | 42.6 · 19.3 | 55.6 · 45.4 | 50.4 · 10.5 | 20 · 20 |
+| industry prices 1935 ÷ 1900 | 0.85 | 0.87 | 0.86 | 0.88 | 0.89 | 0.83 | 0.87 | 0.86 | 0.88 | 0.94 | ≤ 0.75 |
+| t3's share of the tiered workers, % | 29.0 | 22.4 | 23.1 | 15.1 | 16.5 | 24.1 | 22.8 | 23.1 | 19.1 | – | more |
+| old plants kept over a decade, % | 114.3 | 85.4 | 112.7 | 90.1 | 59.6 | 122.7 | 101.4 | 112.7 | 99.5 | 126 | < 100 |
+| loss | 12.54 | 13.01 | 12.64 | 26.08 | 13.85 | 21.82 | 12.42 | 13.46 | 12.61 | – | – |
+
+- **The hoard:** the worst ten-year pool ÷ GDP is 0.10; no member ends above half its GDP; the shortlist's hoard above half its GDP is 0.
+- **The loss of runs 4 and 6 is Britain's end U\*** (14.1 and 8.6 of it): Britain took in much of the Company's India late in the game (run 4: 83M people in January 1922, 316M in January 1924; run 6: 212M in 1934). It is a border change; the line's spread is a fraction of a point.
+- **World GDP by decade** (median of six ÷ vanilla): 1846 0.97, 1856 0.92, 1866 0.88, 1876 0.88, 1886 0.86, 1896 0.86, 1906 0.79, 1916 0.76, 1926 0.83, 1936 0.99.
+- **Why the world is smaller than vanilla's:** productive workers per head 0.80×, GDP per productive worker 1.21×.
+- **Misplaced capital** 27.5% of the century's new capital (runs 27, 28, 27, 32, 24, 28), `1.2.d15` 26.2%. New plants below the best tier their owner runs 29.6%.
+- **Red flags** 290 problem market-years against vanilla's 159.5; paper in Japan and Russia, explosives in Russia, as in F369.
+- **Automation** runs on 58% of the world's eligible factory levels in 1935 and 62% of the shortlist's. **Technology:** Britain 167.7 against 168.3.
+
+**2. The two sessions do not overlap** (1.00–1.14 against 0.68–0.89). With the build identical, the likeliest reading is chance: three and three separate this cleanly one time in ten.
+- **They do not part at one moment.** Run 4 keeps pace with runs 1–3 up to 1906 (£1,705M against 1,734, 1,550 and 1,770M) and falls behind after it; runs 5 and 6 are already lower in 1886–96.
+- **No one country carries it.** World GDP in 1936, the mean of runs 1–3 less that of runs 4–6, is £1,532M: Britain 239, France 211, the Company's India 181, the USA 110, Germany 92, every other country about 700.
+- **The spread is this family's usual one:** `1.2.d15` 0.75–1.04 (n = 4), `1.2.d14.1` 0.61–1.01 (n = 6).
+
+**So F369's "world GDP overshoots" does not stand**, nor does the size of the heating from C 1.9: 0.94 against 0.87 with ranges that contain each other says only that it is not large and probably positive.
+
+**3. The old factories: the fall holds.** The leaders' t0 and t1 factory workers, millions and share of their tiered workers (crafts and art academies left out).
+
+| | 1880 | 1900 | 1910 | 1920 | 1930 | 1936 | 1930 → 36 |
+|---|---|---|---|---|---|---|---|
+| run 1 | 2.46 | 2.72 | 3.04 | 2.15 | 2.10 | 2.89 (14%) | +0.79 |
+| run 2 | 2.87 | 3.01 | 2.93 | 3.10 | 3.34 | 3.81 (15%) | +0.47 |
+| run 3 | 2.30 | 3.00 | 3.34 | 2.78 | 1.96 | 2.60 (10%) | +0.64 |
+| run 4 | 2.21 | 2.84 | 2.99 | 2.84 | 2.60 | 2.82 (14%) | +0.22 |
+| run 5 | 2.17 | 2.94 | 2.99 | 3.44 | 3.52 | 3.81 (19%) | +0.29 |
+| run 6 | 2.01 | 2.41 | 2.46 | 2.87 | 2.21 | 2.03 (12%) | −0.18 |
+| median | 2.26 | 2.89 | 2.99 | 2.86 | 2.41 | 2.86 (14%) | +0.38 |
+| `1.2.d15`, median of 4 | 2.74 | 3.60 | 3.97 | 4.31 | 4.52 | 4.40 (23%) | |
+
+- **2.9M against `1.2.d15`'s 4.4M** (its runs 3.2–5.6M), the same as F369's. World: 5.5–8.1M (15–22%).
+- **The late return is weaker than F369 had it:** five runs of six rise over 1930–36, the new ones by little, one falls. It is mostly Britain in run 4 (0.87 → 1.12M) and Germany in run 5 (1.13 → 1.40M).
+- In runs 2 and 5 the number never falls for long; it shrinks only as a share.
+
+**4. The small-arms glut is in two runs of six, the two richest.** The world's small arms in 1936 ÷ vanilla's: 5.54, 1.63, 4.85, 1.47, 1.55, 1.93. The recipe hole of F369 §4 (inputs worth 21% of the output, a price floor at 25%) is there in every run; what it takes to fill it seems to be one rich country.
+
+**5. The checks of goal tiers 2 and 3, at n = 6.**
+
+| check | reading | proposed, not ruled |
+|---|---|---|
+| Qing's iron, 1836–45 | short in 0.9, 0.9, 0.8, 0.6, 0.5, 0.9 of the readings; median 0.85, over the accepted 0.8 | re-reference to 0.9 (as proposed after F369) |
+| Persia's wood (F369's second trip) | does not trip at six | nothing to rule |
+| Germany forms (H44) | 2 runs of 6 (1855, 1879); the line is half the runs; vanilla 5 of 8 | accept: `1.2.d13`, `1.2.d14.1`, `1.2.d15` and `1.2.d16` together 10 of 20; read the line over a family's pooled runs |
+
+Violations of single runs that the six together do not show: warships' hit points of the top five (runs 4, 6), synthetics levels (4, 6), sulfur (3, 5, 6) and tooling levels (5, 6), universities (2, 5). Two stand near their line at six: sulfur output 0.24–0.28× of vanilla's in 1906–36 (the line is 0.25×, for two readings in a row) and tooling levels 0.26–0.32×.
+
+**6. The map.** Germany forms in runs 3 and 5; in run 6 Prussia is a rump of £1–6M from 1886, so that run's German line says nothing about Germany. The Company's India survives only in run 3. China breaks up in runs 2 (1880) and 6 (1863, whole again by 1934). France's boom of F369 stays run 1's (£851M in 1936; the others 199–567).
+
+**The error logs** (three new runs): nothing of ours. The classes vanilla's eight runs lack sit in vanilla's scripts: most are vanilla's own lines at a shifted number, because we ship our copy of the file (`00_scripted_triggers.txt` 1164 → 1054, `pm_events.txt` 317 → 306, `00_communism.txt` 1165 → 1169, `trade_route_events.txt` 29 → 30), and one, `communist_fascist_election_events.txt:336` (411 lines), is an untouched vanilla event asking an interest group without a leader for its leader, seen in `1.2.d13` and `1.2.d15` too. The landlocked navy law floods every run (16,000–31,000 lines), above this vanilla batch's 0–8,400 and far under other vanilla runs' (up to 434,630).
+
+**The predictions** (schedule): the three's median world GDP 1.00–1.18× MISSED (0.80), the pooled median above 1.00 MISSED (0.94), single runs 0.85–1.30 missed by two; 0–1 run past the barrier met; old workers 2.3–3.8M met on the median, run 6 under it; a late rise in two of three met; t3 22–29% MISSED (15.1, 16.5, 24.1); industry prices 0.84–0.88 met (0.88); U\* of the world 60–63% and 42–48% MISSED, high (65.5, 51.8); a small-arms glut in at least one MISSED (none); misplaced capital 26–29% met (28). All the misses are one miss: I took F369's three runs for the book's centre.
+
+**Confidence.** §1's median: likely within about 0.1 (n = 6, a wide spread). §3's fall against `1.2.d15`: likely, the direction and about the size (six runs against four, the ranges overlapping only at 3.2–3.8M). §2's chance: the simplest reading, not proven; nothing that differs between the sessions was found. §4's link to a rich country: two cases.
+
+**What it does NOT say.** That `1.2.d16` is hotter than `1.2.d15`, or cooler. Whether the book would hold the aim with `1.2.d17`'s engine fix, which these runs lack. Anything exact about play time (×0.97 of vanilla's, played on other days).
