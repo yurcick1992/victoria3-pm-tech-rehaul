@@ -119,7 +119,8 @@ none owned by a book without the fields that ask for them:
   expected); anything else vanilla changes there is picked up on the next build, but the files are ours, so diff them on every update.
 - the production-method and group files of the same-acre steps (`02_agro.txt`, `04_plantations.txt`, `09_misc_resource.txt`) —
   `emit_agri_steps.mjs`: the world gate on 15 methods (it THROWS on a method without exactly one technology block), one coal per engine on the
-  10 irrigation methods, the diesel step added to each irrigation method's group.
+  10 irrigation methods, the diesel step added to each irrigation method's group. From the book `1.2.d17.2` irrigated bananas make 55 fruit, ruled
+  a fix of a vanilla bug (§10.174): the emitter THROWS if vanilla's 40 moves; if the patch fixed it, drop the output from the book (§5.2).
 - every vanilla file that names a deposit key in a rewritable form (32 on 1.15.2, 20 outside the factory audit: state traits, decrees, the
   production technology events, the scripted triggers, the terrain's mine count, the resource strategy's subsidy lines) — `emit_vanilla_refs.mjs`'s
   deposit mode, counted apart from the audit; a new form THROWS (the residue and the whole-game scan).
@@ -922,6 +923,7 @@ re-derived or re-ruled. The guard column says whether a move is noticed.
 | the gold mine's `ai_value` 5000 (§10.92.1) | vanilla's own line | rides it silently | nothing (§2.2.5) |
 | the Nile maluses (−0.1) | `state_trait_nile_river` (+0.2) | re-rule | nothing (§2.2.5) |
 | the investment-pool defines (§10.75) | measured on 1.13's AI | re-measure misplaced capital | nothing (U33 for 1.15) |
+| irrigated bananas' 55 fruit (§10.174) | vanilla's 40, at which irrigation adds no value at base prices (£900 with and without it): a vanilla bug, ours its fix | if the patch fixes it, drop `agri_steps.irrigation.outputs` and take vanilla's figure, no boost beyond it (ruled); if it moves without fixing it, ask | the emitter throws on a moved 40; nothing on a fix in another form (the engines, the unirrigated 30, fruit's price): recompute the two values added |
 | the dams' economics (§10.89.15) | priced against vanilla's power plants | re-read §10.89.15 if a plant's recipe or cost moves | nothing |
 | the AI subsidies removed (§10.92) | vanilla's strategy `subsidies` blocks | follows (read live) | — |
 | the monopoly threshold 0.99 (§10.102) | the engine's built-in rule | re-measure (F241's continuation A/B) | the engine key's presence (§2.2.1) |

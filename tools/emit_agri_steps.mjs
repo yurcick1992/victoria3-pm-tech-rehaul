@@ -15,6 +15,9 @@
 //       (vanilla's ordinary `unlocking_technologies`): half the engines and oil worth half the steam drive's coal at base prices — engines 2.5
 //       + oil 1.9 (tea 2 + 1.5), £226 a level against the steam drive's £450 (§10.124 item 3). A succession, not a choice: the diesel step is
 //       clearly superior, so the newest drive a country holds is always the answer (§10.116.1).
+//     - OUTPUTS (optional, §10.174): { <vanilla irrigation key>: { good, vanilla, to } } — that method's output becomes `to` on BOTH drives (the
+//       two make the same, §10.116.1); throws unless vanilla's own figure is still `vanilla`, and on a key that is not an irrigation method.
+//       Bananas' 55 fixes a vanilla bug: once vanilla fixes it, the entry is dropped (ruled).
 // It reads the production-method and group files THIS build already owns (build.ps1 may have written them) and vanilla's otherwise, and
 // throws on anything it cannot do exactly once.
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -72,18 +75,28 @@ const I = A.irrigation;
 const newPms = [], loc = [];
 if (I) {
   const D = I.diesel || die('irrigation.diesel missing');
+  for (const k of Object.keys(I.outputs || {})) if (!(I.methods || []).includes(k)) die(`irrigation.outputs names ${k}, which is not one of the book's irrigation methods`);
   for (const pm of I.methods || []) {
     const van = rd(join(GAME, 'common/production_methods', PMF[pm] || die(`${pm} is not a vanilla method`)));
     const vb = (() => { const at = blockAt(van, pm); return van.slice(at[0], at[1]); })();
+    // a ruled output (§10.174), set on both drives; the line's own comment (vanilla's arithmetic) goes with the old figure
+    const O = I.outputs?.[pm];
+    const setOut = b => {
+      if (!O) return b;
+      const re = new RegExp('(goods_output_' + O.good + '_add\\s*=\\s*)([0-9.]+)[^\\n]*', 'g'), hits = [...b.matchAll(re)];
+      if (hits.length !== 1 || +hits[0][2] !== +O.vanilla) die(`${pm}: expected one ${O.good} output of ${O.vanilla}, found ${hits.map(h => h[2]).join(', ') || 'none'} — if this game version fixed it, drop the output from the book: ours is a fix of a vanilla bug, never a boost beyond vanilla's (§10.174)`);
+      if (!(+O.to > 0)) die(`${pm}: output ${O.to}`);
+      return b.replace(re, (_, head) => head + O.to);
+    };
     const eng = +((vb.match(/goods_input_engines_add\s*=\s*([0-9.]+)/) || die(`${pm}: no engines input`))[1]);
     if (/goods_input_(coal|oil|electricity)_add/.test(vb)) die(`${pm}: already burns a fuel — not designed`);
     const coal = r1(eng * +I.steam_coal_per_engine);
     // the steam drive: vanilla's method + one coal per engine (in this build's copy, which also carries the world gate)
-    edit('production_methods', pm, b => b.replace(/(\n([ \t]*)goods_input_engines_add\s*=\s*[0-9.]+[^\n]*)/, `$1\n$2goods_input_coal_add = ${coal}`));
+    edit('production_methods', pm, b => setOut(b).replace(/(\n([ \t]*)goods_input_engines_add\s*=\s*[0-9.]+[^\n]*)/, `$1\n$2goods_input_coal_add = ${coal}`));
     // the diesel step: a copy of VANILLA's method, its own technology gate, fewer engines and oil worth half the steam drive's coal
     const dEng = r1(eng * +D.engines_mult), dOil = r1(coal * PRICE.coal * +D.oil_value_of_steam_coal / PRICE.oil);
     const key = pm.replace(/^automatic_irrigation_/, 'pmr_diesel_irrigation_');
-    let nb = vb.replace(new RegExp('^' + pm), key)
+    let nb = setOut(vb).replace(new RegExp('^' + pm), key)
       .replace(/\bunlocking_technologies\s*=\s*\{[^}]*\}/, `unlocking_technologies = {\n\t\t${D.tech}\n\t}`)
       .replace(/(\n([ \t]*)goods_input_engines_add\s*=\s*)[0-9.]+[^\n]*/, `$1${dEng}\n$2goods_input_oil_add = ${dOil}`);
     if (!/unlocking_technologies/.test(nb)) die(`${pm}: no technology gate to replace`);
@@ -91,7 +104,7 @@ if (I) {
     // the group: the diesel step joins the steam drive's group, right after it
     const grp = Object.keys(PMGF).find(g => { const t = PMG_TEXT(PMGF[g]); const at = blockAt(t, g); return at && new RegExp('\\b' + pm + '\\b').test(t.slice(at[0], at[1])); }) || die(`${pm}: no group lists it`);
     edit('production_method_groups', grp, b => b.replace(new RegExp('(\\n([ \\t]*)' + pm + '\\b)'), `$1\n$2${key}`));
-    report.push(`irrigation: ${pm} steam engines ${eng} + coal ${coal} (£${eng * PRICE.engines + coal * PRICE.coal}); ${key} engines ${dEng} + oil ${dOil} (£${(dEng * PRICE.engines + dOil * PRICE.oil).toFixed(0)}) on ${D.tech}, in ${grp}`);
+    report.push(`irrigation: ${pm} steam engines ${eng} + coal ${coal} (£${eng * PRICE.engines + coal * PRICE.coal}); ${key} engines ${dEng} + oil ${dOil} (£${(dEng * PRICE.engines + dOil * PRICE.oil).toFixed(0)}) on ${D.tech}, in ${grp}${O ? `; output ${O.good} ${O.vanilla} -> ${O.to} on both drives` : ''}`);
   }
 }
 

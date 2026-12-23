@@ -190,8 +190,9 @@ canon:  A = 2.2   B = 1.64   C = 1.9   L = in1 = 1.2
    they take the input mix and staffing of the rung below.
 6. **Secondary methods** (§10.91.2, §10.93): one recipe per line per industry, sized to vanilla's share of its most advanced main method
    applied to the industry's t2 rung; vanilla's employment; left off any rung where it would take a good or a job below zero. Crafts carry none.
-7. **Outside the 17 industries** recipes and costs are vanilla's, except the power plant (1,600 points), the farms, ranches, vineyards and plantations (400, §10.139.2), the urban centres' streetlights and the
-   dams (their own table, §10.89.13).
+7. **Outside the 17 industries** recipes and costs are vanilla's, except the power plant (1,600 points), the farms, ranches, vineyards and plantations (400, §10.139.2), the urban centres' streetlights, the
+   dams (their own table, §10.89.13) and, from the book `1.2.d17.2`, irrigated bananas (55 fruit, vanilla 40: a fix
+   of a vanilla bug, dropped once vanilla fixes it; §10.174).
 
 ## 1.4 The constraints the goals are pursued under
 
@@ -554,6 +555,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.171 | the cooling withdrawn; the old factories pushed out by cheaper new ones and a slight heating: `1.2.d16` (`265b1cb3`, on `1.2.d15`), cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries (`_ab.in_low`), a ruled departure from §10.101's one lift per ladder | in force; the canon since 2026-12-22 (§10.172); measured by F369 and F372 (n = 6: the leaders' old factory workers down a third, world GDP 0.94×, on the aim) |
 | 10.172 | `1.2.d16` canonised as measured and deployed for the user's playtest; the trims and check outcomes proposed after F369 (arms' input lift 1.2 → about 1.6, Qing's iron) not ruled; the 5% dearer programme withdrawn after F372 | in force; the canon since 2026-12-22 |
 | 10.173 | no building may consume a good it makes: a hard build check with no exemption (`lint_pm_combos.mjs` check 11), which every book before `1.2.d17.1` whose streetlights make electricity fails; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` (`1214c4f1`) canonised | in force; the canon since 2026-12-23, not measured |
+| 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; the book written, the mod not built from it, not canon |
 
 ---
 
