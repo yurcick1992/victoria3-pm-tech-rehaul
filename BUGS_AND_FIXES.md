@@ -171,7 +171,8 @@ saved, copied `0100_20261222_163428_autosave.v3` over the Egypt file. The launch
 
 **Fix.** `tools/testbed/lib_save_feed.ps1`: one gate for every copy into the save folder, which writes only autosave slots or
 `pmr_harness_feed.v3`; a continuation feeds under that name and rewrites the pointer to it. Landmine L62 with `Test-LmL62`, proven both ways.
-The probe of the rewritten pointer in-game is still to run.
+Probed in-game the same day: with the pointer rewritten, the engine loaded the fed 1939.1.1 save, not the decoy player save the
+pointer had named or the 1936 autosave slots, and the decoy stayed byte-identical (TESTBED_LANDMINES L62).
 
 ## 2026-12-20 — Elastics is in no mod 1.2 book, and the build only mentioned it in its log
 

@@ -125,7 +125,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L59 | a goods or employment line of a production method outside its `building_modifiers`: the engines of 17 factory power lines sat in the state pollution block, and the game charged neither them nor the tools they replaced in every mod 1.2 book to `1.2.d5` | `Test-LmL59` (`tools/lint_pm_modifier_scope.mjs`) | every build | AUTO, proven; fixed in `1.2.d5.1` |
 | L60 | a telemetry block that crashes the engine: the treasury block's budget-panel lines over every country killed game 1.15 on its firing days (heap corruption caught in the allocator), 42 of 91 game deaths in the 1.15 sessions | `Test-LmL60` (the generator must refuse every removed metric) | every build and batch gate | AUTO, proven; the block removed in telemetry v18 (2026-12-18) |
 | L61 | a vanilla production method our numbers removed from the game: Elastics, dropped in every 1.2 book for a negative fabric input, said in one build-log line | `Test-LmL61` → `lint_lost_methods.mjs` on the built mod | every build and preflight | AUTO, proven; Elastics itself still open in `1.2.d10`–`1.2.d13` (WARN) |
-| L62 | a harness feed that overwrites the player's save: the continuation feed copied an observer save over the file the continue pointer named, the user's manual Egypt save (2026-12-23) | `Test-LmL62` (runs `lib_save_feed.ps1` on a throwaway folder; reads `run_observer.ps1`) | every build and batch gate (repo-side) | AUTO, proven; the engine's load of the harness's own pointer not yet probed |
+| L62 | a harness feed that overwrites the player's save: the continuation feed copied an observer save over the file the continue pointer named, the user's manual Egypt save (2026-12-23) | `Test-LmL62` (runs `lib_save_feed.ps1` on a throwaway folder; reads `run_observer.ps1`) | every build and batch gate (repo-side) | AUTO, proven; the engine loads the harness's own pointer (probed in-game 2026-12-23) |
 
 ---
 
@@ -1561,6 +1561,8 @@ for a copy into the save folder made any other way.
 **Proven 2026-12-23:** FAIL with the old behaviour put back into the feed (nine findings), FAIL with a direct copy put back into
 `run_observer.ps1`, PASS on the fix.
 
-**Limits.** That the engine loads the pointer the harness writes is not yet probed in-game: the first continuation after the fix must show
-`as pmr_harness_feed.v3` in its `run.log` and start at the fed save's date. The engine's own autosaves still rotate the player's autosave slots
+**Probed in-game 2026-12-23 12:11:** the pointer named a decoy player save (a 1936.1.1 game). `Invoke-SaveFeed -OwnTitle` fed the 1.2.d17
+ownengines probe's 1939.1.1 autosave and rewrote the pointer. `probe_resume.ps1` with `mod_sched_d17` then logged LOADED at its first fresh
+tick, 1939.1.1. Every autosave slot held 1936.1.1, so the engine loaded the harness's own pointer. The decoy was byte-identical afterwards,
+and all 42 saves and the pointer were restored byte-identical. **Limits.** The engine's own autosaves still rotate the player's autosave slots
 during any run; only named saves and, in a continuation, the slots before the run are protected.
