@@ -47,6 +47,11 @@
 //      Power Looms with Electric Sewing Machines, Assembly Lines with Mass Production) is offered by exactly one group beside its main
 //      method, is the ONLY method of that group legal there, and carries no technology gate its main method does not imply (the building's
 //      technology and the method's, with every prerequisite, in the tree the mod loads) — so it always comes with the main method.
+//  11. NO BUILDING CAN CONSUME A GOOD IT MAKES (user-ruled 2026-12-23, after FINDINGS F370-F371) — over every building the game loads, with NO
+//      exemption, buildings nobody builds included: no legal pair of methods (one per group), and no single method, has the same good among
+//      its inputs and its outputs. Two harms: the investment AI forecasts about one level's sales too much for such a building (the engine works
+//      that bought engines, F370), and a LOCAL good that runs short cuts the building's own output of it, which deepens the shortage (the urban
+//      centre: electric streetlights make electricity, arcades used it). Vanilla has no such building. The recipe is changed, never this check.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -263,7 +268,22 @@ for (const [bk, body] of Object.entries(BLD)) {
   fails.elecGatedBld = gatedBld; fails.elecWarn = elecBld;
 }
 
-const labels = { neg: 'A NUMBER GOES NEGATIVE', elec: 'AN ELECTRICITY CONSUMER WITHOUT THE ELECTRICITY GATE (OR A GATE WITHOUT CONSUMPTION)', dead: 'A DEAD METHOD IS SHOWN', hist: 'A 1836 BLOCK NAMES A METHOD ITS BUILDING LACKS',
+// 11. no building can consume a good it makes. A pair of gated methods counts as legal when each gate can be met by the other method or by a method
+//     of a third group (a gate that itself could not be met there still counts: the check errs towards reporting)
+fails.self = [];
+for (const [bk, raw] of Object.entries(BLD)) {
+  const G = listOf(noComments(raw), 'production_method_groups').filter(g => PMG[g]).map(g => ({ g, pms: listOf(noComments(PMG[g]), 'production_methods').filter(p => PMB[p]).map(pm) }));
+  const ok = (p, gp, other, go) => !p.gate.length || p.gate.includes(other.key) || G.some(x => x.g !== gp && x.g !== go && x.pms.some(z => p.gate.includes(z.key)));
+  const hits = {};
+  for (const A of G) for (const a of A.pms) for (const [good, made] of Object.entries(a.out)) { if (!(made > 0)) continue;
+    for (const B of G) for (const b of B.pms) { if (!((b.in[good] || 0) > 0)) continue;
+      if (a.key !== b.key && (A.g === B.g || !ok(a, A.g, b, B.g) || !ok(b, B.g, a, A.g))) continue;
+      const h = (hits[good] ||= { mk: new Map(), use: new Map() }); h.mk.set(a.key, made); h.use.set(b.key, b.in[good]); } }
+  const say = m => [...m].map(([k, q]) => `${k} (${+q.toFixed(3)})`).join(', ');
+  for (const [good, h] of Object.entries(hits)) fails.self.push(`${bk} can consume the ${good} it makes: made by ${say(h.mk)}; used by ${say(h.use)}`);
+}
+
+const labels = { self: 'A BUILDING CAN CONSUME A GOOD IT MAKES', neg: 'A NUMBER GOES NEGATIVE', elec: 'AN ELECTRICITY CONSUMER WITHOUT THE ELECTRICITY GATE (OR A GATE WITHOUT CONSUMPTION)', dead: 'A DEAD METHOD IS SHOWN', hist: 'A 1836 BLOCK NAMES A METHOD ITS BUILDING LACKS',
   compat: 'A METHOD BESIDE A MAIN METHOD THE REVIEW MARKED IT INCOMPATIBLE WITH', mandate: 'A MANDATED AUTOMATION NOT ALWAYS ON, OR A GROUP WITH NOTHING TO RUN OR NOTHING BUT "OFF"', craft: 'A LABOUR-SAVING METHOD ON A CRAFT RUNG', missing: 'AN UNDEFINED GROUP OR METHOD', cap: 'TOO MANY COMBINATIONS TO CHECK' };
 let n = 0;
 for (const [k, lbl] of Object.entries(labels)) {
@@ -281,4 +301,4 @@ if (unreviewed.size) {
 }
 const tail = `${nBld} buildings, ${nCombos} legal combinations checked for goods and employment, ${nTier} tier buildings checked against the compatibility table and the craft rule, ${fails.histBlocks} history blocks, ${fails.elecConsumers} electricity-consuming methods checked for the electricity gate, ${fails.elecGatedBld} building(s) that run only on electricity (a known issue while §10.106 is deferred)`;
 if (n) { console.log(`PM-COMBINATION CHECK FAILED: ${n} case(s). ${tail}.`); process.exit(1); }
-console.log(`PM-COMBINATION CHECK PASSED: no legal method combination takes an input, an output or a job below zero; no dead method; no history block names a method its building lacks; no secondary beside a main method the review marked it incompatible with; every mandated automation the only choice beside its main method; no group with nothing to run or nothing but an off method; no labour-saving method on a craft rung; every method that consumes electricity requires it. ${tail}.`);
+console.log(`PM-COMBINATION CHECK PASSED: no legal method combination takes an input, an output or a job below zero; no dead method; no history block names a method its building lacks; no secondary beside a main method the review marked it incompatible with; no building can consume a good it makes; every mandated automation the only choice beside its main method; no group with nothing to run or nothing but an off method; no labour-saving method on a craft rung; every method that consumes electricity requires it. ${tail}.`);

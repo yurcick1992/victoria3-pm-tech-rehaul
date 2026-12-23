@@ -553,6 +553,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.170 | `1.2.d15` canonised; no single country's existence is a trip: the register reads the map by aggregates (countries, independent countries, the subjects' and the once-unrecognized countries' shares of world GDP), H42 only for the five great powers of 1836, H44 for the unifications (Germany and Italy in at least half of an arm's runs, Scandinavia in one of ten); the 1836 start's world GDP check stays, its trips ignored for now; Japan's 1836–45 tools and the shortage of fertilizer and explosives (F366) accepted; one more balance pass, to push t1 out in the late game, world GDP expected to fall a bit | in force; the canon since 2026-12-22; the pass is planned in a session of its own (cooling, focus on t0 and t1), nothing approved |
 | 10.171 | the cooling withdrawn; the old factories pushed out by cheaper new ones and a slight heating: `1.2.d16` (`265b1cb3`, on `1.2.d15`), cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries (`_ab.in_low`), a ruled departure from §10.101's one lift per ladder | in force; the canon since 2026-12-22 (§10.172); measured by F369 (n = 3: the leaders' old factory workers down a third, world GDP 1.11×, over the band) |
 | 10.172 | `1.2.d16` canonised as measured and deployed for the user's playtest; the trims and check outcomes proposed after F369 (every economic building about 5% dearer, arms' input lift 1.2 → about 1.6, Qing's iron, Persia's wood) not ruled | in force; the canon since 2026-12-22 |
+| 10.173 | no building may consume a good it makes: a hard build check with no exemption (`lint_pm_combos.mjs` check 11), which every book before `1.2.d17.1` whose streetlights make electricity fails; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` (`1214c4f1`) canonised | in force; the canon since 2026-12-23, not measured |
 
 ---
 
@@ -818,7 +819,17 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 
 ## 4.1 What it is
 
-**Since 2026-12-22 (evening) `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d16`
+**Since 2026-12-23 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d17.1`
+(`config/mod_config.1.2.d17.1.json` + twin)**: sha256 prefix **`1214c4f13afcd4b5d04b`** (tree twin `097027ed1900e7c68a24`, `1.2.d16`'s), canonised before
+any full run (§10.173). It is `1.2.d16` below with two changes, so that no building consumes a good it makes:
+- the engine works' own three automation lines cost tools in place of engines, at the same value (`power_lines_tools_in`; F370, F371);
+- the urban centre's arcades burn 1 coal in place of 1 electricity (`pm_goods.pm_arcades`), so they no longer need electricity in the state.
+
+By field diff nothing else moves but `_debug_version` and records. Not measured by full runs (F371 probed the first change). `mod/` is its debug build.
+⚠ **The deployed copy in the launcher stays `1.2.d16`'s debug build of 2026-12-22 22:09 until the user has finished that playthrough** (the user,
+2026-12-23): build with `-NoDeploy`, `-SaveTo` or `-DryRun` until they say so.
+
+**From 2026-12-22 (evening) to 12-23 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d16`
 (`config/mod_config.1.2.d16.json` + twin)**: sha256 prefix **`265b1cb3014108d2ab08`** (tree twin `097027ed1900e7c68a24`), canonised after its
 runs (§10.171, §10.172). It is `1.2.d15` below with two changes against the old factories:
 - the cost slope between tiers C 2.2 → 1.9: t2 14% and t3 25% cheaper, t0 16% dearer, t1 unchanged;
@@ -826,7 +837,7 @@ runs (§10.171, §10.172). It is `1.2.d15` below with two changes against the ol
 
 By field diff nothing else moves but derived figures and records. Measured by F369 (n = 3: world GDP 1.11× vanilla 1.15.3, runs 1.11 / 1.00 / 1.14,
 so above the 0.90–1.00 aim; none past the barrier, no hoard; the leaders' t0 and t1 factory workers 2.9M in 1936 against 4.4M). `mod/` and the
-deployed copy are its debug build (2026-12-22 22:09, "Version 1.2.d16"; every linter and the preflight pass).
+deployed copy were its debug build (2026-12-22 22:09, "Version 1.2.d16"; every linter and the preflight pass).
 
 **Earlier on 2026-12-22 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d15`
 (`config/mod_config.1.2.d15.json` + twin)**: sha256 prefix **`8c962a26cc64905ec271`** (tree twin `7cc0e3f137915155d439`), canonised after its
@@ -1064,7 +1075,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-22 (evening): `1.2.d16`** (`265b1cb3`, §10.172) = `1.2.d15` with cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; measured by three centuries (F369: world GDP 1.11×, runs 1.11 / 1.00 / 1.14, none past the barrier, no hoard; U\* of the world 62% in 1913 and 46% at the end; industry prices 0.86 of 1900). **Open:** world GDP above its aim; one country a run builds old plants again after 1930 (F370: for engines the AI over-forecasts works that consume their own engines, a defect of our automation lines, fixed in the test book `1.2.d17`, F371, not canon); t3 small-arms works that pay at the price floor.
+  **The canon since 2026-12-23: `1.2.d17.1`** (`1214c4f1`, §10.173) = `1.2.d16` with the engine works' own power lines on tools and the arcades on coal: no building consumes a good it makes. Not measured by full runs; `1.2.d16`'s open points below stand.
+  **From 2026-12-22 (evening) to 12-23: `1.2.d16`** (`265b1cb3`, §10.172) = `1.2.d15` with cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; measured by three centuries (F369: world GDP 1.11×, runs 1.11 / 1.00 / 1.14, none past the barrier, no hoard; U\* of the world 62% in 1913 and 46% at the end; industry prices 0.86 of 1900). **Open:** world GDP above its aim; one country a run builds old plants again after 1930 (F370: for engines the AI over-forecasts works that consume their own engines, a defect of our automation lines, fixed in the test book `1.2.d17`, F371, not canon); t3 small-arms works that pay at the price floor.
   **Earlier on 2026-12-22: `1.2.d15`** (`8c962a26`, §10.170) = `1.2.d10` + dearer economic buildings, the luxury rework, the two input lifts and the AI-value pass; measured by four centuries (F364: world GDP 0.87×, runs 0.75–1.04, none past the barrier, no hoard; U\* of the world 63% in 1913 and 47% at the end; industry prices 0.88 of 1900). **Open: t1 stays late** (F367: its plants are profitable, and 85% of what the leaders add after 1900 is built by countries holding t2's technology); the pass against it is built as `1.2.d16` (§10.171, F368: cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries) and measured by F369 (n = 3: the leaders' t0 and t1 factory workers 2.9M in 1936 against 4.4M; world GDP 1.11×, runs 1.11 / 1.00 / 1.14, none past the barrier; one country a run builds old plants again after 1930; t3 small-arms works pay at the price floor and flood the world). Fertilizer and explosives stay short and are accepted (F366).
   **From 2026-12-18 (late afternoon) to 12-22: `1.2.d10`** (`7f3ca69c`, §10.159) = `1.2.d8d.1` without the tech rework (no research entries, vanilla innovation, universities and research adds, vanilla 1.15.3's AI weights, no finish boost or AI schooling); loaded by F352's probe, measured by two centuries (F353: world GDP 1.34×, runs 1.21 and 1.47, both past the barrier with hoards in Britain and the USA). Its cooling `1.2.d11` (`cost1` 2.25, not canon) ends the hoards and overshoots (F357, n = 3: world GDP 0.81×, runs 0.81 / 0.95 / 0.78; U\* of the world 63% in 1913 and 52% at the end). `1.2.d12` (every economic building × 1.2 over `1.2.d10`, not canon) cools too little (F360, n = 3: world GDP 1.16×, runs 1.16 / 1.07 / 1.19; none past the barrier, a leader's pool above 1 GDP in each run's January 1936; U\* of the world 58% in 1913 and 41% at the end). `1.2.d13` (§10.160.5, not canon), deployed for the user's playtest on 2026-12-19, cools slightly too much (F361, n = 4: world GDP 0.86× on the median, runs 1.02 / 0.91 / 0.79 / 0.80; none past the barrier, no hoard; U\* of the world 65% in 1913 and 50% at the end; industry prices 0.90 of 1900).
   **Earlier that afternoon: `1.2.d8d.1`** (`24dff733`, §10.158) = `1.2.d8d` with vanilla 1.15.2's masked changes carried under Kuromi's text by six build-time amendments; loaded by F350's probe, not measured.
@@ -1238,7 +1250,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 12-18 | `1.2.d8d.1` | vanilla 1.15.2's changes that Kuromi's frozen text masked, carried in by six build-time amendments (`external_ai.amend`): the subject value and Russia's ecumenical question taken from vanilla, the Factory Councils term added to four strategies' `max_regressiveness` — canonised after a syntax probe (F350), not measured | 10.158 |
 | 12-18 → 12-22 | `1.2.d10` | the tech rework removed: no research journal entries, vanilla innovation, universities and flat research adds, vanilla 1.15.3's AI weights on the five frozen at 1.13.11, no finish boost, AI schooling or shift work × 1.2; the tier-gating tree kept — canonised after a syntax probe (F352), measured by F353 (n = 2: world GDP 1.34×, both past the barrier) | 10.159 |
 | 12-22 | `1.2.d15` | every economic building dearer (`1.2.d13`), the crafts' luxury methods and the merged lines sized on t2 (`1.2.d14`), fertilizer's lift 1.0 and paper's 1.1, the AI-value pass — canonised after its runs (F364, n = 4: world GDP 0.87×, none past the barrier) | 10.160, 10.167–10.170 |
-| 12-22 → | `1.2.d16` | cost slope C 2.2 → 1.9 (t2 −14%, t3 −25%, t0 +16%), inputs × 1.1 on the t0 and t1 rungs of eight industries — canonised after its runs (F369, n = 3: world GDP 1.11×, none past the barrier) | 10.171, 10.172 |
+| 12-22 → 12-23 | `1.2.d16` | cost slope C 2.2 → 1.9 (t2 −14%, t3 −25%, t0 +16%), inputs × 1.1 on the t0 and t1 rungs of eight industries — canonised after its runs (F369, n = 3: world GDP 1.11×, none past the barrier) | 10.171, 10.172 |
+| 12-23 → | `1.2.d17.1` | no building consumes a good it makes: the engine works' own power lines on tools (`1.2.d17`), the arcades' 1 electricity → 1 coal — canonised before any full run | 10.173 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -1251,7 +1264,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d16`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d17.1`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).
@@ -1404,7 +1417,7 @@ Other flags: `-NoDeploy`, `-NoLint`, `-ControlOnly` (vanilla + telemetry; requir
 ## 5.4 Content rules — what bites when changing the mod
 
 - **The production-method combination rule is HARD** (§10.93, `tools/lint_pm_combos.mjs`, throws): no legal combination of one method per group takes
-  any input good, output good or profession's employment below −0.011; no DEAD method (one gated on main methods its building lacks — the game still
+  any input good, output good or profession's employment below −0.011; no building can consume a good it makes, with no exemption (§10.173); no DEAD method (one gated on main methods its building lacks — the game still
   SHOWS it, greyed, at its own numbers); no 1836 history block naming a method its building lacks (the engine rejects the whole block); no secondary
   beside a main method the pair-by-pair review (`tools/lib_secondary_compat.mjs`) marked incompatible; no labour-saving method on a craft rung; no group
   offering only "off"; a mandated automation is the only choice beside its main method; a method that consumes electricity requires it

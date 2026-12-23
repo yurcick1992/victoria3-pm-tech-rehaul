@@ -925,7 +925,8 @@ stale output except under `common/history`, which an emitter writing there must 
   (8) no group of a tier building offering only an "off" method; (9) every method consuming electricity carries `required_input_goods =
   electricity` and no other method does (vanilla's rule, 30 of 30; added 2026-10-26, BUGS_AND_FIXES); (10) a building with a group in which
   every method requires electricity carries `pmr_state_produces_electricity` in its `possible` (§10.106) — while that condition is deferred to
-  mod 1.1, a WARNING listing the four buildings (a known issue), not a failure. `node tools/lint_pm_combos.mjs [modDir] [config]`. Status:
+  mod 1.1, a WARNING listing the four buildings (a known issue), not a failure; (11) no building can consume a good it makes, every building the
+  game loads and no exemption (§10.173, 2026-12-23; books before `1.2.d17.1` fail it on the urban centre, the engine lines or both). `node tools/lint_pm_combos.mjs [modDir] [config]`. Status:
   current (build step).
 - **`tools/check_dlc_gates.mjs`** — landmine L39, the DLC rule: every shipped `.txt` at a vanilla path keeps vanilla's count of
   `has_dlc_feature` lines and `dlc =` fields (comments excluded). Additive files are not checked — our own hooks that fire DLC content must
@@ -1153,6 +1154,9 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
 - **`tools/make_own_engine_lines_config.mjs`** `--base <book> --name <name> [--ruling "…"]` (2026-12-23, F370): the engine works' own power
   lines keep vanilla's tools; writes `power_lines_tools_in` (read by `emit_secondaries.mjs`; absent = every line buys engines, §10.116
   ruling 8) and copies the tree twin. First book: `1.2.d17`.
+- **`tools/make_arcades_config.mjs`** `--base <book> --name <name> [--ruling "…"]` (2026-12-23, §10.173): the urban centre's arcades burn 1 coal in
+  place of 1 electricity (`pm_goods.pm_arcades`; the build then drops the method's electricity gate), the record `_arcades_variant`; throws if
+  vanilla's arcades recipe moved; copies the tree twin. First book: `1.2.d17.1`.
 - **`tools/make_wage_target_config.mjs`** `--base <book> --name <name> --by-tier t0,t1,t2,t3` (2026-12-09, the wage rework's lever D): the
   base book plus the top-level key `pm_wage_target`: every main method of the seventeen manufacturing industries (lib_industries.mjs; merged
   rungs and crafts included) gets the value of its rung's tier (0 writes nothing), which build.ps1 emits as `unscaled = {
