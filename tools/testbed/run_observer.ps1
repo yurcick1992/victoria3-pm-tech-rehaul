@@ -195,6 +195,8 @@ $Binaries = Join-Path (Split-Path -Parent $Game) "binaries"
 $Exe      = Join-Path $Binaries "victoria3.exe"
 $LogDir   = Join-Path $Doc "logs"
 $SaveDir  = Join-Path $Doc "save games"
+# L62: every copy INTO the save folder goes through Invoke-SaveFeed, which writes only harness-owned names (never a player's save)
+. (Join-Path $PSScriptRoot "lib_save_feed.ps1")
 
 if (-not $ModPath) { $ModPath = Join-Path $Doc "mod\pm_tech_rehaul" }
 if (-not $OutRoot) { $OutRoot = Join-Path $PSScriptRoot "sessions" }   # ONE results root
@@ -892,11 +894,8 @@ function Test-OwnSaveIsNewest {
 # <run>\resume_attempts\attempt<k>\ and never fed. A re-crash within -ResumeWindowYears of the process's first crash feeds the
 # next-older ORIGINAL (a crash that soon is presumed the same cause); beyond the window a new process opens from the engine's
 # current slots and the old one is trimmed to its newest member. The set exhausted -> the run is abandoned.
-function Get-PointerTitle {
-    $cg = Join-Path $Doc "continue_game.json"
-    try { if (Test-Path -LiteralPath $cg) { $t = (Get-Content -LiteralPath $cg -Raw | ConvertFrom-Json).title; if ($t) { return [string]$t } } } catch { }
-    return "autosave"
-}
+# (Get-PointerTitle is gone: the pointer's title is read only inside Invoke-SaveFeed, lib_save_feed.ps1, which refuses a name the
+# harness does not own - landmine L62.)
 function Get-ResumeSlots {
     # the engine's rotating autosave slots this run owns: never the exit save, never an older campaign's file
     param([datetime]$RunStart)
@@ -950,10 +949,8 @@ function Invoke-ResumeFeed {
         $null = New-Item -ItemType Directory -Force -Path $aside
         foreach ($f in $stray) { Move-Item -LiteralPath $f.FullName -Destination (Join-Path $aside $f.Name) -Force }
     }
-    $title = Get-PointerTitle
-    $target = Join-Path $SaveDir ($title + ".v3")
-    Copy-Item -LiteralPath $m.path -Destination $target -Force
-    (Get-Item -LiteralPath $target).LastWriteTime = Get-Date    # Test-OwnSaveIsNewest reads mtime: the fed copy is this run's newest
+    # L62: under the pointer's title only when it is an engine autosave slot, else under the harness's own feed name
+    $title = Invoke-SaveFeed -Doc $Doc -SaveDir $SaveDir -Source $m.path
     Write-Log ("resume feed {0}/{1} (process {2}): {3} ({4:N0} B, saved {5}) as {6}.v3; {7} engine save(s) set aside" -f `
         ($p.cursor + 1), $p.set.Count, $p.n, $m.name, $m.bytes, $m.mtime, $title, $stray.Count) "WARN"
     $p.attempts = @($p.attempts) + @([ordered]@{ k = $Attempt; member = $m.name; fed_as = ($title + ".v3")
@@ -1116,11 +1113,9 @@ try {
             $null = Invoke-ResumeFeed $runDir $runStart $attempt
         } elseif ($ContinueFromSave -and $attempt -eq 1) {
             if ($ContinueSave) {
-                # FEED the named save under the pointer's title (the L32 feeder's own move), so the engine loads exactly it
-                $title = Get-PointerTitle
-                $target = Join-Path $SaveDir ($title + ".v3")
-                Copy-Item -LiteralPath $ContinueSave -Destination $target -Force
-                (Get-Item -LiteralPath $target).LastWriteTime = Get-Date
+                # FEED the named save under the harness's OWN title, the pointer rewritten to it (L62: the pointer may name the player's
+                # manual save - on 2026-12-23 this feed wrote an observer save over the user's Egypt playthrough), so the engine loads exactly it
+                $title = Invoke-SaveFeed -Doc $Doc -SaveDir $SaveDir -Source $ContinueSave -OwnTitle
                 Write-Log ("continuation feed: {0} ({1:N0} B) as {2}.v3 - attempt 1 loads it" -f $ContinueSave, (Get-Item -LiteralPath $ContinueSave).Length, $title)
             }
             # a hand continuation loads whatever the pointer names; keep the F56 evidence copy of it

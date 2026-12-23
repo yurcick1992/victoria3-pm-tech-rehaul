@@ -825,9 +825,9 @@ any full run (§10.173). It is `1.2.d16` below with two changes, so that no buil
 - the engine works' own three automation lines cost tools in place of engines, at the same value (`power_lines_tools_in`; F370, F371);
 - the urban centre's arcades burn 1 coal in place of 1 electricity (`pm_goods.pm_arcades`), so they no longer need electricity in the state.
 
-By field diff nothing else moves but `_debug_version` and records. Not measured by full runs (F371 probed the first change). `mod/` is its debug build.
-⚠ **The deployed copy in the launcher stays `1.2.d16`'s debug build of 2026-12-22 22:09 until the user has finished that playthrough** (the user,
-2026-12-23): build with `-NoDeploy`, `-SaveTo` or `-DryRun` until they say so.
+By field diff nothing else moves but `_debug_version` and records. Not measured by full runs (F371 probed the first change). `mod/` and the deployed
+copy are its debug build (2026-12-23 12:06, "Version 1.2.d17.1"; every linter and the preflight pass), deployed on the user's word the same day
+after the 1.2.d16 Egypt playthrough's manual save was overwritten by a harness feed (landmine L62, BUGS_AND_FIXES 2026-12-23).
 
 **From 2026-12-22 (evening) to 12-23 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d16`
 (`config/mod_config.1.2.d16.json` + twin)**: sha256 prefix **`265b1cb3014108d2ab08`** (tree twin `097027ed1900e7c68a24`), canonised after its

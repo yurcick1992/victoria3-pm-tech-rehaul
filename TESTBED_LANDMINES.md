@@ -125,6 +125,7 @@ detector · OPEN = live; a detector or fix is owed. "Proven" = broken on purpose
 | L59 | a goods or employment line of a production method outside its `building_modifiers`: the engines of 17 factory power lines sat in the state pollution block, and the game charged neither them nor the tools they replaced in every mod 1.2 book to `1.2.d5` | `Test-LmL59` (`tools/lint_pm_modifier_scope.mjs`) | every build | AUTO, proven; fixed in `1.2.d5.1` |
 | L60 | a telemetry block that crashes the engine: the treasury block's budget-panel lines over every country killed game 1.15 on its firing days (heap corruption caught in the allocator), 42 of 91 game deaths in the 1.15 sessions | `Test-LmL60` (the generator must refuse every removed metric) | every build and batch gate | AUTO, proven; the block removed in telemetry v18 (2026-12-18) |
 | L61 | a vanilla production method our numbers removed from the game: Elastics, dropped in every 1.2 book for a negative fabric input, said in one build-log line | `Test-LmL61` → `lint_lost_methods.mjs` on the built mod | every build and preflight | AUTO, proven; Elastics itself still open in `1.2.d10`–`1.2.d13` (WARN) |
+| L62 | a harness feed that overwrites the player's save: the continuation feed copied an observer save over the file the continue pointer named, the user's manual Egypt save (2026-12-23) | `Test-LmL62` (runs `lib_save_feed.ps1` on a throwaway folder; reads `run_observer.ps1`) | every build and batch gate (repo-side) | AUTO, proven; the engine's load of the harness's own pointer not yet probed |
 
 ---
 
@@ -1540,3 +1541,26 @@ Electric Sewing Machines: there the line saves 89.9 fabric and the main method u
 
 **Limits.** It sees a method that is absent, not one that is present and never worth running. The per-main-method check covers the tiered industries
 of `lib_secondary_compat.mjs` only; crafts are left out.
+
+### L62 — a harness feed that overwrites the player's save
+
+**Defect.** `-continuelastsave` loads the save whose title `continue_game.json` names (L32). The continuation feed (`-ContinueSave`) and the
+crash-resume feed copied the save they wanted loaded over `<that title>.v3`. After a manual save the pointer names the PLAYER'S file. Nothing
+fails: the run loads and plays, and the player's save now holds an observer game under its own name.
+
+**How it was found.** The user, 2026-12-23, could not find their manual Egypt save on `1.2.d16`. The 1.2.d17 ownengines probe
+(`20261223_003017`, 00:31) had fed `…1.2.d16-n3\run001_d16\saves\0100_20261222_163428_autosave.v3` (41,824,654 B) as `egypt_1859_03_24.v3`,
+nine minutes after the user saved it. No copy survived.
+
+**Fix and detector.** Every copy into the save folder goes through `Invoke-SaveFeed` (`tools/testbed/lib_save_feed.ps1`). It writes only the
+engine's autosave slots or the harness's own `pmr_harness_feed.v3` and throws on any other name. A continuation always feeds under its own name,
+with the pointer rewritten to it, so a player's autosave slot is not touched either. A resume keeps an autosave title (L32's proven path) and
+switches to its own name otherwise. `Test-LmL62` runs the feed on a throwaway folder whose pointer names a player's save, and reads `run_observer.ps1`
+for a copy into the save folder made any other way.
+
+**Proven 2026-12-23:** FAIL with the old behaviour put back into the feed (nine findings), FAIL with a direct copy put back into
+`run_observer.ps1`, PASS on the fix.
+
+**Limits.** That the engine loads the pointer the harness writes is not yet probed in-game: the first continuation after the fix must show
+`as pmr_harness_feed.v3` in its `run.log` and start at the fed save's date. The engine's own autosaves still rotate the player's autosave slots
+during any run; only named saves and, in a continuation, the slots before the run are protected.

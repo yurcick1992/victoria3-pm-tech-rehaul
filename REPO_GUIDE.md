@@ -1512,6 +1512,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
   `fingerprint.content_layout_sha256` (the layout without the `zzz_v3tb_*` instrument) and `repo.build_paths_dirty` /
   `dirty_build_paths` (uncommitted build inputs, beside the whole-repo `dirty`); it dot-sources `lib_same_book.ps1` for the last two,
   wrapped so that a failure there leaves the field null and never costs the launch.
+- **`lib_save_feed.ps1`** — the save feed (L62, 2026-12-23): functions only, dot-sourced by `run_observer.ps1` and run by preflight's
+  `Test-LmL62`. `Invoke-SaveFeed` is the one way a save is copied into the game's save folder for `-continuelastsave`. It writes only the
+  autosave slots or `pmr_harness_feed.v3`, throws on any other name (`Assert-HarnessFeedTarget`) and rewrites `continue_game.json` to its
+  own title when it feeds under it. A continuation (`-OwnTitle`) always feeds under its own title. Trap: it is why a player's manual save
+  is never a feed target; never add a copy into the save folder that bypasses it.
 - **`lib_same_book.ps1`** — the same-book gate (L54, BALANCE_FRAMEWORK §10.118; TESTBED_OPERATIONS §2.3): functions only, dot-sourced by
   `run_schedule.ps1`, `run_observer.ps1` and `preflight.ps1`'s `Test-LmL54`; StrictMode-safe and ASCII-only. `Get-SameBookPlan -Sched
   <parsed schedule> [-NoSaveHarvest]` classes every run (`full` · `checkpoint` · `probe:syntax` · `probe:performance` · `continuation` ·

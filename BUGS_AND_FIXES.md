@@ -23,6 +23,7 @@ appended oldest first after the July ones); no entry's text changed.
 
 | date | entry | area | status | note |
 |---|---|---|---|---|
+| 2026-12-23 | a continuation probe wrote an observer save over the user's manual Egypt save: the feed copied under whatever title the continue pointer named | testbed | fixed 2026-12-23 | landmine L62 (lib_save_feed.ps1, Test-LmL62); the save itself is lost |
 | 2026-12-20 | Elastics is in no mod 1.2 book: the build drops a line that takes a good below zero, and said so in one log line | build/emitters | live | landmine L61 (lint_lost_methods.mjs); the recipe itself is fixed with the luxury rework's book |
 | 2026-12-19 | the ledger's scorecard hid its verdict column behind a sideways scroll: the list of trips sat in the number cell, which never wraps | testbed | fixed 2026-12-19 | fill_scorecard.mjs (the list moved to the line's cell); fill_verify.mjs fails on a scorecard wider than its box at 1000 px, proven on the broken page |
 | 2026-12-18 | a stopped run sat for 10+ minutes in the observer's final log merge: a quadratic de-duplicate over 575k telemetry lines | testbed | fixed 2026-12-18 | run_observer.ps1 V3TB harvest: List.Contains -> a HashSet beside the ordered List |
@@ -158,6 +159,19 @@ appended oldest first after the July ones); no entry's text changed.
    format numbers with `InvariantCulture`. Three separate bugs below share this one root.
 
 ---
+
+## 2026-12-23 — a continuation probe overwrote the user's manual save
+
+**Symptom.** The user's manual save of their `1.2.d16` Egypt playthrough, `egypt_1859_03_24.v3` (saved 00:22), held an observer game from 00:31.
+
+**Root cause.** The L32 feeder's premise is that the engine loads the save `continue_game.json` names, so the harness copied its save over
+`<pointer title>.v3`. In a batch the pointer names `autosave`, which is why it held for three months. A manual save rewrites the pointer to the
+player's own title. The 1.2.d17 ownengines probe (`20261223_003017`), a `-ContinueSave` continuation launched nine minutes after the user
+saved, copied `0100_20261222_163428_autosave.v3` over the Egypt file. The launch-time evidence copy is taken after the feed, so it kept nothing.
+
+**Fix.** `tools/testbed/lib_save_feed.ps1`: one gate for every copy into the save folder, which writes only autosave slots or
+`pmr_harness_feed.v3`; a continuation feeds under that name and rewrites the pointer to it. Landmine L62 with `Test-LmL62`, proven both ways.
+The probe of the rewritten pointer in-game is still to run.
 
 ## 2026-12-20 — Elastics is in no mod 1.2 book, and the build only mentioned it in its log
 

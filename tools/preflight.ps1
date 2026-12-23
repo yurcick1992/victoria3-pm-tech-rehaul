@@ -2180,6 +2180,67 @@ function Test-LmL59 {
     Invoke-ModLint 'L59' 'a goods or employment line of a method outside its building_modifiers' 'lint_pm_modifier_scope.mjs' 'write the line into the method''s building_modifiers (emit_secondaries toEngines edits only that block since 2026-11-28)'
 }
 
+function Test-LmL62 {
+    <#
+      L62 - A HARNESS FEED THAT OVERWRITES THE PLAYER'S SAVE (found by the user 2026-12-23, BUGS_AND_FIXES 2026-12-23).
+      The continuation and crash-resume feeds copied the save to load over "<the continue pointer's title>.v3". After a manual save the
+      pointer names the player's file: the 1.2.d17 ownengines probe (2026-12-23 00:31) wrote an observer save over egypt_1859_03_24.v3.
+      DETECTOR: (1) lib_save_feed.ps1 run on a throwaway Doc folder whose pointer names a player's save: the player's file must be untouched,
+      the feed under pmr_harness_feed.v3, the pointer rewritten to it; an autosave pointer keeps its slot (the resume path); a continuation
+      (-OwnTitle) leaves a player's autosave.v3 untouched; the gate refuses a player's name. (2) run_observer.ps1 copies into the save
+      folder nowhere but through Invoke-SaveFeed.
+      Proven 2026-12-23: FAIL with Invoke-SaveFeed made to keep any pointer title (the old behaviour), PASS on the fix.
+    #>
+    $T = 'a harness feed that overwrites the player''s save'
+    $lib = Join-Path $Repo 'tools\testbed\lib_save_feed.ps1'
+    $obs = Join-Path $Repo 'tools\testbed\run_observer.ps1'
+    if (-not (Test-Path $lib)) { Add-Result 'L62' $T 'FAIL' "missing $lib"; return }
+    $tmp = Join-Path $env:TEMP ("pf_l62_" + [guid]::NewGuid().ToString('N'))
+    $bad = @()
+    try {
+        . $lib
+        $doc = Join-Path $tmp 'doc'; $sd = Join-Path $doc 'save games'; $null = New-Item -ItemType Directory -Force $sd
+        $src = Join-Path $tmp 'feed_source.v3'; [System.IO.File]::WriteAllText($src, 'HARNESS')
+        $player = Join-Path $sd 'egypt_1859_03_24.v3'; [System.IO.File]::WriteAllText($player, 'PLAYER')
+        $ptr = Join-Path $doc 'continue_game.json'
+        $writePtr = { param($t) [System.IO.File]::WriteAllText($ptr, "{`n`t""title"":`t""$t"",`n`t""desc"":`t""Egypt"",`n`t""date"":`t""2026-12-23 00:22:22"",`n`t""rawGameVersion"":`t""1.15.3""`n}`n") }
+        # a: the pointer names the player's save, the resume path (no -OwnTitle) and the continuation path (-OwnTitle)
+        foreach ($own in @($false, $true)) {
+            & $writePtr 'egypt_1859_03_24'
+            $fed = if ($own) { Invoke-SaveFeed -Doc $doc -SaveDir $sd -Source $src -OwnTitle } else { Invoke-SaveFeed -Doc $doc -SaveDir $sd -Source $src }
+            if ([System.IO.File]::ReadAllText($player) -ne 'PLAYER') { $bad += "the player's save was overwritten (OwnTitle=$own)"; [System.IO.File]::WriteAllText($player, 'PLAYER') }
+            if ($fed -ne 'pmr_harness_feed') { $bad += "fed as '$fed', not pmr_harness_feed (OwnTitle=$own)" }
+            $pt = (Get-Content -LiteralPath $ptr -Raw | ConvertFrom-Json).title
+            if ($pt -ne 'pmr_harness_feed') { $bad += "the pointer still names '$pt' (OwnTitle=$own)" }
+            if (-not (Test-Path (Join-Path $sd 'pmr_harness_feed.v3'))) { $bad += "no pmr_harness_feed.v3 written (OwnTitle=$own)" }
+        }
+        # b: the engine's own autosave pointer during a run keeps its slot (L32's proven path)
+        & $writePtr 'autosave'
+        $fed = Invoke-SaveFeed -Doc $doc -SaveDir $sd -Source $src
+        if ($fed -ne 'autosave' -or [System.IO.File]::ReadAllText((Join-Path $sd 'autosave.v3')) -ne 'HARNESS') { $bad += "an autosave pointer did not feed autosave.v3 (got '$fed')" }
+        # c: a continuation leaves the player's own autosave slot alone
+        [System.IO.File]::WriteAllText((Join-Path $sd 'autosave.v3'), 'PLAYER-AUTO'); & $writePtr 'autosave'
+        $null = Invoke-SaveFeed -Doc $doc -SaveDir $sd -Source $src -OwnTitle
+        if ([System.IO.File]::ReadAllText((Join-Path $sd 'autosave.v3')) -ne 'PLAYER-AUTO') { $bad += "a continuation overwrote the player's autosave.v3" }
+        # d: the gate itself
+        $refused = $false; try { Assert-HarnessFeedTarget $player } catch { $refused = $true }
+        if (-not $refused) { $bad += "Assert-HarnessFeedTarget accepted a player's save name" }
+        if ([System.IO.File]::ReadAllText($player) -ne 'PLAYER') { $bad += "the player's save changed" }
+    } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+    # (2) static: the observer copies into the save folder only through the feed
+    $src2 = Get-Content -LiteralPath $obs -Raw
+    if ($src2 -notmatch 'lib_save_feed\.ps1') { $bad += 'run_observer.ps1 does not dot-source lib_save_feed.ps1' }
+    if ($src2 -match 'function\s+Get-PointerTitle') { $bad += 'run_observer.ps1 defines Get-PointerTitle again' }
+    $lines = $src2 -split "`r?`n"
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        $l = $lines[$i]
+        if ($l -match '^\s*#') { continue }
+        if ($l -match '(Copy-Item|Move-Item)\b.*-Destination\s+(\$target|\$SaveDir|\(Join-Path\s+\$SaveDir)') { $bad += "run_observer.ps1:$($i + 1) writes into the save folder outside Invoke-SaveFeed" }
+    }
+    if ($bad.Count) { Add-Result 'L62' $T 'FAIL' (($bad | Select-Object -Unique) -join '; ') }
+    else { Add-Result 'L62' $T 'PASS' 'a player''s save is never a feed target; feeds only under autosave slots or pmr_harness_feed.v3' }
+}
+
 function Test-LmL61 {
     <#
       L61 - A VANILLA METHOD OUR NUMBERS REMOVED FROM THE GAME (found by the user 2026-12-20, BUGS_AND_FIXES 2026-12-20).
@@ -2590,7 +2651,9 @@ $CHECKS = @(
     # L60 runs the telemetry generator on every removed metric and requires it to refuse (repo-side).
     @{ Id = 'L60'; Artifact = $false; Fn = { Test-LmL60 } },
     # L61 reads the BUILT mod against the installed game: no vanilla method is offered nowhere (an artifact check).
-    @{ Id = 'L61'; Artifact = $true;  Fn = { Test-LmL61 } }
+    @{ Id = 'L61'; Artifact = $true;  Fn = { Test-LmL61 } },
+    # L62 runs the save feed (tools\testbed\lib_save_feed.ps1) on a throwaway folder and reads run_observer.ps1 (repo-side).
+    @{ Id = 'L62'; Artifact = $false; Fn = { Test-LmL62 } }
 )
 if ($RepoOnly) { $CHECKS = @($CHECKS | Where-Object { -not $_.Artifact }) }
 if ($Only) {
