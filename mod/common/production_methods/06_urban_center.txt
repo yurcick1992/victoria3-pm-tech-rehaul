@@ -66,7 +66,7 @@ pm_arcades = {
 			goods_input_glass_add = 2
 			goods_input_steel_add = 1
 			goods_input_copper_add = 1
-			goods_input_electricity_add = 1
+			goods_input_coal_add = 1
 			goods_output_services_add = 30
 		}
 
@@ -77,7 +77,6 @@ pm_arcades = {
 		}
 	}
 
-	required_input_goods = electricity
 }
 
 pm_no_street_lighting = {

@@ -1012,8 +1012,8 @@ pm_watertube_boiler_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 0.682	# pm_tech_rehaul: 2.73 x 0.25 (automation_inputs)
 			# input goods
+			goods_input_tools_add = 1.025	# pm_tech_rehaul: 4.1 x 0.25 (automation_inputs)
 			goods_input_coal_add = 1.025	# pm_tech_rehaul: 4.1 x 0.25 (automation_inputs)
 		}
 
@@ -1038,8 +1038,8 @@ pm_rotary_valve_engine_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 0.682	# pm_tech_rehaul: 2.73 x 0.25 (automation_inputs)
 			# input goods
+			goods_input_tools_add = 1.025	# pm_tech_rehaul: 4.1 x 0.25 (automation_inputs)
 			goods_input_coal_add = 2.05	# pm_tech_rehaul: 8.2 x 0.25 (automation_inputs)
 		}
 
@@ -1063,8 +1063,8 @@ pm_assembly_lines_building_motor_industry_motor = {
 
 	building_modifiers = {
 		workforce_scaled = {
-			goods_input_engines_add = 0.547	# pm_tech_rehaul: 2.19 x 0.25 (automation_inputs)
 			# input goods
+			goods_input_tools_add = 0.82	# pm_tech_rehaul: 3.28 x 0.25 (automation_inputs)
 			goods_input_copper_add = 0.205	# pm_tech_rehaul: 0.82 x 0.25 (automation_inputs)
 			goods_input_oil_add = 1.025	# pm_tech_rehaul: 4.1 x 0.25 (automation_inputs)
 			goods_input_electricity_add = 1.025	# pm_tech_rehaul: 4.1 x 0.25 (automation_inputs)
