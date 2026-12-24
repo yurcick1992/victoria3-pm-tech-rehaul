@@ -222,6 +222,10 @@ Closed:
 
 ## D. AI, construction, companies, dams
 
+- **OPEN, the user's to rule (F374, 2026-12-24): Britain keeps very obsolete warships since Kuromi's merge.** Its navy is far smaller than the AI wants
+  (25% of it in 1936), and the AI scraps very obsolete ships only above half. Proposed, in this order: Kuromi's supply-ship target back to vanilla's
+  20 × the navy (his is 40–83 ×); the disposal gate `DISBAND_VERY_OBSOLETE_SHIP_MIN_RATIO` 0.5 → about 0.1; more shipyards · FINDINGS F374
+
 - **MEASURED 2026-12-02 (F319; report https://claude.ai/artifact/L1y9sg36b1LUmCuLcRzJAF). Open: which approach the mod takes, the user's to rule.**
   All 25 centuries played in two legs (`20261129_185732_g1152-alt-aitweaks-n25`, runs 1–9, paused on the user's word; `20261201_010207_g1152-alt-aitweaks-n25-runs10-25`,
   runs 10–25). Read by quantities only (no loss or mod aims for vanilla-based arms, the user 2026-12-02): every non-vanilla arm grows faster than

@@ -519,6 +519,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F371 | `1.2.d17` (the engine works' own power lines on tools, as vanilla) against `1.2.d16` on two 1936 saves played on for three years: the AI's forecast error for automated engine works falls from a median of 1.03 of a level's sales (37 of 43 orders over +0.5) to 0.08 (1 of 17), the other factories unchanged at 0.10; self-consumption is the trigger of F370's error | in force; engine probes, no economy read; `1.2.d17` not canon |
 | F372 | `1.2.d16` at six centuries (F369's three and three more, one build): world GDP 0.94× vanilla on the median (1.11 / 1.00 / 1.14 / 0.89 / 0.80 / 0.68), on the aim and not distinguishable from `1.2.d15`'s 0.87×, so F369's overshoot does not stand; the leaders' old factory workers in 1936 2.9M (14%) against 4.4M (23%) holds; none past the barrier, no hoard; the small-arms glut in two runs of six, the two richest; Germany forms in 2 of 6 | in force; corrects F369's world GDP reading; the trips' outcomes proposed, not ruled |
 | F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
+| F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; three levers proposed, not ruled |
 
 ---
 
@@ -31177,3 +31178,91 @@ Great Game subjugation or an Indian civil war that fires later is not exercised 
 
 **What it does NOT say.** Anything about the economy, the navy or the AI's choices (§10.118: a probe is never economy data). The batch
 `20261224_090941_g1153-1.2.d18-n4` measures them.
+
+## F374 — WHY THE LEADERS KEEP VERY OBSOLETE WARSHIPS: THE AI SCRAPS THEM ONLY WHILE A SHIP CATEGORY HOLDS OVER HALF OF WHAT IT WANTS, AND BRITAIN HOLDS A FIFTH; KUROMI'S SUPPLY-SHIP TARGET IS THE LIKELIEST MAIN CAUSE; THE BOOKS BEFORE HIS MERGE DID NOT HAVE IT, PARTLY BECAUSE THEIR NAVAL TECHNOLOGY CAME LATE (2026-12-24; no new run, the save summaries and final saves of 63 centuries)
+
+The user: *"Investigate causes for 'obsolete warships not decommissioned' metric to persist high in mod. Was it the same before Kuromi integration?"*
+
+**The metric** is H07 (branch `health-obsolete-ships`, a proposal): the share of the top five economies' warships, transports left out, whose type is
+very obsolete under vanilla's own `is_very_obsolete` with their owner's technologies.
+
+**Setup.** Game 1.15.3, complete centuries only. "Before" = the canon books `1.2.d6`, `1.2.d7`, `1.2.d8` (n = 11), with the automation arms on `1.2.d6`
+added in §1 and the 1886–1936 tables (n = 23). "After" = `1.2.d8d` and `1.2.d10`–`1.2.d16`, all with Kuromi's 8.0 (n = 31). `1.2.d18` = his 8.1, one run.
+Medians over runs. ⚠ Two changes came within a day: Kuromi's merge (`1.2.d8d`) and the removal of the tech rework (`1.2.d10`, §10.159).
+
+**1. Before and after.** Very obsolete, % of warships:
+
+| | 1906 | 1916 | 1921 | 1926 | 1936 | Britain 1926 | Britain 1936 |
+|---|---|---|---|---|---|---|---|
+| vanilla (n = 8) | 6 | 4 | 3 | 15 | 19 | 21 | 34 |
+| before (n = 23) | 0 | 0 | 0 | 0 | 16 | 0 | 16 |
+| `1.2.d8d`: Kuromi, tech rework still in (n = 3) | 1 | 1 | 1 | 16 | 26 | 51 | 49 |
+| after, all (n = 31) | 0 | 11 | 24 | 29 | 34 | 58 | 66 |
+| `1.2.d16` (n = 6) | 0 | 3 | 21 | 31 | 30 | 65 | 65 |
+| `1.2.d18` (n = 1) | 4 | 22 | 35 | 29 | 34 | 69 | 80 |
+
+It is mostly Britain: 1,816 of the roughly 2,200 very obsolete ships of `1.2.d16`'s top fives in 1926 and 1936.
+
+**2. The share mixes when ships become very obsolete with whether they are removed.** Before the merge Britain held dreadnought technology in no run by
+1931 (vanilla all 8, after 87%), so few ships could count. Following each cohort from the year its owner gains the technology (types with at least 5
+ships) removes that. Still in service ten years later:
+
+| | all navies | Britain |
+|---|---|---|
+| vanilla | 36% | 39% |
+| before (n = 11) | 29% | 19% |
+| `1.2.d8d` | 52% | 59% |
+| `1.2.d10`–`1.2.d16` | 71% | 85% |
+| `1.2.d16` | 76% | 98% |
+
+So removal itself worked before the merge, as well as in vanilla or better, and has nearly stopped in Britain since.
+
+**3. The gate.** Vanilla's `NAI.DISBAND_VERY_OBSOLETE_SHIP_MIN_RATIO = 0.5`: "AI will only disband very obsolete ships if the group has more than this
+ratio of wanted ships". Neither we nor Kuromi change it. A save keeps the AI's own `wanted_ships` per ship category (`ai.navy`), so the gate can be read. 1936, very
+obsolete % by held ÷ wanted, categories that can have any:
+
+| held ÷ wanted | under 0.25 | 0.25–0.5 | 0.5–0.75 | 0.75–1 |
+|---|---|---|---|---|
+| vanilla | 45 | 37 | 15 | 2 |
+| before | 25 | 39 | 25 | 2 |
+| after | 71 | 55 | 5 | 1 |
+
+The same rule holds in every arm. What differs is how full the navies are:
+
+| 1936 | Britain wants | holds | fill | the top five's fill |
+|---|---|---|---|---|
+| vanilla | 982 | 425 | 41% | 50% |
+| before (n = 11) | 673 | 383 | 51% | 51% |
+| after | 1,085 | 269 | 25% | 33% |
+| `1.2.d16` | 1,370 | 226 | 20% | 34% |
+| `1.2.d18` (n = 1) | 1,584 | 228 | 14% | 22% |
+
+Against vanilla, about four fifths of Britain's lower fill after the merge is fewer ships held and one fifth more wanted (in logarithms); in `1.2.d16` two thirds
+and one third.
+
+**4. Why Britain holds fewer: supply ships take the shipyards.** Kuromi sets `wanted_num_supply_ships` to 40–83 × the wanted navy by technology,
+vanilla to 20 ×. Britain in 1936 then wants about 115,000 supply ships (by the formula) and has 8,700 available; vanilla's wants 25,000 and has 18,000. Under half of the
+wanted number the AI sets supply construction to High, 75% of ship construction (vanilla's `SUPPLY_SHIP_ALLOCATION_HIGH_RATIO`). Britain is on High in
+77% of the runs in 1921 and 94% in 1936, against 13% and 26% before and 25% and 25% in vanilla. Warships added a year per 10 staffed shipyard
+levels, the leaders 1890–1936, High against Low: 2.1 against 3.2 before the owner has dreadnought technology and 0.8 against 2.8 with it (after
+the merge); vanilla shows the same (2.3 against 3.8; 0.8 against 3.0).
+
+**5. What adds to it.**
+- **Few shipyards**, before the merge as well: Britain staffs 25 levels in 1921 (33 before, 44 in vanilla) and 36 in 1936 (41, 57). `1.2.d16` 19 and 29.
+- **More warships wanted.** Technology raises vanilla's wanted navy too (× 1.25 for dreadnoughts, × 1.15 for battleships), so vanilla's research alone
+  would have taken the earlier books' 51% to about 35%, under the gate. Kuromi's formula and Britain's larger income add the rest.
+- **8.1 widens it**: the 20 points of weight of the transports go to cruisers, so Britain wants 634 screens where 8.0's books want 271.
+
+**Proposed, not ruled** (all AI levers, §10.147 item 1): (a) the supply-ship target back to vanilla's 20 ×, the cause nearest the root; (b) the disposal
+gate 0.5 → about 0.1, which clears the old ships and by itself leaves Britain a smaller navy; (c) more shipyards. (a) departs from Kuromi's text and needs
+the user's word.
+
+**Confidence.** The gate: high (the define's own comment, the AI's own numbers, the same dose in every arm). High supply construction cutting warship
+building: high in direction. That Kuromi's multiplier is the main cause of the low fill: likely, argued from the formula and the levels, not tested by
+changing it alone.
+
+**What it does NOT say.** How much is his merge and how much the return of vanilla's research: no book has vanilla's research without Kuromi, and `1.2.d8d` (n = 3)
+is the only one with him and the tech rework. Wanted ships are read in 1936 only. Whether Britain's old fleet costs it wars is not read. The supply level is
+blank in the summaries for part of the years (probably Medium), left out of the High and Low figures.
+
+Scripts and the 1936 wanted-ship table: `20261223_010618_g1153-1.2.d16-plus3/reading/h07/`.
