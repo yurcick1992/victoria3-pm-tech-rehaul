@@ -222,7 +222,7 @@ Closed:
 
 ## D. AI, construction, companies, dams
 
-- **RULED 2026-12-24 (§10.176): left as it is, a known issue (KNOWN_ISSUES Balance, "From mod 1.2"); no lever, no test book. Open: H07's exception row once the branch `health-obsolete-ships` is on `main`.** Measured by F375: the very obsolete warships Britain keeps since Kuromi's merge (F374) cost it little.
+- **RULED 2026-12-24 (§10.176): left as it is, a known issue published with mod 1.2 (KNOWN_ISSUES, the heading "For mod 1.2", the user's text); no lever, no test book. Open: H07's exception row once the branch `health-obsolete-ships` is on `main`.** Measured by F375: the very obsolete warships Britain keeps since Kuromi's merge (F374) cost it little.
   About £87k a week (1.2% of government spending, the share vanilla's Britain pays for its own), 9% of shipyard capacity, no wages (the sailors are
   hired for the navy the AI wants), 630 crew a war-year (1.8% of its naval crew losses; supply ships are 97%), fleets 13% slower; against 66% of its
   naval power projection, about 15% of its prestige and 15% of its raiding kills. Britain keeps about as many as in vanilla (172 against 152); it

@@ -19,7 +19,10 @@ Balance
 * Old plants are not pushed out as strongly as intended. The design retires an old plant when newer plants' output pushes its prices down relative to wages. In mod 1.1.3's tests industrial goods fell to 0.76 of their 1900 price by 1935 (for reference, vanilla 1.15.3: 0.94), yet an industry two tiers behind a better plant in its own market still kept 103% of its workers over ten years. In mod 1.1.1's tests only the heavy and war industries shrank in that position (to 71%; vanilla 1.15.1: 102%), and in the 1930s about an eighth of textile and furniture workers were still on plants two or more tiers behind the best in their market. Older textile and furniture plants stay profitable on their luxury clothes and luxury furniture lines long after newer tiers exist.
 * Competition through trade is weak. Cheaper goods made in other markets hardly push a backward industry out: in mod 1.1.1's tests such an industry kept 116% of its workers over ten years (for reference, vanilla 1.15.1: 114%), and many markets have little or no trade capacity.
 * Research is uneven between the trees. Over half of the research journal entries cover the production tree, so that tree runs ahead of its intended pace while the military tree falls far behind. In mod 1.1.1's tests no country held a single last-era military technology by 1936 in any of the ten campaigns. For reference, Britain ended with 164 technologies (vanilla 1.15.1: 168): 58 production (vanilla 52), 43 military (54) and 62 society (62).
-* From mod 1.2 (not in 1.1.3): the AI builds a much smaller navy than it wants, likely because supply ships fill its shipyards. So it keeps very obsolete warships and pays idle sailors. No significant effect found; left as is.
+
+For mod 1.2 (not in 1.1.3; published with 1.2)
+
+* The AI builds a much smaller navy than it wants, likely because supply ships fill its shipyards. As a consequence, it keeps very obsolete warships and pays many idle sailors. No significant effect on naval performance or economy found; left as is.
 
 How 1.1.3 was tested
 

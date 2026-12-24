@@ -8353,6 +8353,9 @@ naval military performance or other stuff was found, so left as is"*.
 5. **Under §10.146 this is "accept at a recorded size"** (undesirable, too minor to act on; Claude's reading of the ruling, which names it a
    known issue): H07 keeps vanilla as its reference and trips again if it grows past the sizes of item 2. H07 is still on the branch
    `health-obsolete-ships`; the exception row is written when it reaches `main`.
-6. **Recorded** in `KNOWN_ISSUES.md` (Balance, marked "From mod 1.2") and BACKLOG section D. The public line is the short form, about 230
-   characters; the first draft carried item 2's figures and the user cut it (*"way too wordy for the known issues line. Make at least 5
-   times shorter (keeping a longer version within the repo is OK)"*). This section is the long version.
+6. **Recorded** in `KNOWN_ISSUES.md` and BACKLOG section D. The first draft carried item 2's figures and the user cut it (*"way too wordy
+   for the known issues line. Make at least 5 times shorter (keeping a longer version within the repo is OK)"*); this section is the long
+   version. The public line is the user's own text, published only with mod 1.2 (*"We will only publish this with 1.2"*): *"The AI builds
+   a much smaller navy than it wants, likely because supply ships fill its shipyards. As a consequence, it keeps very obsolete warships and
+   pays many idle sailors. No significant effect on naval performance or economy found; left as is."* Until mod 1.2 is released it waits
+   in `KNOWN_ISSUES.md` under a heading of its own, "For mod 1.2", after the 1.1.3 list.
