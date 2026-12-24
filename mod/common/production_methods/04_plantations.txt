@@ -610,7 +610,7 @@ automatic_irrigation_building_banana_plantation = {
 			goods_input_coal_add = 5
 
 			# output goods
-			goods_output_fruit_add = 40 			# x30 = 1200
+			goods_output_fruit_add = 55
 		}
 
 		level_scaled = {

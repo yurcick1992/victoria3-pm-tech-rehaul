@@ -67,7 +67,7 @@ INJECT:je_meiji_restoration_decide_shogunate_strategy = {
 					value = this.political_movement_radicalism
 					# KAI: Radicalism goes from 0 to 1
 					# Vanilla dividing it by 5 is most certainly a mistake
-					divide = 0.05
+					divide = 0.1
 				}
 			}
 		}

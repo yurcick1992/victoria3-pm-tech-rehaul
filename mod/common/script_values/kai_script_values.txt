@@ -82,6 +82,55 @@ kai_interest_rate = {
 	}
 }
 
+# The ambition portion of the state value
+# The weight from regional objective is omitted, since this value feeds into it.
+#
+# root = country
+# scope:target_state = state
+# scope:target_country = state owner
+kai_ai_state_ambition = {
+	value = ai_state_ambition_floor
+
+	if = {
+		limit = { ai_state_ambition_claim = yes }
+		add = ai_state_ambition_claim_weight
+	}
+	if = {
+		limit = { ai_state_ambition_homeland = yes }
+		add = ai_state_ambition_homeland_weight
+	}
+	if = {
+		limit = { ai_state_ambition_capital_region = yes }
+		add = ai_state_ambition_capital_region_weight
+	}
+	if = {
+		limit = { ai_state_ambition_split_state = yes }
+		add = ai_state_ambition_split_state_weight
+	}
+	if = {
+		limit = { ai_state_ambition_overlord_gift = yes }
+		add = ai_state_ambition_overlord_gift_weight
+	}
+	if = {
+		limit = { ai_state_ambition_colonial = yes }
+		add = ai_state_ambition_colonial_weight
+	}
+	if = {
+		limit = { ai_state_ambition_border = yes }
+		add = ai_state_ambition_border_weight
+	}
+	if = {
+		limit = { ai_state_ambition_sphere = yes }
+		add = ai_state_ambition_sphere_weight
+	}
+	# if = {
+	# 	limit = { ai_state_ambition_regional_objective = yes }
+	# 	add = ai_state_ambition_regional_objective_weight
+	# }
+
+	max = ai_state_ambition_max
+}
+
 REPLACE:wanted_army_size_script_value = {
 	# How many levels of barracks should the AI have
 	# Using this value in other strategies will function additively

@@ -29,6 +29,20 @@ INJECT:law_frontier_colonization = {
 			add = -1000
 		}
 
+		# KAI: Should be eager to colonize adjacent states
+		if = {
+			limit = {
+				has_law_or_variant = law_type:law_no_colonial_affairs
+				any_neighbouring_state = {
+					owner = {
+						is_country_type = decentralized
+					}
+					has_claim_by = ROOT
+				}
+			}
+			add = 500
+		}
+
 		if = {
 			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
 			add = 750

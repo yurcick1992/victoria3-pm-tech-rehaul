@@ -102,8 +102,8 @@ Power becomes a real input with a supply that has to be built:
 ### Research: vanilla's (the tech rework removed in mod 1.2)
 
 - **Research is vanilla's** since the canon `1.2.d10` (§10.159): innovation, the innovation cap, universities, tech spread, the flat research
-  bonuses and the AI's research weights, except where Kuromi's AI sets a weight (radio, telephone, steam turbine, mechanical tools, atmospheric
-  engine). The tree changes only where tiering needs it: vulcanization moves to tech era 4, conveyors becomes a prerequisite of compression
+  bonuses and the AI's research weights, except where Kuromi's AI sets a weight (steam turbine, mechanical tools, atmospheric engine; radio and
+  telephone too until his 8.1, §10.175). The tree changes only where tiering needs it: vulcanization moves to tech era 4, conveyors becomes a prerequisite of compression
   ignition, and pumpjacks takes rotary valve engine as a prerequisite in place of dynamite (§1.2 "Smaller changes", §2.6). Three technologies
   are minted for top rungs (spray finishing, continuous web processing, catalytic synthesis), each with a flat AI weight of 1 as vanilla gives
   its tech-era-5 production technologies.
@@ -555,7 +555,8 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.171 | the cooling withdrawn; the old factories pushed out by cheaper new ones and a slight heating: `1.2.d16` (`265b1cb3`, on `1.2.d15`), cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries (`_ab.in_low`), a ruled departure from §10.101's one lift per ladder | in force; the canon since 2026-12-22 (§10.172); measured by F369 and F372 (n = 6: the leaders' old factory workers down a third, world GDP 0.94×, on the aim) |
 | 10.172 | `1.2.d16` canonised as measured and deployed for the user's playtest; the trims and check outcomes proposed after F369 (arms' input lift 1.2 → about 1.6, Qing's iron) not ruled; the 5% dearer programme withdrawn after F372 | in force; the canon since 2026-12-22 |
 | 10.173 | no building may consume a good it makes: a hard build check with no exemption (`lint_pm_combos.mjs` check 11), which every book before `1.2.d17.1` whose streetlights make electricity fails; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` (`1214c4f1`) canonised | in force; the canon since 2026-12-23, not measured |
-| 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; the book written, the mod not built from it, not canon |
+| 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; carried into `1.2.d18` |
+| 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidy trio and shipyards back, the navy weights, the goods and research weights), the six §10.158 amendments retired | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 |
 
 ---
 
@@ -821,7 +822,18 @@ back-test of F328. Read in the first-run report of every batch and in the ledger
 
 ## 4.1 What it is
 
-**Since 2026-12-23 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d17.1`
+**Since 2026-12-24 `config/mod_config.json` + `config/tech_tree_options.json` are verbatim copies of the book `1.2.d18`
+(`config/mod_config.1.2.d18.json` + twin)**: sha256 prefix **`bcab08cd9291ab2a1990`** (tree twin `097027ed1900e7c68a24`), canonised before its
+runs (§10.175). It is `1.2.d17.1` below with two changes:
+- irrigated bananas make 55 fruit, a fix of a vanilla bug (§10.174, the book `1.2.d17.2`);
+- Kuromi's AI 8.0 → 8.1 (`external/kuromi_ai_8.1`, layout `b2b5d3a86f2d9610`). Our method AI's employment term 0 is kept over his 0.15, and
+  the six §10.158 amendments are retired because 8.1 carries vanilla 1.15.3 itself.
+
+By field diff nothing else moves but `_debug_version` and records. Made by `tools/make_external_release_config.mjs` on `1.2.d17.2`. `mod/` and the
+deployed copy are its debug build (2026-12-24 09:00, "Version 1.2.d18"; every linter and the preflight pass). A syntax probe and a fixed n = 4
+measure it.
+
+**From 2026-12-23 to 12-24 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d17.1`
 (`config/mod_config.1.2.d17.1.json` + twin)**: sha256 prefix **`1214c4f13afcd4b5d04b`** (tree twin `097027ed1900e7c68a24`, `1.2.d16`'s), canonised before
 any full run (§10.173). It is `1.2.d16` below with two changes, so that no building consumes a good it makes:
 - the engine works' own three automation lines cost tools in place of engines, at the same value (`power_lines_tools_in`; F370, F371);
@@ -1077,7 +1089,8 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-23: `1.2.d17.1`** (`1214c4f1`, §10.173) = `1.2.d16` with the engine works' own power lines on tools and the arcades on coal: no building consumes a good it makes. Not measured by full runs; `1.2.d16`'s open points below stand.
+  **The canon since 2026-12-24: `1.2.d18`** (`bcab08cd`, §10.175) = `1.2.d17.1` with irrigated bananas at 55 fruit and Kuromi's AI 8.1 (our method AI's employment term kept, the §10.158 amendments retired). A syntax probe and a fixed n = 4 playing.
+  **From 2026-12-23 to 12-24: `1.2.d17.1`** (`1214c4f1`, §10.173) = `1.2.d16` with the engine works' own power lines on tools and the arcades on coal: no building consumes a good it makes. Not measured by full runs; `1.2.d16`'s open points below stand.
   **From 2026-12-22 (evening) to 12-23: `1.2.d16`** (`265b1cb3`, §10.172) = `1.2.d15` with cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; measured by six centuries (F369, F372: world GDP 0.94× on the median, runs 0.68–1.14, none past the barrier, no hoard; U\* of the world 64% in 1913 and 49% at the end; industry prices 0.87 of 1900). **Open:** the runs scatter widely; one country a run builds old plants again after 1930 (F370: for engines the AI over-forecasts works that consume their own engines, a defect of our automation lines, fixed in the test book `1.2.d17`, F371, not canon); t3 small-arms works that pay at the price floor.
   **Earlier on 2026-12-22: `1.2.d15`** (`8c962a26`, §10.170) = `1.2.d10` + dearer economic buildings, the luxury rework, the two input lifts and the AI-value pass; measured by four centuries (F364: world GDP 0.87×, runs 0.75–1.04, none past the barrier, no hoard; U\* of the world 63% in 1913 and 47% at the end; industry prices 0.88 of 1900). **Open: t1 stays late** (F367: its plants are profitable, and 85% of what the leaders add after 1900 is built by countries holding t2's technology); the pass against it is built as `1.2.d16` (§10.171, F368: cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries) and measured by F369 (n = 3: the leaders' t0 and t1 factory workers 2.9M in 1936 against 4.4M; world GDP 1.11×, runs 1.11 / 1.00 / 1.14, none past the barrier; one country a run builds old plants again after 1930; t3 small-arms works pay at the price floor and flood the world). Fertilizer and explosives stay short and are accepted (F366).
   **From 2026-12-18 (late afternoon) to 12-22: `1.2.d10`** (`7f3ca69c`, §10.159) = `1.2.d8d.1` without the tech rework (no research entries, vanilla innovation, universities and research adds, vanilla 1.15.3's AI weights, no finish boost or AI schooling); loaded by F352's probe, measured by two centuries (F353: world GDP 1.34×, runs 1.21 and 1.47, both past the barrier with hoards in Britain and the USA). Its cooling `1.2.d11` (`cost1` 2.25, not canon) ends the hoards and overshoots (F357, n = 3: world GDP 0.81×, runs 0.81 / 0.95 / 0.78; U\* of the world 63% in 1913 and 52% at the end). `1.2.d12` (every economic building × 1.2 over `1.2.d10`, not canon) cools too little (F360, n = 3: world GDP 1.16×, runs 1.16 / 1.07 / 1.19; none past the barrier, a leader's pool above 1 GDP in each run's January 1936; U\* of the world 58% in 1913 and 41% at the end). `1.2.d13` (§10.160.5, not canon), deployed for the user's playtest on 2026-12-19, cools slightly too much (F361, n = 4: world GDP 0.86× on the median, runs 1.02 / 0.91 / 0.79 / 0.80; none past the barrier, no hoard; U\* of the world 65% in 1913 and 50% at the end; industry prices 0.90 of 1900).
@@ -1253,7 +1266,8 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 12-18 → 12-22 | `1.2.d10` | the tech rework removed: no research journal entries, vanilla innovation, universities and flat research adds, vanilla 1.15.3's AI weights on the five frozen at 1.13.11, no finish boost, AI schooling or shift work × 1.2; the tier-gating tree kept — canonised after a syntax probe (F352), measured by F353 (n = 2: world GDP 1.34×, both past the barrier) | 10.159 |
 | 12-22 | `1.2.d15` | every economic building dearer (`1.2.d13`), the crafts' luxury methods and the merged lines sized on t2 (`1.2.d14`), fertilizer's lift 1.0 and paper's 1.1, the AI-value pass — canonised after its runs (F364, n = 4: world GDP 0.87×, none past the barrier) | 10.160, 10.167–10.170 |
 | 12-22 → 12-23 | `1.2.d16` | cost slope C 2.2 → 1.9 (t2 −14%, t3 −25%, t0 +16%), inputs × 1.1 on the t0 and t1 rungs of eight industries — canonised after its first three runs; measured by F369 and F372 (n = 6: world GDP 0.94×, runs 0.68–1.14, none past the barrier) | 10.171, 10.172 |
-| 12-23 → | `1.2.d17.1` | no building consumes a good it makes: the engine works' own power lines on tools (`1.2.d17`), the arcades' 1 electricity → 1 coal — canonised before any full run | 10.173 |
+| 12-23 → 12-24 | `1.2.d17.1` | no building consumes a good it makes: the engine works' own power lines on tools (`1.2.d17`), the arcades' 1 electricity → 1 coal — canonised before any full run | 10.173 |
+| 12-24 → | `1.2.d18` | irrigated bananas 55 fruit (`1.2.d17.2`); Kuromi's AI 8.1, the six §10.158 amendments retired — canonised before its runs | 10.174, 10.175 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
@@ -1266,7 +1280,7 @@ dams, `dams.layout = resource4`; trigger-placed research entries, `research_even
 - A canonisation is a user ruling. The named copy is written first, the change proven by **field diff** against the previous canon (only the intended
   keys move), then copied verbatim over `config/mod_config.json` + twin, built, linted and deployed; record the sha256 and the ruling in BALANCE_FRAMEWORK
   and BACKLOG.
-- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d17.1`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
+- **Debug builds are numbered `major.minor.dN`** (§10.134; today `1.2.d18`): the number is the book's name (`config/mod_config.1.2.d2.json`, the
   record `_debug_version`), and every doc, schedule, finding and reply refers to the book by it. **The user decides the number:** ask before
   numbering a book; an extremely minor change may take a fourth number (`1.2.d2.1`) or none. Books before `1.2.d2` keep their names
   (`1.2.d1` is read as `g1152-canon12b`).

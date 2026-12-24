@@ -2,9 +2,17 @@
 	ai_enact_weight_modifier = { #Petitions
 		value = 0
 
+		# KAI: Honorable Restoration JE leads to either landed voting (Taikunate) or oligarchy (Restoration).
+		# Afterwards there is no point in reverting to Bakufu.
+		# If Sabaku movement wants to start a civil war, let them.
 		if = {
 			limit = {
-				has_journal_entry = je_meiji_restoration
+				OR = {
+					has_journal_entry = je_meiji_restoration
+					ruler ?= {
+						has_trait = special_character_japanese_emperor
+					}
+				}
 			}
 			add = -1000
 		}

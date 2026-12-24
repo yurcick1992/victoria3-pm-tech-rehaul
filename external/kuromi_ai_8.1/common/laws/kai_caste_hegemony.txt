@@ -1,0 +1,31 @@
+﻿INJECT:law_lax_edo_system = {
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+
+		if = {
+			limit = { 
+				has_journal_entry = je_tenpo_crisis
+				has_variable = ai_tenpo_reform_agenda
+			}
+			add = 1000
+		}
+
+		# KAI: To abolish Edo System
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_meiji_main
+					has_variable = meiji_reforms_complete_var
+					has_variable = meiji_reforms_failed_var
+					has_technology_researched = human_rights # For Kobu Gattai
+				}
+			}
+			add = 500
+		}
+	}
+}

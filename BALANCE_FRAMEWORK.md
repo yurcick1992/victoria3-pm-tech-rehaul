@@ -141,7 +141,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.171 | the cooling of §10.170 item 6 withdrawn; the old factories are to be pushed out by cheaper new ones and a slight heating (world GDP up 10–15 points): the book `1.2.d16` on `1.2.d15`, cost slope C 2.2 → 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; a fixed n = 3 | in force; the canon since 2026-12-22 (§10.172); measured by F369 (n = 3: the leaders' old factory workers down a third, world GDP 1.11×, over the band); at n = 6 (F372) world GDP 0.94×, on the aim, the fall of the old factories kept |
 | 10.172 | `1.2.d16` canonised as it was measured and deployed for the user's playtest; the trims and the check outcomes proposed after F369 not ruled | in force; the canon since 2026-12-22 |
 | 10.173 | no building may consume a good it makes: a hard build check over every building, with no exemption, so the urban centre trips it; the arcades stop consuming electricity (`1.2.d17.1`), their new inputs broadly neutral in value | in force; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` the canon since 2026-12-23, not measured | here |
-| 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), on the steam and the diesel drive alike, in the next book `1.2.d17.2`; it is a fix of a vanilla bug, dropped once vanilla fixes it, never a boost on top | in force; the book written (`ac4144b4`), the mod not built from it, not canon, not measured | here |
+| 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), on the steam and the diesel drive alike, in the next book `1.2.d17.2`; it is a fix of a vanilla bug, dropped once vanilla fixes it, never a boost on top | in force; the book written (`ac4144b4`), carried into `1.2.d18` (§10.175) | here |
+| 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidies back, the navy weights, the goods and research weights), the six §10.158 amendments retired as he carries vanilla 1.15.3 himself; canonised before its runs | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 | here |
 
 ---
 
@@ -8291,4 +8292,42 @@ The user, after asking whether irrigation ever pays and what sets bananas apart:
 4. **It is a fix of a vanilla bug, not a balance change of ours** (user-ruled 2026-12-23): *"banana boost is a vanilla bug fix, and should be treated as such: if a future version of vanilla fixes it, we don't need to apply a boost beyond that."* So once a game version fixes irrigated bananas, `agri_steps.irrigation.outputs` leaves the book and both drives take vanilla's figure, also where that is under 55; 55 is not a target of the mod's own. Until then it is one of the exceptions listed in §1.3 item 7 of CLAUDE.md (recipes outside the 17 industries are vanilla's). The emitter throws when vanilla's 40 moves; a fix in another form (the engines, the unirrigated 30, fruit's price) it does not see, so every update pass looks (ON_GAME_UPDATE §5.2).
 5. **What was read** (session scripts, not a finding; the six `1.2.d16` centuries of F369 and F372; the owner's market prices, inputs raised 10% to what irrigated plantations paid; prices held, so the fall in fruit's price from the extra output is not in it): at 40 fruit irrigation pays on 0% of banana levels in every decade; at 55 it would on 63% in 1900, 80% in 1920 and 85% in 1936 (runs 70–100%), by £221 a level a week on the median in 1936. The AI irrigated 7% of banana levels in 1936.
 6. **The book:** `config/mod_config.1.2.d17.2.json`, sha256 `ac4144b461ba916e1712`, tree twin `097027ed1900e7c68a24` (`1.2.d17.1`'s), made by `tools/make_irrigation_output_config.mjs` on the canon `1.2.d17.1`. By field diff only `agri_steps.irrigation.outputs`, `_debug_version` and the record move. The emitter was run alone into a scratch folder: two lines change, the banana's steam and diesel output, and `1.2.d17.1` emits as before.
-7. **No build has been made from it,** by the user's word, and it is not the canon.
+7. **No build has been made from it,** by the user's word, and it is not the canon. It went into `1.2.d18` (§10.175), whose builds carry it.
+
+## 10.175 — Kuromi's AI 8.1 merged; `1.2.d18` canonised (user-ruled 2026-12-24)
+
+Kuromi released 8.1 for game 1.15.3 on 2026-12-23 ("Updated for 1.15.3. Happy holidays."). Steam served it only from 2026-12-24 08:15 local,
+after he corrected the upload's game-version tagging. It is frozen as `external/kuromi_ai_8.1/` (layout `b2b5d3a86f2d9610`; a copy at
+`C:/claude-code/kuromi_ai_8.1` as the fallback path), beside 8.0, by ON_GAME_UPDATE §2.1.1 "On a Kuromi release". Claude walked his diff,
+8.0 → 8.1, and proposed one outcome per point; the user: *"OK on all your other points."*
+
+1. **The base is `1.2.d17.2`**, the canon `1.2.d17.1` with the banana fix (§10.174): *"we include banana fix into 1.2.d18"*.
+2. **His labour-saving fix does not reach our build.** 8.1 sets `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` 0.75 → 0.15 and
+   `PRODUCTION_METHOD_BASE_VALUE` 300 → 350. The book keeps its employment term 0 (`external_ai.book_defines`, the profit-only method AI of
+   §10.138 and the Kuromi\* ruling of 2026-12-12: the tiers win where he contradicts them). His 350 stands.
+3. **Subsidies:** his default strategy goes back to vanilla 1.15.3's: power plants, railways and ports `must_have`, shipyards
+   `should_have` (8.0 had the trio `wants_to_have` and no shipyard). Followed; since game 1.15.1 a priority is a ceiling (§10.111.2).
+4. **The navy:** troopship weight 20 → 0 (to screening ships), the early supply-ship target 16× → 40× the wanted navy size, marine
+   formations scaled to marine capacity, the army formation size 200, the new front and HQ defines. Followed; read by H06 and the shipyards.
+5. **The goods the AI wants supplied:** radios on more military technologies, telephones on government administration with the telephone
+   technology, his paper push under Traditionalism dropped. Followed.
+6. **Research weights:** his ×2 on radio and telephone are gone, so vanilla's weights apply; his weights on steam turbine, mechanical tools
+   and atmospheric engine stay. Followed.
+7. **The six amendments of §10.158 are retired.** 8.1 carries vanilla 1.15.3's text where they did: Russia's ecumenical question verbatim;
+   Factory Councils in `max_regressiveness` on all four strategies (progressive and nationalist as vanilla, conservative 50 + 50 and Meiji
+   50 + 45 by his own choice "according to the 1.15 changes to communism"); and a subject value of his own, a cheaper estimate (states × 10,
+   population and GDP terms, × vanilla's `ai_subject_value_state_value_fraction`) in place of vanilla's sum of state values, made for
+   performance. The drift check against 1.15.1 → 1.15.3 on 8.1 reads 5 masked, all of them these deliberate choices of his, 0 gone.
+8. **Country-specific pushes followed** (AI choices only, none a brake, so within §10.154): Britain keeps India in an Indian civil war (the
+   event's odds 75/25 → 10/90), Britain and Russia subjugate Persia and Korea through the Great Game journal entries, Japan pushed off the
+   Edo system, Frontier Colonization for countries with claims on decentralised neighbours.
+9. **What the merge now carries** (`emit_external_ai.mjs`, no change needed): five full copies of vanilla files (8.0's three and
+   `common/ai_regional_objectives/00_ai_regional_objectives.txt`, `events/india_events/india_nationalism_events.txt`, each differing from
+   vanilla 1.15.3 only in his marked edits), 26 files copied verbatim, a REPLACE of `ai_strategy_economic_imperialism`, three scripted-trigger
+   REPLACEs, and new defines.
+10. **The book:** `config/mod_config.1.2.d18.json`, sha256 `bcab08cd9291ab2a1990`, tree twin `097027ed1900e7c68a24` (`1.2.d17.2`'s), made
+    by the new `tools/make_external_release_config.mjs`. By field diff against `1.2.d17.2` only `external_ai` (name, path, layout, frozen,
+    amend) and the records move. Dry-built and linted.
+11. **Canonised before its runs and deployed** (the user, the same day: *"You can canonize and redeploy 1.2.d18 instantly, I don't have an
+    active playthrough."*); the deployed debug build is "Version 1.2.d18" (2026-12-24 09:00). The measurement: a five-year syntax probe,
+    then a fixed n = 4 (*"go with n=4, report in prose after each run, and make the full report after the fourth"*).

@@ -1073,7 +1073,42 @@ radio = {
 	}
 
 	ai_weight = {
-		value = 2 # KAI: Required by most late game military units
+		value = 1
+
+		if = {
+			limit = {
+				has_technology_researched = nco_training
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = mobile_armor
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = defense_in_depth
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = battleship_tech
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = carrier_tech
+			}
+			add = 4
+		}
 	}
 }
 
@@ -1089,7 +1124,42 @@ telephone = {
 	}
 
 	ai_weight = {
-		value = 2 # KAI: Should be researched before central planning
+		value = 3
+
+		if = {
+			limit = {
+				has_technology_researched = nco_training
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = mobile_armor
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = defense_in_depth
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = battleship_tech
+			}
+			add = 4
+		}
+
+		if = {
+			limit = {
+				has_technology_researched = carrier_tech
+			}
+			add = 4
+		}
 	}
 }
 

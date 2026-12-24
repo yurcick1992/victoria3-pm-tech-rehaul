@@ -1,0 +1,15 @@
+﻿INJECT:mobilization_option_first_aid = {
+	ai_weight = {
+		value = 1
+
+		# KAI: Field Hospitals cannot be activated alongside First Aid, so we need to turn this off
+		if = {
+			limit = {
+				has_technology_researched = modern_nursing
+				is_diplomatic_play_committed_participant = no
+				is_at_war = no
+			}
+			multiply = 0
+		}
+	}
+}

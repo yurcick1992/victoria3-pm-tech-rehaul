@@ -518,6 +518,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F370 | why France and Britain build old plants: the AI forecasts about double revenue for an engine works that consumes its own engines, which our power lines created (§10.116; absent in vanilla, mod 1.1.3 and mostly `1.2.d6`, present from `1.2.d7`); engines are 45% of the old levels the leaders add after 1925; the rest (British glass, French textiles) is the investment AI's random roll (× 0.1–20) repeated over many levels, in every leader | in force; the fix (tools on the engine works' own lines) built as `1.2.d17` and confirmed by F371; not canon |
 | F371 | `1.2.d17` (the engine works' own power lines on tools, as vanilla) against `1.2.d16` on two 1936 saves played on for three years: the AI's forecast error for automated engine works falls from a median of 1.03 of a level's sales (37 of 43 orders over +0.5) to 0.08 (1 of 17), the other factories unchanged at 0.10; self-consumption is the trigger of F370's error | in force; engine probes, no economy read; `1.2.d17` not canon |
 | F372 | `1.2.d16` at six centuries (F369's three and three more, one build): world GDP 0.94× vanilla on the median (1.11 / 1.00 / 1.14 / 0.89 / 0.80 / 0.68), on the aim and not distinguishable from `1.2.d15`'s 0.87×, so F369's overshoot does not stand; the leaders' old factory workers in 1936 2.9M (14%) against 4.4M (23%) holds; none past the barrier, no hoard; the small-arms glut in two runs of six, the two richest; Germany forms in 2 of 6 | in force; corrects F369's world GDP reading; the trips' outcomes proposed, not ruled |
+| F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
 
 ---
 
@@ -31150,3 +31151,29 @@ Violations of single runs that the six together do not show: warships' hit point
 **Confidence.** §1's median: likely within about 0.1 (n = 6, a wide spread). §3's fall against `1.2.d15`: likely, the direction and about the size (six runs against four, the ranges overlapping only at 3.2–3.8M). §2's chance: the simplest reading, not proven; nothing that differs between the sessions was found. §4's link to a rich country: two cases.
 
 **What it does NOT say.** That `1.2.d16` is hotter than `1.2.d15`, or cooler. Whether the book would hold the aim with `1.2.d17`'s engine fix, which these runs lack. Anything exact about play time (×0.97 of vanilla's, played on other days).
+
+## F373 — THE SYNTAX PROBE OF `1.2.d18`: KUROMI'S AI 8.1 MERGES, LOADS AND PLAYS WITH NO ERROR CLASS OF OURS (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1, 1836 → 1841.1.1, game 1.15.3)
+
+**The batch.** One syntax probe (`"probe": "syntax"`, schedule `g1153_1.2.d18_probe.json`), on the user's go-ahead of 2026-12-24
+(*"Build (including banana fix), probe, go with n=4"*). Arm: `{kind: config, config: config/mod_config.1.2.d18.json}`, sha256
+`bcab08cd9291ab2a1990`: `1.2.d17.2` (the canon `1.2.d17.1` with irrigated bananas at 55 fruit, §10.174) on Kuromi's AI 8.1 with the six
+§10.158 amendments retired (§10.175). New in the merge: two more full copies of vanilla files (the regional objectives, the India
+nationalism events), a geographic-regions file, two law INJECTs, a REPLACE of `ai_strategy_economic_imperialism`, three scripted-trigger
+REPLACEs and new defines. Predicted: no new class against F352, about 6 minutes of play.
+
+**The result.** It played to 1841 in 483 s with no crash and no resume. The init marker reads "1.2.d18", there is no `PM_TECH_REHAUL WARN`,
+and 18 of 18 DLC are mounted. `analyse_errors.mjs` finds 738 lines in the run's own window, in 10 distinct shapes, none naming our content:
+- Nine shapes that F352's probe also had, every one vanilla 1.15.3's: HQ travel positions, the Panama spline, the unused `tb_dz_p`
+  variable, the statement-conversion trio, a loc-string data error, the two idler assertions.
+- One shape F352 lacks: 721 "Script system error" lines, of which "Event target link 'market' (or 'market_capital') returned an invalid
+  object" is the error and the script is vanilla's (`common/journal_entries/*_corn_laws.txt`, `events/trade_route_events.txt`,
+  `common/treaty_articles/*_no_tariffs.txt`, `events/metro_events.txt`). It is vanilla's: the same line is in every one of vanilla 1.15.3's
+  eight runs (`20261207_120618_g1153-vanilla8`, 493 to 4,369 lines a run) and in every run of `1.2.d16` (8.0). Nothing of 8.1 names those files.
+- Nothing names a `kai_` geographic region, `kai_is_contextually_important_strait_state_region`, `kai_ai_state_ambition`, the regional
+  objectives file, the India event or the new defines.
+
+**Confidence.** High for what a syntax probe can say: the merged text parses and runs in its first five years. A regional objective, a
+Great Game subjugation or an Indian civil war that fires later is not exercised here; the centuries read those.
+
+**What it does NOT say.** Anything about the economy, the navy or the AI's choices (§10.118: a probe is never economy data). The batch
+`20261224_090941_g1153-1.2.d18-n4` measures them.

@@ -850,6 +850,11 @@ stale output except under `common/history`, which an emitter writing there must 
   `lib_ai_rework.mjs`'s form; `obj` may carry the INJECT:/REPLACE: prefix). A book lists the ids it applies in `external_ai.amend`.
 - **`tools/make_external_amend_config.mjs`** `--base <book> --name <name> --amend id,…` (2026-12-18) — a book = the base + those amendments,
   each checked against the external copy; record `_external_amend_variant`. First book `1.2.d8d.1`.
+- **`tools/make_external_release_config.mjs`** `--base <book> --name <name> --folder <external folder> --release-name <name> --frozen <text>
+  [--drop-amend ids|all] --ruling <words>` (2026-12-24, BALANCE_FRAMEWORK §10.175) — a book = the base on a new release of its external AI:
+  `external_ai` pointed at `external/<folder>` (which must exist), its layout fingerprint recomputed as `emit_external_ai.mjs` computes it, the
+  named amendments dropped and every kept one checked against the new text; record `_external_release_variant`. First book `1.2.d18`
+  (Kuromi 8.1).
 - **`tools/make_no_tech_rework_config.mjs`** `--base <book> --name <name>` (2026-12-18, BALANCE_FRAMEWORK §10.159) — a book = the base
   without the tech rework: `research_events`, `research_levers`, `ai_schooling`, `tech_ai_weights`, `tech_ai_weight_bespoke` and every
   `vanilla_value_overrides` line on an innovation key (each must be present, or it throws); the tree twin copied verbatim; record

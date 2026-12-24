@@ -1,0 +1,293 @@
+﻿# Determine whether a type of goods is cheap enough to be exported
+#
+# If a goods has `wants_high_supply` in default strategy and `wants_export` in admin strategy,
+# the admin strategy would overwrite the default stance.
+# This is undesirable, since the `wants_export` stance has lower evaluation score than `wants_high_supply`.
+#
+# Supported Scopes: country
+kai_has_high_supply = {
+	market ?= {
+		mg:$GOODS$ = {
+			market_goods_cheaper > {
+				value = 1
+				subtract = define:NAI|PRODUCTION_BUILDING_OUTPUT_HIGH_PRICE_THRESHOLD
+			}
+		}
+	}
+}
+
+# Determine whether the country can afford to pass laws that add institutions
+#
+# Supported Scopes: country
+kai_can_afford_institution = {
+	bureaucracy > 0
+	approaching_bureaucracy_shortage = no
+	kai_estimated_bureaucracy_cost < {
+		value = kai_country_income_normalized
+		multiply = 0.30
+	}
+}
+
+# Bosporus is important for the Black Sea
+# Oresund is important for the Baltic Sea
+# Hormuz is important for the Persian Gulf
+#
+# Supported Scopes: state_region
+# root = country
+kai_is_contextually_important_strait_state_region = {
+	OR = {
+		AND = {
+			OR = {
+				this = s:STATE_EASTERN_THRACE
+				this = s:STATE_HUDAVENDIGAR
+			}
+			root = {
+				any_scope_state = {
+					is_in_geographic_region = geographic_region_kai_black_sea_coast
+				}
+			}
+		}
+		AND = {
+			OR = {
+				this = s:STATE_SCANIA
+				this = s:STATE_ZEALAND
+				this = s:STATE_SCHLESWIG_HOLSTEIN
+			}
+			root = {
+				any_scope_state = {
+					is_in_geographic_region = geographic_region_kai_baltic_sea_coast
+				}
+			}
+		}
+		AND = {
+			OR = {
+				this = s:STATE_LARISTAN
+				this = s:STATE_ABU_DHABI
+			}
+			root = {
+				any_scope_state = {
+					is_in_geographic_region = geographic_region_kai_persian_gulf_coast
+				}
+			}
+		}
+	}
+}
+
+# More performant than the vanilla version
+REPLACE:ai_state_ambition_border = {
+	has_strategic_adjacency = scope:target_state
+}
+
+# Regional objectives cannot target split states due to technical limitations
+# Nevertheless we want to value split states as much as if it were objectives
+REPLACE:ai_state_ambition_regional_objective = {
+	OR = {
+		is_regional_objective_target_state = {
+			type = aro:ai_regional_objective_acquire_states
+			target = scope:target_state
+		}
+		is_regional_objective_target_state = {
+			type = aro:ai_regional_objective_recover_claims
+			target = scope:target_state
+		}
+		ai_state_ambition_split_state = yes
+	}
+	can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state }
+}
+
+REPLACE:has_je_subjugation_reason = {
+	OR = {
+		AND = {
+			OR = {
+				has_journal_entry = je_sick_man_syria
+				has_journal_entry = je_veiled_protectorate
+			}
+			c:EGY ?= $TARGET$
+		}
+		AND = { # Open up Japan
+			has_strategy = ai_strategy_economic_imperialism
+			has_technology_researched = nationalism # Just to make sure it doesn't happen immediately in 1836
+			country_rank = rank_value:great_power
+			carrying_capacity >= 10
+			$TARGET$ = {
+				c:JAP ?= this
+				has_law_or_variant = law_type:law_isolationism
+				gdp >= 5000000
+			}
+		}
+		AND = {
+			c:GBR ?= this
+			has_variable = committed_to_afghanistan_assistance
+			$TARGET$ = {
+				has_variable = AFG_appealed_to_RUS
+			}
+		}
+		AND = {
+			c:RUS ?= this
+			has_variable = committed_to_afghanistan_assistance
+			$TARGET$ = {
+				has_variable = AFG_appealed_to_GBR
+			}
+		}
+		AND = {
+			has_journal_entry = je_maintain_afghan_protectorate
+			$TARGET$ = {
+				capital = {
+					region = sr:region_greater_persia
+				}
+				OR = {
+					country_has_primary_culture = cu:pashtun
+					country_has_primary_culture = cu:tajik
+				}
+			}
+		}
+		# KAI: Great Game objective for Persia and Korea
+		AND = {
+			has_journal_entry = je_secure_influence_over_persia
+			$TARGET$ = {
+				c:PER ?= this
+			}
+		}
+		AND = {
+			has_journal_entry = je_acquire_korean_protectorate
+			$TARGET$ = {
+				c:KOR ?= this
+			}
+		}
+		AND = {
+			has_journal_entry = je_danubian_federation
+			$TARGET$ = {
+				has_variable = danubian_federation_opposed
+			}
+		}
+		AND = {
+			has_journal_entry = je_tp_fav_war
+			var:tp_fav_war_target ?= $TARGET$
+		}
+		AND = {
+			has_journal_entry = je_tp_tsar_gendarme_of_europe
+			NOT = { has_variable = je_tp_tsar_gendarme_of_europe_button_4_complete }
+			$TARGET$ = {
+				target_is_our_or_fellow_subject = no
+				NOT = { c:TUR ?= this }
+				country_rank < rank_value:major_power
+				capital ?= {
+					is_in_geographic_region = geographic_region_balkans
+				}
+				trigger_if = {
+					limit = { ai_russia_orthodox_balkan_client = yes }
+					is_subject = no
+					NOT = { is_in_same_power_bloc = c:RUS }
+				}
+			}
+		}
+		AND = {
+			has_journal_entry = je_tp_tsar_heir_of_alexander
+			NOT = { has_variable = je_tp_tsar_heir_of_alexander_button_1_complete }
+			$TARGET$ = {
+				target_is_our_or_fellow_subject = no
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_SAKHALIN
+						state_region = s:STATE_TUVA
+						state_region = s:STATE_OUTER_MANCHURIA
+						state_region = s:STATE_AMUR
+						is_in_geographic_region = geographic_region_korea
+					}
+				}
+			}
+		}
+	}
+
+	can_reach_target_country_to_subjugate = { TARGET_COUNTRY = $TARGET$ }
+}
+
+# The befriend triggers are backwards at multiple places, checking whether the actor can become a protector for the other country
+# Bug report: https://forum.paradoxplaza.com/forum/threads/1955859/
+REPLACE:has_je_befriend_reason = {
+	country_rank <= $TARGET$.country_rank
+
+	OR = {
+		AND = {
+			has_journal_entry = je_risorgimento
+			has_variable = rsm_friendship
+			c:RSM ?= $TARGET$
+		}
+
+		AND = {
+			has_journal_entry = je_oregon
+			# KAI: USA should befriend GBR instead of Canada
+			c:GBR ?= $TARGET$
+		}
+
+		AND = {
+			c:GBR ?= this
+			$TARGET$ = { has_journal_entry = je_oregon }
+		}
+
+		AND = {
+			has_variable = AFG_appealed_to_GBR
+			$TARGET$ = {
+				c:GBR ?= this
+				has_variable = committed_to_afghanistan_assistance
+			}
+		}
+
+		AND = {
+			has_variable = AFG_appealed_to_RUS
+			$TARGET$ = {
+				c:RUS ?= this
+				has_variable = committed_to_afghanistan_assistance
+			}
+		}
+
+		AND = {
+			$TARGET$ = {
+				has_variable = sided_with_korean_gov
+			}
+			country_has_primary_culture = cu:korean
+			is_revolutionary = no
+		}
+
+		AND = {
+			$TARGET$ = {
+				has_variable = sided_with_korean_rebels
+			}
+			country_has_primary_culture = cu:korean
+			is_revolutionary = yes
+		}
+
+		AND = {
+			has_journal_entry = je_danubian_federation
+			$TARGET$ = {
+				has_variable = danubian_federation_receptive
+			}
+		}
+	}
+
+	can_be_reached_by_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
+}
+
+REPLACE:aro_is_befriend_countries_target = {
+	is_local_country = $REGION$
+	root.country_rank <= country_rank
+	relations:root <= relations_threshold:cordial
+	can_reach_target_country_to_protect = { TARGET_COUNTRY = root }
+}
+
+REPLACE:ai_has_systemic_befriend_reason = {
+	country_rank <= $TARGET$.country_rank
+
+	OR = {
+		AND = { # A stronger country we already have good relations with
+			has_overlapping_interests = $TARGET$
+			# KAI: Lowered the threshold to make new friends
+			$TARGET$ = { relations:root > relations_threshold:poor }
+		}
+		any_rival_country = { # Potential ally against rival
+			has_overlapping_interests = $TARGET$
+		}
+	}
+
+	can_be_reached_by_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
+}

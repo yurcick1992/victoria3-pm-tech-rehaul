@@ -1,0 +1,87 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-1.2.d18-n4",
+  "_why": "1.2.d18 (canonised 2026-12-24 before its runs) = 1.2.d17.2 (the canon 1.2.d17.1: 1.2.d16 with the engine works' own power lines on tools and the arcades on coal, 10.173; plus irrigated bananas 55 fruit, 10.174) with Kuromi's AI 8.0 -> 8.1 and the six 10.158 amendments retired. The user, 2026-12-24: \"Build (including banana fix), probe, go with n=4, report in prose after each run, and make the full report after the fourth.\" Fixed n = 4, every run played, no stop watcher. No vanilla arm, so play time is directional only.",
+  "_arms": "d18 = {kind: config, config: config/mod_config.1.2.d18.json} (sha256 bcab08cd9291ab2a1990, tree twin 097027ed1900e7c68a24); references: 1.2.d16 (20261222_135006_g1153-1.2.d16-n3 + its plus3, n = 6, F369/F372), vanilla 1.15.3 (20261207_120618_g1153-vanilla8, n = 8)",
+  "_comparison": "Against 1.2.d16 (the last measured book; d17.1 differs only in the engine lines and the arcades): world GDP, U*, the hoard and the barrier, the register and its loss, the old plants (t0/t1 factory workers of the leaders), misplaced capital, red flags, the 1836 start and build health; then what Kuromi 8.1 should move: supply ships and the navy by type (H06, troopships ~0 after 1850), shipyards and subsidised infrastructure levels (the trio back to must_have, shipyards should_have), the map (unifications H44, Persia and Korea as subjects, Britain's India), the method AI unchanged in our terms (employment 0 kept; base score 350).",
+  "_predictions": {
+    "_basis": "8.1 is mostly diplomatic and military; its economic levers are the subsidy trio (a ceiling since 1.15.1: loss-making and needed only) and the method base score 300 -> 350 under our profit-only terms. Direction argued, sizes weak (n = 4, runs scatter 0.68-1.14 on 1.2.d16).",
+    "world_gdp_end": "0.88-1.02 x vanilla 1.15.3 on the median (1.2.d16 0.94), single runs 0.70-1.20",
+    "barrier": "0-1 of 4 past it; no hoard on the median",
+    "ustar": "the world 60-66% in 1913 and 45-52% at the end (1.2.d16 64% / 49%)",
+    "old_plants": "the leaders' t0 + t1 factory workers in 1936 within 2.3-3.6M (1.2.d16 2.9M)",
+    "navy": "supply ships of the world above 1.2.d16's before 1870 (the early target 16x -> 40x), troopship levels near zero after 1850; shipyard levels near 1.2.d16's",
+    "subsidies": "subsidised railway / port / power-plant levels a few percent to a quarter, as vanilla 1.15.3 (F271 Q10), up from about none under 8.0",
+    "map": "Persia a subject of Britain or Russia in more runs than on 1.2.d16; Britain's India survives a civil war; unifications as 1.2.d16 within the spread",
+    "misplaced_capital": "24-30% on the book's own map"
+  },
+  "_stop_rule": "none (fixed n)",
+  "_cost": "4 x 1836 -> 1936, about 2.6-3.3 h each with build and harvest, about 11-13 h",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30), with -KeepMods.",
+    "No treasury metric: telemetry v18 refuses it (F351, L60).",
+    "Only each run's latest save is kept (§10.142 item 8)."
+  ],
+  "defaults": {
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1",
+      "1850.1.1",
+      "1860.1.1",
+      "1870.1.1",
+      "1880.1.1",
+      "1890.1.1",
+      "1900.1.1",
+      "1910.1.1",
+      "1920.1.1",
+      "1930.1.1",
+      "1935.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "population",
+      "tech_log",
+      "events",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 480
+  },
+  "setups": {
+    "d18": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d18.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d18",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d18",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d18",
+      "until": "1936.1.1"
+    },
+    {
+      "setup": "d18",
+      "until": "1936.1.1"
+    }
+  ]
+}

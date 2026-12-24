@@ -365,7 +365,19 @@ and a change to his text is made in the book's build (an amendment in `tools/ext
 3. Rerun the drift check against the vanilla version his new text is written for. A case ruled earlier that he now handles himself is
    closed with a line saying so.
 4. The new copy enters a new book (a new `external_ai.path` folder name and `layout_sha`, debug number from the user), built, linted,
-   and measured before it is canonised: his AI moves the economy (F344).
+   and measured before it is canonised: his AI moves the economy (F344). `tools/make_external_release_config.mjs` makes it.
+   (`1.2.d18`, Kuromi 8.1, was canonised before its runs on the user's word, §10.175.)
+
+⚠ **Steam serves his item by game-version snapshot.** His item lists snapshots per game version (`author_snapshots` in
+`steamapps/workshop/appworkshop_529340.acf`). When his new upload sits outside them, the client keeps installing the old manifest
+through subscribing, the launcher and the console's `workshop_download_item`, all of which report OK. So check the installed copy's
+`.metadata/metadata.json` version and the acf's `manifest` against `latest_manifest`, never the download log. 8.1 reached this machine
+only after he fixed the upload's tagging (2026-12-24).
+
+**Kuromi 8.1** (2026-12-24, §10.175): every point of his diff ruled (our method AI's employment term kept over his 0.15, everything
+else his). He carries vanilla 1.15.3 himself, so the six cases below are closed and `1.2.d18` has no amendment. The drift check
+`--from` 1.15.1 `--to` 1.15.3 on 8.1 reads 5 masked, all of them his deliberate choices (his subject value; Factory Councils in the
+conservative and Meiji limits by his numbers, the progressive and nationalist ones equal to vanilla's), 0 gone, 12 passing, 72 unchanged.
 
 **The cases found on the canon, all ruled** (BALANCE_FRAMEWORK §10.158: rows 1–2 take vanilla's text, the four strategies keep his limits
 plus vanilla's term; built as `1.2.d8d.1` through `external_ai.amend`, `tools/external_ai_amendments.mjs`, so the drift check on that book

@@ -27,10 +27,9 @@
 	max_regressiveness = {
 		value = 50
 		if = {
-			limit = { has_enactment_je_or_law_commitment = yes }
-			multiply = 2
+			limit = { has_law_or_variant = law_type:law_factory_councils }
+			add = 50
 		}
-		if = { limit = { has_law_or_variant = law_type:law_factory_councils } add = 70 } # PM & Tech Rehaul: vanilla 1.15.2's Factory Councils term (§10.158)
 	}
 
 	change_law_chance = {
@@ -280,12 +279,15 @@ INJECT:ai_strategy_progressive_agenda = {
 	}
 
 	max_regressiveness = {
-		value = 50
+		value = 25
 		if = {
-			limit = { has_revolutionary_socialist_laws = yes }
-			multiply = 2
+			limit = { has_law_or_variant = law_type:law_factory_councils }
+			add = 70
 		}
-		if = { limit = { has_law_or_variant = law_type:law_factory_councils } add = 70 } # PM & Tech Rehaul: vanilla 1.15.2's Factory Councils term (§10.158)
+		else_if = {
+			limit = { has_revolutionary_socialist_laws = yes }
+			add = 25
+		}
 	}
 
 	change_law_chance = {
@@ -501,9 +503,11 @@ INJECT:ai_strategy_nationalist_agenda = {
 	}
 
 	max_regressiveness = {
-		# Militarized Police and Ethnostate
-		value = 100
-		if = { limit = { has_law_or_variant = law_type:law_factory_councils } add = 45 } # PM & Tech Rehaul: vanilla 1.15.2's Factory Councils term (§10.158)
+		value = 50
+		if = {
+			limit = { has_law_or_variant = law_type:law_factory_councils }
+			add = 45
+		}
 	}
 
 	change_law_chance = {
@@ -656,8 +660,7 @@ REPLACE:ai_strategy_meiji_restoration = {
 	}
 
 	max_progressiveness = {
-		# KAI: Not too progressive as to weaken the monarchy
-		value = 75
+		value = 100
 		if = {
 			limit = { has_enactment_je_or_law_commitment = yes }
 			multiply = 1.5
@@ -665,9 +668,11 @@ REPLACE:ai_strategy_meiji_restoration = {
 	}
 
 	max_regressiveness = {
-		# KAI: Pass Closed Borders if necessary to appease Sonno Joi
 		value = 50
-		if = { limit = { has_law_or_variant = law_type:law_factory_councils } add = 70 } # PM & Tech Rehaul: vanilla 1.15.2's Factory Councils term (§10.158)
+		if = {
+			limit = { has_law_or_variant = law_type:law_factory_councils }
+			add = 45
+		}
 	}
 
 	change_law_chance = {

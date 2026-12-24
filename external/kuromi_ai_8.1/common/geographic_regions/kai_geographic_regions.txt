@@ -1,0 +1,61 @@
+﻿geographic_region_kai_black_sea_coast = {
+	short_key = "kai_black_sea_coast"
+	state_regions = {
+		# Western Black Sea
+		STATE_KASTAMONU
+		STATE_NORTHERN_THRACE
+		STATE_BULGARIA
+		STATE_DOBRUDJA
+		STATE_CRIMEA
+		STATE_BESSARABIA
+		STATE_TAURIDA
+		STATE_CHERSON
+		# Eastern Black Sea
+		STATE_TRABZON
+		STATE_KARS
+		STATE_GREATER_CAUCASUS
+		STATE_KUBAN
+		STATE_ROSTOV
+	}
+}
+
+geographic_region_kai_baltic_sea_coast = {
+	short_key = "kai_baltic_sea_coast"
+	state_regions = {
+		# Southern Baltic Sea
+		STATE_SCHLESWIG_HOLSTEIN
+		STATE_POMERANIA
+		STATE_MECKLENBURG
+		STATE_WEST_PRUSSIA
+		STATE_EAST_PRUSSIA
+		# Northern Baltic Sea
+		STATE_GOTLAND
+		STATE_NORRLAND
+		STATE_SVEALAND
+		STATE_UUSIMAA
+		STATE_ALAND
+		STATE_OSTROBOTHNIA
+		STATE_OULU
+		STATE_COURLAND
+		STATE_TARTU
+		STATE_LITHUANIA
+		STATE_RIGA
+		# Gulf of Finland
+		STATE_TALINN
+		STATE_INGRIA
+		STATE_WEST_KARELIA
+	}
+}
+
+geographic_region_kai_persian_gulf_coast = {
+	short_key = "kai_persian_gulf_coast"
+	state_regions = {
+		STATE_ABU_DHABI
+		STATE_NEJD
+		STATE_LARISTAN
+		STATE_HAIL
+		STATE_FARS
+		STATE_BASRA
+		STATE_KHUZESTAN
+	}
+}

@@ -1,4 +1,6 @@
 ﻿NAI = {
+	MOBILIZATION_OPTIONS_MAX_EXTRA_EXPENSE_RATIO = 2.0		# In wars that require full mobilization or are existential, mobilization options may increase the AI's army goods expense by at most this share
+
 	# A low stickiness allows some room of experimentation
 	REFORM_GOVERNMENT_STICKINESS = 1.0 # Multiply score of the current government by this when checking whether to reform the government
 	# Make AI reform government in accordance to their strategy
@@ -10,6 +12,18 @@
 	# ship_mod_doctrine_boost * ship_mod_ai_price_bonus_multiplier * 0.5
 	# This allows utility mods at 125% market price
 	SHIP_DESIGN_UTILITY_MOD_MIN_SCORE = 1.125							# Minimum weight threshold for the AI to pick a utility mod
+
+	# If a front is worth less than this, the AI will not assign any generals to it
+	FRONT_OR_HQ_IMPORTANCE_MIN_SCORE = 25
+
+	# These multipliers not fall below the min score
+	# Less Perfidious Albion
+	HQ_STATIONING_IMPORTANCE_NOT_OWN_HQ_WEIGHT_MULT = 0.5 # HQs of allies have their importance multiplied by this as the AI prefers stationing in its own HQs
+	# Only main battle fleet and secondary fleet has reasonable carrying capacity anyways
+	TRANSPORT_MARINE_FLEET_SCORE_MULT = 0.9						# Score multiplier for fleets with marines when selecting transport (non-invasion). Lower = stronger preference for marine-free fleets.
+	# Don't send every soldier to defend invasions
+	HQ_COASTAL_NON_WAR_ZONE_IMPORTANCE_MULT = 0.33 	# Friendly HQs with a coast that are not under naval invasion have their importance multiplied by this
+	HQ_COASTAL_WAR_ZONE_IMPORTANCE_MULT = 1.33		# Friendly HQs that *are* under naval invasion have their importance multiplied by this
 
 	# Reduce institution spending
 	MAX_INSTITUTION_SPENDING_BASE = 0.001 # AI will not spend more BUR than this on institutions (scaled by weekly GDP)
@@ -42,8 +56,8 @@
 
 	# The vanilla base score of 1000 is unreasonably high when combined with multipliers
 	# A building's score with 5000 employees is roughly 100 times their productivity
-	PRODUCTION_METHOD_BASE_VALUE = 300
-	# This is lowered to enable PMs that add employment i.e. passenger trains
+	PRODUCTION_METHOD_BASE_VALUE = 350
+	# Based on BUILDING_PROFIT_TARGET_TO_HIRE_EMPLOYEES.
 	# This is specifically to make sure we don't stop using paper for government admin, which would only lead to more government admin being built
 	PRODUCTION_METHOD_REDUCE_OUTPUT_PENALTY_FACTOR = 5 # Multiply method score by this if we're reducing the building's output penalties
 	# Don't overly penalize temporary shortages - PM changes can be undone if necessary
@@ -57,4 +71,7 @@
 	PRODUCTION_METHOD_STICKINESS_UPGRADE = 1.0 # Score of non-current method is multiplied by this when it produces more goods base value in total
 	# Aeroplanes are considered a downgrade
 	PRODUCTION_METHOD_STICKINESS_DOWNGRADE = 0.95 # Score of non-current method is multiplied by this when it produces less (or equal) goods base value in total
+
+	# This becomes a cap on naval invasion sizes while basically irrelevant for land wars
+	MILITARY_UNITS_PER_FORMATION_ARMY = 200				# The AI aims to have armies of roughly this size, and will create new formations in land HQs accordingly
 }
