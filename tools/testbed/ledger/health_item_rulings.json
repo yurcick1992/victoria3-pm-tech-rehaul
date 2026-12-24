@@ -18,13 +18,13 @@
    "ruled": "2026-12-08, the user: \"D4 is ignored rather than re-referenced\""
   },
   {
-   "id": "R3",
+   "id": "A5",
    "metric": "H11",
    "item": "industry:synthetics",
-   "outcome": "rereference",
-   "ref": "20261208_104155_g1153-1.2.d6-n1,20261208_132758_g1153-1.2.d6-n2:d6",
-   "reason": "1.2.d6's synthetics plants are 0.21-0.23 of vanilla's levels from 1926, while the goods they make (dye, silk, rubber) do not trip H10. The reference is the mod's own distribution, 1.2.d6's three runs on game 1.15.3. FINDINGS F331 D6.",
-   "ruled": "2026-12-08, the user: \"D6 -- re-reference\""
+   "outcome": "accept",
+   "ratio": 0.01,
+   "reason": "Replaces R3 (2026-12-08: re-referenced to 1.2.d6's three runs, 0.21-0.23x of vanilla's levels from 1926). On 1.2.d16 and 1.2.d18 the plants are 0.01-0.07x of vanilla's levels in 1926-1936 (1.2.d18 run 2: 0 in 1926, 3 in 1936 against vanilla's 259): the recipe's fertilizer (36 a level under the 1.2 input lift) sells at about 1.4x base (A2), and the plant's goods margin turns negative when dye sells near 30, as in run 2. Dye stays plentiful from plantations and does not trip H10. The recorded size is run 2's 1936 reading; its 1926 zero still counts as one bad decade, under H11's two.",
+   "ruled": "2026-12-24, the user: \"Accept synthetics' small size at its recorded level\""
   },
   {
    "id": "R4",

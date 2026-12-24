@@ -26,7 +26,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../..');
 const SES = path.join(REPO, 'tools/testbed/sessions');
 const CACHE = path.join(HERE, 'out_health/cache');
-const PROFILE_VERSION = 10;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
+const PROFILE_VERSION = 11;                                   // bump when extract() changes: cached profiles of an older version are rebuilt
 const args = process.argv.slice(2);
 const all = n => args.flatMap((a, i) => a === n && args[i + 1] ? [args[i + 1]] : []);
 const argOf = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -100,6 +100,30 @@ const isMain = (key, c) => !key.includes('@') && !c.civil_war;
 const popOf = c => { const p = c.pop_statistics || {}; return (p.population_lower_strata || 0) + (p.population_middle_strata || 0) + (p.population_upper_strata || 0); };
 const sumArr = v => Array.isArray(v) ? v.reduce((a, x) => a + (+x || 0), 0) : (+v || 0);
 
+// SHIP OBSOLESCENCE (H07, 2026-12-24): vanilla's own rule, read from the game's ship types. A type is very obsolete for an owner that holds the
+// technology of its is_very_obsolete block (an iron frigate once its owner holds pre_dreadnought_tech). Transports (troop and supply ships) are
+// not warships and are left out; a type with no is_very_obsolete block (the newest of each line) never counts.
+const SHIP_TYPES = (() => {
+  const f = path.join(GAME, 'common/ship_types/00_ship_types.txt'); const txt = fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '');
+  const o = {};
+  for (const blk of txt.split(/\n(?=ship_type_[a-z_]+\s*=\s*\{)/)) {
+    const m = blk.match(/^ship_type_([a-z_]+)\s*=/); if (!m) continue;
+    const very = blk.match(/is_very_obsolete\s*=\s*\{\s*has_technology_researched\s*=\s*([a-z_]+)\s*\}/);
+    if (/is_very_obsolete/.test(blk) && !very) throw new Error(`H07: ship_type_${m[1]}'s is_very_obsolete is not one has_technology_researched: the rule moved, read it again`);
+    const cat = blk.match(/ai_ship_category\s*=\s*([a-z_]+)/);
+    o[m[1]] = { very: very ? very[1] : null, transport: !!cat && cat[1] === 'ai_ship_category_transports' };
+  }
+  const nVery = Object.values(o).filter(t => t.very).length;
+  if (Object.keys(o).length < 15 || nVery < 8) throw new Error(`H07: read ${Object.keys(o).length} ship types (${nVery} with a very-obsolete rule) from ${f}: the file's form moved`);
+  return o;
+})();
+const UNKNOWN_SHIPS = new Set();                              // classes in a summary that the game's file lacks: printed, never silently dropped
+function veryObsolete(c) {                                    // { war, very } over the country's warships, or null without v22 ship classes
+  const sc = c.military?.ship_classes; if (!sc) return null; const held = new Set(c.technologies_held || []);
+  let war = 0, very = 0;
+  for (const [k, n] of Object.entries(sc)) { const t = SHIP_TYPES[k]; if (!t) { UNKNOWN_SHIPS.add(k); continue; } if (t.transport) continue; war += n; if (t.very && held.has(t.very)) very += n; }
+  return { war, very };
+}
 function milOf(c) { return c.military ? { battalions: c.military.battalions, ships: c.military.ships, ship_hp: c.military.ship_hp } : null; }
 function yearProfile(s, withTechs) {
   const CRAFT = craftsOf(s.provenance);
@@ -139,8 +163,9 @@ function yearProfile(s, withTechs) {
   return y;
 }
 function worldMil(s, top5) {
-  const w = s.world.military, t = { battalions: 0, ships: 0, ship_hp: 0 };
-  for (const [, c] of top5) { const m = milOf(c); if (m) for (const k in t) t[k] += m[k]; }
+  const w = s.world.military, t = { battalions: 0, ships: 0, ship_hp: 0 }; let war = 0, very = 0, seen = 0;
+  for (const [, c] of top5) { const m = milOf(c); if (m) for (const k in t) t[k] += m[k]; const v = veryObsolete(c); if (v) { war += v.war; very += v.very; seen++; } }
+  t.very_pct = seen && war ? 100 * very / war : null;      // H07: the top 5's warships very obsolete by their owners' own technologies, %
   return { world: { battalions: w.battalions, ships: w.ships, ship_hp: w.ship_hp }, top5: t, units: w.units, classes: w.ship_classes };
 }
 // USER-SANCTIONED EXCLUSIONS (health_exclusions.json, HEALTH_REGISTER.md 'Exclusions'; the user, 2026-12-08): an event episode the user has
@@ -284,7 +309,12 @@ const METRICS = [
   M('H02', 'battalions, the top 5 by GDP', { years: DECADES, get: y => val(y.mil, m => m.top5.battalions), rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 2 }),
   M('H03', 'warships\' hit points, world', { years: DECADES, get: y => val(y.mil, m => m.world.ship_hp), rule: 'ratio', lo: 0.65, hi: 1.5, sep: true, need: 2 }),   // lo 0.7 → 0.65 (2026-12-08, F330 hold-out)
   M('H04', 'warships\' hit points, the top 5 by GDP', { years: DECADES, get: y => val(y.mil, m => m.top5.ship_hp), rule: 'ratio', lo: 0.6, hi: 1.7, sep: true, need: 2 }),
-  M('H05', 'unit types and ship classes in service, world', { years: [1906, 1936], each: y => val(y.mil, m => ({ ...prefix('unit ', m.units), ...prefix('ship ', m.classes) })), rule: 'absent', min: 1, floorMed: 5, n1min: 10 }),
+  // H07 (2026-12-24; the user, after 1.2.d18's first run: early ironclads beside dreadnoughts in a 1922 British fleet): H03 and H04 see a weak navy,
+  // not an aged one. Britain alone, very obsolete: vanilla 3% in 1922 and 23% in 1935, 1.2.d16 67% and 65%. Over the top 5 the gap
+  // shrinks (vanilla 15% in 1926, 19% in 1936; 1.2.d16 31%, 30%) and vanilla's own seeds spread 1–38%. Hold-out at +10 pp: 1 false alarm in 8
+  // (run 4); 1.2.d16's six runs do not trip it, 1.2.d18's run 1 does (1916, 1926). A proposal until ruled
+  M('H07', 'warships very obsolete by their owners\' own technologies, the top 5 by GDP (pp)', { years: DECADES.filter(y => y >= 1886), get: y => val(y.mil, m => m.top5.very_pct), rule: 'diff', lo: -100, hi: 10, sep: true, need: 2 }),
+  M('H05','unit types and ship classes in service, world', { years: [1906, 1936], each: y => val(y.mil, m => ({ ...prefix('unit ', m.units), ...prefix('ship ', m.classes) })), rule: 'absent', min: 1, floorMed: 5, n1min: 10 }),
   M('H06', 'supply ships available, world', { years: DECADES, get: y => y.supply, rule: 'ratio', lo: 0.5, hi: 2, sep: true, need: 2 }),
   // ---- the economy's structure
   M('H10', 'world output of each good (base-priced)', { years: DECADES, each: y => y.goods, rule: 'ratio', lo: 1 / 4, hi: 4, sep: true, need: 2, share: 0.005 }),   // ⅓–3 → ¼–4 (2026-12-08, F330 hold-out)
@@ -477,6 +507,7 @@ for (const spec of all('--arm')) {
   const bad = show(evaluate(arm, ref, true), `${label} (n = ${runs.length})`);
   json[label] = bad.map(r => ({ id: r.m.id, name: r.m.name, item: r.item, years: r.years }));
 }
+if (UNKNOWN_SHIPS.size) console.log(`\nWARN H07: ship classes not in the game's ship types, left out of the share (profiles built this call only): ${[...UNKNOWN_SHIPS].join(', ')}`);
 if (EXCL_USED.size) {
   console.log('\n=== user-sanctioned exclusions applied (health_exclusions.json):');
   for (const [id, u] of EXCL_USED) console.log(`  ${id}  ${u.run}: ${u.what} — ${u.lines} line(s) counted as ${u.treat === 'one' ? 'one event' : 'none'}`);
