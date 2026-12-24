@@ -44,6 +44,17 @@
    "treat": "one",
    "reason": "One SECESSION of Bahrain logged every week for 8 years (410 lines), as X1.",
    "ruled": "2026-12-12, the user: \"Yes, count Bahrain's secession as one event too\""
+  },
+  {
+   "id": "X5",
+   "run": "20261224_090941_g1153-1.2.d18-n4/run004_d18",
+   "event": "SECESSION",
+   "country": "Haiti",
+   "from": "1906-01-27",
+   "to": "1935-12-28",
+   "treat": "one",
+   "reason": "One SECESSION of Haiti logged every week for 30 years (1,561 lines), as X1.",
+   "ruled": "2026-12-24, the user: \"Yes, count Haiti's secession as one event\""
   }
  ]
 }
