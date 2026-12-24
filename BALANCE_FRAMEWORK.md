@@ -8353,4 +8353,6 @@ naval military performance or other stuff was found, so left as is"*.
 5. **Under §10.146 this is "accept at a recorded size"** (undesirable, too minor to act on; Claude's reading of the ruling, which names it a
    known issue): H07 keeps vanilla as its reference and trips again if it grows past the sizes of item 2. H07 is still on the branch
    `health-obsolete-ships`; the exception row is written when it reaches `main`.
-6. **Recorded** in `KNOWN_ISSUES.md` (Balance, marked "From mod 1.2") and BACKLOG section D.
+6. **Recorded** in `KNOWN_ISSUES.md` (Balance, marked "From mod 1.2") and BACKLOG section D. The public line is the short form, about 230
+   characters; the first draft carried item 2's figures and the user cut it (*"way too wordy for the known issues line. Make at least 5
+   times shorter (keeping a longer version within the repo is OK)"*). This section is the long version.
