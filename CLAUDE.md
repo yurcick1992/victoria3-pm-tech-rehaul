@@ -557,6 +557,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.173 | no building may consume a good it makes: a hard build check with no exemption (`lint_pm_combos.mjs` check 11), which every book before `1.2.d17.1` whose streetlights make electricity fails; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` (`1214c4f1`) canonised | in force; the canon since 2026-12-23, not measured |
 | 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; carried into `1.2.d18` |
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidy trio and shipyards back, the navy weights, the goods and research weights), the six §10.158 amendments retired | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 |
+| 10.176 | the AI's small navy since Kuromi's merge is left as it is (no lever on his supply-ship target, the disposal gate or the shipyards); the very obsolete warships it keeps and the sailors it pays without a ship are a known issue: no significant effect found (F374, F375) | in force; H07 accepted at its recorded size |
 
 ---
 

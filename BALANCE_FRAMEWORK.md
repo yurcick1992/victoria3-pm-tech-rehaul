@@ -143,6 +143,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.173 | no building may consume a good it makes: a hard build check over every building, with no exemption, so the urban centre trips it; the arcades stop consuming electricity (`1.2.d17.1`), their new inputs broadly neutral in value | in force; the arcades burn 1 coal in place of 1 electricity; `1.2.d17.1` the canon since 2026-12-23, not measured | here |
 | 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), on the steam and the diesel drive alike, in the next book `1.2.d17.2`; it is a fix of a vanilla bug, dropped once vanilla fixes it, never a boost on top | in force; the book written (`ac4144b4`), carried into `1.2.d18` (§10.175) | here |
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidies back, the navy weights, the goods and research weights), the six §10.158 amendments retired as he carries vanilla 1.15.3 himself; canonised before its runs | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 | here |
+| 10.176 | the AI's small navy since Kuromi's merge is left as it is: no lever on his supply-ship target, the disposal gate or the shipyards; the very obsolete warships it keeps and the sailors it pays without a ship are a known issue, since no significant effect on naval performance or anything else was found (F374, F375) | in force; H07 accepted at its recorded size | here |
 
 ---
 
@@ -8331,3 +8332,25 @@ after he corrected the upload's game-version tagging. It is frozen as `external/
 11. **Canonised before its runs and deployed** (the user, the same day: *"You can canonize and redeploy 1.2.d18 instantly, I don't have an
     active playthrough."*); the deployed debug build is "Version 1.2.d18" (2026-12-24 09:00). The measurement: a five-year syntax probe,
     then a fixed n = 4 (*"go with n=4, report in prose after each run, and make the full report after the fourth"*).
+
+## 10.176 — The AI's small navy is left as it is; a known issue (user-ruled 2026-12-24)
+
+The user, after F374 and F375: *"Leave the old ships as they are. Add a known issue that since supply desire boost was added, AI underbuilds
+fleets comparing to its wishes, and consequently 1) underdecommissions obsolete ships 2) overshoots on sailors. But no significant effects on
+naval military performance or other stuff was found, so left as is"*.
+
+1. **Nothing is changed.** None of F374's three levers is taken: Kuromi's supply-ship target (40–83 × the wanted navy, vanilla 20 ×) stays
+   his, the disposal gate `DISBAND_VERY_OBSOLETE_SHIP_MIN_RATIO` stays vanilla's 0.5, and the shipyards keep their AI desire. No test book is
+   built for them (the user declined one earlier the same day).
+2. **What is accepted**, with the sizes it is accepted at (Britain in 1936, the books with Kuromi's AI, n = 32; vanilla 1.15.3 beside it):
+   - the navy is a quarter of what the AI wants: 269 warships held (vanilla 425);
+   - 172 of them are very obsolete, 67% (vanilla 152, 35%); the top five's share, H07, is 34% (vanilla 19%);
+   - 903,000 sailors are paid for 209,000 berths (vanilla 733,000 for 325,000).
+3. **Why:** F375 found no significant effect. The old ships cost Britain about 1.2% of government spending and 9% of shipyard capacity, crews
+   lost at sea are 0.31% of its war casualties (vanilla 1.68%), and the old ships carry 66% of its naval power projection.
+4. **The cause is worded as likely, not established.** That his supply-ship target is the main cause of the small navy is argued from the
+   formula and the levels (F374); it was not tested alone, and his merge came within a day of the tech rework's removal (§10.159).
+5. **Under §10.146 this is "accept at a recorded size"** (undesirable, too minor to act on; Claude's reading of the ruling, which names it a
+   known issue): H07 keeps vanilla as its reference and trips again if it grows past the sizes of item 2. H07 is still on the branch
+   `health-obsolete-ships`; the exception row is written when it reaches `main`.
+6. **Recorded** in `KNOWN_ISSUES.md` (Balance, marked "From mod 1.2") and BACKLOG section D.

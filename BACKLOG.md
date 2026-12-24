@@ -222,13 +222,13 @@ Closed:
 
 ## D. AI, construction, companies, dams
 
-- **MEASURED 2026-12-24 (F375), the user's to rule: the very obsolete warships Britain keeps since Kuromi's merge (F374) cost it little.**
+- **RULED 2026-12-24 (§10.176): left as it is, a known issue (KNOWN_ISSUES Balance, "From mod 1.2"); no lever, no test book. Open: H07's exception row once the branch `health-obsolete-ships` is on `main`.** Measured by F375: the very obsolete warships Britain keeps since Kuromi's merge (F374) cost it little.
   About £87k a week (1.2% of government spending, the share vanilla's Britain pays for its own), 9% of shipyard capacity, no wages (the sailors are
   hired for the navy the AI wants), 630 crew a war-year (1.8% of its naval crew losses; supply ships are 97%), fleets 13% slower; against 66% of its
   naval power projection, about 15% of its prestige and 15% of its raiding kills. Britain keeps about as many as in vanilla (172 against 152); it
-  lacks the modern ships. Claude's reading: no lever for the old ships themselves. F374's three levers (Kuromi's supply-ship target back to
-  vanilla's 20 × the navy; the disposal gate 0.5 → about 0.1; more shipyards) stay unproposed; the gate alone would cut Britain's navy by two
-  thirds. Not sized: the supply ships tied to old ships (a quarter of Britain's demand), crew losses as population · FINDINGS F374, F375
+  lacks the modern ships. War support: crews lost at sea are 0.31% of Britain's war casualties (vanilla 1.68%). F374's three levers (Kuromi's
+  supply-ship target back to vanilla's 20 × the navy; the disposal gate 0.5 → about 0.1; more shipyards) are not taken. Not sized: the supply
+  ships tied to old ships (a quarter of Britain's demand) · FINDINGS F374, F375; BALANCE_FRAMEWORK §10.176
 
 - **MEASURED 2026-12-02 (F319; report https://claude.ai/artifact/L1y9sg36b1LUmCuLcRzJAF). Open: which approach the mod takes, the user's to rule.**
   All 25 centuries played in two legs (`20261129_185732_g1152-alt-aitweaks-n25`, runs 1–9, paused on the user's word; `20261201_010207_g1152-alt-aitweaks-n25-runs10-25`,
