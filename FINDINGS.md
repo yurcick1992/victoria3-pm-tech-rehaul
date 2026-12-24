@@ -521,6 +521,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
 | F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; the three levers not taken (§10.176, 2026-12-24: left as it is, a known issue) |
 | F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; ruled 2026-12-24 (§10.176): left as it is, a known issue; the costs are small against the benefit (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; addendum: warship crews are booked as war casualties and supply-ship crews are not, crews lost at sea are 0.31% of Britain's war casualties (vanilla 1.68%), so no noticeable effect on war support |
+| F376 | `1.2.d18` (Kuromi's AI 8.1, the canon) at five centuries: world GDP 0.95× vanilla 1.15.3 on the median, runs 0.91 / 0.95 / 1.27 / 1.12 / 0.67, as wide as `1.2.d16`'s; none past the barrier, no hoard; U\* of the world 66.1% in 1913, 49.5% at the end; industry prices 0.83 of 1900; tier-1 workers still rising; loss 8.88 (`1.2.d16` 12.42); no troop ships after 1850; slavery lasts in the USA in four runs of five (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4` and run 1 of `20261224_203141_g1153-1.2.d18-plus6`) | in force at n = 5, interim: five more runs playing; the trips proposed (Russian fine art 1836–45 accept, troop ships accept, Italy at n = 10) not ruled |
 
 ---
 
@@ -31452,3 +31453,60 @@ won 10 of 14). What a blockade costs (up to −2 a week): that follows the size 
 weighs like a death on land in the cultural-acceptance term.
 
 Scripts: `w1.mjs` (a war's casualties by country and front), `w2.mjs`, and `out2/` in the same folder.
+
+## F376 — `1.2.d18` AT FIVE CENTURIES: WORLD GDP 0.95×, ON THE AIM, WITH `1.2.d16`'S SCATTER; NO HOARD; THE OLD FACTORIES ARE NOT PUSHED OUT YET; NO TROOP SHIPS; SLAVERY LASTS IN THE USA (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4`, n = 4, and run 1 of `20261224_203141_g1153-1.2.d18-plus6`; interim, five more runs playing)
+
+**Arm.** `{kind: config, config: config/mod_config.1.2.d18.json}`, the canon (sha256 `bcab08cd9291ab2a1990`, tree twin `097027ed1900e7c68a24`;
+§10.175): `1.2.d17.1` with irrigated bananas at 55 fruit (§10.174) and Kuromi's AI 8.1 in place of 8.0, the six §10.158 amendments retired.
+Fixed n, 1836 → 1936.1.1, game 1.15.3, no crash and no resume in any run. The user: *"go with n=4, report in prose after each run"*, then
+*"plan for 6 more (5th through 10th)"*, then *"prepare the standard report on n=5"*. Reference: vanilla 1.15.3's eight
+(`20261207_120618_g1153-vanilla8`), played on 2026-12-07, so play time (×1.01) is directional only. The ledger:
+claude.ai/artifact/AMMhZmp3fk1hd575TJdtWw (`REPORT.html` in the n4 session).
+
+**The register** (`criteria.mjs`, none past the barrier, the median of all five; the end = 1932–36):
+
+| line | runs 1 · 2 · 3 · 4 · 5 | median | aim | `1.2.d16` (n = 6) |
+|---|---|---|---|---|
+| world GDP ÷ vanilla | 0.91 · 0.95 · 1.27 · 1.12 · 0.67 | 0.95× | 0.90–1.00 | 0.94× |
+| the barrier, worst ten-year pool ÷ GDP | 0.08 · 0.17 · 0.31 · 0.08 · 0.07 | none past | under 1 | none past |
+| U\* the world, 1913 · the end | — | 66.1% · 49.5% (vanilla 53.2% · 36.6%) | 60% · 50% | 64% · 49% |
+| U\* the USA, 1913 · the end | — | 17.0% · 2.3% (vanilla 28.4% · 2.1%) | 25% · 15% | — · 8% |
+| U\* Britain, 1913 · the end | — | 29.4% · 5.3% (vanilla 15.5% · 2.0%) | 10% · 5% | — · 13% |
+| U\* Germany, 1913 · the end | — | 53.1% · 22.4% (vanilla 50.4% · 10.5%) | 20% · 20% | — |
+| industry prices 1935 ÷ 1900 | — | 0.83 (vanilla 0.94) | ≤ 0.75 | 0.87 |
+| T3 share of the shortlist's tiered workers | — | 22.4% | more | — |
+| old plants kept in-market over a decade | — | 100.8%, rising (vanilla +26%) | < 100%, shrinking | — |
+| loss | 12.17 · 14.31 · 12.75 · 14.21 · 15.92 | 8.88 | — | 12.42 |
+
+The path of world GDP ÷ vanilla by decade: 0.99 (1846), 0.91, 0.87, 0.84, 0.80 (1886, inside its 0.79–1.01 line), 0.79, 0.75 (1906), 0.82,
+0.91, 0.98 (1936). No shortlist member of at least 2% of world GDP holds a pool above half its GDP in 1935–36 (vanilla 1.0), and the shortlist's
+hoard above half its GDP is 0.00 (vanilla 0.25). Tier-1 plants employ 2.8 → 3.1 → 3.6 → 4.9 → 5.3 million workers worldwide in 1900 → 1935,
+rising every decade. Misplaced capital 28% in 1926–36 (22–34% by decade). Britain holds 168 technologies at the end (vanilla 168); no country
+finishes any tree (run 3's leader, the USA, 172 of 182).
+
+**Goal tiers 2 and 3** (trips proposed for the user's ruling, §10.146):
+- the 1836 start, (b): fine art short in the Russian market in 1836–45, 0.6 of the readings at the median (0.2–0.7) against vanilla's 0.05,
+  0.82% of the market's buy-order value, £4,963 a week of buy orders at base prices. Proposed: accept at the recorded size;
+- H05: no troop ship in service after 1850 (early troop ships in one run of five in 1906; vanilla 100% of runs, median 245 troop ships in 1906,
+  384 in 1936). Kuromi's AI stops their construction by design (his 7.2 changelog); every warship carries troops. Proposed: accept, as §10.176;
+- H44: Italy forms in 1 run of 5 (line half; vanilla 3 of 8). Proposed: read again at n = 10;
+- red flags: 278 problem market-years (159–381) against vanilla's 159.5, led by paper in Japan and Russia, as on `1.2.d16` (290).
+Ruled while the runs played: A5 (synthetics plants accepted at 0.01 of vanilla's levels, replacing R3) and X5 (Haiti's weekly secession in run 4,
+1906–35, 1,561 lines, counted as one; H23 1,964 → 404, vanilla 244–429). Per run, health also tripped H07 (very obsolete warships, run 3 from 1916),
+construction sectors and supply ships at 2.2× vanilla in 1926–36 (run 3), Cossack hosts at about 0.2× from 1916 (run 4) and the poor world's
+output lines in run 5 (coal, tools, sulfur, lead, explosives, fertilizer, fine art at 0.1–0.25×; warships' hit points 0.5–0.65×); none trips on the five.
+
+**The map and the USA.** Germany forms in four runs (1855, 1871, 1884 through the North German Federation, 1926; in run 5 Prussia returns beside it
+in 1932, a succession anomaly on the 1935 German lines), Italy in run 3 only (1914), Scandinavia in run 3 (1883). The Company's India is gone in runs
+1–3 (1924, 1936, 1911). China breaks up in runs 1 (1878) and 4 (1930). Slavery lasts in the USA in four runs of five: the slave trade to the end in run 1
+(5.7M slaves in 1935), legacy slavery to the end in runs 2 and 5 and to after 1913 in run 3; banned by 1913 in run 4, as in six of vanilla's eight
+runs and all three of `1.2.d16`'s first runs. Slaves are outside U\*, so run 3's USA 1913 reading (0.2%) leaves out 2.2M slaves (about 12% with them);
+its geography is vanilla's (the mainland, Alaska, Panama and three West African colonies).
+
+**Confidence.** n = 5; the runs scatter 0.67–1.27, so the median moves with each run (§2.9). The slavery pattern is 4 of 5 against vanilla's 2 of 8 and
+`1.2.d16`'s 0 of 3; Kuromi's 8.1 is the one AI change between them, not checked (the user declined the look, 2026-12-24).
+
+**What it does NOT say.** That `1.2.d18` differs from `1.2.d16` in world GDP: the medians are 0.95 and 0.94 within a scatter of 0.6. Why slavery lasts.
+Whether the missing troop ships cost the AI any overseas war (invasions are not logged). What runs 6–10 will read.
+
+Scripts: the ledger fill (`tools/testbed/ledger/out_d18_n5/`); the map, slavery and technology readings from working scripts in the session scratchpad.
