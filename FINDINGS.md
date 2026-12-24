@@ -520,6 +520,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F372 | `1.2.d16` at six centuries (F369's three and three more, one build): world GDP 0.94× vanilla on the median (1.11 / 1.00 / 1.14 / 0.89 / 0.80 / 0.68), on the aim and not distinguishable from `1.2.d15`'s 0.87×, so F369's overshoot does not stand; the leaders' old factory workers in 1936 2.9M (14%) against 4.4M (23%) holds; none past the barrier, no hoard; the small-arms glut in two runs of six, the two richest; Germany forms in 2 of 6 | in force; corrects F369's world GDP reading; the trips' outcomes proposed, not ruled |
 | F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
 | F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; three levers proposed, not ruled |
+| F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; the costs are small against the benefit, so no lever proposed (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; crew deaths as population not checked |
 
 ---
 
@@ -31266,3 +31267,140 @@ is the only one with him and the tech rework. Wanted ships are read in 1936 only
 blank in the summaries for part of the years (probably Medium), left out of the High and Low figures.
 
 Scripts and the 1936 wanted-ship table: `20261223_010618_g1153-1.2.d16-plus3/reading/h07/`.
+
+---
+
+## F375 — DO BRITAIN'S VERY OBSOLETE WARSHIPS HURT IT? LITTLE: THEY COST ABOUT 1% OF THE BUDGET AND 9% OF SHIPYARD CAPACITY, NO WAGES, AND FEW LIVES; THEY CARRY TWO THIRDS OF ITS NAVAL POWER PROJECTION (2026-12-24; no new run, 121 kept saves of 56 centuries)
+
+The user, after F374: *"needless casualties when these ships get sunk, prolonged expenditures on their maintenance without a clear need for them,
+slowing down existing fleet (although that isn't guaranteed problematic, unlike casualties, still it's a sign) and anything else I didn't think of"*,
+then *"try to show numeric negative and positive impact of Britain and other majors leaving obsolete ships not decommissioned"*.
+
+**Setup.** Game 1.15.3. The last save of every finished century (56, January 1936) and 65 mid-century saves kept from slowdown episodes and crash
+resumes (1860–1935). Groups as in F374: vanilla (n = 10 final saves), before Kuromi (`1.2.d6`–`1.2.d8`, n = 11), after (`1.2.d8d`, `1.2.d10`–`1.2.d16`,
+`1.2.d18`, n = 32); the three `1.2.d9` runs are read and left out of the groups. "Very obsolete" is the game's own `is_very_obsolete` for the owner's technologies, transports left out. Medians over runs, the
+range in brackets. A country counts in the 1936 tables when it is among the five largest economies.
+
+**What counted as harm** (the money, shipyard, crew and speed lines set before those tables were read; the casualty line after a first look at
+the battle counts): very obsolete ships lose crew at clearly higher rates than modern ones in the same battles AND are over a tenth of the crew
+the navy loses; their running cost over 1% of government spending; their maintenance over a tenth of shipyard capacity; their crews over a
+tenth of the sailors while sailors are short; over a quarter of the fleets on a mission slowed by over a tenth.
+**Against those lines:** money is on its line (1.2%; vanilla's Britain is at 1.5%), fleet speed is over its line (the user's "sign"), shipyard
+capacity is just under on the median (9.3%) and over in some runs (up to 16%), casualties and crews are far under.
+
+**1. First, the count. Britain keeps about as many very obsolete warships as in vanilla; what it lacks is the modern ones.** 1936:
+
+| Britain | vanilla | before | after | `1.2.d16` (n = 6) |
+|---|---|---|---|---|
+| warships | 425 (250–554) | 392 (231–558) | 269 (162–692) | 226 (179–367) |
+| of them very obsolete | 152 (25–313) | 74 (0–232) | 172 (0–276) | 157 (118–205) |
+| share | 35% | 20% | 67% | 65% |
+
+The other four of the top five hold 10 each on the median after the merge (14% of their warships; vanilla 0, before 0); France 20, the USA 28.
+The rest of this finding is therefore mostly Britain.
+
+**2. Money: about 1% of the budget.** A ship's maintenance is billed by the shipyards at 0.2% of its construction goods a week plus 20%; its
+goods upkeep is another 0.2% at sea and a fifth of that in port. The budget's ship-maintenance line (identified by its size: 0.2–0.4% of the
+fleet's construction value in thirteen countries) is split here by construction cost.
+
+| Britain 1936, £ thousand a week | vanilla | before | after | `1.2.d16` |
+|---|---|---|---|---|
+| government spending | 4,303 | 5,851 | 7,160 | 9,398 |
+| maintenance of all warships | 251 | 220 | 159 | 78 |
+| of it the very obsolete | 48 | 12 | 62 | 49 |
+| the same ÷ government spending | 1.5% | 0.2% | 0.9% | 0.6% |
+| spent on new warships | 139 | 50 | 30 | 27 |
+| spent on new supply ships | 113 | 76 | 117 | 98 |
+| the navy's share of military wages (see 4) | 222 | 179 | 405 | 468 |
+
+With goods upkeep (about £25k, 36% of the old ships being at sea) the very obsolete ships cost Britain about **£87k a week after the merge, 1.2% of
+government spending**, about £4.5M a year. Vanilla's Britain pays the same share for its own (1.5% before upkeep). For the other majors it is
+£1.4k a week on the median (France £4.8k, the USA £3.6k), under 0.2% of spending.
+
+**3. Shipyard capacity: 9%, the one cost of some size.** Every ship takes 0.03% of its construction cost a week out of shipyard capacity, before
+any new construction (the game's own tooltip). Construction cost in points is the type's cost × modification levels × 1.05^levels, read per ship
+from its design; capacity is the AI's own `ship_construction` figure in the save.
+
+| Britain 1936, points a week | vanilla | before | after | `1.2.d16` |
+|---|---|---|---|---|
+| shipyard capacity | 1,592 | 783 | 888 | 691 |
+| maintenance of all warships | 295 | 189 | 145 | 115 |
+| of it the very obsolete | 104 | 11 | 80 | 78 |
+| the same ÷ capacity | 6.7% | 1.4% | 9.3% | 9.3% (6.2–16.2) |
+
+Eighty points a week is about 4,200 a year. A dreadnought as Britain builds it costs about 6,100 points, so scrapping every very obsolete ship
+would free 0.7 of a dreadnought a year if all of it went to warships, and 0.17 at the High supply-ship setting Britain is on in 94% of these
+runs (F374 §4). Other majors: 0.5% of capacity on the median (France 2.4%, the USA 1.1%).
+
+**4. Sailors: no cost at all.** Sailors are hired for the navy the AI wants, not the one it has: naval administration levels ÷ wanted ships is
+0.5–1.0 in every arm, vanilla included. Britain after the merge pays 903,000 sailors (vanilla 733,000) and has berths for 209,000 (22%; vanilla
+43%, `1.2.d16` 17%). The 144,000 on very obsolete ships would be paid ashore otherwise. The game stops the AI queuing ships when crews reach all of
+its sailors and has it scrap obsolete ships at once above 80%: of 19 top-five country-runs above 80% after the merge, 16 hold no very obsolete ship.
+Beside the question: the idle sailors themselves are the largest naval cost found, about three quarters of £405k a week (4% of Britain's spending;
+vanilla about half of £222k). That is the price of the navy the AI wants, not of the old ships.
+
+**5. Casualties: few, and supply ships are where crews are lost.** A save keeps the battles of the wars still alive in it, the last fifty of each:
+2,680 distinct naval battles here, 95% of them raids on supply ships. Britain after the merge: 17 runs with battles, 36 war-years.
+
+| Britain after the merge | appearances in battle | crew aboard | crew lost | ships sunk |
+|---|---|---|---|---|
+| very obsolete warships, fleet battles | 213 | 190,200 | 21,719 (11.4%) | 15 (7.0%) |
+| obsolete warships, fleet battles | 212 | 160,600 | 5,859 (3.6%) | 9 (4.2%) |
+| current warships, fleet battles | 201 | 145,800 | 5,145 (3.5%) | 10 (5.0%) |
+| very obsolete warships raiding supply | 1,122 | 646,050 | 0 | 0 |
+| supply ships raided | 4,796 | 1,438,800 | 1,236,220 (85.9%) | 2,997 (62.5%) |
+
+- All told the very obsolete warships lost 22,744 crew (630 a war-year; none in the median run, 12,849 in one), **1.8% of the crew Britain lost
+  at sea**; supply ships are 97%. Vanilla's Britain (6 runs, 17 war-years): 1,404 on very obsolete warships, 660,561 on supply ships.
+- In the same battles (15 British sides with both kinds present) very obsolete ships lost 11.5% of their crew (21,225 of 184,200) and current
+  ones 5.8% (4,718 of 81,700); they were sunk at the same rate (15 of 203 appearances against 10 of 127) and hit about as often (1.14 against
+  0.98 hits an appearance). All majors, 22 sides: 17.9% against 14.5% of crew, 13.6% against 16.5% sunk. So a modern ship in the old one's
+  place would have saved about half of those crews, some 300 a war-year.
+- Whether lost crew are dead population was not checked: the game's text speaks of killed crew and of living crew refilled in port.
+
+**6. Fleet speed: a sign, small.** With its propulsion fitting a modern ironclad makes 13–17.5 and a dreadnought 15–20, so the gap is narrower
+than the types' base speeds suggest. In 1936, 161 of Britain's 232 fleets after the merge (69%; `1.2.d16` all 42) have a very obsolete ship as
+their slowest and would be 13% faster without them (`1.2.d16` 21%); vanilla 6 of 95, before 38 of 91. The speed they are held to, 15.5, is the
+median speed of vanilla's British fleets; without the old ships it would be 17.5. Of 101 British fleets on a mission, 70 are slowed.
+
+**7. What the old ships bring.**
+- **Power projection and prestige.** They are 66% of Britain's naval power projection after the merge (vanilla 41%, before 10%). By a regression
+  of prestige on GDP, subjects' GDP, naval power projection and army size over 9,333 country-saves (R² 0.97; the coefficient is an estimate),
+  that is about 1,800 of Britain's 11,800 prestige (15%; vanilla 2,500 of 12,900). Britain is first by prestige in 28 of 32 runs; without the
+  old ships and with nothing in their place it would be first in 23.
+- **Raiding.** As raiders they sank 747 of the 5,066 enemy supply ships Britain sank (15%) and lost no one; a current ship sinks 1.6 per
+  appearance, a very obsolete one 0.7.
+- **Fleet battles.** They took 47% of the hits on Britain's warships (248 of 523), dealt 29% of the hull damage and made 48 of 191 kills.
+  Majors' sides with a third or more very obsolete ships won 10 of 14 decided fleet battles, sides with none 14 of 28 (not like for like).
+- **They do not hide the need for new ships.** Britain holds 25% of the warships its AI wants with them counted (F374 §3); no category is near full.
+
+**8. One cost not sized: supply ships.** By ship count 55% of the supply ships assigned to Britain's fleets serve very obsolete ships (vanilla
+30%, before 13%). Fleets take 5,687 and armies 6,852 of an available 8,742, so the old ships stand for about a quarter of a demand the pool does
+not cover. What that does to the armies' supply, or to the raids' toll, was not measured.
+
+**The answer, harm by harm.**
+
+| harm | answer | size (Britain, after the merge) | how sure |
+|---|---|---|---|
+| needless casualties | minor | 630 crew a war-year on the old ships, 1.8% of naval crew losses; about half would be saved by a modern ship in their place | medium: live wars only, one run holds half the total |
+| maintenance without a need | small, on the 1% line | £87k a week, 1.2% of spending; vanilla's Britain pays 1.5% for its own | medium: the upkeep part estimated |
+| shipyard time taken from new ships | small, real | 9% of capacity, 0.2–0.7 of a dreadnought a year | medium: point costs from the design formula |
+| sailors | none | 144,000 berths out of 694,000 idle sailors | high |
+| slower fleets | a sign, over its line | 69% of fleets 13% slower (70 of 101 on a mission), held to vanilla's fleet speed | high for 1936 |
+| lost battles | not seen | 10 of 14 won against 14 of 28 | low |
+| supply ships tied up | cannot be told | a quarter of supply-ship demand | low |
+| benefit | large | 66% of naval power projection, about 15% of prestige, 15% of raiding kills, half the hits absorbed | medium |
+
+**Reading.** Scrapping them with nothing to replace them, which is what a lower disposal gate would do, would take away two thirds of Britain's
+warships and of its naval power projection for 1% of the budget and 9% of its shipyards. The old ships are a symptom of the small modern navy
+(F374); on these numbers they are not themselves a cost worth a lever (Claude's reading, the user's to rule). Under §10.164 nothing is proposed.
+
+**Confidence.** Counts, crews, sailors and fleet speed: high, read ship by ship. Casualty rates: medium to low; battles exist only for wars alive in
+a save, the mid-century saves come from slowdown episodes and are no random sample, and 15 sunk ships is a small number. Money: medium; the
+maintenance line was identified by its size, not by a label, and split by construction cost. Prestige: an estimate by regression.
+
+**What it does NOT say.** Whether crew losses reduce population. What the supply ships tied to old ships cost the armies. Anything before the
+merge beyond the three counts shown (those books held few such ships). How Kuromi's 8.1 differs (one finished run). Whether Britain wins or
+loses wars because of its navy: war outcomes were not read. It does not test F374's proposed levers.
+
+Scripts, the per-save extracts and the job list: `20261223_010618_g1153-1.2.d16-plus3/reading/h07/harm/` (`ex.mjs` reads a melted save; `c1`–`c7` make the tables).
