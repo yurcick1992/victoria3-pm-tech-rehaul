@@ -520,7 +520,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F372 | `1.2.d16` at six centuries (F369's three and three more, one build): world GDP 0.94× vanilla on the median (1.11 / 1.00 / 1.14 / 0.89 / 0.80 / 0.68), on the aim and not distinguishable from `1.2.d15`'s 0.87×, so F369's overshoot does not stand; the leaders' old factory workers in 1936 2.9M (14%) against 4.4M (23%) holds; none past the barrier, no hoard; the small-arms glut in two runs of six, the two richest; Germany forms in 2 of 6 | in force; corrects F369's world GDP reading; the trips' outcomes proposed, not ruled |
 | F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
 | F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; three levers proposed, not ruled |
-| F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; the costs are small against the benefit, so no lever proposed (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; crew deaths as population not checked |
+| F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; the costs are small against the benefit, so no lever proposed (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; addendum: warship crews are booked as war casualties and supply-ship crews are not, crews lost at sea are 0.31% of Britain's war casualties (vanilla 1.68%), so no noticeable effect on war support |
 
 ---
 
@@ -31404,3 +31404,51 @@ merge beyond the three counts shown (those books held few such ships). How Kurom
 loses wars because of its navy: war outcomes were not read. It does not test F374's proposed levers.
 
 Scripts, the per-save extracts and the job list: `20261223_010618_g1153-1.2.d16-plus3/reading/h07/harm/` (`ex.mjs` reads a melted save; `c1`–`c7` make the tables).
+
+### F375 addendum (2026-12-24): war support. No noticeable effect: crews lost at sea are 0.3% of Britain's war casualties, 4% in its worst war
+
+The user: *"How did extra losses affect war support? Was there any noticeable effect?"* Same 121 saves, no new run.
+
+**How losses reach war support.** A war's support falls each week by up to 2 points × (the country's casualties in that war ÷ its military
+size), ships counted in the size (`WAR_SUPPORT_CHANGE_KIA_FACTOR`, the tooltip's "casualties suffered compared to max military size"), and by a
+term on the cultural acceptance of the dead. A save keeps each living war's dead and wounded by country and by front, for the whole war and not
+only its last fifty battles. The entries with no front follow warship crews and nothing else:
+
+| war (kept battles beside the whole-war figure) | dead and wounded with no front, whole war | crew lost on warships, kept battles | crew lost on supply ships, kept battles |
+|---|---|---|---|
+| Britain, `1.2.d16`, war 641 | 21,550 | 16,402 | 8,000 |
+| Germany, `1.2.d12`, war 527 | 36,852 | 26,780 | 0 |
+| Britain, `1.2.d16`, war 575 | 223 | 182 | 292,777 |
+| Britain, vanilla, war 360 | 0 | 0 | 168,103 |
+| the USA, `1.2.d15`, war 537 | 0 | 0 | 159,937 |
+
+So **warship crews lost in battle are booked as the war's casualties** (about 63% dead, 37% wounded) and count against war support like
+soldiers, and **supply-ship crews are not booked at all**. This settles part of F375's open point: a crew lost on a warship is a war death; the
+1.24M on supply ships are not casualties to the game.
+
+**The size.** Every living war of every save, the latest save of each war:
+
+| Britain | wars (runs) | dead and wounded, all | of them at sea | share | largest share in one war | war support, median |
+|---|---|---|---|---|---|---|
+| vanilla | 16 (8) | 3,809,683 | 64,189 | 1.68% | 13.8% | 89 |
+| before | 6 (4) | 1,032,954 | 7,972 | 0.77% | 98.9% (a war of 8,064 casualties) | 100 |
+| after | 55 (24) | 23,518,145 | 73,336 | 0.31% | 4.0% | 99 |
+
+- After the merge Britain loses 1,333 crew a war at sea (3,056 a run); vanilla's Britain 4,012 a war (8,024 a run). The old ships did not
+  raise Britain's losses at sea above vanilla's.
+- About 55% of Britain's warship crew losses are on very obsolete ships (F375 §5), some 730 a war, and half of that is what a modern ship
+  would have saved: about 370 of the 428,000 casualties of an average British war, **0.09% of the casualty drain on war support**.
+- The worst case in 55 wars is `1.2.d16`'s second run (war 641): 21,550 at sea of 533,274, of which 12,849 on very obsolete ships in the kept
+  battles (2.4%); war support 54. Read on the define, the old ships' part of the drain there is about 0.02 points a week (casualties being about half of
+  Britain's military size), a point a year on a scale of 100, and the avoidable half about half a point.
+- In Britain's 11 wars with war support under 50 after the merge, casualties at sea are 0.10% of 1,077,000 a war. Those wars are lost on land.
+- The other majors: 0.44% at sea after the merge (293,304 of 67.1M over 116 wars), vanilla 1.74%.
+
+**Confidence.** That warship crews are booked and supply crews are not: high (five wars above, the same in every arm). The shares: high, the
+game's own whole-war counts. The points: low; the weekly formula is read from the define and its tooltip, not verified in game.
+
+**What it does NOT say.** Whether naval battles count in the won-and-lost-battles term of war support (± 1.5 a week; sides with many old ships
+won 10 of 14). What a blockade costs (up to −2 a week): that follows the size of the navy, not the age of its ships. Whether a death at sea
+weighs like a death on land in the cultural-acceptance term.
+
+Scripts: `w1.mjs` (a war's casualties by country and front), `w2.mjs`, and `out2/` in the same folder.
