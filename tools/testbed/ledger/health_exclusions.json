@@ -55,6 +55,39 @@
    "treat": "one",
    "reason": "One SECESSION of Haiti logged every week for 30 years (1,561 lines), as X1.",
    "ruled": "2026-12-24, the user: \"Yes, count Haiti's secession as one event\""
+  },
+  {
+   "id": "X6",
+   "run": "20261224_203141_g1153-1.2.d18-plus6/run002_d18",
+   "event": "SECESSION",
+   "country": "Bolivia",
+   "from": "1884-08-05",
+   "to": "1892-02-24",
+   "treat": "one",
+   "reason": "One SECESSION of Bolivia logged every week for 7.5 years (395 lines), as X1.",
+   "ruled": "2026-12-25, the user: \"Yes, count all three secessions as one event each\""
+  },
+  {
+   "id": "X7",
+   "run": "20261224_203141_g1153-1.2.d18-plus6/run003_d18",
+   "event": "SECESSION",
+   "country": "Bavaria",
+   "from": "1895-05-02",
+   "to": "1920-11-24",
+   "treat": "one",
+   "reason": "One SECESSION of Bavaria logged every week for 25.5 years (1,334 lines), as X1.",
+   "ruled": "2026-12-25, the user: \"Yes, count all three secessions as one event each\""
+  },
+  {
+   "id": "X8",
+   "run": "20261224_203141_g1153-1.2.d18-plus6/run003_d18",
+   "event": "SECESSION",
+   "country": "Ashanti",
+   "from": "1916-05-09",
+   "to": "1922-02-01",
+   "treat": "one",
+   "reason": "One SECESSION of Ashanti logged every week for 5.7 years (300 lines), as X1.",
+   "ruled": "2026-12-25, the user: \"Yes, count all three secessions as one event each\""
   }
  ]
 }
