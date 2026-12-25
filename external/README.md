@@ -11,3 +11,4 @@ new folder beside the old one. How the copies follow a game update or a new rele
 | `kuromi_ai_8.1/` | Kuromi's AI 8.1, by Kuromi (the same item; uploaded 2026-12-23 12:02 UTC, manifest 4219472065847256442) | game 1.15.3 (his changelog) | the Workshop copy of 2026-12-24 08:15, frozen the same day | `b2b5d3a86f2d9610` | `1.2.d18`, the canon since 2026-12-24 (§10.175) |
 
 Kuromi gave the mod's author his permission on 2026-12-17 to use his work in full, with credit. The mod's licence is unchanged.
+On 2026-12-25 he told the author that he considers his work free to use by anyone, so the licence makes no exception for it.

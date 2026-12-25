@@ -10,9 +10,8 @@ uses the game's names, translations and references to its art. That material bel
 AB and may be used only as Paradox's terms for user-made mods allow. Victoria 3 and Paradox Interactive are
 trademarks of Paradox Interactive AB; this project is not affiliated with or endorsed by Paradox Interactive.
 
-Nor does it cover Kuromi's AI (Steam Workshop item 3227982912), which the mod includes with Kuromi's permission: the
-copies in external/ and the files the build takes from them (named kai_*, and Kuromi's edits in the vanilla files the
-mod replaces) remain Kuromi's work.
+The mod also includes Kuromi's AI (Steam Workshop item 3227982912), which is Kuromi's work: the copies in external/ and
+the files the build takes from them. Kuromi considers it free for anyone to use, so it is no exception to the above.
 
 The text below is the CC0 1.0 Universal legal code as published by Creative Commons at
 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt (copied verbatim, 2026-10-26).

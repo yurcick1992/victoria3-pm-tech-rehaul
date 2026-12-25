@@ -16,7 +16,8 @@ ruling or by order · **RESEARCH** = an unexplained measurement · **DEFECT** = 
 **Since 2026-12-06 the order is ROADMAP's "The plan for December 2026":**
 - mod 1.1.3 (the 1.15.3 hotfix and the shipyards): **released 2026-12-07** (tag `v1.1.3`, §10.144);
 - mod 1.2 (the `1.2.dN` canon, cheaper automation inputs, and the AI levers; the wage rework cancelled 2026-12-10, §10.151): **released 2026-12-25 as mod 1.2.0** (tag `v1.2.0`, the book `1.2.d18`, §10.177);
-- mod 1.2.1, no date: State Assets merged in and the rest of the localization pass (§10.177, section H).
+- mod 1.2.1, no date: State Assets merged in and the rest of the localization pass (§10.177, section H); its public texts drop "Kuromi's files
+  excepted" from the CC0 line, on the Workshop and the forum (§10.177 item 7).
 
 Claude's additions there were ruled the same day (BALANCE_FRAMEWORK §10.142). The lines below are the history up to then.
 
