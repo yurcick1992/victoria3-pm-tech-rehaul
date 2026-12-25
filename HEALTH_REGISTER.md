@@ -156,6 +156,9 @@ event (`one`) or dropped (`none`).
 | X3 | `20261209_111350_g1153-1.2.d6-keep1/run001_d6` (the canon) | `SECESSION` of Mysore, 1926-04-22 … 1935-12-28: 506 lines, one a week. Its two single secessions of 1891-09-30 and 1913-09-08 are events of their own and stay | one event (H23's input: 593 → 88 `SECESSION` lines) | the same weekly repeat as X1 | 2026-12-11, the user: *"Yes, count Mysore's secession as one event too"* |
 | X4 | `20261210_110834_g1153-automation-r1/run011_au50` | `SECESSION` of Bahrain, 1849-01-14 … 1856-11-18: 410 lines, one a week | one event (H23: 782 → 373 civil wars and secessions, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-12, the user: *"Yes, count Bahrain's secession as one event too"* |
 | X5 | `20261224_090941_g1153-1.2.d18-n4/run004_d18` | `SECESSION` of Haiti, 1906-01-27 … 1935-12-28: 1,561 lines, one a week | one event (H23: 1,964 → 404 civil wars and secessions, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-24, the user: *"Yes, count Haiti's secession as one event"* |
+| X6 | `20261224_203141_g1153-1.2.d18-plus6/run002_d18` | `SECESSION` of Bolivia, 1884-08-05 … 1892-02-24: 395 lines, one a week | one event (H23: 790 → 396 civil wars and secessions, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-25, the user: *"Yes, count all three secessions as one event each"* |
+| X7 | `20261224_203141_g1153-1.2.d18-plus6/run003_d18` | `SECESSION` of Bavaria, 1895-05-02 … 1920-11-24: 1,334 lines, one a week | one event (with X8, H23: 2,021 → 389, vanilla 244–429) | the same weekly repeat as X1 | 2026-12-25, the user: *"Yes, count all three secessions as one event each"* |
+| X8 | `20261224_203141_g1153-1.2.d18-plus6/run003_d18` | `SECESSION` of Ashanti, 1916-05-09 … 1922-02-01: 300 lines, one a week | one event (with X7) | the same weekly repeat as X1 | 2026-12-25, the user: *"Yes, count all three secessions as one event each"* |
 
 ## Changing a rule
 
