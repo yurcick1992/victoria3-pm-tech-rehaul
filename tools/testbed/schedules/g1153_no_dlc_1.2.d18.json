@@ -1,0 +1,43 @@
+{
+  "schedule_version": 1,
+  "label": "no-dlc-1.2.d18",
+  "_why": "THE NO-DLC LOAD TEST OF MOD 1.2 (BALANCE_FRAMEWORK 10.177 item 4; the user, 2026-12-25: \"Yes on all\"). 1.2.d18 with every installed DLC disabled, 1836 -> 1841: the first since F250 (the 1.0 canon), and the first with Kuromi's files. error.log is read by position; one arm only, so classes are judged against F250's vanilla no-DLC arm and the vanilla 1.15.3 catalogue.",
+  "_arms": {
+    "d18": "{kind: config, config: config/mod_config.1.2.d18.json} - the canon, sha256 bcab08cd9291ab2a1990, a debug build with telemetry, every installed DLC disabled"
+  },
+  "_comparison": "F250's vanilla no-DLC error classes and the probe F373's (1.2.d18 with every DLC)",
+  "_predictions": "Loads and plays to 1841.1.1, no_dlc_verified true, no error line naming a DLC feature or an invalid method of ours.",
+  "_stop_rule": "none: one short run",
+  "_cost": "1 x 1836 -> 1841, about 10 minutes with the build",
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": [
+      "1836.2.1",
+      "1840.1.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA"
+    ],
+    "metrics": [
+      "country_state",
+      "events"
+    ],
+    "autosave_interval": "yearly",
+    "timeout_minutes": 60,
+    "no_dlc": true
+  },
+  "setups": {
+    "d18": {
+      "kind": "config",
+      "config": "config/mod_config.1.2.d18.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "d18",
+      "until": "1841.1.1"
+    }
+  ],
+  "_probe_note": "probe: syntax added 2026-11-20 at the merge of same-book-machinery (BALANCE_FRAMEWORK 10.118, landmine L54): a short run on a book of ours must be a probe or a checkpoint leg; this one is a load test, never economy data."
+}

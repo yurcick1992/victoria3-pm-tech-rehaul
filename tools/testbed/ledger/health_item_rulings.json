@@ -88,6 +88,23 @@
    "ratio": 0.2,
    "reason": "0.23-0.24x of vanilla's levels in 1926-1936 on 1.2.d15. The mines run the explosives methods as much as vanilla's. FINDINGS F366.",
    "ruled": "2026-12-22, the user: \"if no significant impact on agriculture or mining, we'll just accept without fixing now\" (BALANCE_FRAMEWORK 10.170)"
+  },
+  {
+   "id": "A6",
+   "metric": "H05",
+   "item": "ship troop_ship",
+   "outcome": "ignore",
+   "reason": "Accepted at zero, a size that cannot grow worse, so the item is not read. 0 troop ships in 1906 and 1936 on 1.2.d18 against vanilla's median 245 and 384: Kuromi's AI stops building them by design and its warships carry the troops. FINDINGS F376.",
+   "ruled": "2026-12-25, the user: \"Yes on all\" (BALANCE_FRAMEWORK 10.177 item 3)"
+  },
+  {
+   "id": "A7",
+   "metric": "H44",
+   "item": "Italy",
+   "outcome": "accept",
+   "ratio": 0.3,
+   "reason": "Italy formed in 3 of 9 runs of 1.2.d18 against the line of half; vanilla 1.15.3 forms it in 3 of 8. FINDINGS F376.",
+   "ruled": "2026-12-25, the user: \"Yes on all\" (BALANCE_FRAMEWORK 10.177 item 3)"
   }
  ]
 }

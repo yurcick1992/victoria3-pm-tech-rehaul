@@ -124,6 +124,8 @@ grows past that size (`health.mjs` applies it since 2026-12-20: outcome `accept`
 | A3: H11 — fertilizer plants, world levels | 0.10× of vanilla's | 0.10–0.19× from 1886 on `1.2.d15`: the plants behind A2 (F366) | as A2 |
 | A4: H11 — explosives plants, world levels | 0.20× of vanilla's | 0.23–0.24× in 1926–1936 on `1.2.d15`; the mines run the explosives methods as often as vanilla's (F366) | as A2 |
 | A5: H11 — synthetics plants, world levels | 0.01× of vanilla's | 0.01–0.07× in 1926–1936 on `1.2.d16` and `1.2.d18` (`1.2.d18` run 2: 0 levels in 1926, 3 in 1936 against vanilla's 259). The recipe's fertilizer, 36 a level under the 1.2 input lift, sells at about 1.4× base (A2), so the plant's goods margin turns negative when dye sells near 30, as in run 2. Dye stays plentiful from plantations and does not trip H10. Replaces R3 | 2026-12-24, the user: "Accept synthetics' small size at its recorded level" |
+| A6: H05 — troop ships in service, world | 0 (vanilla's median 245 in 1906, 384 in 1936) | Kuromi's AI stops building them by design; its warships carry the troops (F376). Zero cannot grow worse, so the file says `ignore` | 2026-12-25, the user: "Yes on all" (§10.177) |
+| A7: H44 — Italy formed | 30% of the runs (the line: half) | 3 of 9 runs on `1.2.d18`; vanilla 1.15.3 forms it in 3 of 8 (F376). `ratio` is the share of the runs here | as A6 |
 
 ## Rulings on items (user-ruled)
 

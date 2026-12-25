@@ -44,6 +44,15 @@
    "kind": "ignored",
    "why": "the check stays, its trips do not count for now: +5.1% in 1837 on 1.2.d15",
    "ruled": "the user, 2026-12-22: \"Restore the 1836 check, but ignore it tripping for now.\" (BALANCE_FRAMEWORK 10.170 item 3)"
+  },
+  {
+   "id": "S6",
+   "measure": "(b)",
+   "item": "Russian Market|fine_art",
+   "kind": "accepted",
+   "limit": 0.7,
+   "why": "Russia's fine art, 1836-45: short in 0.2-0.7 of the readings on 1.2.d18 (n = 9) against vanilla's 0-0.3; 0.82% of the market's buy-order value, about 4,800 pounds a week at base prices. FINDINGS F376",
+   "ruled": "2026-12-25, the user: \"Yes on all\" (BALANCE_FRAMEWORK 10.177 item 3)"
   }
  ]
 }

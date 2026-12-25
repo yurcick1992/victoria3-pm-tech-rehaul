@@ -395,7 +395,7 @@ function evaluate(arm, ref, applyRulings = false) {
     if (ONLY && !ONLY.includes(m.id)) continue;
     if (m.special === 'errors') { out.push(...errorRows(m, arm, ref)); continue; }
     if (m.special === 'dams') { out.push(...damRows(m, arm)); continue; }
-    if (m.special === 'formed') { out.push(...formedRows(m, arm, ref)); continue; }
+    if (m.special === 'formed') { out.push(...formedRows(m, arm, ref, ruled)); continue; }
     if (m.run) { const j = judge(m.rule === 'ratio1' ? { ...m, rule: 'ratio' } : m, arm.map(m.run), ref.map(m.run)); out.push({ m, item: null, years: { all: j }, bad: !!j.bad }); continue; }
     if (m.rule === 'absent') {
       for (const Y of m.years) {
@@ -467,9 +467,11 @@ function damRows(m, arm) {
   return tot || SHOW_ALL ? [{ m, item: runs.map(([r, n]) => r.split('/')[1] + ' ' + n).join(', '), years: { run: { am: tot, rm: 0, rmin: 0, rmax: 0, bad: tot > 0 } }, bad: tot > 0 }] : [];
 }
 // H44: in how many runs each unification formed; tripped when the share is UNDER its line. An arm under `minRuns` is printed, never judged
-function formedRows(m, arm, ref) {
+// An 'accept' ruling (2026-12-25, A7) names the accepted SHARE of the runs: the item trips again only under it
+function formedRows(m, arm, ref, ruled) {
   const n = (ps, tag) => ps.filter(p => Object.values(p.years).some(y => tag in y.tags)).length;
-  return Object.entries(m.items).map(([item, [tag, lo]]) => { const a = n(arm, tag), bad = arm.length >= m.minRuns && a / arm.length < lo;
+  return Object.entries(m.items).map(([item, [tag, lo]]) => { const a = n(arm, tag), acc = ruled(m, item); let bad = arm.length >= m.minRuns && a / arm.length < lo;
+    if (bad && acc?.outcome === 'accept' && a / arm.length >= acc.ratio) { bad = false; RULED_USED.set(acc.id, `${m.id} ${item}: accepted to ${acc.ratio * 100}% of the runs (formed in ${a} of ${arm.length})`); }
     return { m, item, years: { century: { formed: a, of: arm.length, refFormed: n(ref, tag), refOf: ref.length, lo, judged: arm.length >= m.minRuns, bad } }, bad }; }).filter(r => r.bad || SHOW_ALL);
 }
 function show(rows, label) {
