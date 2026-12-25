@@ -45,6 +45,15 @@
    "ruled": "2026-12-20, the user: \"re-reference\" (BALANCE_FRAMEWORK 10.168)"
   },
   {
+   "id": "R6",
+   "metric": "H11",
+   "item": "building_cossack_host",
+   "outcome": "rereference",
+   "ref": "20261224_090941_g1153-1.2.d18-n4,20261224_203141_g1153-1.2.d18-plus6",
+   "reason": "Cossack hosts cannot be built, downsized or change owner; they go only when the owner disbands them (the AI strategy scores 10 a state when incorporated; an East Slavic country halves it and quarters it again under a monarchy or the internal colonisation law, the halving skipped under a council republic; vanilla text, Kuromi 8.1 identical) or when a revolt takes their state. On 1.2.d18 they vanish in three runs of nine: run 4 (presidential republic 1897, internal colonisation dropped 1902: 170 -> 46 by 1916), plus6 run 3 (council republic 1919: 212 -> 0 over 1919-22), plus6 run 5 (Russian Peasant Republic wins a civil war in 1887: 6 left by 1892). Vanilla 1.15.3 Russia keeps internal colonisation in all eight runs; its hosts end at 125-401. A political outcome of the mod's poorer, more strained Russia (not established). Re-referenced in principle; the reference is 1.2.d18's own runs for now and is to be widened, and the item assessed, once much more data is collected.",
+   "ruled": "2026-12-25, the user: \"re-reference in principle (although actual assessment probably needs to be deferred until much more data is collected)\""
+  },
+  {
    "id": "A1",
    "metric": "H15",
    "item": null,
