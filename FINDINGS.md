@@ -522,6 +522,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; the three levers not taken (§10.176, 2026-12-24: left as it is, a known issue) |
 | F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; ruled 2026-12-24 (§10.176): left as it is, a known issue; the costs are small against the benefit (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; addendum: warship crews are booked as war casualties and supply-ship crews are not, crews lost at sea are 0.31% of Britain's war casualties (vanilla 1.68%), so no noticeable effect on war support |
 | F376 | `1.2.d18` (Kuromi's AI 8.1, the canon) at five centuries: world GDP 0.95× vanilla 1.15.3 on the median, runs 0.91 / 0.95 / 1.27 / 1.12 / 0.67, as wide as `1.2.d16`'s; none past the barrier, no hoard; U\* of the world 66.1% in 1913, 49.5% at the end; industry prices 0.83 of 1900; tier-1 workers still rising; loss 8.88 (`1.2.d16` 12.42); no troop ships after 1850; slavery lasts in the USA in four runs of five (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4` and run 1 of `20261224_203141_g1153-1.2.d18-plus6`) | in force at n = 5, interim: five more runs playing; the trips proposed (Russian fine art 1836–45 accept, troop ships accept, Italy at n = 10) not ruled |
+| F377 | `1.2.d18` without any DLC (every installed one disabled) loads and plays 1836 → 1841: 56 lines in `error.log`, every class also in vanilla's own runs, none naming a file of ours or Kuromi's (2026-12-25; session `20261225_131535_no-dlc-1.2.d18`, n = 1) | in force; a load test, never economy data |
 
 ---
 
@@ -31510,3 +31511,18 @@ its geography is vanilla's (the mainland, Alaska, Panama and three West African 
 Whether the missing troop ships cost the AI any overseas war (invasions are not logged). What runs 6–10 will read.
 
 Scripts: the ledger fill (`tools/testbed/ledger/out_d18_n5/`); the map, slavery and technology readings from working scripts in the session scratchpad.
+
+## F377 — THE NO-DLC LOAD TEST OF MOD 1.2: `1.2.d18` WITHOUT ANY DLC LOADS, PLAYS 1836 → 1841 AND ADDS NO ERROR OF ITS OWN (2026-12-25; session `20261225_131535_no-dlc-1.2.d18`, n = 1)
+
+**Why.** BALANCE_FRAMEWORK §10.177 item 4 (the user: *"Yes on all"*): the last load without DLC was F250's, on the 1.0 canon and game 1.13.11,
+before the tiered deposits and Kuromi's files. The build checks DLC gates only by comparing files (`check_dlc_gates.mjs`).
+
+**Arm.** `{kind: config, config: config/mod_config.1.2.d18.json}`, a debug build with telemetry from commit `5427a938` (the deposits' translated
+names and the Pumping Engines description included), game 1.15.3, `no_dlc: true`. One arm: no vanilla run beside it.
+
+**Result.** The run reached 1841.1.1 with no crash and no resume; `dlc_mounted` is empty and `no_dlc_verified` true; our init marker is in
+`debug.log`. `error.log` holds 56 lines. Every class of them, by text with numbers masked, is also in F250's vanilla no-DLC run or in vanilla
+1.15.3's eight (`20261207_120618_g1153-vanilla8`). No line names a `zzz_pm_rehaul` file, a `pmr_` key or a `kai_` file. The one line that names
+a DLC is `Data error in loc string 'MISSING_DLC_ENTRY'`, in vanilla's runs too.
+
+**What it does NOT say.** Anything about DLC content after 1841, or about a player's clicks: an observer run opens no window. n = 1.
