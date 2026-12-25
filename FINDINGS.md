@@ -521,8 +521,9 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F373 | The syntax probe of `1.2.d18` (Kuromi's AI 8.1 merged, the banana fix): it loads and plays to 1841 with no error class of ours; the one class F352 lacks (an invalid market link in vanilla's Corn Laws, trade-route and no-tariffs scripts) is in every vanilla 1.15.3 run (2026-12-24; session `20261224_085825_g1153-1.2.d18-probe`, n = 1) | in force; a probe, never economy data |
 | F374 | why the leaders, Britain above all, keep very obsolete warships (H07): the AI scraps them only while a ship category holds over half of what it wants, and Britain holds 25% since Kuromi's merge (51% before, vanilla 41%); his supply-ship target (40–83 × the navy, vanilla 20 ×) keeps 75% of ship construction off warships; ten years on, 85% of Britain's very obsolete ships still serve (19% before, vanilla 39%); the earlier books' low share is also their late naval technology | in force; the cause of the low fill likely, not tested alone; the three levers not taken (§10.176, 2026-12-24: left as it is, a known issue) |
 | F375 | what Britain's very obsolete warships cost and bring since Kuromi's merge (no new run; 121 saves, 2,680 naval battles): about £87k a week (1.2% of government spending), 9% of shipyard capacity, no sailors' wages (the sailors are hired for the navy the AI wants), 22,700 crew lost in 36 war-years against 1.24M on supply ships; they hold 66% of Britain's naval power projection and an estimated 15% of its prestige, and sank 15% of the enemy supply ships Britain sank; Britain keeps about as many as in vanilla (172 against 152), beside far fewer modern ships | in force; ruled 2026-12-24 (§10.176): left as it is, a known issue; the costs are small against the benefit (money on its 1% line as in vanilla, fleets 13% slower); casualties rest on the wars alive in the saves; addendum: warship crews are booked as war casualties and supply-ship crews are not, crews lost at sea are 0.31% of Britain's war casualties (vanilla 1.68%), so no noticeable effect on war support |
-| F376 | `1.2.d18` (Kuromi's AI 8.1, the canon) at five centuries: world GDP 0.95× vanilla 1.15.3 on the median, runs 0.91 / 0.95 / 1.27 / 1.12 / 0.67, as wide as `1.2.d16`'s; none past the barrier, no hoard; U\* of the world 66.1% in 1913, 49.5% at the end; industry prices 0.83 of 1900; tier-1 workers still rising; loss 8.88 (`1.2.d16` 12.42); no troop ships after 1850; slavery lasts in the USA in four runs of five (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4` and run 1 of `20261224_203141_g1153-1.2.d18-plus6`) | in force at n = 5, interim: five more runs playing; the trips proposed (Russian fine art 1836–45 accept, troop ships accept, Italy at n = 10) not ruled |
+| F376 | `1.2.d18` (Kuromi's AI 8.1, the canon) at five centuries: world GDP 0.95× vanilla 1.15.3 on the median, runs 0.91 / 0.95 / 1.27 / 1.12 / 0.67, as wide as `1.2.d16`'s; none past the barrier, no hoard; U\* of the world 66.1% in 1913, 49.5% at the end; industry prices 0.83 of 1900; tier-1 workers still rising; loss 8.88 (`1.2.d16` 12.42); no troop ships after 1850; slavery lasts in the USA in four runs of five (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4` and run 1 of `20261224_203141_g1153-1.2.d18-plus6`) | completed by F378 (n = 10); the three trips accepted 2026-12-25 (§10.177: A6, A7, S6) |
 | F377 | `1.2.d18` without any DLC (every installed one disabled) loads and plays 1836 → 1841: 56 lines in `error.log`, every class also in vanilla's own runs, none naming a file of ours or Kuromi's (2026-12-25; session `20261225_131535_no-dlc-1.2.d18`, n = 1) | in force; a load test, never economy data |
+| F378 | `1.2.d18` (the canon, the book of mod 1.2.0) at ten centuries: world GDP 0.98× vanilla 1.15.3 on the median, runs 0.67–1.33; none past the barrier, no hoard (the world's pools 0.05 of GDP against vanilla's 0.40); U\* of the world 65.2% in 1913, 47.7% at the end; industry prices 0.83 of 1900; tier-1 workers 3.1M → 4.9M; loss 8.74; goal tiers 2 and 3 clean after the rulings (A5–A7, S6, X5–X8, R6) (2026-12-25; sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`) | in force; completes F376 |
 
 ---
 
@@ -31526,3 +31527,77 @@ names and the Pumping Engines description included), game 1.15.3, `no_dlc: true`
 a DLC is `Data error in loc string 'MISSING_DLC_ENTRY'`, in vanilla's runs too.
 
 **What it does NOT say.** Anything about DLC content after 1841, or about a player's clicks: an observer run opens no window. n = 1.
+
+## F378 — `1.2.d18` AT TEN CENTURIES: WORLD GDP 0.98×, ON THE AIM; NONE PAST THE BARRIER; NO HOARD, THE WORLD'S POOLS NEAR 5% OF GDP ALL CENTURY AGAINST VANILLA'S 40% AT THE END; THE OLD FACTORIES ARE NOT PUSHED OUT YET; GOAL TIERS 2 AND 3 CLEAN AFTER THE RULINGS (2026-12-25; sessions `20261224_090941_g1153-1.2.d18-n4`, runs 1–4, and `20261224_203141_g1153-1.2.d18-plus6`, runs 5–10)
+
+**What was measured.** Arm `{kind: config, config: config/mod_config.1.2.d18.json}` (sha256 `bcab08cd9291ab2a1990`, tree twin
+`097027ed1900e7c68a24`), the canon and the book of mod 1.2.0, a debug build with telemetry rebuilt from the same book before each run;
+game 1.15.3; ten runs 1836 → 1936, a fixed n: four in the first session, then six more on the user's word (2026-12-24: "plan for 6 more
+(5th through 10th), and if no interruption comes, go through with the whole batch"). All ten usable, no crash, no resume. Reference:
+vanilla 1.15.3's eight centuries (`20261207_120618_g1153-vanilla8`), played on 2026-12-07 on their own, so play time is directional. It
+completes F376 (the first five runs).
+
+**The register** (`criteria.mjs --consensus all`; none past the barrier, so it is the median of all ten):
+
+| run | world GDP ÷ vanilla | worst ten-year pool ÷ GDP | loss |
+|---|---|---|---|
+| 1 | 0.91 | 0.08 (GBR 1869–78) | 12.17 |
+| 2 | 0.95 | 0.17 (UNL 1911–20) | 14.31 |
+| 3 | 1.27 | 0.31 (USA 1916–25) | 12.75 |
+| 4 | 1.12 | 0.08 (GBR 1868–77) | 14.21 |
+| 5 | 0.67 | 0.07 (GBR 1902–11) | 15.92 |
+| 6 | 0.87 | 0.08 (USA 1927–36) | 14.51 |
+| 7 | 1.01 | 0.08 (GBR 1913–22) | 9.12 |
+| 8 | 1.33 | 0.55 (USA 1927–36) | 13.04 |
+| 9 | 1.17 | 0.10 (GBR 1867–76) | 12.94 |
+| 10 | 0.94 | 0.07 (UNL 1927–36) | 10.93 |
+
+| line | 1.2.d18, n = 10 | vanilla 1.15.3 | aim |
+|---|---|---|---|
+| world GDP ÷ vanilla, 1932–36 | 0.98× (runs 0.67–1.33) | its runs 0.85–1.15 | 0.90–1.00 |
+| world GDP by decade ÷ vanilla | 1846 0.98 · 1866 0.88 · 1886 0.84 · 1906 0.78 · 1916 0.82 · 1926 0.92 · 1936 1.00 | — | 1886 inside 0.79–1.01 |
+| U\* the world, 1913 · the end | 65.2% · 47.7% | 53.2% · 36.6% | 60% · 50% |
+| U\* the USA | 22.5% · 2.4% | 28.4% · 2.1% | 25% · 15% |
+| U\* Britain | 26.6% · 5.2% | 15.5% · 2.0% | 10% · 5% |
+| U\* Germany (or Prussia) | 55.8% · 30.2% | 50.4% · 10.5% | 20% · 20% |
+| members above 0.5 GDP, 1935–36 · hoard above half GDP | 0 · 0.000 | 1.0 · 0.25 | as few as possible · 0 |
+| pool ÷ GDP, world · shortlist | 0.05 · 0.05 | 0.40 · 0.64 | a reading |
+| industry prices 1935 ÷ 1900 | 0.83 | 0.94 | ≤ 0.75 |
+| T3 ÷ (T0 + T1 + T2), shortlist | 0.29 (22.5% of tiered workers) | — | the more the better |
+| old plants kept (backward industries in-market) | 113.7%, rising (+14% over a decade) | +26% | < 100%, shrinking |
+| **loss** | **8.74** (1.2.d16: 12.42; F376 at n = 5: 8.88) | — | — |
+
+Under 5% U\* for good: Britain in 6 runs of 10 (median 1932, 1921–34; vanilla 7 of 8, 1922); the USA in 7 (1930; vanilla 7 of 8, 1925);
+Germany in 4 (1930; vanilla 4 of 8, 1925).
+
+**The other readings.** Tier-1 workers, world: 3.1M (1900) → 3.3 → 3.8 → 4.8 → 4.9M (1935), still rising though slower after 1930. Tier-0
+workers on the shortlist in 1935 are 0.69 of their 1900s level, falling. New plants below their owner's best tier: 26.9%. A tier-3 plant
+repays its construction in 8.4 years at realised prices; tier-0 crafts 59 and factories 47. Misplaced capital, 1926–36: 27% (21–34% by
+decade). Construction delivered 1880–1935: 1.03× vanilla's. Auto-downsizing: 4,155k construction points and 28.2M jobs a run against
+vanilla's 7,263k and 70.2M (0.57× and 0.40×). Red flags: 261.5 problem market-years against 159.5, paper in Japan and Russia first, as on
+1.2.d16 (290). Britain holds 169 technologies against 168 (military 54 against 54). Play time ×1.02 (directional).
+
+**Goal tiers 2 and 3** (`start_fidelity.mjs`, `health.mjs`, both at n = 10): clean once the rulings are applied. The 1836 start trips only
+on fine art in the Russian market 1836–45 (short in 0.2–0.7 of the readings against vanilla's 0.0–0.3), accepted as S6 (§10.177).
+Build health trips only on the troop ships (none in any run, vanilla 245 in 1906) and Italy (3 of 10 runs), accepted as A6 and A7
+(§10.177). Ruled while the runs played: synthetics plants accepted at 0.01× (A5); the weekly secessions of Haiti (run 4), Bolivia (run 6),
+Bavaria and Ashanti (run 7) counted as one event each (X5–X8); Cossack hosts re-referenced in principle to this book's own runs, the
+assessment deferred until much more data is collected (R6). Two items trip in single runs and not on the median: universities at about
+half of vanilla's levels in 1846–86 in every 1.2 book read back to 1.2.d6 (245–335 levels in 1856 against vanilla's 489–530), and sulfur
+output at 0.2–0.3× vanilla's in the middle decades; neither is ruled.
+
+**The map** (working scripts over the save summaries): Germany forms in seven runs of ten, Italy and Scandinavia in three each; the
+Company's India is gone by the end in five; China breaks up in six. Slavery lasts in the USA to the end in six runs of ten (banned by 1913
+in two, vanilla six of eight); slaves are outside U\*.
+
+**The reports.** The ledger: claude.ai/artifact/YDvKt4LKyRphWWHTjBQkXY (copied as the plus6 session's `REPORT.html`). Six year-by-year
+charts with a median / individual-runs switch (world GDP; U\* of Britain and the USA; the pool ÷ GDP of Britain, the USA and the world):
+claude.ai/artifact/HqW9sBNbCY8h5SZorYMfG1 (copied as `CHARTS_six_medians.html`). The scheduler's build `mod_sched_d18` was gone when the
+ledger was filled; auto-downsizing was read on `mod/`, the 1.2.d18 debug build of 2026-12-24 09:00 every run was rebuilt from.
+
+**Confidence.** n = 10 against 8. The world-GDP median is on the aim, but single runs end anywhere from 0.67 to 1.33×, so one game says
+little about the next. The hoard's absence holds in every run. The old-plant reading is directional: the backward industries' gain is a
+median over 173 cases.
+
+**What it does NOT say.** Anything about a player's economy (observer runs). Why the runs scatter: the hot runs (3, 8, 9) and the cold one
+(5) were not traced. Whether the universities' early shortfall matters. Play time against a same-days vanilla.
