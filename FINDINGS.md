@@ -524,6 +524,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F376 | `1.2.d18` (Kuromi's AI 8.1, the canon) at five centuries: world GDP 0.95× vanilla 1.15.3 on the median, runs 0.91 / 0.95 / 1.27 / 1.12 / 0.67, as wide as `1.2.d16`'s; none past the barrier, no hoard; U\* of the world 66.1% in 1913, 49.5% at the end; industry prices 0.83 of 1900; tier-1 workers still rising; loss 8.88 (`1.2.d16` 12.42); no troop ships after 1850; slavery lasts in the USA in four runs of five (2026-12-24; sessions `20261224_090941_g1153-1.2.d18-n4` and run 1 of `20261224_203141_g1153-1.2.d18-plus6`) | completed by F378 (n = 10); the three trips accepted 2026-12-25 (§10.177: A6, A7, S6) |
 | F377 | `1.2.d18` without any DLC (every installed one disabled) loads and plays 1836 → 1841: 56 lines in `error.log`, every class also in vanilla's own runs, none naming a file of ours or Kuromi's (2026-12-25; session `20261225_131535_no-dlc-1.2.d18`, n = 1) | in force; a load test, never economy data |
 | F378 | `1.2.d18` (the canon, the book of mod 1.2.0) at ten centuries: world GDP 0.98× vanilla 1.15.3 on the median, runs 0.67–1.33; none past the barrier, no hoard (the world's pools 0.05 of GDP against vanilla's 0.40); U\* of the world 65.2% in 1913, 47.7% at the end; industry prices 0.83 of 1900; tier-1 workers 3.1M → 4.9M; loss 8.74; goal tiers 2 and 3 clean after the rulings (A5–A7, S6, X5–X8, R6) (2026-12-25; sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`) | in force; completes F376 |
+| F379 | Why the extra buildings of `1.2.d18` cost no play time: in 1936 its world has vanilla's number of building records (16,556 against 16,550) and 0.90× its live pop objects (0.88–0.91× from 1870), because fewer people work in buildings; the tier split adds 823 manufacturing and 890 deposit records, the rest of the world has about 1,600 fewer; an old rung holds 3.4–5.2 pop objects a record against 9 on t2 and t3; at the same pop-object count the mod is 7.9% dearer per in-game year, play time ×1.018 (2026-12-26; no new run, F378's ten centuries against vanilla 1.15.3's eight and their 1936 saves) | in force; play time directional (other days) |
 
 ---
 
@@ -31601,3 +31602,72 @@ median over 173 cases.
 
 **What it does NOT say.** Anything about a player's economy (observer runs). Why the runs scatter: the hot runs (3, 8, 9) and the cold one
 (5) were not traced. Whether the universities' early shortfall matters. Play time against a same-days vanilla.
+
+## F379 — WHY THE EXTRA BUILDINGS OF `1.2.d18` COST NO PLAY TIME: ITS WORLD HAS VANILLA'S NUMBER OF BUILDING RECORDS AND 0.90× ITS POP OBJECTS, BECAUSE FEWER PEOPLE WORK IN BUILDINGS; PER POP OBJECT THE MOD IS ABOUT 8% DEARER (2026-12-26; no new run; F378's ten centuries against vanilla 1.15.3's eight, and their kept 1936 saves)
+
+**The question** (the user, from a public thread): pops are known to be the expensive part of the tick, and more building types should
+mean more pops. Why is the mod not noticeably slower? The user's suspicion: few pops are left in the low-tech plants.
+
+**Arms, n, source.** `1.2.d18` (sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`, n = 10) against
+vanilla 1.15.3 (`20261207_120618_g1153-vanilla8`, n = 8), played on other days, so every play-time figure is directional. World sizes from
+the yearly save summaries (medians); play time from `report_perf.mjs`; pop objects by workplace from a working script over the kept 1936
+saves (ten of the mod's, six of vanilla's): each live pop record's `workplace` resolved to its building's type and the rung's tier
+(a merged rung counts with its host building).
+
+**1. The mod's world is not larger in what the engine steps.** Medians, mod / vanilla:
+
+| year | live pop objects | building records (state × type) | building levels | world GDP |
+|---|---|---|---|---|
+| 1837 | 30,134 / 28,120 (1.07×) | 7,945 / 7,438 (1.07×) | 1.08× | 1.05× |
+| 1850 | 46,555 / 48,748 (0.96×) | 9,011 / 8,982 (1.00×) | 1.06× | 0.94× |
+| 1870 | 51,777 / 56,922 (0.91×) | 9,972 / 10,193 (0.98×) | 1.02× | 0.86× |
+| 1900 | 71,973 / 80,954 (0.89×) | 11,887 / 12,466 (0.95×) | 0.94× | 0.84× |
+| 1920 | 89,694 / 101,812 (0.88×) | 13,982 / 14,394 (0.97×) | 0.88× | 0.86× |
+| 1936 | 115,057 / 127,399 (0.90×) | 16,549 / 16,547 (1.00×) | 0.87× | 1.02× |
+
+Only the 1836 start is larger (the craft seeding and the 1836 deposit pairs: +7% records and pop objects).
+
+**2. Where the records and the pop objects are, 1936** (medians; records / live pop objects / workforce in millions):
+
+| workplace | mod | vanilla |
+|---|---|---|
+| manufacturing (the 17 industries) | 3,898 / 21,343 / 39.8 | 3,075 / 25,293 / 61.9 |
+| — crafts (t0) | 1,571 / 5,211 / 3.5 | |
+| — t0 factories | 478 / 2,416 / 2.4 | |
+| — t1 | 734 / 4,748 / 10.2 | |
+| — t2 | 905 / 7,512 / 18.7 | |
+| — t3 | 225 / 1,603 / 2.9 | |
+| deposits (mines, gold, fishing, whaling, oil) | 2,126 / 18,222 / 45.3 | 1,235 / 12,210 / 39.1 |
+| agriculture, plantations, logging, rubber | 2,478 / 17,066 / 99.1 | 3,092 / 23,442 / 110.0 |
+| urban centres | 687 / 9,046 / 56.9 | 747 / 11,431 / 71.0 |
+| railways, ports, power, dams, trade centres, shipyards | 1,678 / 10,411 / 8.4 | 2,035 / 12,590 / 13.0 |
+| government and monuments | 1,617 / 7,679 / 11.2 | 1,896 / 8,462 / 10.5 |
+| military | 1,565 / 6,263 / 7.7 | 1,664 / 6,521 / 8.2 |
+| manor houses, financial districts, companies | 1,717 / 6,788 / 6.3 | 1,927 / 7,595 / 7.1 |
+| subsistence | 815 / 5,116 / 166.0 | 789 / 4,910 / 140.1 |
+| no workplace | — / 13,887 / 65.5 | — / 14,231 / 50.2 |
+| all | 16,556 / 115,057 / 505.2 | 16,550 / 127,396 / 510.6 |
+
+- The tier split does add records: +823 in manufacturing (+27%) and +890 in deposits (+72%). The rest of the world has about 1,600 fewer,
+  agriculture 614 of them, because fewer people work in buildings: 166M in subsistence against 140M, 65.5M with no workplace against 50.2M.
+- Pop objects: the deposits add 6,000. Manufacturing has 3,950 fewer than vanilla's on 27% more records, agriculture 6,400 fewer, urban
+  centres 2,400, infrastructure 2,200.
+- A pop object is a profession × culture × religion in one building, so a building's count follows its professions and its headcount, and
+  a subsistence building holds a state's peasants in six objects.
+
+**3. The user's suspicion is part of it.** Live pop objects per staffed record: crafts 3.4 (two professions, 500 workers a level), t0
+factories 5.2, t1 6.8, t2 9.1, t3 8.9; vanilla's factories 8.4. The t0 rungs are 53% of the manufacturing records, 36% of its pop objects
+and 15% of its workers (5.9M of 39.8M). They are not empty: 31 of 2,049 t0 records have no worker. So an old plant costs fewer pop objects
+than a modern one, but the larger term is item 2's: the mod's economy employs fewer people in buildings.
+
+**4. Per unit the mod is dearer; the smaller world pays for it.** Play time 168.8 minutes a century against 165.8 (×1.018). At the same
+live pop-object count the mod takes +7.9% seconds per in-game year (+1–4% up to 67k pop objects, +7–23% above; 14 of 14 bins overlap), on
+a world of 0.90× the pop objects and 0.87× the building levels. Tick cost follows pop objects and the size of the economy; the count of
+building records adds nothing beyond them (F120).
+
+**Confidence.** The world sizes are medians of 10 against 8 and hold in every decade from 1870. The split by workplace is one year (1936).
+The play-time figures compare runs played 17 days apart; the alternating batches of mod 1.1 read ×1.04–1.09.
+
+**What it does NOT say.** What the +8% per unit is made of (our scripts, Kuromi's AI, more building types for the AI to rank, more goods
+flows): not separated. Anything about a player's game: a player who industrialises harder than the AI gets the larger world and the
+per-unit cost together. Whether the engine's cost per pop object differs between a craft's small pops and a factory's.
