@@ -1,0 +1,54 @@
+[h1]1.2.0 (for Victoria 3 1.15.3)[/h1]
+[i]Unlike all my other public communication, this changelog is AI-generated (by Claude, from the mod's repository and design record).[/i]
+Every change is against vanilla Victoria 3 1.15.3. Known issues are in the discussions.
+The full changelog is on the [url=https://forum.paradoxplaza.com/forum/threads/mod-no-free-upgrades-an-industrial-realism-overhaul.1947073/]Paradox forum[/url].
+[h2]Features[/h2]
+[list]
+[*][b]Factories: a building for every technology step[/b]
+[list]
+[*]Seventeen industries (food, textiles, furniture, glass, tools, paper, fertilizer, explosives, steel, motors, automobiles, arms, artillery, munitions, synthetics, electrics, arts academy) no longer modernise by switching their main production method.
+[*]Each main method is now its own building, called a rung, with vanilla's name, staffing and icon: 57 rungs in 51 buildings, up to four per industry, from tier 0 (what remained of the 18th century) to tier 3 (the best of the 1930s).
+[*]To modernise, you build the newer plant. An old plant is never forbidden or penalised: it loses its market when newer rungs push its output price down relative to wages.
+[*]One tier up makes 2.35× the output from up to 1.64× the inputs at 1.9× the cost. A tier-1 rung makes its vanilla method's output, mostly from 20–32% more inputs, and costs 2.1× vanilla's building.
+[*]Motors gain a rung, Compound Engines, at tier 1; Electric and Diesel Engines need a quarter of vanilla's electricity and oil for their output, and more steel and copper.
+[*]Tier 0 and 1 Artillery Foundries can switch to bronze guns without construction.
+[*]The technology of a main method unlocks its rung. Companies can build every rung except the crafts.
+[/list]
+[*][b]Mines, fishing, whaling and oil[/b]: each main method is its own building with its own slots (doubled in total, oil 1.5×), named after the ground it reaches: Shallow, Pumped, Deep, Deep-Level. Output per level is the same from tier 1 on; mines cost 400, 400, 520, 676 points, oil wells 275. Newer rungs open new ground, so old ones stay useful.
+[*][b]Artisan crafts[/b]: the first rung of food, textiles, furniture, glass, tools and paper. A level employs 500 (30% shopkeepers, 70% laborers), costs 66 points, makes 60% of its vanilla method's output per worker and has no economy of scale. Clothes, furniture and glass crafts can turn part, later all, of their output into luxuries.
+[*][b]Merged methods[/b]: six steps that were historically cheap retrofits are a second main method of the building below, switched without construction: Baking Powder, Electric Sewing Machines, Paper Bleaching, Improved Fertilizers, Electric Arc Process and the new Spray Finishing.
+[*][b]New technologies[/b]: Spray Finishing, Continuous Web Processing and Catalytic Synthesis (tech era 5).
+[*][b]Secondary and automation methods[/b]: secondary lines grow with the tier; factory power methods buy engines instead of tools; most automation needs 25–75% fewer goods.
+[*][b]Farms and plantations[/b]: farms, ranches and vineyards cost 480 points, plantations 550, logging and rubber 275 (vanilla 200). Fertilizers, Automatic Irrigation, Mechanized Slaughterhouses and Electric Saw Mills need their technology known anywhere in the world. Irrigation burns coal, later oil.
+[*][b]Electricity[/b]: Electric Streetlights burn 0.5 coal and make 1 electricity and 10 services instead of consuming 3 electricity, and need fewer laborers. Power Plants cost 1,600 points (400).
+[*][b]Hydroelectric dams[/b]: 122 historical projects as four buildings of 300 or 600 electricity a level, 4,800–9,000 points. A site is surveyed first, by a decision that costs bureaucracy for 12–36 months; a survey opens it to the owner's family of countries, or to the outside investor who paid for it. Eleven dams also improve farmland or change its traits.
+[*][b]Trade[/b]: a unit of trade capacity moves more of compact or valuable goods (£340–960 at base prices, instead of £200–300). The monopoly markup applies only above 99% of world exports.
+[/list]
+[h2]AI[/h2]
+[list]
+[*]Includes [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912]Kuromi's AI[/url] 8.1, with Kuromi's permission, adapted to the tiers. Do not run it beside this mod.
+[*]Picks production methods by profit, prefers newer rungs, builds more when its investment pool is large, and weighs profit twice as much when investing.
+[*]No subsidies for Tooling Workshops and Explosives Factories. Builds more shipyards, steam ports and dams.
+[*]AI companies take the newest rung for their industry charters.
+[/list]
+[h2]Balance[/h2]
+[list]
+[*]Vulcanization moved to tech era 4; Conveyors now leads to Compression Ignition; Pumpjacks, renamed Pumping Engines, needs Rotary Valve Engine instead of Dynamite.
+[*]Five hydro state traits lose their electricity bonus to the dams. Three Nile states start with an irrigation penalty; dams end it in two.
+[*]Every gold mine rung mints 500; a fully built deposit mints what vanilla's does.
+[*]Irrigated bananas make 55 fruit (40). Efficient Canning Practices makes 85 groceries (70). Arcades burn coal instead of electricity.
+[/list]
+[h2]Content and interface[/h2]
+[list]
+[*]1836 is vanilla's map with every building on its method's rung and each country's output kept. Starting technologies are vanilla's.
+[*]Vanilla script that names a tiered building counts all its rungs.
+[*]Buildings are named after their rung: "Tier 2. Glassworks (Crystal Glass)", "Tier 2. Deep Coal Mines". The canals and dam surveys share a journal group, Great Works.
+[/list]
+[h2]Modding[/h2]
+[list]
+[*]Replaces 190 vanilla files whole and common/history/buildings. Never unlocks DLC content. Source and design record are public (CC0 1.0; Kuromi's files excepted).
+[/list]
+[h2]Testing[/h2]
+[list]
+[*]Ten automated 1836–1936 campaigns on Victoria 3 1.15.3 against eight of vanilla; a century took about as long to play as vanilla's. Balance: see the known issues.
+[/list]

@@ -1,5 +1,100 @@
 # No Free Upgrades: An industrial realism overhaul — changelog
 
+## 1.2.0 (for Victoria 3 1.15.3)
+
+*Unlike all my other public communication, this changelog is AI-generated. Claude wrote it from the mod's repository and design record.*
+
+Mod 1.2.0 rebalances the whole economy for game 1.15, turns mines, fishing, whaling and oil into tiered buildings, gives research back to vanilla and merges Kuromi's AI. It is built on the same game version as 1.1.3. **Start a new campaign:** 1.2.0 sets up its 1836 map only at the start of a game, and campaigns begun on 1.1.3 are untested. Known issues are in `KNOWN_ISSUES.md`.
+
+Mines, fishing, whaling and oil
+
+* Each main production method of the Coal, Iron, Lead, Sulfur, Copper and Gold Mines, Fishing Wharves, Whaling Stations and Oil Rigs is now its own building, as the factories' methods already were: 32 buildings in all.
+* They are named after the ground they reach:
+  * mines: Shallow (tier 0), Pumped (1), Deep (2) and Deep-Level (3);
+  * Fishing Wharves: Inshore, Deep-Sea and Distant-Water; Whaling Stations: Shore, Deep-Sea and Modern;
+  * Oil Wells: Shallow (tier 1) and Deep (2).
+* Each rung has slots of its own in a state. In total a state has twice vanilla's slots (oil: one and a half times), split equally between the rungs.
+* A newer rung opens ground the older one cannot reach, so the two work side by side. From tier 1 on, a level's main output is the same on every rung (40 coal or ore, 60 oil); tier 0 makes about half. What rises is the cost: 400, 400, 520 and 676 points for mines, 200, 200 and 260 for fishing and whaling. Oil Wells cost 275 points (400 before).
+* Deep Mines run their pumps on engines and Deep-Level Mines on engines and oil, in place of some of the tools.
+* Deep-Sea Fishing Wharves and Whaling Stations can switch from clippers to steamers without construction.
+* Every Gold Mine rung mints 500 a level, so a fully built deposit mints what vanilla's does.
+* The 1836 map gives each country the mines and fleets that make vanilla's output.
+
+Factories
+
+* A rung one tier up now makes 2.35 times the output (1.1.3: 2.2), from the same step in inputs (1.64) and in cost (1.9).
+* Factories cost 2.1 times as much: a tier-1 rung 1,260 or 1,680 points (1.1.3: 600 or 800), tier 2 2,394 or 3,192, tier 3 4,549 or 6,065. Arts Academies cost 442 to 3,032.
+* Tier-0 and tier-1 rungs of textiles, furniture, glass, tools, motors, arms, artillery and munitions need 10% more inputs, so that old plants give way sooner. Fertilizer Plants need 17% fewer inputs and Paper Mills 8% fewer, on every tier.
+* Motor Industries have a new Tier 1 rung, Compound Engines (60 engines from 49.5 steel a level), unlocked by Pumping Engines. Steam Engines moved to Tier 0.
+* Electric and Diesel Engines need a quarter of the electricity and oil they would otherwise use, and more steel (and copper) instead: an engine's energy is paid where the engine runs, not where it is made.
+
+Crafts and secondary methods
+
+* A craft level costs 66 points (6).
+* Crafts now have secondary lines: Bakeries can make liquor (Pot Stills), Handsewn Clothes luxury clothes, Handcrafted Furniture luxury furniture and Forest Glass porcelain. The last three first turn a half (porcelain: a third) of their output into the luxury good and, with Mechanized Workshops, all of it.
+* Secondary lines such as Craftsman Sewing, Luxury Furniture, Ceramics or Tank Production now grow with the rung's tier, and their names show it ("Ceramics (Tier 2)"). In 1.1.3 every rung made the same amount.
+* Factory power methods (Water-tube Boiler, Rotary Valve Engine, Assembly Lines) buy engines instead of tools, except in Motor Industries.
+* Automation needs fewer goods, by type:
+  * three quarters: farm tools, threshers, tractors and fences;
+  * half: the textile looms, Automated Bakery, Automatic Bottle Blowers, refrigerated storage and rail cars, Flash Freezing, Rail Log Carts, Rail Transportation in mines and plantations, tanker cars;
+  * a quarter: Assembly Lines, chainsaws, and the steam donkey, water-tube boiler and rotary valve engine.
+
+Farms, plantations and logging
+
+* Farms, Livestock Ranches and Vineyards cost 480 points, plantations 550, Logging Camps and Rubber Plantations 275 (200 before).
+* Fertilizers, Chemical Fertilizers, Automatic Irrigation, Mechanized Slaughterhouses and Electric Saw Mills need their technology to be known anywhere in the world, not in the country that uses them.
+* Automatic Irrigation also burns coal. The new Diesel Pump Irrigation (Compression Ignition) makes the same output with half the engines and less fuel.
+* Irrigated Banana Plantations make 55 fruit a level (40). In vanilla, irrigation never paid for them.
+
+Cities
+
+* Gas Streetlights burn 0.1 coal (2) and save 250 laborers. Electric Streetlights burn 0.5 coal (2), still make 1 electricity, and need 50 engineers (250) and 500 fewer laborers.
+* Arcades burn 1 coal instead of 1 electricity.
+
+Research
+
+* Research is vanilla's again. Removed: the 113 research journal entries, the cut to base innovation, the innovation cap and universities, and the cut to six flat research bonuses.
+* Kept: the three new technologies, Vulcanization in tech era 4, and Conveyors as a prerequisite of Compression Ignition.
+* Pumpjacks is now called Pumping Engines and needs Rotary Valve Engine instead of Dynamite.
+
+AI
+
+* Merged [Kuromi's AI](https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912) 8.1, with Kuromi's permission. It changes how the AI handles diplomacy, wars, laws, politics, spending and the navy. Where it and the mod's tiers disagree, the tiers win. Do not run it beside this mod.
+* The AI chooses production methods by profit alone, no longer for the value they produce or the jobs they create or cut.
+* The AI builds more when its investment pool is large, not only when the pool's income is.
+* Investors weigh a building's expected profit twice as much, and its industrial goods half as much.
+* The AI's desire to build a factory rung is now 200, 500, 2,420 and 5,856 for tiers 0 to 3 (1,000, 1,000, 3,000 and 5,000); a building with two main methods has its own figure. Plantations, Logging Camps, Fishing Wharves and Oil Wells have 2,500 (1,000), Shallow Mines 500.
+* AI companies take the newest rung for their industry charters, and companies of a single industry renew the charter when a better rung is unlocked. In 1.1.3 they took the oldest and kept it.
+* The AI prefers the Wooden and Steel Passenger Carriages.
+* Gone with the research rework: the extra weight for finishing technologies and for schools, and game 1.13's research weights on six technologies.
+
+Fixes (these issues were also in 1.1.3)
+
+* Valencia no longer starts with too many Pulp Pressing levels, and New York's extra Bakeries of 1836 no longer depend on a DLC.
+* No building consumes a good it makes. Before, urban centres could buy their own electricity and engine works their own engines, which misled the AI's profit forecasts.
+
+Interface
+
+* The research entries' journal group is gone, so the journal no longer needs a long scroll.
+* The new mines, wharves and wells have names in every language of the game.
+
+Modding
+
+* The mod now replaces 190 vanilla files whole (1.1.3: 164). The list is in the repository's README.
+* The keys of vanilla's mines, wharves, stations and rigs belong to their first rungs.
+
+Not yet in 1.2.0
+
+* Buildings that run only on electricity can still be built without it (see the known issues).
+* The map visualisation of the State Assets mod is planned to become part of this one in 1.2.1.
+* The dams' texts are still in English in every language.
+
+Testing and balance
+
+* On Victoria 3 1.15.3, mod 1.2.0 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) against eight of vanilla.
+* World GDP ended the 1930s at 0.98 times vanilla's, from 0.67 to 1.33 by campaign; the mod aims for 0.90 to 1.00. No leading economy piled up capital as in 1.1.3.
+* Unemployed and peasants were 48% of the world's workforce at the end (the aim is 50%; for reference, vanilla: 37%). What misses its aim is in the known issues.
+
 ## 1.1.3 (for Victoria 3 1.15.3)
 
 *Unlike all my other public communication, this changelog is AI-generated. Claude wrote it from the mod's repository and design record.*

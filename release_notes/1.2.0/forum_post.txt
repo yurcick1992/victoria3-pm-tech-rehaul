@@ -1,0 +1,468 @@
+[B]Disclaimer:[/B] unlike all my other public communication, on this forum or anywhere else, the changelogs in this post are AI-generated. Claude wrote them from the mod's repository and design record.
+
+
+[B][SIZE=5]What changed in mod 1.2.0 since mod 1.1.3[/SIZE][/B]
+[SPOILER="Changelog: mod 1.2.0 over mod 1.1.3"]
+[B][SIZE=4]1.2.0 (for Victoria 3 1.15.3)[/SIZE][/B]
+
+Mod 1.2.0 rebalances the whole economy for game 1.15, turns mines, fishing, whaling and oil into tiered buildings, gives research back to vanilla and merges Kuromi's AI. It is built on the same game version as 1.1.3. [B]Start a new campaign:[/B] 1.2.0 sets up its 1836 map only at the start of a game, and campaigns begun on 1.1.3 are untested. Known issues are in this thread's first post.
+
+[B]Mines, fishing, whaling and oil[/B]
+[LIST]
+[*]Each main production method of the Coal, Iron, Lead, Sulfur, Copper and Gold Mines, Fishing Wharves, Whaling Stations and Oil Rigs is now its own building, as the factories' methods already were: 32 buildings in all.
+[*]They are named after the ground they reach:
+[LIST]
+[*]mines: Shallow (tier 0), Pumped (1), Deep (2) and Deep-Level (3);
+[*]Fishing Wharves: Inshore, Deep-Sea and Distant-Water; Whaling Stations: Shore, Deep-Sea and Modern;
+[*]Oil Wells: Shallow (tier 1) and Deep (2).
+[/LIST]
+[*]Each rung has slots of its own in a state. In total a state has twice vanilla's slots (oil: one and a half times), split equally between the rungs.
+[*]A newer rung opens ground the older one cannot reach, so the two work side by side. From tier 1 on, a level's main output is the same on every rung (40 coal or ore, 60 oil); tier 0 makes about half. What rises is the cost: 400, 400, 520 and 676 points for mines, 200, 200 and 260 for fishing and whaling. Oil Wells cost 275 points (400 before).
+[*]Deep Mines run their pumps on engines and Deep-Level Mines on engines and oil, in place of some of the tools.
+[*]Deep-Sea Fishing Wharves and Whaling Stations can switch from clippers to steamers without construction.
+[*]Every Gold Mine rung mints 500 a level, so a fully built deposit mints what vanilla's does.
+[*]The 1836 map gives each country the mines and fleets that make vanilla's output.
+[/LIST]
+
+[B]Factories[/B]
+[LIST]
+[*]A rung one tier up now makes 2.35 times the output (1.1.3: 2.2), from the same step in inputs (1.64) and in cost (1.9).
+[*]Factories cost 2.1 times as much: a tier-1 rung 1,260 or 1,680 points (1.1.3: 600 or 800), tier 2 2,394 or 3,192, tier 3 4,549 or 6,065. Arts Academies cost 442 to 3,032.
+[*]Tier-0 and tier-1 rungs of textiles, furniture, glass, tools, motors, arms, artillery and munitions need 10% more inputs, so that old plants give way sooner. Fertilizer Plants need 17% fewer inputs and Paper Mills 8% fewer, on every tier.
+[*]Motor Industries have a new Tier 1 rung, Compound Engines (60 engines from 49.5 steel a level), unlocked by Pumping Engines. Steam Engines moved to Tier 0.
+[*]Electric and Diesel Engines need a quarter of the electricity and oil they would otherwise use, and more steel (and copper) instead: an engine's energy is paid where the engine runs, not where it is made.
+[/LIST]
+
+[B]Crafts and secondary methods[/B]
+[LIST]
+[*]A craft level costs 66 points (6).
+[*]Crafts now have secondary lines: Bakeries can make liquor (Pot Stills), Handsewn Clothes luxury clothes, Handcrafted Furniture luxury furniture and Forest Glass porcelain. The last three first turn a half (porcelain: a third) of their output into the luxury good and, with Mechanized Workshops, all of it.
+[*]Secondary lines such as Craftsman Sewing, Luxury Furniture, Ceramics or Tank Production now grow with the rung's tier, and their names show it ("Ceramics (Tier 2)"). In 1.1.3 every rung made the same amount.
+[*]Factory power methods (Water-tube Boiler, Rotary Valve Engine, Assembly Lines) buy engines instead of tools, except in Motor Industries.
+[*]Automation needs fewer goods, by type:
+[LIST]
+[*]three quarters: farm tools, threshers, tractors and fences;
+[*]half: the textile looms, Automated Bakery, Automatic Bottle Blowers, refrigerated storage and rail cars, Flash Freezing, Rail Log Carts, Rail Transportation in mines and plantations, tanker cars;
+[*]a quarter: Assembly Lines, chainsaws, and the steam donkey, water-tube boiler and rotary valve engine.
+[/LIST]
+[/LIST]
+
+[B]Farms, plantations and logging[/B]
+[LIST]
+[*]Farms, Livestock Ranches and Vineyards cost 480 points, plantations 550, Logging Camps and Rubber Plantations 275 (200 before).
+[*]Fertilizers, Chemical Fertilizers, Automatic Irrigation, Mechanized Slaughterhouses and Electric Saw Mills need their technology to be known anywhere in the world, not in the country that uses them.
+[*]Automatic Irrigation also burns coal. The new Diesel Pump Irrigation (Compression Ignition) makes the same output with half the engines and less fuel.
+[*]Irrigated Banana Plantations make 55 fruit a level (40). In vanilla, irrigation never paid for them.
+[/LIST]
+
+[B]Cities[/B]
+[LIST]
+[*]Gas Streetlights burn 0.1 coal (2) and save 250 laborers. Electric Streetlights burn 0.5 coal (2), still make 1 electricity, and need 50 engineers (250) and 500 fewer laborers.
+[*]Arcades burn 1 coal instead of 1 electricity.
+[/LIST]
+
+[B]Research[/B]
+[LIST]
+[*]Research is vanilla's again. Removed: the 113 research journal entries, the cut to base innovation, the innovation cap and universities, and the cut to six flat research bonuses.
+[*]Kept: the three new technologies, Vulcanization in tech era 4, and Conveyors as a prerequisite of Compression Ignition.
+[*]Pumpjacks is now called Pumping Engines and needs Rotary Valve Engine instead of Dynamite.
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]Merged [URL='https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912']Kuromi's AI[/URL] 8.1, with Kuromi's permission. It changes how the AI handles diplomacy, wars, laws, politics, spending and the navy. Where it and the mod's tiers disagree, the tiers win. Do not run it beside this mod.
+[*]The AI chooses production methods by profit alone, no longer for the value they produce or the jobs they create or cut.
+[*]The AI builds more when its investment pool is large, not only when the pool's income is.
+[*]Investors weigh a building's expected profit twice as much, and its industrial goods half as much.
+[*]The AI's desire to build a factory rung is now 200, 500, 2,420 and 5,856 for tiers 0 to 3 (1,000, 1,000, 3,000 and 5,000); a building with two main methods has its own figure. Plantations, Logging Camps, Fishing Wharves and Oil Wells have 2,500 (1,000), Shallow Mines 500.
+[*]AI companies take the newest rung for their industry charters, and companies of a single industry renew the charter when a better rung is unlocked. In 1.1.3 they took the oldest and kept it.
+[*]The AI prefers the Wooden and Steel Passenger Carriages.
+[*]Gone with the research rework: the extra weight for finishing technologies and for schools, and game 1.13's research weights on six technologies.
+[/LIST]
+
+[B]Fixes[/B] (these issues were also in 1.1.3)
+[LIST]
+[*]Valencia no longer starts with too many Pulp Pressing levels, and New York's extra Bakeries of 1836 no longer depend on a DLC.
+[*]No building consumes a good it makes. Before, urban centres could buy their own electricity and engine works their own engines, which misled the AI's profit forecasts.
+[/LIST]
+
+[B]Interface[/B]
+[LIST]
+[*]The research entries' journal group is gone, so the journal no longer needs a long scroll.
+[*]The new mines, wharves and wells have names in every language of the game.
+[/LIST]
+
+[B]Modding[/B]
+[LIST]
+[*]The mod now replaces 190 vanilla files whole (1.1.3: 164). The list is in the repository's README.
+[*]The keys of vanilla's mines, wharves, stations and rigs belong to their first rungs.
+[/LIST]
+
+[B]Not yet in 1.2.0[/B]
+[LIST]
+[*]Buildings that run only on electricity can still be built without it (see the known issues).
+[*]The map visualisation of the State Assets mod is planned to become part of this one in 1.2.1.
+[*]The dams' texts are still in English in every language.
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]On Victoria 3 1.15.3, mod 1.2.0 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) against eight of vanilla.
+[*]World GDP ended the 1930s at 0.98 times vanilla's, from 0.67 to 1.33 by campaign; the mod aims for 0.90 to 1.00. No leading economy piled up capital as in 1.1.3.
+[*]Unemployed and peasants were 48% of the world's workforce at the end (the aim is 50%; for reference, vanilla: 37%). What misses its aim is in the known issues.
+[/LIST]
+[/SPOILER]
+
+
+[B][SIZE=5]What changed in mod 1.1.3 since mod 1.1.2[/SIZE][/B]
+[SPOILER="Changelog: mod 1.1.3 over mod 1.1.2"]
+[B][SIZE=4]1.1.3 (for Victoria 3 1.15.3)[/SIZE][/B]
+
+Mod 1.1.3 brings mod 1.1.2 to Victoria 3 1.15.3 and makes the AI build more shipyards and steam ports. The design, recipes, costs and research of 1.1.2 are otherwise unchanged. Small adjustments that only follow vanilla 1.15.3's own renames and moves are not listed. Known issues are in this thread's first post.
+
+[B]Game 1.15.3[/B]
+[LIST]
+[*]Built on vanilla 1.15.3: its changes to the companies, the 1836 map, state traits, state regions, laws and journal entries come through, on the vanilla files the mod replaces too.
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]Shipyards: the AI's desire to build them is 3,000 (1.1.2 and vanilla: 1,000).
+[*]Ports: the AI prefers the Industrial Port and Modern Port methods (an AI weight of 20,000 on each), so the market has buyers for the steamships the shipyards make.
+[*]Why: in mod 1.1.1's tests on Victoria 3 1.15.1 Britain ended with about 0.6 of vanilla's supply ships and ran out of them in 4 of 15 campaigns. In mod 1.1.3's tests the world's staffed shipyards, steam ports and supply ships ended at 0.86–0.94 of vanilla 1.15.3's in 1935, and Britain never ran short, though it kept about half of vanilla's shipyards and supply ships.
+[*]Power Plants keep vanilla 1.15.2's building desire. Vanilla 1.15.3 adds a pull toward industrial, populous states (up to +8,000); the mod leaves it out, since its power plants cost four times vanilla's and compete with its dams for the same demand.
+[/LIST]
+
+[B]Modding[/B]
+[LIST]
+[*]The mod now also replaces common/production_methods/11_private_infrastructure.txt, for the port methods' AI weights: 164 vanilla files in all.
+[/LIST]
+
+[B]Not yet in 1.1.3[/B]
+[LIST]
+[*]Buildings that run only on electricity can still be built without it (see the known issues).
+[*]The balance has not been retuned for game 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]On Victoria 3 1.15.3, mod 1.1.3 played three automated 1836–1936 campaigns with full telemetry (observer runs, no player) against two of vanilla 1.15.3.
+[*]The balance is otherwise 1.1.1's: the world economy ends larger than intended, and capital piles up in the leading economies. The figures are in the known issues. The retune is planned for mod 1.2.
+[/LIST]
+[/SPOILER]
+
+[B][SIZE=5]What changed in mod 1.1.2 since mod 1.1.1[/SIZE][/B]
+[SPOILER="Changelog: mod 1.1.2 over mod 1.1.1"]
+[B][SIZE=4]1.1.2 (for Victoria 3 1.15.2)[/SIZE][/B]
+
+Mod 1.1.2 brings mod 1.1.1 to Victoria 3 1.15.2. The design, recipes, costs, research marks and AI values of 1.1.1 are unchanged, except where 1.15.2 changed something the mod takes from vanilla. Small adjustments that only follow vanilla 1.15.2's own renames and moves are not listed. Known issues are in this thread's first post.
+
+[B]Game 1.15.2[/B]
+[LIST]
+[*]Built on vanilla 1.15.2. With mod 1.1.1, the 46 vanilla files the mod replaces that 1.15.2 changed still loaded as their 1.15.1 copies, so these 1.15.2 changes did not apply. They are now 1.15.2's copies with the mod's edits:
+[LIST]
+[*]the companies (each historical company tied to its home state, the basic companies' AI condition, MALAXA on Motor Industries, Kharitonenko and Son partly owned by Aristocrats);
+[*]the 1836 map (below);
+[*]Single-Party State's new choice of the dominant party and its amendments, and the new regime-change rules;
+[*]the communism and Tsar's points journal entries, Russia's events, script values and progress bars, the static modifiers;
+[*]the AI strategies (see AI below).
+[/LIST]
+[*]On Victoria 3 1.15.2, mod 1.1.1 lacked the eleven new party-dominance amendments, the effect that sets the dominant party and the condition regime change now checks, so Single-Party State's choice of party and regime change could fail with it. 1.1.2 has them.
+[*]The 1836 start follows vanilla 1.15.2's map, which changed in 153 states: among the mod's industries, China's glassworks spread over more states, Britain's food industry grows (Leinster 4 to 16 levels), no food industry starts with Pot Stills, and paper, furniture, arms, steel and motor levels move in a few states. Each factory is on the rung its method belongs to, and the crafts follow the new map.
+[*]The food industries' Pot Stills and Patent Stills follow vanilla 1.15.2's: Pot Stills 4.92 glass and no copper, making 59.58 liquor and taking 17.87 groceries a level (1.1.1: 3.93 glass, 0.98 copper, 71.5 liquor, 29.79 groceries); Patent Stills 4.92 glass and 4.92 copper, making 89.38 liquor and taking 23.83 groceries (6.89 glass, 2.95 copper, 119.17 liquor, 47.66 groceries).
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]Vanilla 1.15.2's AI changes come through unchanged, among them its fix to company formation, a reordering of the AI's war targets and new limits on how far its political agendas roll back revolutionary laws.
+[*]Vanilla 1.15.2 makes private investment pull much harder toward the buildings a country's companies aim for (four times as hard). In the mod a company aims for every rung of its industries, older ones included, so this may draw investment into older plants in a company's home states. It will be measured for mod 1.2.
+[/LIST]
+
+[B]Interface[/B]
+[LIST]
+[*]The mod's name in the game's launcher now reads like its Workshop title, with the game and mod versions: [1.15] No Free Upgrades: An industrial realism overhaul. Version 1.1.2.
+[/LIST]
+
+[B]Not yet in 1.1.2[/B]
+[LIST]
+[*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]On Victoria 3 1.15.2, mod 1.1.2 played one automated 1836–1846 campaign (an observer run, no player) beside one of vanilla 1.15.2, to check that it loads and runs. It has not been measured over a century on 1.15.2 yet.
+[*]The balance is 1.1.1's. Mod 1.1.1 has now played fifteen automated 1836–1936 campaigns with full telemetry against fifteen of vanilla 1.15.1, alternating on one machine. World GDP ended the 1930s at 1.19 times vanilla 1.15.1's, where the mod aims for slightly less than vanilla's. Britain, the USA, France, the Low Countries and Germany, taken together, had 4.8% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more; the world as a whole kept 33% (vanilla 1.15.1: 30%). The known issues give the detail.
+[*]The retune for game 1.15 is planned for mod 1.2.
+[/LIST]
+[/SPOILER]
+
+[B][SIZE=5]What changed in mod 1.1.1 since mod 1.1.0[/SIZE][/B]
+[SPOILER="Changelog: mod 1.1.1 over mod 1.1.0"]
+[B][SIZE=4]1.1.1 (for Victoria 3 1.15.1)[/SIZE][/B]
+
+Mod 1.1.1 brings mod 1.1 to Victoria 3 1.15.1. The design, recipes, costs, research marks and AI values of 1.1 are unchanged, except where 1.15.1 changed something the mod takes from vanilla. Small adjustments that only follow vanilla 1.15.1's own renames and moves are not listed. Known issues are in this thread's first post.
+
+[B]Game 1.15.1[/B]
+[LIST]
+[*]Built on vanilla 1.15.1. With mod 1.1.0, the 31 vanilla files the mod replaces that 1.15.1 changed still loaded as their 1.15.0 copies, so these 1.15.1 changes did not apply. They are now 1.15.1's copies with the mod's edits:
+[LIST]
+[*]the copper deposits of 1.15.1's map (48 raised, 8 new);
+[*]the AI strategies (shipyard subsidies; radios, telephones and oil as goods the AI wants in high supply; mine subsidies in industrial expansion);
+[*]Russia's 1836 history (Chelyabinsk's iron mine, financial district and pops), the communism, Russia and Tsar's points journal entries and buttons, and the progress bars;
+[*]a higher AI research weight for Pumpjacks (see AI below).
+[/LIST]
+[*]Tier 2 Electrics Industries (Telephone Production) follows vanilla 1.15.1's recipe: 39.4 iron, 29.5 copper and 29.5 tools a level (1.1.0: 19.7 iron, 59 copper, 19.7 tools), at the same input value.
+[*]The food industries' Pot Stills and Patent Stills follow vanilla 1.15.1's: Pot Stills 3.93 glass and 0.98 copper a level (1.1.0: 2.95 and 1.97), Patent Stills 6.89 glass and 2.95 copper (5.9 and 3.93).
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]Vanilla 1.15.1 gives the AI more research priority for seven technologies, mostly once it holds late military or naval technologies. Six of them are ones the mod's research entries already advance by industry, so a further push is not needed, and they keep their earlier AI research weights (game 1.13's, as in mod 1.1): Combustion Engine, Electrical Generation, Oil Turbine, Percussion Cap, Radio and Telephone. Pumpjacks, which has no research entry, takes vanilla 1.15.1's.
+[*]The other technologies vanilla 1.15.0 reweighted keep vanilla's weights, as in mod 1.1.
+[*]Dams are no longer subsidised by default, as vanilla 1.15.1 did for railways, ports and power plants (their building group, Private Infrastructure), so a new dam starts without a subsidy.
+[*]Every AI strategy still lists the dams among its subsidies, but under vanilla 1.15.1's new rule that is a ceiling: the AI subsidises a dam only while the dam loses money and its electricity is needed. In mod 1.1.1's tests almost no dam was subsidised, and only a few percent of railway and power-plant levels and a fifth to a quarter of port levels were, the same as in vanilla 1.15.1. On 1.15.0 every level of all four was subsidised, in both.
+[/LIST]
+
+[B]Not yet in 1.1.1[/B]
+[LIST]
+[*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.1.1 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) against ten of vanilla 1.15.1, alternating on one machine in the same days.
+[*]The balance is still mod 1.0's, carried over to game 1.15 without retuning.
+[*]World GDP ended the 1930s at 1.18 times vanilla 1.15.1's (1.02 to 1.36 across the ten campaigns), where the mod aims for slightly less than vanilla's. Most of the gap is vanilla's own change: vanilla 1.15.1's world ends about 9% poorer than vanilla 1.15.0's, while the mod's ends the same size on both versions.
+[*]Britain, the USA, France, the Low Countries and Germany, taken together, had only 3.6% of their workforce unemployed or peasants in the 1930s (for reference, vanilla 1.15.1: 4.8%), where the mod aims for more than an unmodded game. The world as a whole kept 34% (vanilla 1.15.1: 30%). Capital piled up unspent in Britain or Germany in three of the ten campaigns. The known issues give the detail.
+[*]A century took 1.09 times as long to play as vanilla 1.15.1's (177 minutes against 163).
+[*]The retune for game 1.15 is planned for mod 1.2.
+[/LIST]
+[/SPOILER]
+
+[B][SIZE=5]What changed in mod 1.1 since mod 1.0[/SIZE][/B]
+[SPOILER="Changelog: mod 1.1.0 over mod 1.0.0"]
+[B][SIZE=4]1.1.0 (for Victoria 3 1.15)[/SIZE][/B]
+
+Mod 1.1 brings mod 1.0 to Victoria 3 1.15 "Ivan-Chai". It requires game 1.15 and does not run on 1.13. The design, recipes, costs, research marks and AI values of 1.0 are unchanged, except where 1.15 added something the mod has to take in, mostly copper. Small adjustments that only follow vanilla 1.15's own renames and moves are not listed. Known issues are in this thread's first post.
+
+[B]Game 1.15[/B]
+[LIST]
+[*]Built on vanilla 1.15.0. The vanilla files the mod replaces are now 1.15's own copies with the mod's edits, so 1.15's changes in them come through: the map, AI strategies, companies, events and journal entries.
+[*]The 1836 start is converted from vanilla 1.15's, and its crafts are topped up to vanilla 1.15's output.
+[/LIST]
+
+[B]Copper[/B]
+[LIST]
+[*]Five rungs now use copper, where vanilla 1.15's methods use it, at the same input value per level:
+[LIST]
+[*]Electric Sewing Machines (Tier 2-3 Textile Mills): 2.4 copper instead of 2.4 of its 12 tools.
+[*]Tier 2 Motor Industries (Electric Engines): 8.2 copper; steel 33.9 → 32.8, electricity 25.4 → 16.4.
+[*]Tier 1 Munition Plants (Percussion Caps): 6 copper instead of 6 of its 24 lead.
+[*]Tier 2 Munition Plants (Explosive Shells): 11.1 copper instead of 11.1 of its 33.2 lead.
+[*]Tier 2 Electrics Industries (Telephone Production): 59 copper instead of all 39.4 lead and 19.7 of its 39.4 iron.
+[/LIST]
+[*]Secondary and automation methods (assembly lines, automatic power looms, the automated bakery, the stills) use vanilla 1.15's copper, sized like the rest of their recipe.
+[*][B]Bronze artillery:[/B] the Tier 0 and Tier 1 Artillery Foundry can switch to vanilla 1.15's Bronze Cannons and Bronze Smoothbores without construction, at the input value of the iron method: 12.8 copper and 19.2 hardwood per level at Tier 0, 24 copper and 24 hardwood at Tier 1. They are unlocked by the same technologies as Cannons and Smoothbores.
+[*]Dams need copper: a 300-electricity level takes 6 tools, 3 engines and 4.5 copper (1.0: 6 tools and 6 engines), at the same value at base prices. A 600-electricity level takes twice as much.
+[*]Trade: copper is in the class of manufactures and colonial staples, so one unit of trade capacity moves 12 copper (£480 at base prices; vanilla 5).
+[*]Electric Streetlights use no copper; their recipe and staffing are the same as in 1.0. Power Plants keep vanilla's recipes, now including 1.15's copper, and still cost 1,600 points.
+[/LIST]
+
+[B]Research[/B]
+[LIST]
+[*]1.15's two new flat research bonuses are cut to a third, like the four in 1.0: Russisch-Baltische Waggon-Fabrik (innovation cap +15 → +5) and The Social Revolution (+25 → +8.33).
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]In vanilla 1.15, some journal entries increase the AI's desire to build certain industries: The Five-Year Plan (thirteen industries), the Tsar's Great Reforms (munitions), and others for paper and the arts academy. These increases now apply to every rung of those industries except the crafts, on top of the tier value.
+[*]The AI chooses the states for its manufacturing decrees by manufacturing levels, not counting crafts.
+[/LIST]
+
+[B]Content[/B]
+[LIST]
+[*]Crafts are excluded from 1.15's new counts of building levels: The Five-Year Plan's light-industry goal (otherwise ten craft levels, about 60 construction points, would meet its +10), the Tsar's Favorite's industry mission when the chosen group is Light Industries, and the AI's decree states above.
+[*]1.15's new companies, events, journal entries and modifiers that name a tiered industry cover all its rungs, as in 1.0.
+[*]The Automated Bakery requires electricity, like every other method that consumes it (vanilla 1.15 does not require it).
+[/LIST]
+
+[B]Fixes (these issues were also in 1.0)[/B]
+[LIST]
+[*]Crafts can no longer satisfy an interest group's negotiation demand to expand Light Industries.
+[*]The Socialism research entries were titled "socialism" in lowercase.
+[*]Company bonuses named a merged building after its first method, "Tier 2. Textile Mills (Sewing Machines)", as if they applied only to that method. They now use its tier span, "Tier 2-3. Textile Mills". Company bonuses still do not apply to crafts.
+[/LIST]
+
+[B]Interface[/B]
+[LIST]
+[*]Research entries are in their own journal group, Tech Advancements and Inventions, with vanilla's technology illustration.
+[*]The canals (Suez, Panama) and the dam surveys share another, Great Works, instead of being listed loose among the other journal entries.
+[*]Artillery foundries that can switch to bronze keep their rung names: "Tier 0. Artillery Foundry (Cannons)", "Tier 1. Artillery Foundry (Smoothbores)".
+[/LIST]
+
+[B]Performance[/B]
+[LIST]
+[*]Every count of building levels that excludes crafts, including Spain's Economic Regeneration from 1.0, now uses the engine's own counters instead of a loop over buildings.
+[/LIST]
+
+[B]Modding[/B]
+[LIST]
+[*]The mod replaces 163 vanilla files whole (146 in 1.0) and the folder common/history/buildings. The list is in the repository's README.
+[*]Research entries and dam surveys are written as 1.15 outcomes, each with an activation description. The research entries' journal group is je_group_pmr_tech_advancements; the canals' and dam surveys' is je_group_pmr_great_works (vanilla's 00_canals.txt is replaced for its four group lines).
+[*]New script values give building-group levels without crafts: pmr_country_light_industry_levels_nc, pmr_manufacturing_levels_nc, pmr_tp_fav_industry_levels_nc.
+[*]The mod still never unlocks DLC content. The build checks every DLC gate in the vanilla files it replaces.
+[/LIST]
+
+[B]Not yet in 1.1[/B]
+[LIST]
+[*]Four buildings run only on electricity, and they can still be built in a state without electricity (see the known issues). A build condition is still planned for a later version.
+[*]The balance has not been retuned for 1.15 (see Testing and balance below).
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.1 was neither measured nor tuned as thoroughly as mod 1.0. Mod 1.0 played 64 automated 1836–1936 campaigns with full telemetry (48 of 1.0 itself and 16 of its 0.99 pre-release; observer runs with no player) against 56 of vanilla. This was done after balance finalisation to ensure that the targets are met.
+[*]Mod 1.1 carries that balance over to game 1.15 without retuning it. On 1.15 it was tested with one automated campaign beside one of vanilla 1.15.0 and several hours of manual play.
+[*]The proper way would be to measure the mod on 1.15, rebalance it, and measure again to make sure the targets are met. That is planned for mod 1.2 and should take about a month; vanilla 1.15 will likely get a couple of hotfixes in the meantime.
+[/LIST]
+[/SPOILER]
+
+[B][SIZE=5]Everything mod 1.2.0 changes from vanilla Victoria 3 1.15.3[/SIZE][/B]
+[SPOILER="Changelog: mod 1.2.0 over vanilla 1.15.3"]
+[B][SIZE=4]1.2.0 (for Victoria 3 1.15.3)[/SIZE][/B]
+
+Every change below is against vanilla Victoria 3 1.15.3. Known issues are in this thread's first post.
+
+[B]Features[/B]
+[LIST]
+[*][B]Factories: a building for every technology step[/B]
+[LIST]
+[*]Seventeen manufacturing industries no longer modernise by switching their main production method: Food Industries, Textile Mills, Furniture Manufacturies, Glassworks, Tooling Workshops, Paper Mills, Fertilizer Plants, Explosives Factory, Steel Mills, Motor Industries, Automotive Industries, Arms Industries, Artillery Foundry, Munition Plants, Synthetics Plants, Electrics Industries and Arts Academy.
+[*]Each main production method in these industries is now its own building, called a rung, with vanilla's name, staffing and icon: 57 rungs in 51 buildings. Each industry has up to four rungs, from tier 0 (what remained of the 18th century) and tier 1 (the best of the 1830s) to tier 3 (the best of the 1930s); late industries start at a later tier.
+[*]To modernise, you construct the newer plant. An older plant is never forbidden or penalised: it loses its market when the newer rungs' output pushes its price down relative to wages.
+[*]A rung one tier up makes 2.35 times the output from up to 1.64 times the input value and costs 1.9 times as much to build, so it earns more per worker and more per construction point, and stays profitable at lower output prices.
+[*]A tier-1 rung makes its vanilla method's output and costs 2.1 times the vanilla building: 1,260 or 1,680 points (Arts Academy 840). It needs 20% more inputs than vanilla; 32% more in textiles, furniture, glass, tools, arms, artillery and munitions; 10% more in paper and motors; and no more in fertilizer. A tier-0 rung makes two thirds of a tier-1 rung's output.
+[*]Motor Industries have an added rung at tier 1, Compound Engines (60 engines from 49.5 steel). Electric and Diesel Engines need a quarter of the electricity and oil they would otherwise use, and more steel and copper instead: an engine's energy is paid where the engine runs.
+[*]The Tier 0 and Tier 1 Artillery Foundry can switch to Bronze Cannons and Bronze Smoothbores without construction, at the input value of the iron method.
+[*]A technology that unlocked a main method now unlocks that method's rung. The Artillery Foundry is unlocked by Artillery instead of Gunsmithing.
+[*]Every company with an industry can build all of its rungs except the craft, and the company's throughput bonuses apply to them.
+[/LIST]
+[*][B]Mines, fishing, whaling and oil[/B]
+[LIST]
+[*]Each main method of the Coal, Iron, Lead, Sulfur, Copper and Gold Mines, Fishing Wharves, Whaling Stations and Oil Rigs is its own building too, 32 in all, named after the ground it reaches: Shallow, Pumped, Deep and Deep-Level Mines; Inshore, Deep-Sea and Distant-Water Fishing Wharves; Shore, Deep-Sea and Modern Whaling Stations; Shallow and Deep Oil Wells.
+[*]Each rung has slots of its own. In total a state has twice vanilla's slots (oil: one and a half times), split equally between the rungs.
+[*]A newer rung opens ground the older one cannot reach, so the two work side by side. From tier 1 on, a level's main output is the same on every rung (40 coal or ore, 60 oil); tier 0 makes about half. Mines cost 400, 400, 520 and 676 points by tier, fishing and whaling 200, 200 and 260, Oil Wells 275 (vanilla's oil rig 400).
+[*]Deep Mines run their pumps on engines, Deep-Level Mines on engines and oil, in place of some of the tools. Deep-Sea fishing and whaling can switch from clippers to steamers without construction.
+[*]Every Gold Mine rung mints 500 a level, so a fully built deposit mints what vanilla's does.
+[/LIST]
+[*][B]Artisan crafts[/B]
+[LIST]
+[*]The first rung of Food Industries, Textile Mills, Furniture Manufacturies, Glassworks, Tooling Workshops and Paper Mills is an artisan craft: Bakeries, Handsewn Clothes, Handcrafted Furniture, Forest Glass, Crude Tools and Pulp Pressing.
+[*]A craft level employs 500 workers (30% shopkeepers, 70% laborers), costs 66 construction points, makes 60% of its vanilla method's output per worker, has no economy of scale, and keeps hiring until productivity falls to 2.
+[*]Bakeries can make liquor. Clothes, furniture and glass crafts can turn a half (porcelain: a third) of their output into the luxury good and, with Mechanized Workshops, all of it.
+[*]Crafts have their own building group, Crafts, under Light Industry. Companies do not build crafts or form from them.
+[/LIST]
+[*][B]Merged methods[/B]
+[LIST]
+[*]Six steps that are a recipe change rather than a new kind of plant are a second main method of the building below them, which you switch to without construction: vanilla's Baking Powder, Electric Sewing Machines, Paper Bleaching, Improved Fertilizers and Electric Arc Process, and the new Spray Finishing. Historically each of these was a retrofit of an existing plant costing roughly 5–20% of a new plant.
+[*]A building with two main methods is named by its tier span ("Tier 1-2. Paper Mills") and, except for Textile Mills, costs the geometric midpoint of the two rungs' costs.
+[/LIST]
+[*][B]New technologies[/B]
+[LIST]
+[*]Added Spray Finishing (furniture), Continuous Web Processing (paper) and Catalytic Synthesis (fertilizer), in tech era 5. Each unlocks the top rung of its industry.
+[/LIST]
+[*][B]Secondary and automation methods[/B]
+[LIST]
+[*]Secondary lines such as Craftsman Sewing, Luxury Furniture, Ceramics or Tank Production grow with the rung's tier, and their names show it ("Ceramics (Tier 2)").
+[*]Factory power methods (Water-tube Boiler, Rotary Valve Engine, Assembly Lines) buy engines instead of tools, except in Motor Industries.
+[*]Automation needs fewer goods: three quarters of vanilla's for farm machines and fences; half for textile looms, bakery and glass automation, refrigeration, rail transport and tanker cars; a quarter for Assembly Lines, chainsaws and engine-driven power.
+[*]A building offers only the methods it can run with its main method. An automation that is the same thing as a main method comes with that method as the only choice: Mechanized Looms with Sewing Machines, Automatic Power Looms with Electric Sewing Machines, Assembly Lines with Mass Production.
+[/LIST]
+[*][B]Farms, plantations and logging[/B]
+[LIST]
+[*]Farms, Livestock Ranches and Vineyards cost 480 points, plantations 550, Logging Camps and Rubber Plantations 275 (vanilla: 200).
+[*]Fertilizers, Chemical Fertilizers, Automatic Irrigation, Mechanized Slaughterhouses and Electric Saw Mills need their technology to be known anywhere in the world, not in the country that uses them.
+[*]Automatic Irrigation also burns coal. The new Diesel Pump Irrigation (Compression Ignition) makes the same output with half the engines and less fuel.
+[*]Irrigated Banana Plantations make 55 fruit a level instead of 40.
+[/LIST]
+[*][B]Electricity and cities[/B]
+[LIST]
+[*]Electric Streetlights burn 0.5 coal and produce 1 electricity beside their 10 services, instead of consuming 3 electricity, and need 500 fewer laborers. Gas Streetlights burn 0.1 coal (2) and need 250 fewer laborers. Arcades burn 1 coal instead of 1 electricity.
+[*]Power Plants cost 1,600 construction points (vanilla 400).
+[/LIST]
+[*][B]Hydroelectric dams[/B]
+[LIST]
+[*]Added 122 historical hydroelectric projects as four new buildings: Mountain Power Station and River Dam (300 electricity a level), Great Mountain Scheme and Great River Dam (600). Levels cost 4,800 to 9,000 points and need Electrical Generation, Steam Turbine or Arc Welding. Upkeep is 6 tools, 3 engines and 4.5 copper per 300 electricity.
+[*]A dam can only be built on its own site, up to the site's levels, which are resource slots in its state region.
+[*]A site must be surveyed first, through a decision that costs bureaucracy for 12 to 36 months. A survey by the owner's family of countries opens the site to that family; a survey by an outside investor opens it to that investor only.
+[*]The owner, its overlords and holders of investment rights may build dams, through the government or private investors.
+[*]Eleven dams add arable land, end an irrigation penalty or grant a flood or drought trait.
+[/LIST]
+[*][B]Trade[/B]
+[LIST]
+[*]One unit of trade capacity now moves more of compact or valuable goods: about £340, £480 (copper among them), £680 or £960 of goods at base prices depending on class, instead of £200–300. Bulk and perishable goods are unchanged.
+[*]The world-market monopoly markup, which in vanilla can add up to 20% to a good's world price, now applies only above 99% of world exports.
+[/LIST]
+[/LIST]
+
+[B]AI[/B]
+[LIST]
+[*]Includes [URL='https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912']Kuromi's AI[/URL] 8.1, with Kuromi's permission. It changes how the AI handles diplomacy, wars, laws, politics, spending and the navy. Where it and the mod's tiers disagree, the tiers win. Do not run it beside this mod.
+[*]The AI chooses production methods by profit alone, not for the value they produce or the jobs they create or cut. It prefers the Wooden and Steel Passenger Carriages.
+[*]The AI's desire to build a factory rung rises with its tier: 200, 500, 2,420 and 5,856 for tiers 0 to 3, 800 for a craft; a building with two main methods has its own figure. Vanilla's increases while a journal entry runs (The Five-Year Plan and others) are added on every rung except the crafts.
+[*]Plantations, Logging Camps, Fishing Wharves and Oil Wells have a desire of 2,500 (vanilla 1,000), Shallow Mines 500.
+[*]The AI builds more when its investment pool is large, not only when the pool's income is, and spends a large pool more readily on costly buildings. Investors weigh a building's expected profit twice as much, and its industrial goods half as much.
+[*]AI companies take the newest rung for their industry charters, and companies of a single industry renew the charter when a better rung is unlocked.
+[*]The AI no longer subsidises Tooling Workshops and Explosives Factory buildings. It lists dams among its subsidies, surveys dam sites by itself and builds them eagerly; under vanilla's rule it subsidises a dam only while the dam loses money and its electricity is needed.
+[*]The AI's desire to build Shipyards is 3,000 (vanilla 1,000), and it prefers the Industrial Port and Modern Port methods.
+[*]Power Plants keep vanilla 1.15.2's building desire, without vanilla 1.15.3's pull toward industrial, populous states.
+[/LIST]
+
+[B]Balance[/B]
+[LIST]
+[*]Vulcanization moved from tech era 3 to 4. Conveyors is now a prerequisite of Compression Ignition.
+[*]Pumpjacks is called Pumping Engines and needs Rotary Valve Engine instead of Dynamite. It unlocks oil and the Compound Engines rung.
+[*]Research is otherwise vanilla's.
+[*]Removed the electricity bonus from Niagara Falls, Krka Falls, Angara River, Trondhjemsfjorden and Hardangerfjorden; the dams replace them (Dalmatia, Krka Falls' state, has no dam site).
+[*]Middle Egypt and Upper Egypt start with Basin Irrigation (−10% agriculture), and Blue Nile with Rain-fed Plain (−20%). The Nile dams end these penalties, except in Upper Egypt.
+[*]Efficient Canning Practices (Food Standardization 3) makes 85 groceries instead of 70.
+[*]The Automated Bakery requires electricity, like every other method that consumes it.
+[/LIST]
+
+[B]Content[/B]
+[LIST]
+[*]The 1836 start is vanilla 1.15.3's map with each factory, mine and fleet on the rung its method belongs to, and each country's output kept. Craft workers start as shopkeepers and laborers instead of untyped pops.
+[*]Starting technologies are vanilla's.
+[*]Vanilla's companies list every rung of their industries except the craft, newest first, and their bonuses, formation requirements and AI targets follow.
+[*]Vanilla events, journal entries, decisions, laws, buttons and modifiers that name a tiered building now count all its rungs. Among the visible changes: the art journal entries complete on one academy of their tier instead of a share of all academies, and Industry Banned demolishes every rung of a banned industry.
+[*]Vanilla's counts of building-group levels exclude the crafts: Spain's Economic Regeneration, The Five-Year Plan's light-industry goal, the Tsar's Favorite's industry mission, interest groups' negotiation demands and the AI's manufacturing decrees.
+[/LIST]
+
+[B]Interface[/B]
+[LIST]
+[*]Tiered factories are named after their rung, "Tier 2. Glassworks (Crystal Glass)" or "Tier 0 craft. Paper Mills (Pulp Pressing)", and mines after their ground, "Tier 2. Deep Coal Mines". The number is the rung's tier, not the tech tree's era.
+[*]Every main production method group is titled "Base".
+[*]The canals and the dam surveys have a journal group of their own, Great Works.
+[*]Dam decisions state their requirements as sentences, and each dam site has a state trait describing it.
+[*]Tiered buildings and methods use vanilla's translations, and the names of the new mines, wharves and wells are translated (by Claude; corrections are welcome). Other texts the mod adds are in English.
+[/LIST]
+
+[B]Modding[/B]
+[LIST]
+[*]The mod replaces 190 vanilla files whole and the folder common/history/buildings. The list is in the repository's README.
+[*]The vanilla building keys of the tiered industries belong to their first rungs; vanilla's methods of the 17 factory industries stay defined but unused.
+[*]Added scripted triggers, effects, values and modifier types for testing and boosting an industry across its rungs, and for building-group levels without crafts.
+[*]The mod never unlocks DLC content. The build checks every DLC gate in the vanilla files it replaces.
+[*]The mod is built by a generator from a configuration file. Its source, tools and design record are public and dedicated to the public domain (CC0 1.0), except Kuromi's files, which remain Kuromi's.
+[/LIST]
+
+[B]Testing and balance[/B]
+[LIST]
+[*]Mod 1.2.0 played ten automated 1836–1936 campaigns with full telemetry (observer runs, no player) on Victoria 3 1.15.3, against eight of vanilla.
+[*]World GDP ended the 1930s at 0.98 times vanilla's, from 0.67 to 1.33 by campaign. A mid-game dip is expected, because new plants have to be built where vanilla switches a method: at its lowest, around 1906, the world stood at 0.78 times vanilla's.
+[*]A century took about as long to play as vanilla's (1.02 times). The two were played weeks apart, so this is a rough figure.
+[*]What misses its aim is in the known issues.
+[/LIST]
+[/SPOILER]

@@ -1,0 +1,58 @@
+[h1]1.2.0 (for Victoria 3 1.15.3)[/h1]
+[i]Unlike all my other public communication, this changelog is AI-generated. Claude wrote it from the mod's repository and design record.[/i]
+Mod 1.2.0 rebalances the whole economy for game 1.15, turns mines, fishing, whaling and oil into tiered buildings, gives research back to vanilla and merges Kuromi's AI. [b]Start a new campaign:[/b] 1.2.0 sets up its 1836 map only at the start of a game, and campaigns begun on 1.1.3 are untested. Known issues are in the Workshop item's discussions.
+The full changelog is on the [url=https://forum.paradoxplaza.com/forum/threads/mod-no-free-upgrades-an-industrial-realism-overhaul.1947073/]Paradox forum[/url].
+
+[h2]Mines, fishing, whaling and oil[/h2]
+[list]
+[*]Each main method of the coal, iron, lead, sulfur, copper and gold mines, fishing wharves, whaling stations and oil rigs is now its own building with its own slots, named after the ground it reaches: Shallow, Pumped, Deep and Deep-Level Mines. Slots are doubled in total (oil: 1.5×) and split equally.
+[*]Newer rungs open new ground instead of replacing old workings: from tier 1 on, output per level is the same and the cost rises (mines 400, 400, 520, 676 points).
+[*]Deep-Sea fishing and whaling can switch from clippers to steamers without construction.
+[/list]
+
+[h2]Factories[/h2]
+[list]
+[*]One tier up now makes 2.35× the output (1.1.3: 2.2×); factories cost 2.1× as much (tier 1: 1,260 or 1,680 points).
+[*]Tier 0 and 1 of eight industries need 10% more inputs; fertilizer and paper need fewer.
+[*]New Tier 1 Motor Industries, Compound Engines, unlocked by Pumping Engines (vanilla's Pumpjacks, which now needs Rotary Valve Engine instead of Dynamite). Steam Engines moved to tier 0. Electric and Diesel Engines use a quarter of the electricity and oil, and more steel and copper.
+[*]Crafts cost 66 points (6) and can make luxury clothes, luxury furniture, porcelain and liquor.
+[*]Secondary methods grow with the building's tier. Factory power methods buy engines instead of tools, and most automation needs 25–75% fewer goods.
+[/list]
+
+[h2]Farms, plantations and cities[/h2]
+[list]
+[*]Farms, ranches and vineyards cost 480 points, plantations 550, logging camps and rubber plantations 275 (200 before).
+[*]Fertilizers, Chemical Fertilizers, Automatic Irrigation, Mechanized Slaughterhouses and Electric Saw Mills need their technology to be known anywhere in the world, not in your country.
+[*]Automatic Irrigation burns coal; the new Diesel Pump Irrigation is cheaper to run. Irrigated bananas make 55 fruit (40).
+[*]Streetlights burn less coal and employ fewer laborers; Electric Streetlights now make 10 extra services. Arcades burn coal instead of electricity.
+[/list]
+
+[h2]Research[/h2]
+[list]
+[*]Research is vanilla's again. The research journal entries, the cut to innovation and universities, and the reduced research bonuses are gone.
+[/list]
+
+[h2]AI[/h2]
+[list]
+[*]Merged [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912]Kuromi's AI[/url] 8.1, with Kuromi's permission: better diplomacy, politics, war and navy. Do not run it beside this mod.
+[*]The AI picks production methods by profit, builds more when its investment pool is large, and invests where it pays.
+[*]AI companies take the newest rung for their industry charters; many renew them when a better one is unlocked.
+[/list]
+
+[h2]Fixes[/h2]
+[list]
+[*]Valencia no longer starts with too many Pulp Pressing levels, and New York's 1836 Bakeries no longer depend on a DLC.
+[*]No building consumes a good it makes.
+[/list]
+
+[h2]Not yet in 1.2.0[/h2]
+[list]
+[*]Buildings that run only on electricity can still be built without it.
+[*]State Assets' map visualisation is planned for 1.2.1. The dams' texts are still in English only.
+[/list]
+
+[h2]Testing and balance[/h2]
+[list]
+[*]Mod 1.2.0 played ten automated 1836–1936 campaigns (observer runs, no player) on Victoria 3 1.15.3, against eight of vanilla.
+[*]World GDP ended at 0.98 times vanilla's (0.67–1.33 by campaign). Capital no longer piles up in the leading economies. What still misses its aim is in the known issues.
+[/list]
