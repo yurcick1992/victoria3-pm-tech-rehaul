@@ -8383,8 +8383,7 @@ all."* The declaration of `1.2.d18` itself came after run 10 of `20261224_203141
 6. **`1.2.d18` is balance-ready and is mod 1.2.0** (the user, the same day, after the tenth century and the no-DLC load, F377 and F378: *"Yes,
    1.2.d18 is balance-ready, make the release build"*). Uploaded by the user the same day; tag `v1.2.0` on the release build `e54bf69b`.
    Both forum posts updated by the user the same day (on their word). The first post is saved as they pasted it,
-   `release_notes/published/forum_first_post.txt`, and is being redone by them (the copy is replaced when they paste it again); the changelog
-   post was not read back.
+   `release_notes/published/forum_first_post.txt`; the changelog post was not read back.
 7. **No licence exception for Kuromi's files** (the user, the same day: *"Kuromi told me that he considers his work free to use by anyone, so no
    exceptions are needed"*). Out of `LICENSE` at once. The mod 1.2.0 texts as published still say "Kuromi's files excepted" (the Workshop's
    changes over vanilla, the forum changelog); they stay, and the next release's texts drop it.

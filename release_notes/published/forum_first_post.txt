@@ -27,7 +27,7 @@ Finally, all inputs, outputs and building costs are rebalanced to ensure that:
 To add to capital scarcity, electricity is reworked. Details under the spoiler:
 [SPOILER="Electricity rework"]
 The mod adds "dam" megaprojects, with mechanics close to canals. When you have the necessary techs and hold the relevant province (or your subject does), you can take a decision with a bureaucracy upkeep to survey a potential dam site. When the survey ends, you can build a dam there, it's a building with very low input or workforce, supplying a lot of electricity. Basically a capital sink and a money printer. Sometimes, when the dam is finished, it also has agricultural effects (adding bonuses, removing maluses, adding arable land directly).
-Regular power plants are 4x times more expensive than vanilla, with no PM changes.
+Regular power plants are 4 times more expensive than vanilla, with no PM changes.
 Urban centers now generate a token amount of electricity, and not demand it, under the latest streetlights PM.
 [ATTACH type="full" alt="1793300383127.png"]1570486[/ATTACH][ATTACH type="full" alt="1793300345091.png"]1570483[/ATTACH][ATTACH type="full" alt="1793300357944.png"]1570484[/ATTACH][ATTACH type="full" alt="1793300370292.png"]1570485[/ATTACH]
 [/SPOILER]
