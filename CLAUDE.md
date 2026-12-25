@@ -64,9 +64,18 @@ Old plants are never forbidden or penalised. They lose their market when the new
 until a rung two tiers behind cannot pay its workers (§2.1). Secondary and automation methods stay, one recipe per line per industry, shown only
 beside the main methods they make sense with; an automation that is the same thing as a main method comes with it (Mechanized Looms with Sewing
 Machines, Automatic Power Looms with Electric Sewing Machines, Assembly Lines with Mass Production). Every company that has an industry gets all
-of its rungs. Extraction, agriculture, ports, shipyards, railways, power plants and trade centres keep vanilla's buildings (why shipyards stay
+of its rungs. Agriculture, logging, ports, shipyards, railways, power plants and trade centres keep vanilla's buildings (why shipyards stay
 vanilla and the art academy is tiered: BALANCE_FRAMEWORK §10.105).
 (§10.64, §10.68, §10.72, §10.78, §10.93)
+
+### Deposits, farms and plantations (since mod 1.2)
+
+- **Tiered deposits:** each main method of the five mines, gold, fishing, whaling and oil is a building with slots of its own, named by the
+  ground it reaches (Shallow, Pumped, Deep, Deep-Level …). Slots are doubled in total (oil × 1.5) and split equally; a level's output is flat
+  from t1 on while its cost rises. An older rung stays useful, since a newer one opens other ground. (§10.115, §10.126, §10.132, §10.163)
+- **Farms, ranches and vineyards cost 480 points, plantations 550, logging and rubber 275** (vanilla 200; §10.160.5).
+- **Same-acre steps** of tech era 3 or later run on the world's technology; irrigation runs on steam, then diesel. (§10.124)
+- **The motor ladder** gains Compound Engines at t1; energy is paid where an engine runs. (§10.116)
 
 ### Artisans and merged methods
 
@@ -112,6 +121,11 @@ Power becomes a real input with a supply that has to be built:
   - the research journal entries: industry, war, naval, contagious ideas and the country's condition, with their marks and literacy lines;
   - the innovation cut (base innovation, cap and the cap's literacy term at 25, universities × 1/6) and the six flat research bonuses × 1/3;
   - the 1.13.11 AI weights of the technologies with an entry, the entry-weight rule, the finish boost, AI schooling and shift work's × 1.2.
+
+### The AI
+
+Kuromi's AI 8.1 is merged in, with his permission (§10.157, §10.175); where he contradicts the tiers, the tiers win. The method AI follows
+profit alone (§10.138), the construction target reads the pool's size (§10.135), companies list the newest rung first (§10.153).
 
 ### Trade
 
@@ -558,6 +572,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; carried into `1.2.d18` |
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidy trio and shipyards back, the navy weights, the goods and research weights), the six §10.158 amendments retired | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 |
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is (no lever on his supply-ship target, the disposal gate or the shipyards); the very obsolete warships it keeps and the sailors it pays without a ship are a known issue: no significant effect found (F374, F375) | in force; H07 accepted at its recorded size |
+| 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2 (`config/localization/ground_names.json`), the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload | in force |
 
 ---
 

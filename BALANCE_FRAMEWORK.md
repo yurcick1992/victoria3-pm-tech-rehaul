@@ -144,6 +144,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), on the steam and the diesel drive alike, in the next book `1.2.d17.2`; it is a fix of a vanilla bug, dropped once vanilla fixes it, never a boost on top | in force; the book written (`ac4144b4`), carried into `1.2.d18` (§10.175) | here |
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidies back, the navy weights, the goods and research weights), the six §10.158 amendments retired as he carries vanilla 1.15.3 himself; canonised before its runs | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 | here |
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is: no lever on his supply-ship target, the disposal gate or the shipyards; the very obsolete warships it keeps and the sailors it pays without a ship are a known issue, since no significant effect on naval performance or anything else was found (F374, F375) | in force; H07 accepted at its recorded size | here |
+| 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload | in force | here |
 
 ---
 
@@ -8359,3 +8360,23 @@ naval military performance or other stuff was found, so left as is"*.
    a much smaller navy than it wants, likely because supply ships fill its shipyards. As a consequence, it keeps very obsolete warships and
    pays many idle sailors. No significant effect on naval performance or economy found; left as is."* Until mod 1.2 is released it waits
    in `KNOWN_ISSUES.md` under a heading of its own, "For mod 1.2", after the 1.1.3 list.
+
+## 10.177 — Mod 1.2's release: what goes in, what waits (user-ruled 2026-12-25)
+
+The user, on the day: *"I want to publish today and I think I'll declare 1.2.d18 balance-ready once the current run ends, in an hour. I'll
+defer integrating State Assets Visualisation to 1.2.1, but I want to assess what else is left."* And, on Claude's four proposals: *"Yes on
+all."* The declaration of `1.2.d18` itself is still the user's to make, after run 10 of `20261224_203141_g1153-1.2.d18-plus6`.
+
+1. **State Assets' visualisation goes to mod 1.2.1**, no longer the last item of the 1.2 work order.
+2. **The localization pass is split.** Before 1.2 only the tiered deposits' names (§10.163) are translated: in mod 1.1.3 the mines and wharves
+   showed vanilla's translated names, so English ones would be a step back in ten languages. The rest of the pass (the dams above all) goes
+   with State Assets' text into 1.2.1, so nothing is translated twice. The table is `config/localization/ground_names.json`.
+3. **Three trips of `1.2.d18` accepted** (§10.146), read at nine runs:
+   - no troop ship in service (H05, `troop_ship`: 0 in 1906 and 1936 against vanilla's median 245 and 384). Kuromi's AI stops building them by
+     design and its warships carry the troops;
+   - Italy formed in 3 of 9 runs against the line of half (H44); vanilla forms it in 3 of 8;
+   - fine art short in the Russian market in 1836–45, up to 0.7 of the readings (vanilla at most 0.3), 0.82% of the market's buy orders.
+4. **One five-year load of `1.2.d18` without any DLC** before the upload. The last one (F250) was on the 1.0 canon, before Kuromi's files.
+5. **Not in 1.2, by Claude's proposal of the same day, not objected to:** the play-time reading on an alternating batch (§3.4), the mandated
+   looms check, the script performance audit, the Pumping Engines icon. Moot since the research entries went (§10.159): the tropical entries'
+   text, the concluded entries in the journal, the university entries, the research labels' languages.

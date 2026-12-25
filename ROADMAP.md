@@ -79,6 +79,7 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    the factories' luxury ladder a bit weaker, Austria's dye by 1836 treaties only if it persists. Nothing built.
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
+   **Moved to mod 1.2.1 (the user, 2026-12-25, BALANCE_FRAMEWORK §10.177).**
 
 ### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333) — CANCELLED 2026-12-10, a record
 
@@ -252,6 +253,9 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
 - **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
 
 ### The localization pass: the plan (2026-12-19) — pre-release, not started
+
+**Split on 2026-12-25 (BALANCE_FRAMEWORK §10.177):** before mod 1.2 only the tiered deposits' names, from `config/localization/ground_names.json`;
+everything else below goes into mod 1.2.1, after State Assets' text.
 
 The user, asked whether the deposit rungs' new names should be translated: *"not yet. Plan a localization pass on everything in 1.2 pre-release,
 record this plan."* That the pass covers everything in mod 1.2 and runs before the release is the user's; the steps and defaults below are Claude's

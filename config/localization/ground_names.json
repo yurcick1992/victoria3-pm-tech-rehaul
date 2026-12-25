@@ -1,0 +1,63 @@
+{
+  "_why": "The tiered deposits' names in the ten languages beside English (BALANCE_FRAMEWORK 10.163; the user, 2026-12-25: translate only the deposit names before mod 1.2, the rest of the localization pass waits). English is $groundNames in tools/build.ps1. {n} = vanilla's own name of the building in that language, {l} = the same with a small first letter. Drafted by Claude, not checked by native speakers. No ASCII apostrophe.",
+  "braz_por": {
+    "mine": { "0": "{n} Rasas", "1": "{n} com Bombeamento", "2": "{n} Profundas", "3": "{n} de Grande Profundidade" },
+    "fishing_wharf": { "0": "{n} Costeira", "1": "{n} em Alto-Mar", "2": "{n} em Águas Distantes" },
+    "whaling_station": { "0": "{n} Costeiras", "1": "{n} de Alto-Mar", "2": "{n} Modernas" },
+    "oil_rig": { "1": "Poços de Petróleo Rasos", "2": "Poços de Petróleo Profundos" }
+  },
+  "french": {
+    "mine": { "0": "{n} peu profondes", "1": "{n} à pompes", "2": "{n} profondes", "3": "{n} à très grande profondeur" },
+    "fishing_wharf": { "0": "{n} côtière", "1": "{n} en haute mer", "2": "{n} lointaine" },
+    "whaling_station": { "0": "Ports côtiers de chasse à la baleine", "1": "Ports de chasse à la baleine en haute mer", "2": "Ports modernes de chasse à la baleine" },
+    "oil_rig": { "1": "Puits de pétrole peu profonds", "2": "Puits de pétrole profonds" }
+  },
+  "german": {
+    "mine": { "0": "Oberflächennahe {n}", "1": "Entwässerte {n}", "2": "Tiefe {n}", "3": "Besonders tiefe {n}" },
+    "fishing_wharf": { "0": "{n} für Küstenfischerei", "1": "{n} für Hochseefischerei", "2": "{n} für Fernfischerei" },
+    "whaling_station": { "0": "Küsten-{n}", "1": "Hochsee-{n}", "2": "Moderne {n}" },
+    "oil_rig": { "1": "Flache Ölbohrungen", "2": "Tiefe Ölbohrungen" }
+  },
+  "japanese": {
+    "mine": { "0": "浅部{n}", "1": "排水式{n}", "2": "深部{n}", "3": "大深度{n}" },
+    "fishing_wharf": { "0": "沿岸漁業の{n}", "1": "沖合漁業の{n}", "2": "遠洋漁業の{n}" },
+    "whaling_station": { "0": "沿岸{n}", "1": "遠洋{n}", "2": "近代{n}" },
+    "oil_rig": { "1": "浅部油井", "2": "深部油井" }
+  },
+  "korean": {
+    "mine": { "0": "얕은 {n}", "1": "배수식 {n}", "2": "심부 {n}", "3": "초심부 {n}" },
+    "fishing_wharf": { "0": "연안 {n}", "1": "근해 {n}", "2": "원양 {n}" },
+    "whaling_station": { "0": "연안 {n}", "1": "원양 {n}", "2": "근대식 {n}" },
+    "oil_rig": { "1": "얕은 유정", "2": "심부 유정" }
+  },
+  "polish": {
+    "mine": { "0": "Płytkie {l}", "1": "Odwadniane {l}", "2": "Głębokie {l}", "3": "Głębinowe {l}" },
+    "fishing_wharf": { "0": "Mola rybołówstwa przybrzeżnego", "1": "Mola rybołówstwa pełnomorskiego", "2": "Mola rybołówstwa dalekomorskiego" },
+    "whaling_station": { "0": "Przybrzeżne {l}", "1": "Pełnomorskie {l}", "2": "Nowoczesne {l}" },
+    "oil_rig": { "1": "Płytkie szyby naftowe", "2": "Głębokie szyby naftowe" }
+  },
+  "russian": {
+    "mine": { "0": "Неглубокие {l}", "1": "Осушаемые {l}", "2": "Глубокие {l}", "3": "Сверхглубокие {l}" },
+    "fishing_wharf": { "0": "{n} прибрежного лова", "1": "{n} морского лова", "2": "{n} дальнего лова" },
+    "whaling_station": { "0": "Береговые {l}", "1": "Океанские {l}", "2": "Современные {l}" },
+    "oil_rig": { "1": "Неглубокие нефтяные скважины", "2": "Глубокие нефтяные скважины" }
+  },
+  "simp_chinese": {
+    "mine": { "0": "浅层{n}", "1": "抽水{n}", "2": "深层{n}", "3": "超深层{n}" },
+    "fishing_wharf": { "0": "沿岸{n}", "1": "近海{n}", "2": "远洋{n}" },
+    "whaling_station": { "0": "沿岸{n}", "1": "远洋{n}", "2": "现代{n}" },
+    "oil_rig": { "1": "浅层油井", "2": "深层油井" }
+  },
+  "spanish": {
+    "mine": { "0": "{n} superficiales", "1": "{n} con bombeo", "2": "{n} profundas", "3": "{n} de gran profundidad" },
+    "fishing_wharf": { "0": "{n} costera", "1": "{n} de altura", "2": "{n} de gran altura" },
+    "whaling_station": { "0": "{n} costeras", "1": "{n} de altura", "2": "{n} modernas" },
+    "oil_rig": { "1": "Pozos petrolíferos superficiales", "2": "Pozos petrolíferos profundos" }
+  },
+  "turkish": {
+    "mine": { "0": "Sığ {n}", "1": "Pompalı {n}", "2": "Derin {n}", "3": "Çok Derin {n}" },
+    "fishing_wharf": { "0": "Kıyı Balıkçılığı Rıhtımları", "1": "Açık Deniz Balıkçılığı Rıhtımları", "2": "Uzak Deniz Balıkçılığı Rıhtımları" },
+    "whaling_station": { "0": "Kıyı {n}", "1": "Açık Deniz {n}", "2": "Modern {n}" },
+    "oil_rig": { "1": "Sığ Petrol Kuyuları", "2": "Derin Petrol Kuyuları" }
+  }
+}
