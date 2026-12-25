@@ -1,0 +1,44 @@
+[B][SIZE=5]Why does this mod exist?[/SIZE][/B]
+The vanilla game has significant balance problems that stem from underinvestment in game balance iterations and from certain architectural foundations Paradox chose.
+
+[B][SIZE=4]What are these problems?[/SIZE][/B]
+There’s just too much capital in the late game. Even poorly controlled AI countries run out of ways to invest their money productively when there are no peasants left. Additionally, productivity per productive worker rises very slowly with time, because the upgrades between PMs are free. With free upgrades, realistic productivity increases between them would give very unrealistic GDP spikes on upgrades.
+
+This effectively means that when a country runs out of labour, its development breaks: it can’t improve its international standing without heavy conquest, and it can’t improve SoL further, leading to the country drowning in radicals.
+
+
+[B][SIZE=5]What does this mod do?[/SIZE][/B]
+This mod fixes the balance by introducing one principal change: upgrades are no longer free. Most PMs are transformed into different buildings that need to be built separately. By extension, this allows foreign investors to operate their buildings with their techs, not local ones.
+
+AI decision making is heavily rebalanced. 99% of the work here is done by [URL='https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912']KuromiAI[/URL] and merged here so that AI understands how to work with the mod’s features. Check out KuromiAI with vanilla as well: by default the AI mod itself doesn’t change anything except AI behaviour, but the gains are about +50% GDP.
+In this mod, KuromiAI is already integrated; do not add it to the playset alongside No Free Upgrades.
+
+Additionally, some tweaks were made to non-country decision making, like what the investment pool builds.
+
+Finally, all inputs, outputs and building costs are rebalanced to ensure that:
+[LIST=1]
+[*]Older buildings of the same type die out in the presence of newer ones within the same market in significant amounts. When Repeating Rifles factories hit the market, output prices become low enough and wages high enough that Musket factories are unsustainable
+[*]GDP stays on the vanilla trajectory, at least in the early and late game
+[*]Labour is much less scarce and capital abundance is unlikely
+[/LIST]
+
+
+[B][SIZE=5]Why try this mod and not some other mods with a similar premise?[/SIZE][/B]
+Unlike any similar mod I’ve seen, this mod is metrics- and balance-first, feature-second. It not only aims to relieve capital abundance, it actually gets there under pre-defined constraints. Hundreds of playerless observer 100-year runs have been run to ensure that the share of peasants and unemployed in the workforce, GDP, accumulated investment pool, and various minor metrics follow the trajectories I set before balancing. When I was unhappy with the outcomes, I retuned the numbers: costs, inputs and outputs, and ran more simulations.
+
+The AI is competent at using both the mod’s and the game’s features, and is able to utilize them as well as in vanilla or better. There’s no special treatment for the player, no features that work only for the player.
+
+This mod is performant: the game is not slower than vanilla in in-game years per real-life minute.
+
+
+[B][SIZE=5]How was this mod made? AI disclaimer[/SIZE][/B]
+I am the only human on the project. Claude Opus was used for the mod itself and the testing harness. The actual tough job was the balance, so there were hundreds of full 100-year observer runs done to understand how changes to parameters affect the relevant metrics over the century. This necessitated creating an agentic+deterministic automation system for running and restarting the tests reliably and analysing the outcomes systematically, at scale.
+
+By late October 2026, there had been over 300 mod 100-year runs, over 60 vanilla 100-year runs. There had also been over 500 shorter probes, mostly to understand performance effects and syntax correctness. Overall, over 1000 machine hours for mod 1.0 over vanilla 1.13.
+For mod 1.2 under vanilla 1.15.3, there have been about 300 more 100-year runs, including vanilla and vanilla+Kuromi.
+
+Total human work was about 250 hours between July and December 2026, not including long playtesting sessions, which would add about +10%.
+
+The in-mod text is also AI-generated.
+
+[B]No public communication, including this message in any part, was written by AI, unless explicitly stated directly above the message (usually for patch notes). AI was used to do fact and grammar checking, between the initial draft and human editing.[/B]
