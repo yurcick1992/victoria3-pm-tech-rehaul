@@ -31,7 +31,6 @@ pmr_charter_refresh_start = {
 			if = { limit = { has_technology_researched = shell_gun } set_variable = pmr_chs_shell_gun }
 			if = { limit = { has_technology_researched = vulcanization } set_variable = pmr_chs_vulcanization }
 		}
-		debug_log = "PMR_CHARTER_REFRESH|START|19 technologies marked where held|[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -44,7 +43,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_artillery value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|artillery|automatic_machine_guns|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -54,7 +52,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_steel value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|steel|bessemer_process|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -64,7 +61,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_artillery value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|artillery|breech_loading_artillery|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -74,7 +70,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_art_academy value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|art_academy|camera|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -84,7 +79,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_fertilizer value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|fertilizer|catalytic_synthesis|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -95,7 +89,6 @@ pmr_charter_refresh = {
 				set_variable = { name = pmr_chr_automotive value = yes days = 90 }
 				set_variable = { name = pmr_chr_motor value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|automotive,motor|compression_ignition|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -106,7 +99,6 @@ pmr_charter_refresh = {
 				set_variable = { name = pmr_chr_explosives value = yes days = 90 }
 				set_variable = { name = pmr_chr_munition value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|explosives,munition|dynamite|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -116,7 +108,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_motor value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|motor|electric_railway|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -126,7 +117,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_explosives value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|explosives|electrical_capacitors|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -136,7 +126,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_art_academy value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|art_academy|film|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -146,7 +135,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_tooling value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|tooling|mechanical_tools|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -156,7 +144,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_textile value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|textile|mechanized_workshops|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -166,7 +153,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_fertilizer value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|fertilizer|nitrogen_fixation|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -176,7 +162,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_explosives value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|explosives|nitroglycerin|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -186,7 +171,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_steel value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|steel|open_hearth_process|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -196,7 +180,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_motor value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|motor|pumpjacks|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -206,7 +189,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_art_academy value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|art_academy|realism|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -216,7 +198,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_artillery value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|artillery|shell_gun|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 		if = {
@@ -226,7 +207,6 @@ pmr_charter_refresh = {
 				limit = { is_player = no }
 				set_variable = { name = pmr_chr_tooling value = yes days = 90 }
 				set_variable = { name = pmr_chr_any value = yes days = 90 }
-				debug_log = "PMR_CHARTER_REFRESH|tooling|vulcanization|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
 	}
