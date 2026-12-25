@@ -8382,4 +8382,5 @@ all."* The declaration of `1.2.d18` itself came after run 10 of `20261224_203141
    text, the concluded entries in the journal, the university entries, the research labels' languages.
 6. **`1.2.d18` is balance-ready and is mod 1.2.0** (the user, the same day, after the tenth century and the no-DLC load, F377 and F378: *"Yes,
    1.2.d18 is balance-ready, make the release build"*). Uploaded by the user the same day; tag `v1.2.0` on the release build `e54bf69b`.
-   Both forum posts updated by the user the same day (on their word; not read back, no copy in `release_notes/published/`).
+   Both forum posts updated by the user the same day (on their word). The first post is saved as they pasted it,
+   `release_notes/published/forum_first_post.txt`; the changelog post was not read back.

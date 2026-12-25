@@ -126,7 +126,7 @@ check them against the precedent.
 | `steam_over_vanilla.txt` | over vanilla on the release's game version, Workshop length | a post in the Workshop item's discussions |
 | `steam_known_issues.txt` | the known issues, Workshop length | the known-issues post in the Workshop item's discussions (edited in place) |
 | `forum_post.txt` | the thread's changelog post, **replaced wholesale** each release: a disclaimer, then each changelog in full in its own spoiler — this release over the previous one, every earlier release of the same game line over its predecessor back to the line's `x.y.0` (1.1.1 keeps 1.1.0 over 1.0.0), then this release over vanilla | the changelog post in the mod's Paradox forum thread, edited and replaced whole |
-| `forum_known_issues.txt` | the known issues in full, in a spoiler | the thread's first post (its known-issues section, replaced) |
+| `forum_known_issues.txt` | the known issues in full, in a spoiler | the thread's first post, only if the user wants the list there: since 1.2.0 that section is a link to the Workshop's known-issues discussion (`release_notes/published/forum_first_post.txt`), so ask before writing this file |
 
 And in the repository, in the same pass: **`CHANGELOG.md`** gets the release's entry at the top (the over-previous changelog at forum length,
 in Markdown; known issues pointed to `KNOWN_ISSUES.md`); **`KNOWN_ISSUES.md`** is rewritten for the release (the forum known issues in
