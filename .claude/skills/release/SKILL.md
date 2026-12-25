@@ -71,7 +71,7 @@ against the build and the newest measurement, and list every statement that is n
 |---|---|---|
 | the Workshop item's description | its public page, https://steamcommunity.com/sharedfiles/filedetails/?id=3829692484, read as BBCode with the snippet under **BBCode, always** below (never `innerText`); the last copy read is `release_notes/published/workshop_description.txt` | **the user only**: it is the user's own writing ("No public communication … was written or edited by AI"). Claude lists the obsolete statements and suggests no wording unless asked |
 | the forum thread's first post (the mod's description and its known-issues section) | https://forum.paradoxplaza.com/forum/threads/mod-no-free-upgrades-an-industrial-realism-overhaul.1947073/ — the forum shows automated browsers a verification check, which Claude never tries to get past: the user pastes the post from the editor's BBCode view, or passes the check in the built-in browser pane; the copy is `release_notes/published/forum_first_post.txt` | the user (the known-issues section is `forum_known_issues.txt`, replaced wholesale) |
-| `mod/.metadata/metadata.json` `short_description` (the launcher's, under 200 characters) | the repository | the user chose its wording (POLISH_1_0 R1): propose a change, never make one |
+| `mod/.metadata/metadata.json` `short_description` (under 200 characters; a Steam subscriber never sees it, it serves only uploads to Paradox Mods; checked 2026-12-25) | the repository | the user chose its wording (POLISH_1_0 R1): propose a change, never make one |
 | README's opening paragraph and scope (which game version, what the mod changes) | the repository | Claude, in the same pass |
 | CLAUDE.md §1.2 (the design record's list of changes) | the repository | Claude, in the same pass (CLAUDE.md §5.1 rule 10) |
 
@@ -110,7 +110,7 @@ const conv = n => [...n.childNodes].map(c => {
   if (t === 'DIV' && k === 'bb_h1') return '[h1]' + conv(c) + '[/h1]\n';
   if (t === 'DIV' && k === 'bb_h2') return '[h2]' + conv(c) + '[/h2]\n';
   if (t === 'DIV' && k === 'bb_h3') return '[h3]' + conv(c) + '[/h3]\n';
-  if (t === 'UL') return '[list]\n' + [...c.children].map(li => '[*]' + conv(li).replace(/\n$/, '')).join('\n') + '\n[/list]\n';
+  if (t === 'UL' || t === 'OL') { const g = t === 'UL' ? 'list' : 'olist'; return '[' + g + ']\n' + [...c.children].map(li => '[*]' + conv(li).replace(/\n$/, '')).join('\n') + '\n[/' + g + ']\n'; }
   return '<<UNKNOWN ' + t + '.' + k + '>>' + conv(c);   // teach the snippet before saving: never save a file with one of these
 }).join('');
 const bb = conv(document.querySelector('.workshopItemDescription'));

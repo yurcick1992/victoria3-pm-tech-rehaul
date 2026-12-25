@@ -26,7 +26,8 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 1. Game 1.15.3's hotfix changes, incorporated.
 2. Shipyards built and/or operated properly.
 
-**Mod 1.2, in one to two weeks (about 2026-12-13 to 12-20).** An extensive rework that must contain:
+**Mod 1.2, in one to two weeks (about 2026-12-13 to 12-20).** — **Done: released on the Workshop as mod 1.2.0 on 2026-12-25** (tag
+`v1.2.0`; the book `1.2.d18`, BALANCE_FRAMEWORK §10.177; F376–F378). An extensive rework that must contain:
 1. Everything ruled, built and canonised in the `1.2.dN` books. The most important is the extraction tiering (§10.115–§10.141).
 2. A wage rework, so that short-staffed industries raise wages more. — **CANCELLED 2026-12-10 (§10.151):** mod 1.2 does not touch
    wages; revisited only if a game update gives more relevant levers.
@@ -80,6 +81,10 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
 9. **State Assets merged into the mod** (the user's mod State Assets, Workshop 3669482073): its visualisation becomes part of NFU,
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
    **Moved to mod 1.2.1 (the user, 2026-12-25, BALANCE_FRAMEWORK §10.177).**
+
+**Mod 1.2.1 (no date).** What §10.177 moved out of 1.2:
+1. State Assets merged into the mod (item 9 above), once State Assets itself is updated for game 1.15.
+2. The rest of the localization pass, after State Assets' text ("The localization pass: the plan", below).
 
 ### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333) — CANCELLED 2026-12-10, a record
 
@@ -242,7 +247,7 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
 - **Kept saves** (§10.142 item 8): every save except the latest of each run is deleted, over all history, after the user confirms the
   inventory.
 - **Much later:** play time.
-- **The pre-release phase:**
+- **The pre-release phase** (done 2026-12-25 with mod 1.2.0; what was split off or left out: BALANCE_FRAMEWORK §10.177):
   - the localization pass over everything in 1.2 (the user, 2026-12-19; "The localization pass: the plan", below), before the public texts;
   - the five public texts;
   - `KNOWN_ISSUES.md` rewritten;

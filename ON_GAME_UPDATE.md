@@ -854,7 +854,8 @@ different versions are not comparable without saying so.
   power plant's AI desire on the state's manufacturing levels, the dynamite bonus on mountain state traits, companies re-pointed (Krupp to
   munitions, Schneider to electrics and tooling), the 1836 map (America's arms, munitions and explosives states, more naval administration).
   Kept at `C:\claude-code\vic3_game_1.15.3` (taken 2026-12-06 12:13, 350 MB). The pass's register is `GAME_UPDATE_1_15_3.md` (mod 1.1.3, the 1.1 book with a shipyard fix,
-  BALANCE_FRAMEWORK §10.144; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f`). The first sessions on it are
+  BALANCE_FRAMEWORK §10.144; released on the Workshop 2026-12-07, tag `v1.1.3` on `75481a6f`). Mod 1.2.0 (the book `1.2.d18`, §10.177) was released on the same
+  game version on 2026-12-25, tag `v1.2.0` on `e54bf69b`. The first sessions on it are
   `20261206_130808_g1153-alt-vanilla1-canon1` (F325), `20261206_192029_g1153-1.1.3.d1-n1` (F326) and
   `20261206_233043_g1153-1.1.3.d1-plus2-vanilla1` (F327). Its vanilla reference, eight centuries `20261207_120618_g1153-vanilla8` (F330),
   replaced `VANILLA_REF`, `VANILLA_WALL_REF`, `measured_base_wages.json` and the noise catalogue on 2026-12-08 (step 10); 1.15.2's eight stay

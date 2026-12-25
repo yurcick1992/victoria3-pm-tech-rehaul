@@ -1,9 +1,9 @@
 # PM & Tech Rehaul — Victoria 3 mod
 
 An economic-realism mod for **Victoria 3**. Mod 1.0 shipped on game 1.13 ("Matcha", 2026-10-30); mod 1.1 is built on game 1.15 ("Ivan-Chai"),
-where the canon has been since 2026-11-08, mod 1.1.1 on game 1.15.1 since 2026-11-12, mod 1.1.2 on game 1.15.2 since 2026-11-19, and mod 1.1.3 on game 1.15.3 since 2026-12-07 (Part 4). Players see it as **No Free Upgrades: An industrial realism overhaul** (the public files' titles since 2026-10-29). Since mod 1.1.2 the
+where the canon has been since 2026-11-08, mod 1.1.1 on game 1.15.1 since 2026-11-12, mod 1.1.2 on game 1.15.2 since 2026-11-19, mod 1.1.3 on game 1.15.3 since 2026-12-07, and mod 1.2.0, the current release, on game 1.15.3 since 2026-12-25 (Part 4). Players see it as **No Free Upgrades: An industrial realism overhaul** (the public files' titles since 2026-10-29). Since mod 1.1.2 the
 name in `mod/.metadata/metadata.json` takes the Workshop item's title form, `[<game macro version>] No Free Upgrades: An industrial realism
-overhaul. Version <mod version>` ("[1.15] … Version 1.1.3"), updated each release (the `release` skill); the Workshop item's title itself is
+overhaul. Version <mod version>` ("[1.15] … Version 1.2.0"), updated each release (the `release` skill); the Workshop item's title itself is
 set on its Steam page. "PM & Tech Rehaul" is the working name and lives on in every identifier — the folder
 `pm_tech_rehaul`, the id `com.yurcick.pm_tech_rehaul`, the `PM_TECH_REHAUL` log markers — which stay so subscribed playsets keep working. This repository holds the mod's generator (`config/` + `tools/`), the generated mod (`mod/`), a balance editor (`ui/`), a
 headless measurement harness (`tools/testbed/`) and the design record (the `.md` files).
@@ -16,9 +16,10 @@ fix it in the same pass.
 
 **The plan for the coming weeks is ROADMAP.md "The plan for December 2026"** (ruled 2026-12-06, BALANCE_FRAMEWORK §10.142).
 It has three parts:
-- mod 1.1.3: the game 1.15.3 hotfix, and shipyards and the navy fixed after their diagnosis;
-- mod 1.2: the `1.2.dN` canon, cheaper automation where building-level automation fails to pay, and the AI levers, then an
+- mod 1.1.3 (released 2026-12-07): the game 1.15.3 hotfix, and shipyards and the navy fixed after their diagnosis;
+- mod 1.2 (released 2026-12-25 as mod 1.2.0; §10.177): the `1.2.dN` canon, cheaper automation where building-level automation fails to pay, and the AI levers, then an
   extensive calibration; the wage rework was cancelled on 2026-12-10 (§10.151: mod 1.2 does not touch wages);
+- mod 1.2.1 (no date): State Assets' visualisation merged in and the rest of the localization pass (§10.177);
 - no mod 1.3 is planned.
 Where older text in this file or another doc gives other dates or orders, that section wins.
 
@@ -572,7 +573,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.174 | irrigated bananas make 55 fruit a level (vanilla 40), steam and diesel alike, in the next book `1.2.d17.2` (`ac4144b4`); a fix of a vanilla bug: once a game version fixes it, vanilla's figure is taken with no boost beyond it | in force; carried into `1.2.d18` |
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidy trio and shipyards back, the navy weights, the goods and research weights), the six §10.158 amendments retired | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 |
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is (no lever on his supply-ship target, the disposal gate or the shipyards); the very obsolete warships it keeps and the sailors it pays without a ship are a known issue: no significant effect found (F374, F375) | in force; H07 accepted at its recorded size |
-| 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2 (`config/localization/ground_names.json`), the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload | in force |
+| 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2 (`config/localization/ground_names.json`), the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready by the user and released as mod 1.2.0 on 2026-12-25 (tag `v1.2.0`) | in force |
 
 ---
 
@@ -845,9 +846,15 @@ runs (§10.175). It is `1.2.d17.1` below with two changes:
 - Kuromi's AI 8.0 → 8.1 (`external/kuromi_ai_8.1`, layout `b2b5d3a86f2d9610`). Our method AI's employment term 0 is kept over his 0.15, and
   the six §10.158 amendments are retired because 8.1 carries vanilla 1.15.3 itself.
 
-By field diff nothing else moves but `_debug_version` and records. Made by `tools/make_external_release_config.mjs` on `1.2.d17.2`. `mod/` and the
-deployed copy are its debug build (2026-12-24 09:00, "Version 1.2.d18"; every linter and the preflight pass). A syntax probe and a fixed n = 4
-measure it.
+By field diff nothing else moves but `_debug_version` and records. Made by `tools/make_external_release_config.mjs` on `1.2.d17.2`. Measured by
+ten centuries (F376, F378: world GDP 0.98× vanilla 1.15.3 on the median, runs 0.67–1.33, none past the barrier, no hoard, loss 8.74) and loaded
+without any DLC (F377). The user declared it balance-ready on 2026-12-25 (§10.177).
+
+**It is mod 1.2.0, on the Workshop since 2026-12-25** (game 1.15.3; tag `v1.2.0` on `e54bf69b`, the release build). The release build is the book
+itself, with no book swapped in; against the measured debug build it adds the deposits' names in ten languages and Pumping Engines' description, and
+leaves out the logging. The Workshop's change note and both discussion posts were read back the same day and match the drafts word for word:
+`CHANGELOG_WORKSHOP/1.2.0.txt` and `release_notes/published/`. `mod/` and the deployed copy are that release build; the next default build turns
+them back into a debug build.
 
 **From 2026-12-23 to 12-24 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d17.1`
 (`config/mod_config.1.2.d17.1.json` + twin)**: sha256 prefix **`1214c4f13afcd4b5d04b`** (tree twin `097027ed1900e7c68a24`, `1.2.d16`'s), canonised before
@@ -1010,12 +1017,12 @@ Engines), C 2.0, the desire ladder 455 / 1000 / 2200 / 4840, the quarter, nine t
 (logging untiered), the research mark and weight rules, tier-scaled and craft lines, engines on the power lines, the craft seeding fixes,
 the world gate and irrigation's drives (§10.115–§10.126); naval technologies lowered only while their entry ticks (§10.127); the
 technology pass (§10.129, §10.130); the administration and urban-centre entries held, every held follower a quarter (§10.131). Measured by
-five centuries (F289: world GDP 0.61× vanilla 1.15.2; `20261122_142920_g1152-canon12-n3` and its continuations). **The Workshop
-carries mod 1.1.3** (the 1.1 book with a shipyard fix, below) until mod 1.2 is released. Its predecessors, unmeasured or measured as
+five centuries (F289: world GDP 0.61× vanilla 1.15.2; `20261122_142920_g1152-canon12-n3` and its continuations). The Workshop
+carried mod 1.1.3 (the 1.1 book with a shipyard fix, below) until mod 1.2.0 on 2026-12-25. Its predecessors, unmeasured or measured as
 non-canon books, are `m12b-first` (F283, F284), `m12c-first` and `m12d-first`. Parts 1–3 still describe mod 1.1.x where the 1.2 rulings
 have not been folded in; the rulings in BALANCE_FRAMEWORK win (see the header).
 
-**Mod 1.1.3 on the Workshop (game 1.15.3, released 2026-12-07; §10.144) is the book `config/mod_config.1.1.3.d1.json` + twin** — sha256
+**Mod 1.1.3 (game 1.15.3, on the Workshop from 2026-12-07 to 12-25; §10.144) is the book `config/mod_config.1.1.3.d1.json` + twin** — sha256
 prefix **`d8becc5566a4ceb302fb`** (the tree twin `2928a5bf79758281`, the 1.1 canon's): the 1.15.1 canon below (`697d4869`) with the
 shipyard's AI base desire 1000 → 3000 and the AI base value 20,000 on the Industrial Port and Modern Port methods
 (`tools/make_fix_config.mjs`, its record `_fix_variant`), built on 1.15.3 by today's emitters (GAME_UPDATE_1_15_3 X41–X42: vanilla 1.15.3
@@ -1083,7 +1090,7 @@ What §1.2 and §1.3 leave out:
   administrative strategy.
 - **Trade and defines:** the five-class traded-quantity table at ×1 (F159 §7), copper in class C (§10.108.3); `NEconomy.WORLD_MARKET_MONOPOLY_THRESHOLD = 0.99`.
 
-## 4.2 Where it stands (2026-11-22)
+## 4.2 Where it stands (2026-12-25)
 
 - **The mod 1.2 book is built (2026-11-21, §10.125 and §10.126), not canon:** `config/mod_config.m12b-first.json` (+ twin), `node
   tools/make_book12.mjs --prefix m12b` on game 1.15.2 — the motor ladder with Compound Engines, C 2.0, the desire ladder 455 / 1000 / 2200 / 4840,
@@ -1105,7 +1112,7 @@ What §1.2 and §1.3 leave out:
   book broke (railways, flash freezing, navigation, combustion engine's sources), pumpjacks on rotary valve engine in place of dynamite,
   mining workers as a source for nitroglycerin and dynamite, the military industries' marks × 0.25, the financial entries and
   macroeconomics held, shift work's AI weight × 1.2. Not measured, not deployed.
-  **The canon since 2026-12-24: `1.2.d18`** (`bcab08cd`, §10.175) = `1.2.d17.1` with irrigated bananas at 55 fruit and Kuromi's AI 8.1 (our method AI's employment term kept, the §10.158 amendments retired). A syntax probe and a fixed n = 4 playing.
+  **The canon since 2026-12-24: `1.2.d18`** (`bcab08cd`, §10.175) = `1.2.d17.1` with irrigated bananas at 55 fruit and Kuromi's AI 8.1 (our method AI's employment term kept, the §10.158 amendments retired); **released as mod 1.2.0 on 2026-12-25**. Measured by ten centuries (F376, F378: world GDP 0.98× on the median, runs 0.67–1.33, the dip 0.78 in 1906; none past the barrier, no hoard; U\* of the world 65% in 1913 and 48% at the end, the USA 2%, Britain 5%, Germany 30%; industry prices 0.83 of 1900; loss 8.74). **Open:** the old factories are not pushed out (a backward industry in its own market keeps 114% of its workers over a decade, tier-1 workers still rise); the USA runs out of labour; the runs scatter widely; universities at about half of vanilla's in 1846–86 and sulfur output at 0.2–0.3× in the middle decades, neither ruled.
   **From 2026-12-23 to 12-24: `1.2.d17.1`** (`1214c4f1`, §10.173) = `1.2.d16` with the engine works' own power lines on tools and the arcades on coal: no building consumes a good it makes. Not measured by full runs; `1.2.d16`'s open points below stand.
   **From 2026-12-22 (evening) to 12-23: `1.2.d16`** (`265b1cb3`, §10.172) = `1.2.d15` with cost slope C 1.9 and inputs × 1.1 on the t0 and t1 rungs of eight industries; measured by six centuries (F369, F372: world GDP 0.94× on the median, runs 0.68–1.14, none past the barrier, no hoard; U\* of the world 64% in 1913 and 49% at the end; industry prices 0.87 of 1900). **Open:** the runs scatter widely; one country a run builds old plants again after 1930 (F370: for engines the AI over-forecasts works that consume their own engines, a defect of our automation lines, fixed in the test book `1.2.d17`, F371, not canon); t3 small-arms works that pay at the price floor.
   **Earlier on 2026-12-22: `1.2.d15`** (`8c962a26`, §10.170) = `1.2.d10` + dearer economic buildings, the luxury rework, the two input lifts and the AI-value pass; measured by four centuries (F364: world GDP 0.87×, runs 0.75–1.04, none past the barrier, no hoard; U\* of the world 63% in 1913 and 47% at the end; industry prices 0.88 of 1900). **Open: t1 stays late** (F367: its plants are profitable, and 85% of what the leaders add after 1900 is built by countries holding t2's technology); the pass against it is built as `1.2.d16` (§10.171, F368: cost slope C 1.9, inputs × 1.1 on the t0 and t1 rungs of eight industries) and measured by F369 (n = 3: the leaders' t0 and t1 factory workers 2.9M in 1936 against 4.4M; world GDP 1.11×, runs 1.11 / 1.00 / 1.14, none past the barrier; one country a run builds old plants again after 1930; t3 small-arms works pay at the price floor and flood the world). Fertilizer and explosives stay short and are accepted (F366).
@@ -1283,7 +1290,7 @@ One line per canon; the reasons are in the § named. The files of every former c
 | 12-22 | `1.2.d15` | every economic building dearer (`1.2.d13`), the crafts' luxury methods and the merged lines sized on t2 (`1.2.d14`), fertilizer's lift 1.0 and paper's 1.1, the AI-value pass — canonised after its runs (F364, n = 4: world GDP 0.87×, none past the barrier) | 10.160, 10.167–10.170 |
 | 12-22 → 12-23 | `1.2.d16` | cost slope C 2.2 → 1.9 (t2 −14%, t3 −25%, t0 +16%), inputs × 1.1 on the t0 and t1 rungs of eight industries — canonised after its first three runs; measured by F369 and F372 (n = 6: world GDP 0.94×, runs 0.68–1.14, none past the barrier) | 10.171, 10.172 |
 | 12-23 → 12-24 | `1.2.d17.1` | no building consumes a good it makes: the engine works' own power lines on tools (`1.2.d17`), the arcades' 1 electricity → 1 coal — canonised before any full run | 10.173 |
-| 12-24 → | `1.2.d18` | irrigated bananas 55 fruit (`1.2.d17.2`); Kuromi's AI 8.1, the six §10.158 amendments retired — canonised before its runs | 10.174, 10.175 |
+| 12-24 → | `1.2.d18` | irrigated bananas 55 fruit (`1.2.d17.2`); Kuromi's AI 8.1, the six §10.158 amendments retired — canonised before its runs; measured by F376 and F378 (n = 10: world GDP 0.98×, runs 0.67–1.33, none past the barrier) — **mod 1.2.0** (game 1.15.3) | 10.174, 10.175, 10.177 |
 
 ⚠ **Returning to the pre-artmerge family would need the performance changes reimplemented** — those books carry neither tick-cost fix (resource-slot
 dams, `dams.layout = resource4`; trigger-placed research entries, `research_events.placement = script`; F220/F221).
