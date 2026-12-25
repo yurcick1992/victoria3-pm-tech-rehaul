@@ -31671,3 +31671,47 @@ The play-time figures compare runs played 17 days apart; the alternating batches
 **What it does NOT say.** What the +8% per unit is made of (our scripts, Kuromi's AI, more building types for the AI to rank, more goods
 flows): not separated. Anything about a player's game: a player who industrialises harder than the AI gets the larger world and the
 per-unit cost together. Whether the engine's cost per pop object differs between a craft's small pops and a factory's.
+
+### F379 addendum (2026-12-26): do more building types mean more buildings, and why not more pop objects
+
+The user's follow-up. Same saves, per building record (a working script: each record's type, state, levels, live pop objects, their
+workforce, professions and culture-religion pairs). A **pair** is one industry in one state; vanilla has one record a pair by construction.
+
+**1. In factories the rungs rarely stand side by side; in deposits they do** (1936, medians):
+
+| | manufacturing, mod | manufacturing, vanilla | deposits, mod | deposits, vanilla |
+|---|---|---|---|---|
+| pairs (state × industry) | 3,213 | 3,075 | 1,137 | 1,235 |
+| records | 3,898 | 3,075 | 2,126 | 1,235 |
+| records a pair | 1.21 | 1.00 | 1.86 | 1.00 |
+| pairs with 1 / 2 / 3 / 4 rungs | 2,641 / 457 / 98 / 5 | | 463 / 366 / 317 / 0 | |
+| workforce a pair | 11,771 | 20,086 | 37,786 | 31,883 |
+| live pop objects a pair | 6.96 | 8.21 | 15.40 | 9.88 |
+
+- Manufacturing pairs by what stands in them: a craft alone 1,236, t2 alone 544, t1 alone 391, a t0 factory alone 332, t3 alone 149;
+  564 pairs hold several rungs. In those, 424 of the 678 older rungs have under 1,000 workers, and the older rungs hold 24% of the pair's
+  workers.
+- Deposit pairs: all three rungs 317, two 366, one 463. The older rungs hold 59% of the pair's workers: each rung has slots of its own.
+
+**2. A record's pop objects follow its headcount, alike in both arms** (manufacturing records; pop objects a record, mod / vanilla):
+under 100 workers 2.5 / 2.5; 100–500 3.9 / 5.2; 500–1,000 3.8 / 6.3; 1,000–2,500 5.2 / 7.2; 2,500–5,000 7.5 / 8.0; 5,000–10,000
+7.7 / 8.4; 10,000–25,000 8.9 / 9.6; 25,000–50,000 10.3 / 10.6; 50,000–100,000 11.1 / 12.0; above 14.6 / 14.9. Professions a record rise
+from 2 to 3.9 and culture-religion pairs from 1.5 to 6.6 over the same range (the mod's 100–2,500 rows are lower because a craft has two
+professions). In records under 100 workers 89–91% of the pop objects are under 30 workers each. The game's pop consolidation
+(`POP_MERGE_MAX_WORKFORCE_*`, 30 at the default rule rising toward 50 with the world's pop count, where a building holds at least four
+pops of the profession) merges such pops inside a building, which is consistent with the curve, though not tested here.
+
+**3. What the split costs in pop objects, and what pays for it.** Each mod pair's workers put into one record, at the mod's own curve:
+
+| | actual | as one record a pair | the split adds |
+|---|---|---|---|
+| manufacturing | 21,343 | 19,205 | 2,138 (+11%) |
+| deposits | 18,222 | 10,577 | 7,645 (+72%) |
+
+Together about 9,800, 8.5% of the mod's 115,057 live pop objects: without the split the mod's world would hold about 0.83× vanilla's.
+The other 22,000 are the economy: 39.8M manufacturing workers against 61.9M on 4% more pairs, 614 fewer farm records, and smaller urban
+centres and infrastructure (levels 0.69× and 0.65× vanilla's).
+
+**Not measured:** how many pairs held two rungs earlier in the century and lost the older one (1936 only); why a pair mostly holds one
+rung (the likeliest reading: a state whose industry never left the craft, 38% of the pairs, and a late industrialiser building its newest
+rung directly; neither counted). The one-record figure reads a pair's pop objects off the curve's ten headcount bands.
