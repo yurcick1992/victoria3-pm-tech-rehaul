@@ -91,7 +91,7 @@ import { fileURLToPath } from 'node:url';
 //     record alone on its definition keeps TAG whatever its flag. A group with two mains (or none) gives the plain TAG to its
 //     most populous main (else record) and names the group on stderr — see the KEY block for why nobody-gets-it is worse;
 //   · each entry carries `tag` (the definition — read it rather than parsing the key), `civil_war` (`civil_war=yes`) and
-//     `last_civil_war_date` (the save's own field, verbatim; whether it marks a war's start or end is NOT verified);
+//     `last_civil_war_date` (the save's own field, verbatim: the day the civil war was won, FINDINGS F380);
 //   · `world.gdp` / `world.population` sum over EVERY country record, not over the keyed map;
 //   · every other reference to a country uses the same key — `overlord`, `states.<id>.country`, the `top_producers` rows —
 //     and each state's TRADE is added to its OWN owner's entry (v10/v11 added a dropped side's trade capacity to the entry

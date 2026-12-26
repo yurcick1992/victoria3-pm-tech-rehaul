@@ -525,6 +525,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F377 | `1.2.d18` without any DLC (every installed one disabled) loads and plays 1836 → 1841: 56 lines in `error.log`, every class also in vanilla's own runs, none naming a file of ours or Kuromi's (2026-12-25; session `20261225_131535_no-dlc-1.2.d18`, n = 1) | in force; a load test, never economy data |
 | F378 | `1.2.d18` (the canon, the book of mod 1.2.0) at ten centuries: world GDP 0.98× vanilla 1.15.3 on the median, runs 0.67–1.33; none past the barrier, no hoard (the world's pools 0.05 of GDP against vanilla's 0.40); U\* of the world 65.2% in 1913, 47.7% at the end; industry prices 0.83 of 1900; tier-1 workers 3.1M → 4.9M; loss 8.74; goal tiers 2 and 3 clean after the rulings (A5–A7, S6, X5–X8, R6) (2026-12-25; sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`) | in force; completes F376 |
 | F379 | Why the extra buildings of `1.2.d18` cost no play time: in 1936 its world has vanilla's number of building records (16,556 against 16,550) and 0.90× its live pop objects (0.88–0.91× from 1870), because fewer people work in buildings; the tier split adds 823 manufacturing and 890 deposit records, the rest of the world has about 1,600 fewer; an old rung holds 3.4–5.2 pop objects a record against 9 on t2 and t3; at the same pop-object count the mod is 7.9% dearer per in-game year, play time ×1.018 (2026-12-26; no new run, F378's ten centuries against vanilla 1.15.3's eight and their 1936 saves) | in force; play time directional (other days) |
+| F380 | Do countries that start with backward laws keep them (a player's report)? On `1.2.d18` not the economic ones (independent countries of at least 1M people still on the starting law in 1936: traditionalism 3% against vanilla's 36%, serfdom 6% against 12%, no schools 12% against 38%), yes the political and social ones, as in vanilla (autocracy 34% against 42%, slavery 57% and 57%, state religion 84% against 90%); far more leave by reform than by revolution; the least progressive third does not catch up (gap 24.5 → 23.1 points; vanilla 24.2 → 30.7); the faster economic reform comes with Kuromi's AI (`1.2.d8` against `1.2.d8d`, n = 3 each) (2026-12-26; no new run; reader `law_reform.mjs`) | in force; AI countries only; the metrics are readings, not register lines |
 
 ---
 
@@ -31715,3 +31716,76 @@ centres and infrastructure (levels 0.69× and 0.65× vanilla's).
 **Not measured:** how many pairs held two rungs earlier in the century and lost the older one (1936 only); why a pair mostly holds one
 rung (the likeliest reading: a state whose industry never left the craft, 38% of the pairs, and a late industrialiser building its newest
 rung directly; neither counted). The one-record figure reads a pair's pop objects off the curve's ten headcount bands.
+
+## F380 — DO COUNTRIES THAT START WITH BACKWARD LAWS KEEP THEM? ON `1.2.d18` NOT THE ECONOMIC ONES (TRADITIONALISM 3% STILL ON IT IN 1936, VANILLA 36%), YES THE POLITICAL AND SOCIAL ONES, AS IN VANILLA (AUTOCRACY 34%, SLAVERY 57%, STATE RELIGION 84%); REVOLUTIONS DO NOT HIDE A LACK OF REFORM; THE LEAST PROGRESSIVE THIRD DOES NOT CATCH UP (2026-12-26; no new run; F378's ten centuries against vanilla 1.15.3's eight, and F344's `1.2.d8` against `1.2.d8d`, n = 3 each)
+
+**The question** (the user, from a player's report that countries starting with backward laws tend to stay on them): is it true, read by
+metrics that do not depend on the number of countries, which is random; and *"staying on backward laws and then getting a revolution is not
+the same as adopting in the regular way"*. The report named neither a law nor a version.
+
+**Arms, n, source.** `1.2.d18` (mod 1.2.0; sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`, n = 10)
+against vanilla 1.15.3 (`20261207_120618_g1153-vanilla8`, n = 8). For the cause, `1.2.d8` against `1.2.d8d`, the same book without and with
+Kuromi's AI 8.0 (`20261213_174925_g1153-ai-r3` and `20261215_003152_g1153-ai-r3-rest`, run 10 stitched; n = 3 each). Reader:
+`tools/testbed/ledger/law_reform.mjs`, on the yearly save summaries.
+
+**The method.**
+- **The cohort** is every country with a government at the first summary (1837.1.1; 288 countries), followed by its id to 1936. Countries
+  formed, released or split off later never enter. An annexed country counts until it disappears.
+- **Backward and progressive** are the game's own `progressiveness` of each law. A country leaves a law at its first move to a more
+  progressive one outside the listed set.
+- **Reform or revolution.** Rebels who win replace the country's record with one of their own id; a government's reform keeps the id. Checked
+  against the event log: 744 replaced records against 749 rebel victories on `1.2.d18`, 640 against 651 in vanilla. Three or more law groups
+  changed in one year on the same id count as scripted.
+
+**1. The fate of the starting law.** Countries independent at the start with at least 1M people; %, medians of the runs, the range in brackets.
+
+| starting law | countries | mod: still 1870 / 1900 / 1936 | vanilla: still 1870 / 1900 / 1936 | mod: left by reform / revolution / script | vanilla: the same |
+|---|---|---|---|---|---|
+| serfdom, manorialism | 23 | 42 / 11 / 6 (0–10) | 67 / 31 / 12 (0–42) | 94 / 0 / 0 | 83 / 0 / 0 |
+| traditionalism | 27 | 76 / 38 / 3 (0–19) | 87 / 61 / 36 (18–52) | 94 / 4 / 0 | 64 / 0 / 0 |
+| no schools | 31 | 51 / 23 / 12 (0–23) | 80 / 57 / 38 (31–55) | 85 / 2 / 0 | 60 / 2 / 0 |
+| autocracy | 33 | 72 / 60 / 34 (20–47) | 75 / 67 / 42 (23–50) | 51 / 8 / 7 | 46 / 7 / 7 |
+| any slavery | 31 | 93 / 73 / 57 (49–73) | 87 / 69 / 57 (37–74) | 36 / 5 / 0 | 32 / 5 / 0 |
+| state religion | 30 | 93 / 92 / 84 (67–93) | 96 / 92 / 90 (79–100) | 15 / 4 / 0 | 10 / 0 / 0 |
+| no women's rights | 46.5 | 98 / 97 / 87 (74–94) | 99 / 96 / 89 (74–97) | 12 / 0 / 0 | 10 / 0 / 0 |
+| child labour allowed | 53.5 | 99 / 97 / 91 (82–95) | 100 / 95 / 88 (81–98) | 9 / 0 / 0 | 10 / 2 / 0 |
+
+Over the whole cohort, small states and subjects included, the picture is the same (still in 1936, mod / vanilla): serfdom 4 / 12,
+traditionalism 13 / 33, no schools 8 / 35, autocracy 47 / 50, slavery 65 / 66, state religion 89 / 90, no women's rights 90 / 90, child
+labour 90 / 89. Traditionalism (8–15 against 22–38) and no schools (4–12 against 30–39) are the laws whose ranges do not meet there.
+
+**2. The pace.** Regular reforms out of a backward law per 100 country-years spent on it, whole cohort, mod / vanilla: army 4.20 / 0.95,
+schools 2.40 / 0.77, land 2.29 / 1.41, economic system 1.15 / 0.75, taxation 0.98 / 0.37, citizenship 0.50 / 0.23, distribution of power
+0.47 / 0.42, slavery 0.32 / 0.31, bureaucracy 0.21 / 0.09, child labour 0.07 / 0.07, church 0.07 / 0.05, women's rights 0.05 / 0.05. On
+independent years alone the order and the gaps hold (economic system 1.03 / 0.75, distribution of power 0.51 / 0.44).
+
+**3. Catch-up.** The cohort in thirds by its starting score (the mean progressiveness of all its laws), survivors, start → 1936:
+
+| third | mod | vanilla | mod: progressive / regressive reforms, rebel victories per 100 country-years | vanilla: the same |
+|---|---|---|---|---|
+| least progressive | −34.6 → −11.7 | −34.3 → −18.3 | 11.38 / 3.06, 0.37 | 6.53 / 1.82, 0.35 |
+| middle | −27.2 → −10.5 | −27.1 → −11.4 | 10.33 / 4.35, 0.21 | 6.68 / 2.49, 0.29 |
+| most progressive | −10.1 → 11.0 | −10.1 → 11.2 | 14.11 / 5.48, 0.32 | 10.63 / 2.85, 0.52 |
+| gap, most − least | 24.5 → 23.1 (17.9–27.3) | 24.2 → 30.7 (22.1–36.5) | | |
+
+The least progressive third reforms at about the middle third's pace, and after a century stands about where the most progressive third began.
+
+**4. The faster economic reform comes with Kuromi's AI.** Still on the starting law in 1936 (the ≥ 1M cohort), `1.2.d8` / `1.2.d8d`:
+traditionalism 35 (27–39) / 6 (0–6), no schools 35 (29–42) / 8 (5–11), serfdom 23 (18–26) / 0 (0–0), autocracy 46 (31–52) / 25 (13–39),
+slavery 56 (55–63) / 51 (38–54), state religion 85 (84–93) / 81 (66–83). `1.2.d8`, our tiers under vanilla's political AI, reads like
+vanilla. Which of his files does it is not established.
+
+**5. Where a player would see it** (examples, never metrics, §10.170): the Ottomans keep slavery to 1936 in 10 of 10 runs (vanilla 7 of 8),
+Brazil in 9 of 10 (5 of 8), the USA in 6 of 10 (2 of 8; F376, F378). Persia keeps autocracy in 7 of the 8 runs it survives (vanilla 5 of 6).
+
+**Confidence.** The split between the two kinds of law is large and in every run of both arms. The mod against vanilla is firm for
+traditionalism and no schools, directional for autocracy, serfdom and state religion (the ranges overlap), and nil for slavery overall; the
+USA's and Brazil's slavery is a difference of a few runs. Section 4 is n = 3 an arm.
+
+**What it does NOT say.** That any one law change was a reform: a single law set by an event or imposed by another country reads as one, so
+"reform" is an upper bound. What happened in 1836, before the first summary. Whether a player's own country is held back: these are AI
+countries. Why slavery, state religion and the social laws last (the interest groups, the AI's weights and the conditions of each law were not
+read). Whether it is a fault: the stay on political and social laws is vanilla's own. Nothing here is an aim, and no lever is proposed.
+
+**For later runs:** the game has on_actions for an enactment that passes (`on_law_enactment_pass`) and for a law activated for any reason
+(`on_law_activated`); logging both would replace the inference from yearly differences. Not built, and not tried in a run.

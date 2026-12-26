@@ -2236,6 +2236,14 @@ The shipped rule is `needSplit()` in `ui/econ.js`; these measured it (F24–F44,
   importance beside "every arm run outside vanilla's range". Silent unless it trips. Traps: read it against vanilla on the SAME game version (it
   warns on a different `gNNNN` session prefix; F329 shows four false shortages across versions); a run without GW lines is listed, not counted.
   The user's rulings on its trips are in `ledger/start_rulings.json` (accepted or re-referenced at a recorded size, or ignored until lifted): at or under the size a trip is printed as ruled, over it it trips again.
+- **`ledger/law_reform.mjs`** `--arm <label>=<group>[:<setup>] [--arm …] [--ref <group>[:<setup>] | --no-ref] [--countries TUR,BRZ] [--runs]
+  [--json out]` (2026-12-26, F380) — do countries that start with backward laws keep them: (1) the fate of each starting law (still on it at
+  1870 / 1900 / 1936; left by reform, revolution or script), (2) regular reforms per 100 country-years on a backward law, (3) the gap between
+  the least and the most progressive third. Fixed cohort of the first summary, so the random number of countries does not enter; a rebel
+  victory is told from a reform by the country id it replaces, checked against `events.tsv` on every call. From yearly summaries, six runs at
+  a time (18 centuries in about 15 s). Not in the loss or the ledger. Traps: a single law set by an event or imposed counts as a reform; a
+  move inside a listed set (legacy slavery → slave trade) is no move; summaries more than a year apart overstate "scripted" (it warns); read
+  it against vanilla on the same game version (it warns).
 - **`ledger/supply_ships.mjs`** `<label>=<group>[:<setup>] [...] [--tags GBR,USA,FRA,GER,RUS,JAP] [--threshold 1000] [--no-melt] [--json out]` —
   is a country's supply-ship pool adequate (§10.141, CLAUDE.md §3.3; F315): per arm and tracked country the AVAILABLE pool at the end (median, the
   total with the assigned ships, runs under the line), the run-years under the line from save summaries v21 on, and the shipyard and naval-logistics
