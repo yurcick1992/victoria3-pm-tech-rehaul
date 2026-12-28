@@ -145,6 +145,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.175 | Kuromi's AI 8.1 merged as `1.2.d18` on `1.2.d17.2`: our method AI's employment term 0 kept over his 0.15, everything else his (vanilla's subsidies back, the navy weights, the goods and research weights), the six §10.158 amendments retired as he carries vanilla 1.15.3 himself; canonised before its runs | in force; the canon since 2026-12-24 (`bcab08cd`), deployed; a syntax probe and a fixed n = 4 | here |
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is: no lever on his supply-ship target, the disposal gate or the shipyards; the very obsolete warships it keeps and the sailors it pays without a ship are a known issue, since no significant effect on naval performance or anything else was found (F374, F375) | in force; H07 accepted at its recorded size | here |
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
+| 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 
 ---
 
@@ -8387,3 +8388,48 @@ all."* The declaration of `1.2.d18` itself came after run 10 of `20261224_203141
 7. **No licence exception for Kuromi's files** (the user, the same day: *"Kuromi told me that he considers his work free to use by anyone, so no
    exceptions are needed"*). Out of `LICENSE` at once. The mod 1.2.0 texts as published still say "Kuromi's files excepted" (the Workshop's
    changes over vanilla, the forum changelog); they stay, and the next release's texts drop it.
+
+## 10.178 — Synthetic rubber and synthetic oil: three synthetics tiers, for mod 1.3 (user-ruled 2026-12-28)
+
+The user: *"Let's go with synthetic oil and rubber for 1.3, and nothing else. Unless both 1) 1.3 comes very late, close to or after vanilla
+1.16 release 2) 1.16 reworks this thing by itself"*; on the shares, *"separate secondary PMs on t3, each one replaces a quarter of dye for
+silk/oil/rubber respectively; for t2 leave vanilla share of silk"*; and last *"vanilla's deal for t3 silk, t1 loses silk, backlog it"*.
+Nothing is built.
+
+1. **The synthetics plant becomes three rungs.** Numbers by the formula at the canon's values (A 2.35, B 1.64, C 1.9; the anchor today's t1):
+
+   | rung | gate | dye | inputs | points | rows |
+   |---|---|---|---|---|---|
+   | t1 Synthetic Dye (today's) | `aniline` (tech era 3) | 80 | 24 sulfur + 36 fertilizer | 1,680 | none |
+   | t2, new | `art_silk` (4) | 188 | 39.4 sulfur + 59 fertilizer | 3,192 | silk |
+   | t3, new | `catalytic_synthesis` (5) | 441.8 | 64.6 sulfur + 96.8 fertilizer | 6,065 | silk · rubber · oil |
+
+2. **The gates.** `art_silk` is the only tech-era-4 technology behind `aniline`, so no country has t2 without t1. `catalytic_synthesis` (minted,
+   already the t3 fertilizer rung's gate) gains `art_silk` as a third prerequisite. No technology is minted: rubber and oil come with the t3 rung.
+3. **The secondary rows**, each switched on its own, so a t3 plant may run any mix:
+
+   | rung | row | dye | makes | other inputs |
+   |---|---|---|---|---|
+   | t2 | silk (vanilla's Rayon, by the share rule of §10.119 item 2) | −23.5 | 70.5 silk | +28.2 wood |
+   | t3 | silk (the same) | −55.2 | 165.7 silk | +66.3 wood |
+   | t3 | rubber | −110.5 (a quarter) | 110.5 rubber | −16.1 sulfur − 24.2 fertilizer, +25.6 coal + 25.6 electricity |
+   | t3 | oil | −110.5 (a quarter) | 110.5 oil | −16.1 sulfur − 24.2 fertilizer, +51.1 coal |
+
+   Rubber and oil swap one for one, in units and at base price (both goods and dye £40), and their inputs swap at equal base value. With all
+   three on a t3 plant makes 165.7 dye, 165.7 silk, 110.5 rubber and 110.5 oil; no combination takes a good below zero.
+4. **t1 loses its silk row.** `pm_rayon` moves to t2 and t3, so silk has to be built for. The method stays in the game (§10.167 item 5).
+5. **Ruled departures.** t2 and t3 are additions vanilla has no method for (§10.72). The t2 rung shares its gate with the industry's own silk
+   row, which the generator refuses today (rule 3 of `lib_tier4_spec.mjs`): it needs a named exception.
+6. **When it is dropped:** only if mod 1.3 comes close to or after game 1.16 AND 1.16 reworks synthetics itself. One of the two is not enough.
+7. **Considered and left out.** Artificial cotton: rayon in another form, important only from about 1936, and fabric stands at 69–74% of base.
+   Plastics: the glassworks' Houseware Plastics already covers them. Medicines: no new goods.
+
+**What the numbers rest on** (`1.2.d18`, session `20261224_203141_g1153-1.2.d18-plus6`, n = 6):
+- **Prices ÷ dye's, 1930 and 1935, medians over 76 market readings:** rubber 1.17, silk 1.00, oil 0.91 (oil dearer than dye in 32%). Oil is
+  expected to be a niche choice, for markets short of it. They are prices before any such plant exists.
+- **`catalytic_synthesis` was first held in 1932 in one run, 1936 in another and never in four; `art_silk` in 1908–1926.** So the AI is expected
+  to use t2, and rubber and oil will mostly be the player's.
+- **The industry is almost dead today:** 6–61 levels in the world at the end (vanilla 1.15.3: 205–361).
+
+**Open, for the build:** the new rungs' names (Claude's placeholders: Synthetic Indigo, High-Pressure Synthesis); the rubber and oil rows'
+staffing; the numbers, to be recomputed on the book of the day.

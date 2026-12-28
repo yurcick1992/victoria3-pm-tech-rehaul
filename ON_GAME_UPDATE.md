@@ -913,6 +913,9 @@ over (vanilla now does it itself: keep ours, drop it or merge), or contradicted?
 - **The measurement** (CLAUDE.md §2.10, §5.6). Displayed GDP is 52 × the weekly value added of a country's goods producers at its market's prices
   (F45, F257); the wage model's weights are `wage_weight` and `POP_SIZE_PACKAGE`; saves key goods by position; the telemetry's data functions and
   the tick schedule (§2.3.2–§2.3.3).
+- **Synthetic rubber and oil** (§10.178, ruled for mod 1.3, not built). Vanilla's synthetics plant has one main method (dye) and one secondary
+  (Rayon), and only plantations make rubber. On game 1.16, check whether vanilla reworks synthetics: if it does and mod 1.3 is not out yet,
+  the item is dropped.
 
 ### 5.2 Rulings defined relative to a vanilla number
 

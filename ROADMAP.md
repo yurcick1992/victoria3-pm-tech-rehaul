@@ -255,7 +255,9 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
     Pumping Engines' text and icon, concluded entries out of the journal list, the script performance audit,
     the mandated looms, the university entries;
   - the misplaced-capital AI-value pass (§10.121.2): done before the last calibration instead, in `1.2.d15` (§10.169, 2026-12-20).
-- **No mod 1.3 is currently planned.** The items placed "after 1.2" (§10.119) have no release.
+- **Mod 1.3, no date, has one ruled item so far** (the user, 2026-12-28, BALANCE_FRAMEWORK §10.178): synthetic rubber and oil, the synthetics
+  plant in three tiers. It is dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself. The items placed
+  "after 1.2" (§10.119) still have no release. (Until 2026-12-28 this line read "No mod 1.3 is currently planned".)
 
 ### The localization pass: the plan (2026-12-19) — pre-release, not started
 
