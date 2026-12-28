@@ -8396,6 +8396,11 @@ The user: *"Let's go with synthetic oil and rubber for 1.3, and nothing else. Un
 silk/oil/rubber respectively; for t2 leave vanilla share of silk"*; and last *"vanilla's deal for t3 silk, t1 loses silk, backlog it"*.
 Nothing is built.
 
+**The numbers below are not set in stone; the principle is** (the user, the same day: the numbers *"stem from the current ladder coefficients, are not
+set in stone forever. What stays is the principle: quarters replaced, 1:1 for oil and rubber but not silk"*). When the coefficients move, every
+quantity here is recomputed. What stays: rubber and oil each replace a quarter of the t3 plant's dye, one for one; silk is not one for one but
+keeps vanilla's deal (an eighth of the dye, three silk for each dye given up).
+
 1. **The synthetics plant becomes three rungs.** Numbers by the formula at the canon's values (A 2.35, B 1.64, C 1.9; the anchor today's t1):
 
    | rung | gate | dye | inputs | points | rows |
@@ -8432,4 +8437,4 @@ Nothing is built.
 - **The industry is almost dead today:** 6–61 levels in the world at the end (vanilla 1.15.3: 205–361).
 
 **Open, for the build:** the new rungs' names (Claude's placeholders: Synthetic Indigo, High-Pressure Synthesis); the rubber and oil rows'
-staffing; the numbers, to be recomputed on the book of the day.
+staffing; every quantity, recomputed from the ladder coefficients of the book it is built on.
