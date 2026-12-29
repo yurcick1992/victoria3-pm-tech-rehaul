@@ -16,8 +16,10 @@
 // The hover box of such a pictogram is that name and nothing else (the user, 2026-12-29: "use just 'coal mines' or 'steel mills'"). It is a box type
 // of our own, made from vanilla's FancyTooltip_BuildingType: vanilla never overrides a block twice, so its name could not be replaced from outside.
 // A tier unlocked by Industry Rights is always shown, with its own levels only: that charter covers one tier (F381).
-// Left as vanilla: monopolies, the charter menus, the per-building graphs, and the tooltips (gui/custom_tooltip.gui is not owned; it uses
-// vanilla's company_building_item types, which stay untouched here - this file adds types of its own).
+// The hover box of a whole company (many screens show it) is vanilla's FancyTooltip_Company / FancyTooltip_CompanyType, defined in the 13,000-line
+// gui/custom_tooltip.gui. That file is not owned: gui/000_pmr_company_types.gui defines the two under the same names, and the game keeps the first
+// definition it reads (Better Politics Mod and GDP Ownership Display rely on the same). Its "in N Industries" counted tiers, so the phrase goes.
+// Left as vanilla: monopolies, the charter menus, the per-building graphs.
 //
 // Every edit asserts that it matches exactly once: a patch that moves these blocks stops the emitter.
 
@@ -85,6 +87,11 @@ for (const k of keys) {
   const v = tag.get(k) || { rep: 'n', n: 1, l: [k, k, k] };
   loc.push(` ${k}_pmr_rep: "${v.rep}"`, ` ${k}_pmr_n: "${v.n}"`, ...v.l.map((x, i) => ` ${k}_pmr_l${i + 2}: "${x}"`));
 }
+// what stands before and after the counted phrase in vanilla's sentence, and what replaces the three together
+const COUNT_PHRASE = {
+  english: [' in ', '', ''], german: [' in ', '', ''], french: [' de ', '', ''], russian: [' ', '', ''], spanish: [' en ', '', ''], braz_por: [' em ', '', ''],
+  polish: [' wykorzystywanych przez ', ')', ''], japanese: ['の', 'において', 'において'], korean: ['의 ', ' 내', ' 내'], turkish: [' ', '', ''], simp_chinese: ['', '', ''],
+};
 for (const lang of CFG.languages) {
   const p = join(MOD, 'localization', lang, `zzz_pm_rehaul_company_gui_l_${lang}.yml`);
   mkdirSync(dirname(p), { recursive: true });
@@ -97,6 +104,21 @@ for (const lang of CFG.languages) {
     names.push(` ${k}_pmr_ind: "${van.get(own[0])}"`);
   }
   writeFileSync(p, `\uFEFFl_${lang}:\n${[...loc, ...names].join('\n')}\n`, 'utf8');
+  // the sentence over a foundable company's pictograms, without its count of "industries" (it counts tiers): vanilla's text, one phrase cut
+  const line = /^ *DATA_COMPANY_TYPE_NAME_FORMAT_TOOLTIP:\d* "(.*)"/m.exec(strip(readFileSync(join(GAME, 'localization', lang, `customized_tooltips_l_${lang}.yml`), 'utf8')))?.[1];
+  const cut = COUNT_PHRASE[lang];
+  if (!line || !cut) throw new Error(`emit_company_gui: no ${line ? 'phrase rule' : 'DATA_COMPANY_TYPE_NAME_FORMAT_TOOLTIP'} for ${lang}`);
+  const size = '[GetDataModelSize(CompanyType.AccessBuildingTypes(GetPlayer.Self))|0]';
+  const s = line.indexOf(size), sel = line.indexOf('[SelectLocalization(EqualTo_int32(GetDataModelSize('), selEnd = line.indexOf(')]', sel) + 2;
+  if (s < 0 || sel < 0) throw new Error(`emit_company_gui: the count is not in ${lang}'s sentence any more`);
+  const a = Math.min(s, sel) === s ? s - '#v '.length : sel, b = Math.max(s + size.length + '#!'.length, selEnd);
+  const [before, after, put] = cut;
+  if (!line.slice(0, a).endsWith(before) || !line.slice(b).startsWith(after)) throw new Error(`emit_company_gui: ${lang}'s sentence reads differently around the count: ${line}`);
+  const out = line.slice(0, a - before.length) + put + line.slice(b + after.length);
+  if (out.includes('GetDataModelSize')) throw new Error(`emit_company_gui: a count is left in ${lang}`);
+  const rp = join(MOD, 'localization', lang, 'replace', `zzz_pm_rehaul_company_gui_l_${lang}.yml`);
+  mkdirSync(dirname(rp), { recursive: true });
+  writeFileSync(rp, `\uFEFFl_${lang}:\n DATA_COMPANY_TYPE_NAME_FORMAT_TOOLTIP: "${out}"\n`, 'utf8');
 }
 
 // ---------------------------------------------------------------- the expressions
@@ -108,6 +130,7 @@ const N = n => `EqualTo_string(${L('n')}, '${n}')`;
 const sum = (n, fn) => { let e = fn(1); for (let i = 2; i <= n; i++) e = `Add_int32(${e}, ${fn(i)})`; return e; };
 const owned = i => `${B(i)}.GetNumLevelsOwnedByCompanyRaw(Company.Self)`;
 const inCountry = i => `${B(i)}.GetNumLevelsInCountryRaw(GetPlayer.Self)`;
+const inHome = i => `${B(i)}.GetNumLevelsInCountryRaw(Company.GetCountry.Self)`;
 const picked = `[Or(Or(${[1, 2].map(i => `CompaniesPanel.IsBuildingFilterSelected(${B(i)}.Self)`).join(', ')}), Or(${[3, 4].map(i => `CompaniesPanel.IsBuildingFilterSelected(${B(i)}.Self)`).join(', ')}))]`;
 // the hover box: the industry's name
 const NAME = `[SelectLocalization(${N(1)}, 'PMR_COMPANY_NAME_ONE', 'PMR_COMPANY_NAME_ALL')]`;
@@ -157,6 +180,32 @@ ${[1, 2, 3, 4].map(n => `
 			elide = right
 			fontsize_min = 12
 			raw_text = "[${n === 1 ? 'BuildingType.GetNumLevelsOwnedByCompanyFormatted(Company.Self)' : sum(n, owned)}]"
+		}
+`).join('')}
+		tooltipwidget = {
+			pmr_FancyTooltip_Industry = {}
+		}
+	}
+
+	type pmr_company_building_item = button {
+		texture = "[BuildingType.GetIcon]"
+		onrightclick = "[RightClickMenuManager.ShowForBuildingType(BuildingType.AccessSelf)]"
+		effectname = "NoHighlight"
+		distribute_visual_state = no
+		inherit_visual_state = no
+		alpha = "[TransparentIfZero_int32(${sum(4, owned)})]"
+		size = { 50 50 }
+${[1, 2, 3, 4].map(n => `
+		textbox = {
+			visible = "[And(${N(n)}, NotEqualTo_int32(${sum(n, owned)}, '(int32)0'))]"
+			autoresize = yes
+			position = { 5 -2 }
+			parentanchor = bottom
+			align = right|nobaseline
+			max_width = 50
+			elide = right
+			fontsize_min = 12
+			raw_text = "${n === 1 ? '[BuildingType.GetNumLevelsOwnedByCompanyFormatted(Company.Self)]/[BuildingType.GetNumLevelsInCountryFormatted(Company.GetCountry.Self)]' : `[${sum(n, owned)}]/[${sum(n, inHome)}]`}"
 		}
 `).join('')}
 		tooltipwidget = {
@@ -322,6 +371,37 @@ visible = "[CompaniesPanel.IsBuildingFilterSelected(BuildingType.Self)]"`, `				
 cp = edit(cp, 'the type list', /^\ttype company_type_building_item = button \{\n/gm, m => ownTypes().replace(/^\n+/, '') + m);
 write('companies_panel.gui', cp);
 
+// ---- 000_pmr_company_types.gui: the hover boxes of a whole company, under vanilla's names (see the header)
+{
+  const src = read('custom_tooltip.gui');
+  const take = name => { const [s, e] = block(src, `type ${name} = FancyTooltipWidgetType {`); return src.slice(s, e); };
+  const row = (dm, item, T, own, show) => [`
+spacing = 5
+datamodel = "[${dm}]"
+item = {
+${item} = {}`, `${T}ignoreinvisible = yes
+${T}spacing = 5
+${T}datamodel = "[${dm}]"
+
+${T}item = {
+${T}	${own} = {
+${T}		visible = "${show}"
+${T}	}
+`];
+  const co1 = edit(take('FancyTooltip_Company'), 'company hover box, the pictograms', ...row('Company.GetBuildingTypes', 'company_building_item', '\t\t\t\t\t', 'pmr_company_building_item', SHOW_CO));
+  let ty = take('FancyTooltip_CompanyType');
+  for (const dm of ['CompanyType.AccessBuildingTypes(GetPlayer.Self)', 'CompanyType.GetPotentialBuildingTypes(GetPlayer.Self)'])
+    ty = edit(ty, `foundable company hover box, ${dm}`, ...row(dm, 'company_type_building_item', '\t\t\t\t', 'pmr_company_type_building_item', SHOW));
+  const body = co1 + '\n\n\t' + ty;
+  const consts = [...new Set([...body.matchAll(/@(\w+)/g)].map(m => m[1]))].map(c => {
+    const m = new RegExp(`^@${c} *= *([^\\s#]+)`, 'm').exec(src);
+    if (!m) throw new Error(`emit_company_gui: custom_tooltip.gui no longer defines @${c}`);
+    return `@${c} = ${m[1]}\n`;
+  });
+  write('000_pmr_company_types.gui', `# PM & TECH REHAUL (tools/emit_company_gui.mjs): vanilla's hover boxes of a company, one pictogram per industry. The file name sorts first on\n` +
+    `# purpose: the game keeps the first definition of a type.\n${consts.join('')}\ntypes pmr_company_tooltips {\n\t${body}\n}\n`);
+}
+
 // ---- company_panel.gui: the company's own page
 let co = read('company_panel.gui');
 co = edit(co, "the company page's grid", `
@@ -350,4 +430,4 @@ write('company_panel.gui', co);
 
 const reps = [...tag.values()].filter(v => v.rep === 'y').length;
 console.log(`emit_company_gui: ${tag.size - reps} industries on one pictogram each, ${reps} later tiers hidden; ${keys.size} buildings tagged in ${CFG.languages.length} languages; ` +
-  `filter ${filterKeys.length} buttons; ${lists} company lists checked; gui/companies_panel.gui and gui/company_panel.gui written`);
+  `filter ${filterKeys.length} buttons; ${lists} company lists checked; gui/companies_panel.gui, gui/company_panel.gui and gui/000_pmr_company_types.gui written`);
