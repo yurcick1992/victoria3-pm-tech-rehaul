@@ -226,7 +226,8 @@ let cp = read('companies_panel.gui');
 								}
 							}` + cp.slice(e);
 }
-// 2) the 50-pixel icons of an own company's card. No wrap: at most three industries, the trade center and one charter tier
+// 2) the 50-pixel icons of an own company's card. A flowcontainer refuses the grid's `layoutanchor` (an error on loading, 2026-12-29); the
+//    `expand` before it pushes it right. No wrap: at most three industries, the trade center and one charter tier
 cp = edit(cp, 'own company card, the grid', `
 dynamicgridbox = {
 flipdirection = yes
@@ -238,7 +239,6 @@ icon = {
 size = { 50 50 }`, `										flowcontainer = {
 											direction = horizontal
 											ignoreinvisible = yes
-											layoutanchor = topright
 											datamodel = "[Company.GetBuildingTypes]"
 
 											item = {
@@ -247,7 +247,7 @@ size = { 50 50 }`, `										flowcontainer = {
 													size = { 50 50 }
 `);
 {
-  const at = cp.indexOf('layoutanchor = topright\n\t\t\t\t\t\t\t\t\t\t\tdatamodel = "[Company.GetBuildingTypes]"');
+  const at = cp.lastIndexOf('datamodel = "[Company.GetBuildingTypes]"');
   const [s, e] = block(cp, 'item = {', at);
   let it = cp.slice(s, e);
   it = edit(it, 'own company card, the filter highlight', 'visible = "[CompaniesPanel.IsBuildingFilterSelected(BuildingType.Self)]"', `														visible = "${picked}"\n`);
