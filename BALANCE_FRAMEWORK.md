@@ -147,6 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, not designed yet, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as test builds (`uitest-mc1`), probed (F382) and seen in the game, no numbered book yet | here |
 
 ---
 
@@ -8476,3 +8477,63 @@ companies that become completely imba. A large point of ambiguity stems from not
    user says otherwise (the user, the same day: *"So far, I consider the whole delving into GUI functional branching off"*). The two lines meet
    through one config field: `make_ui_config.mjs` puts `ui` on any book.
 4. **Open:** "non-craft" and "only / not" in the ten other languages are Claude's wording and want a check with the localization pass.
+
+## 10.180 — The buildings list: one line per industry with one-button method controls; no ticking script (the user, 2026-12-29)
+
+The user: *"The building UI was never good. Now, with x3 building added to it with tiering, it's plain ugly. Propose a rework. Aims: clearer
+and less bulky interface, less actions needed from the user to ensure he runs optimal PMs."* The brief, as the user gave it ("ideally"):
+
+1. not more main entries than industry types ("one line for all coal mines; one line for all textile, including craft"); details un-collapse;
+2. buttons on a main entry that set the same methods on all tiers of the industry ("max possible automation on all tiers", "maximise
+   secondary outputs of all tiers");
+3. panel-level buttons that mandate the furthest possible methods for all industries;
+4. a panel-level button that mandates the most profitable method set: not a global equilibrium, the engine's own calculation where it can
+   be had ("if AI instantly repicked all PMs, what would it pick");
+5. a panel-level button that mandates the last possible methods of everything;
+6. panel-level "lock all" and "unlock all", applying to main entries; the other panel-level buttons that change anything skip locked lines;
+7. "lock" and "unlock" on a main entry.
+
+Claude proposed three options the same day; the user ruled:
+
+- **A, the industry view: approved** (*"A looks good"*). A toolbar of method buttons over the list; one compact line per industry (name,
+  levels per tier, the four method buttons, the lock, a build button for the newest tier the country can build) that opens into its tiers,
+  each tier into vanilla's building list. It shows the player's own country; foreign buildings stay in vanilla's list, one toggle away.
+- **B, standing orders: refused.** A mode per industry re-applied by a monthly script for human players. The user: *"ticking scripts are
+  untransparent and add computational overhead."* **The general rule: no periodic script for a player convenience.** A method control acts
+  when the player clicks and at no other time.
+- **C, farm families: liked** (*"I rather like C"*): the grain farms as one line, the plantations as another. Built with A.
+
+What the proposal found, from the game's 1.15.3 function lists and vanilla's interface files (not yet in the game):
+- **"Furthest possible" is reachable in script:** `can_activate_production_method` and `activate_production_method`, both in a state's scope.
+- **The engine's own profit prediction is not reachable** from script or from the interface (the method tooltip receives it as finished
+  text; `ai_evaluate_production_method` is a debug console print). Point 4 is therefore our own estimate: per building and method group, the
+  goods change at the state's current prices less the wages of the workers added or removed.
+- **A lock** is a country variable per industry.
+
+Claude's four defaults, put to the user and **not ruled** (the user answered the options only): a locked line's own buttons still work;
+government buildings and construction sectors start locked; "most profitable" is the prominent button; the sort buttons are hidden in the
+industry view. On the third the user corrected Claude's figure: automation *"was significantly rebalanced, and now automation is often good
+(and almost always good when labour is short-ish)"* (the 10–23% of `1.2.d6` predates §10.152).
+
+**Built the same night, as test builds, not a numbered book** (`tools/emit_method_controls.mjs`, config `ui.method_controls`; the test books
+`uitest-mc1` with a self-test and `uitest-mc1-look` without; nothing deployed, the canon untouched):
+
+- **37 lines over 106 buildings:** the 26 industries of the book with all their tiers, the staple-crop farms as one family ("Staple Crops",
+  vanilla's own name of the building group, so it is translated), the plantations as another, and shipyards, ranches, vineyards, logging,
+  rubber, ports, railways, power plants and urban centres as lines of one building. **45 building types get no line and are never touched**
+  (government, military, subsistence, monuments, trade centres, manor houses, financial districts, construction sectors, company
+  headquarters): Claude's choice, in place of "start locked", not ruled.
+- **Method groups by class:** main (the first group), automation (a group with a labour-saving method, the build's own definition),
+  secondary (the rest). Ownership and social choices (slavery and working conditions, clergy, serfdom and the like) are never touched.
+- **The actions:** latest, automation all / none, secondary all / none, most profitable; per line and for every unlocked line. "Most
+  profitable" leaves 10 groups alone whose worth is not their goods (ports, railways, shipyards, gold's explosives lines, street lighting,
+  two plantation groups).
+- **The list:** a 44-pixel header per line on vanilla's own list (name, levels by tier or in total, six small buttons: profit, latest,
+  automation, secondary, lock, build), opening into vanilla's rows. Right-click on the automation and secondary buttons switches them off.
+  A building type the player has none of keeps vanilla's row.
+- **Checked:** the scripts by three headless probes (F382: one engine quirk found and fixed), the panel by Claude in the game through
+  computer use, Great Britain on 1 January 1836: the list, opening a line, latest and the lock on textile, a panel-level button skipping the
+  locked line, the build button opening the newest coal tier, the two families; no interface error logged.
+- **Open:** the engine's own prediction against the estimate (not compared); the button labels are letters ("£", ">>", "A", "E"), no icons
+  drawn yet; the texts are English in every language; the registry (the full-screen list) and the tier rows are vanilla's still; hidden
+  tiers leave a 5-pixel gap each in the list; the debug number of the book that carries this is the user's to give.

@@ -527,6 +527,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F379 | Why the extra buildings of `1.2.d18` cost no play time: in 1936 its world has vanilla's number of building records (16,556 against 16,550) and 0.90× its live pop objects (0.88–0.91× from 1870), because fewer people work in buildings; the tier split adds 823 manufacturing and 890 deposit records, the rest of the world has about 1,600 fewer; an old rung holds 3.4–5.2 pop objects a record against 9 on t2 and t3; at the same pop-object count the mod is 7.9% dearer per in-game year, play time ×1.018 (2026-12-26; no new run, F378's ten centuries against vanilla 1.15.3's eight and their 1936 saves) | in force; play time directional (other days) |
 | F380 | Do countries that start with backward laws keep them (a player's report)? On `1.2.d18` not the economic ones (independent countries of at least 1M people still on the starting law in 1936: traditionalism 3% against vanilla's 36%, serfdom 6% against 12%, no schools 12% against 38%), yes the political and social ones, as in vanilla (autocracy 34% against 42%, slavery 57% and 57%, state religion 84% against 90%); far more leave by reform than by revolution; the least progressive third does not catch up (gap 24.5 → 23.1 points; vanilla 24.2 → 30.7); the faster economic reform comes with Kuromi's AI (`1.2.d8` against `1.2.d8d`, n = 3 each) (2026-12-26; no new run; reader `law_reform.mjs`) | in force; AI countries only; the metrics are readings, not register lines |
 | F381 | A company can hold one Industry Rights charter whatever the charter type's key: a second charter type of `type = industry` appears in the panel and is refused with "This Company already has other Industry Rights"; monopoly charters do stack over the tiers of one industry (up to 4 a company in a 1936 save of `1.2.d18`, three of them one company's fishing tiers) (2026-12-29; an interactive check on vanilla 1.15.3 + a test mod, and one save of `20261224_203141_g1153-1.2.d18-plus6`) | in force; closes "one charter type per tier" as a way to make a mandate cover every tier |
+| F382 | The method-control scripts work in the engine: `can_activate_production_method` respects technology but is FALSE for the method already active (it means "can switch to"); a state's price (`sg:<good>.state_goods_pricier`) and a building's `earnings` read as numbers in a script value; the six actions and the lock do what they say on Great Britain in 1836; the new interface files load without an error of ours (2026-12-29; three syntax probes of `uitest-mc1`, 1836 → 1836.6.1) | in force; the engine's own profit prediction and the look of the panel are not covered |
 
 ---
 
@@ -31812,3 +31813,66 @@ hold monopolies on several tiers of one industry: fishing (three tiers, one comp
 one game version. Whether company-held levels keep the company's throughput bonus once their charter is gone (F342 shows only that the levels
 stay), whether one click can send several charter commands, and what `replaces_company` (a key vanilla 1.15.3 reads and never uses) does to an
 existing company are all untested.
+
+## F382 — THE METHOD-CONTROL SCRIPTS WORK IN THE ENGINE: `can_activate_production_method` RESPECTS TECHNOLOGY AND IS FALSE FOR THE ACTIVE METHOD; LOCAL PRICES AND EARNINGS READ AS NUMBERS; THE SIX ACTIONS AND THE LOCK DO WHAT THEY SAY (2026-12-29; sessions `20261229_232441_g1153-uitest-mc1-probe`, `20261229_232933_g1153-uitest-mc1-probe`, `20261229_233643_g1153-uitest-mc1-probe`, n = 1 each)
+
+**The question.** The buildings-list rework (BALANCE_FRAMEWORK §10.180) sets production methods from scripted buttons. The game's function
+lists name the triggers and effects it needs and say nothing of how they behave. Four things had to be seen in the engine: that the files
+load, that `can_activate_production_method` respects technology, that a state's price and a building's wage can be read as numbers, and that
+the generated actions switch what they claim to.
+
+**The arm.** `{kind: config, config: config/mod_config.uitest-mc1.json}`: the book `1.2.1.d1` + `ui.method_controls` +
+`ui.method_controls_selftest: "GBR"` (`tools/emit_method_controls.mjs`; a test name, not a numbered book). Three syntax probes on game 1.15.3,
+1836 → 1836.6.1, about two minutes of play each. The self-test is a one-shot on_action: on Great Britain's first monthly pulse from 1836.2.1
+(1 March 1836) it runs the actions and logs, per state and method group of the textile, furniture and grain-farm lines, the active method
+(`ON`), the available ones (`CAN`), prices, earnings and scores. Never economy data (§10.118).
+
+**What was found.**
+
+1. **`can_activate_production_method` respects technology.** In 1836 Great Britain's set holds no method whose technology it lacks: no
+   furniture automation (the group's only available method is "no automation"), no fertilization or chemical fertilizer, no threshers or
+   tractors on its 10 rye-farm and 1 wheat-farm states.
+2. **It is FALSE for the method that is already active.** In run 1 every group's active method was missing from its own set, in all 44 state, group
+   and building pairs logged: the trigger means "can switch to". The first scripts took it for "is available", so "furthest method" walked
+   past an active top method and switched DOWN (two furniture states from Luxury Furniture to Precision Tools; four rye-farm states from
+   apple orchards to potatoes), and "most profitable" never scored the active method. Fixed: a method is available when it is active OR can be
+   activated. Runs 2 and 3 carry the fix.
+3. **A state's price and a building's earnings read as numbers.** `sg:<good>.state_goods_pricier` gave, for the five textile states, fabric
+   +0.04 to +0.28, clothes −0.06 to −0.36, tools −0.37 to +0.07, coal −0.09 to −0.39. `b:<building>.earnings` gave 0.00 to 8.60 for the
+   five t1 textile mills on 1 March 1836 (0.00 in the Midlands, a mill not yet staffed). `local_var` comparisons and `exists = sg:<good>`
+   load and work.
+4. **The actions do what they say** (run 2, after the fix; the checks are in the session's VERDICT):
+   - latest, on textile: 5 of 5 groups at the furthest available method;
+   - secondary lines off and automation off, on textile: 5 of 5 at the first method;
+   - most profitable, on textile: 5 of 5 at the method with the best score;
+   - latest on every line with textile locked: textile unchanged in 5 of 5, and the 39 furniture and grain-farm groups at their furthest
+     available method;
+   - most profitable on every line: 44 of 44 groups at the method with the best score.
+5. **The estimate's numbers are of a plausible size.** Home Counties, 1 March 1836, pounds a week per level: the t1 mill's luxury line +279
+   against 0 without it; Precision Tools +175 and Luxury Furniture +89; farm tools +45; apple orchards +228 and potatoes +48; soil-enriching
+   farming −204 against simple farming −185 (it would switch that farm DOWN).
+6. **Nothing of ours in `error.log`.** 17 to 20 lines a run, every class in vanilla's own runs (the Panama port spline, `MISSING_DLC_ENTRY`,
+   two assertions at the start, the Texas HQ). Run 1 had one line of the self-test's own (a debug variable "set but never used"), gone in
+   runs 2 and 3. Run 3 adds the list's interface (`gui/000_pmr_method_controls.gui` defines `buildings_production_method_item` and
+   `building_browser_bulk_actions_line` again, first) and logs nothing new.
+
+**Confidence.** High on 1 to 4: counted, on one country and one date, with the mechanism in plain sight. Low on 5 as a statement about
+profit: nothing here compares the estimate with the engine's own prediction.
+
+**What it does NOT say.**
+- Whether the estimate agrees with the tooltip's "predicted weekly balance" or with what the AI picks. It leaves out throughput bonuses and
+  the effect of the switch on prices, and reads the wage from `earnings`, which is near zero in a building that is still hiring.
+- Whether the panel looks right, or whether its buttons call the scripts: a headless run never opens the panel, and interface errors are
+  logged only when a widget is drawn.
+- Whether a method gated on a main method (a merged building's lines) is refused correctly: the three lines watched have none in 1836.
+- Anything on a later date, another country, or a building with an input shortage.
+- The first lines of run 2's log (the "before" dump) were lost to the log ring's rotation; its checks do not need them.
+
+**Addendum, 2026-12-30: the panel seen in the game** (Claude through computer use, the look-at build `uitest-mc1-look`, a new game as Great
+Britain, 1 January 1836, paused; not a harness session). The list draws one header per line with the levels by tier ("Coal Mines T0 36
+T1 36", "Staple Crops 70"); a line opens into vanilla's rows; "latest" on textile turned its mixed luxury method into one method on all 57
+levels; the lock lit; "secondary off" for every line switched furniture's luxury line off and left the locked textile line as it was; the
+build button on coal opened the construction lens for the newest coal tier Britain has the technology for; building types Britain has none
+of kept vanilla's rows. `error.log` held nothing beyond vanilla's usual lines in either of the two looks. The scripted buttons act while the
+game is paused. Not looked at: "most profitable" pressed in the game, the registry, the fleet panel's use of the same list item, any date
+after the start, any language but English.

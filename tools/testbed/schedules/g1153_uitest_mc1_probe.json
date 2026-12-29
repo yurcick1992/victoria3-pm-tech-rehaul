@@ -1,0 +1,32 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-uitest-mc1-probe",
+  "_why": "A SYNTAX PROBE OF THE ONE-BUTTON METHOD CONTROLS (BALANCE_FRAMEWORK 10.180; the user, 2026-12-29: \"Feel free to run probes to ensure that it builds correctly\", then \"A looks good\"). uitest-mc1 = 1.2.1.d1 + ui.method_controls (tools/emit_method_controls.mjs: 37 lines over 106 buildings, the scripted effects and GUIs, the toolbar gui/000_pmr_method_controls.gui) + ui.method_controls_selftest GBR, a one-shot on_action that runs the actions for Great Britain on the first monthly pulse from 1836.2.1 and logs PMR_MC lines. It asks four things the game's function lists cannot answer: (1) do the files load without an error class of ours; (2) does can_activate_production_method respect technology and the main-method dependency; (3) do sg:<good>.state_goods_pricier and b:<building>.earnings read as numbers in a script value; (4) do the effects switch what they say, and does a lock keep the panel-level action off a line.",
+  "_arms": { "mc1": "{kind: config, config: config/mod_config.uitest-mc1.json} (1.2.1.d1 + the method controls and their self-test; a test name, not a numbered book)" },
+  "_comparison": "error.log classes against 1.2.d18's probe (20261224 g1153-1.2.d18-probe) and vanilla 1.15.3's eight; the PMR_MC lines in the run's own debug.log. Never economy data (10.118).",
+  "_predictions": {
+    "errors": "No new class: nothing naming pmr_mc_, zzz_pm_rehaul_method_controls or 000_pmr_method_controls.gui. Least sure: local_var comparisons, 'exists = sg:<good>' and the redefined type building_browser_bulk_actions_line.",
+    "can": "CAN lines for Great Britain in 1836 hold no method whose technology it lacks (no electric sewing machines, no assembly lines) and do hold the craft and t1 luxury lines.",
+    "values": "PRICE lines are numbers between -0.75 and 0.75, not all zero; EARN lines are positive, in the tens of pounds a year.",
+    "actions": "after latest_textile every textile building runs the furthest method of its CAN set in each group; after sec_none and auto_none the first; after latest_all with textile locked the textile ON lines equal profit_textile's while furniture and the grain farms move to their furthest CAN method.",
+    "game": "about 2 minutes of play"
+  },
+  "_stop_rule": "none: the run plays to its date.",
+  "_cost": "1 x 1836 -> 1836.6.1, about 10 minutes with the build",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "A syntax probe: the readers drop it; quote nothing about the economy from it (10.118).",
+    "An observer run: the AI re-picks Great Britain's methods in the days after the self-test, so only the PMR_MC lines of the self-test's own day say what the scripts did.",
+    "The toolbar's look cannot be read from a headless run: only that its file loads."
+  ],
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": ["1836.2.1", "1836.5.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "market_goods_scoped"],
+    "autosave_interval": "never",
+    "timeout_minutes": 40
+  },
+  "setups": { "mc1": { "kind": "config", "config": "config/mod_config.uitest-mc1.json" } },
+  "runs": [ { "setup": "mc1", "until": "1836.6.1" } ]
+}

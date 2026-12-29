@@ -258,6 +258,21 @@ nothing errors: our streetlights generate electricity, so with vanilla's line ke
 builder's `pm_goods` writer drops a `required_input_goods` whose good is no longer among the override's inputs (BALANCE_FRAMEWORK
 §10.43.2).
 
+### Setting methods from script: `can_activate_production_method` means "can switch to" (F382, 2026-12-29, game 1.15.3)
+
+- **`can_activate_production_method = { building_type = … production_method = … }`** (a state's scope) respects the owner's technology and is
+  **false for the method that is already active**. "Is this method available here" is therefore
+  `OR = { is_production_method_active = { … } can_activate_production_method = { … } }`. A ladder written on the bare trigger walks past an
+  active top method and switches the building DOWN, with no error.
+- **`activate_production_method`** in a state's scope switches that state's building of the type at once: a trigger later in the same effect
+  sees the new method.
+- **A state's price and a building's wage are readable as numbers** in a script value: `sg:<good>.state_goods_pricier` (the price against
+  base, −0.75 … +0.75; guard with `exists = sg:<good>`) and `b:<building>.earnings` (pounds a year per employee; near zero in a building that
+  is still hiring). `local_var:a > local_var:b` compares two local variables.
+- **The engine's own prediction of a method switch is not readable**: the tooltip receives "predicted weekly balance" as finished text, and
+  `ai_evaluate_production_method` is a debug console print. No effect makes the AI re-pick a player's methods.
+- A debug variable that is only printed logs `Variable '…' is set but is never used`; a `has_variable` / `remove_variable` on it ends that.
+
 ### Auto-downsizing has no hook; the save keeps its timer
 
 A building (not a trade centre) that misses ≥ 1 privately held level of staffing and ≥ 10% of its staffing waits 6 months, then loses one
@@ -323,6 +338,16 @@ line disappears from every list, the building's own throughput box included, who
   tags can tell the interface things about a building. No example of a computed key was found for `GetModifier.GetValueFor`.
 - **A `flowcontainer` needs `ignoreinvisible = yes`** to close up around hidden entries, and refuses `layoutanchor` (an error on loading).
 - Vanilla never overrides a block that a type has already overridden, so to change such a block, make a type of your own from vanilla's.
+- **The buildings list** (2026-12-30, seen in the game; `tools/emit_method_controls.mjs`): its item `buildings_production_method_item` and the
+  bulk-actions line can be defined again, first, as a wrapper around a copy of vanilla's block; the file needs vanilla's `@panel_width…`
+  variables repeated (they are per file). A scripted GUI is called by a computed name,
+  `GetScriptedGui(Concatenate('prefix_', Localize(…))).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )`, and runs while the game is
+  paused. A country variable is read with `GetPlayer.MakeScope.Var(<name>).IsSet`. Fold state that is not game state lives in
+  `GetVariableSystem.Toggle / Exists`. `onrightclick` gives a button a second action.
+- **A headless run does not show interface errors**: a widget's errors are logged when it is drawn. Looking at a panel from a session:
+  build with `-SaveTo <name> -NoDeploy`, point `content_load.json` at the folder (back it up, restore it), start `victoria3.exe
+  -gdpr-compliant -debug_mode`, and drive it through computer use granted for `victoria3.exe` itself (the Steam shortcut's grant does not
+  cover a game started from its program file), with full-screen control: the game takes no background clicks.
 
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 

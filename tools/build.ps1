@@ -2127,6 +2127,11 @@ if ($LASTEXITCODE -ne 0) { throw "emit_raw_ai_values.mjs failed (exit $LASTEXITC
 if ($LASTEXITCODE -ne 0) { throw "emit_company_gui.mjs failed (exit $LASTEXITCODE) - the company screens would show every tier, or a broken panel." }
 & node (Join-Path $PSScriptRoot 'emit_bonus_text.mjs') $modAbs $cfgPath
 if ($LASTEXITCODE -ne 0) { throw "emit_bonus_text.mjs failed (exit $LASTEXITCODE) - a throughput bonus would be misdescribed." }
+# the one-button production method controls (config ui.method_controls, BALANCE_FRAMEWORK 10.180): scripts, scripted GUIs, texts and the toolbar on
+#   the buildings panel. Reads the methods and groups every emitter above wrote, so it runs after them. Absent -> nothing.
+if ($Release -and $cfg -and $cfg.ui -and $cfg.ui.method_controls_selftest) { throw "ui.method_controls_selftest is a probe switch (emit_method_controls.mjs): a release build cannot carry it." }
+& node (Join-Path $PSScriptRoot 'emit_method_controls.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_method_controls.mjs failed (exit $LASTEXITCODE) - the method buttons would call scripts that do not exist." }
 
 # ⚠ THE ELECTRICITY BUILD CONDITION IS DEFERRED TO MOD 1.1 OR LATER (the user, 2026-10-26, BALANCE_FRAMEWORK §10.106): built and seen working in
 #   the probe, but a `possible` that scans the state's buildings "can have unexpected performance consequences". For 1.0 it is a known issue

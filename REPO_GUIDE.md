@@ -205,7 +205,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `company_target_gate` | `false`; the opt-in best-rung gate on company construction targets (F100) | emit_companies |
 | `company_extension_order` | absent = `lowest_first`; `top_first` from `1.2.d8`: tiered chains highest tier first in `extension_building_types` (§10.153) | emit_companies |
 | `charter_refresh` | absent = none; `{ days, industries: "manufacturing" }` from `1.2.d8`: the AI's charter refresh on `on_acquired_technology` (§10.153) | emit_companies |
-| `ui` | absent = vanilla's screens and a line per tier; `{ company_pictograms: true, bonus_lines: "industry" }` from `1.2.1.d1` (§10.179) | emit_company_gui, emit_bonus_text |
+| `ui` | absent = vanilla's screens and a line per tier; `{ company_pictograms: true, bonus_lines: "industry" }` from `1.2.1.d1` (§10.179); `method_controls: true` = the one-button method controls and the list with one line per industry (§10.180; only in the test book `uitest-mc1` so far); `method_controls_selftest: "<TAG>"` = a probe switch, refused by a release build | emit_company_gui, emit_bonus_text, emit_method_controls |
 
 Provenance records (never emitted; several are re-derived by `lint_tier_eras.mjs`): `_comment`, `_canon` (stale, above), `_ab` (the A/B
 generator's flags and `command`; L31 recomputes output, inputs, cost and ai_value from it), `_variant`, `_trade_variant`, `_dams_variant`,
@@ -1059,6 +1059,17 @@ stale output except under `common/history`, which an emitter writing there must 
   hover boxes redefined under their own names (the game keeps the first definition it reads, so `custom_tooltip.gui` stays unowned). Throws when a vanilla block it edits has moved, or
   when a company list has a later tier without the first. Status: a build step from the book `1.2.1.d1` (config `ui.company_pictograms`, §10.179;
   nothing without it); not canon.
+- **`tools/emit_method_controls.mjs`** `<modDir> [configPath]` (2026-12-29, BALANCE_FRAMEWORK §10.180, F382) — the one-button production method
+  controls. Config `ui.method_controls`; runs after `emit_bonus_text`. It reads the built mod over the game and writes: the scripted effects
+  `pmr_mc_<action>_<line>` and `…_all` (latest, auto_all, auto_none, sec_all, sec_none, profit) and the scripted GUIs that call them and toggle
+  the locks (`common/scripted_effects/` and `common/scripted_guis/zzz_pm_rehaul_method_controls.txt`); the texts and the tags the list reads
+  (`_pmr_mc…`, 11 languages, English texts until the localization pass); and `gui/000_pmr_method_controls.gui`, which defines vanilla's
+  bulk-actions line and list item again, first (the toolbar; a header per line over vanilla's item). A LINE is an industry of the book with all
+  its tiers, the staple-crop farms as one family, the plantations as another, and each other economic building; government, military,
+  subsistence, monuments and the like get none. Every copy of a vanilla block asserts that it finds exactly one. ⚠ A method is "available" when
+  it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is an estimate at the state's
+  prices and the building's earnings, never the engine's prediction. `ui.method_controls_selftest: "GBR"` adds a one-shot on_action that runs
+  the actions and logs `PMR_MC|…` lines: the probe of the script side (`schedules/g1153_uitest_mc1_probe.json`).
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and
