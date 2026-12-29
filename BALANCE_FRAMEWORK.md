@@ -8473,5 +8473,6 @@ companies that become completely imba. A large point of ambiguity stems from not
 
    **Nothing material moves:** built beside `1.2.d18`, the two differ only in the `hidden` marks, the text-only lines, the interface files, the
    texts and the file headers that name the book. Every linter and the preflight pass. **Not canonised:** the canon stays `1.2.d18` until the
-   user says otherwise.
+   user says otherwise (the user, the same day: *"So far, I consider the whole delving into GUI functional branching off"*). The two lines meet
+   through one config field: `make_ui_config.mjs` puts `ui` on any book.
 4. **Open:** "non-craft" and "only / not" in the ten other languages are Claude's wording and want a check with the localization pass.
