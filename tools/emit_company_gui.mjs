@@ -12,6 +12,8 @@
 //   _pmr_n    1..4             how many tiers the pictogram stands for
 //   _pmr_l2.._pmr_l4           the other tiers' building keys. Unused slots repeat the building's own key, so an "any of them" test over all
 //                              four is always right; an exact sum must read only the first _pmr_n of them.
+//   _pmr_ind                   (first tiers only) vanilla's own name of the industry, in each language: "Fishing Wharves"
+// The hover box of such a pictogram carries that name and lists the tiers with their levels, in place of the first tier's name and recipe.
 // A tier unlocked by Industry Rights is always shown, with its own levels only: that charter covers one tier (F381).
 // Left as vanilla: monopolies, the charter menus, the per-building graphs, and the tooltips (gui/custom_tooltip.gui is not owned; it uses
 // vanilla's company_building_item types, which stay untouched here - this file adds types of its own).
@@ -36,7 +38,7 @@ for (const ind of CFG.industries) {
   const b = (ind.tiers || []).filter(t => !t.craft && !t.method_of).map(t => t.key);
   if (b.length < 2) continue;
   if (b.length > 4) throw new Error(`emit_company_gui: ${ind.id} has ${b.length} building tiers; the tags hold 4`);
-  tag.set(b[0], { rep: 'n', n: b.length, l: [1, 2, 3].map(i => b[i] || b[0]) });
+  tag.set(b[0], { rep: 'n', n: b.length, l: [1, 2, 3].map(i => b[i] || b[0]), all: ind.tiers.map(t => t.key), id: ind.id });
   for (const k of b.slice(1)) tag.set(k, { rep: 'y', n: 1, l: [k, k, k] });
 }
 
@@ -72,7 +74,18 @@ if (!lists) throw new Error(`emit_company_gui: no company lists in ${cdir}`);
 const filterKeys = [...keys].filter(k => inLists.has(k));
 
 // ---------------------------------------------------------------- localization: tags (and one English line) in every language
-const loc = [` PMR_COMPANY_EVERY_TIER: "@green_checkmark! Stands for every tier of this industry"`];
+const Lt = s => `Localize(Concatenate(BuildingType.GetKey, '_pmr_${s}'))`;
+const Bt = i => (i === 1 ? 'BuildingType' : `GetBuildingType(${Lt('l' + i)})`);
+const loc = [
+  ' PMR_COMPANY_EVERY_TIER: "Every tier of this industry:"',
+  ' PMR_COMPANY_TIER_HINT: "Point at a tier for its details"',
+  ' PMR_COMPANY_NAME_ONE: "[BuildingType.GetNameNoFormatting]"',
+  ` PMR_COMPANY_NAME_ALL: "[${Lt('ind')}]"`,
+];
+for (const i of [1, 2, 3, 4]) {
+  loc.push(` PMR_COMPANY_TIER_OWNED_${i}: "[${Bt(i)}.GetName]: #v [${Bt(i)}.GetNumLevelsOwnedByCompanyFormatted(Company.Self)]#!"`,
+    ` PMR_COMPANY_TIER_COUNTRY_${i}: "[${Bt(i)}.GetName]: #v [${Bt(i)}.GetNumLevelsInCountryFormatted(GetPlayer.Self)]#!"`);
+}
 for (const k of keys) {
   const v = tag.get(k) || { rep: 'n', n: 1, l: [k, k, k] };
   loc.push(` ${k}_pmr_rep: "${v.rep}"`, ` ${k}_pmr_n: "${v.n}"`, ...v.l.map((x, i) => ` ${k}_pmr_l${i + 2}: "${x}"`));
@@ -80,12 +93,19 @@ for (const k of keys) {
 for (const lang of CFG.languages) {
   const p = join(MOD, 'localization', lang, `zzz_pm_rehaul_company_gui_l_${lang}.yml`);
   mkdirSync(dirname(p), { recursive: true });
-  writeFileSync(p, `\uFEFFl_${lang}:\n${loc.join('\n')}\n`, 'utf8');
+  // vanilla's name of each industry in this language: the one tier key that is a vanilla building
+  const van = new Map([...strip(readFileSync(join(GAME, 'localization', lang, `buildings_l_${lang}.yml`), 'utf8')).matchAll(/^ *(building_\w+):\d* "(.*)"/gm)].map(m => [m[1], m[2]]));
+  const names = [];
+  for (const [k, v] of tag) if (v.rep === 'n') {
+    const own = v.all.filter(x => van.has(x));
+    if (own.length !== 1) throw new Error(`emit_company_gui: ${v.id} has ${own.length} vanilla names in ${lang}, expected 1`);
+    names.push(` ${k}_pmr_ind: "${van.get(own[0])}"`);
+  }
+  writeFileSync(p, `\uFEFFl_${lang}:\n${[...loc, ...names].join('\n')}\n`, 'utf8');
 }
 
 // ---------------------------------------------------------------- the expressions
-const L = s => `Localize(Concatenate(BuildingType.GetKey, '_pmr_${s}'))`;
-const B = i => (i === 1 ? 'BuildingType' : `GetBuildingType(${L('l' + i)})`);
+const L = Lt, B = Bt;
 const isRep = `EqualTo_string(${L('rep')}, 'y')`;
 const SHOW = `[Not(${isRep})]`;                                                              // a company type: nothing is unlocked yet
 const SHOW_CO = `[Or(Not(${isRep}), Company.HasAdditionalIndustry(BuildingType.Self))]`;     // a company: the tier its charter unlocked
@@ -94,7 +114,13 @@ const sum = (n, fn) => { let e = fn(1); for (let i = 2; i <= n; i++) e = `Add_in
 const owned = i => `${B(i)}.GetNumLevelsOwnedByCompanyRaw(Company.Self)`;
 const inCountry = i => `${B(i)}.GetNumLevelsInCountryRaw(GetPlayer.Self)`;
 const picked = `[Or(Or(${[1, 2].map(i => `CompaniesPanel.IsBuildingFilterSelected(${B(i)}.Self)`).join(', ')}), Or(${[3, 4].map(i => `CompaniesPanel.IsBuildingFilterSelected(${B(i)}.Self)`).join(', ')}))]`;
-const tierLine = (T) => `${T}custom_tooltip_textbox_with_empty_line = {\n${T}\tvisible = "[Not(${N(1)})]"\n${T}\ttext = "PMR_COMPANY_EVERY_TIER"\n${T}}\n`;
+// the hover box: the industry's name, and its tiers with their levels (`what`: OWNED by the company, or in the player's COUNTRY)
+const NAME = `[SelectLocalization(${N(1)}, 'PMR_COMPANY_NAME_ONE', 'PMR_COMPANY_NAME_ALL')]`;
+const atLeast = i => (i < 4 ? `Not(${[...Array(i - 1).keys()].reduce((e, x) => (e ? `Or(${e}, ${N(x + 1)})` : N(x + 1)), '')})` : N(4));
+const tierLine = (T, what) => `${T}custom_tooltip_textbox = {\n${T}\tvisible = "[Not(${N(1)})]"\n${T}\ttext = "PMR_COMPANY_EVERY_TIER"\n${T}}\n` +
+  [1, 2, 3, 4].map(i => `${T}custom_tooltip_textbox = {\n${T}\tvisible = "[${atLeast(Math.max(i, 2))}]"\n${T}\ttext = "PMR_COMPANY_TIER_${what}_${i}"\n${T}}\n`).join('') +
+  `${T}custom_tooltip_newline = {\n${T}\tvisible = "[Not(${N(1)})]"\n${T}}\n`;
+const tipHead = T => `${T}blockoverride "name" {\n${T}\ttext = "${NAME}"\n${T}}\n${T}blockoverride "text" {\n${T}\ttext = "[SelectLocalization(${N(1)}, 'DATA_BUILDING_TYPE_NAME_TOOLTIP', 'PMR_COMPANY_TIER_HINT')]"\n${T}}\n`;
 
 const ownTypes = `
 	### PM & TECH REHAUL: one pictogram per industry (tools/emit_company_gui.mjs)
@@ -118,8 +144,8 @@ ${[1, 2, 3, 4].map(n => `
 `).join('')}
 		tooltipwidget = {
 			FancyTooltip_BuildingType = {
-				blockoverride "tooltip_content_before" {
-${tierLine('\t\t\t\t\t')}				}
+${tipHead('\t\t\t\t')}				blockoverride "tooltip_content_before" {
+${tierLine('\t\t\t\t\t', 'COUNTRY')}				}
 			}
 		}
 	}
@@ -147,8 +173,8 @@ ${[1, 2, 3, 4].map(n => `
 `).join('')}
 		tooltipwidget = {
 			FancyTooltip_BuildingType = {
-				blockoverride "tooltip_content_before" {
-${tierLine('\t\t\t\t\t')}				}
+${tipHead('\t\t\t\t')}				blockoverride "tooltip_content_before" {
+${tierLine('\t\t\t\t\t', 'OWNED')}				}
 			}
 		}
 	}
@@ -160,7 +186,7 @@ ${tierLine('\t\t\t\t\t')}				}
 			size = { 38 38 }
 			parentanchor = center
 			using = tooltip_se
-			tooltip = "[BuildingType.GetName]"
+			tooltip = "${NAME}"
 			texture = "[BuildingType.GetIcon]"
 
 			click_modifiers = {
@@ -251,7 +277,8 @@ size = { 50 50 }`, `										flowcontainer = {
   const [s, e] = block(cp, 'item = {', at);
   let it = cp.slice(s, e);
   it = edit(it, 'own company card, the filter highlight', 'visible = "[CompaniesPanel.IsBuildingFilterSelected(BuildingType.Self)]"', `														visible = "${picked}"\n`);
-  it = edit(it, 'own company card, the tooltip', 'blockoverride "tooltip_content_before" {', m => m + tierLine('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t'));
+  it = edit(it, 'own company card, the tooltip', 'blockoverride "tooltip_content_before" {', m => m + tierLine('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t', 'OWNED'));
+  it = edit(it, 'own company card, the tooltip head', 'FancyTooltip_BuildingType = {', m => m + tipHead('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t'));
   cp = cp.slice(0, s) + it + cp.slice(e);
 }
 // 3) a company that can be founded: its industries, and its potential additional ones
@@ -318,7 +345,8 @@ size = { 70 70 }`, `												flowcontainer = {
 `);
 {
   const [s, e] = block(co, 'item = {', co.indexOf('datamodel = "[Company.GetBuildingTypes]"'));
-  const it = edit(co.slice(s, e), "the company page's tooltip", 'blockoverride "tooltip_content_before" {', m => m + tierLine('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t'));
+  let it = edit(co.slice(s, e), "the company page's tooltip", 'blockoverride "tooltip_content_before" {', m => m + tierLine('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t', 'OWNED'));
+  it = edit(it, "the company page's tooltip head", 'FancyTooltip_BuildingType = {', m => m + tipHead('\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t'));
   co = co.slice(0, s) + it + co.slice(e);
 }
 write('company_panel.gui', co);
