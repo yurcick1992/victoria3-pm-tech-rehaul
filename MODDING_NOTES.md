@@ -301,6 +301,14 @@ saves, F260). Government levels are never removed this way; trade centres downsi
 - **A building group with `capped_by_resources = yes`** takes its per-region cap from `capped_resources = { building_<type> = N }` in
   `map_data/state_regions`, keyed by building TYPE (any group); whole-file copies of the region files override vanilla's (F221 — the dams).
 
+### A company holds ONE industry charter, counted by kind, not by the charter type's key
+
+A charter record names one `building_type`. A second `company_charter_types` entry with `type = industry` loads and gets its own button in the
+company panel, but granting it is refused with `COMPANY_ALREADY_HAS_INDUSTRY_CHARTER` (F381, vanilla 1.15.3, checked in the game). So extra
+charter types cannot make Industry Rights cover every tier. Monopoly charters do stack, one per building type, and a script effect grants
+them (`add_company_monopoly = bt:<building>`; `remove_monopoly` in country scope). No script effect grants or revokes an industry charter and
+no trigger reads one (F342).
+
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 
 Ports, railways and power plants carry engine-critical fields — `port = yes`, `terrain_manipulator`, large conditional `ai_value` and

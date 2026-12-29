@@ -526,6 +526,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F378 | `1.2.d18` (the canon, the book of mod 1.2.0) at ten centuries: world GDP 0.98× vanilla 1.15.3 on the median, runs 0.67–1.33; none past the barrier, no hoard (the world's pools 0.05 of GDP against vanilla's 0.40); U\* of the world 65.2% in 1913, 47.7% at the end; industry prices 0.83 of 1900; tier-1 workers 3.1M → 4.9M; loss 8.74; goal tiers 2 and 3 clean after the rulings (A5–A7, S6, X5–X8, R6) (2026-12-25; sessions `20261224_090941_g1153-1.2.d18-n4` and `20261224_203141_g1153-1.2.d18-plus6`) | in force; completes F376 |
 | F379 | Why the extra buildings of `1.2.d18` cost no play time: in 1936 its world has vanilla's number of building records (16,556 against 16,550) and 0.90× its live pop objects (0.88–0.91× from 1870), because fewer people work in buildings; the tier split adds 823 manufacturing and 890 deposit records, the rest of the world has about 1,600 fewer; an old rung holds 3.4–5.2 pop objects a record against 9 on t2 and t3; at the same pop-object count the mod is 7.9% dearer per in-game year, play time ×1.018 (2026-12-26; no new run, F378's ten centuries against vanilla 1.15.3's eight and their 1936 saves) | in force; play time directional (other days) |
 | F380 | Do countries that start with backward laws keep them (a player's report)? On `1.2.d18` not the economic ones (independent countries of at least 1M people still on the starting law in 1936: traditionalism 3% against vanilla's 36%, serfdom 6% against 12%, no schools 12% against 38%), yes the political and social ones, as in vanilla (autocracy 34% against 42%, slavery 57% and 57%, state religion 84% against 90%); far more leave by reform than by revolution; the least progressive third does not catch up (gap 24.5 → 23.1 points; vanilla 24.2 → 30.7); the faster economic reform comes with Kuromi's AI (`1.2.d8` against `1.2.d8d`, n = 3 each) (2026-12-26; no new run; reader `law_reform.mjs`) | in force; AI countries only; the metrics are readings, not register lines |
+| F381 | A company can hold one Industry Rights charter whatever the charter type's key: a second charter type of `type = industry` appears in the panel and is refused with "This Company already has other Industry Rights"; monopoly charters do stack over the tiers of one industry (up to 4 a company in a 1936 save of `1.2.d18`, three of them one company's fishing tiers) (2026-12-29; an interactive check on vanilla 1.15.3 + a test mod, and one save of `20261224_203141_g1153-1.2.d18-plus6`) | in force; closes "one charter type per tier" as a way to make a mandate cover every tier |
 
 ---
 
@@ -31789,3 +31790,25 @@ read). Whether it is a fault: the stay on political and social laws is vanilla's
 
 **For later runs:** the game has on_actions for an enactment that passes (`on_law_enactment_pass`) and for a law activated for any reason
 (`on_law_activated`); logging both would replace the inference from yearly differences. Not built, and not tried in a run.
+
+## F381 — A COMPANY HOLDS ONE INDUSTRY RIGHTS CHARTER WHATEVER THE CHARTER TYPE'S KEY: A SECOND TYPE OF KIND `industry` IS REFUSED; MONOPOLY CHARTERS STACK OVER THE TIERS OF ONE INDUSTRY (2026-12-29; an interactive check by the user on vanilla 1.15.3 + a test mod, and the last save of run 1 of `20261224_203141_g1153-1.2.d18-plus6`)
+
+**The question.** A company mandate names one building type, so on a tiered industry it covers one tier (KNOWN_ISSUES). Could one charter type
+per tier, granted together by one button, cover them all?
+
+**The check.** The local mod `nfu_charter_test` (vanilla + `nfu_industry_charter_2`, a second charter type with `type = industry`, no cooldown,
+never picked by the AI, and 20 free charters for every country). Great Britain, 1836, the East India Company, whose additional industries are
+silk and sugar plantations:
+- the second type loads and gets its own button in vanilla's company panel, listing both buildings;
+- with the normal Industry Rights held on silk (1 active), both entries under the second type are greyed. The tooltip, read on silk:
+  "This Company already has other Industry Rights". 1 of 24 free charters was in use, so authority was not the reason.
+
+So the limit counts the charter's kind, not its key. **One charter type per tier is closed.**
+
+**The save** (January 1936, 267 charters): 114 industry charters, at most one a company; 18 monopoly charters, up to 4 a company. AI companies
+hold monopolies on several tiers of one industry: fishing (three tiers, one company), steel (two), arms (two).
+
+**What it does NOT say.** The tooltip was read on silk, the building already held; sugar was greyed too, its tooltip not read. n = 1 company,
+one game version. Whether company-held levels keep the company's throughput bonus once their charter is gone (F342 shows only that the levels
+stay), whether one click can send several charter commands, and what `replaces_company` (a key vanilla 1.15.3 reads and never uses) does to an
+existing company are all untested.
