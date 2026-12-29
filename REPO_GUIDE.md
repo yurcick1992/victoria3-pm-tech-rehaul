@@ -1052,6 +1052,11 @@ stale output except under `common/history`, which an emitter writing there must 
   (technologies held at game start marked without a refresh; logs `PMR_CHARTER_REFRESH|…`; prints the companies left alone and the technologies
   declined). Absent fields = the old order and no refresh.
   Status: current (build step). Traps: where shipyards are tiered (two industries, one vanilla building), `building_shipyard` maps to both chains. Refs: F77.
+- **`tools/emit_company_gui.mjs`** `<modDir> [configPath]` (2026-12-29) — one pictogram per industry on the company screens: copies of vanilla's
+  `gui/companies_panel.gui` and `gui/company_panel.gui` that show an industry's first tier only, with all its tiers' levels summed, plus
+  `_pmr_*` localization tags on every building that tell the interface which tiers repeat. Throws when a vanilla block it edits has moved, or
+  when a company list has a later tier without the first. Status: a TEST, not called by `build.ps1` and in no book; its local copy is
+  `nfu_company_icons_test` in the game's mod folder. If adopted, both files join ON_GAME_UPDATE's owned vanilla files.
 - **`tools/emit_goods.mjs`** — `goods_traded_quantity` {good: n} → whole-file `common/goods/00_goods.txt` with only those lines changed (annotated
   with vanilla's value); every other line and the goods order (save indices depend on it) stay vanilla's. Throws on an unknown, `local` or
   untradeable good, a good with no `traded_quantity` line, or a value < 1. Status: current (canon: 35 goods). Refs: F155, F159.
