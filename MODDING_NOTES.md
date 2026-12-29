@@ -309,6 +309,12 @@ charter types cannot make Industry Rights cover every tier. Monopoly charters do
 them (`add_company_monopoly = bt:<building>`; `remove_monopoly` in country scope). No script effect grants or revokes an industry charter and
 no trigger reads one (F342).
 
+### `hidden = yes` on a modifier type hides its line everywhere, and keeps its effect
+
+Undocumented (vanilla 1.15.3 has it on three `script_only` types). On a `building_<key>_throughput_add` type the bonus still applies, and its
+line disappears from every list, the building's own throughput box included, whose lines then add up to less than its total (seen in the game
+2026-12-29: +47% total, 42% listed, every good at 1.464-1.470 of the recipe).
+
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 
 Ports, railways and power plants carry engine-critical fields — `port = yes`, `terrain_manipulator`, large conditional `ai_value` and

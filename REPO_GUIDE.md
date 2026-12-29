@@ -1061,7 +1061,9 @@ stale output except under `common/history`, which an emitter writing there must 
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. Run last. Prints the bonuses that do not give every tier the same value (9 of 184), whose
-  text would mislead. Status: a TEST in `nfu_company_icons_test`, not called by `build.ps1`; `hidden` is undocumented and unproven on these types.
+  text would mislead. Status: a TEST in `nfu_company_icons_test`, not called by `build.ps1`. Seen in the game 2026-12-29:
+  `hidden` keeps the bonus and also takes its line out of the building's own throughput box, so the emitter puts it back there
+  (`THROUGHPUT_TOOLTIP_CONSTANT` / `_CHANGING`, one conditional line per hidden tier; that part not yet seen in the game).
 - **`tools/emit_goods.mjs`** — `goods_traded_quantity` {good: n} → whole-file `common/goods/00_goods.txt` with only those lines changed (annotated
   with vanilla's value); every other line and the goods order (save indices depend on it) stay vanilla's. Throws on an unknown, `local` or
   untradeable good, a good with no `traded_quantity` line, or a value < 1. Status: current (canon: 35 goods). Refs: F155, F159.

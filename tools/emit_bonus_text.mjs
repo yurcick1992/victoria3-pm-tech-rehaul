@@ -6,8 +6,10 @@
 //
 // A bonus to a tiered industry is written once per tier (building_<key>_throughput_add), so a company, a state trait or a power bloc printed up
 // to four long lines saying the same thing. Text only, every bonus stays as it is:
-//   - the later tiers' modifier types get `hidden = yes`. ⚠ Vanilla 1.15.3 uses that field on three script_only types and documents it nowhere:
-//     that it works on these, and what a building's own throughput breakdown then shows, has to be seen in the game;
+//   - the later tiers' modifier types get `hidden = yes`. Vanilla 1.15.3 uses that field on three script_only types and documents it nowhere. Seen in
+//     the game 2026-12-29 (Lowlands' t2 textile mills, Hudson's Bay Company's +5%): the bonus applies (every good at 1.464-1.470 of the recipe, the
+//     total +47%), but its line is gone from the building's own throughput list too, which adds up to 42%;
+//   - so the building's throughput box gets that line back ("+5% from Lowlands", vanilla's FULL_MODIFIER_ENTRY_DESC), read from the state's modifier;
 //   - the first tier's type (never the craft's) is named after the industry, in vanilla's own words for it: "Iron Mines Throughput". Where the
 //     industry also has a craft, which these bonuses leave out, "Non-craft Tooling Workshops Throughput".
 // One line is true only where every tier gets the same value. The emitter walks all script and prints the blocks where that is not so: those
@@ -55,7 +57,14 @@ const NOCRAFT = {
   braz_por: '(exceto artesanais)', french: '(hors artisanat)', german: '(ohne Handwerk)', japanese: '（手工業を除く）', korean: '(수공업 제외)',
   polish: '(bez rzemieślniczych)', russian: '(кроме ремесленных)', simp_chinese: '（手工业除外）', spanish: '(excepto artesanales)', turkish: '(zanaat hariç)',
 };
+const hidden = [...hid].sort();
+const TIERS = hidden.map(k => `[AddLocalizationIf(ObjectsEqual(Building.GetBuildingType.Self, GetBuildingType('${k}').Self), 'PMR_THROUGHPUT_${k}')]`).join('');
 const locLine = k => new RegExp(`^ *${k}:\\d* "(.*)"`, 'm');
+const findLoc = (lang, k) => {
+  const d = join(GAME, 'localization', lang);
+  for (const f of readdirSync(d).filter(x => x.endsWith('.yml'))) { const m = locLine(k).exec(strip(readFileSync(join(d, f), 'utf8'))); if (m) return m[1]; }
+  die(`vanilla has no ${k} in ${lang}`);
+};
 for (const lang of CFG.languages) {
   const van = f => strip(readFileSync(join(GAME, 'localization', lang, `${f}_l_${lang}.yml`), 'utf8'));
   const names = van('buildings'), mods = van('modifiers');
@@ -81,6 +90,22 @@ for (const lang of CFG.languages) {
       lines.push(` ${i.tiers[0]}${s}: "${t}"`);
       ours.add(i.tiers[0] + s);
     }
+  }
+  // the line a hidden bonus takes out of the building's own throughput box
+  const ui = van('interfaces'), DESC = '[Building.GetThroughputDesc]';
+  const entry = locLine('FULL_MODIFIER_ENTRY_DESC').exec(names + '\n' + mods + '\n' + ui)?.[1] ?? findLoc(lang, 'FULL_MODIFIER_ENTRY_DESC');
+  if (!entry.includes('$VALUE$') || !entry.includes('$NAME$')) die(`${lang}: FULL_MODIFIER_ENTRY_DESC reads "${entry}"`);
+  for (const k of ['THROUGHPUT_TOOLTIP_CONSTANT', 'THROUGHPUT_TOOLTIP_CHANGING']) {
+    const v = locLine(k).exec(ui)?.[1];
+    if (!v || v.split(DESC).length !== 2) die(`${lang}: ${k} no longer holds ${DESC} once`);
+    lines.push(` ${k}: "${v.replace(DESC, () => '$PMR_THROUGHPUT_TIERS$' + DESC)}"`);
+    ours.add(k);
+  }
+  lines.push(` PMR_THROUGHPUT_TIERS: "${TIERS}"`);
+  for (const k of hidden) {
+    const m = `Building.GetState.GetModifier`, a = `'${k}${SUF}'`;
+    lines.push(` PMR_THROUGHPUT_${k}: "[AddLocalizationIf(NotEqualTo_CFixedPoint(${m}.GetValueFor(${a}), '(CFixedPoint)0'), 'PMR_THROUGHPUT_LINE_${k}')]"`,
+      ` PMR_THROUGHPUT_LINE_${k}: "${entry.replace('$VALUE$', () => `[${m}.GetValueWithBreakdownFor(${a})]`).replace('$NAME$', () => '[Building.GetState.GetName]')}\\n"`);
   }
   // one definition a key: the lines other emitters wrote for these keys go
   const own = `zzz_pm_rehaul_bonus_text_l_${lang}.yml`;
