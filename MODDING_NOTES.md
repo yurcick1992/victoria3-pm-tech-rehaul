@@ -313,7 +313,7 @@ no trigger reads one (F342).
 
 Undocumented (vanilla 1.15.3 has it on three `script_only` types). On a `building_<key>_throughput_add` type the bonus still applies, and its
 line disappears from every list, the building's own throughput box included, whose lines then add up to less than its total (seen in the game
-2026-12-29: +47% total, 42% listed, every good at 1.464-1.470 of the recipe).
+2026-12-29: +47% total, 42% listed, every good at 1.464-1.470 of the recipe). `GetValueWithBreakdownFor` on such a type gives the value, and a box without its sources.
 
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 

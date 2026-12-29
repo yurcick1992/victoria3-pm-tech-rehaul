@@ -10,6 +10,8 @@
 //     the game 2026-12-29 (Lowlands' t2 textile mills, Hudson's Bay Company's +5%): the bonus applies (every good at 1.464-1.470 of the recipe, the
 //     total +47%), but its line is gone from the building's own throughput list too, which adds up to 42%;
 //   - so the building's throughput box gets that line back ("+5% from Lowlands", vanilla's FULL_MODIFIER_ENTRY_DESC), read from the state's modifier;
+//     pointing at a hidden type's value explains nothing ("+5% currently", its sources hidden too), so where the first tier's bonus has the same value,
+//     which is nearly always, the line shows the first tier's: its box names the sources (Great Britain, Hudson's Bay Company);
 //   - the first tier's type (never the craft's) is named after the industry, in vanilla's own words for it: "Iron Mines Throughput". Where the
 //     industry also has a craft, which these bonuses leave out, "Non-craft Tooling Workshops Throughput".
 // One line is true only where every tier gets the same value. The emitter walks all script and prints the blocks where that is not so: those
@@ -102,11 +104,15 @@ for (const lang of CFG.languages) {
     ours.add(k);
   }
   lines.push(` PMR_THROUGHPUT_TIERS: "${TIERS}"`);
+  const M = 'Building.GetState.GetModifier', from = k => entry.replace('$VALUE$', () => `[${M}.GetValueWithBreakdownFor('${k}${SUF}')]`).replace('$NAME$', () => '[Building.GetState.GetName]') + '\\n';
+  const value = k => `${M}.GetValueFor('${k}${SUF}')`;
   for (const k of hidden) {
-    const m = `Building.GetState.GetModifier`, a = `'${k}${SUF}'`;
-    lines.push(` PMR_THROUGHPUT_${k}: "[AddLocalizationIf(NotEqualTo_CFixedPoint(${m}.GetValueFor(${a}), '(CFixedPoint)0'), 'PMR_THROUGHPUT_LINE_${k}')]"`,
-      ` PMR_THROUGHPUT_LINE_${k}: "${entry.replace('$VALUE$', () => `[${m}.GetValueWithBreakdownFor(${a})]`).replace('$NAME$', () => '[Building.GetState.GetName]')}\\n"`);
+    const first = inds.find(i => i.tiers.includes(k)).tiers[0];
+    lines.push(` PMR_THROUGHPUT_${k}: "[AddLocalizationIf(NotEqualTo_CFixedPoint(${value(k)}, '(CFixedPoint)0'), 'PMR_THROUGHPUT_LINE_${k}')]"`,
+      ` PMR_THROUGHPUT_LINE_${k}: "[SelectLocalization(EqualTo_CFixedPoint(${value(k)}, ${value(first)}), 'PMR_THROUGHPUT_ALL_${first}', 'PMR_THROUGHPUT_OWN_${k}')]"`,
+      ` PMR_THROUGHPUT_OWN_${k}: "${from(k)}"`);
   }
+  for (const first of new Set(hidden.map(k => inds.find(i => i.tiers.includes(k)).tiers[0]))) lines.push(` PMR_THROUGHPUT_ALL_${first}: "${from(first)}"`);
   // one definition a key: the lines other emitters wrote for these keys go
   const own = `zzz_pm_rehaul_bonus_text_l_${lang}.yml`;
   for (const d of [join(MOD, 'localization', lang), join(MOD, 'localization', lang, 'replace')]) {
