@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// ONE LINE PER INDUSTRY FOR A THROUGHPUT BONUS (asked by the user 2026-12-29: "Iron mines throughput +10%"). STATUS: A TEST - not called by
+// build.ps1, not in any book. Run it last: it rewrites files other emitters made.
+//
+//   node tools/emit_bonus_text.mjs <modDir> [configPath]
+//
+// A bonus to a tiered industry is written once per tier (building_<key>_throughput_add), so a company, a state trait or a power bloc printed up
+// to four long lines saying the same thing. Text only, every bonus stays as it is:
+//   - the later tiers' modifier types get `hidden = yes`. ⚠ Vanilla 1.15.3 uses that field on three script_only types and documents it nowhere:
+//     that it works on these, and what a building's own throughput breakdown then shows, has to be seen in the game;
+//   - the first tier's type (never the craft's) is named after the industry, in vanilla's own words for it: "Iron Mines Throughput". Where the
+//     industry also has a craft, which these bonuses leave out, "Non-craft Tooling Workshops Throughput".
+// One line is true only where every tier gets the same value. The emitter walks all script and prints the blocks where that is not so: those
+// need wording of their own before this is adopted.
+
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
+const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/common/Victoria 3/game';
+const MOD = process.argv[2];
+if (!MOD) { console.error('usage: node emit_bonus_text.mjs <modDir> [configPath]'); process.exit(1); }
+const CFG = JSON.parse(readFileSync(process.argv[3] || join(REPO, 'config', 'mod_config.json'), 'utf8'));
+const strip = s => s.replace(/^\uFEFF/, '');
+const die = m => { throw new Error(`emit_bonus_text: ${m}`); };
+const SUF = '_throughput_add';
+
+// ---------------------------------------------------------------- the industries
+const inds = [];
+for (const i of CFG.industries) {
+  if (i.disabled) continue;
+  const b = (i.tiers || []).filter(t => !t.craft && !t.method_of).map(t => t.key);
+  if (b.length) inds.push({ id: i.id, tiers: b, craft: (i.tiers.find(t => t.craft) || {}).key, all: i.tiers.map(t => t.key) });
+}
+
+// ---------------------------------------------------------------- 1) hide the later tiers' lines
+const ddir = join(MOD, 'common', 'modifier_type_definitions');
+const later = new Set(inds.flatMap(i => i.tiers.slice(1)));
+const hid = new Set();
+for (const f of readdirSync(ddir).filter(x => x.endsWith('.txt'))) {
+  const p = join(ddir, f), src = readFileSync(p, 'utf8');
+  const out = src.replace(/^(building_\w+)_throughput_add\s*=\s*\{(\r?\n)/gm, (m, k, nl, at) => {
+    if (!later.has(k)) return m;
+    hid.add(k);
+    return /^\s*hidden\s*=/.test(src.slice(at + m.length)) ? m : `${m}\thidden=yes${nl}`;
+  });
+  if (out !== src) writeFileSync(p, out, 'utf8');
+}
+// a tier no bonus names has no type (gold, oil): step 3 stops if script uses one that was not hidden
+
+// ---------------------------------------------------------------- 2) name the first tier's line after the industry
+// "not the crafts", put after the industry's name (English takes it as a prefix)
+const NOCRAFT = {
+  braz_por: '(exceto artesanais)', french: '(hors artisanat)', german: '(ohne Handwerk)', japanese: '（手工業を除く）', korean: '(수공업 제외)',
+  polish: '(bez rzemieślniczych)', russian: '(кроме ремесленных)', simp_chinese: '（手工业除外）', spanish: '(excepto artesanales)', turkish: '(zanaat hariç)',
+};
+const locLine = k => new RegExp(`^ *${k}:\\d* "(.*)"`, 'm');
+for (const lang of CFG.languages) {
+  const van = f => strip(readFileSync(join(GAME, 'localization', lang, `${f}_l_${lang}.yml`), 'utf8'));
+  const names = van('buildings'), mods = van('modifiers');
+  const lines = [], ours = new Set();
+  for (const i of inds) {
+    const V = i.all.filter(k => locLine(k).test(names));
+    if (V.length !== 1) die(`${i.id} has ${V.length} vanilla names in ${lang}, expected 1`);
+    const name = locLine(V[0]).exec(names)[1];
+    if (lang !== 'english' && i.craft && !NOCRAFT[lang]) die(`no word for "not the crafts" in ${lang}`);
+    for (const s of [SUF, `${SUF}_desc`]) {
+      const v = locLine(V[0] + s).exec(mods)?.[1];
+      if (v === undefined) die(`vanilla has no ${V[0]}${s} in ${lang}`);
+      const ref = `$${V[0]}$`;
+      let t;
+      if (lang === 'english') {
+        const n = i.craft ? `Non-craft ${name}` : name;
+        t = s === SUF ? `${n} [concept_throughput]` : v.split(ref).join(n);
+      } else {
+        const nc = i.craft ? (/^[（]/.test(NOCRAFT[lang]) ? '' : ' ') + NOCRAFT[lang] : '';
+        t = v.includes(ref) ? v.split(ref).join(name + nc) : v + nc;    // some languages write the name out, declined
+      }
+      if (t.includes(ref)) die(`${lang} ${i.id}: the tier's own name is still in "${t}"`);
+      lines.push(` ${i.tiers[0]}${s}: "${t}"`);
+      ours.add(i.tiers[0] + s);
+    }
+  }
+  // one definition a key: the lines other emitters wrote for these keys go
+  const own = `zzz_pm_rehaul_bonus_text_l_${lang}.yml`;
+  for (const d of [join(MOD, 'localization', lang), join(MOD, 'localization', lang, 'replace')]) {
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d).filter(x => x.endsWith('.yml') && x !== own)) {
+      const p = join(d, f), src = readFileSync(p, 'utf8');
+      const out = src.split('\n').filter(l => !ours.has(/^ *(\w+):/.exec(l)?.[1])).join('\n');
+      if (out !== src) writeFileSync(p, out, 'utf8');
+    }
+  }
+  mkdirSync(join(MOD, 'localization', lang, 'replace'), { recursive: true });
+  writeFileSync(join(MOD, 'localization', lang, 'replace', own), `\uFEFFl_${lang}:\n${lines.join('\n')}\n`, 'utf8');
+}
+
+// ---------------------------------------------------------------- 3) where one line would not be true
+const of = new Map(inds.filter(i => i.tiers.length > 1).flatMap(i => i.tiers.map(k => [k, i])));
+const walk = d => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.txt') ? [join(d, e.name)] : [])) : []);
+const files = new Map();
+for (const r of [GAME, MOD]) for (const s of ['common', 'events']) for (const p of walk(join(r, s))) files.set(p.slice(r.length + 1).replace(/\\/g, '/'), p);
+let whole = 0; const partial = [];
+for (const [rel, p] of files) {
+  if (rel.startsWith('common/modifier_type_definitions') || rel.startsWith('common/history')) continue;
+  const t = strip(readFileSync(p, 'utf8'));
+  if (!t.includes(SUF)) continue;
+  const st = [{ n: '', v: new Map() }];
+  for (const m of t.replace(/#[^\n]*/g, '').matchAll(/([\w:.\-@]+)\s*\??=\s*\{|\{|\}|\b(building_\w+)_throughput_add\s*=\s*([-\w.@]+)/g)) {
+    if (m[0].endsWith('{')) { st.push({ n: m[1] || '', v: new Map() }); continue; }
+    if (m[0] !== '}') { const i = of.get(m[2]); if (i) { if (later.has(m[2]) && !hid.has(m[2])) die(`${rel} uses ${m[2]}${SUF}, which the mod declares nowhere`); const v = st.at(-1).v; if (!v.has(i)) v.set(i, new Map()); v.get(i).set(m[2], m[3]); } continue; }
+    const b = st.pop(); if (!st.length) die(`${rel} has a } too many`);
+    for (const [i, v] of b.v) {
+      if (v.size === i.tiers.length && new Set(v.values()).size === 1) { whole++; continue; }
+      partial.push(`${b.n} (${rel}): ${[...v].map(([k, x]) => `${k} ${x}`).join(', ')}${v.has(i.tiers[0]) ? '' : '  <- nothing left to see'}`);
+    }
+  }
+}
+console.log(`emit_bonus_text: ${hid.size} later tiers' lines hidden, ${inds.length} industries named, ${CFG.languages.length} languages; ` +
+  `${whole} bonuses give every tier the same value; ${partial.length} do not and would mislead:`);
+for (const x of partial) console.log(`    ${x}`);

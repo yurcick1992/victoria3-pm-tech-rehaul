@@ -1058,6 +1058,10 @@ stale output except under `common/history`, which an emitter writing there must 
   hover boxes redefined under their own names (the game keeps the first definition it reads, so `custom_tooltip.gui` stays unowned). Throws when a vanilla block it edits has moved, or
   when a company list has a later tier without the first. Status: a TEST, not called by `build.ps1` and in no book; its local copy is
   `nfu_company_icons_test` in the game's mod folder. If adopted, the three join ON_GAME_UPDATE's owned vanilla files.
+- **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
+  `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
+  "Non-craft Tooling Workshops Throughput"), 11 languages. Run last. Prints the bonuses that do not give every tier the same value (9 of 184), whose
+  text would mislead. Status: a TEST in `nfu_company_icons_test`, not called by `build.ps1`; `hidden` is undocumented and unproven on these types.
 - **`tools/emit_goods.mjs`** — `goods_traded_quantity` {good: n} → whole-file `common/goods/00_goods.txt` with only those lines changed (annotated
   with vanilla's value); every other line and the goods order (save indices depend on it) stay vanilla's. Throws on an unknown, `local` or
   untradeable good, a good with no `traded_quantity` line, or a value < 1. Status: current (canon: 35 goods). Refs: F155, F159.
