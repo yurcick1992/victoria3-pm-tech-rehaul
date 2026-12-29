@@ -19,8 +19,11 @@ It has three parts:
 - mod 1.1.3 (released 2026-12-07): the game 1.15.3 hotfix, and shipyards and the navy fixed after their diagnosis;
 - mod 1.2 (released 2026-12-25 as mod 1.2.0; §10.177): the `1.2.dN` canon, cheaper automation where building-level automation fails to pay, and the AI levers, then an
   extensive calibration; the wage rework was cancelled on 2026-12-10 (§10.151: mod 1.2 does not touch wages);
-- mod 1.2.1 (no date): State Assets' visualisation merged in and the rest of the localization pass (§10.177);
-- mod 1.3 (no date) has one ruled item so far: synthetic rubber and oil (§10.178, 2026-12-28).
+- mod 1.2.1 (no date; §10.179, 2026-12-29): no material change, a large interface rework: the company screens (built as the book `1.2.1.d1`, not
+  canon), the main building list collapsed with one-button method controls (not designed yet), State Assets' visualisation; and the rest of the
+  localization pass (§10.177);
+- mod 1.3 (no date): the material changes. Synthetic rubber and oil are ruled (§10.178); company mandates over every tier without a charter are
+  likely (§10.179); the rest is open, and so is its timing against game 1.16.
 Where older text in this file or another doc gives other dates or orders, that section wins.
 
 Section references: **§10.nn** = `BALANCE_FRAMEWORK.md`, **Fnnn** = `FINDINGS.md`, **Lnn** = `TESTBED_LANDMINES.md`. Terms (tier,
@@ -575,6 +578,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is (no lever on his supply-ship target, the disposal gate or the shipyards); the very obsolete warships it keeps and the sailors it pays without a ship are a known issue: no significant effect found (F374, F375) | in force; H07 accepted at its recorded size |
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2 (`config/localization/ground_names.json`), the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready by the user and released as mod 1.2.0 on 2026-12-25 (tag `v1.2.0`) | in force |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 dye only; t2 on `art_silk`, + silk; t3 on `catalytic_synthesis`, + silk, rubber, oil), separate rows, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built |
+| 10.179 | the roadmap after 1.2: 1.2.1 no material change, a large interface rework; 1.3 the material release (synthetics, possibly more; company mandates over every tier without a charter likely); the book `1.2.1.d1` (`ui`: one pictogram and one throughput line per industry) | in force as the plan; `1.2.1.d1` built, not canon |
 
 ---
 

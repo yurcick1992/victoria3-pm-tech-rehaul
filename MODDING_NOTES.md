@@ -315,6 +315,15 @@ Undocumented (vanilla 1.15.3 has it on three `script_only` types). On a `buildin
 line disappears from every list, the building's own throughput box included, whose lines then add up to less than its total (seen in the game
 2026-12-29: +47% total, 42% listed, every good at 1.464-1.470 of the recipe). `GetValueWithBreakdownFor` on such a type gives the value, and a box without its sources.
 
+### Interface files: what the company screens taught (2026-12-29, vanilla 1.15.3, seen in the game)
+
+- **The first definition of a type wins.** A type defined again in a file whose name sorts before vanilla's replaces it on every screen
+  (`gui/000_pmr_company_types.gui`; Better Politics Mod and GDP Ownership Display do the same), without owning vanilla's file.
+- **A computed key works** in `Localize(Concatenate(BuildingType.GetKey, '_tag'))` and in `GetBuildingType(<a computed string>)`, so generated text
+  tags can tell the interface things about a building. No example of a computed key was found for `GetModifier.GetValueFor`.
+- **A `flowcontainer` needs `ignoreinvisible = yes`** to close up around hidden entries, and refuses `layoutanchor` (an error on loading).
+- Vanilla never overrides a block that a type has already overridden, so to change such a block, make a type of your own from vanilla's.
+
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 
 Ports, railways and power plants carry engine-critical fields — `port = yes`, `terrain_manipulator`, large conditional `ai_value` and

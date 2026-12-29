@@ -146,6 +146,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is: no lever on his supply-ship target, the disposal gate or the shipyards; the very obsolete warships it keeps and the sailors it pays without a ship are a known issue, since no significant effect on naval performance or anything else was found (F374, F375) | in force; H07 accepted at its recorded size | here |
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
+| 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, not designed yet, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
 
 ---
 
@@ -8438,3 +8439,39 @@ keeps vanilla's deal (an eighth of the dye, three silk for each dye given up).
 
 **Open, for the build:** the new rungs' names (Claude's placeholders: Synthetic Indigo, High-Pressure Synthesis); the rubber and oil rows'
 staffing; every quantity, recomputed from the ladder coefficients of the book it is built on.
+
+## 10.179 — The roadmap after 1.2: 1.2.1 is an interface release, 1.3 the material one; the book `1.2.1.d1` (the user, 2026-12-29)
+
+The user: *"The roadmap is broadly as follows: 1.2.1: no material changes, but a huge UI rework, starting from this company thing and including
+the not-yet-designed main building list collapsing, hopefully with one-button PM controls across different industries. What also goes there is
+State Assets Visualisation integration. 1.3: material changes. These include synthetics rework, and possibly other stuff. It's yet unclear what
+this stuff will be. Likely a company mandate rework will fit in, 'D' model (just allow everything) with slight nerfs to strongest-affected
+companies that become completely imba. A large point of ambiguity stems from not understanding how it will be timed compared to vanilla 1.16."*
+
+1. **Mod 1.2.1: no material change, a large interface rework.** In it:
+   - the company screens and the bonus texts (item 3, built);
+   - the main building list collapsed, hopefully with one button setting production methods across an industry's tiers or across
+     industries. **Not designed yet**, neither the list nor the button;
+   - State Assets' visualisation (§10.177 item 1), whose interface files will meet ours;
+   - the rest of the localization pass stays in 1.2.1 by §10.177 item 2, which the user did not restate.
+2. **Mod 1.3: material changes.** The synthetics rework (§10.178) is ruled; what else goes in is open, which replaces §10.178's "and nothing
+   else". **Likely, not ruled:** company mandates by model "D": every tier of a company's additional industry in its base list, with no charter
+   needed, and slight nerfs to the companies this makes far too strong. The other ways are closed or disliked (F381; BACKLOG D).
+   **The large unknown is the timing against game 1.16.**
+3. **The book `1.2.1.d1`** = `1.2.d18` + `ui: { company_pictograms: true, bonus_lines: "industry" }`
+   (`node tools/make_ui_config.mjs --base config/mod_config.1.2.d18.json --name 1.2.1.d1 …`, record `_ui_variant`; sha256 `78b17b2c29fd`, the
+   tree twin `1.2.d18`'s). What the player sees, each asked for or checked by the user in the game the same day unless marked:
+   - **one pictogram per industry** on the company page, the companies list, its filter and the companies' hover boxes, with all tiers' levels
+     summed; a tier unlocked by Industry Rights keeps its own. Hovering says only the industry's name (*"use just 'coal mines' or 'steel
+     mills'"*). Main-industry pictograms over all companies: 911 → 413;
+   - **one line per industry for a throughput bonus**, everywhere: "+10% Iron Mines Throughput", "+10% Non-craft Tooling Workshops Throughput".
+     Every tier keeps its bonus. A later tier's own throughput box still lists it ("+5% from Lowlands") and names its sources;
+   - **the nine event bonuses that reach only some tiers say so**, worded by Claude on the user's word (*"you do it"*), **not yet seen in the
+     game:** "+33% Tier 3. Glassworks (Houseware Plastics) Throughput"; "+15% Motor Industries Throughput" with "Only: Tier 0. Motor
+     Industries (Steam Engines)" under it; "Not: Tier 3. Arts Academy (Film Art)".
+   - Left as they were: monopolies, the charter menus, the per-building graphs.
+
+   **Nothing material moves:** built beside `1.2.d18`, the two differ only in the `hidden` marks, the text-only lines, the interface files, the
+   texts and the file headers that name the book. Every linter and the preflight pass. **Not canonised:** the canon stays `1.2.d18` until the
+   user says otherwise.
+4. **Open:** "non-craft" and "only / not" in the ten other languages are Claude's wording and want a check with the localization pass.

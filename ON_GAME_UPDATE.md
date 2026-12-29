@@ -215,6 +215,22 @@ none owned by a book without the fields that ask for them:
   charter type's `possible` against held charters (`CheckCompanyChartersPossible`, the probe `20261213_135135`). *Check:* the line
   `emit_companies: charter refresh (… days, AI only): N technologies over M industries, K single-industry companies`.
 
+**`gui/companies_panel.gui`, `gui/company_panel.gui`** (and vanilla's two company hover boxes, redefined) — `emit_company_gui.mjs` (config
+`ui.company_pictograms`, from the book `1.2.1.d1`, §10.179).
+- *What:* copies regenerated from the installed game on every build, with the building pictograms collapsed to one per industry.
+  `gui/000_pmr_company_types.gui` redefines `FancyTooltip_Company` and `FancyTooltip_CompanyType`, copied from vanilla's `gui/custom_tooltip.gui`,
+  which is not owned: the game keeps the first definition of a type it reads, and that file's name sorts first (seen working on 1.15.3).
+- *Breaks:* each edit asserts how often it matches and throws when vanilla's block has moved. Unchecked: a new place that draws a company's
+  buildings (it would show every tier), and the order in which the game reads types. `check_dlc_gates.mjs` counts `HasDlcFeature(` in both copies.
+- *Also rests on:* vanilla's name for each industry (`buildings_l_<lang>.yml`) and the sentence `DATA_COMPANY_TYPE_NAME_FORMAT_TOOLTIP` in all 11
+  languages, whose "in N industries" is cut (it throws if the sentence reads differently).
+
+**`hidden = yes` on modifier types** — `emit_bonus_text.mjs` (config `ui.bonus_lines`, from `1.2.1.d1`, §10.179).
+- *What:* the later tiers' throughput types are hidden, the first tier's is named after the industry, and `THROUGHPUT_TOOLTIP_CONSTANT` and
+  `_CHANGING` put a hidden bonus back into a building's own throughput box.
+- *Breaks:* `hidden` is undocumented. After a patch, look at one company with a tiered bonus and at the throughput box of a later-tier building in
+  its country: the bonus applies, is listed once, and the lines add up to the total. The build throws on a bonus to some tiers it has no words for.
+
 **`common/goods/00_goods.txt`** — `emit_goods.mjs`.
 - *What:* the `traded_quantity` of 35 goods (`goods_traded_quantity`, the five-class rule of §10.88, F159). Every other byte is vanilla's, including
   the order of the goods, which a save's indices follow (§2.3.3).

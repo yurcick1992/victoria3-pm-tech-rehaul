@@ -4,7 +4,7 @@
 //   copy that loses one of those lines hands the content to everyone.
 //
 // For a mod folder: every .txt it ships under a path vanilla also has must carry the same number of `has_dlc_feature` lines and `dlc =`
-//   fields (comments excluded) as vanilla's file. Exits 1 with the list otherwise. Additive files (paths vanilla lacks) are not checked —
+//   fields (comments excluded) as vanilla's file; every .gui file (gui/, since 1.2.1.d1) the same number of `HasDlcFeature(` calls. Exits 1 with the list otherwise. Additive files (paths vanilla lacks) are not checked —
 //   our own hooks that fire vanilla DLC content must carry the condition themselves (the Montenegro check in zzz_pm_rehaul_vanilla_refs.txt).
 //   node tools/check_dlc_gates.mjs [modDir]
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -15,14 +15,14 @@ const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/co
 const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 const count = t => {
   const c = t.replace(/^\uFEFF/, '').split('\n').map(l => l.replace(/#.*/, '')).join('\n');
-  return { feat: (c.match(/\bhas_dlc_feature\s*=/g) || []).length, dlc: (c.match(/^\s*dlc\s*=/gm) || []).length };
+  return { feat: (c.match(/\bhas_dlc_feature\s*=|\bHasDlcFeature\s*\(/g) || []).length, dlc: (c.match(/^\s*dlc\s*=/gm) || []).length };
 };
 const bad = [];
 let checked = 0, gated = 0;
-for (const root of ['common', 'events']) {
+for (const root of ['common', 'events', 'gui']) {
   const dir = join(MOD, root);
   if (!existsSync(dir)) continue;
-  for (const f of walk(dir).filter(x => x.endsWith('.txt'))) {
+  for (const f of walk(dir).filter(x => x.endsWith(root === 'gui' ? '.gui' : '.txt'))) {
     const rel = relative(MOD, f).split(sep).join('/');
     const van = join(GAME, rel);
     if (!existsSync(van)) continue;

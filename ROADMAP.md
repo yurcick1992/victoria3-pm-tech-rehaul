@@ -82,9 +82,13 @@ the 1.1 book + shipyard AI desire 3000 + port method weights, BALANCE_FRAMEWORK 
    in place of plan A's compatibility table (BACKLOG H). Last, and only once State Assets itself is updated for game 1.15.
    **Moved to mod 1.2.1 (the user, 2026-12-25, BALANCE_FRAMEWORK §10.177).**
 
-**Mod 1.2.1 (no date).** What §10.177 moved out of 1.2:
-1. State Assets merged into the mod (item 9 above), once State Assets itself is updated for game 1.15.
-2. The rest of the localization pass, after State Assets' text ("The localization pass: the plan", below).
+**Mod 1.2.1 (no date): no material change, a large interface rework** (the user, 2026-12-29, BALANCE_FRAMEWORK §10.179):
+1. **The company screens and the bonus texts: BUILT** as the book `1.2.1.d1`, not canon. One pictogram and one throughput line per industry, and
+   the event bonuses that reach only some tiers say so (that last part not yet seen in the game).
+2. **The main building list collapsed**, hopefully with one-button production method controls across industries. NOT DESIGNED YET: the first
+   design work of 1.2.1.
+3. State Assets merged into the mod (item 9 above), once State Assets itself is updated for game 1.15. Its interface files will meet ours.
+4. The rest of the localization pass, after State Assets' text ("The localization pass: the plan", below; §10.177).
 
 ### The wage rework: the plan (drafted 2026-12-09, finalised the same day after round 1, F333) — CANCELLED 2026-12-10, a record
 
@@ -255,9 +259,13 @@ t0 44% · t1 35% · t2 22% · t3 11%; the USA, Germany and France alike. Nothing
     Pumping Engines' text and icon, concluded entries out of the journal list, the script performance audit,
     the mandated looms, the university entries;
   - the misplaced-capital AI-value pass (§10.121.2): done before the last calibration instead, in `1.2.d15` (§10.169, 2026-12-20).
-- **Mod 1.3, no date, has one ruled item so far** (the user, 2026-12-28, BALANCE_FRAMEWORK §10.178): synthetic rubber and oil, the synthetics
-  plant in three tiers. It is dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself. The items placed
-  "after 1.2" (§10.119) still have no release. (Until 2026-12-28 this line read "No mod 1.3 is currently planned".)
+- **Mod 1.3, no date: the material changes** (the user, 2026-12-28 and 12-29, BALANCE_FRAMEWORK §10.178, §10.179):
+  - ruled: synthetic rubber and oil, the synthetics plant in three tiers. It is dropped only if 1.3 lands close to or after game 1.16 AND 1.16
+    reworks synthetics itself;
+  - likely, not ruled: company mandates over every tier of the additional industry, with no charter needed, and slight nerfs to the companies
+    this makes far too strong;
+  - open: what else goes in, and the timing against game 1.16, the large unknown. The items placed "after 1.2" (§10.119) still have no
+    release. The older "Mod 1.3 (around 2026-12-20)" section below is the record of an earlier plan.
 
 ### The localization pass: the plan (2026-12-19) — pre-release, not started
 

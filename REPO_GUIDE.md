@@ -205,6 +205,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `company_target_gate` | `false`; the opt-in best-rung gate on company construction targets (F100) | emit_companies |
 | `company_extension_order` | absent = `lowest_first`; `top_first` from `1.2.d8`: tiered chains highest tier first in `extension_building_types` (§10.153) | emit_companies |
 | `charter_refresh` | absent = none; `{ days, industries: "manufacturing" }` from `1.2.d8`: the AI's charter refresh on `on_acquired_technology` (§10.153) | emit_companies |
+| `ui` | absent = vanilla's screens and a line per tier; `{ company_pictograms: true, bonus_lines: "industry" }` from `1.2.1.d1` (§10.179) | emit_company_gui, emit_bonus_text |
 
 Provenance records (never emitted; several are re-derived by `lint_tier_eras.mjs`): `_comment`, `_canon` (stale, above), `_ab` (the A/B
 generator's flags and `command`; L31 recomputes output, inputs, cost and ai_value from it), `_variant`, `_trade_variant`, `_dams_variant`,
@@ -799,7 +800,7 @@ every `node` step throws the build on a non-zero exit unless noted. Order as of 
    then `extract_vanilla.ps1`, `extract_icons.ps1`, `extract_presets.ps1`.
 10. `convert_history.ps1` — the 1836 start into `common/history/buildings`.
     Then `emit_deposit_slots.mjs` (the mod 1.2 book: the deposits' slots in `map_data/state_regions`, gold's 1836 floor read from the converted history, the gold and oil resource hooks, a rung's copy of a group without a dead method; a book without `_deposits` emits nothing).
-11. `emit_secondaries` → `emit_craft_start` → `emit_vanilla_refs` → `emit_ai_value_adds` → `emit_value_overrides` (last content emitter) → `check_dlc_gates` (on the final state).
+11. `emit_secondaries` → `emit_craft_start` → `emit_vanilla_refs` → `emit_ai_value_adds` → `emit_value_overrides` → … → `emit_raw_ai_values` → `emit_company_gui` → `emit_bonus_text` (last content emitter) → `check_dlc_gates` (on the final state; `gui/` too since `1.2.1.d1`).
 12. Linters, all skipped by `-NoLint`: `lint.sh` (bash; prints, never fails the build), then `lint_solvency` → `lint_tech_content` →
     `lint_start_conversion` → `lint_tier_eras` → `lint_pm_combos` (each throws).
 13. Build time stamped into the metadata `name`; `Invoke-ModChecks` (completeness, every `zzz_pm_rehaul` picture the script names present
@@ -1056,15 +1057,17 @@ stale output except under `common/history`, which an emitter writing there must 
   `gui/companies_panel.gui` and `gui/company_panel.gui` that show an industry's first tier only, with all its tiers' levels summed, plus
   `_pmr_*` localization tags on every building that tell the interface which tiers repeat; and `gui/000_pmr_company_types.gui`, vanilla's two company
   hover boxes redefined under their own names (the game keeps the first definition it reads, so `custom_tooltip.gui` stays unowned). Throws when a vanilla block it edits has moved, or
-  when a company list has a later tier without the first. Status: a TEST, not called by `build.ps1` and in no book; its local copy is
-  `nfu_company_icons_test` in the game's mod folder. If adopted, the three join ON_GAME_UPDATE's owned vanilla files.
+  when a company list has a later tier without the first. Status: a build step from the book `1.2.1.d1` (config `ui.company_pictograms`, §10.179;
+  nothing without it); not canon.
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
-  "Non-craft Tooling Workshops Throughput"), 11 languages. Run last. Prints the bonuses that do not give every tier the same value (9 of 184), whose
-  text would mislead. Status: a TEST in `nfu_company_icons_test`, not called by `build.ps1`. Seen in the game 2026-12-29:
-  `hidden` keeps the bonus and also takes its line out of the building's own throughput box, so the emitter puts it back there
-  (`THROUGHPUT_TOOLTIP_CONSTANT` / `_CHANGING`, one conditional line per hidden tier; seen working). A hidden type's own value box names no sources, so the
-  line shows the first tier's box wherever the two values are equal (that part not yet seen in the game).
+  "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and
+  also takes its line out of the building's own throughput box, so the emitter puts it back there (`THROUGHPUT_TOOLTIP_CONSTANT` / `_CHANGING`, one
+  conditional line per hidden tier); a hidden type's own value box names no sources, so the line shows the first tier's box wherever the two values
+  are equal. All seen working 2026-12-29. A bonus that reaches only some tiers (9 of 184, event modifiers) gets words of its own through text-only
+  modifier types (`state_pmr_*`): a normal line per later tier, or "Only: Tier …" / "Not: Tier …" under the industry's line; injected (`INJECT:`)
+  where the mod does not own vanilla's file. Not yet seen in the game. Any other shape throws. Status: a build step from the book `1.2.1.d1`
+  (config `ui.bonus_lines: "industry"`, §10.179; nothing without it); not canon.
 - **`tools/emit_goods.mjs`** — `goods_traded_quantity` {good: n} → whole-file `common/goods/00_goods.txt` with only those lines changed (annotated
   with vanilla's value); every other line and the goods order (save indices depend on it) stay vanilla's. Throws on an unknown, `local` or
   untradeable good, a good with no `traded_quantity` line, or a value < 1. Status: current (canon: 35 goods). Refs: F155, F159.
@@ -1169,6 +1172,9 @@ stale tree twins; re-run the chain from its root rather than one step. **`tools/
 - **`tools/make_charter_config.mjs`** `--base <book> --name <name> [--order top_first] [--refresh-days 90] [--no-refresh] [--ruling "…"]`
   (2026-12-13, §10.153): the base book plus `company_extension_order` and `charter_refresh: { days, industries: "manufacturing" }`, with its
   tree twin; the record `_charter_variant`. Never overwrites a book. Made `1.2.d8` from `1.2.d7`.
+- **`tools/make_ui_config.mjs`** `--base <book> --name <name> [--company-pictograms] [--bonus-lines industry] [--ruling "…"]` (2026-12-29,
+  §10.179): the base book plus the interface switches `ui`, with its tree twin; the record `_ui_variant`. Never overwrites a book. Made `1.2.1.d1`
+  from `1.2.d18`.
 - **`tools/make_own_engine_lines_config.mjs`** `--base <book> --name <name> [--ruling "…"]` (2026-12-23, F370): the engine works' own power
   lines keep vanilla's tools; writes `power_lines_tools_in` (read by `emit_secondaries.mjs`; absent = every line buys engines, §10.116
   ruling 8) and copies the tree twin. First book: `1.2.d17`.

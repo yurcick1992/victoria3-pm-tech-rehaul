@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// ONE PICTOGRAM PER INDUSTRY ON THE COMPANY SCREENS (asked by the user 2026-12-29). STATUS: A TEST - not called by build.ps1, not in any book.
+// ONE PICTOGRAM PER INDUSTRY ON THE COMPANY SCREENS (asked by the user 2026-12-29). Config `ui.company_pictograms: true` (absent = nothing), first
+// book 1.2.1.d1 (BALANCE_FRAMEWORK §10.179).
 //
 // emit_companies.mjs lists every tier of an industry in every company that has it, and all tiers share vanilla's icon, so a company with
 // four steel mills showed the same picture four times. This emitter copies vanilla's gui/companies_panel.gui and gui/company_panel.gui and
@@ -32,6 +33,7 @@ const GAME = process.env.VIC3_GAME || 'C:/Program Files (x86)/Steam/steamapps/co
 const MOD = process.argv[2];
 if (!MOD) { console.error('usage: node emit_company_gui.mjs <modDir> [configPath]'); process.exit(1); }
 const CFG = JSON.parse(readFileSync(process.argv[3] || join(REPO, 'config', 'mod_config.json'), 'utf8'));
+if (!CFG.ui || !CFG.ui.company_pictograms) { console.log('emit_company_gui: ui.company_pictograms absent - vanilla\'s company screens, one pictogram a tier'); process.exit(0); }
 const strip = s => s.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 
 // ---------------------------------------------------------------- the tiers

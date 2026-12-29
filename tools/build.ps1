@@ -2121,6 +2121,13 @@ if ($extBaseDir) {
 & node (Join-Path $PSScriptRoot 'emit_raw_ai_values.mjs') $modAbs $cfgPath
 if ($LASTEXITCODE -ne 0) { throw "emit_raw_ai_values.mjs failed (exit $LASTEXITCODE) - the ruled AI values would ship at vanilla's." }
 
+# ⭐ THE INTERFACE (config `ui`, first book 1.2.1.d1, BALANCE_FRAMEWORK §10.179): one pictogram per industry on the company screens, one line per
+#   industry for a throughput bonus. Both read what every emitter above wrote (company lists, modifier types, names), so they run last. Absent -> nothing.
+& node (Join-Path $PSScriptRoot 'emit_company_gui.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_company_gui.mjs failed (exit $LASTEXITCODE) - the company screens would show every tier, or a broken panel." }
+& node (Join-Path $PSScriptRoot 'emit_bonus_text.mjs') $modAbs $cfgPath
+if ($LASTEXITCODE -ne 0) { throw "emit_bonus_text.mjs failed (exit $LASTEXITCODE) - a throughput bonus would be misdescribed." }
+
 # ⚠ THE ELECTRICITY BUILD CONDITION IS DEFERRED TO MOD 1.1 OR LATER (the user, 2026-10-26, BALANCE_FRAMEWORK §10.106): built and seen working in
 #   the probe, but a `possible` that scans the state's buildings "can have unexpected performance consequences". For 1.0 it is a known issue
 #   that a building running only on electricity can be built without a grid (its methods still carry vanilla's gate, check 9). To bring it
