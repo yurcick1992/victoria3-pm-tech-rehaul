@@ -1,0 +1,30 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-uitest-mc2-probe",
+  "_why": "A SYNTAX PROBE OF THE SECOND ROUND OF THE BUILDINGS LIST (BALANCE_FRAMEWORK 10.180; the user, 2026-12-30: 'A round of fixes ... Feel free to launch the game and click around'). The same test book as the first round, uitest-mc1 = 1.2.1.d1 + ui.method_controls + ui.method_controls_selftest GBR (the book 1.2.1.d2 with the self-test), built by today's emitter: every building of the build in one of 39 lines (config/building_lines.json), the lock as two variables (a line that starts locked is locked until pmr_mc_free_<line> is set), 'lock all' and 'unlock all' per view, the side panel's list replaced through the type compact_building_browser_panel. It asks: (1) do the files load without an error class of ours; (2) do the actions still switch what they say on textile, furniture and the staple crops, and does a lock still keep the panel-level action off a line.",
+  "_arms": { "mc1": "{kind: config, config: config/mod_config.uitest-mc1.json} (1.2.1.d1 + the method controls and their self-test; a test name, not a numbered book)" },
+  "_comparison": "error.log classes against the first round's probes (20261229 g1153-uitest-mc1-probe) and vanilla 1.15.3's eight; the PMR_MC lines in the run's own debug.log. Never economy data (10.118).",
+  "_predictions": {
+    "errors": "No new class: nothing naming pmr_mc_, zzz_pm_rehaul_method_controls or 000_pmr_method_controls.gui. Least sure: the double NOT in the panel-level effects for lines that start locked.",
+    "actions": "as in the first round's second probe: latest on textile 5 of 5, none 5 of 5, most profitable 5 of 5, latest on every line with textile locked 44 of 44, most profitable on every line 44 of 44.",
+    "game": "about 2 minutes of play"
+  },
+  "_stop_rule": "none: the run plays to its date.",
+  "_cost": "1 x 1836 -> 1836.6.1, about 10 minutes with the build",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "A syntax probe: the readers drop it; quote nothing about the economy from it (10.118).",
+    "An observer run: the AI re-picks Great Britain's methods in the days after the self-test, so only the PMR_MC lines of the self-test's own day say what the scripts did.",
+    "The list's look cannot be read from a headless run: a widget's errors are logged when it is drawn (the look in the game is separate)."
+  ],
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": ["1836.2.1", "1836.5.1"],
+    "tags": ["GBR", "FRA", "USA", "PRU", "NGF", "GER", "NET", "BEL", "UNL", "RUS", "JAP"],
+    "metrics": ["country_state", "market_goods_scoped"],
+    "autosave_interval": "never",
+    "timeout_minutes": 40
+  },
+  "setups": { "mc1": { "kind": "config", "config": "config/mod_config.uitest-mc1.json" } },
+  "runs": [ { "setup": "mc1", "until": "1836.6.1" } ]
+}

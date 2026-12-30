@@ -31876,3 +31876,26 @@ build button on coal opened the construction lens for the newest coal tier Brita
 of kept vanilla's rows. `error.log` held nothing beyond vanilla's usual lines in either of the two looks. The scripted buttons act while the
 game is paused. Not looked at: "most profitable" pressed in the game, the registry, the fleet panel's use of the same list item, any date
 after the start, any language but English.
+
+**Addendum, 2026-12-30: the second round** (BALANCE_FRAMEWORK §10.180.1; session `20261230_112142_g1153-uitest-mc2-probe`, n = 1, a syntax
+probe, and one look in the game by Claude through computer use, not a harness session).
+
+- **What changed:** every building of the build is in one of 39 lines (`config/building_lines.json`); a header shows while any of its
+  buildings is in the panel's filtered list, the player's own or not; six lines start locked; "lock all" and "unlock all" act on the view
+  the panel shows; the side panel is redefined, vanilla's list item is used unchanged.
+- **The arm:** `{kind: config, config: config/mod_config.uitest-mc1.json}`, the first round's test book (`1.2.1.d1` + the method controls +
+  the self-test for Great Britain), built by the second round's emitter; 1836 → 1836.6.1.
+- **The scripts, in the probe:** latest on textile 5 of 5; secondaries and automation off 5 of 5; most profitable on textile 5 of 5;
+  latest on every line with textile locked 44 of 44; most profitable on every line 44 of 44: the first round's figures. error.log 27
+  lines, no class of ours (two lines under an owned vanilla path are vanilla's royal wedding event, in 8 of 8 vanilla 1.15.3 runs).
+- **What the first round's list got wrong, seen by the user in play:** it drew a line's header on the first building the PLAYER has
+  levels of (`BuildingType.GetNumLevelsInCountryRaw`), and the panel's list also holds buildings outside the player's country, so a
+  building type the player has none of stood outside its line (craft glass; eight of Britain's nine visible plantation types in 1836).
+- **The panel, in the game** (Britain, 1 January 1836, paused): 26 of the 39 lines draw, the others having no building in Britain's
+  list; Plantations opens into coffee, cotton, dye and the rest; the buttons line up; "Lock" in the rural view locked the nine rural
+  lines and no urban one; Subsistence, Ownership Buildings, Construction Sector, Government Structures and Military Buildings show their
+  lock from the start; the registry opens as vanilla's. Frame rate 85–94 on the game's own counter, 94 with the list closed in the first
+  screenshot (one reading each, no comparison with vanilla made). error.log 15 lines, none of ours.
+- **What it does NOT say:** nothing about the economy; nothing about a later date, when a country's list holds three or four tiers a
+  line and more lines; "unlock all" was changed after the look (it now leaves the six lines that start locked) and was not pressed in the
+  game; the development view was not opened; the cost of 39 lists over the panel's building types was read only as a frame rate, paused.

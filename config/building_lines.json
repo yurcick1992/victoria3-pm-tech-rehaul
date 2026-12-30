@@ -1,0 +1,47 @@
+{
+  "_comment": "THE NOMENCLATURE OF THE BUILDINGS LIST (BALANCE_FRAMEWORK 10.180; the user's proposal of 2026-12-30). One entry per LINE of the list, in the list's order. Read by tools/emit_method_controls.mjs, which throws when a building of the build is in no line, in two lines, or when a line holds buildings of two of vanilla's views (development / rural / urban). A building is claimed by `buildings` (its key) first, then by `industries` (an industry of the book, with all its tiers), then by `groups` (its own building group, not a parent's); a group that matches nothing is allowed, a line with no building is not. `name_from` is a vanilla localization key (a building or a building group), so the name is translated; `name` is English in every language until the localization pass; a line with neither takes the vanilla name of its one building or industry. `default_locked`: the line starts locked, so the buttons above the list leave it alone until the player unlocks it.",
+  "lines": [
+    { "id": "food", "industries": ["food"] },
+    { "id": "textile", "industries": ["textile"] },
+    { "id": "furniture", "industries": ["furniture"] },
+    { "id": "glass", "industries": ["glass"] },
+    { "id": "tooling", "industries": ["tooling"] },
+    { "id": "paper", "industries": ["paper"] },
+    { "id": "fertilizer", "industries": ["fertilizer"] },
+    { "id": "explosives", "industries": ["explosives"] },
+    { "id": "synthetics", "industries": ["synthetics"] },
+    { "id": "steel", "industries": ["steel"] },
+    { "id": "motor", "industries": ["motor"] },
+    { "id": "shipyard", "buildings": ["building_shipyard"] },
+    { "id": "automotive", "industries": ["automotive"] },
+    { "id": "electrics", "industries": ["electrics"] },
+    { "id": "arms", "industries": ["arms"] },
+    { "id": "artillery", "industries": ["artillery"] },
+    { "id": "munition", "industries": ["munition"] },
+    { "id": "art_academy", "industries": ["art_academy"] },
+
+    { "id": "staple_crops", "name_from": "bg_staple_crops", "groups": ["bg_staple_crops"] },
+    { "id": "other_food", "name": "Ranches, Fishing and Whaling", "buildings": ["building_livestock_ranch"], "industries": ["fishing_wharf", "whaling_station"] },
+    { "id": "plantations", "name_from": "bg_plantations", "groups": ["bg_plantations"], "buildings": ["building_vineyard"] },
+    { "id": "rubber", "buildings": ["building_rubber_plantation"] },
+    { "id": "logging", "buildings": ["building_logging_camp"] },
+    { "id": "coal_mine", "industries": ["coal_mine"] },
+    { "id": "iron_mine", "industries": ["iron_mine"] },
+    { "id": "lead_mine", "industries": ["lead_mine"] },
+    { "id": "sulfur_mine", "industries": ["sulfur_mine"] },
+    { "id": "copper_mine", "industries": ["copper_mine"] },
+    { "id": "gold_mine", "industries": ["gold_mine"] },
+    { "id": "gold_field", "buildings": ["building_gold_field"] },
+    { "id": "oil_rig", "industries": ["oil_rig"] },
+    { "id": "subsistence", "name": "Subsistence", "groups": ["bg_subsistence_agriculture", "bg_subsistence_ranching", "bg_cossack_host"], "default_locked": true },
+
+    { "id": "urban_center", "buildings": ["building_urban_center"] },
+    { "id": "ownership", "name_from": "bg_owner_buildings", "groups": ["bg_manor_houses", "bg_financial_districts", "bg_company_headquarter", "bg_company_regional_headquarter"], "default_locked": true },
+
+    { "id": "infrastructure", "name_from": "bg_infrastructure", "buildings": ["building_railway", "building_port", "building_power_plant", "building_trade_center"], "groups": ["bg_pmr_hydro_dams"] },
+    { "id": "construction", "buildings": ["building_construction_sector"], "default_locked": true },
+    { "id": "government", "name_from": "bg_government", "buildings": ["building_government_administration", "building_university", "building_power_bloc_statue"], "default_locked": true },
+    { "id": "military", "name_from": "bg_military", "groups": ["bg_army", "bg_conscription", "bg_naval_fortification", "bg_naval_administration", "bg_naval_logistics_center", "bg_army_logistics_center"], "default_locked": true },
+    { "id": "great_projects", "name": "Great Projects", "groups": ["bg_monuments", "bg_monuments_hidden", "bg_canals", "bg_skyscraper"], "default_locked": true }
+  ]
+}

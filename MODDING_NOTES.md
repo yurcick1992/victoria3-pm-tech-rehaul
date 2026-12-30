@@ -339,8 +339,9 @@ line disappears from every list, the building's own throughput box included, who
 - **A `flowcontainer` needs `ignoreinvisible = yes`** to close up around hidden entries, and refuses `layoutanchor` (an error on loading).
 - Vanilla never overrides a block that a type has already overridden, so to change such a block, make a type of your own from vanilla's.
 - **The buildings list** (2026-12-30, seen in the game; `tools/emit_method_controls.mjs`): its item `buildings_production_method_item` and the
-  bulk-actions line can be defined again, first, as a wrapper around a copy of vanilla's block; the file needs vanilla's `@panel_width…`
-  variables repeated (they are per file). A scripted GUI is called by a computed name,
+  bulk-actions line can be defined again, first, as a wrapper around a copy of vanilla's block (the first round did both; the second round
+  leaves the item alone and redefines the side panel instead, see "The buildings panel, taken apart" below); the file needs vanilla's
+  `@panel_width…` variables repeated (they are per file). A scripted GUI is called by a computed name,
   `GetScriptedGui(Concatenate('prefix_', Localize(…))).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )`, and runs while the game is
   paused. A country variable is read with `GetPlayer.MakeScope.Var(<name>).IsSet`. Fold state that is not game state lives in
   `GetVariableSystem.Toggle / Exists`. `onrightclick` gives a button a second action.
@@ -348,6 +349,43 @@ line disappears from every list, the building's own throughput box included, who
   build with `-SaveTo <name> -NoDeploy`, point `content_load.json` at the folder (back it up, restore it), start `victoria3.exe
   -gdpr-compliant -debug_mode`, and drive it through computer use granted for `victoria3.exe` itself (the Steam shortcut's grant does not
   cover a game started from its program file), with full-screen control: the game takes no background clicks.
+
+### The buildings panel, taken apart (2026-12-30, vanilla 1.15.3, each point seen in the game)
+
+What the second round of the buildings list (§10.180, `tools/emit_method_controls.mjs`) found. Written down as met, on the user's word.
+
+- **The side panel is a type**, `compact_building_browser_panel` in `gui/building_browser_panel.gui`, and so is the full-screen registry
+  (`building_browser_panel`). A type can be defined again first (above), so the side panel's list is replaced without owning the 4,256-line
+  file: the emitter copies vanilla's type from the installed game, cuts the one `flowcontainer` whose `datamodel` is
+  `BuildingBrowserPanel.GetBuildingBrowserBuildingTypeItems`, and asserts every cut finds exactly one match. The `@…` variables of the
+  file must be repeated in ours.
+- **The list's data.** `GetBuildingBrowserBuildingTypeItems` gives one `BuildingBrowserBuildingTypeItem` per building type;
+  `…GetBuildings` is the type's buildings that pass the panel's filters, and vanilla hides an item whose `GetBuildings` is empty. The
+  list holds buildings OUTSIDE the player's country too (the filter "only domestic" removes them), so
+  `BuildingType.GetNumLevelsInCountryRaw(GetPlayer.Self)` does NOT say whether a type is in the list: the first version grouped by it and
+  left every foreign-only type (craft glass, most plantations for Britain in 1836) outside its line.
+- **No lookup from a building type to its item**, and no function says whether a type is in the filtered list. What works: a datamodel
+  per group over all the items, each item a marker that is `visible` only for the group's types that have buildings, and the group's
+  header shown by counting them, `GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('<name of the markers container>').CountVisibleChildren, '(int32)0')`.
+  `PdxGuiWidget` in a `visible` expression is the widget itself; `FindChild` finds a named descendant; `CountVisibleChildren` counts
+  direct children, and a visible child of no size still counts.
+- **A nested datamodel builds a row only when wanted.**
+  `datamodel = "[DataModelFirst(BuildingBrowserBuildingTypeItem.GetBuildings, Select_int32(<open>, '(int32)1', '(int32)0'))]"` holds one
+  entry or none, so vanilla's heavy row widget exists only for an open group. The outer item's context
+  (`BuildingBrowserBuildingTypeItem`) is still there inside the inner item, and vanilla's `buildings_production_method_item` works in it
+  unchanged. With 39 groups over the list this ran at vanilla's frame rate (85–94 on the user's machine, paused, Britain 1836).
+- **The view filters are readable**: `BuildingBrowserPanel.IsFilterYes('is_rural' | 'is_urban' | 'is_development')` (also `IsFilterNo`,
+  `IsFiltered`, and `is_domestic`, `owned_national / _private / _foreign / _company`, `incorporated_state`). A building's view is the
+  `category` of its building group or of the nearest parent group that has one; `bg_monuments_hidden` has none.
+- **A computed scripted-GUI name** can hold a condition:
+  `GetScriptedGui(Concatenate('prefix', Select_CString(<cond>, '_a', '_b'))).Execute( … )`.
+- **A static key works where a computed one did**: `GetBuildingType('building_x')`, `Localize('KEY')`,
+  `GetPlayer.MakeScope.Var('name').IsSet`. A button with `enabled = no` and no `onclick` showed no dimming I could tell apart on the
+  28-pixel buttons (one look, not zoomed for it).
+- **An empty widget of a button's size** keeps a row of buttons aligned when one of them is missing.
+- **Looking at it**: the mouse wheel moves the panel's list by a fraction of a row per tick through computer use; drag the scrollbar
+  (x ≈ 449 of 1456 in the side panel). In debug mode the map shows a province tooltip under the mouse: park it over the top bar before a
+  screenshot. Under the view filter the "Potential … Buildings" grid follows the list.
 
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 

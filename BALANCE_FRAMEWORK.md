@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the urban centre's line, the lines Claude added and the order not ruled | here |
 
 ---
 
@@ -8550,3 +8550,63 @@ interface work is a branch for now). Built into `mod_1.2.1.d2` (every linter and
 folder in place of the test build the same morning, the game not running: 397 files, equal by hash; against the test build 27 files
 differ, each by the one line that carries the book's name or the build stamp. The mod name reads "Version 1.2.1.d2 (built 2026-12-30
 10:27)". The probes and the in-game looks were made on the test books, not on this build.
+
+### 10.180.1 — The second round: every building in a line, the nomenclature, aligned buttons, "lock all" by view (the user, 2026-12-30)
+
+The user, after playing `1.2.1.d2`: *"A round of fixes"*, four points, and a nomenclature *"to check"*.
+
+1. **A building of a line's kind that is not the player's own stood outside its line** (craft glass; every plantation Britain sees in 1836
+   but coffee). *"Needs fixing."* The cause: a header was drawn on the first building of the line the PLAYER has levels of, and the list also
+   holds buildings outside the player's country. **Fixed:** a line's header shows while any of its buildings is in the panel's filtered list,
+   whoever owns it.
+2. ***"No building can not have a group."*** Every building of the build is in exactly one line; the build throws otherwise.
+3. **The line buttons did not line up**, because some lines have a build button and some do not. The user's first choice, an invisible
+   one: **built** (a line without the button keeps an empty slot of its size).
+4. ***"If possible, 'lock all' and 'unlock all' buttons should only apply to the current view, determined by vanilla filters (e.g. 'only
+   rural')."*** **Built** for vanilla's three views (development, rural, urban; with no view chosen, every line). The panel's other filters
+   (domestic, owner, incorporation, the search) do not narrow it: a lock is per line, not per building.
+
+**The nomenclature** (the user's, in the user's words *"All text is subject to change at your discretion"*, order free, *"should probably
+try to resemble vanilla"*; *"Tell me if I forgot something or if any category groups buildings from different vanilla views (development /
+rural / urban), this grouping is unacceptable, I'll regroup"*). It is `config/building_lines.json`, 39 lines over the build's 183 buildings:
+
+| view | lines, in the list's order |
+|---|---|
+| urban | the 17 manufacturing industries of the book, each with all its tiers, and Shipyards between engines and automobiles; Arts Academy |
+| rural | Staple Crops · Ranches, Fishing and Whaling · Plantations (the nine plantations and the vineyards) · Rubber · Logging · Coal, Iron, Lead, Sulfur, Copper, Gold Mines (one line each) · Gold Fields · Oil · Subsistence (the five subsistence buildings and the Cossack hosts) |
+| urban | Urban Center · Ownership Buildings (manor houses, financial districts, both company headquarters) |
+| development | Infrastructure (railways, ports, power plants, trade centres, the four dams) · Construction Sector · Government Structures (administration, universities, the power-bloc statue) · Military Buildings (barracks, conscription centres, naval administrations, both logistics centres, coastal defence) · Great Projects (monuments, canals, the skyscraper) |
+
+**What the check found, for the user to rule:**
+- **One line of the proposal crossed two views: infrastructure.** The urban centre is urban; railways, ports, power plants, trade centres
+  and the dams are development. Built with the Urban Center as a line of its own (Claude's stand-in, **not ruled**).
+- **Not named in the proposal, placed by Claude, not ruled:** oil rigs (a line of their own, like a mine); vineyards (with the
+  plantations); shipyards (a manufacturing line); the skyscraper and vanilla's hidden monuments (Great Projects); conscription centres
+  (military); gold mines (a mine line, apart from Gold Fields).
+- Every other line of the proposal sits inside one view. Power plants are development in vanilla, not urban.
+- **The order** is Claude's: vanilla's database order by blocks (manufacturing, agriculture and extraction, urban centre and ownership,
+  then the development lines). Not ruled.
+
+**Locks, Claude's choices, not ruled.** Subsistence, Ownership, Construction, Government, Military and Great Projects **start locked**
+(Claude's default of the first round, then dropped for "no line at all", now back because every building has a line): the buttons above
+the list leave them alone until the player unlocks the line with its own button, and **"unlock all" leaves them locked**, so that it never
+hands the construction sectors to "latest". A locked line's own buttons still work, as before.
+
+**How it is built** (`tools/emit_method_controls.mjs`; the engine facts are MODDING_NOTES "The buildings panel, taken apart"): vanilla's
+side panel is a type and is defined again, first, with its flat list replaced by one block per line; vanilla's own list item is used
+unchanged for the rows, so the fleet panel, which draws the same item, is no longer touched; a closed line builds no row. The registry
+(the full-screen list) is vanilla's, with the method toolbar.
+
+**Checked.**
+- **The scripts**, by a syntax probe on the test book with the self-test (`20261230_112142_g1153-uitest-mc2-probe`, F382 addendum): the
+  same results as the first round's (5 of 5, 5 of 5, 5 of 5, 44 of 44, 44 of 44), no error class of ours.
+- **The panel**, by Claude in the game (Britain, 1 January 1836, the build before the "unlock all" change): 26 lines draw in the order
+  above; no Rubber, Sulfur, Gold, Oil or Great Projects line, Britain's list holding none; Plantations opens into coffee, cotton, dye and
+  the rest, Glassworks holds the craft; the buttons line up with the slot empty on Staple Crops, Plantations, Subsistence and the family
+  lines; in the rural view "Lock" locked the nine rural lines and left the urban ones; the five lines that start locked show their lock;
+  the registry opens as vanilla's. The frame rate read 85–94, as before. error.log: 15 lines, none of ours.
+- **Not checked:** "Unlock" pressed in the game after the change; the development view; a line of a building the player has none of with
+  its buttons pressed; later dates; the fleet panel (untouched now, not opened).
+
+**Deployed** as `1.2.1.d2` again (the same book, built by today's emitter, "built 2026-12-30 11:26"), the game not running: 397 files,
+equal by hash. Whether this round takes a new debug number is the user's to say.

@@ -225,6 +225,21 @@ none owned by a book without the fields that ask for them:
 - *Also rests on:* vanilla's name for each industry (`buildings_l_<lang>.yml`) and the sentence `DATA_COMPANY_TYPE_NAME_FORMAT_TOOLTIP` in all 11
   languages, whose "in N industries" is cut (it throws if the sentence reads differently).
 
+**The buildings side panel and its bulk-actions line, redefined** — `emit_method_controls.mjs` (config `ui.method_controls`, from the book
+`1.2.1.d2`, §10.180).
+- *What:* `gui/000_pmr_method_controls.gui` defines again, first, two types of vanilla's `gui/building_browser_panel.gui`, which is not owned:
+  `building_browser_bulk_actions_line` (vanilla's line copied under a name of ours, the method toolbar under it) and
+  `compact_building_browser_panel` (copied whole, its one list over `BuildingBrowserPanel.GetBuildingBrowserBuildingTypeItems` replaced by the
+  list of lines). Both are copied from the installed game on every build, with that file's `@` variables.
+- *Breaks:* each cut asserts one match and throws. Unchecked by the build: a new filter in the side panel (the list reads `is_rural`,
+  `is_urban`, `is_development`), a change to `PdxGuiWidget.CountVisibleChildren` / `FindChild` or to `DataModelFirst` (the headers and the
+  rows rest on them), and a change inside vanilla's `buildings_production_method_item`, which is drawn inside a nested datamodel. Only a look
+  in the game shows these (a headless run draws no panel).
+- *Also rests on:* **`config/building_lines.json`**: a new vanilla building, or one whose building group's `category` moved, fails the build
+  ("in no line", "holds buildings of 2 views") until the file is updated. Vanilla's names of buildings and building groups
+  (`buildings_l_<lang>.yml`) for the lines' names. The script side rests on `can_activate_production_method`, `is_production_method_active`,
+  `activate_production_method`, `sg:<good>.state_goods_pricier` and `b:<building>.earnings` (F382).
+
 **`hidden = yes` on modifier types** — `emit_bonus_text.mjs` (config `ui.bonus_lines`, from `1.2.1.d1`, §10.179).
 - *What:* the later tiers' throughput types are hidden, the first tier's is named after the industry, and `THROUGHPUT_TOOLTIP_CONSTANT` and
   `_CHANGING` put a hidden bonus back into a building's own throughput box.

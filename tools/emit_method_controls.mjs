@@ -3,13 +3,14 @@
 //
 //   node tools/emit_method_controls.mjs <modDir> [configPath]
 //
-// STAGE ONE of the buildings-list rework: the scripts every button runs, the scripted GUIs that call them, their texts, and a toolbar on
-// vanilla's buildings panel. The collapsed list (one line per industry) is stage two and uses the same scripts.
+// It writes the scripts every button runs, the scripted GUIs that call them, their texts, a toolbar under vanilla's bulk-actions line, and
+// the side panel's list with one block per line.
 //
-// A LINE is what the list will show as one entry: an industry of the book with all its tiers (crafts included; a merged rung is a method of
-// its host, not a building), the grain farms as one family, the plantations as another (§10.180 option C), and each other economic building
-// of the groups in SINGLE below. Government, military, subsistence, monuments, canals, dams, trade centres, manor houses and financial
-// districts get no line and are never touched: their methods are policy, not production choices.
+// A LINE is one entry of the list: config/building_lines.json (the nomenclature, the user's of 2026-12-30). Every building of the build is
+// in exactly one line; a line holds an industry of the book with all its tiers (crafts included; a merged rung is a method of its host, not
+// a building), a family (the staple crops, the plantations, infrastructure, the military ...) or one building; a line never crosses
+// vanilla's views. Government, military, construction, great projects, ownership and subsistence START LOCKED: the buttons above the list
+// leave them alone until the player unlocks the line with its own button.
 //
 // A METHOD GROUP of a line's building is classed from the files the game will load (the built mod over the game):
 //   skipped     ownership; a social choice (CHOICE below: slavery and working conditions, clergy, serfdom ...); a group with one method
@@ -25,8 +26,8 @@
 //               average earnings. An ESTIMATE: no throughput bonus, no effect of the switch on prices. The engine's own prediction is not
 //               reachable from script or from the interface (§10.180). A group with a method that carries anything else (infrastructure,
 //               minting, convoys, a state or country modifier) is left alone: its worth is not its goods.
-// `pmr_mc_<action>_all` runs the action on every line the country has not locked (variable `pmr_mc_lock_<line>`); a line's own action
-// ignores its lock. Nothing runs on a pulse: every script here runs on a click (§10.180: no periodic script for a player convenience).
+// `pmr_mc_<action>_all` runs the action on every line the country has not locked; a line's own action ignores its lock. "Lock all" and
+// "unlock all" act on the lines of the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`). Nothing runs on a pulse: every script here runs on a click (§10.180: no periodic script for a player convenience).
 //
 // `ui.method_controls_selftest: "<TAG>"` adds a one-shot on_action that runs the actions for that country on the first monthly pulse from
 // 1836.2.1 and logs `PMR_MC|...` lines to debug.log: the probe of the script side. build.ps1 refuses it in a release build.
@@ -104,32 +105,53 @@ function pm(k) {
 }
 
 // ---------------------------------------------------------------- the lines
-const FAMILY = { bg_staple_crops: 'grain_farms', bg_plantations: 'plantations' };
-const SINGLE = new Set(['bg_ranching', 'bg_agriculture', 'bg_logging', 'bg_rubber', 'bg_private_infrastructure', 'bg_power', 'bg_service', 'bg_ship_construction']);
-const CHOICE = /ownership|exploitation|working_conditions|urban_clergy|serfdom|home_workshops|principle_|academia|professionalism|religious_administration/;
+// The nomenclature is config/building_lines.json (the user's, 2026-12-30): every building of the build is in exactly one line, and a line
+// never holds buildings of two of vanilla's views (development / rural / urban), or it would be cut in two by the view filter.
+const CHOICE = /ownership|exploitation|working_conditions|urban_clergy|serfdom|home_workshops|principle_|academia|professionalism|religious_administration|base_building_skyscraper/;
 const groupOf = k => (/\bbuilding_group\s*=\s*(\w+)/.exec(BLD[k]) || [])[1];
-
-const lines = [], lineOf = new Map();
-const addLine = (id, keys) => {
-  if (!/^[a-z][a-z0-9_]*$/.test(id)) throw new Error(`emit_method_controls: the line id ${id} cannot go into a script name`);
-  let l = lines.find(x => x.id === id);
-  if (!l) lines.push(l = { id, b: [] });
-  for (const k of keys) {
-    if (!BLD[k]) throw new Error(`emit_method_controls: the line ${id} names ${k}, which is no building in ${MOD}`);
-    if (lineOf.has(k)) throw new Error(`emit_method_controls: ${k} is in two lines (${lineOf.get(k)} and ${id})`);
-    lineOf.set(k, id); l.b.push(k);
+const BGR = layered('common/building_groups');
+const viewOf = k => {   // vanilla's view of a building: the `category` of its group or of the nearest parent that has one
+  let g = groupOf(k);
+  for (let n = 0; n < 10 && g; n++) {
+    const c = (/\bcategory\s*=\s*(\w+)/.exec(BGR[g] || '') || [])[1];
+    if (c) return c;
+    g = (/\bparent_group\s*=\s*(\w+)/.exec(BGR[g] || '') || [])[1];
   }
+  return null;   // a group outside every view (vanilla's hidden monuments)
 };
-for (const ind of CFG.industries) {
-  if (ind.disabled) continue;
-  addLine(ind.id, [...new Set((ind.tiers || []).filter(t => !t.method_of).map(t => t.key))]);
+const VIEWS = ['development', 'rural', 'urban'];
+const NOM = JSON.parse(readFileSync(join(REPO, 'config', 'building_lines.json'), 'utf8')).lines;
+const industryKeys = new Map(CFG.industries.filter(i => !i.disabled).map(i => [i.id, [...new Set((i.tiers || []).filter(t => !t.method_of).map(t => t.key))]]));
+const lines = [], lineOf = new Map();
+const claim = (l, k, how) => {
+  if (!BLD[k]) throw new Error(`emit_method_controls: the line ${l.id} names ${k} (${how}), which is no building in ${MOD}`);
+  if (lineOf.has(k)) throw new Error(`emit_method_controls: ${k} is in two lines (${lineOf.get(k)} and ${l.id})`);
+  lineOf.set(k, l.id); l.b.push(k);
+};
+for (const n of NOM) {
+  if (!/^[a-z][a-z0-9_]*$/.test(n.id)) throw new Error(`emit_method_controls: the line id ${n.id} cannot go into a script name`);
+  if (lines.some(x => x.id === n.id)) throw new Error(`emit_method_controls: the line ${n.id} is defined twice in config/building_lines.json`);
+  lines.push({ id: n.id, b: [], nom: n, locked0: !!n.default_locked });
 }
-for (const k of Object.keys(BLD)) {
-  if (lineOf.has(k)) continue;
-  const bg = groupOf(k);
-  if (FAMILY[bg]) addLine(FAMILY[bg], [k]);
-  else if (SINGLE.has(bg)) addLine(k.replace(/^building_/, ''), [k]);
+// explicit buildings first, then industries, then groups: a later selector never takes what an earlier one claimed
+for (const l of lines) for (const k of l.nom.buildings || []) claim(l, k, 'buildings');
+for (const l of lines) for (const id of l.nom.industries || []) {
+  if (!industryKeys.has(id)) throw new Error(`emit_method_controls: the line ${l.id} names the industry ${id}, which the book does not have`);
+  for (const k of industryKeys.get(id)) claim(l, k, `industry ${id}`);
 }
+for (const l of lines) for (const k of Object.keys(BLD)) if (!lineOf.has(k) && (l.nom.groups || []).includes(groupOf(k))) claim(l, k, 'groups');
+{
+  const orphan = Object.keys(BLD).filter(k => !lineOf.has(k));
+  if (orphan.length) throw new Error(`emit_method_controls: ${orphan.length} building(s) in no line of config/building_lines.json: ${orphan.join(' ')}`);
+  for (const l of lines) {
+    if (!l.b.length) throw new Error(`emit_method_controls: the line ${l.id} holds no building of this build`);
+    const views = [...new Set(l.b.map(viewOf).filter(Boolean))];
+    if (views.length !== 1 || !VIEWS.includes(views[0])) throw new Error(`emit_method_controls: the line ${l.id} holds buildings of ${views.length} views (${l.b.map(k => `${k.replace('building_', '')}:${viewOf(k)}`).join(' ')}); a line stays inside one view`);
+    l.view = views[0];
+  }
+}
+const dbOrder = new Map(Object.keys(BLD).map((k, i) => [k, i]));
+for (const l of lines) l.b.sort((a, b) => dbOrder.get(a) - dbOrder.get(b));
 
 // the classed groups of a building: [{ g, cls, pms: [method keys in the group's order], pure }]
 function groupsOf(bk) {
@@ -213,6 +235,7 @@ const ACTIONS = {
   profit: (b, g) => g.pure ? profit(b, g, 3, false) : null,
 };
 const stats = Object.fromEntries(Object.keys(ACTIONS).map(a => [a, 0]));
+const does = new Set();   // `${action}_${line id}` where the action has something to switch: every other button is drawn disabled
 function lineEffect(name, l, fn, count) {
   const body = [];
   for (const b of l.b) {
@@ -221,9 +244,16 @@ function lineEffect(name, l, fn, count) {
     if (count) stats[count] += gs.length;
     body.push(`${T(2)}if = { limit = { has_building = ${b} }\n${gs.join('\n')}\n${T(2)}}`);
   }
-  if (!body.length) return `${name} = { }`;   // the line has nothing of this kind: the button does nothing, and says so in its text
-  return `${name} = {\n${T(1)}every_scope_state = {\n${T(2)}limit = { OR = { ${l.b.map(b => `has_building = ${b}`).join(' ')} } }\n${body.join('\n')}\n${T(1)}}\n}`;
+  if (!body.length) return `${name} = { }`;   // the line has nothing of this kind: its button is drawn disabled
+  if (count) does.add(`${count}_${l.id}`);
+  const used = l.b.filter(b => body.some(x => x.includes(`has_building = ${b} }`)));
+  return `${name} = {\n${T(1)}every_scope_state = {\n${T(2)}limit = { OR = { ${used.map(b => `has_building = ${b}`).join(' ')} } }\n${body.join('\n')}\n${T(1)}}\n}`;
 }
+// THE LOCK is a country variable. A line that starts unlocked is locked while `pmr_mc_lock_<line>` is set; a line that starts locked
+// (config/building_lines.json `default_locked`) is locked until `pmr_mc_free_<line>` is set. So no script has to run at the campaign start.
+const isLocked = l => l.locked0 ? `NOT = { has_variable = pmr_mc_free_${l.id} }` : `has_variable = pmr_mc_lock_${l.id}`;
+const doLock = l => l.locked0 ? `remove_variable = pmr_mc_free_${l.id}` : `set_variable = pmr_mc_lock_${l.id}`;
+const doUnlock = l => l.locked0 ? `set_variable = pmr_mc_free_${l.id}` : `remove_variable = pmr_mc_lock_${l.id}`;
 const HEAD = `# AUTO-GENERATED by tools/emit_method_controls.mjs - do not edit by hand. The one-button production method controls (BALANCE_FRAMEWORK 10.180).\n`;
 const eff = [HEAD], sgui = [HEAD];
 for (const a of Object.keys(ACTIONS)) {
@@ -231,12 +261,17 @@ for (const a of Object.keys(ACTIONS)) {
     eff.push(lineEffect(`pmr_mc_${a}_${l.id}`, l, ACTIONS[a], a));
     sgui.push(`pmr_mc_${a}_${l.id} = { scope = country effect = { pmr_mc_${a}_${l.id} = yes } }`);
   }
-  eff.push(`pmr_mc_${a}_all = {\n${lines.map(l => `${T(1)}if = { limit = { NOT = { has_variable = pmr_mc_lock_${l.id} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
+  eff.push(`pmr_mc_${a}_all = {\n${lines.filter(l => does.has(`${a}_${l.id}`)).map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
   sgui.push(`pmr_mc_${a}_all = { scope = country effect = { pmr_mc_${a}_all = yes } }`);
 }
-for (const l of lines) sgui.push(`pmr_mc_lock_${l.id} = { scope = country effect = { if = { limit = { has_variable = pmr_mc_lock_${l.id} } remove_variable = pmr_mc_lock_${l.id} } else = { set_variable = pmr_mc_lock_${l.id} } } }`);
-sgui.push(`pmr_mc_lock_all = { scope = country effect = {\n${lines.map(l => `${T(1)}set_variable = pmr_mc_lock_${l.id}`).join('\n')}\n} }`);
-sgui.push(`pmr_mc_unlock_all = { scope = country effect = {\n${lines.map(l => `${T(1)}remove_variable = pmr_mc_lock_${l.id}`).join('\n')}\n} }`);
+for (const l of lines) sgui.push(`pmr_mc_lock_${l.id} = { scope = country effect = { if = { limit = { ${isLocked(l)} } ${doUnlock(l)} } else = { ${doLock(l)} } } }`);
+// "lock all" and "unlock all" act on the lines of the view the panel shows (vanilla's development / rural / urban filter), or on every line
+for (const v of ['all', ...VIEWS]) {
+  const ls = lines.filter(l => v === 'all' || l.view === v);
+  sgui.push(`pmr_mc_lock_all_${v} = { scope = country effect = {\n${ls.map(l => `${T(1)}${doLock(l)}`).join('\n')}\n} }`);
+  // a line that starts locked is unlocked by its own button only: 'unlock all' must not hand the construction sectors to 'latest'
+  sgui.push(`pmr_mc_unlock_all_${v} = { scope = country effect = {\n${ls.filter(l => !l.locked0).map(l => `${T(1)}${doUnlock(l)}`).join('\n')}\n} }`);
+}
 
 const put = (rel, text) => { const p = join(MOD, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, '\uFEFF' + text, 'utf8'); };
 put('common/scripted_effects/zzz_pm_rehaul_method_controls.txt', eff.join('\n\n') + '\n');
@@ -245,7 +280,8 @@ put('common/scripted_guis/zzz_pm_rehaul_method_controls.txt', sgui.join('\n') + 
 // ---------------------------------------------------------------- the self-test (a probe build only)
 if (SELFTEST) {
   const has = id => lines.find(l => l.id === id) || (() => { throw new Error(`emit_method_controls: the self-test needs the line ${id}`); })();
-  const watched = ['textile', 'furniture', 'grain_farms'].map(has);
+  const watched = ['textile', 'furniture', 'staple_crops'].map(has);
+  if (watched.some(l => l.locked0)) throw new Error('emit_method_controls: the self-test watches lines that start unlocked');
   const dump = step => watched.flatMap(l => l.b.map(b => {
     const rows = G.get(b).flatMap(g => g.pms.flatMap(m => [
       `${T(4)}if = { limit = { is_production_method_active = ${sel(b, m)} } debug_log = "PMR_MC|ON|${step}|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${g.cls}|${m}" }`,
@@ -307,39 +343,29 @@ const TEXT = {
   PMR_MC_LABEL: 'Methods',
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
   PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
-  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every industry that is not locked, each building switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. Methods whose worth is not their goods (railways, ports, power for the city) are left alone.',
-  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every industry that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
-  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every industry that is not locked, each building switches to the most labour-saving methods it can use.',
-  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every industry that is not locked, each building switches its labour-saving methods off.',
-  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every industry that is not locked, each building switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
-  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every industry that is not locked, each building switches its secondary lines off.',
-  PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every industry: the buttons of this row leave a locked industry as it is.',
-  PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every industry.',
-};
-Object.assign(TEXT, {
+  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line that is not locked, each building switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. Methods whose worth is not their goods (railways, ports, power for the city) are left alone.',
+  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
+  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line that is not locked, each building switches to the most labour-saving methods it can use.',
+  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line that is not locked, each building switches its labour-saving methods off.',
+  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line that is not locked, each building switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
+  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line that is not locked, each building switches its secondary lines off.',
+  PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row leave a locked line as it is.',
+  PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
-  PMR_MC_TT_OPEN:'#header [Localize(Concatenate(BuildingType.GetKey, \'_pmr_mcn\'))]#!\\nClick to show or hide this line\'s buildings.',
+  PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
   PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods estimated to earn most at its state\'s current prices and wages. An estimate: it leaves out throughput bonuses and what the switch itself does to prices.',
   PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
   PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
   PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',
   PMR_MC_TT_LOCK: '#header Lock#!\\nA locked line is left as it is by the buttons above the list. Its own buttons still work.',
   PMR_MC_TT_BUILD: '#header Build#!\\nBuild or expand the newest plant of this line that you have the technology for.',
-});
+  PMR_MC_TT_NOTHING: 'Nothing of this kind to switch on this line.',
+};
 
-// THE TAGS THE LIST READS, one set per building key, read with Localize(Concatenate(BuildingType.GetKey, '_pmr_mc...')):
-//   _pmr_mc             the line's id, or "none"
-//   _pmr_mcn            the line's name: vanilla's own name of the industry, of the building, or of the family's building group
-//   _pmr_mcp1..MAXP     the line's buildings that stand BEFORE this one in the list (database order); _pmr_mcu1.. "y" where the slot is used
-//   _pmr_mcb1..MAXB     all the line's buildings; _pmr_mcx1.. "y" where used; _pmr_mcl1.. the tier label of a tiered line's building ("T1-2")
-//   _pmr_mcc            "y" where the header shows a chip per building (the tiered lines), "n" where it shows the total alone (families)
-// An unused slot repeats the building's own key, so that GetBuildingType never meets a name that is no building; its "used" tag says "n".
-const MAXP = 8, MAXB = 9;
-const dbOrder = new Map(Object.keys(BLD).map((k, i) => [k, i]));
-for (const l of lines) {
-  l.b.sort((a, b) => dbOrder.get(a) - dbOrder.get(b));
-  if (l.b.length > MAXB) throw new Error(`emit_method_controls: the line ${l.id} has ${l.b.length} buildings; the tags hold ${MAXB}`);
-}
+// ONE TAG PER BUILDING KEY: `<key>_pmr_mc` is the id of its line. A row of the list reads it with
+// Localize(Concatenate(BuildingType.GetKey, '_pmr_mc')) to tell whether it belongs under the line's header.
+const tags = Object.keys(BLD).map(k => ` ${k}_pmr_mc:0 "${lineOf.get(k)}"`);
+
 const tierOf = new Map();   // building key -> "T1" / "T1-2"
 for (const ind of CFG.industries) {
   if (ind.disabled) continue;
@@ -351,117 +377,261 @@ for (const ind of CFG.industries) {
     tierOf.set(t.key, lo === hi ? `T${lo}` : `T${lo}-${hi}`);
   }
 }
-const tiered = l => l.b.length > 1 && l.b.every(k => tierOf.has(k));
-const tags = [];
-for (const k of Object.keys(BLD)) {
-  const l = lines.find(x => x.id === lineOf.get(k));
-  const before = l ? l.b.slice(0, l.b.indexOf(k)) : [], all = l ? l.b : [];
-  tags.push(` ${k}_pmr_mc:0 "${l ? l.id : 'none'}"`, ` ${k}_pmr_mcc:0 "${l && tiered(l) ? 'y' : 'n'}"`);
-  for (let j = 1; j <= MAXP; j++) tags.push(` ${k}_pmr_mcp${j}:0 "${before[j - 1] || k}"`, ` ${k}_pmr_mcu${j}:0 "${before[j - 1] ? 'y' : 'n'}"`);
-  for (let j = 1; j <= MAXB; j++) tags.push(` ${k}_pmr_mcb${j}:0 "${all[j - 1] || k}"`, ` ${k}_pmr_mcx${j}:0 "${all[j - 1] ? 'y' : 'n'}"`, ` ${k}_pmr_mcl${j}:0 "${(all[j - 1] && tierOf.get(all[j - 1])) || ''}"`);
-}
-const famOf = Object.fromEntries(Object.entries(FAMILY).map(([bg, id]) => [id, bg]));
+// a line of one industry's tiers shows a chip per tier; every other line shows its total
+const tiered = l => l.b.length > 1 && (l.nom.industries || []).length === 1 && !(l.nom.buildings || []).length && !(l.nom.groups || []).length;
+const CHIPS = 4;
+for (const l of lines) if (tiered(l) && l.b.length > CHIPS) throw new Error(`emit_method_controls: the tiered line ${l.id} has ${l.b.length} buildings; the header draws ${CHIPS} chips`);
+
 for (const lang of CFG.languages) {
   const van = new Map([...rd(join(GAME, 'localization', lang, `buildings_l_${lang}.yml`)).replace(/\r\n/g, '\n').matchAll(/^ *((?:building|bg)_\w+):\d* "(.*)"/gm)].map(m => [m[1], m[2]]));
   const names = [];
   for (const l of lines) {
     let name;
-    if (famOf[l.id]) name = van.get(famOf[l.id]);
+    if (l.nom.name) name = l.nom.name;
+    else if (l.nom.name_from) name = van.get(l.nom.name_from);
     else { const own = l.b.filter(x => van.has(x)); if (own.length === 1) name = van.get(own[0]); }
-    if (!name) throw new Error(`emit_method_controls: no single vanilla name for the line ${l.id} in ${lang}`);
-    for (const k of l.b) names.push(` ${k}_pmr_mcn:0 "${name}"`);
+    if (!name) throw new Error(`emit_method_controls: no name for the line ${l.id} in ${lang} (give it name or name_from in config/building_lines.json)`);
+    if (/["\\]/.test(name)) throw new Error(`emit_method_controls: the name of the line ${l.id} in ${lang} holds a quote or a backslash`);
+    names.push(` PMR_MC_LN_${l.id}:0 "${name}"`);
   }
   put(`localization/${lang}/zzz_pm_rehaul_method_controls_l_${lang}.yml`,
     `l_${lang}:\n${Object.entries(TEXT).map(([k, v]) => ` ${k}:0 "${v}"`).join('\n')}\n${tags.join('\n')}\n${names.join('\n')}\n`);
 }
 
-// ---------------------------------------------------------------- the toolbar on vanilla's buildings panel
-// Vanilla's bulk-actions line is a TYPE, used by the side panel and the registry. This file sorts first and defines the type again with the
-// method toolbar under vanilla's own line: the game keeps the first definition of a type (as gui/000_pmr_company_types.gui relies on), so
-// the 4,256-line gui/building_browser_panel.gui is not owned. Vanilla's own line is copied from the game under a name of ours, and the
-// copy must find exactly one definition.
+// ---------------------------------------------------------------- the interface
+// Two of vanilla's TYPES are defined again in a file that sorts first: the game keeps the first definition of a type (as
+// gui/000_pmr_company_types.gui relies on), so the 4,256-line gui/building_browser_panel.gui is not owned. Each is copied from the installed
+// game at build time and changed in one place, and every cut must find exactly one match.
+//   building_browser_bulk_actions_line   vanilla's line (kept under a name of ours) with the method toolbar under it; the side panel and
+//                                        the registry both draw it
+//   compact_building_browser_panel       the side panel, with its flat list of building types replaced by the list of LINES
+// Vanilla's own list item (buildings_production_method_item, gui/production_methods.gui) is used as it is for a line's rows, so the fleet
+// panel, which draws the same item, is untouched.
 const vgui = rd(join(GAME, 'gui', 'building_browser_panel.gui')).replace(/\r\n/g, '\n');
-const at = vgui.split('\ttype building_browser_bulk_actions_line = building_browser_filter_line {');
-if (at.length !== 2) throw new Error(`emit_method_controls: vanilla's bulk-actions line is defined ${at.length - 1} times in gui/building_browser_panel.gui (expected 1)`);
-let depth = 1, i = 0;
-for (; i < at[1].length && depth > 0; i++) { if (at[1][i] === '{') depth++; else if (at[1][i] === '}') depth--; }
-const vanillaLine = at[1].slice(0, i - 1);
+function typeBody(src, head, what) {   // the text between the braces of the one definition that starts with `head`
+  const at = src.split(head);
+  if (at.length !== 2) throw new Error(`emit_method_controls: ${what} is defined ${at.length - 1} times in gui/building_browser_panel.gui (expected 1)`);
+  let depth = 1, i = 0;
+  for (; i < at[1].length && depth > 0; i++) { if (at[1][i] === '{') depth++; else if (at[1][i] === '}') depth--; }
+  if (depth) throw new Error(`emit_method_controls: ${what} does not close`);
+  return at[1].slice(0, i - 1);
+}
+const vanillaLine = typeBody(vgui, '\ttype building_browser_bulk_actions_line = building_browser_filter_line {', 'vanilla\'s bulk-actions line');
 if (!vanillaLine.includes('building_browser_bulk_toggles') || !vanillaLine.includes('"bulk_line_size"')) throw new Error('emit_method_controls: vanilla\'s bulk-actions line no longer holds its toggles or its size block');
-const exec = name => `"[GetScriptedGui('${name}').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"`;
-const btn = (label, name, tt, w) => `\t\tbutton = {
+let panel = typeBody(vgui, '\ttype compact_building_browser_panel = default_block_window_two_lines {', 'vanilla\'s side panel');
+{
+  const DM = 'datamodel = "[BuildingBrowserPanel.GetBuildingBrowserBuildingTypeItems]"';
+  if (panel.split(DM).length !== 2) throw new Error(`emit_method_controls: vanilla's side panel lists its building types ${panel.split(DM).length - 1} times (expected 1)`);
+  const at = panel.indexOf(DM), open = panel.lastIndexOf('flowcontainer = {', at);
+  if (open < 0) throw new Error('emit_method_controls: the side panel\'s list is no flowcontainer');
+  let depth = 0, i = open + 'flowcontainer = '.length;
+  for (; i < panel.length; i++) { if (panel[i] === '{') depth++; else if (panel[i] === '}') { depth--; if (!depth) { i++; break; } } }
+  const list = panel.slice(open, i);
+  if (!list.includes(DM) || !list.includes('buildings_production_method_item = {') || list.split('datamodel =').length !== 2) throw new Error('emit_method_controls: the side panel\'s list is not the block expected (one datamodel, vanilla\'s item in it)');
+  panel = panel.slice(0, open) + 'pmr_mc_list = {}' + panel.slice(i);
+}
+const atVars = vgui.split('\n').filter(l => /^@\w+\s*=/.test(l)).map(l => l.split('#')[0].trimEnd());
+if (!atVars.some(l => l.startsWith('@panel_width_plus_14 '))) throw new Error('emit_method_controls: gui/building_browser_panel.gui no longer defines @panel_width_plus_14');
+
+const scope = 'GuiScope.SetRoot( GetPlayer.MakeScope ).End';
+const exec = name => `"[GetScriptedGui('${name}').Execute( ${scope} )]"`;
+const btn = (label, onclick, tt, w) => `\t\tbutton = {
 \t\t\tusing = default_button
 \t\t\tsize = { ${w} 28 }
 \t\t\ttext = "${label}"
 \t\t\tusing = fontsize_small
 \t\t\talign = center|nobaseline
-\t\t\tonclick = ${exec(name)}
+\t\t\tonclick = ${onclick}
 \t\t\ttooltip = "${tt}"
 \t\t\tusing = tooltip_ne
 \t\t}`;
-// ---------------------------------------------------------------- the list: one line per industry
-// Vanilla's list has one item per building type (`buildings_production_method_item`, gui/production_methods.gui). The type is defined again
-// here, first: vanilla's own item is copied under a name of ours, and the new item is a header over it.
-//   HEADER  shown on the line's first building the player has levels of: the line's name, its levels, the method buttons, the lock.
-//   ROW     vanilla's item, shown when the building has no line, when the player has none of it (a foreign building), or when the line is open.
-// The open state is interface state (the game's variable system), not game state.
-const vpm = rd(join(GAME, 'gui', 'production_methods.gui')).replace(/\r\n/g, '\n');
-const at2 = vpm.split('\ttype buildings_production_method_item = flowcontainer {');
-if (at2.length !== 2) throw new Error(`emit_method_controls: vanilla's list item is defined ${at2.length - 1} times in gui/production_methods.gui (expected 1)`);
-depth = 1; i = 0;
-for (; i < at2[1].length && depth > 0; i++) { if (at2[1][i] === '{') depth++; else if (at2[1][i] === '}') depth--; }
-const vanillaItem = at2[1].slice(0, i - 1);
-for (const need of ['block "visible"', 'block "datacontext"', 'BuildingBrowserBuildingTypeItem.GetBuildings', 'expanded_list']) {
-  if (!vanillaItem.includes(need)) throw new Error(`emit_method_controls: vanilla's list item no longer holds ${need}`);
-}
-const atVars = vpm.split('\n').filter(l => /^@\w+\s*=/.test(l)).map(l => l.split('#')[0].trimEnd());
-if (!atVars.some(l => l.startsWith('@panel_width_plus_14 '))) throw new Error('emit_method_controls: gui/production_methods.gui no longer defines @panel_width_plus_14');
+// the view the panel is in, as the suffix of the scripted GUI that locks or unlocks its lines
+const yesF = v => `BuildingBrowserPanel.IsFilterYes('is_${v}')`;
+const VIEW_SUFFIX = VIEWS.reduceRight((rest, v) => `Select_CString(${yesF(v)}, '_${v}', ${rest})`, `'_all'`);
+const execView = name => `"[GetScriptedGui(Concatenate('${name}', ${VIEW_SUFFIX})).Execute( ${scope} )]"`;
 
-const Lk = s => `Localize(Concatenate(BuildingType.GetKey, '_pmr_mc${s}'))`;
-const BTk = s => `GetBuildingType(${Lk(s)})`;
-const lv = bt => `${bt}.GetNumLevelsInCountryRaw(GetPlayer.Self)`;
-const pos = x => `GreaterThan_int32(${x}, '(int32)0')`;
-const yes = s => `EqualTo_string(${Lk(s)}, 'y')`;
+// ---- one line of the list
+// THE HEADER is drawn while at least one of the line's buildings is in the list the panel's filters leave (its own country's or not): the
+// rows below it are markers, one per building type of the panel's list, visible for the line's own types that have buildings, and the
+// header counts them. A marker draws vanilla's row only while the line is open (an empty datamodel builds no widget), so a closed line
+// costs one marker per building type and no row.
 const any = xs => xs.reduce((a, b) => `Or(${a}, ${b})`);
-const range = n => Array.from({ length: n }, (_, j) => j + 1);
-const LINE = Lk('');
-const covered = `Not(EqualTo_string(${LINE}, 'none'))`;
-const own = pos(lv('BuildingType'));
-const anyBefore = any(range(MAXP).map(j => `And(${yes('u' + j)}, ${pos(lv(BTk('p' + j)))})`));
-const HEADER = `And(${covered}, And(${own}, Not(${anyBefore})))`;
-const OPEN = `GetVariableSystem.Exists(Concatenate('pmr_mc_open_', ${LINE}))`;
-const ROW = `Or(Not(${covered}), Or(Not(${own}), ${OPEN}))`;
-const TOTAL = range(MAXB).map(j => `Select_int32(${yes('x' + j)}, ${lv(BTk('b' + j))}, '(int32)0')`).reduce((a, b) => `Add_int32(${a}, ${b})`);
-const CHIPS = 4;   // a tiered line has at most four buildings
-for (const l of lines) if (tiered(l) && l.b.length > CHIPS) throw new Error(`emit_method_controls: the tiered line ${l.id} has ${l.b.length} buildings; the header draws ${CHIPS} chips`);
-const lineExec = a => `"[GetScriptedGui(Concatenate('pmr_mc_${a}_', ${LINE})).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"`;
-const LOCKED = `GetPlayer.MakeScope.Var(Concatenate('pmr_mc_lock_', ${LINE})).IsSet`;
-// the build button: the newest building of the line the player has the technology for (a tiered line, or a line of one building)
-const canBuild = j => `And(${yes('x' + j)}, And(${BTk('b' + j)}.HasRequiredTechnologiesInCountry(GetPlayer.Self), Or(${BTk('b' + j)}.IsBuildable, ${BTk('b' + j)}.IsExpandable)))`;
-const buildable = `Or(${yes('c')}, Not(${yes('x2')}))`;
-const plus = range(CHIPS).map(j => {
-  const later = range(CHIPS).filter(k => k > j).map(canBuild);
-  const mine = later.length ? `And(${canBuild(j)}, Not(${any(later)}))` : canBuild(j);
-  return `			pmr_mc_mini = {
-				visible = "[And(${buildable}, ${mine})]"
-				text = "PMR_MC_H_BUILD"
-				onclick = "[${BTk('b' + j)}.ActivateExpansionLens]"
-				tooltip = "PMR_MC_TT_BUILD"
-				using = select_button_sound
-			}`;
-}).join('\n');
-const chips = range(CHIPS).map(j => `			textbox = {
-				visible = "[And(${yes('c')}, And(${yes('x' + j)}, ${pos(lv(BTk('b' + j)))}))]"
-				raw_text = "[${Lk('l' + j)}] #v [${lv(BTk('b' + j))}]#!"
-				autoresize = yes
-				align = left|nobaseline
-				parentanchor = vcenter
-				using = fontsize_small
-				alwaystransparent = yes
-			}`).join('\n');
+const BT = k => `GetBuildingType('${k}')`;
+const lv = k => `${BT(k)}.GetNumLevelsInCountryRaw(GetPlayer.Self)`;
+const pos = x => `GreaterThan_int32(${x}, '(int32)0')`;
+const MAXSUM = 16;   // a header adds up the levels of at most this many buildings; a longer line (the great projects) shows no number
+function lineBlock(l) {
+  const OPEN = `GetVariableSystem.Exists('pmr_mc_open_${l.id}')`;
+  const LOCKED = l.locked0 ? `Not(GetPlayer.MakeScope.Var('pmr_mc_free_${l.id}').IsSet)` : `GetPlayer.MakeScope.Var('pmr_mc_lock_${l.id}').IsSet`;
+  const others = VIEWS.filter(v => v !== l.view);
+  const IN_VIEW = `Not(Or(${any(others.map(yesF))}, BuildingBrowserPanel.IsFilterNo('is_${l.view}')))`;
+  const mini = (a, label, tt, right) => {
+    const on = does.has(`${a}_${l.id}`), onR = right && does.has(`${right}_${l.id}`);
+    return `						pmr_mc_mini = {
+							text = "${label}"
+${on ? `							onclick = ${exec(`pmr_mc_${a}_${l.id}`)}` : '							enabled = no'}
+${onR ? `							onrightclick = ${exec(`pmr_mc_${right}_${l.id}`)}\n` : ''}							tooltip = "${on ? tt : 'PMR_MC_TT_NOTHING'}"
+						}`;
+  };
+  // the build button: the newest building of the line the player has the technology for (one industry's tiers, or a line of one building)
+  const canBuild = k => `And(${BT(k)}.HasRequiredTechnologiesInCountry(GetPlayer.Self), Or(${BT(k)}.IsBuildable, ${BT(k)}.IsExpandable))`;
+  const plus = (tiered(l) || l.b.length === 1) ? l.b.map((k, j) => {
+    const later = l.b.slice(j + 1).map(canBuild);
+    return `							pmr_mc_mini = {
+								visible = "[${later.length ? `And(${canBuild(k)}, Not(${any(later)}))` : canBuild(k)}]"
+								text = "PMR_MC_H_BUILD"
+								onclick = "[${BT(k)}.ActivateExpansionLens]"
+								tooltip = "PMR_MC_TT_BUILD"
+								using = select_button_sound
+							}`;
+  }).join('\n') : '';
+  const count = tiered(l) ? l.b.map(k => `							textbox = {
+								visible = "[${pos(lv(k))}]"
+								raw_text = "${tierOf.get(k)} #v [${lv(k)}]#!"
+								using = pmr_mc_count
+							}`).join('\n')
+    : l.b.length <= MAXSUM ? `							textbox = {
+								raw_text = "#v [${l.b.map(lv).reduce((a, b) => `Add_int32(${a}, ${b})`)}]#!"
+								using = pmr_mc_count
+							}` : '';
+  return `			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				visible = "[${IN_VIEW}]"
 
-put('gui/000_pmr_method_controls.gui', `# PM & TECH REHAUL (tools/emit_method_controls.mjs): the method toolbar under vanilla's bulk-actions line and the list with one line per
-# industry (BALANCE_FRAMEWORK 10.180). The file name sorts first on purpose: the game keeps the first definition of a type.
+				flowcontainer = {
+					visible = "[GreaterThan_int32(PdxGuiWidget.AccessParent.FindChild('pmr_mc_rows').CountVisibleChildren, '(int32)0')]"
+					direction = vertical
+					margin_bottom = 5
+
+					widget = {
+						size = { @panel_width_plus_14 44 }
+
+						button = {
+							size = { 100% 100% }
+							using = default_button
+							onclick = "[GetVariableSystem.Toggle('pmr_mc_open_${l.id}')]"
+							tooltip = "PMR_MC_TT_OPEN"
+							using = tooltip_ne
+						}
+						button = {
+							using = expand_arrow
+							visible = "[Not(${OPEN})]"
+							position = { 4 0 }
+							parentanchor = left|vcenter
+							alwaystransparent = yes
+						}
+						button = {
+							using = expand_arrow_expanded
+							visible = "[${OPEN}]"
+							position = { 4 0 }
+							parentanchor = left|vcenter
+							alwaystransparent = yes
+						}
+						icon = {
+							texture = "[${BT(l.b[0])}.GetIcon]"
+							size = { 36 36 }
+							position = { 32 0 }
+							parentanchor = left|vcenter
+							alwaystransparent = yes
+						}
+
+						flowcontainer = {
+							position = { 74 0 }
+							parentanchor = left|vcenter
+							direction = vertical
+							spacing = 1
+
+							textbox = {
+								raw_text = "#v [Localize('PMR_MC_LN_${l.id}')]#!"
+								autoresize = yes
+								maximumsize = { 280 -1 }
+								elide = right
+								align = left|nobaseline
+								alwaystransparent = yes
+							}
+							flowcontainer = {
+								spacing = 8
+								ignoreinvisible = yes
+${count}
+							}
+						}
+
+						# the buttons: always six slots, so that they line up from line to line (a line without a build button keeps its slot empty)
+						flowcontainer = {
+							position = { -6 0 }
+							parentanchor = right|vcenter
+							spacing = 3
+
+${mini('profit', 'PMR_MC_H_PROFIT', 'PMR_MC_TT_PROFIT')}
+${mini('latest', 'PMR_MC_H_LATEST', 'PMR_MC_TT_LATEST')}
+${mini('auto_all', 'PMR_MC_H_AUTO', 'PMR_MC_TT_AUTO', 'auto_none')}
+${mini('sec_all', 'PMR_MC_H_SEC', 'PMR_MC_TT_SEC', 'sec_none')}
+						pmr_mc_mini = {
+							onclick = ${exec(`pmr_mc_lock_${l.id}`)}
+							tooltip = "PMR_MC_TT_LOCK"
+
+							icon = {
+								visible = "[${LOCKED}]"
+								texture = "gfx/interface/buttons/button_icons/lock.dds"
+								size = { 20 20 }
+								parentanchor = center
+								alwaystransparent = yes
+							}
+							icon = {
+								visible = "[Not(${LOCKED})]"
+								texture = "gfx/interface/buttons/button_icons/unlock.dds"
+								size = { 20 20 }
+								parentanchor = center
+								alpha = 0.5
+								alwaystransparent = yes
+							}
+						}
+						widget = {
+							size = { 28 28 }
+${plus}
+						}
+						}
+					}
+				}
+
+				flowcontainer = {
+					name = "pmr_mc_rows"
+					direction = vertical
+					ignoreinvisible = yes
+					datamodel = "[BuildingBrowserPanel.GetBuildingBrowserBuildingTypeItems]"
+
+					item = {
+						flowcontainer = {
+							visible = "[And(EqualTo_string(Localize(Concatenate(BuildingBrowserBuildingTypeItem.GetBuildingType.GetKey, '_pmr_mc')), '${l.id}'), Not(IsDataModelEmpty(BuildingBrowserBuildingTypeItem.GetBuildings)))]"
+							direction = vertical
+							datamodel = "[DataModelFirst(BuildingBrowserBuildingTypeItem.GetBuildings, Select_int32(${OPEN}, '(int32)1', '(int32)0'))]"
+
+							item = {
+								flowcontainer = {
+									margin_bottom = 5
+
+									buildings_production_method_item = {}
+								}
+							}
+						}
+					}
+				}
+			}`;
+}
+
+put('gui/000_pmr_method_controls.gui', `# PM & TECH REHAUL (tools/emit_method_controls.mjs): the method toolbar under vanilla's bulk-actions line, and the side panel's list with one
+# line per industry (BALANCE_FRAMEWORK 10.180, config/building_lines.json). The file name sorts first on purpose: the game keeps the first
+# definition of a type.
 ${atVars.join('\n')}
+
+template pmr_mc_count {
+	autoresize = yes
+	align = left|nobaseline
+	parentanchor = vcenter
+	using = fontsize_small
+	alwaystransparent = yes
+}
 
 types pmr_method_controls {
 	type pmr_mc_vanilla_bulk_actions_line = building_browser_filter_line {${vanillaLine}}
@@ -491,14 +661,14 @@ types pmr_method_controls {
 		}
 
 ${[
-  btn('PMR_MC_BTN_PROFIT', 'pmr_mc_profit_all', 'PMR_MC_TT_PROFIT_ALL', 62),
-  btn('PMR_MC_BTN_LATEST', 'pmr_mc_latest_all', 'PMR_MC_TT_LATEST_ALL', 62),
-  btn('PMR_MC_BTN_AUTO_ALL', 'pmr_mc_auto_all_all', 'PMR_MC_TT_AUTO_ALL_ALL', 58),
-  btn('PMR_MC_BTN_AUTO_NONE', 'pmr_mc_auto_none_all', 'PMR_MC_TT_AUTO_NONE_ALL', 58),
-  btn('PMR_MC_BTN_SEC_ALL', 'pmr_mc_sec_all_all', 'PMR_MC_TT_SEC_ALL_ALL', 62),
-  btn('PMR_MC_BTN_SEC_NONE', 'pmr_mc_sec_none_all', 'PMR_MC_TT_SEC_NONE_ALL', 62),
-  btn('PMR_MC_BTN_LOCK_ALL', 'pmr_mc_lock_all', 'PMR_MC_TT_LOCK_ALL', 52),
-  btn('PMR_MC_BTN_UNLOCK_ALL', 'pmr_mc_unlock_all', 'PMR_MC_TT_UNLOCK_ALL', 62),
+  btn('PMR_MC_BTN_PROFIT', exec('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 62),
+  btn('PMR_MC_BTN_LATEST', exec('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 62),
+  btn('PMR_MC_BTN_AUTO_ALL', exec('pmr_mc_auto_all_all'), 'PMR_MC_TT_AUTO_ALL_ALL', 58),
+  btn('PMR_MC_BTN_AUTO_NONE', exec('pmr_mc_auto_none_all'), 'PMR_MC_TT_AUTO_NONE_ALL', 58),
+  btn('PMR_MC_BTN_SEC_ALL', exec('pmr_mc_sec_all_all'), 'PMR_MC_TT_SEC_ALL_ALL', 62),
+  btn('PMR_MC_BTN_SEC_NONE', exec('pmr_mc_sec_none_all'), 'PMR_MC_TT_SEC_NONE_ALL', 62),
+  btn('PMR_MC_BTN_LOCK_ALL', execView('pmr_mc_lock_all'), 'PMR_MC_TT_LOCK_ALL', 52),
+  btn('PMR_MC_BTN_UNLOCK_ALL', execView('pmr_mc_unlock_all'), 'PMR_MC_TT_UNLOCK_ALL', 62),
 ].join('\n\n')}
 	}
 
@@ -510,159 +680,25 @@ ${[
 		using = tooltip_ne
 	}
 
-	type pmr_mc_vanilla_item = flowcontainer {${vanillaItem}}
+	type compact_building_browser_panel = default_block_window_two_lines {${panel}}
 
-	type buildings_production_method_item = flowcontainer {
+	type pmr_mc_list = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 
-		block "visible" {
-			visible = "[Not(IsDataModelEmpty(BuildingBrowserBuildingTypeItem.GetBuildings))]"
-		}
-
-		block "datacontext" {
-			datacontext = "[BuildingBrowserBuildingTypeItem.GetBuildingType]"
-		}
-
-		pmr_mc_header = {
-			visible = "[${HEADER}]"
-		}
-
-		container = {
-			visible = "[${ROW}]"
-
-			pmr_mc_vanilla_item = {}
-		}
-	}
-
-	type pmr_mc_header = widget {
-		size = { @panel_width_plus_14 44 }
-
-		button = {
-			size = { 100% 100% }
-			using = default_button
-			onclick = "[GetVariableSystem.Toggle(Concatenate('pmr_mc_open_', ${LINE}))]"
-			tooltip = "PMR_MC_TT_OPEN"
-			using = tooltip_ne
-		}
-
-		button = {
-			using = expand_arrow
-			visible = "[Not(${OPEN})]"
-			position = { 4 0 }
-			parentanchor = left|vcenter
-			alwaystransparent = yes
-		}
-
-		button = {
-			using = expand_arrow_expanded
-			visible = "[${OPEN}]"
-			position = { 4 0 }
-			parentanchor = left|vcenter
-			alwaystransparent = yes
-		}
-
-		icon = {
-			texture = "[BuildingType.GetIcon]"
-			size = { 36 36 }
-			position = { 32 0 }
-			parentanchor = left|vcenter
-			alwaystransparent = yes
-		}
-
-		# the name over the levels: four tier chips beside a long name would run under the buttons
-		flowcontainer = {
-			position = { 74 0 }
-			parentanchor = left|vcenter
-			direction = vertical
-			spacing = 1
-
-			textbox = {
-				raw_text = "#v [${Lk('n')}]#!"
-				autoresize = yes
-				maximumsize = { 280 -1 }
-				elide = right
-				align = left|nobaseline
-				alwaystransparent = yes
-			}
-
-			flowcontainer = {
-				spacing = 8
-				ignoreinvisible = yes
-
-				textbox = {
-					visible = "[Not(${yes('c')})]"
-					raw_text = "#v [${TOTAL}]#!"
-					autoresize = yes
-					align = left|nobaseline
-					parentanchor = vcenter
-					using = fontsize_small
-					alwaystransparent = yes
-				}
-${chips}
-			}
-		}
-
-		flowcontainer = {
-			position = { -6 0 }
-			parentanchor = right|vcenter
-			spacing = 3
-
-			pmr_mc_mini = {
-				text = "PMR_MC_H_PROFIT"
-				onclick = ${lineExec('profit')}
-				tooltip = "PMR_MC_TT_PROFIT"
-			}
-			pmr_mc_mini = {
-				text = "PMR_MC_H_LATEST"
-				onclick = ${lineExec('latest')}
-				tooltip = "PMR_MC_TT_LATEST"
-			}
-			pmr_mc_mini = {
-				text = "PMR_MC_H_AUTO"
-				onclick = ${lineExec('auto_all')}
-				onrightclick = ${lineExec('auto_none')}
-				tooltip = "PMR_MC_TT_AUTO"
-			}
-			pmr_mc_mini = {
-				text = "PMR_MC_H_SEC"
-				onclick = ${lineExec('sec_all')}
-				onrightclick = ${lineExec('sec_none')}
-				tooltip = "PMR_MC_TT_SEC"
-			}
-			pmr_mc_mini = {
-				onclick = ${lineExec('lock')}
-				tooltip = "PMR_MC_TT_LOCK"
-
-				icon = {
-					visible = "[${LOCKED}]"
-					texture = "gfx/interface/buttons/button_icons/lock.dds"
-					size = { 20 20 }
-					parentanchor = center
-					alwaystransparent = yes
-				}
-				icon = {
-					visible = "[Not(${LOCKED})]"
-					texture = "gfx/interface/buttons/button_icons/unlock.dds"
-					size = { 20 20 }
-					parentanchor = center
-					alpha = 0.5
-					alwaystransparent = yes
-				}
-			}
-${plus}
-		}
+${lines.map(lineBlock).join('\n\n')}
 	}
 }
 `);
 
 // ---------------------------------------------------------------- what was written, and what was left alone
 const nB = lines.reduce((s, l) => s + l.b.length, 0);
-console.log(`emit_method_controls: ${lines.length} lines over ${nB} buildings; group actions - ${Object.entries(stats).map(([a, n]) => `${a} ${n}`).join(', ')}`);
-console.log('  lines: ' + lines.map(l => `${l.id}(${l.b.length})`).join(' '));
+console.log(`emit_method_controls: ${lines.length} lines over ${nB} buildings (every building of the build); group actions - ${Object.entries(stats).map(([a, n]) => `${a} ${n}`).join(', ')}`);
+for (const v of VIEWS) console.log(`  ${v}: ` + lines.filter(l => l.view === v).map(l => `${l.id}(${l.b.length})${l.locked0 ? '*' : ''}`).join(' '));
+console.log('  * starts locked');
+const idle = lines.filter(l => !Object.keys(ACTIONS).some(a => does.has(`${a}_${l.id}`)));
+console.log(`  lines with nothing to switch (their method buttons are drawn disabled): ${idle.map(l => l.id).join(' ') || 'none'}`);
 const impure = [...G].flatMap(([b, gs]) => gs.filter(g => !g.pure).map(g => `${b.replace('building_', '')}:${g.g.replace(/^pmg_/, '')}`));
 console.log(`  "profit" leaves ${impure.length} group(s) alone (a method there carries more than goods and jobs): ${impure.join(' ')}`);
 console.log('  modifiers other than goods and jobs on the lines\' methods: ' + [...extra].sort().join(' '));
-const noLine = Object.keys(BLD).filter(k => !lineOf.has(k) && listOf(BLD[k], 'production_method_groups').some(g => listOf(PMG[g] || '', 'production_methods').length > 1));
-console.log(`  no line, never touched (${noLine.length}): ${noLine.map(k => k.replace('building_', '')).join(' ')}`);
 if (SELFTEST) console.log(`  ⚠ SELF-TEST for ${SELFTEST} emitted: a probe build, never a release`);
