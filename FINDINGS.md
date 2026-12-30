@@ -528,6 +528,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F380 | Do countries that start with backward laws keep them (a player's report)? On `1.2.d18` not the economic ones (independent countries of at least 1M people still on the starting law in 1936: traditionalism 3% against vanilla's 36%, serfdom 6% against 12%, no schools 12% against 38%), yes the political and social ones, as in vanilla (autocracy 34% against 42%, slavery 57% and 57%, state religion 84% against 90%); far more leave by reform than by revolution; the least progressive third does not catch up (gap 24.5 → 23.1 points; vanilla 24.2 → 30.7); the faster economic reform comes with Kuromi's AI (`1.2.d8` against `1.2.d8d`, n = 3 each) (2026-12-26; no new run; reader `law_reform.mjs`) | in force; AI countries only; the metrics are readings, not register lines |
 | F381 | A company can hold one Industry Rights charter whatever the charter type's key: a second charter type of `type = industry` appears in the panel and is refused with "This Company already has other Industry Rights"; monopoly charters do stack over the tiers of one industry (up to 4 a company in a 1936 save of `1.2.d18`, three of them one company's fishing tiers) (2026-12-29; an interactive check on vanilla 1.15.3 + a test mod, and one save of `20261224_203141_g1153-1.2.d18-plus6`) | in force; closes "one charter type per tier" as a way to make a mandate cover every tier |
 | F382 | The method-control scripts work in the engine: `can_activate_production_method` respects technology but is FALSE for the method already active (it means "can switch to"); a state's price (`sg:<good>.state_goods_pricier`) and a building's `earnings` read as numbers in a script value; the six actions and the lock do what they say on Great Britain in 1836; the new interface files load without an error of ours (2026-12-29; three syntax probes of `uitest-mc1`, 1836 → 1836.6.1) | in force; the engine's own profit prediction and the look of the panel are not covered |
+| F383 | No script switches a planned building's methods: a building with no level is seen by `any_scope_building` and `exists = b:` and answered for by `can_activate_production_method`, but `activate_production_method` leaves it as it is, in the state's scope and the country's, with no error; the trigger `earnings` is productivity, not the wage (a mill at 0.99 occupancy reads 0.00), and the wage bill reads as productivity less `weekly_profit` (0.96–4.51 pounds a year per unit of wage weight over 19 British buildings, the measured wage 2.9); the buttons above the list act inside the view (22 of 22 rural groups switched, 11 of 11 urban ones left); the game's method tooltip predicts £0 for a switch that only changes the staff (2026-12-30; three syntax probes, n = 1 each, and one look in the game) | MEASURED (engine behaviour); §10.180.2 |
 
 ---
 
@@ -31862,6 +31863,8 @@ profit: nothing here compares the estimate with the engine's own prediction.
 **What it does NOT say.**
 - Whether the estimate agrees with the tooltip's "predicted weekly balance" or with what the AI picks. It leaves out throughput bonuses and
   the effect of the switch on prices, and reads the wage from `earnings`, which is near zero in a building that is still hiring.
+  ⚠ Corrected by F383 (2026-12-30): `earnings` is the building's productivity, not its wage, and reads 0.00 in a fully staffed mill that
+  sells under its inputs; the estimate now derives the wage as productivity less profit.
 - Whether the panel looks right, or whether its buttons call the scripts: a headless run never opens the panel, and interface errors are
   logged only when a widget is drawn.
 - Whether a method gated on a main method (a merged building's lines) is refused correctly: the three lines watched have none in 1836.
@@ -31899,3 +31902,101 @@ probe, and one look in the game by Claude through computer use, not a harness se
 - **What it does NOT say:** nothing about the economy; nothing about a later date, when a country's list holds three or four tiers a
   line and more lines; "unlock all" was changed after the look (it now leaves the six lines that start locked) and was not pressed in the
   game; the development view was not opened; the cost of 39 lists over the panel's building types was read only as a frame rate, paused.
+
+## F383 — NO SCRIPT SWITCHES A PLANNED BUILDING'S METHODS; THE TRIGGER `earnings` IS PRODUCTIVITY, NOT THE WAGE, AND THE WAGE BILL IS READABLE AS PRODUCTIVITY LESS PROFIT; THE BUTTONS ABOVE THE LIST ACT INSIDE THE VIEW (2026-12-30; sessions `20261230_213623_g1153-uitest-mc3-probe`, `20261230_214143_g1153-uitest-mc3b-probe`, `20261230_214826_g1153-uitest-mc3c-probe`, n = 1 each)
+
+**The question.** The third round of the buildings list (BALANCE_FRAMEWORK §10.180.2; the user, 2026-12-30) asks for three things: the
+buttons above the list act only inside the view the panel shows; the buttons also switch buildings that are planned and not yet built;
+"most profitable" counts wages, so that it works where a method only changes who is employed. Two of them rest on engine behaviour
+nothing documents: what a script can do to a building with no level, and what wage a script can read.
+
+**The arm.** `{kind: config, config: config/mod_config.uitest-mc1.json}` in all three: the test book of F382 (`1.2.1.d1` + the method
+controls + the self-test for Great Britain; the book `1.2.1.d2` with the self-test), built by the day's emitter at three stages; 1836 →
+1836.6.1, syntax probes (`"probe": "syntax"`): never economy data (§10.118). The self-test queues a Tier 1 textile mill
+(`start_building_construction`) in a British state that has none, on 1 March 1836, and logs what every way of asking says about it, that
+day and on 31 March; it logs the parts of the wage for every watched building; and it runs the buttons by view. Beside the probes, one
+look in the game by Claude through computer use (the deployed build, Britain, 1 January 1836, paused; not a harness session).
+
+**What was found.**
+
+1. **A planned building is seen by script and cannot be switched by it** (probes 1 and 2; the mill queued in Lowlands, then in British
+   Ceylon).
+
+   | asked of the planned mill | answer, on the day it is queued and a month later |
+   |---|---|
+   | `has_building = <type>` | no |
+   | `any_scope_building = { is_building_type = <type> }` | yes |
+   | `exists = b:<type>` | yes |
+   | `… level >= 1` | no |
+   | `… is_under_construction = yes` | yes |
+   | `is_production_method_active` | answers (its main method, "no luxury clothes") |
+   | `can_activate_production_method` (the luxury method) | yes |
+   | `b:<type>.earnings` | 0.00 |
+   | after `activate_production_method` in the STATE's scope (the line's "latest", "none", "profit"; the estimate picked the luxury method at 307 and at 531 against 0.01) | unchanged: still "no luxury clothes" |
+   | after `activate_production_method` in the COUNTRY's scope | unchanged; the five built mills of the type hold the method |
+
+   No error line. The interface side has no setter either: the game's program text holds no data function that sets a method, only
+   `ChangeProductionMethodMenuItem.Execute` inside vanilla's own method menu. **In the game:** a Tier 1 Arts Academy queued in Home
+   Counties shows as a row "0+1" in its line; vanilla's menu set its patronage to Independent Artists; the line's "£" then switched the
+   built Tier 0 academy back to Traditional Patronage and left the planned one on Independent Artists
+   (`ui_look_2026-12-30/round3_planned_academy_after_profit.jpg`).
+
+2. **`earnings` is the building's productivity, not its wage** (probes 1 and 3). On 1 March 1836 the five British Tier 1 textile mills
+   read 9.57 / 0.00 / 2.25 / 0.84 / 5.42 at occupancy 1.00 / 0.99 / 0.95 / 0.84 / 0.82 (probe 1): a mill at 0.99 occupancy reads 0.00.
+   In probe 3 the two buildings that read 0.00 at 0.99 occupancy lose £11,897 and £1,999 a week. The game's own description of the
+   trigger is "a building's current annual earnings per employee". §10.180 and F382 took it for the wage; the "profit" estimate of the
+   first two rounds priced jobs at it.
+
+3. **The wage bill is what is left of productivity after profit, and it reads plausibly** (probe 3). `b:<type>.earnings`,
+   `.weekly_profit`, `.occupancy` and `.level` all read as numbers. With heads and weighted heads of the building's active methods,
+   **wage per unit of wage weight = (earnings × heads − 52 × weekly_profit ÷ (occupancy × level)) ÷ weighted heads**:
+
+   | building (state) | earnings | occupancy | weekly profit, £ | levels | wage, £ a year per unit of weight |
+   |---|---|---|---|---|---|
+   | textile t1 (Home Counties) | 9.16 | 1.00 | 5,735 | 13 | 3.54 |
+   | textile t1 (Lancashire) | 7.18 | 1.00 | 3,512 | 13 | 3.29 |
+   | textile t1 (Yorkshire) | 5.45 | 0.99 | 2,427 | 8 | 1.84 |
+   | textile t1 (Midlands) | 0.00 | 0.99 | −11,897 | 22 | 4.51 |
+   | textile t1 (West Country) | 3.93 | 0.82 | 179 | 1 | 1.36 |
+   | furniture t1 (Home Counties) | 5.81 | 0.99 | 4,095 | 15 | 2.09 |
+   | furniture t1 (Midlands) | 0.00 | 0.99 | −1,999 | 5 | 2.45 |
+   | furniture t1 (East Anglia) | 6.02 | 0.94 | 5,175 | 15 | 1.71 |
+   | rye farms (Home Counties, Lancashire, Yorkshire, Midlands, East Anglia, Lowlands, Ulster, Munster, Leinster, Connaught) | 3.27–8.11 | 0.88–1.00 | 170–2,492 | 2–15 | 3.90 · 3.55 · 3.46 · 3.45 · 3.76 · 3.25 · 0.96 · 2.83 · 1.21 · 1.13 |
+   | wheat farms (West Country) | 5.48 | 1.00 | 193 | 2 | 3.08 |
+
+   19 buildings: 0.96–4.51, median 3.08. The measured British wage is £0.0562 a week per unit of weight in 1837
+   (`config/measured_base_wages.json`), £2.92 a year; one building spreads 0.45–1.8 × around the country's wage (CLAUDE.md §2.10), which
+   is 1.3–5.3 here: 16 of the 19 are inside it, the three under it Irish farms. A local variable set inside `every_scope_state` is read
+   after the loop (the textile line's average over the country printed 2.98 on 31 March), and one set inside a scripted effect is read by
+   its caller (each row of the table). The fallback itself was seen in probe 1, on the first rounds' reading: the planned mill, with
+   nothing of its own, was priced at its line's average in the country.
+
+4. **The buttons by view do what they say** (probes 1 and 3, the same figures): latest on textile 5 of 5; extras and automation off on
+   textile 5 of 5; latest on every line with textile locked 39 of 39 watched groups; everything off in "all buildings" 33 of 33; then
+   "auto +" and "extra +" of the rural view: 22 of 22 rural groups at the furthest method they can use, 11 of 11 urban groups still at
+   the first. **In the game:** "Extra −" in all buildings switched the textile mills' luxury line off; "Extra +" in the rural view
+   switched the farms' orchards on and left Textile off; "Lock" then "Unlock" in all buildings left Subsistence, Ownership, Construction,
+   Government and Military locked and every other line unlocked; a locked Textile line was switched by its own "E" and left by "Extra −"
+   above the list.
+
+5. **"Profit" where only the staff changes, beside the game's own tooltip** (the game, two groups). The Arts Academy's "£" is no longer
+   greyed; with the realism technology given by the console (three patronage methods), it switched the Tier 0 academy from Independent
+   Artists (2,000 academics, 2,000 clerks a level) to Traditional Patronage (1,000 and 3,000). The game's tooltip predicts **£0 from
+   current** for that switch (`ui_look_2026-12-30/round3_engine_prediction_patronage.jpg`): its prediction does not count who is
+   employed. For the textile mills' luxury line the tooltip predicts −£13.3K a week from switching it off, and "£" kept it on.
+
+**Errors.** error.log 18, 17 and 28 lines in the three probes, 15 in the game; no class naming `pmr_mc`, `method_controls` or the
+self-test. Probe 3's two extra classes are vanilla's royal wedding event (`remove_character_role`, in 8 of 8 vanilla 1.15.3 runs), read
+by what they refer to, not by their path.
+
+**Confidence.** High on what the triggers and the effect returned (each read twice, a month apart, in two states); the mechanism behind
+`activate_production_method` skipping a building with no level is not known, only its result. The wage formula is argued from the
+trigger's description and checked against one country's measured wage at one date; it was not compared with a building's wage as the
+game's own panel shows it.
+
+**What it does NOT say.**
+- That no way exists to set a planned building's methods: an `on_building_built` hook could apply a remembered order when the plant is
+  finished (proposed in §10.180.2, not built, not ruled).
+- That the estimate agrees with the engine's prediction in general: two groups were compared, one country, one date. It still leaves out
+  throughput bonuses and the effect of the switch on prices.
+- Anything about the economy, a later date, the development view's buttons, or a language other than English.

@@ -266,9 +266,23 @@ builder's `pm_goods` writer drops a `required_input_goods` whose good is no long
   active top method and switches the building DOWN, with no error.
 - **`activate_production_method`** in a state's scope switches that state's building of the type at once: a trigger later in the same effect
   sees the new method.
-- **A state's price and a building's wage are readable as numbers** in a script value: `sg:<good>.state_goods_pricier` (the price against
-  base, −0.75 … +0.75; guard with `exists = sg:<good>`) and `b:<building>.earnings` (pounds a year per employee; near zero in a building that
-  is still hiring). `local_var:a > local_var:b` compares two local variables.
+- ⚠ **It does nothing to a PLANNED building** (level 0, its first level in the queue), in the state's scope or in the country's, and logs
+  nothing (F383, 2026-12-30). Such a building exists for `any_scope_building = { is_building_type = … }` and `exists = b:<type>`
+  (`level >= 1` no, `is_under_construction = yes`), `has_building` says no, and `is_production_method_active` and
+  `can_activate_production_method` answer for it as for a built one. Only vanilla's own method menu changes its methods; the interface
+  has no function that sets one (`ChangeProductionMethodMenuItem.Execute` lives inside that menu). `on_building_built` (root = the
+  building) fires when it is finished.
+- **A state's price is readable as a number** in a script value: `sg:<good>.state_goods_pricier` (the price against base, −0.75 … +0.75;
+  guard with `exists = sg:<good>`). `local_var:a > local_var:b` compares two local variables, and a local variable set inside
+  `every_scope_state` is read after the loop and inside a scripted effect called from it.
+- ⚠ **`earnings` is NOT the wage** (F383; these notes first said it was): it is the building's productivity, "annual earnings per
+  employee", what it earns over its goods; a mill at 0.99 occupancy that sold under its inputs read 0.00. No trigger gives the wage.
+  `b:<building>.earnings`, `.weekly_profit`, `.occupancy` and `.level` all read as numbers, so the wage bill is what is left:
+  **wages a week = earnings × staff ÷ 52 − weekly_profit**, staff = occupancy × level × the heads one level employs under its active
+  methods. Per unit of wage weight it read 0.96–4.51 pounds a year over 19 British buildings on 1 March 1836 (the measured British wage
+  about 2.9).
+- **The method tooltip's "predicted weekly balance" does not count who is employed**: a switch that only changes the professions of a
+  building's staff shows £0 from current (seen on the arts academy's patronage), though the professions' wage weights differ.
 - **The engine's own prediction of a method switch is not readable**: the tooltip receives "predicted weekly balance" as finished text, and
   `ai_evaluate_production_method` is a debug console print. No effect makes the AI re-pick a player's methods.
 - A debug variable that is only printed logs `Variable '…' is set but is never used`; a `has_variable` / `remove_variable` on it ends that.
@@ -348,7 +362,9 @@ line disappears from every list, the building's own throughput box included, who
 - **A headless run does not show interface errors**: a widget's errors are logged when it is drawn. Looking at a panel from a session:
   build with `-SaveTo <name> -NoDeploy`, point `content_load.json` at the folder (back it up, restore it), start `victoria3.exe
   -gdpr-compliant -debug_mode`, and drive it through computer use granted for `victoria3.exe` itself (the Steam shortcut's grant does not
-  cover a game started from its program file), with full-screen control: the game takes no background clicks.
+  cover a game started from its program file), with full-screen control: the game takes no background clicks. ⚠ Write
+  `content_load.json` without a byte-order mark (`[System.IO.File]::WriteAllText` with `UTF8Encoding($false)`): with one, as PowerShell
+  5.1's `Set-Content -Encoding utf8` writes it, the game loads no mod and says nothing, and the panel that comes up is vanilla's.
 
 ### The buildings panel, taken apart (2026-12-30, vanilla 1.15.3, each point seen in the game)
 
@@ -380,12 +396,16 @@ What the second round of the buildings list (§10.180, `tools/emit_method_contro
 - **A computed scripted-GUI name** can hold a condition:
   `GetScriptedGui(Concatenate('prefix', Select_CString(<cond>, '_a', '_b'))).Execute( … )`.
 - **A static key works where a computed one did**: `GetBuildingType('building_x')`, `Localize('KEY')`,
-  `GetPlayer.MakeScope.Var('name').IsSet`. A button with `enabled = no` and no `onclick` showed no dimming I could tell apart on the
-  28-pixel buttons (one look, not zoomed for it).
+  `GetPlayer.MakeScope.Var('name').IsSet`. A button with `enabled = no` and no `onclick` is drawn dimmer (not told apart on the
+  first look; clear when zoomed, and in the user's own screenshots).
 - **An empty widget of a button's size** keeps a row of buttons aligned when one of them is missing.
 - **Looking at it**: the mouse wheel moves the panel's list by a fraction of a row per tick through computer use; drag the scrollbar
   (x ≈ 449 of 1456 in the side panel). In debug mode the map shows a province tooltip under the mouse: park it over the top bar before a
-  screenshot. Under the view filter the "Potential … Buildings" grid follows the list.
+  screenshot, or switch it off with "Disable Map Tooltip" in the debug console's panel. Under the view filter the "Potential … Buildings"
+  grid follows the list; a card there opens the construction list of states, whose "+" queues a level (a planned building for a test).
+  The console opens with the key under Escape; `research <technology key>` gives the player's country a technology at once (a method
+  locked in 1836 becomes testable). Escape with no menu open closes the buildings panel; the search field keeps its text when the panel
+  is reopened, so clear it before typing again. A button with `enabled = no` is drawn dimmer, visibly so beside enabled ones.
 
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 

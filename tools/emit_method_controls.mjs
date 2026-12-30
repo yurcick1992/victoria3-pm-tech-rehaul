@@ -13,7 +13,10 @@
 // leave them alone until the player unlocks the line with its own button.
 //
 // A METHOD GROUP of a line's building is classed from the files the game will load (the built mod over the game):
-//   skipped     ownership; a social choice (CHOICE below: slavery and working conditions, clergy, serfdom ...); a group with one method
+//   skipped     a group with one method; a social choice (CHOICE below: ownership, slavery and working conditions, clergy, serfdom ...) whose
+//               methods carry more than goods and jobs
+//   choice      a social choice whose methods are goods and jobs only (the arts academy's patronage, the urban clergy, the home workshops):
+//               no "furthest" method, so only "profit" touches it
 //   main        the building's first group
 //   automation  any other group that holds a labour-saving method (tools/lib_automation_methods.mjs, the build's one definition)
 //   secondary   every other group
@@ -21,13 +24,17 @@
 //   latest      every classed group to the furthest method the state can activate (`can_activate_production_method`), main group first
 //   auto_all / auto_none    the automation groups to the furthest / the first method
 //   sec_all / sec_none      the secondary groups to the furthest / the first method
-//   profit      every classed group whose methods are goods and jobs only (PURE below) to the method with the best estimate:
-//               Σ goods × the state's price (base × (1 + state_goods_pricier)) − the wage of the jobs the method adds, at the building's own
-//               average earnings. An ESTIMATE: no throughput bonus, no effect of the switch on prices. The engine's own prediction is not
+//   profit      in a building that makes goods, every classed group whose methods are goods and jobs only (PURE below) to the method with
+//               the best estimate: Σ goods × the state's price (base × (1 + state_goods_pricier)) − the wage of the jobs the method adds
+//               (Σ jobs × wage weight × the building's wage per unit of weight, from its average earnings; a building that pays nothing
+//               yet takes its line's wage in the state, else in the country). So a group that only changes who is employed is chosen by
+//               its wage bill. An ESTIMATE: no throughput bonus, no effect of the switch on prices. The engine's own prediction is not
 //               reachable from script or from the interface (§10.180). A group with a method that carries anything else (infrastructure,
 //               minting, convoys, a state or country modifier) is left alone: its worth is not its goods.
-// `pmr_mc_<action>_all` runs the action on every line the country has not locked; a line's own action ignores its lock. "Lock all" and
-// "unlock all" act on the lines of the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`). Nothing runs on a pulse: every script here runs on a click (§10.180: no periodic script for a player convenience).
+// A building is acted on when the state holds it at any level, a PLANNED one included (level 0, its first level in the queue).
+// `pmr_mc_<action>_all_<all|development|rural|urban>` runs the action on every line of that view the country has not locked (the toolbar
+// calls the one of the view the panel shows); a line's own action ignores its lock. "Lock all" and "unlock all" act by view the same way
+// (`pmr_mc_lock_all_<view>`). Nothing runs on a pulse: every script here runs on a click (§10.180: no periodic script for a player convenience).
 //
 // `ui.method_controls_selftest: "<TAG>"` adds a one-shot on_action that runs the actions for that country on the first monthly pulse from
 // 1836.2.1 and logs `PMR_MC|...` lines to debug.log: the probe of the script side. build.ps1 refuses it in a release build.
@@ -129,6 +136,7 @@ const claim = (l, k, how) => {
   lineOf.set(k, l.id); l.b.push(k);
 };
 for (const n of NOM) {
+  if (/^all(_|$)/.test(n.id)) throw new Error(`emit_method_controls: the line id ${n.id} would collide with the names of the buttons above the list`);
   if (!/^[a-z][a-z0-9_]*$/.test(n.id)) throw new Error(`emit_method_controls: the line id ${n.id} cannot go into a script name`);
   if (lines.some(x => x.id === n.id)) throw new Error(`emit_method_controls: the line ${n.id} is defined twice in config/building_lines.json`);
   lines.push({ id: n.id, b: [], nom: n, locked0: !!n.default_locked });
@@ -160,15 +168,20 @@ function groupsOf(bk) {
     if (!PMG[g]) throw new Error(`emit_method_controls: ${bk} names the group ${g}, which the game will not load`);
     const pms = listOf(PMG[g], 'production_methods');
     const isFirst = first; first = false;
-    if (CHOICE.test(g) || pms.length < 2) continue;
-    const info = pms.map(pm);
+    if (pms.length < 2) continue;
+    const info = pms.map(pm), pure = info.every(i => i.pure);
+    // a social choice (who owns, who is employed) has no "furthest" method: only "profit" may touch it, and only where its methods are
+    // goods and jobs and nothing else (the arts academy's patronage, the urban clergy, the home workshops)
+    if (CHOICE.test(g)) { if (pure) out.push({ g, cls: 'choice', pms, pure }); continue; }
     const cls = isFirst ? 'main' : info.some(i => isLabourSaving(i)) ? 'automation' : 'secondary';
-    out.push({ g, cls, pms, pure: info.every(i => i.pure) });
+    out.push({ g, cls, pms, pure });
   }
   return out;
 }
 const G = new Map();
 for (const l of lines) for (const k of l.b) G.set(k, groupsOf(k));
+// a building that makes goods: only such a building has a profit for "profit" to raise
+const makesGoods = bk => listOf(BLD[bk], 'production_method_groups').some(g => listOf(PMG[g], 'production_methods').some(m => Object.keys(pm(m).gout).length > 0));
 
 // ---------------------------------------------------------------- the scripts
 const T = n => '\t'.repeat(n);
@@ -177,6 +190,11 @@ const sel = (b, m) => `{ building_type = ${b} production_method = ${m} }`;
 // was missing from its own set): it means "can switch to". A method is AVAILABLE when it is active or can be switched to.
 const avail = (b, m) => `OR = { is_production_method_active = ${sel(b, m)} can_activate_production_method = ${sel(b, m)} }`;
 const num = x => { const s = (+x.toFixed(4)).toString(); return s === '-0' ? '0' : s; };
+// A building IS THERE for a button when the state holds it with at least one level. A PLANNED building (level 0, its first level in the
+// queue) is out of reach of every script: any_scope_building and `exists = b:<type>` see it and can_activate_production_method answers for
+// it, but activate_production_method leaves its methods as they are, in the state's scope and in the country's, with no error (the probes
+// 20261230_213623 and 20261230_214143; BALANCE_FRAMEWORK 10.180.2). The self-test keeps asking, so a game version that changes it shows.
+const present = b => `has_building = ${b}`;
 
 // to the furthest method the state can activate (to: 'last'), or to the first (to: 'first')
 function ladder(b, g, to, ind) {
@@ -186,7 +204,7 @@ function ladder(b, g, to, ind) {
   ).join('\n');
 }
 // the estimate of one method's weekly worth per level, as a script value's body, in a state's scope
-function score(b, m, mean) {
+function score(b, m) {
   const i = pm(m), parts = [];
   const net = {};
   for (const [g, q] of Object.entries(i.gout)) net[g] = (net[g] || 0) + q;
@@ -199,21 +217,56 @@ function score(b, m, mean) {
   }
   let w = 0;
   for (const [p, n] of Object.entries(i.emp)) w += n * wageWeight(p);
-  if (Math.abs(w) > 1e-9) parts.push(`subtract = { value = b:${b}.earnings multiply = ${num(w / mean / 52)} }`);
+  if (Math.abs(w) > 1e-9) parts.push(`subtract = { value = local_var:pmr_w multiply = ${num(w / 52)} }`);
   return parts;
 }
-// the average wage weight of the building's staff under its first main method: turns "earnings per employee" into a wage per weight
-function meanWeight(b) {
-  const first = listOf(BLD[b], 'production_method_groups').map(g => listOf(PMG[g], 'production_methods')[0]).filter(Boolean);
-  let heads = 0, weight = 0;
-  for (const m of first) for (const [p, n] of Object.entries(pm(m).emp)) { heads += n; weight += n * wageWeight(p); }
-  return heads > 0 && weight > 0 ? weight / heads : 1;
+// THE WAGE a method's jobs are priced at is local_var:pmr_w, pounds a year per unit of wage weight.
+// ⚠ `earnings` is NOT the wage: it is the building's productivity, what it earns over its goods per employee a year (a mill at full staff
+// that sells under its inputs reads 0; the probe 20261230_213623). The wages a building pays are what is left of that after its profit:
+//   wages a week = earnings × staff ÷ 52 − weekly_profit,   staff = occupancy × level × the heads one level employs under the active methods
+//   pmr_w = (earnings × heads − 52 × weekly_profit ÷ (occupancy × level)) ÷ weighted heads        (heads and weights of the ACTIVE methods)
+// `pmr_mc_wage_<building>` (a state's scope, the building there) leaves it in local_var:pmr_w1, 0 where it cannot be read (staffed under a
+// fifth, or nothing positive left). A building without a reading takes the average of its line's readings in the state, else in the
+// country, else nothing (the estimate is then goods only).
+const waged = new Set();   // the buildings whose wage effect some script calls
+function wageEffect(b) {
+  let h0 = 0, w0 = 0; const ifs = [];
+  const hw = i => { let h = 0, w = 0; for (const [p, n] of Object.entries(i.emp)) { h += n; w += n * wageWeight(p); } return [h, w]; };
+  for (const g of listOf(BLD[b], 'production_method_groups')) {
+    const pms = listOf(PMG[g], 'production_methods').map(pm);
+    if (pms.length === 1) { const [h, w] = hw(pms[0]); h0 += h; w0 += w; continue; }
+    for (const i of pms) {
+      const [h, w] = hw(i); if (!h && !w) continue;
+      ifs.push(`${T(2)}if = { limit = { is_production_method_active = ${sel(b, i.k)} } change_local_variable = { name = pmr_hh add = ${num(h)} } change_local_variable = { name = pmr_wh add = ${num(w)} } }`);
+    }
+  }
+  return `pmr_mc_wage_${b} = {
+${T(1)}set_local_variable = { name = pmr_w1 value = 0 }
+${T(1)}if = { limit = { b:${b} = { occupancy >= 0.2 level >= 1 } }
+${T(2)}set_local_variable = { name = pmr_hh value = ${num(h0)} }
+${T(2)}set_local_variable = { name = pmr_wh value = ${num(w0)} }
+${ifs.join('\n')}
+${T(2)}if = { limit = { local_var:pmr_wh > 0 }
+${T(3)}set_local_variable = { name = pmr_w1 value = {
+${T(4)}value = b:${b}.earnings multiply = local_var:pmr_hh
+${T(4)}subtract = { value = b:${b}.weekly_profit multiply = 52 divide = b:${b}.occupancy divide = b:${b}.level }
+${T(4)}divide = local_var:pmr_wh
+${T(4)}min = 0
+${T(3)}} }
+${T(2)}}
+${T(1)}}
+}`;
 }
+const callWage = b => { waged.add(b); return `pmr_mc_wage_${b} = yes`; };
+const wageSum = (l, s, n, ind) => l.b.map(b => `${T(ind)}if = { limit = { ${present(b)} } ${callWage(b)} if = { limit = { local_var:pmr_w1 > 0 } change_local_variable = { name = ${s} add = local_var:pmr_w1 } change_local_variable = { name = ${n} add = 1 } } }`).join('\n');
+const wageOwn = b => `${T(3)}${callWage(b)}\n${T(3)}set_local_variable = { name = pmr_w value = local_var:pmr_wst }\n${T(3)}if = { limit = { local_var:pmr_w1 > 0 } set_local_variable = { name = pmr_w value = local_var:pmr_w1 } }`;
 function profit(b, g, ind, log) {
-  const mean = meanWeight(b), o = [];
+  const o = [];
   o.push(`${T(ind)}set_local_variable = { name = pmr_best value = -100000000 }`, `${T(ind)}set_local_variable = { name = pmr_pick value = -1 }`);
+  if (log) o.push(`${T(ind)}set_variable = { name = pmr_mc_dbg value = local_var:pmr_w }`,
+    `${T(ind)}debug_log = "PMR_MC|W|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|3]"`);
   g.pms.forEach((m, i) => {
-    const parts = score(b, m, mean);
+    const parts = score(b, m);
     o.push(`${T(ind)}if = { limit = { ${avail(b, m)} }`);
     o.push(`${T(ind + 1)}set_local_variable = { name = pmr_s value = { value = 0${parts.length ? ' ' + parts.join(' ') : ''} } }`);
     // a tie leaves the building as it is: the active method gets a hair more
@@ -227,27 +280,47 @@ function profit(b, g, ind, log) {
   return o.join('\n');
 }
 const ACTIONS = {
-  latest: (b, g) => ladder(b, g, 'last', 3),
+  latest: (b, g) => g.cls !== 'choice' ? ladder(b, g, 'last', 3) : null,
   auto_all: (b, g) => g.cls === 'automation' ? ladder(b, g, 'last', 3) : null,
   auto_none: (b, g) => g.cls === 'automation' ? ladder(b, g, 'first', 3) : null,
   sec_all: (b, g) => g.cls === 'secondary' ? ladder(b, g, 'last', 3) : null,
   sec_none: (b, g) => g.cls === 'secondary' ? ladder(b, g, 'first', 3) : null,
-  profit: (b, g) => g.pure ? profit(b, g, 3, false) : null,
+  profit: (b, g) => g.pure && makesGoods(b) ? profit(b, g, 3, false) : null,
 };
+const WAGED = new Set(['profit']);
 const stats = Object.fromEntries(Object.keys(ACTIONS).map(a => [a, 0]));
 const does = new Set();   // `${action}_${line id}` where the action has something to switch: every other button is drawn disabled
-function lineEffect(name, l, fn, count) {
-  const body = [];
+function lineEffect(name, l, fn, count, withWage) {
+  const body = [], used = [];
   for (const b of l.b) {
     const gs = G.get(b).map(g => fn(b, g)).filter(Boolean);
     if (!gs.length) continue;
     if (count) stats[count] += gs.length;
-    body.push(`${T(2)}if = { limit = { has_building = ${b} }\n${gs.join('\n')}\n${T(2)}}`);
+    used.push(b);
+    body.push(`${T(2)}if = { limit = { ${present(b)} }\n${withWage ? wageOwn(b) + '\n' : ''}${gs.join('\n')}\n${T(2)}}`);
   }
   if (!body.length) return `${name} = { }`;   // the line has nothing of this kind: its button is drawn disabled
   if (count) does.add(`${count}_${l.id}`);
-  const used = l.b.filter(b => body.some(x => x.includes(`has_building = ${b} }`)));
-  return `${name} = {\n${T(1)}every_scope_state = {\n${T(2)}limit = { OR = { ${used.map(b => `has_building = ${b}`).join(' ')} } }\n${body.join('\n')}\n${T(1)}}\n}`;
+  const states = bs => `${T(2)}limit = { OR = { ${bs.map(present).join(' ')} } }`;
+  if (!withWage) return `${name} = {\n${T(1)}every_scope_state = {\n${states(used)}\n${body.join('\n')}\n${T(1)}}\n}`;
+  const zero = (ind, ...vs) => vs.map(v => `${T(ind)}set_local_variable = { name = ${v} value = 0 }`).join('\n');
+  const mean = (ind, out, s, n) => `${T(ind)}if = { limit = { local_var:${n} > 0 } set_local_variable = { name = ${out} value = { value = local_var:${s} divide = local_var:${n} } } }`;
+  return `${name} = {
+${zero(1, 'pmr_wcs', 'pmr_wcn', 'pmr_wc')}
+${T(1)}every_scope_state = {
+${states(l.b)}
+${wageSum(l, 'pmr_wcs', 'pmr_wcn', 2)}
+${T(1)}}
+${mean(1, 'pmr_wc', 'pmr_wcs', 'pmr_wcn')}
+${T(1)}every_scope_state = {
+${states(used)}
+${zero(2, 'pmr_wss', 'pmr_wsn')}
+${wageSum(l, 'pmr_wss', 'pmr_wsn', 2)}
+${T(2)}set_local_variable = { name = pmr_wst value = local_var:pmr_wc }
+${mean(2, 'pmr_wst', 'pmr_wss', 'pmr_wsn')}
+${body.join('\n')}
+${T(1)}}
+}`;
 }
 // THE LOCK is a country variable. A line that starts unlocked is locked while `pmr_mc_lock_<line>` is set; a line that starts locked
 // (config/building_lines.json `default_locked`) is locked until `pmr_mc_free_<line>` is set. So no script has to run at the campaign start.
@@ -258,11 +331,16 @@ const HEAD = `# AUTO-GENERATED by tools/emit_method_controls.mjs - do not edit b
 const eff = [HEAD], sgui = [HEAD];
 for (const a of Object.keys(ACTIONS)) {
   for (const l of lines) {
-    eff.push(lineEffect(`pmr_mc_${a}_${l.id}`, l, ACTIONS[a], a));
+    eff.push(lineEffect(`pmr_mc_${a}_${l.id}`, l, ACTIONS[a], a, WAGED.has(a)));
     sgui.push(`pmr_mc_${a}_${l.id} = { scope = country effect = { pmr_mc_${a}_${l.id} = yes } }`);
   }
-  eff.push(`pmr_mc_${a}_all = {\n${lines.filter(l => does.has(`${a}_${l.id}`)).map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
-  sgui.push(`pmr_mc_${a}_all = { scope = country effect = { pmr_mc_${a}_all = yes } }`);
+  // a button above the list acts on the unlocked lines of the view the panel shows (vanilla's development / rural / urban filter), or on
+  // every unlocked line when the panel shows all buildings (the user, 2026-12-30)
+  for (const v of ['all', ...VIEWS]) {
+    const ls = lines.filter(l => (v === 'all' || l.view === v) && does.has(`${a}_${l.id}`));
+    eff.push(`pmr_mc_${a}_all_${v} = {\n${ls.map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
+    sgui.push(`pmr_mc_${a}_all_${v} = { scope = country effect = { pmr_mc_${a}_all_${v} = yes } }`);
+  }
 }
 for (const l of lines) sgui.push(`pmr_mc_lock_${l.id} = { scope = country effect = { if = { limit = { ${isLocked(l)} } ${doUnlock(l)} } else = { ${doLock(l)} } } }`);
 // "lock all" and "unlock all" act on the lines of the view the panel shows (vanilla's development / rural / urban filter), or on every line
@@ -274,7 +352,8 @@ for (const v of ['all', ...VIEWS]) {
 }
 
 const put = (rel, text) => { const p = join(MOD, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, '\uFEFF' + text, 'utf8'); };
-put('common/scripted_effects/zzz_pm_rehaul_method_controls.txt', eff.join('\n\n') + '\n');
+const flush = () => put('common/scripted_effects/zzz_pm_rehaul_method_controls.txt', eff.join('\n\n') + '\n\n' + [...waged].map(wageEffect).join('\n\n') + '\n');
+flush();
 put('common/scripted_guis/zzz_pm_rehaul_method_controls.txt', sgui.join('\n') + '\n');
 
 // ---------------------------------------------------------------- the self-test (a probe build only)
@@ -287,21 +366,40 @@ if (SELFTEST) {
       `${T(4)}if = { limit = { is_production_method_active = ${sel(b, m)} } debug_log = "PMR_MC|ON|${step}|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${g.cls}|${m}" }`,
       `${T(4)}if = { limit = { ${avail(b, m)} } debug_log = "PMR_MC|CAN|${step}|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${g.cls}|${m}" }`,
     ]));
-    return rows.length ? `${T(3)}if = { limit = { has_building = ${b} }\n${rows.join('\n')}\n${T(3)}}` : null;
+    return rows.length ? `${T(3)}if = { limit = { ${present(b)} }\n${rows.join('\n')}\n${T(3)}}` : null;
   }).filter(Boolean)).join('\n');
   const every = body => `${T(2)}every_scope_state = {\n${body}\n${T(2)}}`;
   const tex = has('textile');
-  const dbgProfit = watched.map(l => lineEffect(`pmr_mc_selftest_profit_${l.id}`, l, (b, g) => g.pure ? profit(b, g, 3, true) : null, null)).join('\n\n');
+  const dbgProfit = watched.map(l => lineEffect(`pmr_mc_selftest_profit_${l.id}`, l, (b, g) => g.pure && makesGoods(b) ? profit(b, g, 3, true) : null, null, true)).join('\n\n');
   const priced = ['fabric', 'clothes', 'tools', 'coal'];
-  const prices = every(`${T(3)}if = { limit = { OR = { ${tex.b.map(b => `has_building = ${b}`).join(' ')} } }\n` + priced.map(g =>
+  const prices = every(`${T(3)}if = { limit = { OR = { ${watched.flatMap(l => l.b).map(present).join(' ')} } }\n` + priced.map(g =>
     `${T(4)}if = { limit = { exists = sg:${g} } set_variable = { name = pmr_mc_dbg value = sg:${g}.state_goods_pricier } debug_log = "PMR_MC|PRICE|[THIS.GetState.GetNameNoFormatting]|${g}|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|3]" }\n` +
     `${T(4)}else = { debug_log = "PMR_MC|PRICE|[THIS.GetState.GetNameNoFormatting]|${g}|none" }`).join('\n') + '\n' +
-    tex.b.map(b => `${T(4)}if = { limit = { has_building = ${b} } set_variable = { name = pmr_mc_dbg value = b:${b}.earnings } debug_log = "PMR_MC|EARN|[THIS.GetState.GetNameNoFormatting]|${b}|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|2]" }`).join('\n') +
+    watched.flatMap(l => l.b).map(b => `${T(4)}if = { limit = { ${present(b)} } ${callWage(b)} ` +
+      [['', `b:${b}.earnings`], ['2', `b:${b}.occupancy`], ['3', `b:${b}.weekly_profit`], ['4', `b:${b}.level`], ['5', 'local_var:pmr_w1']].map(([n, v]) => `set_variable = { name = pmr_mc_dbg${n} value = ${v} }`).join(' ') +
+      ` debug_log = "PMR_MC|EARN|[THIS.GetState.GetNameNoFormatting]|${b}|earn|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|2]|occ|[THIS.GetState.MakeScope.Var('pmr_mc_dbg2').GetValue|2]|profit|[THIS.GetState.MakeScope.Var('pmr_mc_dbg3').GetValue|2]|level|[THIS.GetState.MakeScope.Var('pmr_mc_dbg4').GetValue|0]|wage|[THIS.GetState.MakeScope.Var('pmr_mc_dbg5').GetValue|3]" }`).join('\n') +
     `\n${T(3)}}`);
+  const PB = tex.b.find(b => /dye_workshops/.test(b)) || tex.b[1];   // a tier-1 textile mill: Britain holds its technology in 1836
+  const pbGroups = listOf(BLD[PB], 'production_method_groups').map(g => ({ g, pms: listOf(PMG[g], 'production_methods') }));
+  const says = (step, what, trig) => `${T(3)}if = { limit = { ${trig} } debug_log = "PMR_MC|PLAN|${step}|${what}|yes" } else = { debug_log = "PMR_MC|PLAN|${step}|${what}|no" }`;
+  const planned = step => `${T(2)}every_scope_state = {\n${T(3)}limit = { has_variable = pmr_mc_planned }\n` + [
+    `${T(3)}debug_log = "PMR_MC|PLAN|${step}|state|[THIS.GetState.GetNameNoFormatting]"`,
+    says(step, 'has_building', `has_building = ${PB}`),
+    says(step, 'any_scope_building', `any_scope_building = { is_building_type = ${PB} }`),
+    says(step, 'exists_b', `exists = b:${PB}`),
+    says(step, 'level_ge_1', `any_scope_building = { is_building_type = ${PB} level >= 1 }`),
+    says(step, 'under_construction', `any_scope_building = { is_building_type = ${PB} is_under_construction = yes }`),
+    ...pbGroups.flatMap(g => g.pms.flatMap(m => [
+      `${T(3)}if = { limit = { is_production_method_active = ${sel(PB, m)} } debug_log = "PMR_MC|PLAN|${step}|ON|${g.g}|${m}" }`,
+      `${T(3)}if = { limit = { can_activate_production_method = ${sel(PB, m)} } debug_log = "PMR_MC|PLAN|${step}|CAN|${g.g}|${m}" }`,
+    ])),
+    `${T(3)}if = { limit = { exists = b:${PB} } set_variable = { name = pmr_mc_dbg value = b:${PB}.earnings } debug_log = "PMR_MC|PLAN|${step}|earnings|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|2]" }`,
+  ].join('\n') + `\n${T(2)}}`;
+  const wageDump = step => `${T(2)}set_variable = { name = pmr_mc_dbg value = local_var:pmr_wc }\n${T(2)}debug_log = "PMR_MC|WAGE|${step}|country|[THIS.GetCountry.MakeScope.Var('pmr_mc_dbg').GetValue|3]"`;
   put('common/scripted_effects/zzz_pm_rehaul_method_controls_selftest.txt', HEAD + '# THE SELF-TEST (a probe build): never in a release.\n\n' + dbgProfit + '\n');
   put('common/on_actions/zzz_pm_rehaul_method_controls_selftest.txt', HEAD + `# THE SELF-TEST (a probe build): never in a release.
 
-on_monthly_pulse_country = { on_actions = { pmr_mc_selftest } }
+on_monthly_pulse_country = { on_actions = { pmr_mc_selftest2 pmr_mc_selftest } }
 
 pmr_mc_selftest = {
 	trigger = {
@@ -313,6 +411,12 @@ pmr_mc_selftest = {
 	effect = {
 		set_variable = pmr_mc_selftest_done
 		debug_log = "PMR_MC|BEGIN|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"
+		random_scope_state = {
+			limit = { is_incorporated = yes NOT = { has_building = ${PB} } NOT = { any_scope_building = { is_building_type = ${PB} } } }
+			set_variable = pmr_mc_planned
+			start_building_construction = ${PB}
+		}
+${planned('queued')}
 ${every(dump('before'))}
 ${prices}
 		pmr_mc_latest_textile = yes
@@ -323,18 +427,58 @@ ${every(dump('none_textile'))}
 		pmr_mc_selftest_profit_textile = yes
 ${every(dump('profit_textile'))}
 		set_variable = pmr_mc_lock_textile
-		pmr_mc_latest_all = yes
+		pmr_mc_latest_all_all = yes
 ${every(dump('latest_all_textile_locked'))}
 		remove_variable = pmr_mc_lock_textile
 		debug_log = "PMR_MC|MARK|scores_for_profit_all"
 ${watched.map(l => `		pmr_mc_selftest_profit_${l.id} = yes`).join('\n')}
-		pmr_mc_profit_all = yes
+		pmr_mc_profit_all_all = yes
 ${every(dump('profit_all'))}
-		every_scope_state = { limit = { has_variable = pmr_mc_dbg } remove_variable = pmr_mc_dbg }
+${wageDump('after_profit_all')}
+${planned('after_actions')}
+		# the buttons by view: everything off everywhere, then the rural view's "auto +" and "extra +"
+		pmr_mc_auto_none_all_all = yes
+		pmr_mc_sec_none_all_all = yes
+${every(dump('none_all'))}
+		pmr_mc_auto_all_all_rural = yes
+		pmr_mc_sec_all_all_rural = yes
+${every(dump('plus_rural'))}
 		debug_log = "PMR_MC|END"
 	}
 }
+
+# a month later: the planned plant again, the line's own buttons on it, and what stays
+pmr_mc_selftest2 = {
+	trigger = {
+		exists = c:${SELFTEST}
+		this = c:${SELFTEST}
+		has_variable = pmr_mc_selftest_done
+		NOT = { has_variable = pmr_mc_selftest2_done }
+	}
+	effect = {
+		set_variable = pmr_mc_selftest2_done
+		debug_log = "PMR_MC|BEGIN2|[TimeKeeper.GetCurrentDate.GetString]"
+${planned('month2')}
+		pmr_mc_latest_textile = yes
+${planned('month2_latest')}
+		pmr_mc_sec_none_textile = yes
+		pmr_mc_auto_none_textile = yes
+${planned('month2_none')}
+		pmr_mc_selftest_profit_textile = yes
+${wageDump('month2_profit')}
+${planned('month2_profit')}
+		# the same effect in the COUNTRY's scope: does it reach a planned building, and what does it do to the other states' mills
+${pbGroups.filter(g => g.pms.length > 1).map(g => `		activate_production_method = ${sel(PB, g.pms[g.pms.length - 1])}`).join('\n')}
+${planned('month2_country')}
+${every(dump('month2_country'))}
+		every_scope_state = { limit = { has_variable = pmr_mc_dbg } remove_variable = pmr_mc_dbg }
+${['2', '3', '4', '5'].map(n => `		every_scope_state = { limit = { has_variable = pmr_mc_dbg${n} } remove_variable = pmr_mc_dbg${n} }`).join('\n')}
+		if = { limit = { has_variable = pmr_mc_dbg } remove_variable = pmr_mc_dbg }
+		debug_log = "PMR_MC|END2"
+	}
+}
 `);
+  flush();   // the self-test may call a wage effect no button calls
 }
 
 // ---------------------------------------------------------------- the texts
@@ -343,18 +487,18 @@ const TEXT = {
   PMR_MC_LABEL: 'Methods',
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
   PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
-  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line that is not locked, each building switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. Methods whose worth is not their goods (railways, ports, power for the city) are left alone.',
-  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
-  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line that is not locked, each building switches to the most labour-saving methods it can use.',
-  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line that is not locked, each building switches its labour-saving methods off.',
-  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line that is not locked, each building switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
-  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line that is not locked, each building switches its secondary lines off.',
+  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Methods whose worth is not their goods (railways, ports, power for the city) and buildings that make no goods are left alone.',
+  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the latest method it can use in every group: main method, extra outputs and automation.',
+  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the most labour-saving methods it can use.',
+  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its labour-saving methods off.',
+  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
+  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its secondary lines off.',
   PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row leave a locked line as it is.',
   PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
-  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods estimated to earn most at its state\'s current prices and wages. An estimate: it leaves out throughput bonuses and what the switch itself does to prices.',
-  PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
+  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line, a planned one included, switches to the methods estimated to earn most at its state\'s current prices and wages: what it makes, what it buys and whom it employs. An estimate: it leaves out throughput bonuses and what the switch itself does to prices.',
+  PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line, a planned one included, switches to the latest method it can use in every group.',
   PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
   PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',
   PMR_MC_TT_LOCK: '#header Lock#!\\nA locked line is left as it is by the buttons above the list. Its own buttons still work.',
@@ -661,12 +805,12 @@ types pmr_method_controls {
 		}
 
 ${[
-  btn('PMR_MC_BTN_PROFIT', exec('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 62),
-  btn('PMR_MC_BTN_LATEST', exec('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 62),
-  btn('PMR_MC_BTN_AUTO_ALL', exec('pmr_mc_auto_all_all'), 'PMR_MC_TT_AUTO_ALL_ALL', 58),
-  btn('PMR_MC_BTN_AUTO_NONE', exec('pmr_mc_auto_none_all'), 'PMR_MC_TT_AUTO_NONE_ALL', 58),
-  btn('PMR_MC_BTN_SEC_ALL', exec('pmr_mc_sec_all_all'), 'PMR_MC_TT_SEC_ALL_ALL', 62),
-  btn('PMR_MC_BTN_SEC_NONE', exec('pmr_mc_sec_none_all'), 'PMR_MC_TT_SEC_NONE_ALL', 62),
+  btn('PMR_MC_BTN_PROFIT', execView('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 62),
+  btn('PMR_MC_BTN_LATEST', execView('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 62),
+  btn('PMR_MC_BTN_AUTO_ALL', execView('pmr_mc_auto_all_all'), 'PMR_MC_TT_AUTO_ALL_ALL', 58),
+  btn('PMR_MC_BTN_AUTO_NONE', execView('pmr_mc_auto_none_all'), 'PMR_MC_TT_AUTO_NONE_ALL', 58),
+  btn('PMR_MC_BTN_SEC_ALL', execView('pmr_mc_sec_all_all'), 'PMR_MC_TT_SEC_ALL_ALL', 62),
+  btn('PMR_MC_BTN_SEC_NONE', execView('pmr_mc_sec_none_all'), 'PMR_MC_TT_SEC_NONE_ALL', 62),
   btn('PMR_MC_BTN_LOCK_ALL', execView('pmr_mc_lock_all'), 'PMR_MC_TT_LOCK_ALL', 52),
   btn('PMR_MC_BTN_UNLOCK_ALL', execView('pmr_mc_unlock_all'), 'PMR_MC_TT_UNLOCK_ALL', 62),
 ].join('\n\n')}
@@ -698,6 +842,10 @@ for (const v of VIEWS) console.log(`  ${v}: ` + lines.filter(l => l.view === v).
 console.log('  * starts locked');
 const idle = lines.filter(l => !Object.keys(ACTIONS).some(a => does.has(`${a}_${l.id}`)));
 console.log(`  lines with nothing to switch (their method buttons are drawn disabled): ${idle.map(l => l.id).join(' ') || 'none'}`);
+const noGoods = lines.flatMap(l => l.b).filter(b => !makesGoods(b));
+console.log(`  "profit" leaves ${noGoods.length} building(s) alone that make no goods: ${noGoods.map(b => b.replace('building_', '')).join(' ')}`);
+const choices = [...new Set([...G].flatMap(([b, gs]) => makesGoods(b) ? gs.filter(g => g.cls === 'choice').map(g => g.g.replace(/^pmg_/, '')) : []))];
+console.log(`  social choices "profit" may switch (goods and jobs only; every other button leaves them): ${choices.join(' ') || 'none'}`);
 const impure = [...G].flatMap(([b, gs]) => gs.filter(g => !g.pure).map(g => `${b.replace('building_', '')}:${g.g.replace(/^pmg_/, '')}`));
 console.log(`  "profit" leaves ${impure.length} group(s) alone (a method there carries more than goods and jobs): ${impure.join(' ')}`);
 console.log('  modifiers other than goods and jobs on the lines\' methods: ' + [...extra].sort().join(' '));

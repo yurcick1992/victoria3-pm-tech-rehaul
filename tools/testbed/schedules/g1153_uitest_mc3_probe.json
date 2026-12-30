@@ -1,0 +1,62 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-uitest-mc3-probe",
+  "_why": "A SYNTAX PROBE OF THE THIRD ROUND OF THE BUILDINGS LIST (BALANCE_FRAMEWORK 10.180.2; the user, 2026-12-30: the buttons above the list act inside the view, planned buildings are switched too, 'profit' works where only the workforce changes). The same test book as the first two rounds, uitest-mc1 = 1.2.1.d1 + ui.method_controls + ui.method_controls_selftest GBR, built by today's emitter. The self-test queues a tier-1 textile mill in a British state that has none and logs what every way of asking says about a PLANNED building (has_building, any_scope_building, exists = b:, level, is_under_construction, the active and the available methods, earnings), on the day it is queued and a month later, before and after the line's own buttons. It asks: (1) do the files load without an error class of ours; (2) which trigger sees a planned building, and do can_activate_production_method and activate_production_method work on it; (3) do local variables carry the line's wage from the country's states into each state (the wage fallback of a building that pays nothing yet); (4) do the per-view actions touch the rural lines only.",
+  "_arms": {
+    "mc1": "{kind: config, config: config/mod_config.uitest-mc1.json} (1.2.1.d1 + the method controls and their self-test; a test name, not a numbered book)"
+  },
+  "_comparison": "error.log classes against the earlier probes (20261229 and 20261230 g1153-uitest-mc*-probe) and vanilla 1.15.3's eight; the PMR_MC lines in the run's own debug.log. Never economy data (10.118).",
+  "_predictions": {
+    "errors": "No new class naming pmr_mc_ or zzz_pm_rehaul_method_controls. Least sure: b:<building>.earnings on a planned building, and start_building_construction from a country's random state.",
+    "planned": "has_building says no for a planned building (the reason the buttons skipped it) and any_scope_building says yes; can_activate and activate work on it. Direction argued, not known: this is what the probe is for.",
+    "wage": "PMR_MC|WAGE prints a positive country wage for textile; the planned mill's PMR_MC|W is its state's or the country's line wage, not 0.",
+    "views": "after 'none' everywhere and 'auto +' / 'extra +' in the rural view: the staple crops at their furthest available automation and secondary methods, textile and furniture at their first.",
+    "game": "about 2 minutes of play"
+  },
+  "_stop_rule": "none: the run plays to its date.",
+  "_cost": "1 x 1836 -> 1836.6.1, about 10 minutes with the build",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "A syntax probe: the readers drop it; quote nothing about the economy from it (10.118).",
+    "An observer run: the AI re-picks Great Britain's methods between the two self-test days, so the month-2 'before' state of the planned mill is the AI's, and only what changes inside one self-test day says what the scripts did.",
+    "The list's look cannot be read from a headless run."
+  ],
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": [
+      "1836.2.1",
+      "1836.5.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "never",
+    "timeout_minutes": 40
+  },
+  "setups": {
+    "mc1": {
+      "kind": "config",
+      "config": "config/mod_config.uitest-mc1.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "mc1",
+      "until": "1836.6.1"
+    }
+  ]
+}

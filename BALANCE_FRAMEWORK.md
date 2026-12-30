@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30) | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` proposed, not ruled | here |
 
 ---
 
@@ -8612,3 +8612,68 @@ unchanged for the rows, so the fleet panel, which draws the same item, is no lon
 
 **Deployed** as `1.2.1.d2` again (the same book, built by today's emitter, "built 2026-12-30 11:26"), the game not running: 397 files,
 equal by hash. Whether this round takes a new debug number is the user's to say.
+
+### 10.180.2 — The third round: the buttons above the list act inside the view, "profit" counts the wage bill, and a planned building is out of reach (the user, 2026-12-30)
+
+The user, after the playtest of §10.180.1's build: *"Good! Further changes: 1) buttons like 'automation +' or 'profits' should only affect
+unlocked lines within the view, not all unlocked lines 2) those buttons should also affect buildings that aren't yet constructed, but are
+planned and are present in the menu 3) profit should take wages into account, if possible, and thus be working for buildings where only
+workforce composition can be changed [the Arts Academy]. Lines that consist of buildings that have no goods output should still correctly
+be greyed out."* And on the previous round's hand-over: *"Next time, please check for yourself, 'physically' click there and see it
+working."* (now a working rule, CLAUDE.md §5.3).
+
+**1. The buttons above the list act inside the view. Built.** Each of the six method actions has four scripts,
+`pmr_mc_<action>_all_<all|development|rural|urban>`, and the toolbar calls the one of the view the panel shows, as "lock all" already did.
+In "all buildings" a button acts on every unlocked line.
+
+**2. Planned buildings: the engine does not allow it. Not built; one way left, for the user to rule.**
+- **Found** (F383, two probes): a planned building (level 0, its first level in the queue) is seen by `any_scope_building` and
+  `exists = b:<type>` (`has_building` says no), and `can_activate_production_method` answers for it; but **`activate_production_method`
+  leaves its methods as they are**, in the state's scope and in the country's, on the day it is queued and a month later, with no error.
+  The interface has no function that sets a method either: a method is changed only through vanilla's own menu
+  (`ChangeProductionMethodMenuItem.Execute`), which does work on a planned building.
+- **Seen in the game** (Britain, a Tier 1 Arts Academy queued): the planned row is in the line, the line's "£" switched the built Tier 0
+  academy and left the planned one.
+- **The one way left, proposed by Claude, not built and not ruled:** remember the click and apply it when the plant opens — the action
+  that found a planned building leaves a mark on its state, and vanilla's `on_building_built` (fired once per finished building, no
+  pulse) runs the line's action for that building and clears the mark. It costs nothing per tick, but it is a deferred order: the planned
+  row shows no change until the plant is built, which is against §10.180's "the controls act on a click only". Without it a planned
+  building keeps the methods it was queued with (the country's most common ones of its type, the first methods for a new type) and is
+  set by hand, on its own row.
+
+**3. "Profit" counts the wage bill. Built, after finding that it did not.**
+- **Why the Arts Academy was greyed:** its only choice is the patronage group, which the first rounds skipped as an "ownership" choice.
+  Now a social choice whose methods are goods and jobs and nothing else is open to "profit", and to "profit" alone (no "furthest"
+  method exists for it): the arts academy's patronage, the urban centre's clergy and the subsistence buildings' home workshops (the last
+  two leave one method at a time, by law). Slavery, working conditions, serfdom and ownership shares carry other modifiers and stay out.
+- **The wage was read wrong until now** (F383): the trigger `earnings`, taken as the wage in §10.180, is the building's PRODUCTIVITY,
+  what it earns over its goods per employee a year (a mill at 0.99 occupancy read 0.00). The wage a building pays is what is left of
+  that after its profit: **wage per unit of wage weight = (earnings × heads − 52 × weekly profit ÷ (occupancy × level)) ÷ weighted
+  heads**, heads and weights of the methods active in the building. Over 19 British buildings on 1 March 1836 it reads 0.96–4.51 pounds
+  a year per unit of weight, median 3.08; the measured British wage is about 2.9 (`config/measured_base_wages.json`, 1837). A method's
+  jobs are priced at it: a group that only changes who is employed is chosen by its wage bill.
+- **A building without a reading** (staffed under a fifth, or nothing positive left) takes the average of its line's readings in the
+  state, else in the country, else nothing (the estimate is then goods only).
+- **A building that makes no goods is left alone** (65 of 183: ownership, government, military, construction, trade centres, the great
+  projects): a line of such buildings keeps its "£" greyed. Britain's Ownership, Government and Military lines show it greyed.
+- **Beside the engine's own tooltip** (two groups, Britain, 1 January 1836): for the textile mills' luxury line the game predicts
+  −£13.3K a week from switching it off, and "£" kept it on; for the academy's patronage the game predicts **£0** either way, since its
+  prediction does not count who is employed, while "£" took the cheapest staff (1,000 academics against 2,000, at wage weight 4 against
+  the clerks' 1.5).
+- **Claude's choices, not ruled:** which social choices are open to "profit" (the three above); the order of the wage fallback; the
+  one-fifth staffing line.
+
+**Checked.**
+- **The scripts**, by three syntax probes on the test book with the self-test (F383): latest on textile 5 of 5, extras and automation
+  off 5 of 5, latest on every line with textile locked 39 of 39, everything off in every view 33 of 33, then "auto +" and "extra +" in
+  the rural view 22 of 22 rural groups at their furthest method and 11 of 11 urban groups untouched; no error class of ours.
+- **The buttons, pressed by Claude in the game** (the deployed build, Britain, 1 January 1836): a line's "E" and its right-click on
+  Textile (on, off); "Extra −" in all buildings (Textile off); "Extra +" in the rural view (the farms' orchards on, Textile still off);
+  "Lock" then "Unlock" in all buildings (Subsistence, Ownership, Construction, Government and Military keep their lock, every other line
+  loses it); Textile locked, its own "E" still switching it, "Extra −" above the list leaving it; "£" on Textile and on the Arts Academy
+  as above, the academy with the realism technology given by the console so that three patronage methods exist. error.log: 15 lines,
+  none of ours.
+- **Not checked:** the development view's buttons; the Great Projects line (Britain has none in 1836); "£" beside the engine's
+  prediction on more than these two groups; later dates; other languages.
+
+**Deployed** as `1.2.1.d2` again (the same book, "built 2026-12-30 21:51"), the game not running: 397 files, equal by hash.

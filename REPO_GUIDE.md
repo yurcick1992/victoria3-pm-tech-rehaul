@@ -1073,11 +1073,17 @@ stale output except under `common/history`, which an emitter writing there must 
   `config/building_lines.json`** (the second round, 2026-12-30): every building of the build is in exactly one line, a line stays inside one
   of vanilla's views (development / rural / urban), and the emitter throws on a building in no line, in two, or on a mixed line. A line with
   `default_locked` starts locked (it is locked until `pmr_mc_free_<line>` is set; the others are locked while `pmr_mc_lock_<line>` is set), and
-  "unlock all" leaves it locked. "Lock all" and "unlock all" act on the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`).
+  "unlock all" leaves it locked. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
+  on the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`, `pmr_mc_<action>_all_<view>`).
   A header shows while one of its buildings is in the panel's filtered list, the player's own or not. Every copy of a vanilla block asserts that it finds exactly one. ⚠ A method is "available" when
   it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is an estimate at the state's
-  prices and the building's earnings, never the engine's prediction. `ui.method_controls_selftest: "GBR"` adds a one-shot on_action that runs
-  the actions and logs `PMR_MC|…` lines: the probe of the script side (`schedules/g1153_uitest_mc1_probe.json`).
+  prices and the building's wage, never the engine's prediction; it runs only in a building that makes goods, on groups of goods and jobs
+  only, a social choice of that kind included (the arts academy's patronage). ⚠ The wage is NOT the trigger `earnings` (that is
+  productivity, F383): `pmr_mc_wage_<building>` reads it as (earnings × heads − 52 × weekly_profit ÷ (occupancy × level)) ÷ weighted heads
+  of the active methods, and a building without a reading takes its line's average in the state, then in the country. ⚠ A planned building
+  (level 0) is out of reach: `activate_production_method` does nothing to it (F383), so a building is "there" by `has_building`.
+  `ui.method_controls_selftest: "GBR"` adds two one-shot on_actions that run the actions, queue a mill to ask the planned-building question
+  again, and log `PMR_MC|…` lines: the probe of the script side (`schedules/g1153_uitest_mc1_probe.json`, `…_mc3c_probe.json`).
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and

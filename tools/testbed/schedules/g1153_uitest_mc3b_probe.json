@@ -1,0 +1,60 @@
+{
+  "schedule_version": 1,
+  "label": "g1153-uitest-mc3b-probe",
+  "_why": "THE SECOND PROBE OF THE THIRD ROUND (BALANCE_FRAMEWORK 10.180.2). The first (20261230_213623_g1153-uitest-mc3-probe) found that a planned building is seen by any_scope_building and exists = b:, that can_activate_production_method answers for it, and that activate_production_method in the STATE scope leaves its methods as they are, with no error. This one adds one step to the self-test, a month after the mill is queued: the same effect in the COUNTRY scope, then the planned mill and every textile mill dumped. It asks: does the country-scope effect reach a planned building, and does it switch every other mill of the type as its description says. Otherwise the same build and book as the first.",
+  "_arms": {
+    "mc1": "{kind: config, config: config/mod_config.uitest-mc1.json} (1.2.1.d1 + the method controls and their self-test; a test name, not a numbered book)"
+  },
+  "_comparison": "error.log classes against the earlier probes (20261229 and 20261230 g1153-uitest-mc*-probe) and vanilla 1.15.3's eight; the PMR_MC lines in the run's own debug.log. Never economy data (10.118).",
+  "_predictions": {
+    "errors": "none of ours, as in the first",
+    "country_scope": "unknown: either the planned mill switches with every other mill of its type, or nothing reaches it from script",
+    "game": "about 2 minutes of play"
+  },
+  "_stop_rule": "none: the run plays to its date.",
+  "_cost": "1 x 1836 -> 1836.6.1, about 10 minutes with the build",
+  "_caveats": [
+    "Launch ONLY through tools/testbed/launch_detached.ps1 CALLED DIRECTLY from the PowerShell tool (landmine L30).",
+    "A syntax probe: the readers drop it; quote nothing about the economy from it (10.118).",
+    "An observer run: the AI re-picks Great Britain's methods between the two self-test days, so the month-2 'before' state of the planned mill is the AI's, and only what changes inside one self-test day says what the scripts did.",
+    "The list's look cannot be read from a headless run."
+  ],
+  "defaults": {
+    "probe": "syntax",
+    "dump_dates": [
+      "1836.2.1",
+      "1836.5.1"
+    ],
+    "tags": [
+      "GBR",
+      "FRA",
+      "USA",
+      "PRU",
+      "NGF",
+      "GER",
+      "NET",
+      "BEL",
+      "UNL",
+      "RUS",
+      "JAP"
+    ],
+    "metrics": [
+      "country_state",
+      "market_goods_scoped"
+    ],
+    "autosave_interval": "never",
+    "timeout_minutes": 40
+  },
+  "setups": {
+    "mc1": {
+      "kind": "config",
+      "config": "config/mod_config.uitest-mc1.json"
+    }
+  },
+  "runs": [
+    {
+      "setup": "mc1",
+      "until": "1836.6.1"
+    }
+  ]
+}

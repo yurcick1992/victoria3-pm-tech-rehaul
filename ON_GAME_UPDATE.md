@@ -238,7 +238,14 @@ none owned by a book without the fields that ask for them:
 - *Also rests on:* **`config/building_lines.json`**: a new vanilla building, or one whose building group's `category` moved, fails the build
   ("in no line", "holds buildings of 2 views") until the file is updated. Vanilla's names of buildings and building groups
   (`buildings_l_<lang>.yml`) for the lines' names. The script side rests on `can_activate_production_method`, `is_production_method_active`,
-  `activate_production_method`, `sg:<good>.state_goods_pricier` and `b:<building>.earnings` (F382).
+  `activate_production_method`, `sg:<good>.state_goods_pricier` and, for the wage, `b:<building>.earnings`, `.weekly_profit`, `.occupancy`
+  and `.level` (F382, F383).
+- *Two engine facts to re-read on every game version* (F383, a syntax probe of the test book with `ui.method_controls_selftest`, a few
+  minutes): **(1)** `activate_production_method` does nothing to a planned building (level 0); the self-test queues a mill and logs
+  `PMR_MC|PLAN|…` — if a version makes the effect work, §10.180.2's point 2 becomes buildable by a click (`present()` in the emitter back
+  to `any_scope_building`). **(2)** `earnings` is productivity and the wage is derived as productivity less `weekly_profit`; the self-test
+  logs `PMR_MC|EARN|…|wage|…` for the watched buildings — compare with `config/measured_base_wages.json` × 52 for Britain. A trigger that
+  gives a building's wage directly would replace the derivation.
 
 **`hidden = yes` on modifier types** — `emit_bonus_text.mjs` (config `ui.bonus_lines`, from `1.2.1.d1`, §10.179).
 - *What:* the later tiers' throughput types are hidden, the first tier's is named after the industry, and `THROUGHPUT_TOOLTIP_CONSTANT` and
