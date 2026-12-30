@@ -859,8 +859,9 @@ without any DLC (F377). The user declared it balance-ready on 2026-12-25 (§10.1
 **It is mod 1.2.0, on the Workshop since 2026-12-25** (game 1.15.3; tag `v1.2.0` on `e54bf69b`, the release build). The release build is the book
 itself, with no book swapped in; against the measured debug build it adds the deposits' names in ten languages and Pumping Engines' description, and
 leaves out the logging. The Workshop's change note and both discussion posts were read back the same day and match the drafts word for word:
-`CHANGELOG_WORKSHOP/1.2.0.txt` and `release_notes/published/`. `mod/` and the deployed copy are that release build; the next default build turns
-them back into a debug build.
+`CHANGELOG_WORKSHOP/1.2.0.txt` and `release_notes/published/`. `mod/` is that release build; the next default build turns
+it back into a debug build. The deployed copy is, since 2026-12-30 on the user's word, the buildings-list test build `mod_uitest_mc1_look`
+(§10.180; the book `uitest-mc1-look` = `1.2.1.d1` + `ui.method_controls`, mirrored from the alternate folder, not from `mod/`).
 
 **From 2026-12-23 to 12-24 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d17.1`
 (`config/mod_config.1.2.d17.1.json` + twin)**: sha256 prefix **`1214c4f13afcd4b5d04b`** (tree twin `097027ed1900e7c68a24`, `1.2.d16`'s), canonised before

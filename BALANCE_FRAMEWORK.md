@@ -8537,3 +8537,7 @@ industry view. On the third the user corrected Claude's figure: automation *"was
 - **Open:** the engine's own prediction against the estimate (not compared); the button labels are letters ("£", ">>", "A", "E"), no icons
   drawn yet; the texts are English in every language; the registry (the full-screen list) and the tier rows are vanilla's still; hidden
   tiers leave a 5-pixel gap each in the list; the debug number of the book that carries this is the user's to give.
+
+**Deployed 2026-12-30** on the user's "Deploy it", for their own playtest: the alternate build `mod_uitest_mc1_look` (the book
+`uitest-mc1-look`, no self-test; mod name "Version uitest-mc1-look (built 2026-12-29 23:57)") mirrored into the game's mod folder, 397
+files, equal by hash. `mod/` stays the 1.2.0 release build, so a default build or a mirror of `mod/` puts the release back.
