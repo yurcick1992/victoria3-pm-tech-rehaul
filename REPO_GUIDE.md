@@ -205,7 +205,7 @@ Other books: `disabled: true` (the industry is skipped everywhere and the vanill
 | `company_target_gate` | `false`; the opt-in best-rung gate on company construction targets (F100) | emit_companies |
 | `company_extension_order` | absent = `lowest_first`; `top_first` from `1.2.d8`: tiered chains highest tier first in `extension_building_types` (§10.153) | emit_companies |
 | `charter_refresh` | absent = none; `{ days, industries: "manufacturing" }` from `1.2.d8`: the AI's charter refresh on `on_acquired_technology` (§10.153) | emit_companies |
-| `ui` | absent = vanilla's screens and a line per tier; `{ company_pictograms: true, bonus_lines: "industry" }` from `1.2.1.d1` (§10.179); `method_controls: true` = the one-button method controls and the list with one line per industry (§10.180; only in the test book `uitest-mc1` so far); `method_controls_selftest: "<TAG>"` = a probe switch, refused by a release build | emit_company_gui, emit_bonus_text, emit_method_controls |
+| `ui` | absent = vanilla's screens and a line per tier; `{ company_pictograms: true, bonus_lines: "industry" }` from `1.2.1.d1` (§10.179); `method_controls: true` = the one-button method controls and the list with one line per industry (§10.180; from `1.2.1.d2`, and in the test books `uitest-mc1` and `uitest-mc1-look`); `method_controls_selftest: "<TAG>"` = a probe switch, refused by a release build | emit_company_gui, emit_bonus_text, emit_method_controls |
 
 Provenance records (never emitted; several are re-derived by `lint_tier_eras.mjs`): `_comment`, `_canon` (stale, above), `_ab` (the A/B
 generator's flags and `command`; L31 recomputes output, inputs, cost and ai_value from it), `_variant`, `_trade_variant`, `_dams_variant`,

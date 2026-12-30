@@ -20,7 +20,7 @@ It has three parts:
 - mod 1.2 (released 2026-12-25 as mod 1.2.0; §10.177): the `1.2.dN` canon, cheaper automation where building-level automation fails to pay, and the AI levers, then an
   extensive calibration; the wage rework was cancelled on 2026-12-10 (§10.151: mod 1.2 does not touch wages);
 - mod 1.2.1 (no date; §10.179, 2026-12-29): no material change, a large interface rework: the company screens (built as the book `1.2.1.d1`, not
-  canon), the main building list collapsed with one-button method controls (not designed yet), State Assets' visualisation; and the rest of the
+  canon), the main building list collapsed with one-button method controls (§10.180, built as the book `1.2.1.d2`, not canon), State Assets' visualisation; and the rest of the
   localization pass (§10.177);
 - mod 1.3 (no date): the material changes. Synthetic rubber and oil are ruled (§10.178); company mandates over every tier without a charter are
   likely (§10.179); the rest is open, and so is its timing against game 1.16.
@@ -579,7 +579,7 @@ they describe is closed, §10.80), and sit verbatim in `BALANCE_FRAMEWORK_ARCHIV
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2 (`config/localization/ground_names.json`), the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready by the user and released as mod 1.2.0 on 2026-12-25 (tag `v1.2.0`) | in force |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 dye only; t2 on `art_silk`, + silk; t3 on `catalytic_synthesis`, + silk, rubber, oil), separate rows, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built |
 | 10.179 | the roadmap after 1.2: 1.2.1 no material change, a large interface rework; 1.3 the material release (synthetics, possibly more; company mandates over every tier without a charter likely); the book `1.2.1.d1` (`ui`: one pictogram and one throughput line per industry) | in force as the plan; `1.2.1.d1` built, not canon |
-| 10.180 | the buildings list: one line per industry (grain farms and plantations as families) with one-button method controls on the line and the panel, and locks; no periodic script for a player convenience; "most profitable" is our own estimate (the engine's prediction is out of reach) | in force as the design; built as test builds (`uitest-mc1`), probed (F382) and seen in the game; no numbered book yet |
+| 10.180 | the buildings list: one line per industry (grain farms and plantations as families) with one-button method controls on the line and the panel, and locks; no periodic script for a player convenience; "most profitable" is our own estimate (the engine's prediction is out of reach) | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game, deployed for the user's playtest |
 
 ---
 
@@ -860,8 +860,8 @@ without any DLC (F377). The user declared it balance-ready on 2026-12-25 (§10.1
 itself, with no book swapped in; against the measured debug build it adds the deposits' names in ten languages and Pumping Engines' description, and
 leaves out the logging. The Workshop's change note and both discussion posts were read back the same day and match the drafts word for word:
 `CHANGELOG_WORKSHOP/1.2.0.txt` and `release_notes/published/`. `mod/` is that release build; the next default build turns
-it back into a debug build. The deployed copy is, since 2026-12-30 on the user's word, the buildings-list test build `mod_uitest_mc1_look`
-(§10.180; the book `uitest-mc1-look` = `1.2.1.d1` + `ui.method_controls`, mirrored from the alternate folder, not from `mod/`).
+it back into a debug build. The deployed copy is, since 2026-12-30 on the user's word, the debug build of the book `1.2.1.d2`
+(§10.180: `1.2.1.d1` + `ui.method_controls`, the buildings list; not canon), mirrored from the alternate folder `mod_1.2.1.d2`, not from `mod/`.
 
 **From 2026-12-23 to 12-24 `config/mod_config.json` + `config/tech_tree_options.json` were verbatim copies of the book `1.2.d17.1`
 (`config/mod_config.1.2.d17.1.json` + twin)**: sha256 prefix **`1214c4f13afcd4b5d04b`** (tree twin `097027ed1900e7c68a24`, `1.2.d16`'s), canonised before

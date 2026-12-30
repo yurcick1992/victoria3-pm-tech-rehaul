@@ -146,8 +146,8 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.176 | the AI's small navy since Kuromi's merge is left as it is: no lever on his supply-ship target, the disposal gate or the shipyards; the very obsolete warships it keeps and the sailors it pays without a ship are a known issue, since no significant effect on naval performance or anything else was found (F374, F375) | in force; H07 accepted at its recorded size | here |
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
-| 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, not designed yet, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as test builds (`uitest-mc1`), probed (F382) and seen in the game, no numbered book yet | here |
+| 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest | here |
 
 ---
 
@@ -8536,8 +8536,17 @@ industry view. On the third the user corrected Claude's figure: automation *"was
   locked line, the build button opening the newest coal tier, the two families; no interface error logged.
 - **Open:** the engine's own prediction against the estimate (not compared); the button labels are letters ("£", ">>", "A", "E"), no icons
   drawn yet; the texts are English in every language; the registry (the full-screen list) and the tier rows are vanilla's still; hidden
-  tiers leave a 5-pixel gap each in the list; the debug number of the book that carries this is the user's to give.
+  tiers leave a 5-pixel gap each in the list.
 
 **Deployed 2026-12-30** on the user's "Deploy it", for their own playtest: the alternate build `mod_uitest_mc1_look` (the book
 `uitest-mc1-look`, no self-test; mod name "Version uitest-mc1-look (built 2026-12-29 23:57)") mirrored into the game's mod folder, 397
 files, equal by hash. `mod/` stays the 1.2.0 release build, so a default build or a mirror of `mod/` puts the release back.
+
+**The book `1.2.1.d2`** (the user, 2026-12-30: *"Call it 1.2.1.d2"*): `config/mod_config.1.2.1.d2.json` + twin, sha256 prefix
+`0c851600e09ae809ef6a` (tree twin `097027ed1900e7c68a24`, `1.2.1.d1`'s), `node tools/make_ui_config.mjs --base
+config/mod_config.1.2.1.d1.json --name 1.2.1.d2 --method-controls`. By field diff against `1.2.1.d1` only `ui.method_controls`,
+`_debug_version` and the record move; against the test book `uitest-mc1-look` only the name and the record. Not canon (§10.179: the
+interface work is a branch for now). Built into `mod_1.2.1.d2` (every linter and the preflight pass) and mirrored into the game's mod
+folder in place of the test build the same morning, the game not running: 397 files, equal by hash; against the test build 27 files
+differ, each by the one line that carries the book's name or the build stamp. The mod name reads "Version 1.2.1.d2 (built 2026-12-30
+10:27)". The probes and the in-game looks were made on the test books, not on this build.
