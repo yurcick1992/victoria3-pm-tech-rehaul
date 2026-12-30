@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own (ruled); the lines Claude added, the order and the locks' defaults not ruled | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30) | here |
 
 ---
 
@@ -8577,21 +8577,22 @@ rural / urban), this grouping is unacceptable, I'll regroup"*). It is `config/bu
 | urban | Urban Center · Ownership Buildings (manor houses, financial districts, both company headquarters) |
 | development | Infrastructure (railways, ports, power plants, trade centres, the four dams) · Construction Sector · Government Structures (administration, universities, the power-bloc statue) · Military Buildings (barracks, conscription centres, naval administrations, both logistics centres, coastal defence) · Great Projects (monuments, canals, the skyscraper) |
 
-**What the check found, for the user to rule:**
+**What the check found, and how the user ruled it** (2026-12-30: *"Your added lines, the order and the locked defaults stay."*):
 - **One line of the proposal crossed two views: infrastructure.** The urban centre is urban; railways, ports, power plants, trade centres
   and the dams are development. Built with the Urban Center as a line of its own. **Ruled** (the user, 2026-12-30): *"Urban Center stays
   its own line."*
-- **Not named in the proposal, placed by Claude, not ruled:** oil rigs (a line of their own, like a mine); vineyards (with the
+- **Not named in the proposal, placed by Claude, ruled to stay:** oil rigs (a line of their own, like a mine); vineyards (with the
   plantations); shipyards (a manufacturing line); the skyscraper and vanilla's hidden monuments (Great Projects); conscription centres
   (military); gold mines (a mine line, apart from Gold Fields).
 - Every other line of the proposal sits inside one view. Power plants are development in vanilla, not urban.
 - **The order** is Claude's: vanilla's database order by blocks (manufacturing, agriculture and extraction, urban centre and ownership,
-  then the development lines). Not ruled.
+  then the development lines). Ruled to stay.
 
-**Locks, Claude's choices, not ruled.** Subsistence, Ownership, Construction, Government, Military and Great Projects **start locked**
+**Locks: the six lines that start locked are ruled to stay.** Subsistence, Ownership, Construction, Government, Military and Great Projects **start locked**
 (Claude's default of the first round, then dropped for "no line at all", now back because every building has a line): the buttons above
 the list leave them alone until the player unlocks the line with its own button, and **"unlock all" leaves them locked**, so that it never
-hands the construction sectors to "latest". A locked line's own buttons still work, as before.
+hands the construction sectors to "latest". A locked line's own buttons still work, as before. Those two behaviours are Claude's, built
+with the defaults and not ruled by name.
 
 **How it is built** (`tools/emit_method_controls.mjs`; the engine facts are MODDING_NOTES "The buildings panel, taken apart"): vanilla's
 side panel is a type and is defined again, first, with its flat list replaced by one block per line; vanilla's own list item is used
