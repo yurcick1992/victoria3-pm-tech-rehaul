@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` proposed, not ruled | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` refused: effects on planned buildings abandoned (the user, 2026-12-30) | here |
 
 ---
 
@@ -8626,7 +8626,11 @@ working."* (now a working rule, CLAUDE.md §5.3).
 `pmr_mc_<action>_all_<all|development|rural|urban>`, and the toolbar calls the one of the view the panel shows, as "lock all" already did.
 In "all buildings" a button acts on every unlocked line.
 
-**2. Planned buildings: the engine does not allow it. Not built; one way left, for the user to rule.**
+**2. Planned buildings: the engine does not allow it. ABANDONED by ruling** (the user, 2026-12-30, on the deferred way below: *"No.
+Abandon effects on planned buildings if that's the only way."*). The buttons act on built buildings only, and every method button's
+tooltip says so ("A building with no finished level yet is not switched: set its methods on its own row."). A deferred order is refused
+like a periodic one: the controls act on a click or not at all. The ruling is conditional on the engine: if a game version lets a script
+switch a planned building at the click, the point is buildable again (ON_GAME_UPDATE keeps the question in the self-test).
 - **Found** (F383, two probes): a planned building (level 0, its first level in the queue) is seen by `any_scope_building` and
   `exists = b:<type>` (`has_building` says no), and `can_activate_production_method` answers for it; but **`activate_production_method`
   leaves its methods as they are**, in the state's scope and in the country's, on the day it is queued and a month later, with no error.
@@ -8634,7 +8638,7 @@ In "all buildings" a button acts on every unlocked line.
   (`ChangeProductionMethodMenuItem.Execute`), which does work on a planned building.
 - **Seen in the game** (Britain, a Tier 1 Arts Academy queued): the planned row is in the line, the line's "£" switched the built Tier 0
   academy and left the planned one.
-- **The one way left, proposed by Claude, not built and not ruled:** remember the click and apply it when the plant opens — the action
+- **The one way left, proposed by Claude and refused:** remember the click and apply it when the plant opens — the action
   that found a planned building leaves a mark on its state, and vanilla's `on_building_built` (fired once per finished building, no
   pulse) runs the line's action for that building and clears the mark. It costs nothing per tick, but it is a deferred order: the planned
   row shows no change until the plant is built, which is against §10.180's "the controls act on a click only". Without it a planned
@@ -8677,3 +8681,6 @@ In "all buildings" a button acts on every unlocked line.
   prediction on more than these two groups; later dates; other languages.
 
 **Deployed** as `1.2.1.d2` again (the same book, "built 2026-12-30 21:51"), the game not running: 397 files, equal by hash.
+⚠ That build's method tooltips still said "a planned one included", written before the probes and not taken back: false. Corrected,
+rebuilt ("built 2026-12-30 22:14"), the toolbar's "Latest" and a line's "£" tooltips read in the game and a line's "E" pressed once more,
+and deployed again the same evening: 397 files, equal by hash.

@@ -31996,7 +31996,7 @@ game's own panel shows it.
 
 **What it does NOT say.**
 - That no way exists to set a planned building's methods: an `on_building_built` hook could apply a remembered order when the plant is
-  finished (proposed in §10.180.2, not built, not ruled).
+  finished (proposed in §10.180.2 and refused by the user the same day: effects on planned buildings are abandoned).
 - That the estimate agrees with the engine's prediction in general: two groups were compared, one country, one date. It still leaves out
   throughput bonuses and the effect of the switch on prices.
 - Anything about the economy, a later date, the development view's buttons, or a language other than English.

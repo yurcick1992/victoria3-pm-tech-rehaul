@@ -483,28 +483,32 @@ ${['2', '3', '4', '5'].map(n => `		every_scope_state = { limit = { has_variable 
 
 // ---------------------------------------------------------------- the texts
 // English in every language until the localization pass (ROADMAP "The localization pass").
-const TEXT = {
+// a planned building (no finished level) is out of reach of every button (F383) and stays so by ruling (BALANCE_FRAMEWORK 10.180.2)
+const NOT_PLANNED = '\\n\\nA building with no finished level yet is not switched: set its methods on its own row.';
+const TEXT0 = {
   PMR_MC_LABEL: 'Methods',
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
   PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
-  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Methods whose worth is not their goods (railways, ports, power for the city) and buildings that make no goods are left alone.',
-  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the latest method it can use in every group: main method, extra outputs and automation.',
-  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches to the most labour-saving methods it can use.',
-  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its labour-saving methods off.',
-  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
-  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building, a planned one included, switches its secondary lines off.',
+  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods estimated to earn most at its state\'s current prices and wages.\\n\\nAn estimate: it leaves out throughput bonuses and what the switch itself does to prices. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Methods whose worth is not their goods (railways, ports, power for the city) and buildings that make no goods are left alone.',
+  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
+  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the most labour-saving methods it can use.',
+  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its labour-saving methods off.',
+  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
+  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its secondary lines off.',
   PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row leave a locked line as it is.',
   PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
-  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line, a planned one included, switches to the methods estimated to earn most at its state\'s current prices and wages: what it makes, what it buys and whom it employs. An estimate: it leaves out throughput bonuses and what the switch itself does to prices.',
-  PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line, a planned one included, switches to the latest method it can use in every group.',
+  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods estimated to earn most at its state\'s current prices and wages: what it makes, what it buys and whom it employs. An estimate: it leaves out throughput bonuses and what the switch itself does to prices.',
+  PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
   PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
   PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',
   PMR_MC_TT_LOCK: '#header Lock#!\\nA locked line is left as it is by the buttons above the list. Its own buttons still work.',
   PMR_MC_TT_BUILD: '#header Build#!\\nBuild or expand the newest plant of this line that you have the technology for.',
   PMR_MC_TT_NOTHING: 'Nothing of this kind to switch on this line.',
 };
+
+const TEXT = Object.fromEntries(Object.entries(TEXT0).map(([k, v]) => [k, /^PMR_MC_TT_(PROFIT|LATEST|AUTO|SEC)/.test(k) ? v + NOT_PLANNED : v]));
 
 // ONE TAG PER BUILDING KEY: `<key>_pmr_mc` is the id of its line. A row of the list reads it with
 // Localize(Concatenate(BuildingType.GetKey, '_pmr_mc')) to tell whether it belongs under the line's header.
