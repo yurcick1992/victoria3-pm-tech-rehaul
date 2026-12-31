@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` refused: effects on planned buildings abandoned (the user, 2026-12-30); .3 (2026-12-31, after F384): "profit" prices a method at the prices after its own switch (the game's price rule on the state's and the market's supply and demand, local goods on the state's alone), one pass from the top with the choices remembered, a margin only against really tiny gains (1% of the building's weekly profit), no group left alone for making a local good, a local model first (`tools/profit_button_model.mjs`); built, the model and the game agreeing in 740 of 741 decisions, pressed in the game and deployed (F385) | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` refused: effects on planned buildings abandoned (the user, 2026-12-30); .3 (2026-12-31, after F384): "profit" prices a method at the prices after its own switch (the game's price rule on the state's and the market's supply and demand, local goods on the state's alone), one pass from the top with the choices remembered, a margin only against really tiny gains (1% of the building's weekly profit), no group left alone for making a local good, a local model first (`tools/profit_button_model.mjs`), every method valued with all its jobs filled at today's wage, no labour shortage and no wage change counted (item 7, the same evening); built, the model and the game agreeing in 740 of 741 decisions, pressed in the game and deployed (F385) | here |
 
 ---
 
@@ -8721,13 +8721,12 @@ tiny changes. +5% isn't tiny."*
 - **What a method is worth:** the building's weekly profit WITH it — every good the building makes or buys (all its groups) at the
   state's price after the switch, less its wage bill (§10.180.2's wage). Not the group's own goods alone: a larger market lowers the
   price of every service the centre sells.
-- **The building's size** is level × occupancy × throughput, the throughput read off the building's `earnings` (earnings × heads ÷ 52
+- **The building's size** is level × throughput with every job filled (item 7; level × occupancy × throughput as first built), the
+  throughput read off the building's `earnings` (earnings × heads ÷ 52
   over one level's value added at the state's prices; within 1.2% of the save's on the mean). The building's own throughput modifier
   alone is 13% off (state, country and company bonuses are elsewhere).
-- **Its staff** (Claude's, not ruled): a method with fewer jobs fills a building that is short of hands (occupancy × old jobs ÷ new
-  jobs, at most 1: what the game does the day after, on 172 logged buildings); one with more jobs is taken as filled up to the
-  building's present occupancy. In the campaign the added jobs were 97% filled five months on. The day after the press they are
-  empty, so output dips first (below).
+- **Its staff: ruled the same day, item 7 below.** (First built as Claude's own rule: a method with fewer jobs fills a building that is
+  short of hands, one with more jobs is filled up to the building's present occupancy. Replaced.)
 - **The margin** (Claude's figure): a switch needs a gain above 1% of the building's weekly profit as the game reports it, and above
   £1. In the model on the USA: at 0 the pass switches 109 buildings and 30 end more than 1% lower (gain +£17.2K a week); at 1%, 100
   and 26 (+£20.3K); at 3%, 73 and 7 (+£26.1K); at 5%, 61 and 4 (+£24.3K). So a higher margin costs nothing here; 1% is the figure
@@ -8752,8 +8751,8 @@ the game: the "Profit" button above the list in the all-buildings view (Russia, 
 
 **Known and open** (the user's call):
 - **The day after a press GDP dips** where the pass adds jobs: Russia's display fell 3.2% the next day (the model: 3.1%) and stood
-  0.8% above the not-pressed campaign by the end of May; the USA 1.4% and +1.0%. The tooltip says so. Taking "the staff stays" for
-  job-adding methods would end the dip and also most switches that turn automation off.
+  0.8% above the not-pressed campaign by the end of May; the USA 1.4% and +1.0%. The tooltip says so. Settled by item 7 below: the
+  end state counts, the dip is accepted.
 - **One pass leaves small losers:** a building decided early can end lower once later lines move its prices (the USA: 26 of 100
   switched buildings end more than 1% lower in the model, the largest £1,713 of £22,723 a week; a second press would ask them again).
 - The six lines that start locked, the social choices open to "profit" and the wage fallback are as §10.180.2 left them.
@@ -8761,3 +8760,27 @@ the game: the "Profit" button above the list in the all-buildings view (Russia, 
 **Deployed** as `1.2.1.d2` again (the same book, "built 2026-12-31 16:44"; every linter and the preflight pass), the game not running.
 Its scripts, scripted GUIs and interface file are byte for byte the ones pressed; the tooltip's sentence on the dip was added after
 the last look in the game and has not been read there.
+
+**7. The staff a method is valued with: every job filled, at today's wage (the user, 2026-12-31, the same evening).** Asked whether
+job-adding methods should be priced with the staff the building has, the user: *"The changes to workforce composition or headcount
+should take into account the end-state workforce composition (assuming full employment) in determining profit delta. It should not
+take into account possible wage changes or labour shortages."*
+- **Built:** every method of a group, the active one included, is valued with ALL ITS JOBS FILLED: the building's size is level ×
+  throughput, its wage bill the method's jobs at the wage read today. The building's present occupancy is no longer read by "profit";
+  the rule that a method with fewer jobs fills an under-staffed building is gone (it counted a labour shortage). Claude's reading of
+  one point the words leave open: the switch's supply and demand are the difference between the two methods both fully staffed, not
+  against the building's present staff.
+- **In the model** (settled staff on the truth side, weekly pounds on the switched buildings; the goods producers' value added): the
+  USA +22,873 and −0.2% (98 buildings; the earlier rule +20,281); Russia +3,157 and +0.5% (120); Britain +49,723 and +0.5% (70);
+  Belgium +346,718 and +9.8% (19; the earlier rule +155,924 on 15). Belgium moves most because its buildings are the least staffed
+  (urban centres at 0.68–0.71 of their jobs).
+- **In the game** (F385's addendum): the game's press of the changed script takes the model's decision in 740 of 741 groups again;
+  the USA reads £182.8M on 9 June (not pressed £182.2M on 3 June); **Belgium, pressed with the real button, £112.1M the day after
+  (from £100.5M; the model +12.4%) and £106.7M on 31 May, against £101.9M on 18 May and £103.3M on 30 July not pressed**; the 19
+  buildings the button switched in Belgium are the 19 the model switches.
+- **What the ruling accepts, said so that it is not rediscovered as a defect:** in a building that cannot fill its jobs a method
+  that adds jobs is still valued as if it could; and the day after a press output dips where jobs were added, until they are filled
+  (the tooltip says both).
+
+**Deployed** as `1.2.1.d2` once more ("built 2026-12-31 17:42"; every linter and the preflight pass), the game not running: its
+method scripts, scripted GUIs, interface file and English texts are byte for byte the ones pressed in the game under item 7.

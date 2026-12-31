@@ -86,10 +86,10 @@ function ladder(b, g, to, ind) {
 // BALANCE_FRAMEWORK 10.180.3 (the user, 2026-12-31), F385. The same arithmetic as tools/profit_button_model.mjs, which plays it on logged
 // game data: change the two together.
 // A method is worth THE BUILDING'S WEEKLY PROFIT WITH IT AT THE PRICES AFTER THE SWITCH:
-//   the building's size   level x occupancy x throughput, the throughput read off its earnings (earnings x heads / 52 over the value added of
+//   the building's size   level x throughput (every job filled), the throughput read off its earnings (earnings x heads / 52 over the value added of
 //                         one level at the state's prices; the building's own throughput modifier where that cannot be read)
-//   its staff             a method with fewer jobs fills a building that is short of hands (occupancy x old jobs / new jobs, at most 1); one
-//                         with more jobs is taken as filled to the building's present occupancy
+//   its staff             every method, the active one too, with ALL ITS JOBS FILLED (the user, 2026-12-31: the end-state workforce,
+//                         assuming full employment; neither a labour shortage nor a change of wages is counted), at today's wage
 //   each good it makes or buys   the state's price after: the state's production and consumption (yesterday's figures: script cannot see
 //                         a switch made this click, MODDING_NOTES) plus what this press has already switched, plus this switch, through the
 //                         game's own formula - 0.75 x (buy - sell) / min(buy, sell), clamped to +-0.75, a mix of the market's and the
@@ -131,7 +131,7 @@ ${T(1)}${setL('pmr_hh', num(h0))} ${setL('pmr_wh', num(w0))}
 ${T_B.map(g => `${T(1)}${setL(`pmr_o_${g}`, num(o0[g] || 0))} ${setL(`pmr_i_${g}`, num(i0[g] || 0))}`).join('\n')}
 ${ifs.join('\n')}
 ${T(1)}${setL('pmr_lv', `b:${b}.level`)}
-${T(1)}${setL('pmr_occ', `{ value = b:${b}.occupancy min = 0.01 }`)}
+${T(1)}${setL('pmr_occ', '1')}
 ${T(1)}# the value added of one level at the state's prices, and its turnover at base prices
 ${T(1)}set_local_variable = { name = pmr_va value = { value = 0
 ${T_B.map(g => `${T(2)}add = { value = local_var:pmr_o_${g} subtract = local_var:pmr_i_${g} ${priced(g)} }`).join('\n')}
@@ -271,7 +271,6 @@ function profit(b, g, ind, log) {
     const f = F[i];
     o.push(`${T(ind)}if = { limit = { ${avail(b, m)} }`);
     o.push(`${T(ind + 1)}${setL('pmr_h1', `{ value = local_var:pmr_hh subtract = local_var:pmr_ah add = ${num(f.h)} }`)} ${setL('pmr_w1m', `{ value = local_var:pmr_wh subtract = local_var:pmr_aw add = ${num(f.w)} }`)} ${setL('pmr_occ1', 'local_var:pmr_occ')}`);
-    o.push(`${T(ind + 1)}if = { limit = { local_var:pmr_h1 < local_var:pmr_hh local_var:pmr_h1 > 0 } ${setL('pmr_occ1', '{ value = local_var:pmr_occ multiply = local_var:pmr_hh divide = local_var:pmr_h1 max = 1 }')} }`);
     o.push(`${T(ind + 1)}${setL('pmr_sc1', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ1 multiply = local_var:pmr_thr }')} ${setL('pmr_sc', '0')}`);
     o.push(`${T(ind + 1)}${call(m, f)}`);
     o.push(`${T(ind + 1)}change_local_variable = { name = pmr_sc subtract = { value = local_var:pmr_w multiply = local_var:pmr_w1m divide = 52 multiply = local_var:pmr_lv multiply = local_var:pmr_occ1 } }`);
@@ -548,7 +547,7 @@ const TEXT0 = {
   PMR_MC_LABEL: 'Methods',
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
   PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
-  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made (lines from the top, one pass).\\n\\nAn estimate: a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Methods whose worth is not their goods (railways, ports, power for the city) and buildings that make no goods are left alone.',
+  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made (lines from the top, one pass).\\n\\nAn estimate: every method is valued with all its jobs filled at today\'s wages (a shortage of labour is not counted), a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Methods whose worth is not their goods (railways, ports, power for the city) and buildings that make no goods are left alone.',
   PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
   PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the most labour-saving methods it can use.',
   PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its labour-saving methods off.',
@@ -558,7 +557,7 @@ const TEXT0 = {
   PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
-  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled.',
+  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. Every method is valued with all its jobs filled at today\'s wages. A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled.',
   PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
   PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
   PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',

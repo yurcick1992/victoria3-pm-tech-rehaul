@@ -1080,7 +1080,8 @@ stale output except under `common/history`, which an emitter writing there must 
   it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is our own estimate, never the
   engine's prediction; it runs only in a building that makes goods, on groups of goods and jobs only, a social choice of that kind included
   (the arts academy's patronage). **Since 2026-12-31 (§10.180.3, F385) it prices a method at the prices AFTER its switch:** the building's
-  weekly profit with the method (size = level × occupancy × throughput, the throughput read off `earnings`; every good it makes or buys at
+  weekly profit with the method (every job of the method filled, at today's wage: size = level × throughput, the throughput read off
+  `earnings`; a labour shortage is not counted, by ruling; every good it makes or buys at
   the state's price once the switch is in the state's and the market's supply and demand, by the game's own price rule; less its wage
   bill), one pass over the lines from the top with each switch remembered (state variables `pmr_ds_<good>` / `pmr_db_<good>`, local
   variables `pmr_ms_<good>` / `pmr_mb_<good>`, removed by `pmr_mc_px_clean` at the end of the click), a gain under 1% of the building's

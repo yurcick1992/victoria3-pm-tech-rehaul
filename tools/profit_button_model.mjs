@@ -147,11 +147,12 @@ const byKey = new Map(B.map(b => [b.key, b]));
 // ---------------------------------------------------------------- THE TRUTH SIDE
 // a building's weekly flows under a set of methods. The staff stays: a method with fewer jobs fills a building that was short of hands;
 // one with more jobs starts under-staffed (instant: the day after, checked on 172 logged buildings) and is taken to fill up to the
-// building's present occupancy (steady).
-function flows(b, methods, instant) {
+// building's present occupancy (steady). full: every job of the methods filled, the end state the button's rule assumes (the user,
+// 2026-12-31: "assuming full employment", no labour shortage counted).
+function flows(b, methods, instant, full) {
   const r = recipe(methods); const occ0 = b.staffing / b.levels;
   const shrink = Math.min(1, occ0 * b.r.heads / (r.heads || 1));
-  const occ1 = r.heads < b.r.heads ? shrink : (instant ? shrink : occ0);
+  const occ1 = full ? 1 : r.heads < b.r.heads ? shrink : (instant ? shrink : occ0);
   const f = occ0 > 0 ? occ1 / occ0 : 1; const out = {}, inp = {};
   for (const [g, q] of Object.entries(r.o)) out[g] = q * b.sc * f * (b.calO[g] ?? (q > 0 ? b.calAvg : 1));
   for (const [g, q] of Object.entries(r.i)) inp[g] = q * b.sc * f * (b.calI[g] ?? 1);
@@ -159,11 +160,14 @@ function flows(b, methods, instant) {
 }
 const withSwitch = (b, methods) => { const now = [...b.pms]; for (const m of methods) { const g = b.gm[m]; const i = now.findIndex(x => b.gm[x] === g); if (i >= 0) now[i] = m; } return now; };
 // a choice (key -> methods) into supply and demand deltas, prices and each building's weekly sales, cost, wages
-function evaluate(px, choice, instant) {
+// fullKeys: the buildings taken with every job filled, whatever their methods (so that a choice is compared with the same buildings
+// fully staffed on their old methods)
+function evaluate(px, choice, instant, fullKeys) {
   const dS = {}, dB = {}, mS = {}, mB = {}; const F = new Map();
   for (const b of B) {
-    const now = choice.get(b.key) || b.pms; const f1 = flows(b, now, instant); F.set(b.key, f1);
-    if (now === b.pms) continue; const f0 = flows(b, b.pms, false);
+    const full = !!fullKeys && fullKeys.has(b.key);
+    const now = choice.get(b.key) || b.pms; const f1 = flows(b, now, instant, full); F.set(b.key, f1);
+    if (now === b.pms && !full) continue; const f0 = flows(b, b.pms, false);
     for (const g of new Set([...Object.keys(f0.out), ...Object.keys(f1.out)])) { const d = (f1.out[g] || 0) - (f0.out[g] || 0); (dS[b.state] ||= {})[g] = (dS[b.state][g] || 0) + d; mS[g] = (mS[g] || 0) + d; }
     for (const g of new Set([...Object.keys(f0.inp), ...Object.keys(f1.inp)])) { const d = (f1.inp[g] || 0) - (f0.inp[g] || 0); (dB[b.state] ||= {})[g] = (dB[b.state][g] || 0) + d; mB[g] = (mB[g] || 0) + d; }
   }
@@ -233,7 +237,9 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
       let thr = 1 + x.thrMod;
       if (x.earn > 0 && va > 0 && va > 0.05 * gross && r0.heads > 0) thr = Math.max(0.5, Math.min(4, x.earn * r0.heads / 52 / va));
       b.thrE = thr;
-      let occ = Math.max(0.01, x.occ);
+      // THE STAFF (the user, 2026-12-31): every method, the active one too, is valued with all its jobs filled, at today's wage;
+      // neither a labour shortage nor a change of wages is counted
+      const occ = 1;
       for (const g of groups) {
         const cur = now.find(m => b.gm[m] === g.g); if (!cur) continue;
         const cands = g.pms.filter(m => m === cur || available(b, m, now));
@@ -249,7 +255,7 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
             return { s: s - w * wh / 52 + (m === cur ? 0.01 : 0), d: null };
           }
           // the whole building at the prices after the switch: its occupancy, every good it makes or buys, its wage bill
-          const occM = r.heads < rc.heads && r.heads > 0 ? Math.min(1, occ * rc.heads / r.heads) : occ;
+          const occM = 1;
           const sc0 = x.level * occ * thr, sc1 = x.level * occM * thr; let s = 0; const d = {};
           for (const gd of new Set([...Object.keys(rc.o), ...Object.keys(rc.i), ...Object.keys(r.o), ...Object.keys(r.i)])) {
             const ds = (r.o[gd] || 0) * sc1 - (rc.o[gd] || 0) * sc0, db = (r.i[gd] || 0) * sc1 - (rc.i[gd] || 0) * sc0;
@@ -267,7 +273,7 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
         if (bestM !== cur) {
           log.push({ key: b.key, group: g.g, from: cur, to: bestM, gain: best.s - sc[cur].s });
           now = now.map(k => (k === cur ? bestM : k));
-          if (best.d) { for (const [gd, [ds, db]] of Object.entries(best.d)) { (DS[st] ||= {})[gd] = (DS[st][gd] || 0) + ds; (DB[st] ||= {})[gd] = (DB[st][gd] || 0) + db; MS[gd] = (MS[gd] || 0) + ds; MB[gd] = (MB[gd] || 0) + db; } occ = best.occM; }
+          if (best.d) { for (const [gd, [ds, db]] of Object.entries(best.d)) { (DS[st] ||= {})[gd] = (DS[st][gd] || 0) + ds; (DB[st] ||= {})[gd] = (DB[st][gd] || 0) + db; MS[gd] = (MS[gd] || 0) + ds; MB[gd] = (MB[gd] || 0) + db; } }
         }
       }
       if (now.join() !== b.pms.join()) choice.set(b.key, now);
@@ -313,16 +319,17 @@ if (flag('check')) {
 }
 
 function outcome(name, choice) {
-  const base = evaluate(px, new Map(), false); const row = {};
-  for (const [h, instant] of [['day', true], ['steady', false]]) {
-    const ev = evaluate(px, choice, instant); let va = 0, pr = 0, vaS = 0, prS = 0, va0 = 0, pr0 = 0, vaS0 = 0, prS0 = 0; const byType = {};
+  const base0 = evaluate(px, new Map(), false); const row = {};
+  const keys = new Set(choice.keys()); const baseFull = evaluate(px, new Map(), false, keys);
+  for (const [h, instant] of [['day', true], ['steady', false], ['full', false]]) {
+    const ev = h === 'full' ? evaluate(px, choice, false, keys) : evaluate(px, choice, instant); const base = h === 'full' ? baseFull : base0; let va = 0, pr = 0, vaS = 0, prS = 0, va0 = 0, pr0 = 0, vaS0 = 0, prS0 = 0; const byType = {};
     ev.rows.forEach((r, i) => { const b0 = base.rows[i]; pr += r.profit; pr0 += b0.profit; if (r.b.sales > 0) { va += r.va; va0 += b0.va; }
       if (choice.has(r.b.key)) { vaS += r.va; prS += r.profit; vaS0 += b0.va; prS0 += b0.profit; const t = (byType[D.lineOf.get(r.b.type)] ||= { n: 0, dva: 0, dpr: 0 }); t.n++; t.dva += r.va - b0.va; t.dpr += r.profit - b0.profit; } });
     const each = ev.rows.map((r, i) => ({ key: r.b.key, d: r.profit - base.rows[i].profit, p0: base.rows[i].profit })).filter(x => choice.has(x.key)).sort((a, b) => a.d - b.d);
     row[h] = { dva: va - va0, dpr: pr - pr0, dvaS: vaS - vaS0, dprS: prS - prS0, prS0, va0, byType, each };
   }
   console.log(`\n-- ${name}: ${choice.size} buildings switched`);
-  console.log(`   switched buildings' weekly profit ${fmt(row.steady.prS0)} before;  a day later ${row.day.dprS >= 0 ? '+' : ''}${fmt(row.day.dprS, 0)};  settled staff ${row.steady.dprS >= 0 ? '+' : ''}${fmt(row.steady.dprS, 0)}`);
+  console.log(`   switched buildings' weekly profit ${fmt(row.steady.prS0)} before;  a day later ${row.day.dprS >= 0 ? '+' : ''}${fmt(row.day.dprS, 0)};  settled staff ${row.steady.dprS >= 0 ? '+' : ''}${fmt(row.steady.dprS, 0)};  every job filled, before and after ${row.full.dprS >= 0 ? '+' : ''}${fmt(row.full.dprS, 0)} (on ${fmt(row.full.prS0, 0)})`);
   console.log(`   the goods producers' value added a week (what the displayed GDP follows) ${fmt(row.steady.va0)} before;  a day later ${row.day.dva >= 0 ? '+' : ''}${fmt(row.day.dva, 0)} (${(100 * row.day.dva / row.steady.va0).toFixed(1)}%);  settled staff ${row.steady.dva >= 0 ? '+' : ''}${fmt(row.steady.dva, 0)} (${(100 * row.steady.dva / row.steady.va0).toFixed(1)}%)`);
   const ea = row.steady.each; const losers = ea.filter(x => x.d < -Math.max(1, 0.01 * Math.abs(x.p0)));
   console.log(`   switched buildings that end with less profit (settled staff, by more than 1%): ${losers.length} of ${ea.length}` + (losers.length ? '; the largest: ' + losers.slice(0, 4).map(x => `${x.key.replace('building_', '')} ${fmt(x.d, 0)} of ${fmt(x.p0, 0)}`).join(', ') : ''));
@@ -332,7 +339,7 @@ function outcome(name, choice) {
   return row;
 }
 
-console.log(`\n== THE BUTTON'S OUTCOME in the model (weekly pounds; "a day later": the staff stays; "settled staff": added jobs filled to the building's present occupancy)`);
+console.log(`\n== THE BUTTON'S OUTCOME in the model (weekly pounds; "a day later": the staff stays; "settled staff": added jobs filled to the building's present occupancy; "every job filled": the switched buildings fully staffed on the old and on the new methods, the end state the button's rule assumes)`);
 const old = button(px, bdLog, 'old'), neu = button(px, bdLog, 'new');
 if (C.labels.pressed_methods) {
   const pressed = readBD(C.labels.pressed_methods); const logged = new Map(); let same = 0, diff = 0; const ex = [];
