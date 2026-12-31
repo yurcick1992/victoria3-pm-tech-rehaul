@@ -406,6 +406,23 @@ What the second round of the buildings list (§10.180, `tools/emit_method_contro
   The console opens with the key under Escape; `research <technology key>` gives the player's country a technology at once (a method
   locked in 1836 becomes testable). Escape with no menu open closes the buildings panel; the search field keeps its text when the panel
   is reopened, so clear it before typing again. A button with `enabled = no` is drawn dimmer, visibly so beside enabled ones.
+- **Working on a saved campaign through computer use** (2026-12-31, F384; each point met in the game):
+  - Work on a COPY of the save (`claude_*.v3` in `save games`), back up `autosave*.v3` and `continue_game.json` first and put them back
+    after: the game's autosaves overwrite the user's ring while a campaign plays on. The Load list is ordered by the file's time, so
+    setting the copy's `LastWriteTime` to now puts it first. A save made under another mod NAME (1.2.0 against a debug build) shows a
+    "Missing Mods" warning with a confirmation: "Yes" loads it. Loading a 1903 campaign takes about 90 seconds.
+  - The console's `tag <TAG>` switches the played country at once ("Now Playing - …"); `save <name>` answers "Command available only
+    for developers", so a save goes through the menu. A debug-mode game writes saves as plain text (about 150 MB for 1903): readable
+    without rakaly.
+  - The menu button (top right) and the other buttons of the right edge ignore a single click from the computer-use tool and only show
+    their tooltip: move the mouse away, wait two seconds, then DOUBLE-click; and the menu opens only with the side panels closed (close
+    the buildings panel with its own ✕: Escape is taken by notification toasts first, and never opens the menu). An event popup
+    (a war, a technology) swallows the clicks meant for the menu: look before typing a save name.
+  - At speed 5 a 1903 campaign plays about five months in 45 seconds; `space` pauses. The GDP on the top bar can lag a method change
+    made while paused and catches up after a country switch or a day.
+  - After a mass method change made while paused the game recomputes the buildings' sales and costs at once (a save made that moment
+    holds the forecast: USA wood at the 25% floor), but `profit_after_reserves` stays last week's. Read such a save for WHICH methods
+    changed, and a save weeks later for what the change did.
 
 ### Clone-and-swap: some vanilla buildings carry fields our schema cannot model
 

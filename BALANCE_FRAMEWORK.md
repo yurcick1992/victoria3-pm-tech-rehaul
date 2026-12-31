@@ -8684,3 +8684,9 @@ switch a planned building at the click, the point is buildable again (ON_GAME_UP
 ⚠ That build's method tooltips still said "a planned one included", written before the probes and not taken back: false. Corrected,
 rebuilt ("built 2026-12-30 22:14"), the toolbar's "Latest" and a line's "£" tooltips read in the game and a line's "E" pressed once more,
 and deployed again the same evening: 397 files, equal by hash.
+
+**Found in play, not ruled (2026-12-31, F384).** In a large country the "profit" button lowers the profit of the buildings it
+switches: the estimate prices a method at today's prices and the switch moves them (an urban centre's services, every logging camp
+onto electric saw mills at once, an input in shortage). On the user's 1903 campaign the USA stands 8.9% of GDP under the same campaign
+not pressed after five months, and a second press takes most switches back. Four fixes are proposed in F384 and BACKLOG §F; none is
+ruled, and the deployed `1.2.1.d2` carries the button as it is.

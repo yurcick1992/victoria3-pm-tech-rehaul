@@ -1704,6 +1704,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 
 ### The savegame instrument
 
+- **`save_method_diff.mjs`** (2026-12-31, F384) — two saves of ONE campaign, building by building: which production methods differ and what
+  that did to each building's weekly value added and profit, by switch and by building type.
+  `node tools/testbed/save_method_diff.mjs --control <save> --pressed <save> --tag USA [--rows 30] [--mod <mod folder>]`. Takes plain-text
+  saves (a debug-mode game writes them as text; else `rakaly melt` first). ⚠ A save's sales, costs and profit are the last WEEK's: read
+  the changed save weeks after the change. ⚠ The sum over all buildings is not GDP (construction and government buy and sell nothing).
 - **`save_state_summary.mjs`** — one save → one gzipped summary JSON, the yearly per-country series of every batch. `--buildings` (2026-12-03,
   off by default and never in the harvest) adds `bld_rows` (every building: state, levels, staffing, salary rate, ledger, active methods, goods)
   and `state_wf` (each state's whole workforce), for per-state readings from a KEPT save (`ledger/automation_by_state.mjs`). Since v20 (2026-11-08)

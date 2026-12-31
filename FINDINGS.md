@@ -529,6 +529,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F381 | A company can hold one Industry Rights charter whatever the charter type's key: a second charter type of `type = industry` appears in the panel and is refused with "This Company already has other Industry Rights"; monopoly charters do stack over the tiers of one industry (up to 4 a company in a 1936 save of `1.2.d18`, three of them one company's fishing tiers) (2026-12-29; an interactive check on vanilla 1.15.3 + a test mod, and one save of `20261224_203141_g1153-1.2.d18-plus6`) | in force; closes "one charter type per tier" as a way to make a mandate cover every tier |
 | F382 | The method-control scripts work in the engine: `can_activate_production_method` respects technology but is FALSE for the method already active (it means "can switch to"); a state's price (`sg:<good>.state_goods_pricier`) and a building's `earnings` read as numbers in a script value; the six actions and the lock do what they say on Great Britain in 1836; the new interface files load without an error of ours (2026-12-29; three syntax probes of `uitest-mc1`, 1836 → 1836.6.1) | in force; the engine's own profit prediction and the look of the panel are not covered |
 | F383 | No script switches a planned building's methods: a building with no level is seen by `any_scope_building` and `exists = b:` and answered for by `can_activate_production_method`, but `activate_production_method` leaves it as it is, in the state's scope and the country's, with no error; the trigger `earnings` is productivity, not the wage (a mill at 0.99 occupancy reads 0.00), and the wage bill reads as productivity less `weekly_profit` (0.96–4.51 pounds a year per unit of wage weight over 19 British buildings, the measured wage 2.9); the buttons above the list act inside the view (22 of 22 rural groups switched, 11 of 11 urban ones left); the game's method tooltip predicts £0 for a switch that only changes the staff (2026-12-30; three syntax probes, n = 1 each, and one look in the game) | MEASURED (engine behaviour); §10.180.2 |
+| F384 | The "most profitable" button lowers the profit of the buildings it switches in a large country: on the user's 1903 campaign the USA's GDP on screen falls 18% the moment after the press and stands 8.9% under the same campaign not pressed five months later (£166.0M against £182.2M); urban centres switched to larger markets (value added −169,101 a week, profit −104,766) and logging camps switched to electric saw mills (−136,111, −113,770) carry it, the other switched buildings come out about level; a second press five months later takes 75 of 136 switches straight back. The likeliest reading: the estimate prices a method at today's prices, and the switch moves them (a local good the building itself supplies; every building of the country at once; an input in shortage) (2026-12-31; a look in the game, n = 1 per country; Russia and Britain against weak controls) | MEASURED for the USA, the mechanism proposed; four fixes proposed, none ruled (BACKLOG §F) |
 
 ---
 
@@ -32000,3 +32001,102 @@ game's own panel shows it.
 - That the estimate agrees with the engine's prediction in general: two groups were compared, one country, one date. It still leaves out
   throughput bonuses and the effect of the switch on prices.
 - Anything about the economy, a later date, the development view's buttons, or a language other than English.
+
+---
+
+## F384 — THE "MOST PROFITABLE" BUTTON LOWERS THE PROFIT OF THE BUILDINGS IT SWITCHES IN A LARGE COUNTRY: IT PRICES EVERY METHOD AT TODAY'S PRICES, AND THE SWITCH ITSELF MOVES THEM (URBAN CENTRES' MARKETS AND LOGGING CAMPS CARRY THE USA'S 9% GDP LOSS) (2026-12-31; a look in the game on the user's campaign, n = 1 per country; folder `20261231_manual_profit_button_belgium1903`)
+
+**The question.** The user, continuing a Belgium campaign in 1903 and switching to large countries: pressing "Profit" above the buildings
+list (§10.180) drops the country's GDP by 10–30%, and "I suspect that profit calculations are wrong in some way". Asked for: load the
+campaign, switch countries, press, and find from saves before and after which methods lose profit and value added.
+
+**The arm.** Not a harness session and not an observer run: the user's own campaign save of 5 January 1903 (begun on mod 1.2.0; a copy
+of it), loaded in the deployed debug build of the book `1.2.1.d2` (built 2026-12-30 22:14), game 1.15.3, by Claude through computer use.
+The console's `tag <TAG>` switches the played country. One campaign, one date, no second seed: n = 1 for every figure below. Five legs
+from the same save, each played on at speed 5 by the country named, so that the AI does not touch that country's methods:
+
+| leg | played as | pressed | saved |
+|---|---|---|---|
+| press | USA | "Profit", all buildings, for the USA, Russia and Britain, paused, 5 January | the moment after; then 4 June 1903 |
+| second press | USA | "Profit" again on 4 June, paused | the moment after |
+| no press | USA | nothing | 3 June 1903 |
+| Russia | Russia | "Profit" for Russia, 5 January | 29 May 1903 |
+| Britain | Britain | "Profit" for Britain, 5 January | 11 May 1903 |
+
+Read with `tools/testbed/save_method_diff.mjs` (new): the saves' own weekly figures per building, pressed against not pressed.
+
+**What was measured.**
+
+1. **The GDP on screen.**
+
+   | country | before | the moment after the press, paused | months later, pressed | the same date, not pressed |
+   |---|---|---|---|---|
+   | USA | £180.9M | £147.6M (−18%) | £166.0M (4 June) | £182.2M (3 June): **the press costs 8.9%** |
+   | Russia | £93.3M | not read | £90.0M (29 May) | £91.4M (under the AI, the save's last sample, 24 April) |
+   | Britain | £229.5M | not read | £225.5M (11 May) | £231.6M (under the AI, the last sample, 10 April) |
+
+   The USA's standard of living reads 14.0 pressed against 13.5 not pressed, and its weekly balance +£18.8K against +£51.7K.
+
+2. **The USA, building by building** (4 June pressed against 3 June not pressed; 730 buildings, 177 on other methods). The switched
+   buildings' value added falls by £293,050 a week (1,573,617 → 1,280,567), £15.2M a year against the £16.2M the displayed GDP loses;
+   their profit falls by £210,155 a week (990,645 → 780,490). **Two building types carry it:**
+
+   | type | switched | value added a week | profit a week | what the button did |
+   |---|---|---|---|---|
+   | urban centres | 40 of 44 | 419,858 → 250,757 (−169,101) | 145,591 → 40,825 (−104,766) | market stalls → market squares in 9 centres and → covered markets in 9 (the 5 and the 8 that changed nothing else: profit −62,985 and −37,420); public transport switched on in 25 |
+   | logging camps | 22 of 22 | 329,701 → 193,590 (−136,111) | 230,273 → 116,503 (−113,770) | saw mills → electric saw mills in 19 camps, steam donkeys on in 8 |
+   | every other switched building | — | about +12,000 | about +8,000 | gains: steel automation off (+16,651), plantations' rail transport off (+7,834), power plants (+5,014); losses: refrigerated rail cars in fishing (−9,596), dynamite in iron mines (−9,472) |
+
+   - *Urban centres' accounts:* services made 17,418 → 22,133 a week (+27%); sales 448,177 → 385,104; goods bought 28,320 → 134,348
+     (glass 1,057 a week at 175% of its base price, the cap; steel 256; wood 545).
+   - *Logging camps' accounts:* wood made 13,416 → 22,831 a week (+70%); sales 469,219 → 554,291; goods bought 139,518 → 360,701
+     (electricity 1,863 a week where the whole country made 361; tools 2,367 → 4,293 at 142–148% of base).
+3. **Russia** (29 May pressed against 3 June under the AI; a weak control): the switched buildings' profit RISES by £37,173 a week
+   (372,588 → 409,761) and their value added falls by 14,144. Urban centres lose again (16 of 42 switched: value added −52,139 of
+   128,930, profit −17,100 of 36,930), logging −8,461; automation switched off in tooling, steel and paper mills gains.
+4. **Britain** (11 May pressed against 3 June under the AI; a weak control): the switched buildings' profit falls by £119,191 a week
+   (1,649,960 → 1,530,769), value added by 243,801. Largest: automation switched ON in steel mills (−34,459 and −29,242), patent stills
+   on (−34,443; the country's liquor 1,763 → 5,445 a week), luxury clothes off (−16,132), automation on in tooling (−9,890, −9,492),
+   refrigerated rail cars (−9,844). Urban centres: value added −80,830, profit −327.
+5. **The second press undoes the first.** On 4 June, five months after the first press, the same button makes 136 switches in the USA:
+   75 straight back to the January method (16 camps off electric saw mills, 14 centres back to market stalls, 12 off public
+   transport), 21 on to a third method, 40 in groups the first press left alone.
+6. **The moment after the press** the game recomputes the buildings' sales at once, paused (the first press; after the second press
+   the saved figures did not move): USA wood at 25% of base (the floor) from 65%, electricity at 25% from 81%. That forecast is what
+   the −18% on screen shows; five months later wood is at 60% and the loss is half as large.
+
+**The likeliest reading** (consistent with every figure above; no perturbation separates its three parts). The estimate
+(`emit_method_controls.mjs`, `score`) is quantities × the state's current price, one building at a time. That is right for one small
+building and wrong where the switch moves the price it was costed at:
+
+1. **A good sold only inside the state, made mostly by the building itself.** An urban centre is its state's services market, and
+   demand for services barely grows with supply (F309 §8). New York: services 1,632 → 2,738 a week, the price about £24 → £10
+   (computed from the centre's sales with transportation at its base price: approximate). The estimate valued the extra services at £24.
+2. **Every building of the country switching at once.** One camp's electric saw mill would not move the price of wood; 19 of them add
+   70% to the country's wood. The same for liquor in Britain.
+3. **An input that is not there.** A price at the 175% cap means a shortage, and a shortage cuts output; the estimate reads only the
+   price. Where the state trades none of a good at all (`sg:<good>` does not exist) the estimate takes the BASE price: electricity in
+   a state with no power plant costs 30, not 52.5 with a shortage.
+
+The wage part (F383) is not what fails here: the two types that carry the loss lose through goods, and their wage bill falls.
+
+**Confidence.** The USA figures are measured on a clean pair (the same campaign, the same country played, five months, pressed and not
+pressed) and are large: the direction and the two types are firm, at n = 1. Russia's and Britain's comparisons are against the country
+under the AI at a date days to weeks apart: their small GDP differences are not established; their per-building rows are indicative.
+
+**What it does NOT say.**
+- That every choice of the button is wrong: outside urban centres and logging the USA's switched buildings come out about level, and
+  Russia's gain. It does not rank the smaller switches (fishing, mines, automation): single cases, n = 1.
+- How large the loss is in another campaign, year or country: one save, one date. The user's "10–30%" matches the figure the game
+  shows the moment after the press (−18% here), not the loss months later (−9%).
+- That the engine's own prediction would choose better: it is out of reach of scripts (§10.180), and was not compared.
+- Which of the three parts weighs most: they act together in the two types that carry the loss.
+
+**Proposals, none ruled** (BACKLOG §F):
+- (a) "Profit" leaves alone the groups whose methods differ in a local good they MAKE (services, transportation, electricity): the
+  urban centre's markets, public transport and street lighting, the power plant's main group.
+- (b) A method is never switched TO while it buys a good in shortage in its market, or a local good the state does not trade.
+- (c) A margin: a switch only where the estimated gain is a clear share of the building's sales (today any gain above £0.01 switches),
+  which also stops the back-and-forth of item 5.
+- (d) Pricing a switch at the price after the switch (the engine's price rule from buy and sell orders) would be the full answer; it
+  needs a probe of what a script can read and is the largest of the four.
