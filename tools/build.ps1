@@ -2130,6 +2130,7 @@ if ($LASTEXITCODE -ne 0) { throw "emit_bonus_text.mjs failed (exit $LASTEXITCODE
 # the one-button production method controls (config ui.method_controls, BALANCE_FRAMEWORK 10.180): scripts, scripted GUIs, texts and the toolbar on
 #   the buildings panel. Reads the methods and groups every emitter above wrote, so it runs after them. Absent -> nothing.
 if ($Release -and $cfg -and $cfg.ui -and $cfg.ui.method_controls_selftest) { throw "ui.method_controls_selftest is a probe switch (emit_method_controls.mjs): a release build cannot carry it." }
+if ($Release -and $cfg -and $cfg.ui -and $cfg.ui.method_controls_probe) { throw "ui.method_controls_probe is a probe switch (emit_method_controls.mjs): a release build cannot carry it." }
 & node (Join-Path $PSScriptRoot 'emit_method_controls.mjs') $modAbs $cfgPath
 if ($LASTEXITCODE -ne 0) { throw "emit_method_controls.mjs failed (exit $LASTEXITCODE) - the method buttons would call scripts that do not exist." }
 

@@ -529,7 +529,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F381 | A company can hold one Industry Rights charter whatever the charter type's key: a second charter type of `type = industry` appears in the panel and is refused with "This Company already has other Industry Rights"; monopoly charters do stack over the tiers of one industry (up to 4 a company in a 1936 save of `1.2.d18`, three of them one company's fishing tiers) (2026-12-29; an interactive check on vanilla 1.15.3 + a test mod, and one save of `20261224_203141_g1153-1.2.d18-plus6`) | in force; closes "one charter type per tier" as a way to make a mandate cover every tier |
 | F382 | The method-control scripts work in the engine: `can_activate_production_method` respects technology but is FALSE for the method already active (it means "can switch to"); a state's price (`sg:<good>.state_goods_pricier`) and a building's `earnings` read as numbers in a script value; the six actions and the lock do what they say on Great Britain in 1836; the new interface files load without an error of ours (2026-12-29; three syntax probes of `uitest-mc1`, 1836 → 1836.6.1) | in force; the engine's own profit prediction and the look of the panel are not covered |
 | F383 | No script switches a planned building's methods: a building with no level is seen by `any_scope_building` and `exists = b:` and answered for by `can_activate_production_method`, but `activate_production_method` leaves it as it is, in the state's scope and the country's, with no error; the trigger `earnings` is productivity, not the wage (a mill at 0.99 occupancy reads 0.00), and the wage bill reads as productivity less `weekly_profit` (0.96–4.51 pounds a year per unit of wage weight over 19 British buildings, the measured wage 2.9); the buttons above the list act inside the view (22 of 22 rural groups switched, 11 of 11 urban ones left); the game's method tooltip predicts £0 for a switch that only changes the staff (2026-12-30; three syntax probes, n = 1 each, and one look in the game) | MEASURED (engine behaviour); §10.180.2 |
-| F384 | The "most profitable" button lowers the profit of the buildings it switches in a large country: on the user's 1903 campaign the USA's GDP on screen falls 18% the moment after the press and stands 8.9% under the same campaign not pressed five months later (£166.0M against £182.2M); urban centres switched to larger markets (value added −169,101 a week, profit −104,766) and logging camps switched to electric saw mills (−136,111, −113,770) carry it, the other switched buildings come out about level; a second press five months later takes 75 of 136 switches straight back. The likeliest reading: the estimate prices a method at today's prices, and the switch moves them (a local good the building itself supplies; every building of the country at once; an input in shortage) (2026-12-31; a look in the game, n = 1 per country; Russia and Britain against weak controls) | MEASURED for the USA, the mechanism proposed; four fixes proposed, none ruled (BACKLOG §F) |
+| F384 | The "most profitable" button lowers the profit of the buildings it switches in a large country: on the user's 1903 campaign the USA's GDP on screen falls 18% the moment after the press and stands 8.9% under the same campaign not pressed five months later (£166.0M against £182.2M); urban centres switched to larger markets (value added −169,101 a week, profit −104,766) and logging camps switched to electric saw mills (−136,111, −113,770) carry it, the other switched buildings come out about level; a second press five months later takes 75 of 136 switches straight back. The likeliest reading: the estimate prices a method at today's prices, and the switch moves them (a local good the building itself supplies; every building of the country at once; an input in shortage) (2026-12-31; a look in the game, n = 1 per country; Russia and Britain against weak controls) | MEASURED for the USA, the mechanism proposed; ruled as §10.180.3 and fixed (F385) |
+| F385 | The "profit" button that prices a method at the prices after its switch: the game's price rule reads exactly from script-readable figures (0.75 × (buy − sell) ÷ min, a state's price a mix of the market's and its own by market access × price impact; mean error 0.000 on 2,004 state prices); script figures are yesterday's, so the price is computed, not read; a local model (`tools/profit_button_model.mjs`) reproduces the game a day after a press (state prices 0.008 of base off, GDP fall £33.8M against the display's £33.3M); the game's own press of the new script takes the model's decision in 740 of 741 groups; five months on the USA reads £184.1M pressed against £182.2M not pressed (the shipped button £166.0M), Russia £92.0M against £91.3M, Britain £227.7M against £228.1M; the day after a press GDP dips where jobs were added (Russia −3.2%); the engine walks a country's states in an order that changes from call to call (2026-12-31; two looks in the game on the user's campaign, n = 1 per country) | MEASURED (the rule, the model's fit, the script); the gain in the game n = 1 per country; §10.180.3 |
 
 ---
 
@@ -32100,3 +32101,122 @@ under the AI at a date days to weeks apart: their small GDP differences are not 
   which also stops the back-and-forth of item 5.
 - (d) Pricing a switch at the price after the switch (the engine's price rule from buy and sell orders) would be the full answer; it
   needs a probe of what a script can read and is the largest of the four.
+
+**Ruled the same day** as §10.180.3: (a) refused, (d) built with (c) as a 1% margin; the result is F385.
+
+---
+
+## F385 — THE "PROFIT" BUTTON THAT PRICES A METHOD AT THE PRICES AFTER ITS SWITCH: THE GAME'S PRICE RULE IS READ EXACTLY, A LOCAL MODEL REPRODUCES THE GAME A DAY AFTER A PRESS, THE GAME'S OWN PRESS OF THE NEW SCRIPT MATCHES THE MODEL IN 740 OF 741 DECISIONS, AND FIVE MONTHS ON THE USA STANDS 1.0% ABOVE THE SAME CAMPAIGN NOT PRESSED (THE SHIPPED BUTTON: 8.9% BELOW) (2026-12-31; two looks in the game on the user's campaign, n = 1 per country; folders `20261231_manual_price_probe_belgium1903`, `20261231_manual_new_profit_button_belgium1903`)
+
+**The claim.** The game sets a state's price by a short rule that a script can evaluate from figures it can read, so the "profit"
+button can price each method at the prices after its own switch (BALANCE_FRAMEWORK §10.180.3). A local model of that button
+(`tools/profit_button_model.mjs`) reproduces what the game shows a day after a press, and the script built from it takes the model's
+decisions in the game. On the user's 1903 campaign one press leaves the USA, Russia and Britain within about 1% of the same campaign
+not pressed, where the shipped button cost the USA 8.9%.
+
+**The arm.** Not a harness run and not economy data of a book of ours in the register's sense: computer use on a copy of the user's
+save `united belgian states_1903_01_05` (begun on mod 1.2.0), game 1.15.3. First look: the deployed `1.2.1.d2` (built 2026-12-30
+22:14) plus logging events. Second look: `mod_1.2.1.d2` rebuilt with the new "profit" scripts and the probe switch
+(`ui.method_controls_probe`); its scripts, scripted GUIs and interface file are byte for byte those of the build deployed afterwards
+("built 2026-12-31 16:44"). Scripts were run with the console's `event` command on a paused game; countries were played with the
+console's `tag`, so the AI did not touch their methods.
+
+**1. What a script reads, and the price rule** (first look; USA, 5 January 1903, 49 states × 54 goods):
+- In a state's scope `sg:<good>.state_goods_production`, `.state_goods_consumption`, `.state_goods_pricier`, `market_access` and
+  `modifier:state_market_access_price_impact` read as numbers; from the country `market.mg:<good>.market_goods_buy_orders`,
+  `.market_goods_sell_orders`, `.market_goods_pricier`. A state's production figure equals the sum of its buildings' outputs in the save.
+- `P(buy, sell) = 0.75 × clamp((buy − sell) ÷ min(buy, sell), −1, 1)`; a market's price is `P` of its orders; a state's price is
+  `k × market price + (1 − k) × P(state consumption, state production)`, `k = market access × the price-impact modifier` (0.85, 0.90
+  with a state trait); a local good is `P` of the state's two figures. On 2,004 state prices with a non-zero figure: mean error 0.000
+  of base, nine in ten under 0.001. Gold reads 0 always (fixed price).
+- **These figures are yesterday's.** After `activate_production_method` they do not move inside the effect, nor after it while the
+  game is paused; one game day later they hold the new methods (New York's services 1,688 → 2,776, its price −0.157 → −0.738 of base).
+  So a script cannot try a method and read the game's new price: it computes it.
+- A building's `level`, `occupancy`, `earnings`, `weekly_profit` and `modifier:building_throughput_add` read; the last is only part of
+  the throughput (the save's was 1.2–1.75 × it on 382 of 714 buildings). `earnings × heads ÷ 52` over one level's value added at the
+  state's prices gives the throughput within 1.2% on the mean (358 buildings; the modifier alone: 12.9%).
+
+**2. The model against the game a day after the shipped button's press** (first look; 175 buildings on other methods):
+
+| the American market | sell orders before | model | game | buy orders before | model | game | price, model | game |
+|---|---|---|---|---|---|---|---|---|
+| wood | 14,370 | 29,596 | 28,875 | 10,749 | 10,771 | 10,751 | −0.750 | −0.750 |
+| clothes | 6,822 | 13,156 | 13,136 | 5,860 | 5,860 | 5,871 | −0.750 | −0.750 |
+| paper | 4,878 | 3,686 | 3,686 | 7,147 | 7,147 | 7,148 | 0.704 | 0.704 |
+| services | 18,684 | 23,991 | 23,718 | 12,821 | 12,821 | 12,817 | −0.653 | −0.637 |
+| electricity | 363 | 512 | 509 | 353 | 3,041 | 2,951 | 0.750 | 0.750 |
+| steel | 11,921 | 10,181 | 10,181 | 13,152 | 13,489 | 13,475 | 0.244 | 0.242 |
+| glass | 3,473 | 3,474 | 3,474 | 6,956 | 8,041 | 8,016 | 0.750 | 0.750 |
+| tools | 8,122 | 8,075 | 8,075 | 12,154 | 14,475 | 14,252 | 0.594 | 0.573 |
+
+- State prices that moved: |model − game| 0.008 of base on the mean, median 0.001 (n = 1,184); doing nothing would be 0.206 off.
+- **The staff stays the day after a switch**: a method with more jobs starts under-staffed, one with fewer fills a building short of
+  hands — occupancy × old heads ÷ new heads, at most 1 (mean error 0.015 on 172 switched buildings; a rule by profession: 0.072). That
+  is why paper and steel output fall at once when automation is switched off (New York's paper mills 3,971 → 2,780).
+- The goods producers' value added in the model falls £649,589 a week (£33.8M a year); the game's GDP display fell £33.3M (180.9 → 147.6).
+- **Two weeks later the game has moved back** as buyers answer (clothes −0.750 → −0.425, liquor's buy orders 813 → 1,572): the model
+  stops at the day after, by ruling ("no tertiary effects").
+- The shipped button replayed in the model takes the logged press's methods in 355 of 358 buildings.
+
+**3. The new button in the model** (weekly pounds; "settled": added jobs filled up to the building's present occupancy):
+
+| country | buildings | the shipped button: switched, their profit, goods producers' value added | the new button: switched, their profit, value added, a day later |
+|---|---|---|---|
+| USA | 722 | 176 · −667,175 · −19.9% | 100 · +20,281 · −0.2% · −1.2% |
+| Russia | 890 | 192 · −122,139 · −7.8% | 119 · +4,296 · +0.6% · −3.1% |
+| Britain | 564 | 160 · −383,131 · −13.0% | 64 · +48,193 · +0.4% · −0.1% |
+| Belgium | 81 | 10 · +71,975 · +5.2% | 15 · +155,924 · +4.9% · +12.1% |
+
+- The button's own estimate holds: over the USA's 100 switched buildings it expected +£42,346 a week, the model's truth right after
+  each switch is +£40,561, and at the end of the pass +£20,281 (later switches move earlier buildings' prices; 26 end more than 1%
+  lower, the largest £1,713 of £22,723).
+- Twelve shuffled orders of the states: the USA +£15,722 to +£25,535, Russia +£2,919 to +£6,558, Britain +£42,095 to +£50,568,
+  Belgium +£146,851 to +£155,924.
+- In Belgium the pass takes both urban centres from covered markets back to market stalls (+£44,910 and +£69,223 a week): they
+  over-supply services. The shipped button would have done the opposite in the USA.
+
+**4. The script in the game** (second look):
+- **The game's press of the new script against the model**, the model replaying the game's order of states: the same decision in 740
+  of 741 groups (the one: a gain of 7.47 against a need of 7.60); scores within 0.3% on the mean (n = 1,803); the throughput estimate
+  within 0.1%. The press, with every score logged, took under a second.
+- **The engine walks a country's states in an order that changes from call to call** (the dump began New York, Virginia, Colorado; the
+  press's coal line Washington, Virginia, Mississippi; the first look's dump Utah, Arizona, New Mexico). The model compared in the
+  dump's order agrees in 730 of 741 groups.
+- A day after the new button's press the model's market figures match again (state prices 0.008 off on the mean, n = 1,078).
+- No state variable of the pass is left in the save made afterwards (0 of `pmr_ds_` / `pmr_db_`).
+
+**5. Five months on, the game** (GDP on the top bar; each pair one campaign, pressed once in January and not pressed; n = 1):
+
+| country | before | the day after the new press | months later, new button | not pressed | the shipped button (F384) |
+|---|---|---|---|---|---|
+| USA | £180.9M | £178.3M | £184.1M (3 June) | £182.2M (3 June) | £166.0M (4 June) |
+| Russia | £93.3M | £90.3M | £92.0M (29 May) | £91.3M (30 May) | £90.0M (29 May) |
+| Britain | £229.5M | not read | £227.7M (8 May) | £228.1M (8 May) | £225.5M (11 May) |
+
+- The USA building by building, 3 June pressed against 3 June not pressed (`save_method_diff.mjs`): 102 buildings on other methods;
+  their profit 439,522 → 477,597 a week (+38,074), their value added 638,671 → 686,736 (+48,065). The largest loss by switch is
+  −1,481 of 13,812 (a sugar plantation); eight urban centres with public trams off −1,345 of 11,384. The largest gains: steel
+  automation off +14,303, electric sewing machines +8,867, a logging camp's hardwood +5,943, paper automation off +5,489.
+  Under the shipped button the switched buildings' profit fell 210,155 (F384).
+- The USA was pressed through the script (a console event, every score logged); Russia and Britain with the real button above the
+  list, in the all-buildings view; a line's own "£" (Textile Mills) and the rural view's button were pressed once in Britain. The error log of the instance
+  with the three button presses holds no class the first look's log lacks.
+
+**The likeliest reading.** The shipped button lost money because a switch moves prices and it priced at today's; pricing at the price
+after the switch, with the earlier switches of the same press counted, removes the loss. What is left is small and of two kinds:
+the one pass (a building decided early is not asked again), and what the model leaves out on purpose (buyers' answer, shortage
+penalties, hiring).
+
+**Confidence.** High for the price rule, the day-after match and the script matching the model: thousands of logged figures. Low for
+the size of the gain in the game: one campaign, one date, one press per country, GDP read off the top bar (the USA's reading moved
+between £185.9M on 15 May and £184.1M on 31 May), a war event differing between Britain's two legs. The sign for the USA rests also on
+the building-by-building comparison.
+
+**What it does NOT say.**
+- That the button finds the best methods for the country: it maximises each building's own profit, one building at a time.
+- That a press never lowers GDP: the day after, output dips where jobs were added (Russia −3.2% on the display), and a gain or loss
+  of 1% after five months is inside what one campaign can show.
+- Anything about a method that buys a good in shortage beyond its capped price: the output penalty is not modelled, and Russia's pass
+  moves 11 logging camps onto electric saw mills (its logging line ends £6,880 a week lower in the model).
+- Anything for other dates, smaller countries, other books, or a second press. The load's ~2,900 "Failed to read key reference"
+  lines and the other classes of the error log are, as in F384, not judged.

@@ -16,6 +16,7 @@ if (args.includes('--company-pictograms')) ui.company_pictograms = true;
 if (opt('--bonus-lines')) ui.bonus_lines = opt('--bonus-lines');
 if (args.includes('--method-controls')) ui.method_controls = true;   // the one-button method controls (emit_method_controls.mjs, §10.180)
 if (opt('--method-controls-selftest')) ui.method_controls_selftest = opt('--method-controls-selftest');   // a probe switch: a country tag
+if (args.includes('--method-controls-probe')) ui.method_controls_probe = true;   // a probe switch: the probe of a loaded campaign
 if (!Object.keys(ui).length) throw new Error('no switch given');
 if (ui.bonus_lines && ui.bonus_lines !== 'industry') throw new Error(`--bonus-lines must be industry (got ${ui.bonus_lines})`);
 const cfg = JSON.parse(readFileSync(join(REPO, base), 'utf8'));

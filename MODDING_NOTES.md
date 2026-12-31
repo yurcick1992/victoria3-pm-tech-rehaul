@@ -709,6 +709,60 @@ A country's market is a scope (`market = { … }`) and a good in it is `mg:<good
 and completed the entry while Britain never did. No canon entry uses it. Check the first tick's `error.log` for a `market` / `mg:` scope
 error, and treat a bar that never moves in a market that plainly buys the good as the silent-zero shape (L6).
 
+### Prices, orders and a building's size as a script reads them (the probe of 2026-12-31, game 1.15.3, USA 1903)
+
+Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54 goods, four dates). Each point was read in the game.
+
+- **As script values**, in a state's scope: `sg:<good>.state_goods_production`, `.state_goods_consumption`, `.state_goods_pricier`
+  (price ÷ base − 1); `market_access`; `modifier:state_market_access_price_impact` (0.85 in 1903, 0.90 with a state trait). From a
+  country: `market.mg:<good>.market_goods_buy_orders`, `.market_goods_sell_orders`, `.market_goods_pricier`, `.market_goods_production`,
+  `.market_goods_consumption`. `sg:<good>` exists only where the state makes or buys the good: guard with `exists`.
+- **The price formula, exact on 2,646 state prices** (mean error 0.0009 of base, the rounding of the log):
+  `P(buy, sell) = 0.75 × clamp((buy − sell) ÷ min(buy, sell), −1, 1)` (`PRICE_RANGE`, `BUY_SELL_DIFF_AT_MAX_FACTOR`);
+  a market's price is `P` of its buy and sell orders; **a state's price is `k × market price + (1 − k) × P(state consumption, state
+  production)` with `k = market access × the price-impact modifier`**; a local good (services, transportation, electricity) is `P` of the
+  state's own two figures alone. Exceptions seen: gold (0 always), a good the state neither makes nor buys (its own part reads +0.75),
+  and one market price a few points off its orders (coffee).
+- **These figures are yesterday's.** After `activate_production_method` they do not move inside the same effect, nor after the effect
+  ends while the game is paused (the interface's forecast moves, the script values do not); one game day later they hold the new
+  methods' full output. So a script cannot switch a method, read the new price and switch back: it has to compute the price itself.
+- **A building's size**: `b:<type>.level`, `.occupancy`, `.earnings`, `.weekly_profit` read; `b:<type>.modifier:building_throughput_add`
+  reads too, but it is only the building's own part (economy of scale): the throughput in the save was 1.2–1.75 × (1 + that figure) on
+  382 of 714 buildings (state, country and company bonuses are elsewhere). The state's production figure equals the sum of its
+  buildings' outputs in the save. **The whole throughput reads off `earnings`:** `earnings × heads per level ÷ 52` is the value added
+  of one staffed level a week, so dividing it by one level's value added at the state's prices (recipe × `state_goods_pricier`) gives
+  the throughput within 1.2% on the mean (358 buildings; game and model agree to 0.1%).
+- **The day after a method switch the staff stays** (172 logged buildings, mean error 0.015): occupancy becomes
+  occupancy × old heads per level ÷ new heads per level, at most 1. A method with more jobs starts under-staffed and its output falls
+  at once (a paper mill with automation switched off: 3,500 → 5,000 heads, occupancy 1.00 → 0.70); one with fewer jobs fills a
+  building that was short of hands. In the 1903 campaign the added jobs were 97% filled five months later.
+- **`every_scope_state` walks a country's states in an order that changes from call to call** (three orders in three calls of one
+  session). A script whose result depends on the order (a pass that remembers what it did) is not reproducible state by state: log
+  the order when comparing it with a model.
+- **Scripted effects take arguments, as vanilla's do** (`$NAME$` in the body, `effect = { NAME = value }` at the call): the
+  substitution is textual and works in a variable's name and in a scope link (`local_var:pmr_o_$G$`, `sg:$G$`, `var:pmr_ds_$G$`).
+  A local variable set inside a scripted effect is read by its caller and by the next scripted effect called (one effect chain), and
+  `has_local_variable` guards a first-use initialisation. In a script value `min = x` is a floor and `max = x` a cap.
+
+### Running a script on a loaded campaign (2026-12-31)
+
+- The console has **no `run` and no `effect` command** (game 1.15.3: "Unknown command"). It has `event <id> [TAG]`, which runs an event
+  for the played country at once, and `script_docs`, which writes `effects.log`, `triggers.log`, `event_targets.log`, `modifiers.log`
+  and `on_actions.log` into `Documents\Paradox Interactive\Victoria 3\docs\` (a copy for game 1.15.3 is
+  `C:\claude-code\vic3_game_1.15.3\script_docs\`).
+- So a probe on a saved campaign is a COPY of the mod with one hidden country event per script (`hidden = yes`,
+  `immediate = { <scripted effect> = yes }`), `content_load.json` pointed at the copy, and `event <namespace>.<n>` typed in the console.
+- **Scripted effects reload while the game runs** (debug mode): overwrite the file, wait a few seconds, fire the event again. The event
+  file itself was not changed in the test, so write every event before the launch.
+- `debug.log` is buffered and its ring is short: a line can stay unwritten until more lines follow (fire one more logging event), and
+  five large dumps in a row pushed two of them out of the ring. Harvest after every second dump
+  (`node tools/testbed/harvest_px_log.mjs --case <folder>`).
+- For the method controls the events are written by the build itself: config `ui.method_controls_probe` (REPO_GUIDE,
+  `emit_method_controls.mjs`). The error log is started again at every load, so copy it before loading another save.
+- A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
+  "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
+  to a save's by what it holds (the model matches by buildings and levels).
+
 ## What script content costs the tick
 
 Measured on 1836→1841 observer runs by switching parts of the mod off and multiplying one part ×10 (FINDINGS F220; the fixes F221). The

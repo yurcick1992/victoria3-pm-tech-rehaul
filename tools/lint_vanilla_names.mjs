@@ -146,6 +146,14 @@ const tally = how => { resolvedBy[how] = (resolvedBy[how] || 0) + 1; };
 function note(tok, file, ln, kind) { (unknown[tok] ??= { n: 0, at: `${file}:${ln}`, kind }).n++; }
 
 const OURS = walk(MOD).filter(p => /(^|[\\/])(zzz_pm_rehaul[^\\/]*|01_pm_rehaul_defines)\.txt$/.test(p) && !/[\\/]localization[\\/]/.test(p));
+// THE ARGUMENTS OF OUR OWN SCRIPTED EFFECTS: an effect whose body holds $NAME$ is called as `effect = { NAME = value }` (vanilla's own
+// form, e.g. $CULTURE$). NAME is a name only inside a call of that effect: anywhere else it still has to resolve.
+const ARGS = new Map();
+for (const p of OURS.filter(p => /[\\/]common[\\/]scripted_effects[\\/]/.test(p))) {
+  const txt = read(p); let tree; try { tree = parse(txt); } catch { continue; }
+  const lines = txt.split(/\r?\n/); const tops = tree.filter(st => st.k !== undefined && st.v.b);
+  tops.forEach((st, i) => { const end = i + 1 < tops.length ? tops[i + 1].ln - 1 : lines.length; const names = new Set(); for (const m of lines.slice(st.ln - 1, end).join('\n').matchAll(/\$([A-Za-z_][A-Za-z_0-9]*)\$/g)) names.add(m[1]); if (names.size) ARGS.set(st.k, names); });
+}
 let nTok = 0;
 for (const p of OURS) {
   const r = rel(MOD, p); let tree;
@@ -154,7 +162,8 @@ for (const p of OURS) {
   const visit = (stmts, depth, parent) => { for (const st of stmts) {
     if (st.k !== undefined) {
       // A top-level key is our own definition, except where the file adds to a vanilla object (an on-action, a define namespace).
-      if (depth > 0 || GAMEKEYS.has(st.k)) { nTok++; if (isDefines && depth === 1) { if (!GAMEKEYS.has(`${parent}.${st.k}`) && !ENGINE.has(`AVCDefineRegistryHelper_${parent}${st.k}`)) note(`${parent}.${st.k}`, r, st.ln, 'define'); else tally('define'); } else check(st.k, r, st.ln); }
+      if (depth > 0 && ARGS.get(parent)?.has(st.k)) { nTok++; tally('argument'); }
+      else if (depth > 0 || GAMEKEYS.has(st.k)) { nTok++; if (isDefines && depth === 1) { if (!GAMEKEYS.has(`${parent}.${st.k}`) && !ENGINE.has(`AVCDefineRegistryHelper_${parent}${st.k}`)) note(`${parent}.${st.k}`, r, st.ln, 'define'); else tally('define'); } else check(st.k, r, st.ln); }
     }
     if (st.v.s !== undefined && !(isDefines && depth === 1)) { nTok++; check(st.v.s, r, st.v.ln); }
     if (st.v.w) { nTok++; check(st.v.w, r, st.v.ln); }

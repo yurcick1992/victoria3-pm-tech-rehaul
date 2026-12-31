@@ -686,7 +686,8 @@ All take `-Repo` / `-Game` / `-Config` where relevant and are run by `build.ps1`
   regions, building and ship types, technologies, on-actions, journal entries, triggers, effects, event targets, modifier types, icons)
   resolves against the game it is built for; an unresolved token prints with its first file and line, and the exit code is 1 unless it is
   in the reasoned ACCEPTED list. `node tools/lint_vanilla_names.mjs [--mod dir] [--game dir] [--exe exe] [--docs dir] [--all]` (`--game`
-  defaults to `$VIC3_GAME`). Status: standalone (2026-11-07) — passes on the 1.0 release build against 1.13.11, caught six planted
+  defaults to `$VIC3_GAME`). Since 2026-12-31 an ARGUMENT of one of our own scripted effects (`$NAME$` in its body, written
+  `effect = { NAME = value }` at the call, as the "profit" scripts do) resolves inside a call of that effect and nowhere else. Status: standalone (2026-11-07) — passes on the 1.0 release build against 1.13.11, caught six planted
   removals; wiring it into `build.ps1` / `preflight.ps1` is GAME_UPDATE_1_15.md U19. Traps: run it on a build made from the SAME game — the
   owned vanilla copies count as the mod's names, so a stale build's 1.13 copies hide a name 1.15 removed.
 
@@ -1076,14 +1077,39 @@ stale output except under `common/history`, which an emitter writing there must 
   "unlock all" leaves it locked. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
   on the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`, `pmr_mc_<action>_all_<view>`).
   A header shows while one of its buildings is in the panel's filtered list, the player's own or not. Every copy of a vanilla block asserts that it finds exactly one. ⚠ A method is "available" when
-  it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is an estimate at the state's
-  prices and the building's wage, never the engine's prediction; it runs only in a building that makes goods, on groups of goods and jobs
-  only, a social choice of that kind included (the arts academy's patronage). ⚠ The wage is NOT the trigger `earnings` (that is
+  it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is our own estimate, never the
+  engine's prediction; it runs only in a building that makes goods, on groups of goods and jobs only, a social choice of that kind included
+  (the arts academy's patronage). **Since 2026-12-31 (§10.180.3, F385) it prices a method at the prices AFTER its switch:** the building's
+  weekly profit with the method (size = level × occupancy × throughput, the throughput read off `earnings`; every good it makes or buys at
+  the state's price once the switch is in the state's and the market's supply and demand, by the game's own price rule; less its wage
+  bill), one pass over the lines from the top with each switch remembered (state variables `pmr_ds_<good>` / `pmr_db_<good>`, local
+  variables `pmr_ms_<good>` / `pmr_mb_<good>`, removed by `pmr_mc_px_clean` at the end of the click), a gain under 1% of the building's
+  weekly profit refused. The pieces are scripted effects with arguments (`pmr_mc_gt = { G = wood P = 20 O = 100 I = 0 }`: one good of one
+  candidate; `pmr_mc_pf`: the price formula; `pmr_mc_read_<building>`: what the building is under its active methods). The same
+  arithmetic is `tools/profit_button_model.mjs`: change the two together. ⚠ The wage is NOT the trigger `earnings` (that is
   productivity, F383): `pmr_mc_wage_<building>` reads it as (earnings × heads − 52 × weekly_profit ÷ (occupancy × level)) ÷ weighted heads
   of the active methods, and a building without a reading takes its line's average in the state, then in the country. ⚠ A planned building
   (level 0) is out of reach: `activate_production_method` does nothing to it (F383), so a building is "there" by `has_building`.
   `ui.method_controls_selftest: "GBR"` adds two one-shot on_actions that run the actions, queue a mill to ask the planned-building question
   again, and log `PMR_MC|…` lines: the probe of the script side (`schedules/g1153_uitest_mc1_probe.json`, `…_mc3c_probe.json`).
+  `ui.method_controls_probe: true` (`make_ui_config.mjs --method-controls-probe`; refused by `build.ps1 -Release`) adds THE PROBE OF A
+  LOADED CAMPAIGN: hidden events to fire from the console (`event pmr_px.1` … `.8` the prices under the labels a … h, `.11` … `.18` the
+  buildings and their active methods, `.21` "profit" on every unlocked line with every score and pick logged, `.22` the same press
+  unlogged). Used on a COPY of the build with `content_load.json` pointed at it (MODDING_NOTES "Running a script on a loaded campaign").
+- **`tools/lib_method_controls.mjs`** (2026-12-31) — what the method controls know of a build: its buildings, method groups and methods
+  (goods, jobs, "pure"), the lines of `config/building_lines.json` and each group's class. `methodData({ game, mod, cfg, repo })`. ONE
+  reading for `emit_method_controls.mjs` and `profit_button_model.mjs`.
+- **`tools/profit_button_model.mjs`** `--case <folder> [--json case.json] [--check] [--trace] [--orders N] [--debug-order] [--margin 0.01]`
+  (2026-12-31, §10.180.3, F385) — THE LOCAL MODEL OF THE "PROFIT" BUTTON: plays the button on a logged moment of a real campaign.
+  The button's side uses only what a script can read (the probe's log); the truth side the campaign's save (real quantities, throughput,
+  wages) and the game's price rule. Prints the shipped button and the new one: buildings switched, their weekly profit, the goods
+  producers' value added, "a day later" (the staff stays) and "settled" (added jobs filled). `--check`: the price rule, the baseline, the
+  throughput estimate and a logged press a day later against the game. `--trace`: the game's own logged press against the model, decision
+  by decision, in the game's order of states. A CASE is a folder with `px_log.txt` (from `tools/testbed/harvest_px_log.mjs`) and a
+  `case.json` naming the save, the country and the log's labels; the two cases kept are
+  `tools/testbed/sessions/20261231_manual_price_probe_belgium1903` and `…_manual_new_profit_button_belgium1903` (USA, Russia, Britain,
+  Belgium). ⚠ First order only, by ruling: no answer of buyers, trade or other producers, no shortage penalty, no hiring after the day of
+  the switch. ⚠ A state of the save is matched to a state of the log by its buildings, not its name (a split or renamed state).
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and
@@ -1704,6 +1730,11 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 
 ### The savegame instrument
 
+- **`harvest_px_log.mjs`** `--case <folder>` (2026-12-31, F385) — collects the `PMR_PX|` / `PMR_MC|` lines a probe build of the method
+  controls logged from the game's rotating debug logs into `<folder>/px_log.txt` (append-only, deduplicated). Run it after every second
+  logging event: the ring is short and the log buffered.
+- **`lib_text_save.mjs`** (2026-12-31) — the minimal reader of a plain-text save (`loadText`, gzipped or not; `section`; `parse`) that
+  `tools/profit_button_model.mjs` uses.
 - **`save_method_diff.mjs`** (2026-12-31, F384) — two saves of ONE campaign, building by building: which production methods differ and what
   that did to each building's weekly value added and profit, by switch and by building type.
   `node tools/testbed/save_method_diff.mjs --control <save> --pressed <save> --tag USA [--rows 30] [--mod <mod folder>]`. Takes plain-text
