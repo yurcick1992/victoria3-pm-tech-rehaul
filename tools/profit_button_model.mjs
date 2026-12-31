@@ -347,6 +347,8 @@ if (C.labels.pressed_methods) {
     if (!D.profitGroups(b.type).length || D.lines.find(l => l.id === D.lineOf.get(b.type)).locked0) continue;
     const mine = old.choice.get(b.key) || b.pms; if (mine.join() === now.join()) same++; else { diff++; if (ex.length < 8) ex.push(`${b.key}: game ${now.filter(m => !mine.includes(m)).join(' ')} | model ${mine.filter(m => !now.includes(m)).join(' ')}`); } }
   console.log(`\n   the shipped button replayed in the model against the logged press: the same methods in ${same} buildings, other methods in ${diff}`);
+  { let sn = 0, dn = 0; for (const b of B) { if (!pressed.pm[b.key] || !D.profitGroups(b.type).length || D.lines.find(l => l.id === D.lineOf.get(b.type)).locked0) continue; const now = withSwitch(b, pressed.pm[b.key]); const mine = neu.choice.get(b.key) || b.pms; if (mine.join() === now.join()) sn++; else dn++; }
+    console.log(`   the new button played in the model (its own order of states) against the logged press: the same methods in ${sn} buildings, other methods in ${dn}`); }
   for (const e of ex) console.log('     ' + e);
   outcome('THE LOGGED PRESS (the methods the game held after it)', logged);
 }

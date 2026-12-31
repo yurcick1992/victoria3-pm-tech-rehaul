@@ -32240,8 +32240,25 @@ scripts, scripted GUIs, interface file and English texts are byte for byte those
   carriages to trams, steel automation off, one steel mill from the electric arc process back to open hearth.
 - **The USA** (pressed by the script): £182.8M on 9 June, against £182.2M not pressed on 3 June (the first build's press: £184.1M
   on 3 June).
+- **Russia and Britain replayed under the changed rule** (the user's request, later the same evening; folder
+  `20261231_manual_full_employment_rus_gbr_belgium1903`; a probe copy of the deployed build, its method scripts, scripted GUIs and
+  interface file equal to the deployed ones by hash; each pressed once in January with the real button above the list, all-buildings
+  view, and played as that country to the date of F385's not-pressed leg):
+
+  | country | before | the day after | pressed, changed rule | not pressed (part 5) | pressed, first build (part 5) | the shipped button (F384) |
+  |---|---|---|---|---|---|---|
+  | Russia | £93.3M | £90.3M | £92.1M (29 May), £92.1M (30 May) | £91.3M (30 May) | £92.0M (29 May) | £90.0M (29 May) |
+  | Britain | £229.5M | £227.6M | £227.6M (5 May), £228.2M (8 May) | £228.1M (8 May) | £227.7M (8 May) | £225.5M (11 May) |
+
+  Russia: 115 buildings switched in the game; the model, in its own order of states, holds the same methods in 343 of 362 buildings
+  and puts the game's choice at +£4,595 a week on the switched buildings, the goods producers' value added −3.2% the day after (the
+  display: −3.2%) and +0.5% settled (the display on 30 May: +0.9% against the not-pressed leg). Britain: 70 switched, the same
+  methods in 279 of 284; +£49,485 a week, of which twelve coal mines +£37,772; value added −0.1% the day after (the display: −0.8%)
+  and +0.4% settled (the display on 8 May: level, £228.2M against £228.1M). The error log of the last instance holds no class
+  F384's lacks.
 - **Limits:** n = 1 per country; Belgium's two legs were read on different dates (the pressed leg played slower with the buildings
-  panel open), so its gain is about 4% to 5%, not a figure to quote to the decimal; Russia and Britain were not played again under
-  the changed rule. The last instance's error log holds one class F384's lacks, a revolt country's duplicate journal entry
+  panel open), so its gain is about 4% to 5%, not a figure to quote to the decimal; the not-pressed legs of Russia and Britain are
+  part 5's, played earlier the same day on the first probe build (the button was not pressed in them, so the build's "profit" script
+  did not run). Britain's day-after fall on the display is larger than the model's. The error log of the Belgian look's last instance holds one class F384's lacks, a revolt country's duplicate journal entry
   ("Lower Andalusia Uprising already has a journal entry of type je_technocracy") in a month the earlier looks did not reach: it names
   nothing of ours, and it is not checked against vanilla.

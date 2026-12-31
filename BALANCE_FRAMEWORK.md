@@ -8777,7 +8777,9 @@ take into account possible wage changes or labour shortages."*
 - **In the game** (F385's addendum): the game's press of the changed script takes the model's decision in 740 of 741 groups again;
   the USA reads £182.8M on 9 June (not pressed £182.2M on 3 June); **Belgium, pressed with the real button, £112.1M the day after
   (from £100.5M; the model +12.4%) and £106.7M on 31 May, against £101.9M on 18 May and £103.3M on 30 July not pressed**; the 19
-  buildings the button switched in Belgium are the 19 the model switches.
+  buildings the button switched in Belgium are the 19 the model switches. Russia and Britain replayed with the real button on the
+  user's request: Russia £92.1M on 30 May against £91.3M not pressed (£90.3M the day after the press, from £93.3M); Britain £228.2M
+  on 8 May against £228.1M.
 - **What the ruling accepts, said so that it is not rediscovered as a defect:** in a building that cannot fill its jobs a method
   that adds jobs is still valued as if it could; and the day after a press output dips where jobs were added, until they are filled
   (the tooltip says both).
