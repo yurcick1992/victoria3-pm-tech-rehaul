@@ -3,11 +3,14 @@
 // deduplicated, so run it after every second logging event: the ring is short and the log is buffered (MODDING_NOTES "Running a script
 // on a loaded campaign").
 //
-//   node tools/testbed/harvest_px_log.mjs --case <folder>
+//   node tools/testbed/harvest_px_log.mjs --case <folder> [--since HH:MM:SS]
+//     --since   only lines logged at or after that time of day (the log's own clock): the ring still holds an earlier save's lines,
+//               and two saves' dumps use the same labels
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 const i = process.argv.indexOf('--case'); const CASE = i > 0 ? process.argv[i + 1] : null;
 if (!CASE) { console.error('usage: node tools/testbed/harvest_px_log.mjs --case <folder>'); process.exit(1); }
+const j = process.argv.indexOf('--since'); const SINCE = j > 0 ? process.argv[j + 1] : null;
 const L = `${process.env.USERPROFILE}/Documents/Paradox Interactive/Victoria 3/logs/`;
 mkdirSync(CASE, { recursive: true });
 const OUT = join(CASE, 'px_log.txt');
@@ -15,7 +18,7 @@ const have = existsSync(OUT) ? readFileSync(OUT, 'utf8').split('\n').filter(Bool
 const seen = new Set(have); let add = 0;
 for (const f of ['debug.5.log', 'debug.4.log', 'debug.3.log', 'debug.2.log', 'debug.1.log', 'debug.log']) {
   if (!existsSync(L + f)) continue;
-  for (const l of readFileSync(L + f, 'utf8').split(/\r?\n/)) { if (!l.includes('PMR_PX|') && !l.includes('PMR_MC|')) continue; if (!seen.has(l)) { seen.add(l); have.push(l); add++; } }
+  for (const l of readFileSync(L + f, 'utf8').split(/\r?\n/)) { if (!l.includes('PMR_PX|') && !l.includes('PMR_MC|')) continue; if (SINCE && l.slice(1, 9) < SINCE) continue; if (!seen.has(l)) { seen.add(l); have.push(l); add++; } }
 }
 writeFileSync(OUT, have.join('\n') + '\n');
 const c = {};

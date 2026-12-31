@@ -759,6 +759,16 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   (`node tools/testbed/harvest_px_log.mjs --case <folder>`).
 - For the method controls the events are written by the build itself: config `ui.method_controls_probe` (REPO_GUIDE,
   `emit_method_controls.mjs`). The error log is started again at every load, so copy it before loading another save.
+- **A save without a player** (an observer game, a harness run's save) opens on the country-selection screen: click a country on the
+  map, then Start; a save at the end date first shows the end-of-campaign screen ("Continue Playing", then Start again), and time
+  runs on after it. `tag` then works as usual. One loaded game serves several countries: `tag`, log, press, `tag` the next (the
+  script's figures stay the day before's for all of them while the game is paused).
+- **What an input shortage does to a building** (F386, 4,800 staffed buildings of three saves): no cut while the worst input's supply
+  is at least half its demand (market orders for a traded good, the state's own figures for a local one); output at 0.25–0.29 of
+  recipe × staff × throughput where an input has no supply at all (46 of 46), the inputs still bought in full; up to half between
+  (it builds by 1% of its target a day, so most buildings are seen mid-way). The cut is in the OUTPUT, not in the save's `throughput`.
+  `goods_output_<good>_mult` (hardwood, small arms, liquor, wine, electricity, artillery, radios, fine art, ammunition) scales one
+  good's output only: a script that knows the recipe alone misjudges those goods (whether a script reads it on a building is not probed).
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

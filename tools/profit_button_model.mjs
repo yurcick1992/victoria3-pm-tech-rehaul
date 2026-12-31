@@ -117,7 +117,9 @@ const loc = {};
   for (const [r, x] of Object.entries(sigS)) { const sx = new Set(x); for (const [n, y] of Object.entries(sigL)) { let c = 0; for (const k of y) if (sx.has(k)) c++; pairs.push({ r, n, j: c / (sx.size + y.length - c) }); } }
   pairs.sort((p, q) => q.j - p.j); const usedN = new Set();
   for (const q of pairs) { if (loc[q.r] || usedN.has(q.n)) continue; if (q.j < 0.6) break; loc[q.r] = q.n; usedN.add(q.n); }
-  const lost = Object.keys(sigS).filter(r => !loc[r]);
+  let lost = Object.keys(sigS).filter(r => !loc[r]);
+  // a state the log does not show (nothing in it has a finished level the script sees) is left out, and said
+  const empty = lost.filter(r => sigS[r].length <= 3); if (empty.length) { console.log(`(left out, not in the log: ${empty.join(' ')}, ${empty.reduce((n, r) => n + sigS[r].length, 0)} building(s))`); for (const r of empty) loc[r] = '?' + r; lost = lost.filter(r => !empty.includes(r)); }
   if (lost.length) throw new Error(`profit_button_model: ${lost.length} state(s) of the save match no state of the log by their buildings (is the log of the save's moment?): ${lost.join(' ')}`);
 }
 
@@ -133,7 +135,7 @@ function recipe(methods) {
 }
 const B = [];
 for (const b of S.buildings) {
-  if (!D.BLD[b.type]) continue;
+  if (!D.BLD[b.type] || String(loc[b.region]).startsWith('?')) continue;
   const state = loc[b.region]; const r = recipe(b.pms); const sc = b.thr * b.staffing;
   // what the save holds over recipe x staffing x throughput: output multipliers the recipe does not show (logging 0.8, railways 1.05)
   const calO = {}, calI = {}; let so = 0, sp = 0;
@@ -421,4 +423,44 @@ if (arg('orders')) {
   }
   const mm = k => { const v = res.map(r => r[k]); return `${Math.min(...v).toFixed(k === 'dva' ? 2 : 0)} .. ${Math.max(...v).toFixed(k === 'dva' ? 2 : 0)}`; };
   console.log(`\n== ${N} SHUFFLED ORDERS OF THE STATES (new button, settled staff): buildings switched ${mm('n')}; switched buildings' weekly profit change ${mm('dpr')}; goods producers' value added change ${mm('dva')}%`);
+}
+
+// ---------------------------------------------------------------- HOW FAR FROM THE BEST: what single switches are still worth making
+// --regret: for every building "profit" may touch, the best single switch of one group, valued the button's way on the TRUTH side (the
+// building with every job filled, at today's wage, at the prices after that one switch, everything else as it stands): before any press,
+// and after the new button's press. A press that leaves nothing worth switching is at the optimum of the button's own aim (each
+// building's profit); the sums are upper bounds, since two switches that share a market do not both keep their gain.
+function regret(choice) {
+  const rows = [];
+  for (const b of B) {
+    const groups = D.profitGroups(b.type); if (!groups.length || !bdLog.bd[b.key]) continue;
+    if (D.lines.find(l => l.id === D.lineOf.get(b.type)).locked0) continue;
+    const cur = choice.get(b.key) || b.pms; const full = new Set([b.key]);
+    const p0 = evaluate(px, choice, false, full).rows.find(r => r.b.key === b.key).profit; let best = 0, bestSw = null;
+    for (const g of groups) { const act = cur.find(m => b.gm[m] === g.g); if (!act) continue;
+      for (const m of g.pms) { if (m === act || !available(b, m, cur)) continue;
+        const c2 = new Map(choice); c2.set(b.key, cur.map(k => (k === act ? m : k)));
+        const p1 = evaluate(px, c2, false, full).rows.find(r => r.b.key === b.key).profit;
+        if (p1 - p0 > best) { best = p1 - p0; bestSw = `${act.replace(/^pm_/, '')} -> ${m.replace(/^pm_/, '')}`; } } }
+    rows.push({ key: b.key, p0, best, bestSw, need: Math.max(1, MARGIN * Math.abs(bdLog.bd[b.key].profit)) });
+  }
+  const open = rows.filter(r => r.best > r.need).sort((a, b) => b.best - a.best);
+  return { n: rows.length, open, sum: open.reduce((s, r) => s + r.best, 0), profit: rows.reduce((s, r) => s + r.p0, 0) };
+}
+if (flag('regret')) {
+  const r0 = regret(new Map()), r1 = regret(neu.choice), r2 = regret(old.choice);
+  const line = (name, r) => console.log(`   ${name.padEnd(34)} ${String(r.open.length).padStart(4)} of ${r.n} buildings still have a switch worth making; together ${fmt(r.sum, 9)} a week (${(100 * r.sum / Math.max(1, Math.abs(r0.profit))).toFixed(1)}% of these buildings' profit before the press, ${fmt(r0.profit, 0)})`);
+  console.log(`\n== HOW FAR FROM THE BEST (${C.tag}; single switches still worth more than the margin, each valued alone, every job filled)`);
+  line('before any press', r0); line('after the shipped button', r2); line('after the new button', r1);
+  console.log(`   the new button leaves ${(100 * r1.sum / Math.max(1, r0.sum)).toFixed(0)}% of what was open before the press`);
+  for (const r of r1.open.slice(0, ROWS)) console.log(`     ${r.key.replace('building_', '').padEnd(52)} ${fmt(r.best, 8)} on ${fmt(r.p0, 9)}   ${r.bestSw}${neu.choice.has(r.key) ? '   (switched by the press)' : ''}`);
+}
+
+// ---------------------------------------------------------------- what an input shortage does to output (exploration)
+// --shortage-rows: one JSON line per staffed building that makes goods: its output over recipe x staff x throughput (the save), and for
+// each input the market's and the state's supply over demand (the log). For fitting the engine's shortage penalty.
+if (flag('shortage-rows')) {
+  for (const b of B) { if (b.staffing / b.levels < 0.3 || !(b.calAvg > 0) || !Object.keys(b.calO).length) continue;
+    const ins = Object.keys(b.r.i).filter(g => b.r.i[g] > 0).map(g => { const m = px.mg[g], x = px.sg[b.state]?.[g]; return { g, local: D.isLocal(g), mr: m && m.B > 0 ? m.S / m.B : null, sr: x && x.b > 0 ? x.s / x.b : null, got: b.calI[g] ?? null }; });
+    console.log('ROW ' + JSON.stringify({ tag: C.tag, key: b.key, out: +b.calAvg.toFixed(3), thrMod: bdLog.bd[b.key]?.thrMod ?? null, thr: b.thr, ins })); }
 }

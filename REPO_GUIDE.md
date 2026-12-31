@@ -1111,6 +1111,12 @@ stale output except under `common/history`, which an emitter writing there must 
   `tools/testbed/sessions/20261231_manual_price_probe_belgium1903` and `…_manual_new_profit_button_belgium1903` (USA, Russia, Britain,
   Belgium). ⚠ First order only, by ruling: no answer of buyers, trade or other producers, no shortage penalty, no hiring after the day of
   the switch. ⚠ A state of the save is matched to a state of the log by its buildings, not its name (a split or renamed state).
+  `--regret` (F386): how far a press is from the best — for every building "profit" may touch, the best single switch still worth more
+  than the margin, on the truth side with every job filled, before any press and after the shipped and the new button (an upper bound:
+  each switch valued alone). `--shortage-rows`: one JSON line per staffed building, its output over recipe × staff × throughput and
+  each input's supply over demand (the data behind F386's shortage reading). A save may be a rakaly melt (`tools/vendor/rakaly/rakaly.exe
+  melt --format vic3 --unknown-key stringify -c`), gzipped or not. The 32 cases of F386 are under
+  `tools/testbed/sessions/20261231_manual_profit_button_other_saves` (`sweep.sh` runs them all).
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and
@@ -1733,7 +1739,9 @@ runs through `ledger/lib_runs.mjs`, and print the runs they dropped.
 
 - **`harvest_px_log.mjs`** `--case <folder>` (2026-12-31, F385) — collects the `PMR_PX|` / `PMR_MC|` lines a probe build of the method
   controls logged from the game's rotating debug logs into `<folder>/px_log.txt` (append-only, deduplicated). Run it after every second
-  logging event: the ring is short and the log buffered.
+  logging event: the ring is short (six files of 512 KB) and the log buffered; or run it in a loop every few seconds while the game
+  is driven. `--since HH:MM:SS` keeps only lines from that time of day on: the ring still holds an earlier save's lines, and two
+  saves' dumps use the same labels.
 - **`lib_text_save.mjs`** (2026-12-31) — the minimal reader of a plain-text save (`loadText`, gzipped or not; `section`; `parse`) that
   `tools/profit_button_model.mjs` uses.
 - **`save_method_diff.mjs`** (2026-12-31, F384) — two saves of ONE campaign, building by building: which production methods differ and what
