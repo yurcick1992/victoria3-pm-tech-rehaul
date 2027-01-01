@@ -1156,7 +1156,8 @@ stale output except under `common/history`, which an emitter writing there must 
   build writes `PMR_MC|RUN|<effect>` to `debug.log` for every button effect that runs. The presses are under
   `tools/testbed/sessions/20270101_manual_four_buttons`; `check_buttons.mjs` there reads two buildings' dumps of a leg: what
   moved by class, locked lines and views, and `--short <prices label> --class <class>` the goods a press's switches buy more of
-  and whether they are short afterwards.
+  and whether they are short afterwards. Two exceptions to "the furthest" (§10.180.9): `never` (the bronze artillery methods for Primary; sugar beets on the staple
+  farms for the secondary button) and `climb` (a staple farm's secondary group with the orchard last).
   **Two test aims beside the profit button (§10.180.7, F390), off by default.** The emitter reads `ui.method_controls_aim`:
   `gdp` (the country's value added at the market's prices, no wage term, plus the price change on the country's other goods
   producers' net sales) or `country` (the profit button's worth plus that price term); absent, the output is §10.180.6's byte

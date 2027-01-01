@@ -839,6 +839,12 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
 - **A modifier click from the computer-use tool is not seen by the game** (F391): its shift-modified click ran the plain click
   every time. Hold the key from a script for a few seconds (user32 `keybd_event`, key down, sleep, key up in a `finally`) and
   click with the tool meanwhile; the game then sees a shift-click.
+- **Vanilla asks before a switch that would leave buildings at very low productivity** (F391 addendum): choosing Sugar Beets
+  for all rye farms in the method menu opens "Switch to Sugar Beets … Cancel · Continue" (a third button, Exempt, between them
+  when some are already switched, which moves Continue). A test that sets a method by hand must press Continue and look at the
+  row's icon before going on.
+- **Do not type while a test script holds Shift** (F391 addendum): a console command typed inside the hold came out as another
+  one and ran. Start the hold, click, wait for the release, then type.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).
