@@ -1096,7 +1096,9 @@ stale output except under `common/history`, which an emitter writing there must 
   `ui.method_controls_probe: true` (`make_ui_config.mjs --method-controls-probe`; refused by `build.ps1 -Release`) adds THE PROBE OF A
   LOADED CAMPAIGN: hidden events to fire from the console (`event pmr_px.1` … `.8` the prices under the labels a … h, `.11` … `.18` the
   buildings and their active methods, `.21` "profit" on every unlocked line with every score and pick logged, `.22` the same press
-  unlogged, `.31` a good's own output bonus as the country's and each state's scope read it). The buildings' dump logs each
+  unlogged, `.23` forgets what the day's presses left, `.31` a good's own output bonus as the country's and each state's scope
+  read it). The prices' dump logs each state's infrastructure and its usage (two more fields of `PMR_PX|ST`) and whether the
+  day's memory is there (`PMR_PX|MEM`); the logged press starts with `PMR_MC|INFRA|on`, by which the model knows the rule. The buildings' dump logs each
   building's own reading of the bonus (`PMR_PX|OB|…`), the logged press each candidate's output cut (an eighth field of
   `PMR_MC|SCORE`) and each state's potential supply of electricity and transportation (`PMR_MC|POT|…`). Used on a COPY of the build
   with `content_load.json` pointed at it (MODDING_NOTES "Running a script on a loaded campaign").
@@ -1105,6 +1107,8 @@ stale output except under `common/history`, which an emitter writing there must 
   reading for `emit_method_controls.mjs` and `profit_button_model.mjs`. Since 2027-01-01 (§10.180.4) it also reads a good's own
   output bonus: `multGoods` (the goods the game defines `goods_output_<good>_mult` for), `techBonus`, `traitBonus`, `regionTraits`
   and `fileBonus(good, region, techs)`, the bonus the files give (technologies + state traits; events' modifiers are not in files).
+  Since §10.180.5 a method also carries `infra` (its `state_infrastructure_add`) and `infraOnly`, a group `infra` (its methods
+  differ in infrastructure and carry nothing else beside goods and jobs), and `infraGroups(building)` lists them.
 - **`tools/profit_button_model.mjs`** `--case <folder> [--json case.json] [--check] [--trace] [--orders N] [--debug-order] [--margin 0.01]`
   (2026-12-31, §10.180.3, F385) — THE LOCAL MODEL OF THE "PROFIT" BUTTON: plays the button on a logged moment of a real campaign.
   The button's side uses only what a script can read (the probe's log); the truth side the campaign's save (real quantities, throughput,
@@ -1128,7 +1132,14 @@ stale output except under `common/history`, which an emitter writing there must 
   and `--trace` picks the rule the logged press ran. ⚠ The TRUTH side now counts the shortage cut for EVERY input (the fitted rule,
   `cutOf`), so its figures are not comparable with F385's and F386's; `--no-cut` gives the old truth side. `--bonus-check`: the
   save's output of a good with an output bonus over a good without one, against the files' bonus. The 17 cases of F387 are under
-  `tools/testbed/sessions/20270101_manual_profit_button_bonus_and_power`.
+  `tools/testbed/sessions/20270101_manual_profit_button_bonus_and_power`. **Since §10.180.5 (F388) a fourth rule, `v4`**: `v3`
+  and the infrastructure rule, with the day's memory (a press's result passed back in as `prev`: the report presses a second
+  time and says how many groups switch and what the country's profit does). `case.json` may name `second_block`: the logged
+  press `--trace` replays as a second press of the same instant. The truth side moves a state's market access with its
+  infrastructure. `--why`: the press by cause (expected, alone, together, settled; by what the building suffers; the buildings
+  not switched). `--group-check <building>:<group>`: each method of one group valued alone on the truth side (the railway check).
+  `--access-check`: market access against infrastructure ÷ usage. The cases of F388 are under
+  `tools/testbed/sessions/20270101_manual_profit_button_infrastructure_and_memory`; `why.sh` and `sweep3.sh` beside F386's cases.
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and

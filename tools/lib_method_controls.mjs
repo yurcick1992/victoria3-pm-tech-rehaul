@@ -64,16 +64,21 @@ export function methodData({ game, mod, cfg, repo }) {
     const raw = PMB[k];
     if (raw == null) throw new Error(`${who}: the method ${k} is in a group but in no production method file`);
     const bm = sub(raw, 'building_modifiers');
-    const gin = {}, gout = {}, burn = {}, emp = {}; let pure = true, head = 0;
+    const gin = {}, gout = {}, burn = {}, emp = {}; let pure = true, head = 0, infra = 0, infraOnly = true;
     for (const m of bm.matchAll(/([a-z_0-9]+)\s*=\s*(-?[\d.]+)/g)) {
       let g;
       if ((g = /^goods_input_([a-z_]+)_add$/.exec(m[1]))) gin[g[1]] = (gin[g[1]] || 0) + +m[2];
       else if ((g = /^goods_output_([a-z_]+)_add$/.exec(m[1]))) { if (+m[2] < 0) burn[g[1]] = (burn[g[1]] || 0) - +m[2]; else gout[g[1]] = (gout[g[1]] || 0) + +m[2]; }
       else if ((g = /^building_employment_([a-z_]+)_add$/.exec(m[1]))) { emp[g[1]] = (emp[g[1]] || 0) + +m[2]; head += +m[2]; }
-      else { if (!SIDE.test(m[1])) pure = false; extra.add(m[1]); }
+      else { if (!SIDE.test(m[1])) { pure = false; infraOnly = false; } extra.add(m[1]); }
     }
-    for (const other of ['country_modifiers', 'state_modifiers']) for (const m of sub(raw, other).matchAll(/([a-z_0-9]+)\s*=\s*-?[\d.]+/g)) { if (!SIDE.test(m[1])) pure = false; extra.add(m[1]); }
-    return (PM[k] = { k, gin, gout, burn, emp, head, pure });
+    // INFRASTRUCTURE is the one thing beside goods and jobs the method controls know the worth of (BALANCE_FRAMEWORK 10.180.5): a method whose
+    // only other modifier is state_infrastructure_add is `infraOnly`, and `infra` is what one level of it adds to the state
+    for (const other of ['country_modifiers', 'state_modifiers']) for (const m of sub(raw, other).matchAll(/([a-z_0-9]+)\s*=\s*(-?[\d.]+)/g)) {
+      if (SIDE.test(m[1])) { extra.add(m[1]); continue; }
+      pure = false; extra.add(m[1]);
+      if (other === 'state_modifiers' && m[1] === 'state_infrastructure_add') infra += +m[2]; else infraOnly = false; }
+    return (PM[k] = { k, gin, gout, burn, emp, head, pure, infra, infraOnly: infraOnly && !pure });
   }
 
   // ---------------------------------------------------------------- the lines
@@ -137,7 +142,9 @@ export function methodData({ game, mod, cfg, repo }) {
       // goods and jobs and nothing else (the arts academy's patronage, the urban clergy, the home workshops)
       if (CHOICE.test(g)) { if (pure) out.push({ g, cls: 'choice', pms, pure }); continue; }
       const cls = isFirst ? 'main' : info.some(i => isLabourSaving(i)) ? 'automation' : 'secondary';
-      out.push({ g, cls, pms, pure });
+      // an INFRASTRUCTURE group: its methods are goods, jobs and infrastructure and nothing else, and they differ in infrastructure
+      const infra = !pure && info.every(i => i.pure || i.infraOnly) && new Set(info.map(i => i.infra)).size > 1;
+      out.push({ g, cls, pms, pure, infra });
     }
     return out;
   }
@@ -149,6 +156,9 @@ export function methodData({ game, mod, cfg, repo }) {
   const makesGoods = bk => listOf(BLD[bk], 'production_method_groups').some(g => listOf(PMG[g], 'production_methods').some(m => Object.keys(pm(m).gout).length > 0));
   // the groups "profit" may switch in a building
   const profitGroups = bk => makesGoods(bk) ? G.get(bk).filter(g => g.pure) : [];
+  // the groups whose methods add infrastructure (railways, ports, street lighting): "profit" switches them only to close a state's
+  // infrastructure deficit (BALANCE_FRAMEWORK 10.180.5)
+  const infraGroups = bk => makesGoods(bk) ? G.get(bk).filter(g => g.infra) : [];
 
   // ---------------------------------------------------------------- A GOOD'S OWN OUTPUT BONUS (goods_output_<good>_mult)
   // Not throughput: it multiplies one good's output and leaves the inputs alone, so a recipe alone misjudges the good (F386: hardwood).
@@ -163,5 +173,5 @@ export function methodData({ game, mod, cfg, repo }) {
   // the bonus the files give a good in a state region of a country holding the technologies `techs` (a Set)
   const fileBonus = (good, region, techs) => { let x = 0; for (const [t, o] of Object.entries(techBonus)) if (techs.has(t)) x += o[good] || 0; for (const t of regionTraits[region] || []) x += traitBonus[t]?.[good] || 0; return x; };
 
-  return { BLD, PMG, PMB, GOODS, POPS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, allGroups, makesGoods, profitGroups, groupOf, viewOf, industryKeys, multGoods, techBonus, traitBonus, regionTraits, fileBonus };
+  return { BLD, PMG, PMB, GOODS, POPS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, allGroups, makesGoods, profitGroups, infraGroups, groupOf, viewOf, industryKeys, multGoods, techBonus, traitBonus, regionTraits, fileBonus };
 }

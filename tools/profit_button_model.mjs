@@ -22,10 +22,14 @@
 //     --shortage-rows  one JSON line per staffed building: output over recipe, each input's supply over demand (the shortage cut's data)
 //     --no-cut         the truth side without the shortage cut (as F385 and F386 ran it)
 //
-// THREE RULES are played: the shipped button of F384 ('old': today's prices), the rule of 31 December ('new': 10.180.3, prices after
-// the switch, every job filled) and the rule of 2027-01-01 ('v3': 10.180.4, F387 - a good's own output bonus as the building reads it,
-// and the output cut of an electricity or transportation shortage against what the state could make). --trace picks the rule the
-// logged press ran.
+// FOUR RULES are played: the shipped button of F384 ('old': today's prices), the rule of 31 December ('new': 10.180.3, prices after
+// the switch, every job filled), the rule of 2027-01-01 ('v3': 10.180.4, F387 - a good's own output bonus as the building reads it,
+// and the output cut of an electricity or transportation shortage against what the state could make) and the rule of 10.180.5 ('v4',
+// F388: v3 and the infrastructure rule; a press's result can be passed back in as `prev`, the one-day memory, for a second press).
+// --trace picks the rule the logged press ran; case.json `second_block` names a logged second press of the same instant.
+//     --why            the v3 press by cause: expected, alone, together, settled; by what the building suffers; the buildings not switched
+//     --group-check <building>:<group>   each method of one group valued alone on the truth side (the railway check of F388)
+//     --access-check   the logged market access against infrastructure / usage of the save
 //
 // A CASE is a folder with `px_log.txt` (the PMR_PX / PMR_MC lines a probe build logged, collected by tools/testbed/harvest_px_log.mjs;
 // the probe build: config `ui.method_controls_probe`, tools/emit_method_controls.mjs "THE PROBE") and `case.json`:
@@ -69,7 +73,7 @@ function readPx(label) {
   for (const l of logLines) {
     const i = l.indexOf('PMR_PX|'); if (i < 0) continue;
     const f = l.slice(i).trim().split('|'); if (f[2] !== label) continue;
-    if (f[1] === 'ST') { st[f[3]] = { access: +f[4], mapi: +f[5] }; order.push(f[3]); }
+    if (f[1] === 'ST') { st[f[3]] = { access: +f[4], mapi: +f[5], inf: f[6] != null ? +f[6] : null, use: f[7] != null ? +f[7] : null }; order.push(f[3]); }
     else if (f[1] === 'SG') (sg[f[3]] ||= {})[f[4]] = { s: +f[5], b: +f[6], p: +f[7] };
     else if (f[1] === 'MG') mg[f[3]] = { B: +f[4], S: +f[5], p: +f[6] };
   }
@@ -91,13 +95,14 @@ function readBD(label) {   // the buildings as a script reads them, and their ac
 // ---------------------------------------------------------------- the campaign's save
 function campaign() {
   const savePath = resolve(CASE, C.save), cache = join(CASE, `cache_campaign_${C.tag}.json`);
-  if (existsSync(cache) && !flag('no-cache')) return JSON.parse(rd(cache));
+  if (existsSync(cache) && !flag('no-cache')) { const o = JSON.parse(rd(cache)); if (o.infra) return o; }   // (a cache of before 10.180.5 has no infrastructure: read the save again)
   const txt = loadText(savePath);
   const cm = section(txt, 'country_manager').database; const tagOf = {};
   for (const [id, c] of Object.entries(cm)) if (c && typeof c === 'object' && c.definition) tagOf[id] = c.definition;
   const myId = Object.keys(tagOf).find(id => tagOf[id] === C.tag);
   const st = section(txt, 'states').database; const stateOf = {};
-  for (const [id, s] of Object.entries(st)) if (s && typeof s === 'object' && String(s.country) === myId) stateOf[id] = s.region;
+  const infra = {};
+  for (const [id, s] of Object.entries(st)) if (s && typeof s === 'object' && String(s.country) === myId) { stateOf[id] = s.region; infra[s.region] = [+s.infrastructure || 0, +s.infrastructure_usage || 0]; }
   const val = v => (v && typeof v === 'object' ? v.value : v) || 0;
   const buildings = [];
   for (const b of Object.values(section(txt, 'building_manager').database)) {
@@ -111,7 +116,7 @@ function campaign() {
   const techs = new Set(); const world = new Set();
   for (const t of Object.values(section(txt, 'technology').database)) { if (!t || typeof t !== 'object') continue; const a = t.acquired_technologies || []; for (const k of a) world.add(k); if (String(t.country) === myId) for (const k of a) techs.add(k); }
   const laws = []; for (const l of Object.values(section(txt, 'laws').database)) if (l && typeof l === 'object' && String(l.country) === myId && l.active === 'yes') laws.push(l.law);
-  const o = { date: /game_date=([\d.]+)/.exec(txt)[1], buildings, techs: [...techs], world: [...world], laws };
+  const o = { date: /game_date=([\d.]+)/.exec(txt)[1], buildings, techs: [...techs], world: [...world], laws, infra };
   writeFileSync(cache, JSON.stringify(o));
   return o;
 }
@@ -158,6 +163,7 @@ for (const b of S.buildings) {
   B.push({ ...b, key: state + '|' + b.type, state, sc, calO, calI, calAvg: sp > 0 ? so / sp : 1, calBase: sp > 0 ? sb / sp : 1, r, gm, wages: b.sales - b.cost - b.profit });
 }
 const byKey = new Map(B.map(b => [b.key, b]));
+const REG_OF = Object.fromEntries(Object.entries(loc).map(([r, n]) => [n, r]));
 
 // ---------------------------------------------------------------- THE TRUTH SIDE
 // a building's weekly flows under a set of methods. The staff stays: a method with fewer jobs fills a building that was short of hands;
@@ -188,7 +194,7 @@ const withSwitch = (b, methods) => { const now = [...b.pms]; for (const m of met
 // fullKeys: the buildings taken with every job filled, whatever their methods (so that a choice is compared with the same buildings
 // fully staffed on their old methods)
 function evaluate(px, choice, instant, fullKeys) {
-  const dS = {}, dB = {}, mS = {}, mB = {}; const F = new Map();
+  const dS = {}, dB = {}, mS = {}, mB = {}; const F = new Map(), CUTS = new Map();
   for (const b of B) {
     const full = !!fullKeys && fullKeys.has(b.key);
     const now = choice.get(b.key) || b.pms; const f1 = flows(b, now, instant, full); F.set(b.key, f1);
@@ -202,14 +208,19 @@ function evaluate(px, choice, instant, fullKeys) {
     const before = (st, g) => { if (D.isLocal(g)) { const x = px.sg[st]?.[g] || { s: 0, b: 0 }; return [x.s, x.b]; } const m = px.mg[g] || { S: 0, B: 0 }; return [m.S, m.B]; };
     const after = (st, g) => { const [s0, b0] = before(st, g); return D.isLocal(g) ? [s0 + (dS[st]?.[g] || 0), b0 + (dB[st]?.[g] || 0)] : [s0 + (mS[g] || 0), b0 + (mB[g] || 0)]; };
     for (const b of B) { const f1 = F.get(b.key); const c0 = cutOf(b.r.i, g => before(b.state, g)), c1 = cutOf(f1.r.i, g => after(b.state, g));
+      if (c0 || c1) CUTS.set(b.key, [c0, c1, cutOf(Object.fromEntries(Object.entries(f1.r.i).filter(([g]) => !D.isLocal(g))), g => after(b.state, g))]);
       if (c0 === c1) continue; const k = (1 - c1) / (1 - c0);
       for (const g of Object.keys(f1.out)) { if (!(f1.out[g] > 0)) continue; const d = f1.out[g] * (k - 1); f1.out[g] += d; (dS[b.state] ||= {})[g] = (dS[b.state][g] || 0) + d; mS[g] = (mS[g] || 0) + d; } }
   }
+  // a state's market access after the choice: min(1, infrastructure / its usage), exact in the logs (--access-check); a method's
+  // infrastructure is taken per staffed level
+  const dInf = {}; for (const b of B) { const now = choice.get(b.key); if (!now) continue; let d = 0; for (const m of now) d += D.pm(m).infra; for (const m of b.pms) d -= D.pm(m).infra; if (d) dInf[b.state] = (dInf[b.state] || 0) + d * b.staffing; }
+  const access = st => { if (!dInf[st]) return px.st[st].access; const [inf, use] = S.infra[REG_OF[st]] || [0, 0]; return use > 0 ? Math.min(1, Math.max(0, (inf + dInf[st]) / use)) : px.st[st].access; };
   const price = (st, g) => {   // price / base - 1
     if (fixedPrice(g)) return 0;
     const x = px.sg[st]?.[g] || { s: 0, b: 0 }; const own = P(x.b + (dB[st]?.[g] || 0), x.s + (dS[st]?.[g] || 0));
     if (D.isLocal(g)) return own;
-    const m = px.mg[g]; const k = px.st[st].access * px.st[st].mapi;
+    const m = px.mg[g]; const k = access(st) * px.st[st].mapi;
     return k * (m ? P(m.B + (mB[g] || 0), m.S + (mS[g] || 0)) : 0) + (1 - k) * own;
   };
   const rows = [];
@@ -219,7 +230,7 @@ function evaluate(px, choice, instant, fullKeys) {
     for (const [g, q] of Object.entries(f.inp)) cost += q * D.price(g) * (1 + price(b.state, g));
     rows.push({ b, sales, cost, wages: f.wages, va: sales - cost, profit: sales - cost - f.wages });
   }
-  return { rows, price, dS, dB, mS, mB };
+  return { rows, price, dS, dB, mS, mB, cuts: CUTS };
 }
 
 // ---------------------------------------------------------------- THE BUTTON'S SIDE
@@ -238,9 +249,13 @@ function available(b, m, now) {
   return true;
 }
 // stateOrder(line id) -> the states in the order the pass visits them (the game's every_scope_state order changes from call to call)
-function button(px, bdLog, kind, stateOrder = () => px.order) {
+// prev: what an earlier press of the same game day left (10.180.5: the one-day memory) - its result, passed back in
+function button(px, bdLog, kind, stateOrder = () => px.order, prev = null) {
   const scriptPrice = (st, g) => px.sg[st]?.[g] ? px.sg[st][g].p : 0;   // the old script: base price where sg:<good> does not exist
-  const DS = {}, DB = {}, MS = {}, MB = {};   // the choices remembered: supply and demand added so far, by state and in the market
+  // the choices remembered: supply and demand added so far, by state and in the market (an earlier press of the day included)
+  const cl = o => JSON.parse(JSON.stringify(o || {}));
+  const DS = cl(prev?.mem.DS), DB = cl(prev?.mem.DB), MS = cl(prev?.mem.MS), MB = cl(prev?.mem.MB), DINF = cl(prev?.mem.DINF);
+  const thrMem = new Map(prev?.mem.thrMem), wMem = new Map(prev?.mem.wMem);
   const priceAfter = (st, g, ds, db) => {
     if (fixedPrice(g)) return 0;
     const x = px.sg[st]?.[g] || { s: 0, b: 0 }; const own = P(x.b + (DB[st]?.[g] || 0) + db, x.s + (DS[st]?.[g] || 0) + ds);
@@ -248,12 +263,15 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
     const m = px.mg[g] || { B: 0, S: 0 }; const k = px.st[st].access * px.st[st].mapi;
     return k * P(m.B + (MB[g] || 0) + db, m.S + (MS[g] || 0) + ds) + (1 - k) * own;
   };
-  const choice = new Map(); const log = [], trace = [];
+  const choice = new Map(prev?.choice); const log = [], trace = [];
   // THE RULE OF 2027-01-01 (kind 'v3'; the user's ruling after F386), the emitted script's arithmetic:
   //   a good's own output bonus, as the building reads it (the probe's OB lines; the files' bonus where an older log has none)
   //   the output cut of an electricity or transportation shortage, the state's supply taken as the larger of its own after the switch
   //   and what its producers of the good would make on the best method each can use (pot)
-  const V3 = kind === 'v3';
+  const V4 = kind === 'v4', V3 = kind === 'v3' || V4;   // v4 (10.180.5): v3 and the infrastructure rule
+  const regOf = Object.fromEntries(Object.entries(loc).map(([r, n]) => [n, r]));
+  // a state's infrastructure short of its usage, as the script reads it (the probe's ST line; the save for an older log), less what this day's presses have added
+  const deficit = st => { const v = px.st[st]; const [inf, use] = v && v.inf != null ? [v.inf, v.use] : (S.infra[regOf[st]] || [0, 0]); return use - inf - (DINF[st] || 0); };
   const obOf = (b, g) => !V3 || !D.multGoods.includes(g) ? 1 : Math.max(0, 1 + (bdLog.ob[b.key]?.[g] ?? D.fileBonus(g, b.region, TECH)));
   const pot = {};
   if (V3) for (const b of B) { const x = bdLog.bd[b.key]; if (!x) continue;
@@ -275,7 +293,7 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
   const w1 = new Map();
   for (const b of B) { const x = bdLog.bd[b.key]; if (!x) continue; let w = 0;
     if (x.occ >= 0.2 && x.level >= 1 && b.r.wh > 0) w = Math.max(0, (x.earn * b.r.heads - 52 * x.profit / x.occ / x.level) / b.r.wh);
-    w1.set(b.key, w); }
+    w1.set(b.key, wMem.has(b.key) ? wMem.get(b.key) : w); }   // (a building switched earlier today keeps the wage it was switched at)
   const mean = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0;
   for (const l of D.lines) {
     if (l.locked0) continue;   // the buttons above the list leave a locked line alone
@@ -283,11 +301,11 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
     const wc = mean(mine.map(b => w1.get(b.key)).filter(w => w > 0));
     for (const st of stateOrder(l.id)) for (const type of l.b) {
       const b = byKey.get(st + '|' + type); if (!b || !bdLog.bd[b.key]) continue;
-      const groups = D.profitGroups(type); if (!groups.length) continue;
+      const groups = D.makesGoods(type) ? D.G.get(type).filter(g => g.pure || (V4 && g.infra)) : []; if (!groups.length) continue;
       const x = bdLog.bd[b.key];
       const wst = mean(mine.filter(o => o.state === st).map(o => w1.get(o.key)).filter(w => w > 0)) || wc;
       const w = w1.get(b.key) > 0 ? w1.get(b.key) : wst;
-      let now = [...b.pms];
+      let now = [...(choice.get(b.key) || b.pms)];
       // the building's size as the script takes it: level x occupancy x throughput, the throughput from its earnings
       const r0 = recipe(now); let va = 0, gross = 0;
       const cuts = V3 && CUT_GOODS.some(g => D.allGroups(type).some(x => x.pms.some(m => (flowOf(m).i[g] || 0) > 0)));
@@ -296,6 +314,7 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
       for (const [g, q] of Object.entries(r0.i)) { va -= q * D.price(g) * (1 + scriptPrice(st, g)); gross += q * D.price(g); }
       let thr = 1 + x.thrMod;
       if (x.earn > 0 && va > 0 && va > 0.05 * gross && r0.heads > 0) thr = Math.max(0.5, Math.min(4, x.earn * r0.heads / 52 / va));
+      if (thrMem.has(b.key)) thr = thrMem.get(b.key);   // (switched earlier today: yesterday's earnings no longer fit its methods)
       b.thrE = thr;
       // THE STAFF (the user, 2026-12-31): every method, the active one too, is valued with all its jobs filled, at today's wage;
       // neither a labour shortage nor a change of wages is counted
@@ -303,6 +322,27 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
       let f0 = cuts ? cutFor(b, st, r0, r0, x.level * occ * thr, x.level * occ * thr, false) : 1;
       for (const g of groups) {
         const cur = now.find(m => b.gm[m] === g.g); if (!cur) continue;
+        if (g.infra) {
+          // THE INFRASTRUCTURE RULE (the user, 2027-01-01; 10.180.5): where the state uses more infrastructure than it has, a method of
+          // the group that adds more of it is taken, whatever it earns, unless a good it buys more of would be short after the switch
+          // (under half its demand: the market for a traded good, the state - or what the state could make - for a local one). The
+          // method with the most infrastructure that passes; otherwise the group is left alone.
+          const def = deficit(st), rc = recipe(now), sc0 = x.level * occ * thr, i0 = D.pm(cur).infra; let pick = null;
+          if (def > 0) for (const m of g.pms) { if (m === cur || !available(b, m, now) || !(D.pm(m).infra > (pick ? D.pm(pick.m).infra : i0))) continue;
+            const r = recipe(now.map(k => (k === cur ? m : k))); const f1 = cuts ? cutFor(b, st, r, rc, sc0, sc0, false) : 1; const d = {}; let short = false;
+            for (const gd of new Set([...Object.keys(rc.o), ...Object.keys(rc.i), ...Object.keys(r.o), ...Object.keys(r.i)])) { const ob = obOf(b, gd);
+              const ds = ((r.o[gd] || 0) * f1 - (rc.o[gd] || 0) * f0) * sc0 * ob, db = ((r.i[gd] || 0) - (rc.i[gd] || 0)) * sc0; d[gd] = [ds, db];
+              if (!(db > 0) || fixedPrice(gd)) continue;
+              let sup, dem; if (D.isLocal(gd)) { const y = px.sg[st]?.[gd] || { s: 0, b: 0 }; sup = Math.max(y.s + (DS[st]?.[gd] || 0) + ds, pot[st]?.[gd] || 0); dem = y.b + (DB[st]?.[gd] || 0) + db; }
+              else { const y = px.mg[gd] || { S: 0, B: 0 }; sup = y.S + (MS[gd] || 0) + ds; dem = y.B + (MB[gd] || 0) + db; }
+              if (sup * 2 < dem) short = true; }
+            if (!short) pick = { m, d, f1 }; }
+          trace.push({ key: b.key, group: g.g, infra: true, cut: {}, scores: {}, pick: pick ? g.pms.indexOf(pick.m) : -1, gain: pick ? D.pm(pick.m).infra - i0 : 0, need: def, thr, w, did: !!pick });
+          if (pick) { log.push({ key: b.key, group: g.g, from: cur, to: pick.m, gain: 0, infra: true });
+            DINF[st] = (DINF[st] || 0) + (D.pm(pick.m).infra - i0) * x.level; now = now.map(k => (k === cur ? pick.m : k)); f0 = pick.f1; thrMem.set(b.key, thr); wMem.set(b.key, w);
+            for (const [gd, [ds, db]] of Object.entries(pick.d)) { (DS[st] ||= {})[gd] = (DS[st][gd] || 0) + ds; (DB[st] ||= {})[gd] = (DB[st][gd] || 0) + db; MS[gd] = (MS[gd] || 0) + ds; MB[gd] = (MB[gd] || 0) + db; } }
+          continue;
+        }
         const cands = g.pms.filter(m => m === cur || available(b, m, now));
         const rc = recipe(now);
         const score = m => {
@@ -335,14 +375,14 @@ function button(px, bdLog, kind, stateOrder = () => px.order) {
         if (kind !== 'old' && bestM !== cur && !(gain > need)) { bestM = cur; best = sc[cur]; }
         if (bestM !== cur) {
           log.push({ key: b.key, group: g.g, from: cur, to: bestM, gain: best.s - sc[cur].s });
-          now = now.map(k => (k === cur ? bestM : k)); if (best.f1 != null) f0 = best.f1;
+          now = now.map(k => (k === cur ? bestM : k)); if (best.f1 != null) f0 = best.f1; thrMem.set(b.key, thr); wMem.set(b.key, w);
           if (best.d) { for (const [gd, [ds, db]] of Object.entries(best.d)) { (DS[st] ||= {})[gd] = (DS[st][gd] || 0) + ds; (DB[st] ||= {})[gd] = (DB[st][gd] || 0) + db; MS[gd] = (MS[gd] || 0) + ds; MB[gd] = (MB[gd] || 0) + db; } }
         }
       }
-      if (now.join() !== b.pms.join()) choice.set(b.key, now);
+      if (now.join() !== b.pms.join()) choice.set(b.key, now); else choice.delete(b.key);
     }
   }
-  return { choice, log, trace, pot };
+  return { choice, log, trace, pot, mem: { DS, DB, MS, MB, DINF, thrMem, wMem } };
 }
 
 // ---------------------------------------------------------------- the report
@@ -403,7 +443,7 @@ function outcome(name, choice) {
 }
 
 console.log(`\n== THE BUTTON'S OUTCOME in the model (weekly pounds; "a day later": the staff stays; "settled staff": added jobs filled to the building's present occupancy; "every job filled": the switched buildings fully staffed on the old and on the new methods, the end state the button's rule assumes)`);
-const old = button(px, bdLog, 'old'), neu = button(px, bdLog, 'new'), v3 = button(px, bdLog, 'v3');
+const old = button(px, bdLog, 'old'), neu = button(px, bdLog, 'new'), v3 = button(px, bdLog, 'v3'), v4 = button(px, bdLog, 'v4');
 if (C.labels.pressed_methods) {
   const pressed = readBD(C.labels.pressed_methods); const logged = new Map(); let same = 0, diff = 0; const ex = [];
   for (const b of B) { const lg = pressed.pm[b.key]; if (!lg) continue; const now = withSwitch(b, lg); if (now.join() !== b.pms.join()) logged.set(b.key, now);
@@ -419,6 +459,14 @@ outcome('THE SHIPPED BUTTON, replayed in the model (today\'s prices)', old.choic
 outcome(`THE NEW BUTTON (prices after each switch, one pass, choices remembered; margin ${MARGIN})`, neu.choice);
 outcome('THE BUTTON OF 2027-01-01 (the same, with each good\'s own output bonus and the cut of an electricity or transportation shortage)', v3.choice);
 { let same = 0, diff = 0; for (const b of B) { const a = (neu.choice.get(b.key) || b.pms).join(), c = (v3.choice.get(b.key) || b.pms).join(); if (a === c) same++; else diff++; } console.log(`\n   the two rules end on the same methods in ${same} buildings, on other methods in ${diff}`); }
+outcome('THE BUTTON OF 10.180.5 (the same, and a method that adds infrastructure is taken where the state is short of it)', v4.choice);
+{ const f = v4.log.filter(x => x.infra); const c = {}; for (const x of f) c[`${x.from.replace(/^pm_/, '')} -> ${x.to.replace(/^pm_/, '')}`] = (c[`${x.from.replace(/^pm_/, '')} -> ${x.to.replace(/^pm_/, '')}`] || 0) + 1;
+  const defs = px.order.filter(st => { const [inf, use] = S.infra[REG_OF[st]] || [0, 0]; return inf < use; });
+  console.log(`\n   states short of infrastructure: ${defs.length} of ${px.order.length}; infrastructure switches: ${f.length}` + (f.length ? ' (' + Object.entries(c).map(([k, n]) => `${k} x${n}`).join('; ') + ')' : ''));
+  // a second press in the same instant, the first one remembered: what is left to switch
+  const again = button(px, bdLog, 'v4', () => px.order, v4);
+  { const tot = c => evaluate(px, c, false).rows.reduce((t, r) => t + r.profit, 0); const t0 = tot(new Map()), t1 = tot(v4.choice), t2 = tot(again.choice); console.log(`   every building's weekly profit together (settled staff): ${fmt(t0, 0)} before, ${t1 - t0 >= 0 ? '+' : ''}${fmt(t1 - t0, 0)} after one press, ${t2 - t0 >= 0 ? '+' : ''}${fmt(t2 - t0, 0)} after a second press the same day`); }
+  console.log(`   a second press in the same instant switches ${again.log.length} group(s) more` + (again.log.length ? ': ' + again.log.slice(0, 6).map(x => `${x.key.replace('building_', '')} ${x.from.replace(/^pm_/, '')}>${x.to.replace(/^pm_/, '')}`).join('; ') : '')); }
 const cnt = {}; for (const s of v3.log) cnt[`${s.from} -> ${s.to}`] = (cnt[`${s.from} -> ${s.to}`] || 0) + 1;
 console.log('\n   the 2027-01-01 button\'s switches: ' + Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} x${n}`).join('; '));
 
@@ -443,6 +491,7 @@ if (flag('trace')) {
   for (const l of logLines) { if (l.includes('PMR_PX|PRESS|logged')) { cur = { head: l.slice(l.indexOf('PMR_PX|')).trim(), score: new Map(), pick: new Map(), cut: new Map(), pot: new Map() }; blocks.push(cur); continue; }
     if (l.includes('PMR_PX|PRESSED')) { cur = null; continue; } if (!cur) continue;
     const i = l.indexOf('PMR_MC|'); if (i < 0) continue; const f = l.slice(i).trim().split('|');
+    if (f[1] === 'INFRA') cur.infra = true;
     if (f[1] === 'SCORE') { cur.score.set(`${f[2]}|${f[3]}|${f[4]}|${f[5]}`, +f[6]); if (f[7] != null) cur.cut.set(`${f[2]}|${f[3]}|${f[4]}|${f[5]}`, +f[7]); }
     else if (f[1] === 'POT') cur.pot.set(f[2], [+f[3], +f[4]]);
     else if (f[1] === 'PICK') cur.pick.set(`${f[2]}|${f[3]}|${f[4]}`, { pick: +f[5], gain: +f[6], need: +f[7], thr: +f[8], did: +f[9], w: +f[10], occ: +f[11] }); }
@@ -450,9 +499,9 @@ if (flag('trace')) {
   if (!blk) throw new Error('profit_button_model: the log holds no logged press (PMR_PX|PRESS|logged)');
   // the model replays the pass in the game's own order of states, line by line
   const ord = {}; for (const k of blk.pick.keys()) { const [st, type] = k.split('|'); const a = (ord[D.lineOf.get(type)] ||= []); if (!a.includes(st)) a.push(st); }
-  const RULE = blk.cut.size ? 'v3' : 'new';
+  const RULE = blk.infra ? 'v4' : blk.cut.size ? 'v3' : 'new';
   const rerun = button(px, bdLog, RULE, id => [...(ord[id] || []), ...px.order.filter(st => !(ord[id] || []).includes(st))]);
-  console.log(`\n== THE GAME'S PRESS against the model (${blk.head}; the rule of ${RULE === 'v3' ? '2027-01-01' : '31 December'}): ${blk.pick.size} groups decided in the game, ${rerun.trace.length} in the model`);
+  console.log(`\n== THE GAME'S PRESS against the model (${blk.head}; the rule of ${RULE === 'v4' ? '10.180.5' : RULE === 'v3' ? '2027-01-01' : '31 December'}): ${blk.pick.size} groups decided in the game, ${rerun.trace.length} in the model`);
   let same = 0, diff = 0, miss = 0; const es = [], et = []; const rows = [];
   for (const t of rerun.trace) { const k = `${t.key}|${t.group}`; const g = blk.pick.get(k); if (!g) { miss++; continue; }
     et.push(Math.abs(g.thr / t.thr - 1));
@@ -461,7 +510,15 @@ if (flag('trace')) {
   console.log(`   the same decision in ${same} groups, another in ${diff}; ${miss} of the model's groups not in the game's log`);
   console.log(`   throughput estimate |game / model - 1|: ${stat(et)}\n   scores |game - model| / |model|: ${stat(es)}`);
   for (const r of rows.slice(0, 20)) console.log('     ' + r);
-  if (RULE === 'v3') {
+  // A SECOND LOGGED PRESS OF THE SAME INSTANT (case.json second_block): the model presses again with the first press remembered
+  if (C.second_block != null) { const b2 = blocks[+C.second_block]; if (!b2) throw new Error('profit_button_model: no logged press number ' + C.second_block);
+    const ord2 = {}; for (const k of b2.pick.keys()) { const [st, type] = k.split('|'); const a = (ord2[D.lineOf.get(type)] ||= []); if (!a.includes(st)) a.push(st); }
+    const r2 = button(px, bdLog, RULE, id => [...(ord2[id] || []), ...px.order.filter(st => !(ord2[id] || []).includes(st))], rerun);
+    let sm = 0, df = 0, ms = 0, gd = 0, md = 0; const ex = [];
+    for (const t of r2.trace) { const g = b2.pick.get(`${t.key}|${t.group}`); if (!g) { ms++; continue; } const gDid = g.did === 1; if (gDid) gd++; if (t.did) md++;
+      if (gDid === t.did && (!gDid || g.pick === t.pick)) sm++; else { df++; if (ex.length < 12) ex.push(`${t.key}|${t.group}: game ${gDid ? 'switched to #' + g.pick : 'stayed'} (gain ${g.gain}, needs ${g.need}, throughput ${g.thr}, wage ${g.w}) | model ${t.did ? 'switched to #' + t.pick : 'stayed'} (gain ${(+t.gain).toFixed(1)}, needs ${(+t.need).toFixed(1)}, throughput ${t.thr.toFixed(3)}, wage ${t.w.toFixed(1)})`); } }
+    console.log(`   THE SECOND PRESS of the same instant (${b2.head}): the same decision in ${sm} groups, another in ${df}; ${ms} not in the game's log; switched: game ${gd}, model ${md}`); for (const e of ex) console.log('     ' + e); }
+  if (RULE !== 'new') {
     const ec = []; let cutG = 0, cutM = 0; for (const t of rerun.trace) for (const [m, v] of Object.entries(t.cut)) { const g = blk.cut.get(`${t.key}|${t.group}|${m}`); if (g == null) continue; ec.push(Math.abs(g - v)); if (g < 0.999) cutG++; if (v < 0.999) cutM++; }
     console.log(`   what is left of the output after the cut |game - model|: ${stat(ec)}; candidates with a cut: game ${cutG}, model ${cutM}`);
     const ep = []; const bad = []; for (const [st, [e, t]] of blk.pot) { const m = rerun.pot[st] || {}; for (const [g, v] of [['electricity', e], ['transportation', t]]) { const mv = m[g] || 0; const d = Math.abs(v - mv) / Math.max(1, mv); ep.push(d); if (d > 0.05) bad.push(`${st} ${g}: game ${v} model ${mv.toFixed(1)}`); } }
@@ -553,4 +610,53 @@ if (flag('bonus-check')) {
   { const w = paired.filter(r => r.exp !== 1); console.log(`   of them with a bonus in the files: ${w.length}; |save / files - 1|: ${stat(w.map(r => Math.abs(r.got / r.exp - 1)))}; the bonuses: ${[...new Set(w.map(r => r.g + ' ' + r.exp.toFixed(2)))].join(', ')}`); }
   const by = {}; for (const r of rows.filter(r => r.got == null && r.occ > 0.3)) (by[r.g + ' ' + r.key.split('|')[1].replace('building_', '')] ||= []).push(r.raw / r.exp);
   console.log('   alone in its building (output over recipe x staff x throughput, over 1 + the files\' bonus): ' + Object.entries(by).map(([k, v]) => `${k} ${stat(v).replace(/, mean.*median /, ', median ').replace(/, 9 in.*/, '')}`).join('; '));
+}
+
+// ---------------------------------------------------------------- one group's methods, valued alone on the truth side
+// --group-check <building>:<group>: for every such building, each method the country can use there, valued as --regret values a
+// switch (that one switch alone, every job filled, the prices after it): which method earns most, and where the active one stands.
+if (arg('group-check')) {
+  const [type, grp] = arg('group-check').split(':'); const G0 = D.allGroups(type).find(g => g.g === grp);
+  if (!G0) throw new Error(`profit_button_model: ${type} has no group ${grp}`);
+  for (const b of B) { if (b.type !== type || !bdLog.bd[b.key]) continue; const act = b.pms.find(m => b.gm[m] === grp); if (!act) continue;
+    const full = new Set([b.key]); const p0 = evaluate(px, new Map(), false, full).rows.find(r => r.b.key === b.key).profit; const row = {};
+    for (const m of G0.pms) { if (m !== act && !available(b, m, b.pms)) continue; if (m === act) { row[m] = 0; continue; }
+      const c = new Map([[b.key, b.pms.map(k => (k === act ? m : k))]]); row[m] = evaluate(px, c, false, full).rows.find(r => r.b.key === b.key).profit - p0; }
+    console.log('GC ' + JSON.stringify({ tag: C.tag, key: b.key, levels: b.levels, occ: +(b.staffing / b.levels).toFixed(2), act, p0: Math.round(p0), d: Object.fromEntries(Object.entries(row).map(([m, v]) => [m, Math.round(v)])) })); }
+}
+
+// ---------------------------------------------------------------- WHERE THE PRESS GOES WRONG, by cause
+// --why: for the press of the 2027-01-01 rule, every switched building's weekly profit change four ways:
+//   expected   what the button counted when it switched it
+//   alone      the truth with this building's switches alone, every job filled        (expected - alone: the button misjudged the switch itself)
+//   together   the truth with the whole press, every job filled                        (alone - together: the other switches of the press moved its prices)
+//   settled    the truth with the whole press, added jobs filled to today's occupancy  (together - settled: jobs it cannot fill)
+// and what the press does to the buildings it did NOT switch (their prices move too: nobody counted that).
+if (flag('why')) {
+  const choice = v3.choice; const base0 = evaluate(px, new Map(), false), end = evaluate(px, choice, false);
+  const idx = new Map(base0.rows.map((r, i) => [r.b.key, i])); const expBy = new Map(); for (const x of v3.log) expBy.set(x.key, (expBy.get(x.key) || 0) + x.gain);
+  const T = { n: 0, exp: 0, alone: 0, together: 0, settled: 0, p0: 0 }; const by = {}; const worst = [];
+  for (const k of choice.keys()) { const full = new Set([k]), i = idx.get(k); const b = byKey.get(k);
+    const b0 = evaluate(px, new Map(), false, full).rows[i].profit, one = evaluate(px, new Map([[k, choice.get(k)]]), false, full);
+    const alone = one.rows[i].profit - b0, together = evaluate(px, choice, false, full).rows[i].profit - b0, settled = end.rows[i].profit - base0.rows[i].profit, exp = expBy.get(k) || 0;
+    const c = one.cuts.get(k) || [0, 0, 0]; const occ = b.staffing / b.levels;
+    const cause = c[2] > 0 || (c[0] > 0 && c[2] === 0 && c[0] !== c[1] && false) ? 'an input short in the market' : c[0] > 0 || c[1] > 0 ? 'electricity or transportation short' : occ < 0.8 ? 'short of hands' : 'none of these';
+    T.n++; T.exp += exp; T.alone += alone; T.together += together; T.settled += settled; T.p0 += base0.rows[i].profit;
+    const o = (by[cause] ||= { n: 0, exp: 0, alone: 0, together: 0, settled: 0 }); o.n++; o.exp += exp; o.alone += alone; o.together += together; o.settled += settled;
+    worst.push({ k, exp, alone, together, settled, cause }); }
+  let others = 0, othersP0 = 0, nOth = 0; end.rows.forEach((r, i) => { if (choice.has(r.b.key)) return; others += r.profit - base0.rows[i].profit; othersP0 += base0.rows[i].profit; nOth++; });
+  console.log(`\n== WHERE THE PRESS GOES WRONG (${C.tag}; the rule of 2027-01-01; weekly pounds)`);
+  console.log(`WHY ${JSON.stringify({ tag: C.tag, date: S.date, n: T.n, p0: Math.round(T.p0), exp: Math.round(T.exp), alone: Math.round(T.alone), together: Math.round(T.together), settled: Math.round(T.settled), others: Math.round(others), othersP0: Math.round(othersP0), nOth, by: Object.fromEntries(Object.entries(by).map(([c, o]) => [c, { n: o.n, exp: Math.round(o.exp), alone: Math.round(o.alone), together: Math.round(o.together), settled: Math.round(o.settled) }])) })}`);
+  console.log(`   ${T.n} switched buildings (profit ${fmt(T.p0, 0)} before): expected ${fmt(T.exp, 0)}, alone ${fmt(T.alone, 0)}, together ${fmt(T.together, 0)}, settled ${fmt(T.settled, 0)}; the ${nOth} buildings not switched ${fmt(others, 0)} (on ${fmt(othersP0, 0)})`);
+  for (const [c, o] of Object.entries(by)) console.log(`     ${c.padEnd(36)} ${String(o.n).padStart(4)} buildings: expected ${fmt(o.exp, 9)}, alone ${fmt(o.alone, 9)}, together ${fmt(o.together, 9)}, settled ${fmt(o.settled, 9)}`);
+  worst.sort((a, b) => (a.alone - a.exp) - (b.alone - b.exp)); console.log('   misjudged most (expected, alone, together, settled):');
+  for (const w of worst.slice(0, ROWS)) console.log(`     ${w.k.replace('building_', '').padEnd(50)} ${fmt(w.exp, 8)}${fmt(w.alone, 9)}${fmt(w.together, 9)}${fmt(w.settled, 9)}   ${w.cause}`);
+}
+
+// ---------------------------------------------------------------- market access against infrastructure (exploration)
+// --access-check: the logged market access of every state against min(1, infrastructure / its usage) of the save
+if (flag('access-check')) {
+  const regOf = Object.fromEntries(Object.entries(loc).map(([r, n]) => [n, r])); const e = []; let def = 0, n = 0; const ex = [];
+  for (const [st, v] of Object.entries(px.st)) { const r = regOf[st]; if (!r || !S.infra[r]) continue; const [inf, use] = S.infra[r]; const a = use > 0 ? Math.min(1, inf / use) : 1; n++; if (inf < use) def++; e.push(Math.abs(a - v.access)); if (Math.abs(a - v.access) > 0.02 && ex.length < 8) ex.push(`${st}: infrastructure ${inf.toFixed(0)} of ${use.toFixed(0)} -> ${a.toFixed(3)}, the game's access ${v.access}`); }
+  console.log(`\n== MARKET ACCESS (${C.tag}): ${n} states, ${def} with less infrastructure than they use; |min(1, infrastructure / usage) - the game's| ${stat(e)}`); for (const x of ex) console.log('     ' + x);
 }

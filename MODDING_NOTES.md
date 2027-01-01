@@ -781,6 +781,21 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   switched 84 groups, a press right after it 43 more of 934). Compare two presses only with a game day between them.
 - **A console command typed right after a click on a panel button can be lost** (F387: one `event` line of a batch never ran, the
   commands after it did): check the harvested log for each dump's BEGIN line before leaving the moment.
+- **`error.log` is started again at every load of a save, and its notes on script are written at start-up only** (F388). "Variable
+  'x' is used but is never set" and "… is set but is never used" name a variable some script reads that no script can set, or the
+  other way round (a local variable too); "Event x is orphaned" names an event nothing fires. They come once, while the game loads
+  its script, and are gone from the file once a save is loaded. So: read `error.log` AT THE MAIN MENU, before loading anything,
+  after every change to a script of ours; a look after a load cannot see them. A scripted effect with an argument (`$G$`) counts
+  as setting or reading only the names its calls really pass: a loop over every good "reads" the ones no call ever sets.
+- **A variable can be given a life**: `set_variable = { name = x value = y days = 1 }`, on a state or a country. One day is exactly
+  the life of what a script must remember about a switch it has just made (the game's own supply, demand and earnings are
+  yesterday's until a day passes): set at a press on 1 January, present for the rest of that instant and gone on 2 January, when
+  the game's figures carry the switch (F388, 46 states). Set the variable again to add to it (`value = { value = var:x add = … }
+  days = 1`); nothing has to tick or clean up.
+- **A state's infrastructure reads as a value**: `infrastructure` and `infrastructure_usage` in a state's scope (`set_local_variable
+  = { name = d value = { value = infrastructure_usage subtract = infrastructure } }`), equal to the save's figures. Market access
+  is the smaller of 1 and infrastructure ÷ usage, exactly (five countries' states). A method's `state_infrastructure_add` under
+  `workforce_scaled` is per staffed level.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).
