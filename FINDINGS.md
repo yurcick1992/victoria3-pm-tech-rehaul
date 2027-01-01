@@ -536,6 +536,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F388 | The "profit" button, §10.180.5: on goods and wages the more advanced railway method is the LESS profitable one in 399 of 509 railways with a choice (32 logged countries), so "profit" choosing railway methods would downgrade them; where the press goes wrong, by the model: of the gain the button expects, 31% is lost to misjudging a building's own switch (two thirds of that to shortages it does not count), 36% to the press's other switches moving its prices (nearly all in Britain 1922 and 1936, France 1936 and the USA 1936: each building for itself in a market its country makes) and 9% to jobs it cannot fill; the infrastructure rule makes 51 switches in the 32 countries (30 street lighting, 18 ports, 3 railways; 78 of 1,160 states short); in the game the press takes the model's decision in 978 of 984 groups and a second press of the same instant in 983 of 984, the one-day memory is there after a press and gone the next day, and the real button switched the logged press's 149 and 27 buildings; a press costs Britain 1922 2.8% of GDP after ten weeks and 1.9% after six months against the same campaign not pressed, France 1936 2.8%: profit is not GDP (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED (script = model); its reading of the GDP loss ("profit is not GDP") REFUTED by F389: profit falls with value added; its note that `error.log` starts again at every load narrowed by F389; built and deployed as `1.2.1.d2` "built 2027-01-01 17:12" |
 | F389 | The "profit" button, §10.180.6: the profit a press makes is measurable off the buildings' own `weekly_profit` and `earnings` (no save), and ten weeks after a press the goods producers earn LESS profit than in the same campaign not pressed: Britain 1922 −£120,941 a week (−1.6%; value added −1.5%), France 1936 −£307,567 (−3.0%; −2.9%), which corrects F388's "profit is not GDP"; one line carries each loss (Britain's steel mills, as the press takes steel carriages off 16 railways in a market Britain supplies 91% of; France's arms works, whose added output sinks small arms by 0.061 of base): the press moves the price of a good the country itself makes against its other buildings; the estimator does use the whole market (Canada, 1–30% of its market: 192 of 192 decisions, next-day prices within 0.014 of base); no switch into a shortage and the smallest first are in the game as in the model (983 of 984 decisions, the order of lines and states exact, the real button the logged press's 130 buildings); the model's truth side predicted gains for both presses and cannot judge what a country earns (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED; the mechanism read off orders and prices, not isolated; built and deployed as `1.2.1.d2` "built 2027-01-01 19:12"; one proposal open (BACKLOG §F) |
 | F390 | A GDP-maximising button in place of "profit" (the user's test): the displayed GDP is the goods producers' value added at the market's prices (0.97–0.99 of the top bar in four countries); a button maximising it under §10.180.6's rules lowers GDP more than the profit button in Britain 1922 (−6.1% against not pressed; profit −2.2%) and France 1936 (−4.0%; −3.5%) and matches it in Brazil 1922 (+10.6%): it treats labour as free and switches automation off where nobody can be hired, and its price term cuts output (textile) for a price rise the buyers do not grant in France; a second variant, profit plus the price change on the country's other buildings, gives Britain +0.7% and France −9.1%; France's arms works lose under all three through under-staffed works filling up (`20270101_manual_gdp_button`; six legs in the game on two saves, n = 1 per leg) | MEASURED; neither variant adopted, the deployed button stays §10.180.6's; one proposal open (BACKLOG §F) |
+| F391 | The four method buttons of §10.180.8 pressed in the game (Britain 1922): every kind of click runs its own effect on the row above the list and on a line (click, shift-click, right-click), a locked line is skipped and the rural view moves rural lines alone; the click without shift raised 155 rural automation groups and 96 rural secondary groups, and of the 36 and 8 goods those switches buy more of, 3 and 0 were short days later (one a miss of the size estimate, one a rise of demand the press did not make, one a fall of supply); a shift-click needs vanilla's `click_modifiers` block (a bare `onshift` is refused when the panel is drawn and the plain click runs); the game takes away a method that needs electricity where the state makes none (14 of 14 that Primary had put there, within five days), so such a method is passed over there (`20270101_manual_four_buttons`; one save, n = 1) | MEASURED; built and deployed as `1.2.1.d2` "built 2027-01-01 21:36"; five readings of Claude's await the user (§10.180.8) |
 
 ---
 
@@ -32852,3 +32853,90 @@ in France its script is not the model, so its −9.1% is of the script as built.
 **Proposal, not ruled** (BALANCE_FRAMEWORK §10.180.7, BACKLOG §F): keep the profit aim. The one cause met that a change could
 remove without a new aim is part 6: where a candidate has fewer jobs than the building has workers, count the output of the
 jobs it fills, which departs from "every job filled" on one side only.
+
+---
+
+## F391 — THE FOUR METHOD BUTTONS OF §10.180.8, PRESSED IN THE GAME: EVERY KIND OF CLICK RUNS ITS OWN EFFECT, LOCKS AND VIEWS HOLD, AND THE CLICK WITHOUT SHIFT LEAVES 3 OF 36 (AUTOMATION) AND 0 OF 8 (SECONDARY) GOODS SHORT DAYS LATER; A SHIFT-CLICK NEEDS VANILLA'S `click_modifiers` BLOCK; THE GAME TAKES AWAY A METHOD THAT NEEDS ELECTRICITY WHERE THE STATE MAKES NONE
+
+**The claim.** (1) The four buttons do what §10.180.8 says, each kind of click separately. (2) "Only where it wouldn't create
+shortages" holds in the game to the accuracy of the size estimate. (3) Three things about the game itself were found by
+pressing and decide how the buttons are written.
+
+**Arms, n, span, session.** Not a harness session: `tools/testbed/sessions/20270101_manual_four_buttons`. A probe copy of the
+debug book `1.2.1.d2` (the probe's dumps, and a log line naming every button effect that runs), on a copy of the user's 1922
+campaign played as Britain (`tag GBR`), 1–10 January 1922, through computer use; then the deployed build once, as Brazil.
+Three game instances (one restart for the interface file, one after a crash). n = 1 country, one save.
+
+**1. Which effect each click runs** (the log line of the effect, read from the harvested copy of `debug.log`):
+
+| click | row above the list | a line's own button |
+|---|---|---|
+| Primary | `latest_all_all` | `latest_textile` |
+| Profit | `profit_all_all` | `profit_textile` |
+| Secondary: click · shift-click · right-click | `sec_safe_all_all` · `sec_all_all_all` · `sec_none_all_all` | `sec_safe_textile` · `sec_all_textile` · `sec_none_textile` |
+| Automation: click · shift-click · right-click | `auto_safe_all_all` · `auto_all_all_all` · `auto_none_all_all` | `auto_safe_textile` · `auto_all_textile` · `auto_none_textile` |
+
+With the Textile Mills line locked, six presses of the row (both clicks without shift, Primary, Profit, both right-clicks)
+called 10 to 29 lines each and never Textile Mills. In the rural view the row ran `auto_safe_all_rural`, `sec_none_all_rural`
+and `latest_all_rural`, and the dumps show rural groups alone moving (automation: 155 rural groups up, 0 of 132 urban).
+
+**2. What each does to the methods** (Britain; the buildings' dumps before and after a press, the groups by class):
+
+| press | groups moved | where they stand after | other classes |
+|---|---|---|---|
+| Automation, right-click | 248 down (1,941 levels) | 330 on the first method, 11 on the last (textile mills' automation, tied to their main method) | unchanged |
+| Automation, click, rural view, 3 January | 155 up (1,385 levels) | rural: 133 last, 22 between, 54 first | one main method dropped by the game (part 4) |
+| Secondary, click, rural view, 6 January | 96 up (840 levels) | rural: 94 last, 2 between | unchanged by the button |
+| Automation and Secondary, shift-click, 10 January | 156 up (893 levels) and 202 up (4,396 levels) | automation 270 last of 341, secondary 319 last of 331; the rest gated by a technology or a principle Britain lacks | unchanged |
+| Primary, fresh load | 130 up (2,316 levels) | 193 last of 436 | 4 textile mills' automation follows their main method; lines that start locked untouched (144 of 144) |
+
+**3. The click without shift and shortages.** Rural view, the figures read three and four days after the press:
+
+| press | goods its switches buy more of, or make less of | short afterwards (demand above twice the supply) |
+|---|---|---|
+| Automation, 3 January | 36 (a traded good once, a local good per state) | 3 |
+| Secondary, 6 January | 8 | 0 |
+
+The three:
+- **Lhasa, transportation**: 21.5 supplied and 12.4 demanded before, 20.9 and 48.9 after. A logging camp of 6 levels went to
+  log carts (4 transportation a level). It stood on electric saw mills in a state with no electricity, so its earnings gave no
+  size and the estimate fell back on its throughput modifier (1.11); the demand it added fits about 1.45. A miss of the estimate.
+- **Wales, electricity**: 62.3 and 85.6 before, 62.8 and 133.8 after. The press's own methods there (electric fencing and
+  refrigerated cars on a ranch of 2 levels) add about 6 of the 48. The rest was not traced.
+- **Eastern Himalayas, transportation**: demand 0.4 before and 6.7 after, inside twice the 5.1 supplied; the supply fell to 3.3.
+
+The nearest to short among the rest: transportation in the Lowlands at 1,110 against 2,054 and in Lancashire at 828 against
+1,495, engines at 15,906 against 27,687: the button stops just inside the limit, as ruled.
+
+**4. Three things about the game.**
+- **A shift-click is declared with `click_modifiers = { ondefault = … onshift = … }`** (vanilla's `gui/companies_panel.gui`). A
+  bare `onshift` beside `onclick` is refused when the panel is drawn ("Callback property 'onshift' not handled", 96 lines in
+  `error.log`, none at start-up) and the click runs `onclick`. The game does not re-read an interface file while it runs.
+- **A method with `required_input_goods = electricity` (43 in the build) in a state that makes no electricity.**
+  `can_activate_production_method` allows it; the game then removes it. Primary put electric trains on 13 railways (32 levels)
+  and the electric arc process on one steel mill in states with a supply of exactly 0, and all 14 were back on the method
+  below within five days; 27 railways in states that make some kept theirs, 8 of them in states short of it. A logging camp on
+  electric saw mills in such a state was stepped down by the game in the same instant the button switched its automation. With
+  the guard of §10.180.8 (such a method only where the state produces the good) Primary switched 37 groups into
+  electricity-needing methods, all in states that make some, and the shift-clicks 36.
+- **Right after a right-click, some methods cannot be switched back the same instant.** A shift-click straight after "automation
+  off" left 22 groups below where they started (assembly lines, refrigerated cars, electric fencing: all methods that need
+  electricity, most of them in states whose electricity supply is 0.36 to 0.72 of the demand). Days later the shift-click
+  reaches them. Seen, not explained.
+
+**5. The test tools' own limits, found the same way.**
+- The computer-use tool's shift-modified click is not seen by the game: it ran the plain click every time. Shift held down by a
+  script for some seconds while the tool clicks is seen. The first "shift-click" results of this session were plain clicks.
+- The third rewrite of the probe copy's script files under the running game crashed it (an access violation on reload); the
+  same files load cleanly from a fresh start.
+- `debug.log` is a ring: the lines of the first presses were gone from it minutes later and were read from the harvested copy.
+
+**Confidence.** Part 1 is read off the game's own log, press by press. Part 2 and part 3 are one country on one save; the
+shortage count depends on what else moved in those days. The guard's effect is counted, on one press each.
+
+**What it does NOT say.**
+- Nothing about what the buttons do to profit or GDP: not measured here.
+- Nothing about the click without shift in the all-buildings view on clean figures: the clean legs ran in the rural view (the
+  first, all-view press came the same instant as a right-click and worked on stale figures).
+- The deployed build has no log lines: there the presses were checked by the tooltips shown and by an `error.log` with no new
+  line, and its scripts are the probe copy's byte for byte.

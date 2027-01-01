@@ -819,6 +819,26 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   `activate_production_method` steps a textile mill's main method down, the mill's Automatic Power Looms (unlocked by the method
   it left) is already replaced by the first method of that group the building may use when the script reaches the group. The
   goods of the dropped method are in no variable of the script.
+- **A shift-click on a button** (F391): `click_modifiers = { ondefault = "[…]" onshift = "[…]" }` (and `rightclick_modifiers`
+  for the right button), as `gui/companies_panel.gui` does; `onrightclick` beside it still works. A bare `onshift = …` beside
+  `onclick` is NOT a property: the engine writes "Callback property 'onshift' not handled" and "Error setting properties" when
+  the widget is DRAWN (nothing at start-up, so a start-up read of `error.log` misses it) and the click runs `onclick`. Read
+  `error.log` again after opening a panel that was changed.
+- **What reloads under a running game** (F391): scripted effects are re-read when their file is rewritten (the start-up notes on
+  variables are written again); an interface file under `gui/` is not, a restart is needed. The third rewrite of a 6 MB effects
+  file under one running game crashed it (an access violation). Emit once, then start the game.
+- **`required_input_goods` and a state that makes none of the good** (F391; electricity in all 43 methods of the build):
+  `can_activate_production_method` answers yes, a script can switch to the method, and the game removes it again — within five
+  days (13 railways on electric trains and a steel mill on the electric arc process, all in states with an electricity supply
+  of exactly 0; railways in states that make some kept theirs, short or not), or in the same instant when another method of
+  that building is switched. So a script that climbs a ladder asks for `exists = sg:<good> sg:<good> = { state_goods_production > 0 }`
+  itself. Separately, right after a method that needs electricity is switched off, `can_activate_production_method` refused it
+  in the same instant in 22 buildings of states with little electricity, and allowed it days later: seen, not explained.
+- **`debug.log` is a ring under a long session** (F391): lines logged minutes earlier were gone from it and its last line was cut
+  mid-word. Read the harvested copy (`tools/testbed/harvest_px_log.mjs`), never the live file, for what a click did.
+- **A modifier click from the computer-use tool is not seen by the game** (F391): its shift-modified click ran the plain click
+  every time. Hold the key from a script for a few seconds (user32 `keybd_event`, key down, sleep, key up in a `finally`) and
+  click with the tool meanwhile; the game then sees a shift-click.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

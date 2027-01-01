@@ -1148,6 +1148,15 @@ stale output except under `common/history`, which an emitter writing there must 
   it needs no save of the dump's moment. ⚠ The truth side predicts next-day prices well and NOT what a country earns weeks later
   (F389: it said +2.7% and +3.4% of value added where the game showed −1.5% and −2.9%). The cases of F389, with `totals.mjs`, are
   under `tools/testbed/sessions/20270101_manual_profit_button_no_shortage`; `sweep4.sh` beside F386's cases.
+  **The four buttons (§10.180.8, F391).** The actions are `latest` (the MAIN group to the furthest usable method: "primary"),
+  `profit`, `sec_safe` / `auto_safe` (a click: the furthest method above the active one that leaves no good short, run through
+  the pass of "profit" — `profit(b, g, ind, log, 'max')`), `sec_all` / `auto_all` (a shift-click) and `sec_none` / `auto_none`
+  (a right-click). A shift-click is emitted as vanilla's `click_modifiers = { ondefault onshift }` block. A method with
+  `required_input_goods` counts as usable on a ladder only where it is active or the state produces the good (`usable`). A probe
+  build writes `PMR_MC|RUN|<effect>` to `debug.log` for every button effect that runs. The presses are under
+  `tools/testbed/sessions/20270101_manual_four_buttons`; `check_buttons.mjs` there reads two buildings' dumps of a leg: what
+  moved by class, locked lines and views, and `--short <prices label> --class <class>` the goods a press's switches buy more of
+  and whether they are short afterwards.
   **Two test aims beside the profit button (§10.180.7, F390), off by default.** The emitter reads `ui.method_controls_aim`:
   `gdp` (the country's value added at the market's prices, no wage term, plus the price change on the country's other goods
   producers' net sales) or `country` (the profit button's worth plus that price term); absent, the output is §10.180.6's byte

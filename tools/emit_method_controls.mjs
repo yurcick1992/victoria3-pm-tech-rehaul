@@ -21,9 +21,11 @@
 //   automation  any other group that holds a labour-saving method (tools/lib_automation_methods.mjs, the build's one definition)
 //   secondary   every other group
 // THE ACTIONS, each as a scripted effect `pmr_mc_<action>_<line>` in a country's scope, walking its states:
-//   latest      every classed group to the furthest method the state can activate (`can_activate_production_method`), main group first
-//   auto_all / auto_none    the automation groups to the furthest / the first method
-//   sec_all / sec_none      the secondary groups to the furthest / the first method
+// THE FOUR BUTTONS (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.8): primary, profit, secondary and luxury, automation and transportation.
+//   latest      the MAIN group to the furthest method the state can activate (`can_activate_production_method`): the "primary" button
+//   auto_safe / sec_safe    a click: the automation / the secondary groups as far up as a switch leaves no good short (THE SAFE STEP below)
+//   auto_all / sec_all      a shift-click: the same groups to the furthest method, whatever that does to supply
+//   auto_none / sec_none    a right-click: the same groups to the first method
 //   profit      in a building that makes goods, every classed group whose methods are goods and jobs only (PURE below) to the method with
 //               which the building earns most AT THE PRICES AFTER THE SWITCH (BALANCE_FRAMEWORK 10.180.3; "THE PROFIT ESTIMATE" below):
 //               the building's own size and staff, every good it makes or buys at the state's price once the switch is in the state's
@@ -69,7 +71,7 @@ if (SELFTEST && !/^[A-Z]{3}$/.test(SELFTEST)) throw new Error(`emit_method_contr
 // ---------------------------------------------------------------- what the game will load
 // The buildings, groups, methods, lines and each group's class are read by tools/lib_method_controls.mjs, the one reading the model of the
 // "profit" button (tools/profit_button_model.mjs) shares.
-const { BLD, PMG, GOODS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, makesGoods, multGoods } = methodData({ game: GAME, mod: MOD, cfg: CFG, repo: REPO });
+const { BLD, PMG, PMB, GOODS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, makesGoods, multGoods } = methodData({ game: GAME, mod: MOD, cfg: CFG, repo: REPO });
 
 // ---------------------------------------------------------------- the scripts
 const T = n => '\t'.repeat(n);
@@ -85,10 +87,16 @@ const num = x => { const s = (+x.toFixed(4)).toString(); return s === '-0' ? '0'
 const present = b => `has_building = ${b}`;
 
 // to the furthest method the state can activate (to: 'last'), or to the first (to: 'first')
+// A METHOD THAT REQUIRES A GOOD (`required_input_goods`, electricity in every case today) is not "the furthest the state can use" where the
+// state makes none of it: can_activate_production_method says yes there, and the game then takes the method away again within days (and
+// at once when another method of the building is switched). Found by pressing, 2027-01-01: "primary" put electric trains on 13 railways
+// of states with no electricity. Such a method counts as usable only where it is already active or the state produces the good.
+const required = m => [...(PMB[m] || '').matchAll(/\brequired_input_goods\s*=\s*([a-z_]+)/g)].map(x => x[1]);
+const usable = (b, m) => { const r = required(m); return r.length ? `OR = { is_production_method_active = ${sel(b, m)} AND = { can_activate_production_method = ${sel(b, m)} ${r.map(g => `exists = sg:${g} sg:${g} = { state_goods_production > 0 }`).join(' ')} } }` : avail(b, m); };
 function ladder(b, g, to, ind) {
   const order = to === 'last' ? [...g.pms].reverse().slice(0, -1) : [g.pms[0]];
   return order.map((m, i) =>
-    `${T(ind)}${i ? 'else_if' : 'if'} = { limit = { ${avail(b, m)} } if = { limit = { NOT = { is_production_method_active = ${sel(b, m)} } } activate_production_method = ${sel(b, m)} } }`
+    `${T(ind)}${i ? 'else_if' : 'if'} = { limit = { ${to === 'last' ? usable(b, m) : avail(b, m)} } if = { limit = { NOT = { is_production_method_active = ${sel(b, m)} } } activate_production_method = ${sel(b, m)} } }`
   ).join('\n');
 }
 // ---------------------------------------------------------------- THE "PROFIT" ESTIMATE
@@ -448,20 +456,26 @@ const wageOwn = b => `${T(3)}${callWage(b)}\n${T(3)}set_local_variable = { name 
 // short after the switch (local_var:pmr_short, set by the goods' helpers); otherwise the group stays.
 // NO SWITCH INTO A SHORTAGE, for every group (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.6): a candidate that would leave a good short
 // (demand above twice the supply: the market's for a traded good, the state's own for a local one) is out; the best of the others is taken.
-function profit(b, g, ind, log, infra = false) {
+// max: THE SAFE STEP of the secondary and the automation buttons (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.8): the furthest method ABOVE
+// the active one that leaves no good short (the same test, the same pass and the same one-day memory as "profit"); what it earns is not asked.
+function profit(b, g, ind, log, mode = false) {
+  const infra = mode === true, max = mode === 'max';
   const T_B = goodsOf(b), CG = cutGoods(b), o = [];
   const F = g.pms.map(flowsOf), INF = g.pms.map(m => pm(m).infra);
   const call = (m, f) => T_B.map(k => `pmr_mc_g${goodKind(k)} = { G = ${k} P = ${num(price(k))} O = ${num(f.o[k] || 0)} I = ${num(f.i[k] || 0)} }`).join(' ');
   // the group's active method: its heads, weights and flows
   o.push(`${T(ind)}${setL('pmr_ah', '0')} ${setL('pmr_aw', '0')} ${setL('pmr_civ', '0')}${infra ? ` ${setL('pmr_ainf', '0')}` : ''} ${T_B.map(k => `${setL(`pmr_co_${k}`, '0')} ${setL(`pmr_ci_${k}`, '0')}`).join(' ')}`);
   g.pms.forEach((m, i) => { const f = F[i]; const parts = [setL('pmr_ah', num(f.h)), setL('pmr_aw', num(f.w)), setL('pmr_civ', num(inputValue(f)))]; if (infra) parts.push(setL('pmr_ainf', num(INF[i])));
+    if (max) parts.push(setL('pmr_aidx', i));
     for (const k of T_B) { if (f.o[k]) parts.push(setL(`pmr_co_${k}`, num(f.o[k]))); if (f.i[k]) parts.push(setL(`pmr_ci_${k}`, num(f.i[k]))); }
     o.push(`${T(ind)}${i ? 'else_if' : 'if'} = { limit = { is_production_method_active = ${sel(b, m)} } ${parts.join(' ')} }`); });
   o.push(`${T(ind)}${setL('pmr_best', '-100000000')} ${setL('pmr_pick', '-1')} ${setL('pmr_cur', '0')}${infra ? ` ${setL('pmr_binf', 'local_var:pmr_ainf')}` : ''}`);
+  if (max) o.splice(-1 - g.pms.length, 0, `${T(ind)}${setL('pmr_aidx', '999')}`);   // (no active method found: nothing is above it)
   g.pms.forEach((m, i) => {
     const f = F[i];
+    if (max && i === 0) return;   // the first method is above nothing
     if (infra && !(INF[i] > Math.min(...INF))) return;   // the method with the least infrastructure is never a way out of a deficit
-    o.push(infra ? `${T(ind)}if = { limit = { local_var:pmr_def > 0 local_var:pmr_ainf < ${num(INF[i])} ${avail(b, m)} }` : `${T(ind)}if = { limit = { ${avail(b, m)} }`);
+    o.push(infra ? `${T(ind)}if = { limit = { local_var:pmr_def > 0 local_var:pmr_ainf < ${num(INF[i])} ${avail(b, m)} }` : max ? `${T(ind)}if = { limit = { local_var:pmr_aidx < ${i} ${avail(b, m)} }` : `${T(ind)}if = { limit = { ${avail(b, m)} }`);
     o.push(`${T(ind + 1)}${setL('pmr_h1', `{ value = local_var:pmr_hh subtract = local_var:pmr_ah add = ${num(f.h)} }`)} ${setL('pmr_w1m', `{ value = local_var:pmr_wh subtract = local_var:pmr_aw add = ${num(f.w)} }`)} ${setL('pmr_occ1', 'local_var:pmr_occ')}`);
     o.push(`${T(ind + 1)}${setL('pmr_sc1', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ1 multiply = local_var:pmr_thr }')} ${setL('pmr_sc', '0')} ${setL('pmr_short', '0')}`);
     if (CG.length) o.push(`${T(ind + 1)}${setL('pmr_iv', `{ value = local_var:pmr_iv0 subtract = local_var:pmr_civ add = ${num(inputValue(f))} }`)} ${setL('pmr_shv', '0')} ${setL('pmr_shz', '0')} ${CG.map(k => `pmr_mc_sh = { G = ${k} P = ${num(price(k))} O = ${num(f.o[k] || 0)} I = ${num(f.i[k] || 0)} }`).join(' ')} pmr_mc_cut = yes ${setL('pmr_f1', 'local_var:pmr_fc')}`);
@@ -471,11 +485,14 @@ function profit(b, g, ind, log, infra = false) {
     if (log) o.push(`${T(ind + 1)}set_variable = { name = pmr_mc_dbg value = local_var:pmr_sc }`,
       `${T(ind + 1)}set_variable = { name = pmr_mc_dbg7 value = local_var:pmr_f1 }`,
       `${T(ind + 1)}debug_log = "PMR_MC|SCORE|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${m}|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|2]|[THIS.GetState.MakeScope.Var('pmr_mc_dbg7').GetValue|3]"`);
-    o.push(`${T(ind + 1)}if = { limit = { ${infra ? `local_var:pmr_short = 0 local_var:pmr_binf < ${num(INF[i])}` : 'local_var:pmr_short = 0 local_var:pmr_sc > local_var:pmr_best'} } ${infra ? setL('pmr_binf', num(INF[i])) : setL('pmr_best', 'local_var:pmr_sc')} ${setL('pmr_pick', i)} ${setL('pmr_xocc', 'local_var:pmr_occ1')} ${setL('pmr_xhh', 'local_var:pmr_h1')} ${setL('pmr_xwh', 'local_var:pmr_w1m')}${CG.length ? ` ${setL('pmr_xf', 'local_var:pmr_f1')} ${setL('pmr_xiv', 'local_var:pmr_iv')}` : ''} ${T_B.map(k => `pmr_mc_keep = { G = ${k} }`).join(' ')} }`);
+    o.push(`${T(ind + 1)}if = { limit = { ${infra ? `local_var:pmr_short = 0 local_var:pmr_binf < ${num(INF[i])}` : max ? 'local_var:pmr_short = 0' : 'local_var:pmr_short = 0 local_var:pmr_sc > local_var:pmr_best'} } ${infra ? setL('pmr_binf', num(INF[i])) : setL('pmr_best', 'local_var:pmr_sc')} ${setL('pmr_pick', i)} ${setL('pmr_xocc', 'local_var:pmr_occ1')} ${setL('pmr_xhh', 'local_var:pmr_h1')} ${setL('pmr_xwh', 'local_var:pmr_w1m')}${CG.length ? ` ${setL('pmr_xf', 'local_var:pmr_f1')} ${setL('pmr_xiv', 'local_var:pmr_iv')}` : ''} ${T_B.map(k => `pmr_mc_keep = { G = ${k} }`).join(' ')} }`);
     o.push(`${T(ind)}}`);
   });
   if (infra) {   // the method with the most infrastructure that makes nothing short: taken, whatever it earns
     o.push(`${T(ind)}${setL('pmr_gain', '{ value = local_var:pmr_binf subtract = local_var:pmr_ainf }')} ${setL('pmr_need', 'local_var:pmr_def')} ${setL('pmr_did', '0')}`);
+    o.push(`${T(ind)}if = { limit = { local_var:pmr_pick >= 0 }`);
+  } else if (max) {   // the furthest method above the active one that makes nothing short: taken, whatever it earns
+    o.push(`${T(ind)}${setL('pmr_gain', '{ value = local_var:pmr_pick subtract = local_var:pmr_aidx }')} ${setL('pmr_need', '0')} ${setL('pmr_did', '0')}`);
     o.push(`${T(ind)}if = { limit = { local_var:pmr_pick >= 0 }`);
   } else {
   // a really tiny gain is refused: under 1% of what the building earns a week, or under a pound
@@ -492,14 +509,17 @@ function profit(b, g, ind, log, infra = false) {
   return o.join('\n');
 }
 const ACTIONS = {
-  latest: (b, g) => g.cls !== 'choice' ? ladder(b, g, 'last', 3) : null,
+  latest: (b, g) => g.cls === 'main' ? ladder(b, g, 'last', 3) : null,
+  // (a building the estimate cannot read - it makes no goods - is stepped to the furthest method by the safe step too: trade centres, a skyscraper)
+  auto_safe: (b, g) => g.cls === 'automation' ? (canSwitch(b) ? profit(b, g, 3, false, 'max') : ladder(b, g, 'last', 3)) : null,
+  sec_safe: (b, g) => g.cls === 'secondary' ? (canSwitch(b) ? profit(b, g, 3, false, 'max') : ladder(b, g, 'last', 3)) : null,
   auto_all: (b, g) => g.cls === 'automation' ? ladder(b, g, 'last', 3) : null,
   auto_none: (b, g) => g.cls === 'automation' ? ladder(b, g, 'first', 3) : null,
   sec_all: (b, g) => g.cls === 'secondary' ? ladder(b, g, 'last', 3) : null,
   sec_none: (b, g) => g.cls === 'secondary' ? ladder(b, g, 'first', 3) : null,
   profit: (b, g) => !makesGoods(b) ? null : g.pure ? profit(b, g, 3, false) : g.infra ? profit(b, g, 3, false, true) : null,
 };
-const WAGED = new Set(['profit']);
+const WAGED = new Set(['profit', 'auto_safe', 'sec_safe']);   // the actions that run the pass of "profit": prices, the smallest first, the one-day memory
 const stats = Object.fromEntries(Object.keys(ACTIONS).map(a => [a, 0]));
 const does = new Set();   // `${action}_${line id}` where the action has something to switch: every other button is drawn disabled
 function lineEffect(name, l, fn, count, withWage) {
@@ -509,7 +529,7 @@ function lineEffect(name, l, fn, count, withWage) {
     if (!gs.length) continue;
     if (count) stats[count] += gs.length;
     used.push(b);
-    body.push(`${T(2)}if = { limit = { ${present(b)} }\n${withWage ? wageOwn(b) + '\n' + T(3) + callRead(b) + '\n' : ''}${gs.join('\n')}\n${T(2)}}`);
+    body.push(`${T(2)}if = { limit = { ${present(b)} }\n${withWage && canSwitch(b) ? wageOwn(b) + '\n' + T(3) + callRead(b) + '\n' : ''}${gs.join('\n')}\n${T(2)}}`);
   }
   if (!body.length) return `${name} = { }`;   // the line has nothing of this kind: its button is drawn disabled
   if (count) does.add(`${count}_${l.id}`);
@@ -572,7 +592,7 @@ for (const a of Object.keys(ACTIONS)) {
   // every unlocked line when the panel shows all buildings (the user, 2026-12-30)
   for (const v of ['all', ...VIEWS]) {
     const ls = lines.filter(l => (v === 'all' || l.view === v) && does.has(`${a}_${l.id}`));
-    eff.push(a === 'profit' ? smallestFirst(`pmr_mc_${a}_all_${v}`, ls, l => `pmr_mc_${a}_${l.id} = yes`, '') : `pmr_mc_${a}_all_${v} = {\n${ls.map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
+    eff.push(WAGED.has(a) ? smallestFirst(`pmr_mc_${a}_all_${v}`, ls, l => `pmr_mc_${a}_${l.id} = yes`, '') : `pmr_mc_${a}_all_${v} = {\n${ls.map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
     sgui.push(`pmr_mc_${a}_all_${v} = { scope = country effect = { pmr_mc_${a}_all_${v} = yes } }`);
   }
 }
@@ -581,12 +601,15 @@ for (const l of lines) sgui.push(`pmr_mc_lock_${l.id} = { scope = country effect
 for (const v of ['all', ...VIEWS]) {
   const ls = lines.filter(l => v === 'all' || l.view === v);
   sgui.push(`pmr_mc_lock_all_${v} = { scope = country effect = {\n${ls.map(l => `${T(1)}${doLock(l)}`).join('\n')}\n} }`);
-  // a line that starts locked is unlocked by its own button only: 'unlock all' must not hand the construction sectors to 'latest'
+  // a line that starts locked is unlocked by its own button only: 'unlock all' must not hand the construction sectors to the primary button
   sgui.push(`pmr_mc_unlock_all_${v} = { scope = country effect = {\n${ls.filter(l => !l.locked0).map(l => `${T(1)}${doUnlock(l)}`).join('\n')}\n} }`);
 }
 
 const put = (rel, text) => { const p = join(MOD, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, '\uFEFF' + text, 'utf8'); };
-const flush = () => put('common/scripted_effects/zzz_pm_rehaul_method_controls.txt', eff.join('\n\n') + '\n\n' + HELPERS() + '\n\n' + [...waged].map(wageEffect).join('\n\n') + '\n\n' + [...reads].map(readEffect).join('\n\n') + '\n');
+// (a probe build names every button effect it runs in debug.log, so a click in the game shows which effect the interface called:
+// a plain click, a shift-click and a right-click of one button are three effects)
+const named = e => PROBE ? e.replace(/^(pmr_mc_([a-z0-9_]+)) = \{\n/, (m, n, x) => `${n} = {\n${T(1)}debug_log = "PMR_MC|RUN|${x}"\n`) : e;
+const flush = () => put('common/scripted_effects/zzz_pm_rehaul_method_controls.txt', eff.map(named).join('\n\n') + '\n\n' + HELPERS() + '\n\n' + [...waged].map(wageEffect).join('\n\n') + '\n\n' + [...reads].map(readEffect).join('\n\n') + '\n');
 flush();
 put('common/scripted_guis/zzz_pm_rehaul_method_controls.txt', sgui.join('\n') + '\n');
 
@@ -776,22 +799,20 @@ debug_log = "PMR_PX|END|${L}"`;
 const NOT_PLANNED = '\\n\\nA building with no finished level yet is not switched: set its methods on its own row.';
 const TEXT0 = {
   PMR_MC_LABEL: 'Methods',
-  PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
-  PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
+  PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Primary', PMR_MC_BTN_SEC: 'Secondary', PMR_MC_BTN_AUTO: 'Automation',
+  PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
   PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made. One pass: the lines from the smallest by workers, in a line the states from the smallest.\\n\\nNo switch is made that would leave a good short (demand above twice its supply). A good\'s own output bonus is counted, and so is the output a building loses to a shortage of electricity or transportation.\\n\\nAn estimate: every method is valued with all its jobs filled at today\'s wages (a shortage of labour is not counted), a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled.\\n\\nRailways, ports and street lighting are not chosen by what they earn: where a state uses more infrastructure than it has, the method that adds the most infrastructure is taken. Other methods whose worth is not their goods, and buildings that make no goods, are left alone.\\n\\nWhat a press switched is remembered for the rest of the day: a second press the same day builds on the first.',
-  PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
-  PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the most labour-saving methods it can use.',
-  PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its labour-saving methods off.',
-  PMR_MC_TT_SEC_ALL_ALL: '#header All extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its secondary lines (luxuries, canning, dynamite and the like) to the furthest method it can use.',
-  PMR_MC_TT_SEC_NONE_ALL: '#header No extra outputs#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its secondary lines off.',
+  PMR_MC_TT_LATEST_ALL: '#header Latest primary methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its main method to the latest one it can use. Secondary lines and automation stay as they are. Supply is not checked, so a switch can leave a good short; only a method that needs electricity is passed over where the state makes none.',
+  PMR_MC_TT_SEC_ALL: '#header Secondary and luxury methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked:\\n\\n#bold Click#!: each building raises its secondary lines (luxuries, canning, dynamite and the like) as far as it can without leaving a good short: after the switch no good it buys more of, or makes less of, may have demand above twice its supply. The lines are taken from the smallest by workers, in a line the states from the smallest, and every switch this press has already made is counted. A line already further is not stepped down.\\n\\n#bold Shift-click#!: each building switches its secondary lines to the furthest method it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n\\n#bold Right-click#!: secondary lines off.',
+  PMR_MC_TT_AUTO_ALL: '#header Automation and transportation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked:\\n\\n#bold Click#!: each building raises its labour-saving methods (automation, and transport by rail or road) as far as it can without leaving a good short: after the switch no good it buys more of may have demand above twice its supply. The lines are taken from the smallest by workers, in a line the states from the smallest, and every switch this press has already made is counted. A method already further is not stepped down.\\n\\n#bold Shift-click#!: each building switches to the most labour-saving methods it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n\\n#bold Right-click#!: labour-saving methods off.',
   PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row leave a locked line as it is.',
   PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
-  PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
+  PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'S', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
   PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. Every method is valued with all its jobs filled at today\'s wages, with each good\'s own output bonus, and with the output lost to a shortage of electricity or transportation the state cannot cure by a switch of its power plants and railways (no other shortage is counted). A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled. A railway, a port or street lighting is switched only where the state is short of infrastructure: to the method that adds the most. No switch is made that would leave a good short (demand above twice its supply); the states are taken from the smallest.',
-  PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
-  PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
-  PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',
+  PMR_MC_TT_LATEST: '#header Latest primary methods#!\\nEvery building of this line switches its main method to the latest one it can use. Secondary lines and automation stay as they are. Supply is not checked, so a switch can leave a good short; only a method that needs electricity is passed over where the state makes none.',
+  PMR_MC_TT_AUTO: '#header Automation and transportation#!\\n#bold Click#!: every building of this line raises its labour-saving methods as far as it can without leaving a good short (demand above twice its supply after the switch); the states are taken from the smallest.\\n#bold Shift-click#!: to the most labour-saving methods it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n#bold Right-click#!: labour-saving methods off.',
+  PMR_MC_TT_SEC: '#header Secondary and luxury methods#!\\n#bold Click#!: every building of this line raises its secondary lines as far as it can without leaving a good short (demand above twice its supply after the switch); the states are taken from the smallest.\\n#bold Shift-click#!: to the furthest method it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n#bold Right-click#!: secondary lines off.',
   PMR_MC_TT_LOCK: '#header Lock#!\\nA locked line is left as it is by the buttons above the list. Its own buttons still work.',
   PMR_MC_TT_BUILD: '#header Build#!\\nBuild or expand the newest plant of this line that you have the technology for.',
   PMR_MC_TT_NOTHING: 'Nothing of this kind to switch on this line.',
@@ -879,13 +900,15 @@ if (!atVars.some(l => l.startsWith('@panel_width_plus_14 '))) throw new Error('e
 
 const scope = 'GuiScope.SetRoot( GetPlayer.MakeScope ).End';
 const exec = name => `"[GetScriptedGui('${name}').Execute( ${scope} )]"`;
-const btn = (label, onclick, tt, w) => `\t\tbutton = {
+// (a shift-click is read through vanilla's `click_modifiers = { ondefault onshift }` block, as gui/companies_panel.gui does; a bare
+// `onshift` beside `onclick` is ignored without a word, and the click runs `onclick`: found by pressing, 2027-01-01)
+const btn = (label, onclick, tt, w, onshift = null, onright = null) => `\t\tbutton = {
 \t\t\tusing = default_button
 \t\t\tsize = { ${w} 28 }
 \t\t\ttext = "${label}"
 \t\t\tusing = fontsize_small
 \t\t\talign = center|nobaseline
-\t\t\tonclick = ${onclick}
+\t\t\t${onshift ? `click_modifiers = {\n\t\t\t\tondefault = ${onclick}\n\t\t\t\tonshift = ${onshift}\n\t\t\t}` : `onclick = ${onclick}`}${onright ? `\n\t\t\tonrightclick = ${onright}` : ''}
 \t\t\ttooltip = "${tt}"
 \t\t\tusing = tooltip_ne
 \t\t}`;
@@ -909,11 +932,11 @@ function lineBlock(l) {
   const LOCKED = l.locked0 ? `Not(GetPlayer.MakeScope.Var('pmr_mc_free_${l.id}').IsSet)` : `GetPlayer.MakeScope.Var('pmr_mc_lock_${l.id}').IsSet`;
   const others = VIEWS.filter(v => v !== l.view);
   const IN_VIEW = `Not(Or(${any(others.map(yesF))}, BuildingBrowserPanel.IsFilterNo('is_${l.view}')))`;
-  const mini = (a, label, tt, right) => {
-    const on = does.has(`${a}_${l.id}`), onR = right && does.has(`${right}_${l.id}`);
+  const mini = (a, label, tt, right, shift) => {
+    const on = does.has(`${a}_${l.id}`), onR = right && does.has(`${right}_${l.id}`), onS = on && shift && does.has(`${shift}_${l.id}`);
     return `						pmr_mc_mini = {
 							text = "${label}"
-${on ? `							onclick = ${exec(`pmr_mc_${a}_${l.id}`)}` : '							enabled = no'}
+${!on ? '							enabled = no' : onS ? `							click_modifiers = {\n								ondefault = ${exec(`pmr_mc_${a}_${l.id}`)}\n								onshift = ${exec(`pmr_mc_${shift}_${l.id}`)}\n							}` : `							onclick = ${exec(`pmr_mc_${a}_${l.id}`)}`}
 ${onR ? `							onrightclick = ${exec(`pmr_mc_${right}_${l.id}`)}\n` : ''}							tooltip = "${on ? tt : 'PMR_MC_TT_NOTHING'}"
 						}`;
   };
@@ -1007,10 +1030,10 @@ ${count}
 							parentanchor = right|vcenter
 							spacing = 3
 
-${mini('profit', 'PMR_MC_H_PROFIT', 'PMR_MC_TT_PROFIT')}
 ${mini('latest', 'PMR_MC_H_LATEST', 'PMR_MC_TT_LATEST')}
-${mini('auto_all', 'PMR_MC_H_AUTO', 'PMR_MC_TT_AUTO', 'auto_none')}
-${mini('sec_all', 'PMR_MC_H_SEC', 'PMR_MC_TT_SEC', 'sec_none')}
+${mini('profit', 'PMR_MC_H_PROFIT', 'PMR_MC_TT_PROFIT')}
+${mini('sec_safe', 'PMR_MC_H_SEC', 'PMR_MC_TT_SEC', 'sec_none', 'sec_all')}
+${mini('auto_safe', 'PMR_MC_H_AUTO', 'PMR_MC_TT_AUTO', 'auto_none', 'auto_all')}
 						pmr_mc_mini = {
 							onclick = ${exec(`pmr_mc_lock_${l.id}`)}
 							tooltip = "PMR_MC_TT_LOCK"
@@ -1105,12 +1128,10 @@ types pmr_method_controls {
 		}
 
 ${[
-  btn('PMR_MC_BTN_PROFIT', execView('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 62),
-  btn('PMR_MC_BTN_LATEST', execView('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 62),
-  btn('PMR_MC_BTN_AUTO_ALL', execView('pmr_mc_auto_all_all'), 'PMR_MC_TT_AUTO_ALL_ALL', 58),
-  btn('PMR_MC_BTN_AUTO_NONE', execView('pmr_mc_auto_none_all'), 'PMR_MC_TT_AUTO_NONE_ALL', 58),
-  btn('PMR_MC_BTN_SEC_ALL', execView('pmr_mc_sec_all_all'), 'PMR_MC_TT_SEC_ALL_ALL', 62),
-  btn('PMR_MC_BTN_SEC_NONE', execView('pmr_mc_sec_none_all'), 'PMR_MC_TT_SEC_NONE_ALL', 62),
+  btn('PMR_MC_BTN_LATEST', execView('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 66),
+  btn('PMR_MC_BTN_PROFIT', execView('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 56),
+  btn('PMR_MC_BTN_SEC', execView('pmr_mc_sec_safe_all'), 'PMR_MC_TT_SEC_ALL', 84, execView('pmr_mc_sec_all_all'), execView('pmr_mc_sec_none_all')),
+  btn('PMR_MC_BTN_AUTO', execView('pmr_mc_auto_safe_all'), 'PMR_MC_TT_AUTO_ALL', 88, execView('pmr_mc_auto_all_all'), execView('pmr_mc_auto_none_all')),
   btn('PMR_MC_BTN_LOCK_ALL', execView('pmr_mc_lock_all'), 'PMR_MC_TT_LOCK_ALL', 52),
   btn('PMR_MC_BTN_UNLOCK_ALL', execView('pmr_mc_unlock_all'), 'PMR_MC_TT_UNLOCK_ALL', 62),
 ].join('\n\n')}
