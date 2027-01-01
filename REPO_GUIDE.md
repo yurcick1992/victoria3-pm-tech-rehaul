@@ -1098,7 +1098,9 @@ stale output except under `common/history`, which an emitter writing there must 
   buildings and their active methods, `.21` "profit" on every unlocked line with every score and pick logged, `.22` the same press
   unlogged, `.23` forgets what the day's presses left, `.31` a good's own output bonus as the country's and each state's scope
   read it). The prices' dump logs each state's infrastructure and its usage (two more fields of `PMR_PX|ST`) and whether the
-  day's memory is there (`PMR_PX|MEM`); the logged press starts with `PMR_MC|INFRA|on`, by which the model knows the rule. The buildings' dump logs each
+  day's memory is there (`PMR_PX|MEM`); the logged press starts with `PMR_MC|INFRA|on` (`v5` since §10.180.6), by which the model knows the rule. Since §10.180.6
+  "profit" on several lines calls them from the smallest by workers (`smallestFirst`: the sizes counted once, then a selection
+  loop), a line walks its states from the smallest (`ordered_scope_state`), and a candidate that would leave a good short is out. The buildings' dump logs each
   building's own reading of the bonus (`PMR_PX|OB|…`), the logged press each candidate's output cut (an eighth field of
   `PMR_MC|SCORE`) and each state's potential supply of electricity and transportation (`PMR_MC|POT|…`). Used on a COPY of the build
   with `content_load.json` pointed at it (MODDING_NOTES "Running a script on a loaded campaign").
@@ -1140,6 +1142,12 @@ stale output except under `common/history`, which an emitter writing there must 
   not switched). `--group-check <building>:<group>`: each method of one group valued alone on the truth side (the railway check).
   `--access-check`: market access against infrastructure ÷ usage. The cases of F388 are under
   `tools/testbed/sessions/20270101_manual_profit_button_infrastructure_and_memory`; `why.sh` and `sweep3.sh` beside F386's cases.
+  **Since §10.180.6 (F389) a fifth rule, `v5`**: `v4`, no switch into a shortage, the lines and the states from the smallest
+  (`--trace` checks the game's order against it). `--totals <label,…>`: what the country's buildings earn off a logged dump alone
+  (each building's `weekly_profit`; value added = `earnings` × employees ÷ 52; wages between), for the profit delta of two legs;
+  it needs no save of the dump's moment. ⚠ The truth side predicts next-day prices well and NOT what a country earns weeks later
+  (F389: it said +2.7% and +3.4% of value added where the game showed −1.5% and −2.9%). The cases of F389, with `totals.mjs`, are
+  under `tools/testbed/sessions/20270101_manual_profit_button_no_shortage`; `sweep4.sh` beside F386's cases.
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and

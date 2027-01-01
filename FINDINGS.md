@@ -533,7 +533,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F385 | The "profit" button that prices a method at the prices after its switch: the game's price rule reads exactly from script-readable figures (0.75 × (buy − sell) ÷ min, a state's price a mix of the market's and its own by market access × price impact; mean error 0.000 on 2,004 state prices); script figures are yesterday's, so the price is computed, not read; a local model (`tools/profit_button_model.mjs`) reproduces the game a day after a press (state prices 0.008 of base off, GDP fall £33.8M against the display's £33.3M); the game's own press of the new script takes the model's decision in 740 of 741 groups; five months on the USA reads £184.1M pressed against £182.2M not pressed (the shipped button £166.0M), Russia £92.0M against £91.3M, Britain £227.7M against £228.1M; the day after a press GDP dips where jobs were added (Russia −3.2%); the engine walks a country's states in an order that changes from call to call; addendum, the rule as deployed (every method valued with all its jobs filled, §10.180.3 item 7): the game again matches the model in 740 of 741 decisions, Belgium pressed with the real button reads £106.7M on 31 May against £101.9M (18 May) and £103.3M (30 July) not pressed (2026-12-31; three looks in the game on the user's campaign, n = 1 per country) | MEASURED (the rule, the model's fit, the script); the gain in the game n = 1 per country; §10.180.3 |
 | F386 | The "profit" button over four more saves and 32 countries (1865, 1893, 1922, 1936): the game takes the model's decision in 18,633 of 18,679 groups (99.75%); by the model's yardstick the press leaves a median 15% of the single switches that were worth making (at most 1% of the touched buildings' profit in 23 of 32 countries) and the switched buildings gain in 28 of 32; in the game Brazil 1922 stands 11% above the same campaign not pressed, Mexico 1936 level, Britain 1865 1.3% below; it misjudges where an input is in shortage (output is a quarter of the recipe where an input has no supply, 46 of 46 buildings; Finland 1893), where a good has its own output bonus (hardwood; Germany 1922) and where buildings are short of hands (left out by ruling; Britain 1936) (2026-12-31; a look in the game on four saves, n = 1 per country) | MEASURED (script = model); the yardstick is the model's; its three proposals ruled by §10.180.4 (the output bonus in, the shortage of electricity and transportation alone in, the staff rule kept): F387 |
 | F387 | The "profit" button with a good's own output bonus and the electricity / transportation shortage (§10.180.4): a building's scope reads the whole bonus (technology + state trait in 5,018 of 5,027 logged readings, the nine others event and harvest bonuses no file holds); the engine's shortage cut is the short input's share of the building's input value × (1 − supply ÷ half the demand), 5% to 50%, and 75% with no supply (198 buildings with one short input); the game takes the model's decision in 12,429 of 12,443 groups (17 countries, three saves); by the model, on F386's 32 countries and a stricter yardstick, the press leaves a median 20% of the single switches worth making against 38% under the rule of 31 December (better in 16, worse in 2); in the game the two rules read the same: Brazil 1922 £167.3M (yesterday's rule £167.2M, not pressed £150.1M), Mexico 1936 £129.8M (£129.9M, £130.3M), Germany 1922 1.1% and Britain 1936 0.5% under their not-pressed controls, Finland 1893 1.8% over; a second press in the same paused instant switches 43 more groups of 934 (2027-01-01; a look in the game on three saves, n = 1 per country) | MEASURED (script = model); built and deployed as `1.2.1.d2` "built 2027-01-01 16:02"; its proposal (the one-day memory) built by §10.180.5: F388 |
-| F388 | The "profit" button, §10.180.5: on goods and wages the more advanced railway method is the LESS profitable one in 399 of 509 railways with a choice (32 logged countries), so "profit" choosing railway methods would downgrade them; where the press goes wrong, by the model: of the gain the button expects, 31% is lost to misjudging a building's own switch (two thirds of that to shortages it does not count), 36% to the press's other switches moving its prices (nearly all in Britain 1922 and 1936, France 1936 and the USA 1936: each building for itself in a market its country makes) and 9% to jobs it cannot fill; the infrastructure rule makes 51 switches in the 32 countries (30 street lighting, 18 ports, 3 railways; 78 of 1,160 states short); in the game the press takes the model's decision in 978 of 984 groups and a second press of the same instant in 983 of 984, the one-day memory is there after a press and gone the next day, and the real button switched the logged press's 149 and 27 buildings; a press costs Britain 1922 2.8% of GDP after ten weeks and 1.9% after six months against the same campaign not pressed, France 1936 2.8%: profit is not GDP (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED (script = model); the cause of the GDP loss a hypothesis; built and deployed as `1.2.1.d2` "built 2027-01-01 17:12"; two decisions open (BACKLOG §F) |
+| F388 | The "profit" button, §10.180.5: on goods and wages the more advanced railway method is the LESS profitable one in 399 of 509 railways with a choice (32 logged countries), so "profit" choosing railway methods would downgrade them; where the press goes wrong, by the model: of the gain the button expects, 31% is lost to misjudging a building's own switch (two thirds of that to shortages it does not count), 36% to the press's other switches moving its prices (nearly all in Britain 1922 and 1936, France 1936 and the USA 1936: each building for itself in a market its country makes) and 9% to jobs it cannot fill; the infrastructure rule makes 51 switches in the 32 countries (30 street lighting, 18 ports, 3 railways; 78 of 1,160 states short); in the game the press takes the model's decision in 978 of 984 groups and a second press of the same instant in 983 of 984, the one-day memory is there after a press and gone the next day, and the real button switched the logged press's 149 and 27 buildings; a press costs Britain 1922 2.8% of GDP after ten weeks and 1.9% after six months against the same campaign not pressed, France 1936 2.8%: profit is not GDP (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED (script = model); its reading of the GDP loss ("profit is not GDP") REFUTED by F389: profit falls with value added; its note that `error.log` starts again at every load narrowed by F389; built and deployed as `1.2.1.d2` "built 2027-01-01 17:12" |
+| F389 | The "profit" button, §10.180.6: the profit a press makes is measurable off the buildings' own `weekly_profit` and `earnings` (no save), and ten weeks after a press the goods producers earn LESS profit than in the same campaign not pressed: Britain 1922 −£120,941 a week (−1.6%; value added −1.5%), France 1936 −£307,567 (−3.0%; −2.9%), which corrects F388's "profit is not GDP"; one line carries each loss (Britain's steel mills, as the press takes steel carriages off 16 railways in a market Britain supplies 91% of; France's arms works, whose added output sinks small arms by 0.061 of base): the press moves the price of a good the country itself makes against its other buildings; the estimator does use the whole market (Canada, 1–30% of its market: 192 of 192 decisions, next-day prices within 0.014 of base); no switch into a shortage and the smallest first are in the game as in the model (983 of 984 decisions, the order of lines and states exact, the real button the logged press's 130 buildings); the model's truth side predicted gains for both presses and cannot judge what a country earns (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED; the mechanism read off orders and prices, not isolated; built and deployed as `1.2.1.d2` "built 2027-01-01 19:12"; one proposal open (BACKLOG §F) |
 
 ---
 
@@ -32605,7 +32606,7 @@ Britain 1922 reads 2.8% under its control ten weeks on and 1.9% under after six 
 value-added reading for the same presses is −2.2% for Britain and +3.7% for France: for France it has the wrong sign. With F385–
 F387 the game's legs now read: a press raises GDP where methods had been left as built (Brazil 1922 +11%, Belgium 1903 +4%, the
 USA and Russia 1903 about +1%) and lowers it by 0.5–3% in mature economies (Britain 1865, 1922, 1936; Germany 1922; France 1936).
-The likeliest reading, consistent with the model's profit figures though not established by them: the button counts wages as a
+**(REFUTED by F389, which measured it: profit falls with value added.)** The likeliest reading, consistent with the model's profit figures though not established by them: the button counts wages as a
 cost, so a labour-saving method or a dropped output raises profit and lowers value added until the freed hands find work; what
 would tell it apart from the price-making loss of part 2 is a save diff of wages and profits after such a leg, which was not made.
 
@@ -32630,3 +32631,90 @@ order. Low for the size of the GDP effect (one leg per country; France's legs en
 
 **Open, the user's call** (BACKLOG §F): whether "profit" should aim at value added instead of, or beside, profit; whether it may
 choose railway methods by what they earn where infrastructure is to spare (Claude against).
+
+## F389 — THE "PROFIT" BUTTON, §10.180.6: THE PROFIT A PRESS MAKES CAN BE MEASURED OFF THE BUILDINGS' OWN FIGURES, AND IN BRITAIN 1922 AND FRANCE 1936 IT IS NEGATIVE (−1.6% AND −3.0% OF THE GOODS PRODUCERS' PROFIT, VALUE ADDED WITH IT): THE PRESS MOVES THE PRICE OF A GOOD THE COUNTRY ITSELF MAKES AGAINST ITS OTHER BUILDINGS; THE ESTIMATOR DOES TAKE THE WHOLE MARKET (CANADA: 192 OF 192, NEXT-DAY PRICES WITHIN 0.014); NO SWITCH INTO A SHORTAGE AND THE SMALLEST FIRST WORK IN THE GAME AS IN THE MODEL (983 OF 984, THE ORDER EXACT) (2027-01-01; a look in the game on two of the user's saves, n = 1 per leg; folder `20270101_manual_profit_button_no_shortage`)
+
+**The claim.** (1) What a press does to profit is measurable in the game without saves, and it corrects F388 part 6: in the two
+mature economies measured the press lowers the goods producers' PROFIT, by about as much as their value added; it does not trade
+wages for profit. (2) The loss sits in one line each, through the price of a good the country itself mostly makes. (3) The
+estimator's market price does use the whole market. (4) The rule of §10.180.6 is in the script and the script is the model.
+
+**The arm.** Not a harness run. Computer use on copies of two saves (`brazil_1922_01_01`, mod 1.2.0; `egypt_1859_03_24`, ⚠ a
+harness end state of 1 January 1936 on `1.2.d16`, landmine L62), game 1.15.3, a probe copy of the debug build `1.2.1.d2` whose
+method scripts, scripted GUIs and interface file equal by hash the build deployed afterwards ("built 2027-01-01 19:12"; its
+tooltip was shortened after the legs and read on the real build). The model: rule `v5`, and `--totals`. n = 1 per leg.
+
+**1. The profit delta, measured** (`--totals`: every building's `weekly_profit`, and its value added = its `earnings`, pounds a
+year an employee over goods, × its employees ÷ 52, off the probe's dump at the end of each leg; the real button, that country
+alone; weekly pounds, the buildings that make goods):
+
+| | before | not pressed | pressed | pressed − not pressed |
+|---|---|---|---|---|
+| **Britain 1922** (15 and 14 March): profit | 7,015,049 | 7,491,402 | 7,370,461 | −120,941 (−1.6%) |
+| value added | 10,308,095 | 10,812,495 | 10,653,892 | −158,603 (−1.5%) |
+| wages | 3,293,046 | 3,321,093 | 3,283,431 | −37,662 (−1.1%) |
+| displayed GDP, a year | £568.9M | £590.2M | £577.5M | −2.2% |
+| **France 1936** (7 and 6 March): profit | 9,628,631 | 10,306,002 | 9,998,435 | −307,567 (−3.0%) |
+| value added | 13,923,952 | 14,671,700 | 14,243,249 | −428,451 (−2.9%) |
+| wages | 4,295,321 | 4,365,698 | 4,244,814 | −120,884 (−2.8%) |
+| displayed GDP, a year | £816.8M | £833.1M | £804.2M | −3.5% |
+
+The goods producers' value added × 52 is £536M a year for Britain on 1 January against the £568.9M displayed: the same quantity
+to within 6%.
+
+**2. Where the loss is** (pressed − not pressed, by line; value added, profit):
+- **Britain: steel −158,146, −159,667.** The steel mills themselves were barely touched (six automation switches). Steel's buy
+  orders are 73,796 pressed against 75,691 not pressed (−1,895), its sell orders 75,307 against 74,585, its price −0.015 against
+  +0.011 of base. The press took the steel passenger carriages (5 steel a level) off 16 railways, 11 to no carriages and 5 to
+  wooden ones: each saves its railway money and takes steel's buyers away, in a market where Britain makes 91% of the steel. Other lines: infrastructure −70,555, urban centres −47,855; automotive +33,973, engines +20,842.
+- **France: arms −608,200, −546,060**, with 483,599 fewer employees. Small arms' sell orders are 30,191 higher pressed (on
+  171,563) and the price 0.061 of base lower: the press raises the arms works' output and saves their labour. Other lines:
+  infrastructure +246,475, steel +204,496.
+- In both the building switched gains by the button's count and the country's other buildings pay: its steel mills for the
+  demand others stop giving them, its arms works for each other's supply. The button counts neither.
+
+**3. The estimator in a large market** (the user's question). The market part of a price is the whole market's buy and sell
+orders plus the country's own switches; the country's share of its market's sell orders is, for Canada in the British market of
+1922, steel 1%, tools 2%, coal 11%, iron 14%, wood 30%; for Mexico 1936 2–15%; for Britain itself steel 91%, clothes 77%.
+Canada's press: the game takes the model's decision in 192 of 192 groups; a day later the state prices that moved (118) are
+0.014 of base from the model's on average and 0.122 from the prices before the press; sulfur's sell orders 5,971 → 5,156 in the
+model, 5,160 in the game.
+
+**4. The rule of §10.180.6 in the game** (Britain 1922, the probe's logged press; 984 groups):
+
+| | result |
+|---|---|
+| the same decision as the model | 983 of 984 (the one: a method the model thinks Jamaica's plantation can use) |
+| the order of the lines | 26 lines with a decision, 26 at the model's place |
+| the order of the states in a line | 310 neighbours, none from a larger to a smaller |
+| a second press of the same instant | 984 of 984; 11 groups switched in both |
+| the real button against the logged press | 130 buildings, the same 130 |
+
+By the model, over F386's 32 countries: 2,808 candidates refused because a good would be short, 3,075 groups switched (3,267
+under §10.180.5). The model's truth side says the switched buildings gain less than before (+£0.68M a week against +£1.51M) and
+value added moves either way (up in 14 countries, down in 12). **That side cannot be trusted for what a country earns:** for the
+two presses of part 1 it predicted value added +2.7% and +3.4%, and the game shows −1.5% and −2.9%.
+
+**5. Errors.** The probe copy at start-up: its own notes only (orphaned probe events, its logging variables). The real build at
+start-up: 17 lines, none naming our scripts. ⚠ F388's "the game starts `error.log` again at every load" is too broad: after a
+load from the main menu the start-up notes were still in the file in this round; after a load from the in-game menu they were
+gone. Reading it at the main menu stays the sure way.
+
+**Confidence.** High that the script is the model and that the order is the ruled one. High that the profit delta is measurable
+this way (the game's own two figures per building; the sum agrees with the displayed GDP to 6%). Medium for the two deltas
+themselves: one pressed and one not-pressed leg each, ending a day apart, though the campaign replays alike (the same events on
+the same days in both). Medium for the mechanism of part 2: the orders and prices are measured, the link to the particular
+switches is read off the list of switches, not isolated.
+
+**What it does NOT say.**
+- Not that a press always loses: Brazil 1922 and Belgium 1903, where methods had been left as built, gained (F385, F386); their
+  profit was not measured this way.
+- Not what the rule of §10.180.6 adds or costs against §10.180.5 in the game: Britain's GDP gap is 2.2% now against 2.8% then,
+  France's 3.5% against 2.8%, on dates a few days apart.
+- Not the effect of the proposal below.
+- Not the development, rural and urban views' buttons or the lines' own "£" under this script: not pressed.
+- Nothing about the 1936 economy of the current book: that save is `1.2.d16`'s.
+
+**Proposal, not ruled** (BALANCE_FRAMEWORK §10.180.6, BACKLOG §F): value a candidate by the building's profit plus the price
+change × the country's other sales of every good the switch moves, so that a country that makes its own market stops bidding
+against itself. Judged by legs in the game with `--totals`, not by the model.

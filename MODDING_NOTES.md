@@ -781,12 +781,13 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   switched 84 groups, a press right after it 43 more of 934). Compare two presses only with a game day between them.
 - **A console command typed right after a click on a panel button can be lost** (F387: one `event` line of a batch never ran, the
   commands after it did): check the harvested log for each dump's BEGIN line before leaving the moment.
-- **`error.log` is started again at every load of a save, and its notes on script are written at start-up only** (F388). "Variable
-  'x' is used but is never set" and "… is set but is never used" name a variable some script reads that no script can set, or the
-  other way round (a local variable too); "Event x is orphaned" names an event nothing fires. They come once, while the game loads
-  its script, and are gone from the file once a save is loaded. So: read `error.log` AT THE MAIN MENU, before loading anything,
-  after every change to a script of ours; a look after a load cannot see them. A scripted effect with an argument (`$G$`) counts
-  as setting or reading only the names its calls really pass: a loop over every good "reads" the ones no call ever sets.
+- **`error.log` and the notes on script** (F388, narrowed by F389). "Variable 'x' is used but is never set" and "… is set but is
+  never used" name a variable some script reads that no script can set, or the other way round (a local variable too); "Event x
+  is orphaned" names an event nothing fires. They are written once, while the game loads its script at start-up. A load from the
+  in-game menu starts the file again and they are gone; after a load from the main menu they were still there in two sessions
+  and not in a third. So: read `error.log` AT THE MAIN MENU, before loading anything, after every change to a script of ours
+  (a start-up check needs no clicks: start the game, wait about 100 s, read, stop). A scripted effect with an argument (`$G$`)
+  counts as setting or reading only the names its calls really pass: a loop over every good "reads" the ones no call ever sets.
 - **A variable can be given a life**: `set_variable = { name = x value = y days = 1 }`, on a state or a country. One day is exactly
   the life of what a script must remember about a switch it has just made (the game's own supply, demand and earnings are
   yesterday's until a day passes): set at a press on 1 January, present for the rest of that instant and gone on 2 January, when
@@ -796,6 +797,19 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   = { name = d value = { value = infrastructure_usage subtract = infrastructure } }`), equal to the save's figures. Market access
   is the smaller of 1 and infrastructure ÷ usage, exactly (five countries' states). A method's `state_infrastructure_add` under
   `workforce_scaled` is per staffed level.
+- **A list can be walked in order**: `ordered_scope_state = { limit = { … } order_by = { <script value> } max = 100000
+  check_range_bounds = no <effects> }` runs the effects for every state from the LARGEST `order_by` down (negate the value for
+  the smallest first); without `max` only the first is taken. Checked in the game on 310 neighbouring states of one press: none
+  out of order (F389). `while = { count = N … }` repeats a block N times (a selection sort over N local variables is N² cheap
+  checks). With these a pass over a country is the same every time, where `every_scope_state` changes its order from call to call.
+- **What a country's buildings earn, off two triggers** (F389): a building's `weekly_profit`, and its `earnings` (pounds a year an
+  employee, over goods) × its employees ÷ 52 = its value added a week, the employees being level × occupancy × the heads of one
+  level under the active methods. Summed over the buildings that make goods and × 52 it is within 6% of the displayed GDP
+  (Britain 1922). Two legs of one campaign dumped at the same date give the profit, wage and value-added delta of whatever
+  differs between them, with no save (`tools/profit_button_model.mjs --totals`).
+- **The console under another keyboard layout** (F389): the key that opens it is the physical key left of 1; with a Russian
+  layout active the tool must press "ё", and that character then lands in the input line, so a command typed next is "ёtag CAN"
+  and fails with "Unknown command". Click the input line, select all, delete, then type. The console keeps its lines across loads.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

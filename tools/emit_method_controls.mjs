@@ -27,7 +27,7 @@
 //   profit      in a building that makes goods, every classed group whose methods are goods and jobs only (PURE below) to the method with
 //               which the building earns most AT THE PRICES AFTER THE SWITCH (BALANCE_FRAMEWORK 10.180.3; "THE PROFIT ESTIMATE" below):
 //               the building's own size and staff, every good it makes or buys at the state's price once the switch is in the state's
-//               and the market's supply and demand, less its wage bill. One pass from the top of the list, each switch remembered for
+//               and the market's supply and demand, less its wage bill. One pass, the smallest line first (10.180.6), each switch remembered for
 //               the choices after it; a gain under 1% of the building's weekly profit is refused. tools/profit_button_model.mjs plays
 //               the same rule on logged game data. A group with a method that carries anything else (infrastructure, minting, convoys,
 //               a state or country modifier) is left alone: its worth is not its goods. ONE EXCEPTION (BALANCE_FRAMEWORK 10.180.5): a
@@ -99,7 +99,9 @@ function ladder(b, g, to, ind) {
 //                         game's own formula - 0.75 x (buy - sell) / min(buy, sell), clamped to +-0.75, a mix of the market's and the
 //                         state's own by market access x its price impact; a local good on the state's own alone; gold at its fixed price
 //   its wage bill         the jobs with the method x the wage per unit of wage weight (below)
-// ONE PASS, the choices remembered: lines from the top of the list, states, buildings, groups; a switch adds its supply and demand to the
+// ONE PASS, the choices remembered: the lines from the smallest by the country's workers in them, in a line the states from the smallest
+// (10.180.6; `smallestFirst`, `ordered_scope_state`), then the line's buildings and their groups; a candidate that would leave a good short
+// (demand above twice its supply after the switch) is out. A switch adds its supply and demand to the
 // state's (state variables pmr_ds_<good> / pmr_db_<good>) and to the market's (local variables pmr_ms_<good> / pmr_mb_<good>) for every
 // later choice of the same click. No second pass (the user): a building decided early is not asked again when later switches move its
 // prices. What a press leaves (the state's and the market's added supply and demand, the size and wage a building was switched at, the
@@ -130,9 +132,8 @@ const flowsOf = m => { const i = pm(m), o = {}, n = {}; let w = 0;
   return { o, i: n, h: i.head, w }; };
 const allGroups = b => listOf(BLD[b], 'production_method_groups').map(g => ({ g, pms: listOf(PMG[g], 'production_methods') }));
 const goodsOf = b => [...new Set(allGroups(b).flatMap(g => g.pms.flatMap(m => { const f = flowsOf(m); return [...Object.keys(f.o), ...Object.keys(f.i)]; })))].sort();
-// a good's kind for the candidate helpers: f at a fixed price (gold), e a local good whose shortage is counted (electricity, transportation:
-// the state's potential supply is asked), l any other local good, t a traded good
-const goodKind = g => /\bfixed_price\s*=\s*yes\b/.test(GOODS[g] || '') ? 'f' : !isLocal(g) ? 't' : ['electricity', 'transportation'].includes(g) ? 'e' : 'l';
+// a good's kind for the candidate helpers: f at a fixed price (gold), l a local good, t a traded good
+const goodKind = g => /\bfixed_price\s*=\s*yes\b/.test(GOODS[g] || '') ? 'f' : isLocal(g) ? 'l' : 't';
 // the buildings "profit" can switch, and the goods such a building makes or buys. Only their variables are ever set, so only they are
 // read: the game notes in error.log every variable a script reads that no script can set.
 const canSwitch = b => makesGoods(b) && (G.get(b) || []).some(g => g.pure || g.infra);
@@ -185,6 +186,8 @@ ${T(1)}${setL('pmr_sc1', 'local_var:pmr_sc0')} ${setL('pmr_nopot', '0')} ${setL(
 }`;
 }
 const callRead = b => { reads.add(b); return `pmr_mc_read_${b} = yes`; };
+// a building's workers, counted cheaply (10.180.6): level x occupancy x the heads of one level on each group's first method
+const headsNom = b => allGroups(b).reduce((t, g) => t + flowsOf(g.pms[0]).h, 0);
 // the pieces every "profit" script calls: the price formula, one good of one candidate (tradeable / local / fixed price), keeping the
 // best candidate's figures, applying a switch, and the start and end of a click
 const ALLGOODS = Object.keys(GOODS);
@@ -204,10 +207,10 @@ ${T(1)}if = { limit = { exists = sg:$G$ } ${addL('pmr_s', 'sg:$G$.state_goods_pr
 ${T(1)}if = { limit = { has_variable = pmr_ds_$G$ } ${addL('pmr_s', 'var:pmr_ds_$G$')} }
 ${T(1)}if = { limit = { has_variable = pmr_db_$G$ } ${addL('pmr_b', 'var:pmr_db_$G$')} }
 ${T(1)}pmr_mc_pf = yes
-${kind === 'l' || kind === 'e' ? `${T(1)}${setL('pmr_p', '{ value = local_var:pmr_f add = 1 }')}
-${T(1)}# would the good be short in the state (asked for an infrastructure switch): its supply${kind === 'e' ? ', or what the state could make,' : ''} under half the demand
-${T(1)}if = { limit = { local_var:pmr_chk = 1 local_var:pmr_cb_$G$ > 0 }${kind === 'e' ? `
-${T(2)}if = { limit = { has_variable = pmr_pot_$G$ var:pmr_pot_$G$ > local_var:pmr_s } ${setL('pmr_s', 'var:pmr_pot_$G$')} }` : ''}
+${kind === 'l' ? `${T(1)}${setL('pmr_p', '{ value = local_var:pmr_f add = 1 }')}
+${T(1)}# NO SWITCH INTO A SHORTAGE (BALANCE_FRAMEWORK 10.180.6): a good the candidate buys more of, or makes less of, must keep its demand
+${T(1)}# within twice its supply after the switch - here the state's own (a local good)
+${T(1)}if = { limit = { OR = { local_var:pmr_cb_$G$ > 0 local_var:pmr_cs_$G$ < 0 } }
 ${T(2)}${setL('pmr_s2', '{ value = local_var:pmr_s multiply = 2 }')}
 ${T(2)}if = { limit = { local_var:pmr_s2 < local_var:pmr_b } ${setL('pmr_short', '1')} }
 ${T(1)}}` : `${T(1)}${setL('pmr_p', 'local_var:pmr_f')}
@@ -215,8 +218,8 @@ ${T(1)}# the market's after, and the mix of the two by market access x its price
 ${T(1)}${setL('pmr_s', '{ value = local_var:pmr_ms_$G$ add = local_var:pmr_cs_$G$ }')} ${setL('pmr_b', '{ value = local_var:pmr_mb_$G$ add = local_var:pmr_cb_$G$ }')}
 ${T(1)}pmr_mc_pf = yes
 ${T(1)}${setL('pmr_p', '{ value = local_var:pmr_f subtract = local_var:pmr_p multiply = local_var:pmr_k add = local_var:pmr_p add = 1 }')}
-${T(1)}# would the good be short in the market (asked for an infrastructure switch): sell orders under half the buy orders
-${T(1)}if = { limit = { local_var:pmr_chk = 1 local_var:pmr_cb_$G$ > 0 }
+${T(1)}# no switch into a shortage: the market's sell orders after the switch under half its buy orders
+${T(1)}if = { limit = { OR = { local_var:pmr_cb_$G$ > 0 local_var:pmr_cs_$G$ < 0 } }
 ${T(2)}${setL('pmr_s2', '{ value = local_var:pmr_s multiply = 2 }')}
 ${T(2)}if = { limit = { local_var:pmr_s2 < local_var:pmr_b } ${setL('pmr_short', '1')} }
 ${T(1)}}`}`}
@@ -234,12 +237,10 @@ ${T(1)}else_if = { limit = { local_var:pmr_s > 0 } ${setL('pmr_f', '-0.75')} }
 }
 
 # ONE GOOD OF ONE CANDIDATE METHOD (G the good, P its base price, O and I what the candidate makes and buys of it per level): a traded
-# good, a local good, a local good whose shortage is counted, a good at a fixed price. Adds the good's worth to local_var:pmr_sc and leaves the candidate's figures in pmr_c*_<good>.
+# good, a local good, a good at a fixed price. Adds the good's worth to local_var:pmr_sc and leaves the candidate's figures in pmr_c*_<good>.
 ${cand('t')}
 
 ${cand('l')}
-
-${cand('e')}
 
 ${cand('f')}
 
@@ -310,7 +311,7 @@ ${T(1)}${setL('pmr_o_$G$', 'local_var:pmr_xq_$G$')} ${setL('pmr_i_$G$', 'local_v
 pmr_mc_px_init = {
 ${T(1)}if = { limit = { NOT = { has_local_variable = pmr_px_on } }
 ${T(2)}${setL('pmr_px_on', '1')}
-${T(2)}${setL('pmr_chk', '0')} ${setL('pmr_short', '0')}
+${T(2)}${setL('pmr_short', '0')}
 ${SG.map(g => `${T(2)}${setL(`pmr_ms_${g}`, '0')} ${setL(`pmr_mb_${g}`, '0')} if = { limit = { exists = market.mg:${g} } ${setL(`pmr_ms_${g}`, `market.mg:${g}.market_goods_sell_orders`)} ${setL(`pmr_mb_${g}`, `market.mg:${g}.market_goods_buy_orders`)} } if = { limit = { has_variable = pmr_dms_${g} } ${addL(`pmr_ms_${g}`, `var:pmr_dms_${g}`)} } if = { limit = { has_variable = pmr_dmb_${g} } ${addL(`pmr_mb_${g}`, `var:pmr_dmb_${g}`)} }`).join('\n')}
 ${T(1)}}
 }
@@ -373,7 +374,9 @@ const wageOwn = b => `${T(3)}${callWage(b)}\n${T(3)}set_local_variable = { name 
 // (railways, ports, street lighting). "Profit" does not choose among them by what they earn: their worth is the infrastructure, and on
 // goods and wages alone the less advanced railway method earns more in most states (F388). Where the state uses more infrastructure
 // than it has (local_var:pmr_def > 0), the method that adds the most infrastructure is taken, unless a good it buys more of would be
-// short after the switch (local_var:pmr_short, set by the goods' helpers while local_var:pmr_chk = 1); otherwise the group stays.
+// short after the switch (local_var:pmr_short, set by the goods' helpers); otherwise the group stays.
+// NO SWITCH INTO A SHORTAGE, for every group (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.6): a candidate that would leave a good short
+// (demand above twice the supply: the market's for a traded good, the state's own for a local one) is out; the best of the others is taken.
 function profit(b, g, ind, log, infra = false) {
   const T_B = goodsOf(b), CG = cutGoods(b), o = [];
   const F = g.pms.map(flowsOf), INF = g.pms.map(m => pm(m).infra);
@@ -383,13 +386,13 @@ function profit(b, g, ind, log, infra = false) {
   g.pms.forEach((m, i) => { const f = F[i]; const parts = [setL('pmr_ah', num(f.h)), setL('pmr_aw', num(f.w)), setL('pmr_civ', num(inputValue(f)))]; if (infra) parts.push(setL('pmr_ainf', num(INF[i])));
     for (const k of T_B) { if (f.o[k]) parts.push(setL(`pmr_co_${k}`, num(f.o[k]))); if (f.i[k]) parts.push(setL(`pmr_ci_${k}`, num(f.i[k]))); }
     o.push(`${T(ind)}${i ? 'else_if' : 'if'} = { limit = { is_production_method_active = ${sel(b, m)} } ${parts.join(' ')} }`); });
-  o.push(`${T(ind)}${setL('pmr_best', '-100000000')} ${setL('pmr_pick', '-1')} ${setL('pmr_cur', '0')}${infra ? ` ${setL('pmr_binf', 'local_var:pmr_ainf')} ${setL('pmr_chk', '1')}` : ''}`);
+  o.push(`${T(ind)}${setL('pmr_best', '-100000000')} ${setL('pmr_pick', '-1')} ${setL('pmr_cur', '0')}${infra ? ` ${setL('pmr_binf', 'local_var:pmr_ainf')}` : ''}`);
   g.pms.forEach((m, i) => {
     const f = F[i];
     if (infra && !(INF[i] > Math.min(...INF))) return;   // the method with the least infrastructure is never a way out of a deficit
     o.push(infra ? `${T(ind)}if = { limit = { local_var:pmr_def > 0 local_var:pmr_ainf < ${num(INF[i])} ${avail(b, m)} }` : `${T(ind)}if = { limit = { ${avail(b, m)} }`);
     o.push(`${T(ind + 1)}${setL('pmr_h1', `{ value = local_var:pmr_hh subtract = local_var:pmr_ah add = ${num(f.h)} }`)} ${setL('pmr_w1m', `{ value = local_var:pmr_wh subtract = local_var:pmr_aw add = ${num(f.w)} }`)} ${setL('pmr_occ1', 'local_var:pmr_occ')}`);
-    o.push(`${T(ind + 1)}${setL('pmr_sc1', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ1 multiply = local_var:pmr_thr }')} ${setL('pmr_sc', '0')}${infra ? ` ${setL('pmr_short', '0')}` : ''}`);
+    o.push(`${T(ind + 1)}${setL('pmr_sc1', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ1 multiply = local_var:pmr_thr }')} ${setL('pmr_sc', '0')} ${setL('pmr_short', '0')}`);
     if (CG.length) o.push(`${T(ind + 1)}${setL('pmr_iv', `{ value = local_var:pmr_iv0 subtract = local_var:pmr_civ add = ${num(inputValue(f))} }`)} ${setL('pmr_shv', '0')} ${setL('pmr_shz', '0')} ${CG.map(k => `pmr_mc_sh = { G = ${k} P = ${num(price(k))} O = ${num(f.o[k] || 0)} I = ${num(f.i[k] || 0)} }`).join(' ')} pmr_mc_cut = yes ${setL('pmr_f1', 'local_var:pmr_fc')}`);
     o.push(`${T(ind + 1)}${call(m, f)}`);
     o.push(`${T(ind + 1)}change_local_variable = { name = pmr_sc subtract = { value = local_var:pmr_w multiply = local_var:pmr_w1m divide = 52 multiply = local_var:pmr_lv multiply = local_var:pmr_occ1 } }`);
@@ -397,11 +400,11 @@ function profit(b, g, ind, log, infra = false) {
     if (log) o.push(`${T(ind + 1)}set_variable = { name = pmr_mc_dbg value = local_var:pmr_sc }`,
       `${T(ind + 1)}set_variable = { name = pmr_mc_dbg7 value = local_var:pmr_f1 }`,
       `${T(ind + 1)}debug_log = "PMR_MC|SCORE|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${m}|[THIS.GetState.MakeScope.Var('pmr_mc_dbg').GetValue|2]|[THIS.GetState.MakeScope.Var('pmr_mc_dbg7').GetValue|3]"`);
-    o.push(`${T(ind + 1)}if = { limit = { ${infra ? `local_var:pmr_short = 0 local_var:pmr_binf < ${num(INF[i])}` : 'local_var:pmr_sc > local_var:pmr_best'} } ${infra ? setL('pmr_binf', num(INF[i])) : setL('pmr_best', 'local_var:pmr_sc')} ${setL('pmr_pick', i)} ${setL('pmr_xocc', 'local_var:pmr_occ1')} ${setL('pmr_xhh', 'local_var:pmr_h1')} ${setL('pmr_xwh', 'local_var:pmr_w1m')}${CG.length ? ` ${setL('pmr_xf', 'local_var:pmr_f1')} ${setL('pmr_xiv', 'local_var:pmr_iv')}` : ''} ${T_B.map(k => `pmr_mc_keep = { G = ${k} }`).join(' ')} }`);
+    o.push(`${T(ind + 1)}if = { limit = { ${infra ? `local_var:pmr_short = 0 local_var:pmr_binf < ${num(INF[i])}` : 'local_var:pmr_short = 0 local_var:pmr_sc > local_var:pmr_best'} } ${infra ? setL('pmr_binf', num(INF[i])) : setL('pmr_best', 'local_var:pmr_sc')} ${setL('pmr_pick', i)} ${setL('pmr_xocc', 'local_var:pmr_occ1')} ${setL('pmr_xhh', 'local_var:pmr_h1')} ${setL('pmr_xwh', 'local_var:pmr_w1m')}${CG.length ? ` ${setL('pmr_xf', 'local_var:pmr_f1')} ${setL('pmr_xiv', 'local_var:pmr_iv')}` : ''} ${T_B.map(k => `pmr_mc_keep = { G = ${k} }`).join(' ')} }`);
     o.push(`${T(ind)}}`);
   });
   if (infra) {   // the method with the most infrastructure that makes nothing short: taken, whatever it earns
-    o.push(`${T(ind)}${setL('pmr_chk', '0')} ${setL('pmr_gain', '{ value = local_var:pmr_binf subtract = local_var:pmr_ainf }')} ${setL('pmr_need', 'local_var:pmr_def')} ${setL('pmr_did', '0')}`);
+    o.push(`${T(ind)}${setL('pmr_gain', '{ value = local_var:pmr_binf subtract = local_var:pmr_ainf }')} ${setL('pmr_need', 'local_var:pmr_def')} ${setL('pmr_did', '0')}`);
     o.push(`${T(ind)}if = { limit = { local_var:pmr_pick >= 0 }`);
   } else {
   // a really tiny gain is refused: under 1% of what the building earns a week, or under a pound
@@ -451,8 +454,11 @@ ${states(l.b)}
 ${wageSum(l, 'pmr_wcs', 'pmr_wcn', 2)}
 ${T(1)}}
 ${mean(1, 'pmr_wc', 'pmr_wcs', 'pmr_wcn')}
-${T(1)}every_scope_state = {
+${T(1)}# THE SMALLEST FIRST (10.180.6): the states by the line's workers there, thousands
+${T(1)}ordered_scope_state = {
 ${states(used)}
+${T(2)}order_by = { value = 0 ${l.b.map(b => `if = { limit = { ${present(b)} } subtract = { value = b:${b}.level multiply = b:${b}.occupancy multiply = ${num(headsNom(b) / 1000)} } }`).join(' ')} }
+${T(2)}max = 100000 check_range_bounds = no
 ${zero(2, 'pmr_wss', 'pmr_wsn')}
 ${wageSum(l, 'pmr_wss', 'pmr_wsn', 2)}
 ${T(2)}set_local_variable = { name = pmr_wst value = local_var:pmr_wc }
@@ -467,6 +473,23 @@ ${T(1)}}
 const isLocked = l => l.locked0 ? `NOT = { has_variable = pmr_mc_free_${l.id} }` : `has_variable = pmr_mc_lock_${l.id}`;
 const doLock = l => l.locked0 ? `remove_variable = pmr_mc_free_${l.id}` : `set_variable = pmr_mc_lock_${l.id}`;
 const doUnlock = l => l.locked0 ? `set_variable = pmr_mc_free_${l.id}` : `remove_variable = pmr_mc_lock_${l.id}`;
+// THE SMALLEST FIRST (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.6): "profit" on several lines takes them by the country's workers in
+// them, the smallest first (so that a scarce good goes to as many as it can before the next switch would leave it short). The sizes
+// (thousands of workers, a locked line -1) are counted once; then the smallest line not yet done is called, as many times as there are lines.
+function smallestFirst(name, ls, call, extra = '', post = '') {
+  const bs = ls.flatMap(l => l.b.map(b => [l, b]));
+  return `${name} = {
+${extra}${ls.map(l => `${T(1)}${setL(`pmr_ls_${l.id}`, '0')} if = { limit = { ${isLocked(l)} } ${setL(`pmr_ls_${l.id}`, '-1')} }`).join('\n')}
+${T(1)}every_scope_state = {
+${bs.map(([l, b]) => `${T(2)}if = { limit = { ${present(b)} local_var:pmr_ls_${l.id} >= 0 } ${addL(`pmr_ls_${l.id}`, `{ value = b:${b}.level multiply = b:${b}.occupancy multiply = ${num(headsNom(b) / 1000)} }`)} }`).join('\n')}
+${T(1)}}
+${T(1)}while = { count = ${ls.length}
+${T(2)}${setL('pmr_lmin', '100000000')} ${setL('pmr_larg', '-1')}
+${ls.map((l, i) => `${T(2)}if = { limit = { local_var:pmr_ls_${l.id} >= 0 local_var:pmr_ls_${l.id} < local_var:pmr_lmin } ${setL('pmr_lmin', `local_var:pmr_ls_${l.id}`)} ${setL('pmr_larg', i)} }`).join('\n')}
+${ls.map((l, i) => `${T(2)}${i ? 'else_if' : 'if'} = { limit = { local_var:pmr_larg = ${i} } ${setL(`pmr_ls_${l.id}`, '-1')} ${call(l)} }`).join('\n')}
+${T(1)}}
+${post}}`;
+}
 const HEAD = `# AUTO-GENERATED by tools/emit_method_controls.mjs - do not edit by hand. The one-button production method controls (BALANCE_FRAMEWORK 10.180).\n`;
 const eff = [HEAD], sgui = [HEAD];
 for (const a of Object.keys(ACTIONS)) {
@@ -478,7 +501,7 @@ for (const a of Object.keys(ACTIONS)) {
   // every unlocked line when the panel shows all buildings (the user, 2026-12-30)
   for (const v of ['all', ...VIEWS]) {
     const ls = lines.filter(l => (v === 'all' || l.view === v) && does.has(`${a}_${l.id}`));
-    eff.push(`pmr_mc_${a}_all_${v} = {\n${ls.map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
+    eff.push(a === 'profit' ? smallestFirst(`pmr_mc_${a}_all_${v}`, ls, l => `pmr_mc_${a}_${l.id} = yes`, '') : `pmr_mc_${a}_all_${v} = {\n${ls.map(l => `${T(1)}if = { limit = { NOT = { ${isLocked(l)} } } pmr_mc_${a}_${l.id} = yes }`).join('\n')}\n}`);
     sgui.push(`pmr_mc_${a}_all_${v} = { scope = country effect = { pmr_mc_${a}_all_${v} = yes } }`);
   }
 }
@@ -662,7 +685,9 @@ debug_log = "PMR_PX|END|${L}"`;
   const effs = [];
   LABELS.forEach(L => { effs.push(`pmr_px_prices_${L} = {\n${prices(L)}\n}`); effs.push(`pmr_px_buildings_${L} = {\n${buildings(L)}\n}`); });
   for (const l of logged) effs.push(lineEffect(`pmr_px_profit_${l.id}`, l, (b, g) => !makesGoods(b) ? null : g.pure ? profit(b, g, 3, true) : g.infra ? profit(b, g, 3, true, true) : null, null, true));
-  effs.push(`pmr_px_press = {\n${T(1)}debug_log = "PMR_PX|PRESS|logged|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n${T(1)}debug_log = "PMR_MC|INFRA|on"\n${logged.map(l => `${T(1)}pmr_px_profit_${l.id} = yes`).join('\n')}\n${T(1)}every_scope_state = { limit = { has_variable = pmr_pot_${CUT_GOODS[0]} } ${CUT_GOODS.map((g, i) => setV(i + 1, `var:pmr_pot_${g}`)).join(' ')} debug_log = "PMR_MC|POT|[THIS.GetState.GetNameNoFormatting]|${CUT_GOODS.map((g, i) => SV(i + 1)).join('|')}" }\n${T(1)}debug_log = "PMR_PX|PRESSED|logged"\n}`);
+  effs.push(smallestFirst('pmr_px_press', logged, l => `pmr_px_profit_${l.id} = yes`,
+    `${T(1)}debug_log = "PMR_PX|PRESS|logged|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n${T(1)}debug_log = "PMR_MC|INFRA|v5"\n`,
+    `${T(1)}every_scope_state = { limit = { has_variable = pmr_pot_${CUT_GOODS[0]} } ${CUT_GOODS.map((g, i) => setV(i + 1, `var:pmr_pot_${g}`)).join(' ')} debug_log = "PMR_MC|POT|[THIS.GetState.GetNameNoFormatting]|${CUT_GOODS.map((g, i) => SV(i + 1)).join('|')}" }\n${T(1)}debug_log = "PMR_PX|PRESSED|logged"\n`));
   effs.push(`pmr_px_forget = {\n${T(1)}pmr_mc_px_clean = yes\n${T(1)}debug_log = "PMR_PX|FORGOT|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n}`);
   // where a good's own output bonus can be read: the state's scope and the country's beside the building's (pmr_px.31; its own effect, so that a scope the game refuses breaks nothing else)
   effs.push(`pmr_px_scopes = {\n${T(1)}debug_log = "PMR_PX|BEGIN|scopes|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n${multGoods.map(g => `${T(1)}${setV(1, `modifier:goods_output_${g}_mult`)} debug_log = "PMR_PX|OBC|${g}|${CV(1)}"`).join('\n')}\n${T(1)}every_scope_state = {\n${multGoods.map(g => `${T(2)}${setV(1, `modifier:goods_output_${g}_mult`)} debug_log = "PMR_PX|OBS|[THIS.GetState.GetNameNoFormatting]|${g}|${SV(1)}"`).join('\n')}\n${T(1)}}\n${T(1)}debug_log = "PMR_PX|END|scopes"\n}`);
@@ -682,7 +707,7 @@ const TEXT0 = {
   PMR_MC_LABEL: 'Methods',
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Latest', PMR_MC_BTN_AUTO_ALL: 'Auto +', PMR_MC_BTN_AUTO_NONE: 'Auto -',
   PMR_MC_BTN_SEC_ALL: 'Extra +', PMR_MC_BTN_SEC_NONE: 'Extra -', PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
-  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made (lines from the top, one pass).\\n\\nA good\'s own output bonus (from a technology, a state trait or an event) is counted. So is the output a building loses where electricity or transportation stays under half of what the state needs even with its power plants, railways and urban centre on their best methods; no other shortage is counted.\\n\\nAn estimate: every method is valued with all its jobs filled at today\'s wages (a shortage of labour is not counted), a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled. A building that pays no wages yet is priced at the wages of its line in the state, or in the country. Railways, ports and street lighting are not chosen by what they earn: where a state uses more infrastructure than it has, the method that adds the most infrastructure is taken, unless a good it needs more of would then be short (under half its demand). Other methods whose worth is not their goods, and buildings that make no goods, are left alone.\\n\\nWhat a press switched is remembered for the rest of the day: a second press the same day builds on the first.',
+  PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made. One pass: the lines from the smallest by workers, in a line the states from the smallest.\\n\\nNo switch is made that would leave a good short (demand above twice its supply). A good\'s own output bonus is counted, and so is the output a building loses to a shortage of electricity or transportation.\\n\\nAn estimate: every method is valued with all its jobs filled at today\'s wages (a shortage of labour is not counted), a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled.\\n\\nRailways, ports and street lighting are not chosen by what they earn: where a state uses more infrastructure than it has, the method that adds the most infrastructure is taken. Other methods whose worth is not their goods, and buildings that make no goods, are left alone.\\n\\nWhat a press switched is remembered for the rest of the day: a second press the same day builds on the first.',
   PMR_MC_TT_LATEST_ALL: '#header Latest methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the latest method it can use in every group: main method, extra outputs and automation.',
   PMR_MC_TT_AUTO_ALL_ALL: '#header Full automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the most labour-saving methods it can use.',
   PMR_MC_TT_AUTO_NONE_ALL: '#header No automation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its labour-saving methods off.',
@@ -692,7 +717,7 @@ const TEXT0 = {
   PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'E', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
-  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. Every method is valued with all its jobs filled at today\'s wages, with each good\'s own output bonus, and with the output lost to a shortage of electricity or transportation the state cannot cure by a switch of its power plants and railways (no other shortage is counted). A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled. A railway, a port or street lighting is switched only where the state is short of infrastructure: to the method that adds the most, unless a good it needs more of would then be short.',
+  PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. Every method is valued with all its jobs filled at today\'s wages, with each good\'s own output bonus, and with the output lost to a shortage of electricity or transportation the state cannot cure by a switch of its power plants and railways (no other shortage is counted). A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled. A railway, a port or street lighting is switched only where the state is short of infrastructure: to the method that adds the most. No switch is made that would leave a good short (demand above twice its supply); the states are taken from the smallest.',
   PMR_MC_TT_LATEST: '#header Latest methods#!\\nEvery building of this line switches to the latest method it can use in every group.',
   PMR_MC_TT_AUTO: '#header Automation#!\\n#bold Click#!: every building of this line switches to the most labour-saving methods it can use.\\n#bold Right-click#!: automation off.',
   PMR_MC_TT_SEC: '#header Extra outputs#!\\n#bold Click#!: every building of this line switches its secondary lines to the furthest method it can use.\\n#bold Right-click#!: secondary lines off.',
