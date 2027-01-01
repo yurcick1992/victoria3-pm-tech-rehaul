@@ -810,6 +810,15 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
 - **The console under another keyboard layout** (F389): the key that opens it is the physical key left of 1; with a Russian
   layout active the tool must press "ё", and that character then lands in the input line, so a command typed next is "ёtag CAN"
   and fails with "Unknown command". Click the input line, select all, delete, then type. The console keeps its lines across loads.
+- **What the displayed GDP counts, checked off saves** (F390): the value added of the buildings that make goods, each good at
+  its MARKET's price (a local good at its state's), × 52. Four countries read 0.97–0.99 of the top bar; at each state's own
+  prices the same sum is 0.87–0.93 (`tools/profit_button_model.mjs --gdp-check`).
+- **An empty unlocking list gates nothing** (F390): vanilla's dry-process coffee carries `unlocking_geographic_regions = { }`
+  and `can_activate_production_method` lets every country use it. A reader that treats the key's presence as a gate is wrong.
+- **A method tied to the method just left is dropped at once, inside the same effect** (F390): after
+  `activate_production_method` steps a textile mill's main method down, the mill's Automatic Power Looms (unlocked by the method
+  it left) is already replaced by the first method of that group the building may use when the script reaches the group. The
+  goods of the dropped method are in no variable of the script.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

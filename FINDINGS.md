@@ -535,6 +535,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F387 | The "profit" button with a good's own output bonus and the electricity / transportation shortage (§10.180.4): a building's scope reads the whole bonus (technology + state trait in 5,018 of 5,027 logged readings, the nine others event and harvest bonuses no file holds); the engine's shortage cut is the short input's share of the building's input value × (1 − supply ÷ half the demand), 5% to 50%, and 75% with no supply (198 buildings with one short input); the game takes the model's decision in 12,429 of 12,443 groups (17 countries, three saves); by the model, on F386's 32 countries and a stricter yardstick, the press leaves a median 20% of the single switches worth making against 38% under the rule of 31 December (better in 16, worse in 2); in the game the two rules read the same: Brazil 1922 £167.3M (yesterday's rule £167.2M, not pressed £150.1M), Mexico 1936 £129.8M (£129.9M, £130.3M), Germany 1922 1.1% and Britain 1936 0.5% under their not-pressed controls, Finland 1893 1.8% over; a second press in the same paused instant switches 43 more groups of 934 (2027-01-01; a look in the game on three saves, n = 1 per country) | MEASURED (script = model); built and deployed as `1.2.1.d2` "built 2027-01-01 16:02"; its proposal (the one-day memory) built by §10.180.5: F388 |
 | F388 | The "profit" button, §10.180.5: on goods and wages the more advanced railway method is the LESS profitable one in 399 of 509 railways with a choice (32 logged countries), so "profit" choosing railway methods would downgrade them; where the press goes wrong, by the model: of the gain the button expects, 31% is lost to misjudging a building's own switch (two thirds of that to shortages it does not count), 36% to the press's other switches moving its prices (nearly all in Britain 1922 and 1936, France 1936 and the USA 1936: each building for itself in a market its country makes) and 9% to jobs it cannot fill; the infrastructure rule makes 51 switches in the 32 countries (30 street lighting, 18 ports, 3 railways; 78 of 1,160 states short); in the game the press takes the model's decision in 978 of 984 groups and a second press of the same instant in 983 of 984, the one-day memory is there after a press and gone the next day, and the real button switched the logged press's 149 and 27 buildings; a press costs Britain 1922 2.8% of GDP after ten weeks and 1.9% after six months against the same campaign not pressed, France 1936 2.8%: profit is not GDP (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED (script = model); its reading of the GDP loss ("profit is not GDP") REFUTED by F389: profit falls with value added; its note that `error.log` starts again at every load narrowed by F389; built and deployed as `1.2.1.d2` "built 2027-01-01 17:12" |
 | F389 | The "profit" button, §10.180.6: the profit a press makes is measurable off the buildings' own `weekly_profit` and `earnings` (no save), and ten weeks after a press the goods producers earn LESS profit than in the same campaign not pressed: Britain 1922 −£120,941 a week (−1.6%; value added −1.5%), France 1936 −£307,567 (−3.0%; −2.9%), which corrects F388's "profit is not GDP"; one line carries each loss (Britain's steel mills, as the press takes steel carriages off 16 railways in a market Britain supplies 91% of; France's arms works, whose added output sinks small arms by 0.061 of base): the press moves the price of a good the country itself makes against its other buildings; the estimator does use the whole market (Canada, 1–30% of its market: 192 of 192 decisions, next-day prices within 0.014 of base); no switch into a shortage and the smallest first are in the game as in the model (983 of 984 decisions, the order of lines and states exact, the real button the logged press's 130 buildings); the model's truth side predicted gains for both presses and cannot judge what a country earns (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED; the mechanism read off orders and prices, not isolated; built and deployed as `1.2.1.d2` "built 2027-01-01 19:12"; one proposal open (BACKLOG §F) |
+| F390 | A GDP-maximising button in place of "profit" (the user's test): the displayed GDP is the goods producers' value added at the market's prices (0.97–0.99 of the top bar in four countries); a button maximising it under §10.180.6's rules lowers GDP more than the profit button in Britain 1922 (−6.1% against not pressed; profit −2.2%) and France 1936 (−4.0%; −3.5%) and matches it in Brazil 1922 (+10.6%): it treats labour as free and switches automation off where nobody can be hired, and its price term cuts output (textile) for a price rise the buyers do not grant in France; a second variant, profit plus the price change on the country's other buildings, gives Britain +0.7% and France −9.1%; France's arms works lose under all three through under-staffed works filling up (`20270101_manual_gdp_button`; six legs in the game on two saves, n = 1 per leg) | MEASURED; neither variant adopted, the deployed button stays §10.180.6's; one proposal open (BACKLOG §F) |
 
 ---
 
@@ -32718,3 +32719,136 @@ switches is read off the list of switches, not isolated.
 **Proposal, not ruled** (BALANCE_FRAMEWORK §10.180.6, BACKLOG §F): value a candidate by the building's profit plus the price
 change × the country's other sales of every good the switch moves, so that a country that makes its own market stops bidding
 against itself. Judged by legs in the game with `--totals`, not by the model.
+
+---
+
+## F390 — A GDP-MAXIMISING BUTTON IN PLACE OF "PROFIT" (THE USER'S TEST, 2027-01-01): WORSE THAN THE PROFIT BUTTON IN BRITAIN 1922 (GDP −6.1% AGAINST NOT PRESSED, THE PROFIT BUTTON −2.2%) AND IN FRANCE 1936 (−4.0% AGAINST −3.5%), ABOUT LEVEL IN BRAZIL 1922; A SECOND VARIANT, PROFIT PLUS THE PRICE CHANGE ON THE COUNTRY'S OTHER BUILDINGS, IS THE FIRST TO RAISE BRITAIN (+0.7%) AND THE WORST IN FRANCE (−9.1%); NEITHER IS ADOPTED
+
+**The claim.** (1) The displayed GDP is the value added of the buildings that make goods at the MARKET's prices, a local good at
+its state's: summed off a save it is 0.97–0.99 of the top bar in four countries. (2) A button that maximises that figure under
+the rules of §10.180.6 (no switch into a shortage, the smallest first, every job filled) lowers GDP more than the profit button
+in the two mature economies tried and matches it in Brazil. (3) Its loss has two causes that can be read off the buildings: it
+treats labour as free, and it cuts output to raise a price. (4) The variant that keeps wages as a cost and adds only the price
+term helps Britain and hurts France more than anything before it. (5) France's arms loss is common to all three buttons and
+comes from under-staffed works filling up. The deployed button stays the profit button of §10.180.6.
+
+**Arms, n, span, session.** Not a harness session: `tools/testbed/sessions/20270101_manual_gdp_button`. A probe copy of the
+debug book `1.2.1.d2` emitted with `ui.method_controls_aim` = `gdp`, then `country` (the default build is byte for byte the
+deployed one), pressed in the game through computer use on copies of two of the user's saves: a 1922 campaign (Britain by
+`tag GBR`, Brazil as loaded) and a 1936 harness end state of `1.2.d16` (France). Each leg: prices and buildings dumped, one
+logged press at the first paused instant, the game played on at speed 5, the top bar read and the buildings dumped again. Six
+legs, n = 1 each. The not-pressed and profit-button legs are F389's (Britain, France) and F386's (Brazil, top bar only, the
+profit button there being §10.180.3's). The 1936 figures are another book's.
+
+**1. What the displayed GDP counts** (`tools/profit_button_model.mjs --gdp-check <displayed GDP>`, off the melted saves):
+
+| country | goods producers' value added × 52 at the market's prices ÷ displayed GDP |
+|---|---|
+| Britain 1922 | 0.983 |
+| Brazil 1922 | 0.971 |
+| France 1936 | 0.974 |
+| Germany 1922 | 0.985 |
+
+Priced at each state's own prices the same sum is 0.87–0.93 of the displayed figure over the four, and taken as sold and
+bought in the save 0.89–1.00: the market's price is the one that fits.
+
+**2. The two variants.** Both keep the whole pass of §10.180.6 and its helpers.
+- **The GDP aim** (model rule `v6`): a candidate is worth the building's value added at the market's prices after the switch
+  (a local good at its state's), every job filled, with NO wage term, plus, for each good the switch moves, the change of its
+  price × the net amount of it the country's other goods producers sell (their output less their purchases; a traded good over
+  the country, a local good in the state; counted once at the start of the click from every building as it stands and moved by
+  each switch made). The margin is 1% of the building's own value added.
+- **The country aim** (`v7`): the profit button's worth unchanged (the building's profit at its state's prices after the switch,
+  wages a cost, the margin on its profit) plus the same price-change term. It is the proposal F389 left open.
+
+**3. In the game: GDP on the top bar, £M** (the date of the reading beside each):
+
+| country | before | not pressed | the profit button | the GDP aim | the country aim |
+|---|---|---|---|---|---|
+| Britain 1922 | 568.9 (1 Jan) | 590.2 (15 Mar) | 577.5 (14 Mar), −2.2% | 554.3 (14 Mar), **−6.1%** | 594.1 (14 Mar), **+0.7%** |
+| France 1936 | 816.8 (1 Jan) | 833.1 (7 Mar) | 804.2 (6 Mar), −3.5% | 799.5 (4 Mar), **−4.0%** | 757.6 (7 Mar), **−9.1%** |
+| Brazil 1922 | 147.2 (1 Jan) | 150.1 (16 Mar) | 167.3 (13 Mar, §10.180.3's), +11.5% | 166.0 (28 Mar), +10.6% | 161.6 (17 Mar), +7.7%; 164.4 (29 Mar), +9.5% |
+
+**The goods producers' own figures against not pressed** (`--totals`, weekly £; Brazil has no not-pressed dump):
+
+| leg | value added | profit | employees, all buildings |
+|---|---|---|---|
+| Britain, profit button | 10,653,892 against 10,812,495, −1.5% | 7,370,461 against 7,491,402, −1.6% | +0.1% |
+| Britain, GDP aim | 10,146,238, **−6.2%** | 6,882,180, **−8.1%** | +0.1% |
+| Britain, country aim | 10,923,192, **+1.0%** | 7,696,955, **+2.7%** | −0.4% |
+| France, profit button | 14,243,249 against 14,671,700, −2.9% | 9,998,435 against 10,306,002, −3.0% | −0.5% |
+| France, GDP aim | 13,947,342, **−4.9%** | 9,539,197, **−7.4%** | −0.1% |
+| France, country aim | 13,158,422, **−10.3%** | 8,877,587, **−13.9%** | −0.9% |
+
+**4. Why the GDP aim loses: labour is free to it.** With no wage term and every job taken as filled, a labour-saving method is
+worth nothing, so the press switches automation off: in Britain 317 groups against the profit button's 142 (by the model; the
+game takes its decision in 977 of 984), the largest being steam donkeys off 44 mines, rail transport off 27 mines, the rotary
+valve engine off 22 steel mills, assembly lines off 18 engine works, 10 tooling workshops and 9 furniture works. Britain has no
+hands for those jobs: ten weeks on the country employs 21,085,504 against 21,069,218 not pressed (+0.1%). The workers moved:
+
+| Britain, the GDP aim against not pressed | employees | value added a week |
+|---|---|---|
+| tooling | +122,385 | −180,128 |
+| steel | +100,854 | −103,067 |
+| engines | +55,357 | −86,567 |
+| coal mines | +29,426 | −81,375 |
+| urban centres | −168,670 | −135,352 |
+| infrastructure | −90,583 | −62,618 |
+
+The lines that took the workers make less value than before with more people, and the lines that lost them make less too. France
+shows the same (iron mines +139,600 employees, steel +72,052, arms +69,348, paper +44,866; urban centres −491,578). In Brazil,
+which has people to hire, the aim does no harm.
+
+**5. Why both variants are unsafe: the price term cuts output, and the buyers leave with it.** The price formula holds demand
+still, so a country that makes much of a good's supply is credited for the price rise on all its other sales when one building
+makes less. Both variants step the textile mills' main method down from electric sewing machines to sewing machines (11 mills
+and 140 levels in Britain, 4 and 63 in France) and close luxury lines. In Britain the textile line's value added rose by
+208,776 (GDP aim) and 220,876 (country aim) a week against not pressed. In France it fell by 205,110 and 187,850: in France's
+market the clothes on sale fell from 88,214 (not pressed) to 74,219 (country aim) and the buy orders fell with them, from
+64,250 to 56,838, so the price moved from −0.275 to −0.223 of base, a fraction of what the formula promised. The likeliest
+reading is that buyers substitute or go without; it is read off the orders, not isolated.
+
+**6. France's arms works lose under all three buttons, through staffing.** The arms line against not pressed: value added
+−608,200 (profit button), −708,915 (country aim), employees −483,599 and −483,701. Both switch automation ON in the large
+bolt-action rifle works (289 levels in three buildings), which the estimate values as a wage saving with output unchanged. Two
+of the three were under-staffed (Rhône, 87 levels, 65% staffed; Île-de-France, 98 levels, 98%) and are full ten weeks later, and small arms on sale rise from
+171,563 (not pressed) to 199,169 against buy orders of 92,594: the price sits at the floor, −0.750, where not pressed it
+recovered from −0.724 to −0.689. Brittany's works (104 levels, fully staffed throughout) earn £185,489 a week on 1 January,
+£322,427 on 7 March not pressed, £90,301 under the profit button and £78,702 under the country aim. The GDP aim, which switches
+automation off there, loses least in that line (−152,687) and leaves the price at −0.712. "Every job filled, before and after"
+(§10.180.3) is what hides the added output from the estimate.
+
+**7. The script is the model, less well than before.**
+
+| leg | groups decided | the same decision |
+|---|---|---|
+| Britain, GDP aim | 984 | 977 |
+| Brazil, GDP aim | 1,036 | 1,036 |
+| France, GDP aim | 946 | 942 |
+| Britain, country aim | 984 | 980 |
+| Brazil, country aim | 1,036 | 1,032 |
+| France, country aim | 946 | 923 (scores apart by 11% on the mean) |
+
+Two causes were found and fixed in the model: an EMPTY `unlocking_geographic_regions = { }` gates nothing (vanilla's dry-process
+coffee; the game lets every country use it), and the game itself drops a method tied to the main method a switch has just left
+(Automatic Power Looms when the mill steps down to sewing machines) for the first one the building may use, whose goods the
+script does not count. The France country leg's difference (passenger trains, a power plant, the local goods' net sales where
+buildings suffer a cut) was not chased: the variant is not proposed. The start-up `error.log` of both probe copies has no line
+of ours but the probe's own.
+
+**Confidence.** The direction of the GDP aim's loss in Britain and France is well supported: the top bar and the buildings'
+own figures agree, and the cause (jobs added where nobody can be hired) is counted, not inferred. The sizes are n = 1 per leg,
+over ten weeks, with readings up to three days apart (Brazil's twelve). The country aim's two results point opposite ways, and
+in France its script is not the model, so its −9.1% is of the script as built.
+
+**What it does NOT say.**
+- Nothing beyond ten weeks. A country that can hire may do better under the GDP aim later (Brazil rises from 161.6 to 164.4
+  between 17 and 29 March under the country aim); Britain cannot hire.
+- Nothing about a GDP aim that counts labour some other way (at the wage, or only where the state has unemployed): not built.
+- The model's truth side again promised gains where the game showed losses (Britain, GDP aim: +9.5% of value added "settled").
+  It is no judge of a variant.
+- The 1936 figures are `1.2.d16`'s economy.
+
+**Proposal, not ruled** (BALANCE_FRAMEWORK §10.180.7, BACKLOG §F): keep the profit aim. The one cause met that a change could
+remove without a new aim is part 6: where a candidate has fewer jobs than the building has workers, count the output of the
+jobs it fills, which departs from "every job filled" on one side only.

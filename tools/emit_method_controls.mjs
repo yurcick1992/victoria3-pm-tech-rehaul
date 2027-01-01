@@ -59,6 +59,11 @@ const CFG = JSON.parse(rd(process.argv[3] || join(REPO, 'config', 'mod_config.js
 if (!CFG.ui || !CFG.ui.method_controls) { console.log('emit_method_controls: ui.method_controls absent - no method controls'); process.exit(0); }
 const SELFTEST = CFG.ui.method_controls_selftest || null;
 const PROBE = !!CFG.ui.method_controls_probe;
+// THE AIM of the "profit" button: 'profit' (each building's profit, BALANCE_FRAMEWORK 10.180.3-.6) or 'gdp' (the country's value added at
+// the market's prices, 10.180.7: a test variant, `ui.method_controls_aim: "gdp"`). Everything else is the same pass.
+// A third, 'country' (a test variant too): the profit aim, and what the switch's price change does to the country's other buildings.
+const AIM = ['gdp', 'country'].includes(CFG.ui.method_controls_aim) ? CFG.ui.method_controls_aim : 'profit';
+const NETS = AIM !== 'profit';   // the aim counts the country's other buildings: their net sales are counted at the start of a click
 if (SELFTEST && !/^[A-Z]{3}$/.test(SELFTEST)) throw new Error(`emit_method_controls: ui.method_controls_selftest must be a country tag (got ${SELFTEST})`);
 
 // ---------------------------------------------------------------- what the game will load
@@ -193,6 +198,15 @@ const headsNom = b => allGroups(b).reduce((t, g) => t + flowsOf(g.pms[0]).h, 0);
 const ALLGOODS = Object.keys(GOODS);
 const HELPERS = () => {
   const SG = SWITCH_GOODS();
+  // THE COUNTRY'S PROFIT (the 'country' aim): the change of the good's price (a traded good's in the market, a local good's in the state) on
+  // what the country's OTHER goods producers sell of it, net of what they buy. local_var:pmr_s, pmr_b and pmr_f hold the figures after the switch.
+  const ext = nn => AIM !== 'country' ? '' : `
+${T(1)}if = { limit = { OR = { NOT = { local_var:pmr_cs_$G$ = 0 } NOT = { local_var:pmr_cb_$G$ = 0 } } }
+${T(2)}${nn}
+${T(2)}${setL('pmr_fa1', 'local_var:pmr_f')} ${addL('pmr_s', '{ value = local_var:pmr_cs_$G$ multiply = -1 }')} ${addL('pmr_b', '{ value = local_var:pmr_cb_$G$ multiply = -1 }')}
+${T(2)}pmr_mc_pf = yes
+${T(2)}${addL('pmr_sc', '{ value = local_var:pmr_fa1 subtract = local_var:pmr_f multiply = $P$ multiply = { value = local_var:pmr_nn subtract = { value = local_var:pmr_o_$G$ multiply = local_var:pmr_ob_$G$ multiply = local_var:pmr_f0 subtract = local_var:pmr_i_$G$ multiply = local_var:pmr_sc0 } } }')}
+${T(1)}}`;
   const cand = kind => `pmr_mc_g${kind} = {
 ${T(1)}# the building's flows of the good per level with the candidate, which itself makes $O$ and buys $I$ of it
 ${T(1)}${setL('pmr_q1', '{ value = local_var:pmr_o_$G$ subtract = local_var:pmr_co_$G$ add = $O$ }')}
@@ -213,7 +227,7 @@ ${T(1)}# within twice its supply after the switch - here the state's own (a loca
 ${T(1)}if = { limit = { OR = { local_var:pmr_cb_$G$ > 0 local_var:pmr_cs_$G$ < 0 } }
 ${T(2)}${setL('pmr_s2', '{ value = local_var:pmr_s multiply = 2 }')}
 ${T(2)}if = { limit = { local_var:pmr_s2 < local_var:pmr_b } ${setL('pmr_short', '1')} }
-${T(1)}}` : `${T(1)}${setL('pmr_p', 'local_var:pmr_f')}
+${T(1)}}${ext(`${setL('pmr_nn', '0')} if = { limit = { has_variable = pmr_ns_$G$ } ${setL('pmr_nn', 'var:pmr_ns_$G$')} }`)}` : `${T(1)}${setL('pmr_p', 'local_var:pmr_f')}
 ${T(1)}# the market's after, and the mix of the two by market access x its price impact
 ${T(1)}${setL('pmr_s', '{ value = local_var:pmr_ms_$G$ add = local_var:pmr_cs_$G$ }')} ${setL('pmr_b', '{ value = local_var:pmr_mb_$G$ add = local_var:pmr_cb_$G$ }')}
 ${T(1)}pmr_mc_pf = yes
@@ -222,9 +236,66 @@ ${T(1)}# no switch into a shortage: the market's sell orders after the switch un
 ${T(1)}if = { limit = { OR = { local_var:pmr_cb_$G$ > 0 local_var:pmr_cs_$G$ < 0 } }
 ${T(2)}${setL('pmr_s2', '{ value = local_var:pmr_s multiply = 2 }')}
 ${T(2)}if = { limit = { local_var:pmr_s2 < local_var:pmr_b } ${setL('pmr_short', '1')} }
-${T(1)}}`}`}
+${T(1)}}${ext(setL('pmr_nn', 'local_var:pmr_n_$G$'))}`}`}
 ${T(1)}${addL('pmr_sc', '{ value = local_var:pmr_q1 multiply = local_var:pmr_ob_$G$ multiply = local_var:pmr_f1 subtract = local_var:pmr_r1 multiply = local_var:pmr_sc1 multiply = local_var:pmr_p multiply = $P$ }')}
 }`;
+  // THE GDP AIM (BALANCE_FRAMEWORK 10.180.7): the same helpers with another worth. The displayed GDP is the value added of the buildings
+  // that make goods at the MARKET's prices (a local good at its state's). A candidate is worth the building's value added at those prices
+  // after the switch, every job filled, plus the change of each moved good's price x the net amount of it the country's other goods
+  // producers sell (local_var:pmr_n_<good> for a traded good, the state's var:pmr_ns_<good> for a local one; pmr_mc_gdp_init counts them).
+  const candG = kind => `pmr_mc_g${kind} = {
+${T(1)}# the building's flows of the good per level with the candidate, which itself makes $O$ and buys $I$ of it
+${T(1)}${setL('pmr_q1', '{ value = local_var:pmr_o_$G$ subtract = local_var:pmr_co_$G$ add = $O$ }')}
+${T(1)}${setL('pmr_r1', '{ value = local_var:pmr_i_$G$ subtract = local_var:pmr_ci_$G$ add = $I$ }')}
+${T(1)}# what the switch adds to supply and to demand
+${T(1)}${setL('pmr_cs_$G$', '{ value = local_var:pmr_q1 multiply = local_var:pmr_f1 multiply = local_var:pmr_sc1 subtract = { value = local_var:pmr_o_$G$ multiply = local_var:pmr_f0 multiply = local_var:pmr_sc0 } multiply = local_var:pmr_ob_$G$ }')}
+${T(1)}${setL('pmr_cb_$G$', '{ value = local_var:pmr_r1 multiply = local_var:pmr_sc1 subtract = { value = local_var:pmr_i_$G$ multiply = local_var:pmr_sc0 } }')}
+${T(1)}${setL('pmr_cq_$G$', 'local_var:pmr_q1')} ${setL('pmr_cr_$G$', 'local_var:pmr_r1')}
+${kind === 'f' ? `${T(1)}${setL('pmr_p', '1')}` : `${kind === 'l' ? `${T(1)}# the state's own supply and demand after: yesterday's, what this day's presses have switched, this switch
+${T(1)}${setL('pmr_s', 'local_var:pmr_cs_$G$')} ${setL('pmr_b', 'local_var:pmr_cb_$G$')}
+${T(1)}if = { limit = { exists = sg:$G$ } ${addL('pmr_s', 'sg:$G$.state_goods_production')} ${addL('pmr_b', 'sg:$G$.state_goods_consumption')} }
+${T(1)}if = { limit = { has_variable = pmr_ds_$G$ } ${addL('pmr_s', 'var:pmr_ds_$G$')} }
+${T(1)}if = { limit = { has_variable = pmr_db_$G$ } ${addL('pmr_b', 'var:pmr_db_$G$')} }
+${T(1)}${setL('pmr_nn', '0')} if = { limit = { has_variable = pmr_ns_$G$ } ${setL('pmr_nn', 'var:pmr_ns_$G$')} }` : `${T(1)}# the market's sell and buy orders after
+${T(1)}${setL('pmr_s', '{ value = local_var:pmr_ms_$G$ add = local_var:pmr_cs_$G$ }')} ${setL('pmr_b', '{ value = local_var:pmr_mb_$G$ add = local_var:pmr_cb_$G$ }')}
+${T(1)}${setL('pmr_nn', 'local_var:pmr_n_$G$')}`}
+${T(1)}pmr_mc_pf = yes
+${T(1)}${setL('pmr_p', '{ value = local_var:pmr_f add = 1 }')}
+${T(1)}# no switch into a shortage (10.180.6): demand within twice the supply after the switch
+${T(1)}if = { limit = { OR = { local_var:pmr_cb_$G$ > 0 local_var:pmr_cs_$G$ < 0 } }
+${T(2)}${setL('pmr_s2', '{ value = local_var:pmr_s multiply = 2 }')}
+${T(2)}if = { limit = { local_var:pmr_s2 < local_var:pmr_b } ${setL('pmr_short', '1')} }
+${T(1)}}
+${T(1)}# the price the switch moves, on what the country's OTHER goods producers sell of the good, net of what they buy
+${T(1)}if = { limit = { OR = { NOT = { local_var:pmr_cs_$G$ = 0 } NOT = { local_var:pmr_cb_$G$ = 0 } } }
+${T(2)}${setL('pmr_fa1', 'local_var:pmr_f')} ${addL('pmr_s', '{ value = local_var:pmr_cs_$G$ multiply = -1 }')} ${addL('pmr_b', '{ value = local_var:pmr_cb_$G$ multiply = -1 }')}
+${T(2)}pmr_mc_pf = yes
+${T(2)}${addL('pmr_sc', '{ value = local_var:pmr_fa1 subtract = local_var:pmr_f multiply = $P$ multiply = { value = local_var:pmr_nn subtract = { value = local_var:pmr_o_$G$ multiply = local_var:pmr_ob_$G$ multiply = local_var:pmr_f0 subtract = local_var:pmr_i_$G$ multiply = local_var:pmr_sc0 } } }')}
+${T(1)}}`}
+${T(1)}${addL('pmr_sc', '{ value = local_var:pmr_q1 multiply = local_var:pmr_ob_$G$ multiply = local_var:pmr_f1 subtract = local_var:pmr_r1 multiply = local_var:pmr_sc1 multiply = local_var:pmr_p multiply = $P$ }')}
+}`;
+  // a switch made under the GDP aim also moves the net sales the later candidates are judged on
+  const applyG = !NETS ? '' : `
+# the GDP and the country aims: the switch is made - the same, and the country's (a traded good) or the state's (a local good) net sales of it move
+pmr_mc_applyt = { pmr_mc_apply = { G = $G$ } ${addL('pmr_n_$G$', '{ value = local_var:pmr_xs_$G$ subtract = local_var:pmr_xb_$G$ }')} }
+pmr_mc_applyl = { pmr_mc_apply = { G = $G$ } if = { limit = { has_variable = pmr_ns_$G$ } set_variable = { name = pmr_ns_$G$ value = { value = var:pmr_ns_$G$ add = local_var:pmr_xs_$G$ subtract = local_var:pmr_xb_$G$ } days = 1 } } }
+
+# THE GDP AND THE COUNTRY AIMS, THE START OF A CLICK (a country's scope, once): what the country's buildings that make goods sell of every good a switch
+# can move, net of what they buy - a traded good over the country (local_var:pmr_n_<good>), a local good in each state (var:pmr_ns_<good>,
+# one day). Each building as it stands: its methods, its level, its staff, its throughput and the output cut it suffers today.
+pmr_mc_gdp_init = {
+${T(1)}if = { limit = { NOT = { has_local_variable = pmr_gdp_on } }
+${T(2)}${setL('pmr_gdp_on', '1')}
+${T(2)}${SG.filter(g => goodKind(g) === 't').map(g => setL(`pmr_n_${g}`, '0')).join(' ')}
+${T(2)}every_scope_state = {
+${T(3)}${SG.filter(g => goodKind(g) === 'l').map(g => setL(`pmr_a_${g}`, '0')).join(' ')}
+${Object.keys(BLD).filter(makesGoods).map(b => { const gs = goodsOf(b).filter(g => SG.includes(g) && goodKind(g) !== 'f'); return gs.length ? `${T(3)}if = { limit = { ${present(b)} } ${callRead(b)} ${setL('pmr_sz', `{ value = local_var:pmr_lv multiply = b:${b}.occupancy multiply = local_var:pmr_thr }`)} ${gs.map(g => addL(goodKind(g) === 'l' ? `pmr_a_${g}` : `pmr_n_${g}`, `{ value = local_var:pmr_o_${g} multiply = local_var:pmr_ob_${g} multiply = local_var:pmr_fa subtract = local_var:pmr_i_${g} multiply = local_var:pmr_sz }`)).join(' ')} }` : null; }).filter(Boolean).join('\n')}
+${SG.filter(g => goodKind(g) === 'l').map(g => `${T(3)}set_variable = { name = pmr_ns_${g} value = local_var:pmr_a_${g} days = 1 }`).join('\n')}
+${T(2)}}
+${T(1)}}
+}
+`;
+  const C = AIM === 'gdp' ? candG : cand;
   return `# THE PRICE FORMULA: local_var:pmr_b (buy) and local_var:pmr_s (sell) into local_var:pmr_f = price / base - 1
 pmr_mc_pf = {
 ${T(1)}${setL('pmr_f', '0')}
@@ -238,11 +309,11 @@ ${T(1)}else_if = { limit = { local_var:pmr_s > 0 } ${setL('pmr_f', '-0.75')} }
 
 # ONE GOOD OF ONE CANDIDATE METHOD (G the good, P its base price, O and I what the candidate makes and buys of it per level): a traded
 # good, a local good, a good at a fixed price. Adds the good's worth to local_var:pmr_sc and leaves the candidate's figures in pmr_c*_<good>.
-${cand('t')}
+${C('t')}
 
-${cand('l')}
+${C('l')}
 
-${cand('f')}
+${C('f')}
 
 # ONE GOOD THAT CUTS OUTPUT WHEN SHORT (electricity, transportation), for the building with a candidate that makes $O$ and buys $I$ of it
 # per level: where the building would buy it, the supply after (the state's own, or what the state could make: var:pmr_pot_<good>)
@@ -305,7 +376,7 @@ ${T(1)}}
 ${T(1)}${addL('pmr_ms_$G$', 'local_var:pmr_xs_$G$')} ${addL('pmr_mb_$G$', 'local_var:pmr_xb_$G$')}
 ${T(1)}${setL('pmr_o_$G$', 'local_var:pmr_xq_$G$')} ${setL('pmr_i_$G$', 'local_var:pmr_xr_$G$')}
 }
-
+${applyG}
 # THE START OF A CLICK (a country's scope, once): the market's sell and buy orders of every good a switch can move, and what this
 # day's earlier presses added to them
 pmr_mc_px_init = {
@@ -395,7 +466,7 @@ function profit(b, g, ind, log, infra = false) {
     o.push(`${T(ind + 1)}${setL('pmr_sc1', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ1 multiply = local_var:pmr_thr }')} ${setL('pmr_sc', '0')} ${setL('pmr_short', '0')}`);
     if (CG.length) o.push(`${T(ind + 1)}${setL('pmr_iv', `{ value = local_var:pmr_iv0 subtract = local_var:pmr_civ add = ${num(inputValue(f))} }`)} ${setL('pmr_shv', '0')} ${setL('pmr_shz', '0')} ${CG.map(k => `pmr_mc_sh = { G = ${k} P = ${num(price(k))} O = ${num(f.o[k] || 0)} I = ${num(f.i[k] || 0)} }`).join(' ')} pmr_mc_cut = yes ${setL('pmr_f1', 'local_var:pmr_fc')}`);
     o.push(`${T(ind + 1)}${call(m, f)}`);
-    o.push(`${T(ind + 1)}change_local_variable = { name = pmr_sc subtract = { value = local_var:pmr_w multiply = local_var:pmr_w1m divide = 52 multiply = local_var:pmr_lv multiply = local_var:pmr_occ1 } }`);
+    if (AIM !== 'gdp') o.push(`${T(ind + 1)}change_local_variable = { name = pmr_sc subtract = { value = local_var:pmr_w multiply = local_var:pmr_w1m divide = 52 multiply = local_var:pmr_lv multiply = local_var:pmr_occ1 } }`);
     o.push(`${T(ind + 1)}if = { limit = { is_production_method_active = ${sel(b, m)} } ${setL('pmr_cur', 'local_var:pmr_sc')} }`);
     if (log) o.push(`${T(ind + 1)}set_variable = { name = pmr_mc_dbg value = local_var:pmr_sc }`,
       `${T(ind + 1)}set_variable = { name = pmr_mc_dbg7 value = local_var:pmr_f1 }`,
@@ -408,7 +479,7 @@ function profit(b, g, ind, log, infra = false) {
     o.push(`${T(ind)}if = { limit = { local_var:pmr_pick >= 0 }`);
   } else {
   // a really tiny gain is refused: under 1% of what the building earns a week, or under a pound
-  o.push(`${T(ind)}${setL('pmr_gain', '{ value = local_var:pmr_best subtract = local_var:pmr_cur }')} ${setL('pmr_need', `{ value = b:${b}.weekly_profit multiply = ${MARGIN} }`)} ${setL('pmr_did', '0')}`);
+  o.push(`${T(ind)}${setL('pmr_gain', '{ value = local_var:pmr_best subtract = local_var:pmr_cur }')} ${setL('pmr_need', AIM === 'gdp' ? `{ value = local_var:pmr_cur multiply = ${MARGIN} }` : `{ value = b:${b}.weekly_profit multiply = ${MARGIN} }`)} ${setL('pmr_did', '0')}`);
   o.push(`${T(ind)}if = { limit = { local_var:pmr_need < 0 } ${setL('pmr_need', '{ value = local_var:pmr_need multiply = -1 }')} }`);
   o.push(`${T(ind)}if = { limit = { local_var:pmr_need < 1 } ${setL('pmr_need', '1')} }`);
   o.push(`${T(ind)}if = { limit = { local_var:pmr_gain > local_var:pmr_need }`);
@@ -417,7 +488,7 @@ function profit(b, g, ind, log, infra = false) {
   o.push(`${T(ind)}}`);
   if (log) o.push(`${T(ind)}${['pmr_pick', 'pmr_gain', 'pmr_need', 'pmr_thr', 'pmr_did', 'pmr_w', 'pmr_occ'].map((v, n) => `set_variable = { name = pmr_mc_dbg${n || ''} value = local_var:${v} }`).join(' ')}`,
     `${T(ind)}debug_log = "PMR_MC|PICK|[THIS.GetState.GetNameNoFormatting]|${b}|${g.g}|${[0, 1, 2, 3, 4, 5, 6].map(n => `[THIS.GetState.MakeScope.Var('pmr_mc_dbg${n || ''}').GetValue|3]`).join('|')}"`);
-  o.push(`${T(ind)}if = { limit = { local_var:pmr_did = 1 } ${T_B.map(k => `pmr_mc_apply = { G = ${k} }`).join(' ')} ${setL('pmr_hh', 'local_var:pmr_xhh')} ${setL('pmr_wh', 'local_var:pmr_xwh')} ${setL('pmr_occ', 'local_var:pmr_xocc')}${CG.length ? ` ${setL('pmr_f0', 'local_var:pmr_xf')} ${setL('pmr_iv0', 'local_var:pmr_xiv')}` : ''} ${setL('pmr_sc0', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ multiply = local_var:pmr_thr }')} set_variable = { name = pmr_t_${b} value = local_var:pmr_thr days = 1 } set_variable = { name = pmr_w_${b} value = local_var:pmr_w days = 1 }${infra ? ` ${setL('pmr_dig', '{ value = local_var:pmr_gain multiply = local_var:pmr_lv }')} ${addL('pmr_def', '{ value = local_var:pmr_dig multiply = -1 }')} if = { limit = { has_variable = pmr_dinf } set_variable = { name = pmr_dinf value = { value = var:pmr_dinf add = local_var:pmr_dig } days = 1 } } else = { set_variable = { name = pmr_dinf value = local_var:pmr_dig days = 1 } }` : ''} }`);
+  o.push(`${T(ind)}if = { limit = { local_var:pmr_did = 1 } ${T_B.map(k => `pmr_mc_apply${NETS && goodKind(k) !== 'f' ? goodKind(k) : ''} = { G = ${k} }`).join(' ')} ${setL('pmr_hh', 'local_var:pmr_xhh')} ${setL('pmr_wh', 'local_var:pmr_xwh')} ${setL('pmr_occ', 'local_var:pmr_xocc')}${CG.length ? ` ${setL('pmr_f0', 'local_var:pmr_xf')} ${setL('pmr_iv0', 'local_var:pmr_xiv')}` : ''} ${setL('pmr_sc0', '{ value = local_var:pmr_lv multiply = local_var:pmr_occ multiply = local_var:pmr_thr }')} set_variable = { name = pmr_t_${b} value = local_var:pmr_thr days = 1 } set_variable = { name = pmr_w_${b} value = local_var:pmr_w days = 1 }${infra ? ` ${setL('pmr_dig', '{ value = local_var:pmr_gain multiply = local_var:pmr_lv }')} ${addL('pmr_def', '{ value = local_var:pmr_dig multiply = -1 }')} if = { limit = { has_variable = pmr_dinf } set_variable = { name = pmr_dinf value = { value = var:pmr_dinf add = local_var:pmr_dig } days = 1 } } else = { set_variable = { name = pmr_dinf value = local_var:pmr_dig days = 1 } }` : ''} }`);
   return o.join('\n');
 }
 const ACTIONS = {
@@ -447,7 +518,7 @@ function lineEffect(name, l, fn, count, withWage) {
   const zero = (ind, ...vs) => vs.map(v => `${T(ind)}set_local_variable = { name = ${v} value = 0 }`).join('\n');
   const mean = (ind, out, s, n) => `${T(ind)}if = { limit = { local_var:${n} > 0 } set_local_variable = { name = ${out} value = { value = local_var:${s} divide = local_var:${n} } } }`;
   return `${name} = {
-${T(1)}pmr_mc_px_init = yes
+${T(1)}pmr_mc_px_init = yes${NETS ? `\n${T(1)}pmr_mc_gdp_init = yes` : ''}
 ${zero(1, 'pmr_wcs', 'pmr_wcn', 'pmr_wc')}
 ${T(1)}every_scope_state = {
 ${states(l.b)}
@@ -463,7 +534,7 @@ ${zero(2, 'pmr_wss', 'pmr_wsn')}
 ${wageSum(l, 'pmr_wss', 'pmr_wsn', 2)}
 ${T(2)}set_local_variable = { name = pmr_wst value = local_var:pmr_wc }
 ${mean(2, 'pmr_wst', 'pmr_wss', 'pmr_wsn')}
-${T(2)}set_local_variable = { name = pmr_k value = { value = market_access multiply = modifier:state_market_access_price_impact } }${used.some(b => cutGoods(b).length) ? `\n${T(2)}pmr_mc_pot = yes` : ''}${used.some(b => G.get(b).some(g => g.infra)) ? `\n${T(2)}# the infrastructure the state is short of: its usage over what it has, less what this day's presses have added\n${T(2)}set_local_variable = { name = pmr_def value = { value = infrastructure_usage subtract = infrastructure } } if = { limit = { has_variable = pmr_dinf } change_local_variable = { name = pmr_def subtract = var:pmr_dinf } }` : ''}
+${AIM === 'gdp' ? '' : `${T(2)}set_local_variable = { name = pmr_k value = { value = market_access multiply = modifier:state_market_access_price_impact } }`}${used.some(b => cutGoods(b).length) ? `\n${T(2)}pmr_mc_pot = yes` : ''}${used.some(b => G.get(b).some(g => g.infra)) ? `\n${T(2)}# the infrastructure the state is short of: its usage over what it has, less what this day's presses have added\n${T(2)}set_local_variable = { name = pmr_def value = { value = infrastructure_usage subtract = infrastructure } } if = { limit = { has_variable = pmr_dinf } change_local_variable = { name = pmr_def subtract = var:pmr_dinf } }` : ''}
 ${body.join('\n')}
 ${T(1)}}
 }`;
@@ -686,7 +757,7 @@ debug_log = "PMR_PX|END|${L}"`;
   LABELS.forEach(L => { effs.push(`pmr_px_prices_${L} = {\n${prices(L)}\n}`); effs.push(`pmr_px_buildings_${L} = {\n${buildings(L)}\n}`); });
   for (const l of logged) effs.push(lineEffect(`pmr_px_profit_${l.id}`, l, (b, g) => !makesGoods(b) ? null : g.pure ? profit(b, g, 3, true) : g.infra ? profit(b, g, 3, true, true) : null, null, true));
   effs.push(smallestFirst('pmr_px_press', logged, l => `pmr_px_profit_${l.id} = yes`,
-    `${T(1)}debug_log = "PMR_PX|PRESS|logged|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n${T(1)}debug_log = "PMR_MC|INFRA|v5"\n`,
+    `${T(1)}debug_log = "PMR_PX|PRESS|logged|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n${T(1)}debug_log = "PMR_MC|INFRA|${AIM === 'gdp' ? 'v6' : AIM === 'country' ? 'v7' : 'v5'}"\n`,
     `${T(1)}every_scope_state = { limit = { has_variable = pmr_pot_${CUT_GOODS[0]} } ${CUT_GOODS.map((g, i) => setV(i + 1, `var:pmr_pot_${g}`)).join(' ')} debug_log = "PMR_MC|POT|[THIS.GetState.GetNameNoFormatting]|${CUT_GOODS.map((g, i) => SV(i + 1)).join('|')}" }\n${T(1)}debug_log = "PMR_PX|PRESSED|logged"\n`));
   effs.push(`pmr_px_forget = {\n${T(1)}pmr_mc_px_clean = yes\n${T(1)}debug_log = "PMR_PX|FORGOT|[THIS.GetCountry.GetNameNoFormatting]|[TimeKeeper.GetCurrentDate.GetString]"\n}`);
   // where a good's own output bonus can be read: the state's scope and the country's beside the building's (pmr_px.31; its own effect, so that a scope the game refuses breaks nothing else)
@@ -726,6 +797,13 @@ const TEXT0 = {
   PMR_MC_TT_NOTHING: 'Nothing of this kind to switch on this line.',
 };
 
+// THE GDP AIM (a test variant, 10.180.7): the same button under another name
+if (AIM === 'gdp') Object.assign(TEXT0, {
+  PMR_MC_BTN_PROFIT: 'GDP', PMR_MC_H_PROFIT: 'G',
+  PMR_MC_TT_PROFIT_ALL: '#header Methods for the highest GDP#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which the country\'s GDP is estimated to be highest: the building\'s value added at the market\'s prices after the switch, and what the switch\'s price change does to the country\'s other buildings that make or buy the same goods. One pass: the lines from the smallest by workers, in a line the states from the smallest; every switch this press has already made is counted.\\n\\nNo switch is made that would leave a good short (demand above twice its supply). A good\'s own output bonus is counted, and so is the output a building loses to a shortage of electricity or transportation.\\n\\nAn estimate: every method is valued with all its jobs filled, and wages are not a cost to it, so a method that saves labour is worth nothing here and one that adds jobs is taken whether or not the hands are there. A gain under 1% of the building\'s value added is left alone; what buyers and other producers do next is not counted.\\n\\nRailways, ports and street lighting are not chosen by this: where a state uses more infrastructure than it has, the method that adds the most infrastructure is taken. Other methods whose worth is not their goods, and buildings that make no goods, are left alone.\\n\\nWhat a press switched is remembered for the rest of the day: a second press the same day builds on the first.',
+  PMR_MC_TT_PROFIT: '#header Methods for the highest GDP#!\\nEvery building of this line switches to the methods with which the country\'s GDP is estimated to be highest: the building\'s value added at the market\'s prices after the switch, and what the price change does to the country\'s other buildings. Every method is valued with all its jobs filled; wages are not a cost to it. No switch is made that would leave a good short (demand above twice its supply); the states are taken from the smallest. A railway, a port or street lighting is switched only where the state is short of infrastructure.',
+});
+if (AIM === 'country') for (const k of ['PMR_MC_TT_PROFIT_ALL', 'PMR_MC_TT_PROFIT']) TEXT0[k] += '\\n\\nA switch that moves a good\'s price is also charged or credited with what that does to the country\'s other buildings that make or buy the good.';
 const TEXT = Object.fromEntries(Object.entries(TEXT0).map(([k, v]) => [k, /^PMR_MC_TT_(PROFIT|LATEST|AUTO|SEC)/.test(k) ? v + NOT_PLANNED : v]));
 
 // ONE TAG PER BUILDING KEY: `<key>_pmr_mc` is the id of its line. A row of the list reads it with

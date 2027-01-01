@@ -1148,6 +1148,13 @@ stale output except under `common/history`, which an emitter writing there must 
   it needs no save of the dump's moment. ⚠ The truth side predicts next-day prices well and NOT what a country earns weeks later
   (F389: it said +2.7% and +3.4% of value added where the game showed −1.5% and −2.9%). The cases of F389, with `totals.mjs`, are
   under `tools/testbed/sessions/20270101_manual_profit_button_no_shortage`; `sweep4.sh` beside F386's cases.
+  **Two test aims beside the profit button (§10.180.7, F390), off by default.** The emitter reads `ui.method_controls_aim`:
+  `gdp` (the country's value added at the market's prices, no wage term, plus the price change on the country's other goods
+  producers' net sales) or `country` (the profit button's worth plus that price term); absent, the output is §10.180.6's byte
+  for byte. The model's rules `v6` and `v7` are the same two, and `--trace` reads the aim off the log's marker
+  (`PMR_MC|INFRA|v6`, `v7`). `--gdp-check <displayed GDP>`: the goods producers' value added × 52 off the save, at the market's
+  prices, at each state's and as sold, against the top bar. Neither aim is adopted; the cases are under
+  `tools/testbed/sessions/20270101_manual_gdp_button` (read with F389's `totals.mjs` against its not-pressed legs).
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and
