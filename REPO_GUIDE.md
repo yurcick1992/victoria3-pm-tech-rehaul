@@ -1096,10 +1096,15 @@ stale output except under `common/history`, which an emitter writing there must 
   `ui.method_controls_probe: true` (`make_ui_config.mjs --method-controls-probe`; refused by `build.ps1 -Release`) adds THE PROBE OF A
   LOADED CAMPAIGN: hidden events to fire from the console (`event pmr_px.1` … `.8` the prices under the labels a … h, `.11` … `.18` the
   buildings and their active methods, `.21` "profit" on every unlocked line with every score and pick logged, `.22` the same press
-  unlogged). Used on a COPY of the build with `content_load.json` pointed at it (MODDING_NOTES "Running a script on a loaded campaign").
+  unlogged, `.31` a good's own output bonus as the country's and each state's scope read it). The buildings' dump logs each
+  building's own reading of the bonus (`PMR_PX|OB|…`), the logged press each candidate's output cut (an eighth field of
+  `PMR_MC|SCORE`) and each state's potential supply of electricity and transportation (`PMR_MC|POT|…`). Used on a COPY of the build
+  with `content_load.json` pointed at it (MODDING_NOTES "Running a script on a loaded campaign").
 - **`tools/lib_method_controls.mjs`** (2026-12-31) — what the method controls know of a build: its buildings, method groups and methods
   (goods, jobs, "pure"), the lines of `config/building_lines.json` and each group's class. `methodData({ game, mod, cfg, repo })`. ONE
-  reading for `emit_method_controls.mjs` and `profit_button_model.mjs`.
+  reading for `emit_method_controls.mjs` and `profit_button_model.mjs`. Since 2027-01-01 (§10.180.4) it also reads a good's own
+  output bonus: `multGoods` (the goods the game defines `goods_output_<good>_mult` for), `techBonus`, `traitBonus`, `regionTraits`
+  and `fileBonus(good, region, techs)`, the bonus the files give (technologies + state traits; events' modifiers are not in files).
 - **`tools/profit_button_model.mjs`** `--case <folder> [--json case.json] [--check] [--trace] [--orders N] [--debug-order] [--margin 0.01]`
   (2026-12-31, §10.180.3, F385) — THE LOCAL MODEL OF THE "PROFIT" BUTTON: plays the button on a logged moment of a real campaign.
   The button's side uses only what a script can read (the probe's log); the truth side the campaign's save (real quantities, throughput,
@@ -1116,7 +1121,14 @@ stale output except under `common/history`, which an emitter writing there must 
   each switch valued alone). `--shortage-rows`: one JSON line per staffed building, its output over recipe × staff × throughput and
   each input's supply over demand (the data behind F386's shortage reading). A save may be a rakaly melt (`tools/vendor/rakaly/rakaly.exe
   melt --format vic3 --unknown-key stringify -c`), gzipped or not. The 32 cases of F386 are under
-  `tools/testbed/sessions/20261231_manual_profit_button_other_saves` (`sweep.sh` runs them all).
+  `tools/testbed/sessions/20261231_manual_profit_button_other_saves` (`sweep.sh` runs them all; `sweep2.sh` the two rules side by
+  side). **Since 2027-01-01 (§10.180.4, F387) it plays three rules**: the shipped button of F384 (today's prices), the rule of
+  31 December (§10.180.3) and the rule `v3` (a good's own output bonus as the building reads it, from the probe's `OB` lines or
+  the files for an older log; the output cut of an electricity or transportation shortage against the state's potential supply),
+  and `--trace` picks the rule the logged press ran. ⚠ The TRUTH side now counts the shortage cut for EVERY input (the fitted rule,
+  `cutOf`), so its figures are not comparable with F385's and F386's; `--no-cut` gives the old truth side. `--bonus-check`: the
+  save's output of a good with an output bonus over a good without one, against the files' bonus. The 17 cases of F387 are under
+  `tools/testbed/sessions/20270101_manual_profit_button_bonus_and_power`.
 - **`tools/emit_bonus_text.mjs`** `<modDir> [configPath]` (2026-12-29) — one line per industry for a throughput bonus, text only: the later tiers'
   `building_<key>_throughput_add` types get `hidden = yes`, the first tier's is named after the industry in vanilla's words ("Iron Mines Throughput",
   "Non-craft Tooling Workshops Throughput"), 11 languages. The last content emitter: it rewrites files the others made. `hidden` keeps the bonus and

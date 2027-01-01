@@ -763,12 +763,24 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   map, then Start; a save at the end date first shows the end-of-campaign screen ("Continue Playing", then Start again), and time
   runs on after it. `tag` then works as usual. One loaded game serves several countries: `tag`, log, press, `tag` the next (the
   script's figures stay the day before's for all of them while the game is paused).
-- **What an input shortage does to a building** (F386, 4,800 staffed buildings of three saves): no cut while the worst input's supply
-  is at least half its demand (market orders for a traded good, the state's own figures for a local one); output at 0.25–0.29 of
-  recipe × staff × throughput where an input has no supply at all (46 of 46), the inputs still bought in full; up to half between
-  (it builds by 1% of its target a day, so most buildings are seen mid-way). The cut is in the OUTPUT, not in the save's `throughput`.
-  `goods_output_<good>_mult` (hardwood, small arms, liquor, wine, electricity, artillery, radios, fine art, ammunition) scales one
-  good's output only: a script that knows the recipe alone misjudges those goods (whether a script reads it on a building is not probed).
+- **What an input shortage does to a building** (F386; the rule fitted by F387 on 198 buildings with exactly one short input): no
+  cut while every input's supply is at least half its demand (market orders for a traded good, the state's own figures for a local
+  one); under half, output falls by the short input's share of the building's input value at base prices × (1 − supply ÷ half the
+  demand), summed over the short inputs, at least 5% and at most 50% (the defines `GOODS_SHORTAGE_PENALTY_THRESHOLD` 0.5, `_MIN`
+  0.05, `_MAX` 0.5); with no supply at all by 75% whatever the share (`_MISSING_INPUTS` 0.75; output 0.25–0.29 of the recipe in 46
+  buildings). The inputs are still bought in full. It builds by about 1% a day, so most buildings are seen mid-way: only settled
+  ones fit to three decimals, and the many at exactly 0.95 are the floor. The cut is in the OUTPUT, not in the save's `throughput`.
+- **A good's own output bonus** `goods_output_<good>_mult` (the game defines the type for 23 goods: hardwood, liquor, wine, fabric,
+  sugar, fruit, silk, oil, tools, engines, electricity, fine art, radios, automobiles, the arms and the ships) multiplies that good's
+  output only, exactly (1 + the sum; checked in the saves). **A script reads it with `modifier:goods_output_<good>_mult` in a
+  building's scope** (`b:<type>.modifier:…`), and that reading is the whole bonus: the country's (a technology), the state's (a
+  trait, a harvest condition) and any event's modifier together (F387: 5,027 readings). The state's scope reads country + state, the
+  country's scope the country's alone. The files alone miss what events give (the USA's +50% on radios in the 1936 save).
+- **A press of a method button in the same paused instant as another reads stale figures**: the state's and the market's supply
+  and demand are yesterday's until a day passes, while the buildings' methods are already the new ones (F387: the "profit" button
+  switched 84 groups, a press right after it 43 more of 934). Compare two presses only with a game day between them.
+- **A console command typed right after a click on a panel button can be lost** (F387: one `event` line of a batch never ran, the
+  commands after it did): check the harvested log for each dump's BEGIN line before leaving the moment.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

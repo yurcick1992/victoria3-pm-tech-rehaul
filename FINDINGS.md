@@ -531,7 +531,8 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F383 | No script switches a planned building's methods: a building with no level is seen by `any_scope_building` and `exists = b:` and answered for by `can_activate_production_method`, but `activate_production_method` leaves it as it is, in the state's scope and the country's, with no error; the trigger `earnings` is productivity, not the wage (a mill at 0.99 occupancy reads 0.00), and the wage bill reads as productivity less `weekly_profit` (0.96–4.51 pounds a year per unit of wage weight over 19 British buildings, the measured wage 2.9); the buttons above the list act inside the view (22 of 22 rural groups switched, 11 of 11 urban ones left); the game's method tooltip predicts £0 for a switch that only changes the staff (2026-12-30; three syntax probes, n = 1 each, and one look in the game) | MEASURED (engine behaviour); §10.180.2 |
 | F384 | The "most profitable" button lowers the profit of the buildings it switches in a large country: on the user's 1903 campaign the USA's GDP on screen falls 18% the moment after the press and stands 8.9% under the same campaign not pressed five months later (£166.0M against £182.2M); urban centres switched to larger markets (value added −169,101 a week, profit −104,766) and logging camps switched to electric saw mills (−136,111, −113,770) carry it, the other switched buildings come out about level; a second press five months later takes 75 of 136 switches straight back. The likeliest reading: the estimate prices a method at today's prices, and the switch moves them (a local good the building itself supplies; every building of the country at once; an input in shortage) (2026-12-31; a look in the game, n = 1 per country; Russia and Britain against weak controls) | MEASURED for the USA, the mechanism proposed; ruled as §10.180.3 and fixed (F385) |
 | F385 | The "profit" button that prices a method at the prices after its switch: the game's price rule reads exactly from script-readable figures (0.75 × (buy − sell) ÷ min, a state's price a mix of the market's and its own by market access × price impact; mean error 0.000 on 2,004 state prices); script figures are yesterday's, so the price is computed, not read; a local model (`tools/profit_button_model.mjs`) reproduces the game a day after a press (state prices 0.008 of base off, GDP fall £33.8M against the display's £33.3M); the game's own press of the new script takes the model's decision in 740 of 741 groups; five months on the USA reads £184.1M pressed against £182.2M not pressed (the shipped button £166.0M), Russia £92.0M against £91.3M, Britain £227.7M against £228.1M; the day after a press GDP dips where jobs were added (Russia −3.2%); the engine walks a country's states in an order that changes from call to call; addendum, the rule as deployed (every method valued with all its jobs filled, §10.180.3 item 7): the game again matches the model in 740 of 741 decisions, Belgium pressed with the real button reads £106.7M on 31 May against £101.9M (18 May) and £103.3M (30 July) not pressed (2026-12-31; three looks in the game on the user's campaign, n = 1 per country) | MEASURED (the rule, the model's fit, the script); the gain in the game n = 1 per country; §10.180.3 |
-| F386 | The "profit" button over four more saves and 32 countries (1865, 1893, 1922, 1936): the game takes the model's decision in 18,633 of 18,679 groups (99.75%); by the model's yardstick the press leaves a median 15% of the single switches that were worth making (at most 1% of the touched buildings' profit in 23 of 32 countries) and the switched buildings gain in 28 of 32; in the game Brazil 1922 stands 11% above the same campaign not pressed, Mexico 1936 level, Britain 1865 1.3% below; it misjudges where an input is in shortage (output is a quarter of the recipe where an input has no supply, 46 of 46 buildings; Finland 1893), where a good has its own output bonus (hardwood; Germany 1922) and where buildings are short of hands (left out by ruling; Britain 1936) (2026-12-31; a look in the game on four saves, n = 1 per country) | MEASURED (script = model); the yardstick is the model's; three improvements proposed, none ruled (BACKLOG §F) |
+| F386 | The "profit" button over four more saves and 32 countries (1865, 1893, 1922, 1936): the game takes the model's decision in 18,633 of 18,679 groups (99.75%); by the model's yardstick the press leaves a median 15% of the single switches that were worth making (at most 1% of the touched buildings' profit in 23 of 32 countries) and the switched buildings gain in 28 of 32; in the game Brazil 1922 stands 11% above the same campaign not pressed, Mexico 1936 level, Britain 1865 1.3% below; it misjudges where an input is in shortage (output is a quarter of the recipe where an input has no supply, 46 of 46 buildings; Finland 1893), where a good has its own output bonus (hardwood; Germany 1922) and where buildings are short of hands (left out by ruling; Britain 1936) (2026-12-31; a look in the game on four saves, n = 1 per country) | MEASURED (script = model); the yardstick is the model's; its three proposals ruled by §10.180.4 (the output bonus in, the shortage of electricity and transportation alone in, the staff rule kept): F387 |
+| F387 | The "profit" button with a good's own output bonus and the electricity / transportation shortage (§10.180.4): a building's scope reads the whole bonus (technology + state trait in 5,018 of 5,027 logged readings, the nine others event and harvest bonuses no file holds); the engine's shortage cut is the short input's share of the building's input value × (1 − supply ÷ half the demand), 5% to 50%, and 75% with no supply (198 buildings with one short input); the game takes the model's decision in 12,429 of 12,443 groups (17 countries, three saves); by the model, on F386's 32 countries and a stricter yardstick, the press leaves a median 20% of the single switches worth making against 38% under the rule of 31 December (better in 16, worse in 2); in the game the two rules read the same: Brazil 1922 £167.3M (yesterday's rule £167.2M, not pressed £150.1M), Mexico 1936 £129.8M (£129.9M, £130.3M), Germany 1922 1.1% and Britain 1936 0.5% under their not-pressed controls, Finland 1893 1.8% over; a second press in the same paused instant switches 43 more groups of 934 (2027-01-01; a look in the game on three saves, n = 1 per country) | MEASURED (script = model); built and deployed as `1.2.1.d2` "built 2027-01-01 16:02"; one proposal open (BACKLOG §F) |
 
 ---
 
@@ -32356,3 +32357,144 @@ the game's outcomes: n = 1, GDP off the screen, three countries.
 (2) count the output cut of an input in shortage after the switch (no supply: output × 0.25; under half of demand: the engine's
 defines), which would also let the button switch OFF a method whose input is missing; (3) leave the staff rule as ruled, or value
 under-staffed buildings at their present staff.
+
+## F387 — THE "PROFIT" BUTTON WITH A GOOD'S OWN OUTPUT BONUS AND THE ELECTRICITY / TRANSPORTATION SHORTAGE (§10.180.4): A BUILDING READS THE BONUS WHOLE; THE SHORTAGE CUT IS THE SHORT INPUT'S SHARE OF INPUT VALUE × ITS DEPTH; THE GAME TAKES THE MODEL'S DECISION IN 12,429 OF 12,443 GROUPS; BY THE MODEL THE PRESS LEAVES A MEDIAN 20% OF THE SINGLE SWITCHES WORTH MAKING AGAINST 38% UNDER THE RULE OF 31 DECEMBER; IN THE GAME THE TWO RULES READ THE SAME (2027-01-01; a look in the game on three of the user's saves, n = 1 per country; folder `20270101_manual_profit_button_bonus_and_power`)
+
+**The claim.** The two additions the user ruled after F386 (§10.180.4) are in the script and the model, and the script is the model
+again. By the model they remove the two misjudgments they were meant for (hardwood; electricity methods switched on where a state
+has no power) and leave the rest as ruled. In the running game the country totals do not tell the two rules apart: every pressed
+leg reads within 0.1% of yesterday's rule where both exist, and within about 1–2% of the same campaign not pressed, except Brazil
+1922 (+11%, as yesterday).
+
+**The arm.** Not a harness run. Computer use on copies of three saves of the user's, game 1.15.3, a probe copy of the debug build
+`1.2.1.d2` with the new script (its method scripts, scripted GUIs, interface file and English texts equal by hash to the build
+deployed afterwards, "built 2027-01-01 16:02"): `brazil_1922_01_01` (mod 1.2.0), `egypt_1859_03_24` (⚠ a harness end state of
+1 January 1936 on `1.2.d16`, landmine L62: another book's figures) and the Finland autosave of 1 October 1893. The model:
+`tools/profit_button_model.mjs` (button rule `v3`), on these logs and on F386's 32 cases. n = 1 per country and leg.
+
+**1. What a script reads of a good's own output bonus.** `modifier:goods_output_<good>_mult` reads in the building's scope
+(`b:<type>.modifier:…`), in the state's and in the country's. The country's reading is the technology's (+0.25 hardwood with
+pneumatic tools); the state's and the building's are the sum of everything above them: +0.25 or +0.50 on hardwood (technology, and
+technology + a forest trait). Against the files (technologies + state traits) the building's reading is equal in 5,018 of 5,027
+logged readings of 17 countries; the nine others are bonuses no such file holds, and the save confirms them: +0.50 on radios in five
+American electrics works of 1936 (an event's modifier), fruit on three farms (a harvest condition) and wine on one vineyard. In the
+saves the rule is exact: a building's output of such a good over its output of a good without one is 1 + the files' bonus in 1,191 of
+1,196 paired readings of seven countries (97 of them with a bonus, all hardwood); the five others are the American radios, where the
+save shows 1.50 and the building reads +0.50.
+
+**2. The output cut of an input shortage**, fitted on 9,785 staffed buildings of F386's 32 cases, 198 of them with exactly one
+input under half its demand (supply ÷ demand of the market for a traded good, of the state for a local one):
+
+| the worst input's supply ÷ demand | what the buildings show |
+|---|---|
+| 0.5 or more | no cut (output ÷ recipe × staff × throughput 1.00 on the median; F386) |
+| under 0.5 | output falls by the short input's share of the building's input value at base prices × (1 − supply ÷ half the demand), at least 5%, at most 50% |
+| no supply at all | output falls by 75%, whatever the input's share (output 0.25–0.29 of the recipe in 46 buildings; F386) |
+
+The middle row reproduces the buildings that have settled to three decimals: urban centres short of engines in China 1865 (share
+0.91, ratio 0.28: cut 0.397, the rule 0.396), short of automobiles in the USA 1922 (0.87, 0.34: 0.277 and 0.277), an electrics
+works in Wyoming 1936 (0.35, 0.10: 0.283 and 0.281), a railway in British Turkestan 1922 (0.30, 0.06: 0.264 and 0.264). The others
+sit between no cut and the rule (the cut builds by 1% a day): the rule's median error over the 198 is 0.039. So a small input in
+shortage costs little: the many buildings seen at exactly 0.95 of their recipe are the 5% floor.
+
+**3. The game against the model** (the model replaying the game's order of states; the button's side uses the logged readings):
+
+| save | countries | the same decision | another |
+|---|---|---|---|
+| 1922 | Britain, Germany, USA, France, Russia, Spain, Canada, Brazil | 5,605 | 11 |
+| 1936 | France, Britain, USA, Bengal, China, Canada, Prussia, Mexico | 6,729 | 3 |
+| 1893 | Finland | 95 | 0 |
+| all | 17 | **12,429** | **14** (0.11%) |
+
+Candidates valued with an output cut: 586 in the game, 595 in the model; the cut itself equal wherever both have one. The state's
+potential supply: equal in all but a handful of states, where the model allows the railway a passenger carriage the game does not
+(its availability rule, not the script's). The 14 other decisions are that and gains at the margin.
+
+**4. How far from the best, by the model** (`--regret`, F386 part 2). ⚠ The yardstick is stricter than F386's: the truth side now
+counts the shortage cut for every input, so F386's "15%" is not comparable. On it, of the single switches worth making before a
+press, a press leaves:
+
+| save | country | the rule of 31 December | the rule of 2027-01-01 | switched buildings' weekly profit, old → new |
+|---|---|---|---|---|
+| 1865 | Belgium | 98% | 98% | +758 → +758 |
+| 1865 | China | 164% | 164% | −4,349 → −4,349 |
+| 1865 | France | 13% | 13% | +2,245 → +2,245 |
+| 1865 | Britain | 5% | 5% | +16,125 → +16,125 |
+| 1865 | Japan | 328% | 328% | −6,350 → −6,350 |
+| 1865 | Prussia | 16% | 16% | +5,656 → +5,656 |
+| 1865 | Russia | 46% | 46% | +1,496 → +1,496 |
+| 1865 | USA | 21% | 15% | +4,591 → +5,750 |
+| 1893 | Brazil | 17% | 21% | +14,797 → +14,099 |
+| 1893 | China | 987% | 11% | −66,948 → +6,405 |
+| 1893 | Finland | 80% | 80% | +8,136 → +8,679 |
+| 1893 | France | 41% | 13% | +1,591 → +7,446 |
+| 1893 | Britain | 8% | 8% | +33,992 → +33,992 |
+| 1893 | Germany | 120% | 9% | −1,923 → +11,243 |
+| 1893 | Russia | 48% | 20% | −118 → +992 |
+| 1893 | USA | 38% | 43% | +3,780 → −792 |
+| 1922 | Brazil | 5% | 3% | +314,483 → +304,764 |
+| 1922 | Canada | 14% | 14% | +15,867 → +15,867 |
+| 1922 | France | 21% | 21% | +5,346 → +5,346 |
+| 1922 | Britain | 50% | 22% | +129,312 → +138,107 |
+| 1922 | Germany | 92% | 48% | +10,305 → +17,329 |
+| 1922 | Russia | 13% | 13% | +14,614 → +14,614 |
+| 1922 | Spain | 26% | 16% | +14,126 → +14,103 |
+| 1922 | USA | 33% | 28% | +19,928 → +22,050 |
+| 1936 | Bengal | 14% | 14% | +181,676 → +184,507 |
+| 1936 | Canada | 42% | 40% | +27,656 → +51,176 |
+| 1936 | China | 69% | 15% | +8,276 → +40,125 |
+| 1936 | France | 38% | 37% | −92,923 → −90,083 |
+| 1936 | Britain | 32% | 19% | −379,674 → −214,070 |
+| 1936 | Mexico | 15% | 15% | +17,594 → +17,689 |
+| 1936 | Prussia | 55% | 48% | +9,832 → +7,980 |
+| 1936 | USA | 42% | 33% | +132,662 → +150,807 |
+
+Median left: 38% under the rule of 31 December, **20%** under the new one; better in 16 countries, worse in 2 (Brazil and the USA of
+1893), the same in 14. The switched buildings gain in 27 of 32 (25). Over 100% means the press opens more than it closes.
+- **What the electricity rule changes:** China 1893 no longer switches five logging camps to electric saw mills in states without
+  power (−66,948 → +6,405 a week); Germany 1893 no longer switches eleven ranches to electric fencing and three camps to electric
+  saws, and turns four electric saws off; China 1936 the same on two camps.
+- **What the bonus changes:** Germany 1922's logging line ends −7,916 a week where it ended −13,436 (four of the five camps F386 named
+  are no longer switched away from hardwood; what is left is the one pass: wood's price moves as the camps switch).
+- **What stays, by ruling:** China and Japan 1865 (engines short in the market), Finland 1893 (coal, engines, fertilizer), Britain
+  and France 1936 (engine works short of hands and of inputs) still end lower or leave most of what was open.
+
+**5. In the game** (GDP on the top bar, yearly pounds; the legs marked "eight pressed" repeat F386's protocol: the logged press for
+eight countries in the save's first paused instant, then the last played on):
+
+| save, country | before | pressed, the new rule | yesterday's rule (F386) | not pressed |
+|---|---|---|---|---|
+| 1922, Brazil (eight pressed) | £147.2M | £167.3M on 12 March | £167.2M on 13 March | £150.1M on 16 March (F386) |
+| 1922, Germany (the real button, Germany alone) | £269.0M | £266.8M on 14 March | — | £269.7M on 17 March |
+| 1936, Mexico (eight pressed) | £129.0M | £129.8M on 1 March | £129.9M on 1 March | £130.3M on 1 March (F386) |
+| 1936, Britain (the real button, Britain alone) | £786.5M | £775.3M on 1 March | — | £778.9M on 28 February |
+| 1893, Finland (the logged press) | £596.8K | £524.5K on 14 November | — | £515.0K on 16 November |
+
+Germany reads 1.1% under its control ten weeks on and Britain 0.5% under; Finland, which shrinks 14% in six weeks either way,
+1.8% over. The model's first-order reading for Britain 1936 (value added −4.0% with settled staff) did not show at that size.
+
+**6. The real button.** Germany 1922: the "Profit" button above the list, pressed in the all-buildings view, left exactly the 115
+buildings on other methods that the logged press of the same moment switched in the first load (115, 115, 115 in both). The Textile
+Mills line's own "£", pressed on 14 March, switched four textile mills. The tooltip was read in full. **A second press in the same
+paused instant is not idle:** in Brazil on 12 March 1922 the button switched 84 groups and the logged press right after it 43 more
+of 934 (the game's figures are yesterday's until a day passes, and a press forgets its own switches at its end; as since §10.180.3).
+
+**Errors.** The first instance's log held no line naming our method scripts after the first country's dumps and logged press (Britain 1922); the last
+instance's log (Finland, not pressed) against F386's: no new class but one vanilla headquarters line. The logs of the instances
+between were not kept (the game starts the file again at each load).
+
+**Confidence.** High that the script is the model (12,443 decisions) and that a building reads the whole bonus (5,027 readings).
+High for the shortage rule's form at its settled points; its middle range is fitted on buildings still moving. Medium for part 4:
+the model's own yardstick, first order, and it is the model that now says its Britain 1936 figure overstates. Low for what a press
+does to a country's GDP beyond "within a percent or two": one leg per country, dates two or three days apart, no repeat.
+
+**What it does NOT say.**
+- Not that the new rule raises GDP where yesterday's did not: the game's totals read the same under both.
+- Not the cut's exact path in time (it builds by about 1% a day; only settled buildings fit to three decimals).
+- Not the development, rural and urban views' buttons or other lines' "£": not pressed (the same generator writes them).
+- Not whether a railway ever switches to cure the shortage the button assumes away: "profit" leaves the railway's main method
+  alone, and the potential supply counts its best method (§10.180.4's reading of the ruling).
+- Nothing about the 1936 economy of the current book: that save is `1.2.d16`'s.
+
+**Proposal, not ruled** (BACKLOG §F): keep what a press has switched in variables that expire after one day in place of removing
+them at the end of the click, so that a second press the same day sees the first (no ticking script: the engine expires them).

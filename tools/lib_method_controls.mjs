@@ -150,5 +150,18 @@ export function methodData({ game, mod, cfg, repo }) {
   // the groups "profit" may switch in a building
   const profitGroups = bk => makesGoods(bk) ? G.get(bk).filter(g => g.pure) : [];
 
-  return { BLD, PMG, PMB, GOODS, POPS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, allGroups, makesGoods, profitGroups, groupOf, viewOf, industryKeys };
+  // ---------------------------------------------------------------- A GOOD'S OWN OUTPUT BONUS (goods_output_<good>_mult)
+  // Not throughput: it multiplies one good's output and leaves the inputs alone, so a recipe alone misjudges the good (F386: hardwood).
+  // multGoods: the goods the game defines the modifier type for. Where the files give a bonus: technologies (a country's) and state
+  // traits (a state region's); events and journal entries give more through timed modifiers, which only the running game knows.
+  const defs = [game, mod].map(r => join(r, 'common/modifier_type_definitions')).filter(existsSync).flatMap(d => readdirSync(d).filter(f => f.endsWith('.txt')).map(f => rd(join(d, f)))).join('\n');
+  const multGoods = Object.keys(GOODS).filter(g => new RegExp('^goods_output_' + g + '_mult\\s*=', 'm').test(defs));
+  const bonusOf = raw => { const o = {}; for (const m of (raw || '').matchAll(/\bgoods_output_([a-z_]+)_mult\s*=\s*(-?[\d.]+)/g)) o[m[1]] = (o[m[1]] || 0) + +m[2]; return o; };
+  const pick = src => Object.fromEntries(Object.entries(src).map(([k, raw]) => [k, bonusOf(raw)]).filter(([, o]) => Object.keys(o).length));
+  const techBonus = pick(layered('common/technology/technologies')), traitBonus = pick(layered('common/state_traits'));
+  const regionTraits = Object.fromEntries(Object.entries(layered('map_data/state_regions')).map(([k, raw]) => [k, listOf(raw, 'traits')]));
+  // the bonus the files give a good in a state region of a country holding the technologies `techs` (a Set)
+  const fileBonus = (good, region, techs) => { let x = 0; for (const [t, o] of Object.entries(techBonus)) if (techs.has(t)) x += o[good] || 0; for (const t of regionTraits[region] || []) x += traitBonus[t]?.[good] || 0; return x; };
+
+  return { BLD, PMG, PMB, GOODS, POPS, price, wageWeight, isLocal, pm, extra, lines, lineOf, G, allGroups, makesGoods, profitGroups, groupOf, viewOf, industryKeys, multGoods, techBonus, traitBonus, regionTraits, fileBonus };
 }

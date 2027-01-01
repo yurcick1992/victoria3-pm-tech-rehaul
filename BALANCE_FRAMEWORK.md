@@ -147,7 +147,7 @@ named. **record** — history: a measurement, a retired arm, a canonisation. **H
 | 10.177 | mod 1.2's release: State Assets' visualisation to 1.2.1; only the tiered deposits' names translated before 1.2, the rest of the localization pass to 1.2.1; three trips of `1.2.d18` accepted (no troop ships, Italy, Russian fine art 1836–45); one five-year no-DLC load before the upload; `1.2.d18` declared balance-ready and released as mod 1.2.0 on 2026-12-25 | in force | here |
 | 10.178 | synthetic rubber and oil for mod 1.3: the synthetics plant in three rungs (t1 `aniline`, dye only; t2 `art_silk`, + silk; t3 `catalytic_synthesis`, + silk, rubber, oil), each secondary its own row, silk on vanilla's deal, rubber and oil a quarter of the dye each at 1:1; dropped only if 1.3 lands close to or after game 1.16 AND 1.16 reworks synthetics itself | ruled for 1.3; nothing built | here |
 | 10.179 | the roadmap after 1.2: mod 1.2.1 has no material change and a large interface rework (the company screens, the main building list collapsed with one-button method controls, designed and built by §10.180 as `1.2.1.d2`, State Assets); mod 1.3 is the material release (synthetics, possibly more; company mandates over every tier without a charter are likely, not ruled; timing against game 1.16 unknown); the book `1.2.1.d1`: one pictogram per industry on the company screens, one line per industry for a throughput bonus, the tier-specific event bonuses worded | in force as the plan; `1.2.1.d1` built, not canon | here |
-| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` refused: effects on planned buildings abandoned (the user, 2026-12-30); .3 (2026-12-31, after F384): "profit" prices a method at the prices after its own switch (the game's price rule on the state's and the market's supply and demand, local goods on the state's alone), one pass from the top with the choices remembered, a margin only against really tiny gains (1% of the building's weekly profit), no group left alone for making a local good, a local model first (`tools/profit_button_model.mjs`), every method valued with all its jobs filled at today's wage, no labour shortage and no wage change counted (item 7, the same evening); built, the model and the game agreeing in 740 of 741 decisions, pressed in the game and deployed (F385) | here |
+| 10.180 | the buildings list: one line per industry (the grain farms and the plantations as families) with one-button method controls on the line and on the panel, and locks; no periodic script for a player convenience (standing orders refused); "most profitable" is our own estimate, the engine's prediction being out of reach | in force as the design; built as the book `1.2.1.d2` (`0c851600`, = `1.2.1.d1` + `ui.method_controls`; not canon), probed as the test book `uitest-mc1` (F382), seen in the game and deployed for the user's playtest; .1 (2026-12-30, the user's round of fixes): every building of the build in one of 39 lines (`config/building_lines.json`, the user's nomenclature), a line never across two of vanilla's views, a header for foreign buildings too, the buttons aligned, "lock all" by view, six lines start locked; the Urban Center a line of its own, the lines Claude added, the order and the six lines that start locked all ruled (the user, 2026-12-30); .2 (2026-12-30): the buttons above the list act inside the view; "profit" counts the wage bill (the wage read as productivity less profit; a social choice of goods and jobs only open to it; a building that makes no goods left alone); a planned building is out of every script's reach (F383), the deferred way through `on_building_built` refused: effects on planned buildings abandoned (the user, 2026-12-30); .3 (2026-12-31, after F384): "profit" prices a method at the prices after its own switch (the game's price rule on the state's and the market's supply and demand, local goods on the state's alone), one pass from the top with the choices remembered, a margin only against really tiny gains (1% of the building's weekly profit), no group left alone for making a local good, a local model first (`tools/profit_button_model.mjs`), every method valued with all its jobs filled at today's wage, no labour shortage and no wage change counted (item 7, the same evening); built, the model and the game agreeing in 740 of 741 decisions, pressed in the game and deployed (F385); .4 (2027-01-01, after F386): "profit" counts a good's own output bonus (read on the building) and, of shortages, electricity's and transportation's alone, judged on what the state's power plants, dams, railways and urban centre could make on every method they can use; no other shortage, the staff rule unchanged; built, the game agreeing with the model in 12,429 of 12,443 decisions, pressed in the game and deployed (F387) | here |
 
 ---
 
@@ -8786,3 +8786,71 @@ take into account possible wage changes or labour shortages."*
 
 **Deployed** as `1.2.1.d2` once more ("built 2026-12-31 17:42"; every linter and the preflight pass), the game not running: its
 method scripts, scripted GUIs, interface file and English texts are byte for byte the ones pressed in the game under item 7.
+
+### 10.180.4 — "Profit" counts a good's own output bonus, and the shortage of electricity and transportation alone (the user, 2027-01-01)
+
+The user, on F386's three proposals: *"Output bonus definitely goes in. Not only from tech (like hardwood), but from state traits as
+well. Shortages and employment stay as is. The only exception is transportation and electricity shortage, which should also calculate
+whether shortages stay under all available power plants and railway PMs, not only the current ones. We still don't go into recursive
+calculation, local goods are the only exception. Implement and try out."*
+
+**Ruled.**
+1. **A good's own output bonus is counted**, whatever gives it: a technology (hardwood), a state trait, anything else.
+2. **Shortages stay out**, as §10.180.3 left them: a method that buys a good in shortage is priced at the capped price and no more.
+3. **The staff rule stays** (§10.180.3 item 7: every job filled).
+4. **The one exception: a shortage of electricity or of transportation is counted**, and whether it stays is judged on what the
+   state's power plants and railways could make on ALL the methods they can use, not only on the ones they run.
+5. **No recursion beyond that**: what those methods would cost or need is not asked. Local goods are the only exception.
+
+**Built (Claude's choices where the ruling leaves room: proposals, kept unless the user says otherwise).**
+- **The bonus is read on the building**: `b:<building>.modifier:goods_output_<good>_mult`, for the 23 goods the game defines the
+  modifier for (hardwood, liquor, wine, fabric, sugar, fruit, silk, oil, tools, engines, electricity, fine art, radios, automobiles,
+  the arms and the ships). The building's reading is the country's, the state's and any event's together (F387: technology + state
+  trait in every one of 5,027 logged readings but nine; the nine are bonuses those files do not show (an event's +50% on the
+  USA's radios, a harvest condition's on fruit, one on wine), and the building reads them too). One good's
+  output is multiplied; inputs and the other goods are not. It enters the building's size as well (the throughput read off its
+  earnings), which the unread bonus used to inflate.
+- **The output cut is the game's own**, fitted on 198 buildings with exactly one short input (F387): where an input's supply is
+  under half its demand, output falls by that input's share of the building's input value (base prices) × (1 − supply ÷ half the
+  demand), at least 5% and at most 50%; where the input has no supply at all, by 75%. Inputs are still bought in full. The button
+  applies it to electricity and transportation only, to the whole building's output, for the active method as for every candidate.
+- **The supply counted** is the larger of (a) the state's own after the switch (yesterday's production, what this press has
+  switched, this switch) and (b) **what the state could make**: every power plant, dam, railway and the urban centre (street
+  lighting, public transport) on the best method of each group the country can use there, at the building's level and its own
+  throughput modifier, every job filled. Computed once per state and click (state variables `pmr_pot_electricity` /
+  `pmr_pot_transportation`, removed at the end of the click with the others). The demand is the state's own after the switch.
+- **What it means in play:** a method that needs electricity in a state with no power plant, dam or lit city is valued at a quarter
+  of its output, so "profit" turns it off (and no longer turns it on); where the state's plants would cover half the demand on a
+  better method, no cut is counted, whether or not anything switches them. "Profit" itself leaves the railway's main method alone
+  (its worth is infrastructure), so a transportation shortage only a railway switch would cure is treated as cured: the ruling's
+  own reading.
+- **The price of electricity and transportation is unchanged** (§10.180.3 item 4: the state's own supply and demand after the
+  switch): the potential supply decides the cut only.
+- **The building's size under a cut it suffers today**: the throughput is read off its earnings with today's cut (yesterday's
+  supply and demand, no potential) taken out of one level's value added.
+- **The model** (`tools/profit_button_model.mjs`) carries the same arithmetic on the button's side (rule `v3`); its truth side now
+  counts the cut for EVERY input (the market for a traded good, the state for a local one), so that the yardstick sees what the
+  button is told to ignore.
+
+**Results: F387.** The game's press of the new script takes the model's decision in 12,429 of 12,443 groups (17 countries of three
+saves). By the model, on F386's 32 countries and the stricter yardstick, the press leaves a median 20% of the single switches that
+were worth making (the rule of 31 December: 38%); better in 16 countries, worse in 2, the same in 14. In the game: Brazil 1922
+£167.3M on 12 March (yesterday's rule £167.2M, not pressed £150.1M); Mexico 1936 £129.8M (£129.9M, £130.3M); Germany 1922 £266.8M on
+14 March against £269.7M not pressed; Britain 1936 £775.3M on 1 March against £778.9M; Finland 1893 £524.5K on 14 November against
+£515.0K.
+
+**Pressed by Claude in the game** (2027-01-01, a probe copy of the build): the "Profit" button above the list in the all-buildings
+view (Brazil 1922, Germany 1922, Britain 1936: in Germany it switched exactly the 115 buildings the logged press of the same moment
+switched), one line's own "£" (Textile Mills, Germany: four mills switched), the button's new tooltip read in full. Not pressed:
+the development, rural and urban views' buttons and other lines' "£" (their scripts are the same generator's).
+
+**Known and open.**
+- **By ruling, not defects:** a shortage of any other input (Finland 1893's coal, engines and fertilizer) and a building short of
+  hands (Britain 1936's engine works) are valued as before.
+- **A second press in the same paused instant switches more** (Brazil, 12 March 1922: 43 groups of 934 right after a press of 84):
+  the game's figures are yesterday's until a day passes, and the press forgets its own switches at its end. As since §10.180.3. A
+  fix without a ticking script exists (keep the remembered supply and demand in variables that expire after a day); proposed, not
+  built (BACKLOG §F).
+
+**Deployed** as `1.2.1.d2` again (the same book, "built 2027-01-01 16:02"; every linter and the preflight pass), the game not
+running: its method scripts, scripted GUIs, interface file and English texts are byte for byte the ones pressed in the game.
