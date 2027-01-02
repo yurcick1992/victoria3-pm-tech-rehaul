@@ -1074,7 +1074,7 @@ stale output except under `common/history`, which an emitter writing there must 
   `config/building_lines.json`** (the second round, 2026-12-30): every building of the build is in exactly one line, a line stays inside one
   of vanilla's views (development / rural / urban), and the emitter throws on a building in no line, in two, or on a mixed line. A line with
   `default_locked` starts locked (it is locked until `pmr_mc_free_<line>` is set; the others are locked while `pmr_mc_lock_<line>` is set); since
-  §10.180.10 (2027-01-02) no line carries it, and "unlock all" opens every line of the view. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
+  §10.180.11 (2027-01-02) the automotive line alone carries it, and "unlock all" opens every line of the view, that one included. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
   on the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`, `pmr_mc_<action>_all_<view>`).
   A header shows while one of its buildings is in the panel's filtered list, the player's own or not. Every copy of a vanilla block asserts that it finds exactly one. ⚠ A method is "available" when
   it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is our own estimate, never the

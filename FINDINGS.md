@@ -538,6 +538,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F390 | A GDP-maximising button in place of "profit" (the user's test): the displayed GDP is the goods producers' value added at the market's prices (0.97–0.99 of the top bar in four countries); a button maximising it under §10.180.6's rules lowers GDP more than the profit button in Britain 1922 (−6.1% against not pressed; profit −2.2%) and France 1936 (−4.0%; −3.5%) and matches it in Brazil 1922 (+10.6%): it treats labour as free and switches automation off where nobody can be hired, and its price term cuts output (textile) for a price rise the buyers do not grant in France; a second variant, profit plus the price change on the country's other buildings, gives Britain +0.7% and France −9.1%; France's arms works lose under all three through under-staffed works filling up (`20270101_manual_gdp_button`; six legs in the game on two saves, n = 1 per leg) | MEASURED; neither variant adopted, the deployed button stays §10.180.6's; one proposal open (BACKLOG §F) |
 | F391 | The four method buttons of §10.180.8 pressed in the game (Britain 1922): every kind of click runs its own effect on the row above the list and on a line (click, shift-click, right-click), a locked line is skipped and the rural view moves rural lines alone; the click without shift raised 155 rural automation groups and 96 rural secondary groups, and of the 36 and 8 goods those switches buy more of, 3 and 0 were short days later (one a miss of the size estimate, one a rise of demand the press did not make, one a fall of supply); a shift-click needs vanilla's `click_modifiers` block (a bare `onshift` is refused when the panel is drawn and the plain click runs); the game takes away a method that needs electricity where the state makes none (14 of 14 that Primary had put there, within five days), so such a method is passed over there (`20270101_manual_four_buttons`; one save, n = 1) | MEASURED; built and deployed as `1.2.1.d2` "built 2027-01-01 21:36"; five readings of Claude's await the user (§10.180.8); the fifth ruled and built with a second exception (§10.180.9, addendum) |
 | F392 | Primary's click and shift-click, "Unlock" on the whole view and every line unlocked at the start (§10.180.10), pressed in the game (Britain 1922): each click runs its own effect on the row and on a line, a locked line is skipped, the rural view moves rural lines alone, the development lines open unlocked and "Unlock" opens the construction sectors; the click moves 112 main methods (2,139 levels) and leaves 19 for the shift-click; of 44 goods its switches buy more of, 3 are short days later, all electricity in one state (two of them colonies whose power plant, switched in the same press and almost empty, was counted with every job filled) (`20270102_manual_primary_click`; one save, n = 1) | MEASURED; built and deployed as `1.2.1.d2` "built 2027-01-02 16:32" |
+| F393 | What the shift-clicks take against value added, and the rye farm at realised prices: at base prices no goods-only main group departs from "the last method is worth most", and three secondary ones do (rye's apple orchards 80 a level against potatoes 100; the automobile works' aeroplanes −619 and tanks −915 on t2, −1,455 and −2,151 on t3); at the yearly market prices of `1.2.d18`'s ten centuries potatoes are the better rye line in the Russian market (144 against 120 a level in 1836–60, 123 against 92 in 1911–36) and the Austrian one, apples in the British one (157 against −11, then 67 against 42), the German one close and leaning to apples after 1860; sugar beets are the best line in at most 13% of readings there; the automotive line's start lock pressed in the game (`20270102_manual_primary_click`; n = 10 runs for the prices) | MEASURED; the orchard kept, the automotive line starts locked (§10.180.11); deployed as `1.2.1.d2` "built 2027-01-02 18:31" |
 
 ---
 
@@ -33026,3 +33027,98 @@ writes no log line). "Lock" and "Unlock" were pressed in the development view on
 not looked at. Whether the click's 19 left-overs were all left for a shortage was not traced: some may have become usable in the
 eleven days. Met on the way: a row button's tooltip covers the view filter above it, so a filter click made right after a row
 click misses (the first rural press ran on all buildings).
+
+## F393 — WHAT THE SHIFT-CLICKS TAKE AGAINST VALUE ADDED: AT BASE PRICES THREE GOODS-ONLY SECONDARY GROUPS DEPART (RYE'S ORCHARD, AEROPLANES, TANKS); AT REALISED PRICES POTATOES BEAT APPLE ORCHARDS ON RYE FARMS IN THE RUSSIAN AND AUSTRIAN MARKETS AND LOSE IN THE BRITISH ONE; THE AUTOMOTIVE LINE'S START LOCK PRESSED
+
+Three readings of 2027-01-02 behind §10.180.11. None is a new run.
+
+### 1. The shift-click's choice against value added at base prices
+
+**What was asked** (the user): does any selection of the Primary or the Secondary shift-click not follow "maximum possible
+value added at base prices"?
+
+**Method.** The deployed build's methods (`mod_1.2.1.d2`), through `tools/lib_method_controls.mjs`: for each main and
+secondary group with two or more methods (65 and 59), each method's own value added a level at base prices (what it makes,
+less what it burns and buys), in the order the buttons climb (§10.180.9's exceptions applied). Script:
+`tools/testbed/sessions/20270102_manual_primary_click/va_order.mjs`. Wages, output bonuses and throughput are not in it.
+
+**Primary.** No goods-only main group departs: the last method has the highest value added and it rises along the list.
+
+**Secondary, goods-only groups.**
+
+| building | the shift-click takes | value added a level | the group's best |
+|---|---|---|---|
+| rye farm | apple orchards (7 fruit + 1 sugar − 8 grain) | 80 | potatoes (10 liquor − 10 grain), 100 |
+| automobile works, t2 · t3 | aeroplanes (t2: 14.1 aeroplanes − 14.1 automobiles − 5.62 hardwood − 5.62 fabric) | −619 · −1,455 | off, 0 |
+| automobile works, t2 · t3 | tanks (t2: 28.2 tanks − 28.2 automobiles − 7.02 steel) | −915 · −2,151 | off, 0 |
+| logging camp | increased hardwood (20 hardwood − 40 wood) | 0 | off, 0 (a tie; the middle step, 10 hardwood − 25 wood, is −100) |
+
+An automobile's base price is 100, an aeroplane's and a tank's 80, and each line turns one into the other one for one. On
+wheat, maize, rice and millet farms the orchard is the best line at base prices too; sugar beets (4 sugar − 5 grain) are worth 20.
+
+**Groups whose worth is not their goods** (value added at base falls as the method advances, by design): construction
+sectors (−2,000 to −7,900), government administration, universities, naval fortifications; the trade centre's trade
+quantity. Shipyards and railways end on their best method and dip once on the way (metal shipbuilding 2,150 under complex
+2,300; diesel trains 660 under the power-bloc variant of electric trains 690). 27 monument and power-bloc-statue groups list
+"prestige only" and "no effects" last: the game's rule `monument_effects` disables both under its default setting and forces
+one of them under the other two, so a button has nothing to choose there (read in `common/game_rules/00_game_rules.txt`; not
+pressed).
+
+### 2. The rye farm's secondary lines at realised prices
+
+**What was asked** (the user): over several recent 1.2 savegames, the best value-adding secondary for rye farms under actual
+market conditions, in major markets separately.
+
+**Arms, n, span.** The canon `1.2.d18` (mod 1.2.0, game 1.15.3), its ten observer centuries (`20261224_090941_g1153-1.2.d18-n4`
+and `20261224_203141_g1153-1.2.d18-plus6`). Only each run's last save is kept, so the prices are the yearly 1 July market
+feed the runs logged (telemetry's GW lines: 19 markets and the markets that split from them; 24 market names, Prussia's and
+the North German market read as the German one). Each line's value added a level = what it makes less the grain it gives up,
+at the market's price of that 1 July. Script: `tools/testbed/sessions/20270102_manual_primary_click/rye.mjs`.
+
+**Where the rye farms are** (levels in each run's last summary, mean over the ten runs): Germany 71, Russia 70, Britain 41,
+Austria 32, Tibet 13, Switzerland 11, Scandinavia 11, Prussia 11, Sweden 10, Denmark 9.
+
+**The four markets that hold most of them** (median over the market-years; in brackets the share of readings in which
+potatoes are the best line, sugar beets left out; n = 136–250 market-years a cell):
+
+| market | 1836–1860 | 1861–1885 | 1886–1910 | 1911–1936 |
+|---|---|---|---|---|
+| Russian | potatoes 144, apples 120, beets 49 (96%) | 109, 102, 0 (67%) | 108, 96, −15 (67%) | 123, 92, 3 (82%) |
+| Austrian | potatoes 100, apples 92, beets 26 (67%) | 90, 84, 20 (63%) | 62, 74, 26 (54%) | 75, 70, 32 (60%) |
+| German | potatoes 98, apples 91, beets 28 (54%) | 72, 79, 14 (40%) | 33, 70, 6 (26%) | 71, 79, 23 (39%) |
+| British | potatoes −11, apples 157, beets −19 (0%) | 4, 125, −28 (0%) | 13, 94, −26 (3%) | 42, 67, −18 (32%) |
+
+Median prices behind the first and the last column: Russian grain 16 → 20, liquor 29 → 32, fruit 30 → 33, sugar 32 → 25;
+British grain 19 → 19, liquor 18 → 23, fruit 42 → 28, sugar 19 → 20.
+
+**The other large markets** (few or no rye farms). Apples are the best line in most readings of every period in the American
+(99% → 70%), French (100% → 50%), Dutch, Belgian, Japanese, Qing and Ottoman markets; in the Brazilian market potatoes lead to
+1885 and apples after; in the Mexican and Spanish markets potatoes lead in most periods.
+
+**Across markets.** The apple lead shrinks over the century almost everywhere (fruit cheaper, liquor dearer): by 1911–1936
+potatoes are the better line in 30–40% of readings even where apples lead. Sugar beets are the best line in at most 13% of
+readings in the four rye markets (Austrian, 1911–1936) and 20% anywhere (Ottoman, 1911–1936); their median is negative in the
+American, British and Dutch markets in every period and in the French one from 1861.
+
+### 3. The automotive line's start lock, pressed
+
+A probe copy of `1.2.1.d2` with `default_locked` on the automotive line, the user's 1922 campaign as Britain, the urban view,
+one game instance (leg `gbr1922_automotive_lock` of the session above).
+
+| press | the line's padlock | the row's Secondary click after it (the log) |
+|---|---|---|
+| as loaded | Automotive Industries locked; Shipyards and Electrics Industries open | `sec_safe_all_urban` and 7 lines, no `sec_safe_automotive` |
+| Unlock | open | the same with `sec_safe_automotive` |
+| Lock | all three locked | — |
+| Unlock, then the line's own padlock | Automotive locked, the other two open | no `sec_safe_automotive` |
+
+The deployed build ("built 2027-01-02 18:31") has the pressed scripts, scripted GUIs, interface file and texts byte for byte,
+less the probe's log lines; its start-up `error.log` has 13 lines, none ours.
+
+**Confidence.** Parts 1 and 3 are counts and presses. Part 2 is n = 10 runs of one book, AI-only.
+
+**What it does NOT say.** Part 2 uses market prices: a state with poor market access buys and sells at other prices; the
+prices are what the AI's own farms left (the method AI follows profit, which pulls the lines of one market together), so
+they do not say what a market would pay if every rye farm took one line; no wage, no throughput, no output bonus. Part 1
+says nothing of realised prices for aeroplanes and tanks. Part 3: the deployed build itself was not pressed; only the
+Secondary click was used to show the skip.

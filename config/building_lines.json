@@ -13,7 +13,7 @@
     { "id": "steel", "industries": ["steel"] },
     { "id": "motor", "industries": ["motor"] },
     { "id": "shipyard", "buildings": ["building_shipyard"] },
-    { "id": "automotive", "industries": ["automotive"] },
+    { "id": "automotive", "industries": ["automotive"], "default_locked": true },
     { "id": "electrics", "industries": ["electrics"] },
     { "id": "arms", "industries": ["arms"] },
     { "id": "artillery", "industries": ["artillery"] },
