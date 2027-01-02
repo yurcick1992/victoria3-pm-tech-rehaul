@@ -1073,8 +1073,8 @@ stale output except under `common/history`, which an emitter writing there must 
   list is replaced by one block per line (a header over vanilla's own rows; vanilla's list item is used as it is). **The lines are
   `config/building_lines.json`** (the second round, 2026-12-30): every building of the build is in exactly one line, a line stays inside one
   of vanilla's views (development / rural / urban), and the emitter throws on a building in no line, in two, or on a mixed line. A line with
-  `default_locked` starts locked (it is locked until `pmr_mc_free_<line>` is set; the others are locked while `pmr_mc_lock_<line>` is set), and
-  "unlock all" leaves it locked. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
+  `default_locked` starts locked (it is locked until `pmr_mc_free_<line>` is set; the others are locked while `pmr_mc_lock_<line>` is set); since
+  §10.180.10 (2027-01-02) no line carries it, and "unlock all" opens every line of the view. "Lock all", "unlock all" and, since the third round (§10.180.2), the six method buttons above the list act
   on the view the panel shows (`pmr_mc_lock_all_<all|development|rural|urban>`, `pmr_mc_<action>_all_<view>`).
   A header shows while one of its buildings is in the panel's filtered list, the player's own or not. Every copy of a vanilla block asserts that it finds exactly one. ⚠ A method is "available" when
   it is active OR `can_activate_production_method` (that trigger is false for the active method). ⚠ "profit" is our own estimate, never the
@@ -1157,7 +1157,9 @@ stale output except under `common/history`, which an emitter writing there must 
   `tools/testbed/sessions/20270101_manual_four_buttons`; `check_buttons.mjs` there reads two buildings' dumps of a leg: what
   moved by class, locked lines and views, and `--short <prices label> --class <class>` the goods a press's switches buy more of
   and whether they are short afterwards. Two exceptions to "the furthest" (§10.180.9): `never` (the bronze artillery methods for Primary; sugar beets on the staple
-  farms for the secondary button) and `climb` (a staple farm's secondary group with the orchard last).
+  farms for the secondary button) and `climb` (a staple farm's secondary group with the orchard last). Primary has the same pair
+  since §10.180.10: `latest_safe` (the click: the safe step on the main group) and `latest` (the shift-click); its presses are under
+  `tools/testbed/sessions/20270102_manual_primary_click` (F392).
   **Two test aims beside the profit button (§10.180.7, F390), off by default.** The emitter reads `ui.method_controls_aim`:
   `gdp` (the country's value added at the market's prices, no wage term, plus the price change on the country's other goods
   producers' net sales) or `country` (the profit button's worth plus that price term); absent, the output is §10.180.6's byte

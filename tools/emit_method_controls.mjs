@@ -22,7 +22,9 @@
 //   secondary   every other group
 // THE ACTIONS, each as a scripted effect `pmr_mc_<action>_<line>` in a country's scope, walking its states:
 // THE FOUR BUTTONS (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.8): primary, profit, secondary and luxury, automation and transportation.
-//   latest      the MAIN group to the furthest method the state can activate (`can_activate_production_method`): the "primary" button
+//   latest_safe the "primary" button's click: the MAIN group as far up as a switch leaves no good short (THE SAFE STEP below; the user,
+//               2027-01-02, BALANCE_FRAMEWORK 10.180.10)
+//   latest      its shift-click: the MAIN group to the furthest method the state can activate (`can_activate_production_method`)
 //   auto_safe / sec_safe    a click: the automation / the secondary groups as far up as a switch leaves no good short (THE SAFE STEP below)
 //   auto_all / sec_all      a shift-click: the same groups to the furthest method, whatever that does to supply
 //   auto_none / sec_none    a right-click: the same groups to the first method
@@ -468,7 +470,7 @@ const wageOwn = b => `${T(3)}${callWage(b)}\n${T(3)}set_local_variable = { name 
 // short after the switch (local_var:pmr_short, set by the goods' helpers); otherwise the group stays.
 // NO SWITCH INTO A SHORTAGE, for every group (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.6): a candidate that would leave a good short
 // (demand above twice the supply: the market's for a traded good, the state's own for a local one) is out; the best of the others is taken.
-// max: THE SAFE STEP of the secondary and the automation buttons (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.8): the furthest method ABOVE
+// max: THE SAFE STEP of the primary (10.180.10), the secondary and the automation buttons (the user, 2027-01-01; BALANCE_FRAMEWORK 10.180.8): the furthest method ABOVE
 // the active one that leaves no good short (the same test, the same pass and the same one-day memory as "profit"); what it earns is not asked.
 function profit(b, g0, ind, log, mode = false) {
   const infra = mode === true, max = mode === 'max';
@@ -522,6 +524,8 @@ function profit(b, g0, ind, log, mode = false) {
   return o.join('\n');
 }
 const ACTIONS = {
+  // (a main group with nothing to climb to - the two early artillery rungs, iron and the excepted bronze - has no click either)
+  latest_safe: (b, g) => g.cls === 'main' && ladder(b, g, 'last', 3) ? (canSwitch(b) ? profit(b, g, 3, false, 'max') : ladder(b, g, 'last', 3)) : null,
   latest: (b, g) => g.cls === 'main' ? ladder(b, g, 'last', 3) : null,
   // (a building the estimate cannot read - it makes no goods - is stepped to the furthest method by the safe step too: trade centres, a skyscraper)
   auto_safe: (b, g) => g.cls === 'automation' ? (canSwitch(b) ? profit(b, g, 3, false, 'max') : ladder(b, g, 'last', 3)) : null,
@@ -532,7 +536,7 @@ const ACTIONS = {
   sec_none: (b, g) => g.cls === 'secondary' ? ladder(b, g, 'first', 3) : null,
   profit: (b, g) => !makesGoods(b) ? null : g.pure ? profit(b, g, 3, false) : g.infra ? profit(b, g, 3, false, true) : null,
 };
-const WAGED = new Set(['profit', 'auto_safe', 'sec_safe']);   // the actions that run the pass of "profit": prices, the smallest first, the one-day memory
+const WAGED = new Set(['profit', 'latest_safe', 'auto_safe', 'sec_safe']);   // the actions that run the pass of "profit": prices, the smallest first, the one-day memory
 const stats = Object.fromEntries(Object.keys(ACTIONS).map(a => [a, 0]));
 const does = new Set();   // `${action}_${line id}` where the action has something to switch: every other button is drawn disabled
 function lineEffect(name, l, fn, count, withWage) {
@@ -614,8 +618,9 @@ for (const l of lines) sgui.push(`pmr_mc_lock_${l.id} = { scope = country effect
 for (const v of ['all', ...VIEWS]) {
   const ls = lines.filter(l => v === 'all' || l.view === v);
   sgui.push(`pmr_mc_lock_all_${v} = { scope = country effect = {\n${ls.map(l => `${T(1)}${doLock(l)}`).join('\n')}\n} }`);
-  // a line that starts locked is unlocked by its own button only: 'unlock all' must not hand the construction sectors to the primary button
-  sgui.push(`pmr_mc_unlock_all_${v} = { scope = country effect = {\n${ls.filter(l => !l.locked0).map(l => `${T(1)}${doUnlock(l)}`).join('\n')}\n} }`);
+  // the whole view, the lines that start locked included (the user, 2027-01-02: "the lock/unlock definitely should affect the whole view";
+  // until then 'unlock all' skipped the lines that start locked, which read as a button that does not work)
+  sgui.push(`pmr_mc_unlock_all_${v} = { scope = country effect = {\n${ls.map(l => `${T(1)}${doUnlock(l)}`).join('\n')}\n} }`);
 }
 
 const put = (rel, text) => { const p = join(MOD, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, '\uFEFF' + text, 'utf8'); };
@@ -815,15 +820,15 @@ const TEXT0 = {
   PMR_MC_BTN_PROFIT: 'Profit', PMR_MC_BTN_LATEST: 'Primary', PMR_MC_BTN_SEC: 'Secondary', PMR_MC_BTN_AUTO: 'Automation',
   PMR_MC_BTN_LOCK_ALL: 'Lock', PMR_MC_BTN_UNLOCK_ALL: 'Unlock',
   PMR_MC_TT_PROFIT_ALL: '#header Most profitable methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches to the methods with which it is estimated to earn most at the prices after the switch: its state\'s and its market\'s supply and demand with the building\'s new output and purchases, and with every switch this press has already made. One pass: the lines from the smallest by workers, in a line the states from the smallest.\\n\\nNo switch is made that would leave a good short (demand above twice its supply). A good\'s own output bonus is counted, and so is the output a building loses to a shortage of electricity or transportation.\\n\\nAn estimate: every method is valued with all its jobs filled at today\'s wages (a shortage of labour is not counted), a gain under 1% of the building\'s weekly profit is left alone, what buyers and other producers do next is not counted, and a building decided early in the pass is not asked again. A method that adds jobs starts short of hands: output, and GDP with it, can dip for some weeks until the jobs are filled.\\n\\nRailways, ports and street lighting are not chosen by what they earn: where a state uses more infrastructure than it has, the method that adds the most infrastructure is taken. Other methods whose worth is not their goods, and buildings that make no goods, are left alone.\\n\\nWhat a press switched is remembered for the rest of the day: a second press the same day builds on the first.',
-  PMR_MC_TT_LATEST_ALL: '#header Latest primary methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked, each building switches its main method to the latest one it can use. Secondary lines and automation stay as they are. Supply is not checked, so a switch can leave a good short; only a method that needs electricity is passed over where the state makes none. The bronze guns of the early artillery works are never chosen.',
+  PMR_MC_TT_LATEST_ALL: '#header Latest primary methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked:\\n\\n#bold Click#!: each building raises its main method as far as it can without leaving a good short: after the switch no good it buys more of, or makes less of, may have demand above twice its supply. The lines are taken from the smallest by workers, in a line the states from the smallest, and every switch this press has already made is counted. A method already further is not stepped down.\\n\\n#bold Shift-click#!: each building switches its main method to the latest one it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n\\nSecondary lines and automation stay as they are. The bronze guns of the early artillery works are never chosen.',
   PMR_MC_TT_SEC_ALL: '#header Secondary and luxury methods#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked:\\n\\n#bold Click#!: each building raises its secondary lines (luxuries, canning, dynamite and the like) as far as it can without leaving a good short: after the switch no good it buys more of, or makes less of, may have demand above twice its supply. The lines are taken from the smallest by workers, in a line the states from the smallest, and every switch this press has already made is counted. A line already further is not stepped down.\\n\\n#bold Shift-click#!: each building switches its secondary lines to the furthest method it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n\\n#bold Right-click#!: secondary lines off.\\n\\nOn the staple farms the orchards count as the furthest line, and sugar beets are never switched to.',
   PMR_MC_TT_AUTO_ALL: '#header Automation and transportation#!\\nIn every line of the view you are in (all buildings, development, rural or urban) that is not locked:\\n\\n#bold Click#!: each building raises its labour-saving methods (automation, and transport by rail or road) as far as it can without leaving a good short: after the switch no good it buys more of may have demand above twice its supply. The lines are taken from the smallest by workers, in a line the states from the smallest, and every switch this press has already made is counted. A method already further is not stepped down.\\n\\n#bold Shift-click#!: each building switches to the most labour-saving methods it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n\\n#bold Right-click#!: labour-saving methods off.',
   PMR_MC_TT_LOCK_ALL: '#header Lock all#!\\nLocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row leave a locked line as it is.',
-  PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban), except the lines that start locked (government, military, construction, great projects, ownership, subsistence): those are unlocked by their own button only.',
+  PMR_MC_TT_UNLOCK_ALL: '#header Unlock all#!\\nUnlocks every line of the view you are in (all buildings, development, rural or urban): the buttons of this row act on every line again.',
   PMR_MC_H_PROFIT: '£', PMR_MC_H_LATEST: '>>', PMR_MC_H_AUTO: 'A', PMR_MC_H_SEC: 'S', PMR_MC_H_BUILD: '+',
   PMR_MC_TT_OPEN: 'Click to show or hide this line\'s buildings.',
   PMR_MC_TT_PROFIT: '#header Most profitable methods#!\\nEvery building of this line switches to the methods with which it is estimated to earn most at the prices after the switch: what it makes, what it buys and whom it employs, with its state\'s and its market\'s supply and demand moved by the switch and by the switches this press has already made. Every method is valued with all its jobs filled at today\'s wages, with each good\'s own output bonus, and with the output lost to a shortage of electricity or transportation the state cannot cure by a switch of its power plants and railways (no other shortage is counted). A gain under 1% of the building\'s weekly profit is left alone; what buyers and other producers do next is not counted. A method that adds jobs starts short of hands, so output can dip until the jobs are filled. A railway, a port or street lighting is switched only where the state is short of infrastructure: to the method that adds the most. No switch is made that would leave a good short (demand above twice its supply); the states are taken from the smallest.',
-  PMR_MC_TT_LATEST: '#header Latest primary methods#!\\nEvery building of this line switches its main method to the latest one it can use. Secondary lines and automation stay as they are. Supply is not checked, so a switch can leave a good short; only a method that needs electricity is passed over where the state makes none. The bronze guns of the early artillery works are never chosen.',
+  PMR_MC_TT_LATEST: '#header Latest primary methods#!\\n#bold Click#!: every building of this line raises its main method as far as it can without leaving a good short (demand above twice its supply after the switch); the states are taken from the smallest.\\n#bold Shift-click#!: to the latest main method it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\nSecondary lines and automation stay as they are. The bronze guns of the early artillery works are never chosen.',
   PMR_MC_TT_AUTO: '#header Automation and transportation#!\\n#bold Click#!: every building of this line raises its labour-saving methods as far as it can without leaving a good short (demand above twice its supply after the switch); the states are taken from the smallest.\\n#bold Shift-click#!: to the most labour-saving methods it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n#bold Right-click#!: labour-saving methods off.',
   PMR_MC_TT_SEC: '#header Secondary and luxury methods#!\\n#bold Click#!: every building of this line raises its secondary lines as far as it can without leaving a good short (demand above twice its supply after the switch); the states are taken from the smallest.\\n#bold Shift-click#!: to the furthest method it can use, whatever that does to supply (a method that needs electricity only where the state makes some).\\n#bold Right-click#!: secondary lines off.\\nOn the staple farms the orchards count as the furthest line, and sugar beets are never switched to.',
   PMR_MC_TT_LOCK: '#header Lock#!\\nA locked line is left as it is by the buttons above the list. Its own buttons still work.',
@@ -1043,7 +1048,7 @@ ${count}
 							parentanchor = right|vcenter
 							spacing = 3
 
-${mini('latest', 'PMR_MC_H_LATEST', 'PMR_MC_TT_LATEST')}
+${mini('latest_safe', 'PMR_MC_H_LATEST', 'PMR_MC_TT_LATEST', null, 'latest')}
 ${mini('profit', 'PMR_MC_H_PROFIT', 'PMR_MC_TT_PROFIT')}
 ${mini('sec_safe', 'PMR_MC_H_SEC', 'PMR_MC_TT_SEC', 'sec_none', 'sec_all')}
 ${mini('auto_safe', 'PMR_MC_H_AUTO', 'PMR_MC_TT_AUTO', 'auto_none', 'auto_all')}
@@ -1141,7 +1146,7 @@ types pmr_method_controls {
 		}
 
 ${[
-  btn('PMR_MC_BTN_LATEST', execView('pmr_mc_latest_all'), 'PMR_MC_TT_LATEST_ALL', 66),
+  btn('PMR_MC_BTN_LATEST', execView('pmr_mc_latest_safe_all'), 'PMR_MC_TT_LATEST_ALL', 66, execView('pmr_mc_latest_all')),
   btn('PMR_MC_BTN_PROFIT', execView('pmr_mc_profit_all'), 'PMR_MC_TT_PROFIT_ALL', 56),
   btn('PMR_MC_BTN_SEC', execView('pmr_mc_sec_safe_all'), 'PMR_MC_TT_SEC_ALL', 84, execView('pmr_mc_sec_all_all'), execView('pmr_mc_sec_none_all')),
   btn('PMR_MC_BTN_AUTO', execView('pmr_mc_auto_safe_all'), 'PMR_MC_TT_AUTO_ALL', 88, execView('pmr_mc_auto_all_all'), execView('pmr_mc_auto_none_all')),

@@ -537,6 +537,7 @@ An archived finding leaves a heading here with a pointer. Four numbers were issu
 | F389 | The "profit" button, §10.180.6: the profit a press makes is measurable off the buildings' own `weekly_profit` and `earnings` (no save), and ten weeks after a press the goods producers earn LESS profit than in the same campaign not pressed: Britain 1922 −£120,941 a week (−1.6%; value added −1.5%), France 1936 −£307,567 (−3.0%; −2.9%), which corrects F388's "profit is not GDP"; one line carries each loss (Britain's steel mills, as the press takes steel carriages off 16 railways in a market Britain supplies 91% of; France's arms works, whose added output sinks small arms by 0.061 of base): the press moves the price of a good the country itself makes against its other buildings; the estimator does use the whole market (Canada, 1–30% of its market: 192 of 192 decisions, next-day prices within 0.014 of base); no switch into a shortage and the smallest first are in the game as in the model (983 of 984 decisions, the order of lines and states exact, the real button the logged press's 130 buildings); the model's truth side predicted gains for both presses and cannot judge what a country earns (2027-01-01; a look in the game on two saves, n = 1 per leg) | MEASURED; the mechanism read off orders and prices, not isolated; built and deployed as `1.2.1.d2` "built 2027-01-01 19:12"; one proposal open (BACKLOG §F) |
 | F390 | A GDP-maximising button in place of "profit" (the user's test): the displayed GDP is the goods producers' value added at the market's prices (0.97–0.99 of the top bar in four countries); a button maximising it under §10.180.6's rules lowers GDP more than the profit button in Britain 1922 (−6.1% against not pressed; profit −2.2%) and France 1936 (−4.0%; −3.5%) and matches it in Brazil 1922 (+10.6%): it treats labour as free and switches automation off where nobody can be hired, and its price term cuts output (textile) for a price rise the buyers do not grant in France; a second variant, profit plus the price change on the country's other buildings, gives Britain +0.7% and France −9.1%; France's arms works lose under all three through under-staffed works filling up (`20270101_manual_gdp_button`; six legs in the game on two saves, n = 1 per leg) | MEASURED; neither variant adopted, the deployed button stays §10.180.6's; one proposal open (BACKLOG §F) |
 | F391 | The four method buttons of §10.180.8 pressed in the game (Britain 1922): every kind of click runs its own effect on the row above the list and on a line (click, shift-click, right-click), a locked line is skipped and the rural view moves rural lines alone; the click without shift raised 155 rural automation groups and 96 rural secondary groups, and of the 36 and 8 goods those switches buy more of, 3 and 0 were short days later (one a miss of the size estimate, one a rise of demand the press did not make, one a fall of supply); a shift-click needs vanilla's `click_modifiers` block (a bare `onshift` is refused when the panel is drawn and the plain click runs); the game takes away a method that needs electricity where the state makes none (14 of 14 that Primary had put there, within five days), so such a method is passed over there (`20270101_manual_four_buttons`; one save, n = 1) | MEASURED; built and deployed as `1.2.1.d2` "built 2027-01-01 21:36"; five readings of Claude's await the user (§10.180.8); the fifth ruled and built with a second exception (§10.180.9, addendum) |
+| F392 | Primary's click and shift-click, "Unlock" on the whole view and every line unlocked at the start (§10.180.10), pressed in the game (Britain 1922): each click runs its own effect on the row and on a line, a locked line is skipped, the rural view moves rural lines alone, the development lines open unlocked and "Unlock" opens the construction sectors; the click moves 112 main methods (2,139 levels) and leaves 19 for the shift-click; of 44 goods its switches buy more of, 3 are short days later, all electricity in one state (two of them colonies whose power plant, switched in the same press and almost empty, was counted with every job filled) (`20270102_manual_primary_click`; one save, n = 1) | MEASURED; built and deployed as `1.2.1.d2` "built 2027-01-02 16:32" |
 
 ---
 
@@ -32958,3 +32959,70 @@ and the secondary click and shift-click on the staple crops line. "Profit" is un
 way: vanilla asks before a switch to sugar beets ("would result in … very low productivity", Cancel · Continue, with a third
 button, Exempt, the second time), and a console command typed while Shift was held by the test script came out as another
 command (`event debug.21` ran on the copy). n = 1 country; the last two rows are read off the screen and the log, not a dump.
+
+## F392 — PRIMARY'S CLICK AND SHIFT-CLICK, "UNLOCK" ON THE WHOLE VIEW AND EVERY LINE UNLOCKED AT THE START (§10.180.10), PRESSED IN THE GAME: EACH CLICK RUNS ITS OWN EFFECT; THE CLICK MOVES 112 MAIN METHODS AND LEAVES 19; 3 OF 44 GOODS SHORT DAYS LATER, ALL LOCAL ELECTRICITY
+
+**What was asked** (the user, 2027-01-02): Primary with a click that avoids shortages and a shift-click that does not; "Lock" and
+"Unlock" on the whole view; every line unlocked at the start.
+
+**Arms, n, span, session.** Not a harness run. A probe copy of the debug book `1.2.1.d2` (the emitter of this commit,
+`ui.method_controls_probe`: a log line `PMR_MC|RUN|<effect>` for every button effect, the dumps of buildings and prices), on a
+copy of the user's 1922 campaign played as Britain (`tag GBR`), 1–12 January 1922, one game instance, through computer use.
+Session `tools/testbed/sessions/20270102_manual_primary_click`, leg `gbr1922_primary`. n = 1 country on one save.
+
+**The presses.**
+
+| press | the effect that ran (the log) | what it did |
+|---|---|---|
+| the development view as loaded | — | Infrastructure, Construction Sector, Government Structures and Military Buildings all show an open lock (the last three started locked until this build); Subsistence open in the rural view |
+| Lock, development view | — | all four locked |
+| Unlock, development view | — | all four open, the Construction Sector included (the build before left it locked) |
+| Primary, click, all buildings, 1 January | `latest_safe_all_all` and 18 lines' `latest_safe_<line>` | 112 main methods up (2,139 levels), none down: development 54, rural 11, urban 47 |
+| Primary, shift-click, all buildings, 12 January | `latest_all_all` and 18 lines' `latest_<line>` | 19 more main methods up (532 levels) |
+| `>>` on Food Industries, click | `latest_safe_food` | (nothing left to move) |
+| `>>` on Food Industries, shift-click | `latest_food` | (nothing left to move) |
+| Primary, click, Food Industries locked | `latest_safe_all_all`, 17 lines, no `latest_safe_food` | the locked line skipped |
+| Primary, click, rural view | `latest_safe_all_rural` and the five rural lines with a main method to raise | rural lines alone |
+
+**What the click moved and what it left.** The click: 43 urban centres from market stalls to arcades (1,395 levels) and London's
+(318 levels) to covered markets only; 19 power plants to coal-fired; 13 railways to electric trains and 2 to steam; 17 ports to
+modern ports; 2 textile mills to electric sewing machines (their automation follows, the game's own doing); construction sectors
+to steel frame (22 levels); irrigation on 7 plantations; and a few single buildings. The shift-click eleven days later added
+what the click had not taken: London's arcades (318 levels), 2 more textile mills, 3 steel mills to the electric arc process
+(49 levels), 10 railways to electric trains, 2 logging camps to electric saw mills, 1 port. The game took nothing back in the
+eleven days between (0 main methods down between the dumps of 1, 5 and 12 January), so no method that needs electricity was
+given to a state that could not keep it.
+
+**Shortages after the click.** The click's switches buy more of 44 goods (a traded good counted once, a local good per state).
+On 5 January and again on 12 January 3 of them stood above twice their supply, all electricity in one state each:
+
+| state | supply / demand before | on 5 January | on 12 January | what happened |
+|---|---|---|---|---|
+| West Country | 430.5 / 782.1 | 430.5 / 863.7 | 430.5 / 869.4 | one railway (9 levels) to electric trains; the limit is 861.0, passed by 0.3% and then 1% |
+| British Western New Guinea | 3.4 / 1.2 | 6.9 / 22.2 | 7.7 / 22.5 | the power plant (1 level, 12–15% staffed) and the railway (3 levels) switched in the same press |
+| British Solomon Islands | 2.1 / 1.3 | 3.4 / 18.3 | 4.0 / 18.5 | the same: a power plant 5% staffed, a railway of 2 levels |
+
+In the two colonies the pass counted the power plant it had just switched with every job filled (§10.180.3's rule, which the safe
+step shares) and the plant stands almost empty, so the supply it was counted on is not there. That is the likeliest reading and
+fits the figures; it was not traced through the estimate's own log. West Country is at the limit by rounding or by demand that
+rose in the days after. The other 41 goods are within the limit; the nearest are electricity in the Midlands (1,726 / 3,390)
+and British Ceylon (69 / 135).
+
+**Against the build before.** 607 effects are unchanged; 13 row effects differ only in the lock test of the six lines that
+started locked; 54 are new (Primary's click and the wage helpers it calls). The deployed build ("built 2027-01-02 16:32") has
+the pressed method scripts, scripted GUIs, interface file and texts byte for byte, less the probe's log lines; its start-up
+`error.log` has 13 lines, none ours.
+
+**`error.log`.** The probe instance's start-up notes are the 34 of yesterday's probe instances (the probe's own debug variables
+and hidden events). One class came with the days played: "DownsizeMilitaryBuildingsToUnitCount called for building
+'Conscription Center'", once. Yesterday's second instance has the same line for the same building with the military line
+locked and untouched, so it is the save's own and not the press's.
+
+**Confidence.** High that each click runs the effect named, that a lock and a view are respected and that the lines open
+unlocked: read off the log and the screen. The shortage count is one press on one country.
+
+**What it does NOT say.** Nothing about profit or GDP after a Primary press. The deployed build itself was not pressed (it
+writes no log line). "Lock" and "Unlock" were pressed in the development view only; the Ownership and Great Projects lines were
+not looked at. Whether the click's 19 left-overs were all left for a shortage was not traced: some may have become usable in the
+eleven days. Met on the way: a row button's tooltip covers the view filter above it, so a filter click made right after a row
+click misses (the first rural press ran on all buildings).

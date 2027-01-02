@@ -845,6 +845,10 @@ Session `20261231_manual_price_probe_belgium1903` (`px_log.txt`: 49 states × 54
   row's icon before going on.
 - **Do not type while a test script holds Shift** (F391 addendum): a console command typed inside the hold came out as another
   one and ran. Start the hold, click, wait for the release, then type.
+- **A row button's tooltip covers the view filter** (F392): after a click on a button of the "Methods" row the mouse rests on it
+  and its tooltip lies over the Group filter icons above, so a filter click made next lands on the tooltip and the view does not
+  change. Move the mouse off the panel, wait two seconds, click the filter, and read the header ("All Rural Buildings") before
+  the next press.
 - A state's name in a log (`[THIS.GetState.GetNameNoFormatting]`) is the name the game shows, not the region's: a split state is
   "Russian South Livonia", the USA's `STATE_WASHINGTON` is "Washington" where the file says "Southern Columbia". Match a logged state
   to a save's by what it holds (the model matches by buildings and levels).

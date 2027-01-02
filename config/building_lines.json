@@ -33,15 +33,15 @@
     { "id": "gold_mine", "industries": ["gold_mine"] },
     { "id": "gold_field", "buildings": ["building_gold_field"] },
     { "id": "oil_rig", "industries": ["oil_rig"] },
-    { "id": "subsistence", "name": "Subsistence", "groups": ["bg_subsistence_agriculture", "bg_subsistence_ranching", "bg_cossack_host"], "default_locked": true },
+    { "id": "subsistence", "name": "Subsistence", "groups": ["bg_subsistence_agriculture", "bg_subsistence_ranching", "bg_cossack_host"] },
 
     { "id": "urban_center", "buildings": ["building_urban_center"] },
-    { "id": "ownership", "name_from": "bg_owner_buildings", "groups": ["bg_manor_houses", "bg_financial_districts", "bg_company_headquarter", "bg_company_regional_headquarter"], "default_locked": true },
+    { "id": "ownership", "name_from": "bg_owner_buildings", "groups": ["bg_manor_houses", "bg_financial_districts", "bg_company_headquarter", "bg_company_regional_headquarter"] },
 
     { "id": "infrastructure", "name_from": "bg_infrastructure", "buildings": ["building_railway", "building_port", "building_power_plant", "building_trade_center"], "groups": ["bg_pmr_hydro_dams"] },
-    { "id": "construction", "buildings": ["building_construction_sector"], "default_locked": true },
-    { "id": "government", "name_from": "bg_government", "buildings": ["building_government_administration", "building_university", "building_power_bloc_statue"], "default_locked": true },
-    { "id": "military", "name_from": "bg_military", "groups": ["bg_army", "bg_conscription", "bg_naval_fortification", "bg_naval_administration", "bg_naval_logistics_center", "bg_army_logistics_center"], "default_locked": true },
-    { "id": "great_projects", "name": "Great Projects", "groups": ["bg_monuments", "bg_monuments_hidden", "bg_canals", "bg_skyscraper"], "default_locked": true }
+    { "id": "construction", "buildings": ["building_construction_sector"] },
+    { "id": "government", "name_from": "bg_government", "buildings": ["building_government_administration", "building_university", "building_power_bloc_statue"] },
+    { "id": "military", "name_from": "bg_military", "groups": ["bg_army", "bg_conscription", "bg_naval_fortification", "bg_naval_administration", "bg_naval_logistics_center", "bg_army_logistics_center"] },
+    { "id": "great_projects", "name": "Great Projects", "groups": ["bg_monuments", "bg_monuments_hidden", "bg_canals", "bg_skyscraper"] }
   ]
 }
